@@ -9,6 +9,7 @@ import { loadLessonPack } from './data/curriculum/lessonLoader';
 import { getCurriculumCatalog, loadQuizPack } from './data/curriculum/loader';
 import { extractHanziCharacters } from './data/hanziVocab';
 import { useEyeCareTimer } from './hooks/useEyeCareTimer';
+import { useProfileStorage } from './hooks/useProfileStorage';
 import type { LessonScript } from './types/lesson';
 import type {
   ActiveTab,
@@ -16,7 +17,6 @@ import type {
   ExamPlan,
   FamilyRewardItem,
   Grade,
-  LocalProfileMeta,
   PlayerProgress,
   Semester,
   Stage,
@@ -49,30 +49,21 @@ import { recordDailyStudyActivity } from './utils/dailyStudy';
 import { reviewFsrsCard } from './utils/fsrs';
 import { resolveLessonForStage } from './utils/lessonSynthesizer';
 import { playTap, playUnlock, setSoundEnabled } from './utils/sound';
-import {
-  createProfile,
-  decodeCustomStageFromHash,
-  deleteProfile,
-  getActiveProfileId,
-  listProfiles,
-  loadProgress,
-  saveProgress,
-  switchProfile,
-  syncActiveProfileMeta,
-} from './utils/storage';
+import { decodeCustomStageFromHash } from './utils/storage';
 
 export function App() {
-  const [activeProfileId, setActiveProfileId] = useState<string>(() =>
-    getActiveProfileId(),
-  );
-  const [profiles, setProfiles] = useState<LocalProfileMeta[]>(() =>
-    listProfiles(),
-  );
-  const [progress, setProgress] = useState<PlayerProgress>(() => {
-    const loaded = loadProgress(activeProfileId);
-    setSoundEnabled(loaded.soundEnabled);
-    return loaded;
-  });
+  const {
+    activeProfileId,
+    profiles,
+    progress,
+    setProgress,
+    profileSelectorOpen,
+    setProfileSelectorOpen,
+    switchActiveProfile,
+    createNewProfile,
+    deleteExistingProfile,
+    importProfileProgress,
+  } = useProfileStorage();
   const [activeTab, setActiveTab] = useState<ActiveTab>('map');
   const [activeBattle, setActiveBattle] = useState<{
     stage: Stage;
@@ -109,13 +100,6 @@ export function App() {
     enabled: progress.eyeCareEnabled !== false,
     resetKey: activeProfileId,
   });
-  const [profileSelectorOpen, setProfileSelectorOpen] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return (
-      listProfiles().length >= 2 &&
-      !window.sessionStorage.getItem('edu_profile_chosen')
-    );
-  });
   const prevBadgeIdsRef = useRef<Set<string>>(
     new Set(progress.unlockedBadgeIds ?? []),
   );
@@ -136,19 +120,6 @@ export function App() {
     }, 4500);
     return () => window.clearTimeout(timer);
   }, [progress.unlockedBadgeIds]);
-
-  useEffect(() => {
-    saveProgress(progress, activeProfileId);
-  }, [activeProfileId, progress]);
-
-  useEffect(() => {
-    setProfiles(syncActiveProfileMeta(progress, activeProfileId));
-  }, [
-    activeProfileId,
-    progress.defaultGrade,
-    progress.nickname,
-    progress.selectedAvatarId,
-  ]);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -244,62 +215,53 @@ export function App() {
     [],
   );
 
-  const handleSwitchProfile = useCallback((profileId: string) => {
-    playTap();
-    const res = switchProfile(profileId);
-    prevBadgeIdsRef.current = new Set(res.progress.unlockedBadgeIds ?? []);
-    setRecentBadges([]);
-    setActiveProfileId(res.activeProfileId);
-    setProgress(res.progress);
-    setProfiles(res.profiles);
-    setSoundEnabled(res.progress.soundEnabled);
-    setActiveBattle(null);
-    setActiveMockExam(null);
-    setActiveLesson(null);
-  }, []);
+  const handleSwitchProfile = useCallback(
+    (profileId: string) => {
+      playTap();
+      const next = switchActiveProfile(profileId);
+      prevBadgeIdsRef.current = new Set(next.unlockedBadgeIds ?? []);
+      setRecentBadges([]);
+      setActiveBattle(null);
+      setActiveMockExam(null);
+      setActiveLesson(null);
+    },
+    [switchActiveProfile],
+  );
 
   const handleCreateProfile = useCallback(
     (nickname: string, defaultGrade?: Grade) => {
       playTap();
-      const res = createProfile(nickname, defaultGrade);
-      prevBadgeIdsRef.current = new Set(res.progress.unlockedBadgeIds ?? []);
+      const next = createNewProfile(nickname, defaultGrade);
+      prevBadgeIdsRef.current = new Set(next.unlockedBadgeIds ?? []);
       setRecentBadges([]);
-      setActiveProfileId(res.activeProfileId);
-      setProgress(res.progress);
-      setProfiles(res.profiles);
-      setSoundEnabled(res.progress.soundEnabled);
       setActiveBattle(null);
       setActiveLesson(null);
     },
-    [],
+    [createNewProfile],
   );
 
-  const handleDeleteProfile = useCallback((profileId: string) => {
-    playTap();
-    const res = deleteProfile(profileId);
-    prevBadgeIdsRef.current = new Set(res.progress.unlockedBadgeIds ?? []);
-    setRecentBadges([]);
-    setActiveProfileId(res.activeProfileId);
-    setProgress(res.progress);
-    setProfiles(res.profiles);
-    setSoundEnabled(res.progress.soundEnabled);
-    setActiveBattle(null);
-    setActiveLesson(null);
-  }, []);
+  const handleDeleteProfile = useCallback(
+    (profileId: string) => {
+      playTap();
+      const next = deleteExistingProfile(profileId);
+      prevBadgeIdsRef.current = new Set(next.unlockedBadgeIds ?? []);
+      setRecentBadges([]);
+      setActiveBattle(null);
+      setActiveLesson(null);
+    },
+    [deleteExistingProfile],
+  );
 
   const handleImportProgress = useCallback(
     (imported: PlayerProgress) => {
       playTap();
       prevBadgeIdsRef.current = new Set(imported.unlockedBadgeIds ?? []);
       setRecentBadges([]);
-      setProgress(imported);
-      setSoundEnabled(imported.soundEnabled);
-      saveProgress(imported, activeProfileId);
-      setProfiles(syncActiveProfileMeta(imported, activeProfileId));
+      importProfileProgress(imported);
       setActiveBattle(null);
       setActiveLesson(null);
     },
-    [activeProfileId],
+    [importProfileProgress],
   );
 
   const handleAwardCoins = useCallback((amount: number) => {
@@ -353,17 +315,13 @@ export function App() {
 
   const handleUpdateDefaultGrade = useCallback(
     (grade: Grade | undefined) => {
-      setProgress((prev) => {
-        const next: PlayerProgress = {
-          ...prev,
-          defaultGrade: grade,
-          selectedGrade: grade ?? prev.selectedGrade,
-        };
-        setProfiles(syncActiveProfileMeta(next, activeProfileId));
-        return next;
-      });
+      setProgress((prev) => ({
+        ...prev,
+        defaultGrade: grade,
+        selectedGrade: grade ?? prev.selectedGrade,
+      }));
     },
-    [activeProfileId],
+    [setProgress],
   );
 
   const handleOpenLessonForWrongQuestion = useCallback(
