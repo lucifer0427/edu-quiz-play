@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig(({ command }) => ({
   plugins: [react(), tailwindcss()],
-  base: command === 'build' ? '/edu-quiz-play/' : '/',
+  base: command === 'build' ? (process.env.VITE_BASE_PATH || '/') : '/',
   build: {
     chunkSizeWarningLimit: 600,
   },

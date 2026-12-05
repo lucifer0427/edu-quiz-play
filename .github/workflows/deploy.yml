@@ -28,6 +28,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build
+        env:
+          VITE_BASE_PATH: /edu-quiz-play/
         run: npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v6
