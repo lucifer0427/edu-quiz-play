@@ -14,8 +14,9 @@
     "test:phase3-4": "node scripts/test-phase3-4.mjs",
     "test:lesson-synthesizer": "node scripts/test-lesson-synthesizer.mjs",
     "test:daily-study": "node scripts/test-daily-study.mjs",
+    "test:accuracy": "node scripts/verify-question-accuracy.mjs",
     "test:ui": "vitest run",
-    "build": "node scripts/sync-curriculum.mjs && node scripts/validate-lessons.mjs && node scripts/test-generators.mjs && node scripts/test-fsrs.mjs && node scripts/test-interleaving.mjs && node scripts/test-phase3-4.mjs && node scripts/test-lesson-synthesizer.mjs && node scripts/test-daily-study.mjs && npx vitest run && tsc --noEmit && vite build",
+    "build": "node scripts/sync-curriculum.mjs && node scripts/verify-question-accuracy.mjs && node scripts/validate-lessons.mjs && node scripts/test-generators.mjs && node scripts/test-fsrs.mjs && node scripts/test-interleaving.mjs && node scripts/test-phase3-4.mjs && node scripts/test-lesson-synthesizer.mjs && node scripts/test-daily-study.mjs && npx vitest run && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
