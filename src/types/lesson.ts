@@ -26,7 +26,11 @@ export type LessonDiagramTemplateId =
   | 'clock_face'
   | 'place_value'
   | 'cycle_loop'
-  | 'timeline';
+  | 'timeline'
+  | 'line_chart'
+  | 'lever_balance'
+  | 'circuit_switch'
+  | 'word_parts';
 
 export interface SpatialLabel {
   id: string;
@@ -45,7 +49,7 @@ export interface InteractiveParamSpec {
 
 export interface LessonVisualSpec {
   templateId: LessonDiagramTemplateId;
-  params?: Record<string, number | string | string[]>;
+  params?: Record<string, unknown>;
   interactiveParam?: InteractiveParamSpec;
   spatialLabels: SpatialLabel[];
 }

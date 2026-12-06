@@ -18,25 +18,25 @@
           "sceneId": "u1-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "認識字母 A、B、C 與打招呼",
-          "narrationText": "歡迎來到「第1–5週：字母舞動會：我是社交小達人」！這堂課的重點是：掌握「第1–5週：字母舞動會：我是社交小達人」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「第1–5週：字母舞動會：我是社交小達人」常見的錯誤觀念並說明原因。",
+          "narrationText": "這單元我們認識英文字母 A、B、C，跟著歌曲《Dance》一起律動，並用 Hello! 和 I am... 跟同學打招呼。",
           "cognitiveChunks": [
-            "掌握「第1–5週：字母舞動會：我是社交小達人」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「第1–5週：字母舞動會：我是社交小達人」的觀念用在生活情境與題目判斷上"
+            "字母順序：A、B、C",
+            "打招呼說 Hello!，再見說 Goodbye!",
+            "自我介紹說 I am ..."
           ],
-          "analogyAnchor": "把「第1–5週：字母舞動會：我是社交小達人」想成一張尋寶圖：先看懂「掌握「第1–5週：字母舞動會：我是社交小」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "大寫字母像爸爸媽媽高高大大的，小寫字母像小朋友小小可愛的，兩個是一對好朋友。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "第1–5週：字母舞動會：我是社交小達人",
+              "leftTitle": "字母大小寫",
               "leftPoints": [
-                "掌握「第1–5週：字母舞動會：我是社交小達人」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "A 配 a、B 配 b",
+                "C 配 c，照順序排隊"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "社交打招呼",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "Hello! 你好",
+                "I am... 我是…"
               ]
             },
             "spatialLabels": [
@@ -57,78 +57,55 @@
         {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "第1–5週：字母舞動會：我是社交小達人：實戰例題拆解",
-          "narrationText": "我們直接用一題「第1–5週：字母舞動會：我是社交小達人」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "配對大小寫與英文自我介紹",
+          "narrationText": "認識 A、B、C 時要注意小寫 b 的圓肚子在右邊；想跟新朋友介紹自己時，先說 Hello! 再說 I am...",
           "cognitiveChunks": [
-            "步驟 1：找出「第1–5週：字母舞動會：我是社交小達人」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "小寫 b 的圓肚子在右邊",
+            "見面先說 Hello!，介紹名字用 I am"
           ],
           "workedExampleData": {
-            "problemStatement": "在「字母舞動會」認識了字母 A、B、C，大寫字母「A」要配哪一個小寫字母？",
+            "problemStatement": "早上見到新同學，想用英文說「你好！我是小宇」，要怎麼說？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：聽聽看發音，找一找圓圓旁邊有一條直線的小寫字母喔！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「a」。大寫「A」配對的小寫字母是「a」。"
+              "第 1 步：先親切打招呼說「Hello!」",
+              "第 2 步：接著說「I am ...」（我是……）",
+              "第 3 步：加上名字，合起來就是「Hello! I am 小宇.」"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「第1–5週：字母舞動會：我是社交小達人」這題為什麼選「a」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：不小心把道別用的「Goodbye!」當成見面打招呼的話。",
+            "selfExplanationPrompt": "想一想：歌曲《Dance》裡的 dance 是什麼動作呢？",
             "keepStepCardVisible": true
           },
-          "factGroundingSourceId": "115-s1/g1/english#u1",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：聽聽看發音，找一找圓圓旁邊有一條直線的小寫字母喔！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「a」。大寫「A」配對的小寫字母是「a」。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s1/g1/english#u1"
         },
         {
           "sceneId": "u1-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "跟著音樂《Dance》一起動一動",
           "topicSignalTitle": "dance 和 Goodbye! 是什麼意思？",
-          "narrationText": "延伸思考「dance 和 Goodbye! 是什麼意思？」：英語字母基礎：一上整體學習目標包含了解 26 個英文字母的字形、名稱與發音，並以簡單英文語句溝通（p.653）。 此外，字母學習：認識字母 ABC，完成字母學習單；結合身體律動、音樂與字母元素進行小組律動表演（歌曲：Dance）。",
+          "narrationText": "dance 是「跳舞」的意思，跟著節奏動動身體最開心；下課要跟同學道別時，記得揮揮手說 Goodbye!。",
           "cognitiveChunks": [
-            "英語字母基礎：一上整體學習目標包含了解 26 個英文字母的字形、名稱與發音，並以簡單英文語句溝通（p.653）。",
-            "字母學習：認識字母 ABC，完成字母學習單；結合身體律動、音樂與字母元素進行小組律動表演（歌曲：Dance）。",
-            "人際互動：學習以英文打招呼與自我介紹，找同學練習並蒐集簽名。",
-            "延伸提問：能用自己的話解釋「dance 和 Goodbye! 是什麼意思？」嗎？"
+            "dance ＝ 跳舞",
+            "Goodbye! ＝ 再見"
           ],
           "factGroundingSourceId": "115-s1/g1/english#u1"
         },
         {
           "sceneId": "u1-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "第1–5週：字母舞動會：我是社交小達人：進場前暖身確認",
-          "narrationText": "準備好挑戰「第1–5週：字母舞動會：我是社交小達人」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "小手熱身題",
+          "narrationText": "試試看這題字母配對，準備好就出發吧！",
           "cognitiveChunks": [
-            "掌握「第1–5週：字母舞動會：我是社交小達人」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "A, B, C 的順序與大小寫"
           ],
           "warmupCheck": {
-            "prompt": "按照字母順序數一數：「A, B, ___」，第三個字母是誰呢？",
+            "prompt": "按照字母順序「A, B, ___」，第三個大寫字母是誰？",
             "options": [
-              "E",
-              "C",
               "D",
-              "F"
+              "C",
+              "E"
             ],
             "answerIndex": 1,
-            "feedbackCorrect": "太棒了！你已經掌握「第1–5週：字母舞動會：我是社交小達人」的重點：英文字母開頭的順序就是 A, B, C，所以接在 B 後面的是 C。",
-            "feedbackRetry": "沒關係再試一次！小提示：跟著唱唱看開頭三個字母：A, B, ..."
+            "feedbackCorrect": "答對了！A, B, C，第三個字母就是 C！",
+            "feedbackRetry": "從頭唸一次字母歌：A, B, ..."
           },
           "factGroundingSourceId": "115-s1/g1/english#u1"
         }
@@ -146,25 +123,25 @@
           "sceneId": "u2-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "認識字母 D、E、F 與禮貌用語",
-          "narrationText": "歡迎來到「第6–10週：禮貌小劇場：友善社交實踐家」！這堂課的重點是：掌握「第6–10週：禮貌小劇場：友善社交實踐家」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「第6–10週：禮貌小劇場：友善社交實踐家」常見的錯誤觀念並說明原因。",
+          "narrationText": "這單元我們學字母 D、E、F，並在禮貌小劇場裡練習說 Please、Thank you! 和 I'm sorry.。",
           "cognitiveChunks": [
-            "掌握「第6–10週：禮貌小劇場：友善社交實踐家」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「第6–10週：禮貌小劇場：友善社交實踐家」的觀念用在生活情境與題目判斷上"
+            "字母順序：D、E、F",
+            "請別人幫忙說 Please",
+            "謝謝說 Thank you!，道歉說 I'm sorry."
           ],
-          "analogyAnchor": "把「第6–10週：禮貌小劇場：友善社交實踐家」想成一張尋寶圖：先看懂「掌握「第6–10週：禮貌小劇場：友善社交」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "小寫 b 和 d 就像照鏡子的雙胞胎，b 的肚子在右邊，d 的肚子在左邊。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "第6–10週：禮貌小劇場：友善社交實踐家",
+              "leftTitle": "字母 D E F",
               "leftPoints": [
-                "掌握「第6–10週：禮貌小劇場：友善社交實踐家」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "D 配 d（肚子在左邊）",
+                "E 配 e、F 配 f"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "禮貌三寶",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "Please（請）",
+                "Thank you!（謝謝）／ I'm sorry.（對不起）"
               ]
             },
             "spatialLabels": [
@@ -185,78 +162,56 @@
         {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "第6–10週：禮貌小劇場：友善社交實踐家：實戰例題拆解",
-          "narrationText": "我們直接用一題「第6–10週：禮貌小劇場：友善社交實踐家」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "分辨不同情境的禮貌英文",
+          "narrationText": "收到同學幫忙要說謝謝，不小心撞到人要說對不起，請別人幫忙時加上 Please。",
           "cognitiveChunks": [
-            "步驟 1：找出「第6–10週：禮貌小劇場：友善社交實踐家」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "道謝：Thank you!",
+            "回答不客氣：You're welcome."
           ],
           "workedExampleData": {
-            "problemStatement": "在「禮貌小劇場」學字母 D、E、F 時，大寫字母「D」的小寫寫作什麼？",
+            "problemStatement": "同學借你橡皮擦，你要說什麼？同學回答「不客氣」又怎麼說？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：仔細看清楚方向喔，「d」的圓肚子在左邊，直線在右邊！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「d」。大寫「D」配對的小寫是「d」，和 b 的方向相反，圓肚子在左邊。"
+              "第 1 步：收到同學幫忙，有禮貌地說「Thank you!」（謝謝你！）",
+              "第 2 步：聽到別人道謝時，微笑回答「You're welcome.」（不客氣）",
+              "第 3 步：如果是不小心撞到同學，則要改說「I'm sorry.」（對不起）"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「第6–10週：禮貌小劇場：友善社交實踐家」這題為什麼選「d」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：把「Thank you!」和「I'm sorry.」搞混，借到東西卻說對不起。",
+            "selfExplanationPrompt": "想一想：大寫字母 D 的小寫 d，圓肚子在哪一邊呢？",
             "keepStepCardVisible": true
           },
-          "factGroundingSourceId": "115-s1/g1/english#u2",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：仔細看清楚方向喔，「d」的圓肚子在左邊，直線在右邊！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「d」。大寫「D」配對的小寫是「d」，和 b 的方向相反，圓肚子在左邊。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s1/g1/english#u2"
         },
         {
           "sceneId": "u2-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "小心分清楚 b 和 d",
           "topicSignalTitle": "小寫 b 和 d 長得很像怎麼分？",
-          "narrationText": "延伸思考「小寫 b 和 d 長得很像怎麼分？」：字母學習：認識字母 DEF，完成字母學習單並結合音樂與字母律動進行小組表演。 此外，生活應用：學習在不同情境中表現禮貌的言行，小組合作根據不同情境題上台表演並以英文表達禮貌。",
+          "narrationText": "比出兩隻手的拳頭大拇指朝上：左手像 b，肚子在右邊；右手像 d，肚子在左邊，伸出小手比一比就不會錯！",
           "cognitiveChunks": [
-            "字母學習：認識字母 DEF，完成字母學習單並結合音樂與字母律動進行小組表演。",
-            "生活應用：學習在不同情境中表現禮貌的言行，小組合作根據不同情境題上台表演並以英文表達禮貌。",
-            "關鍵詞彙：D、E、F",
-            "延伸提問：能用自己的話解釋「小寫 b 和 d 長得很像怎麼分？」嗎？"
+            "b 肚子向右、d 肚子向左",
+            "F 的小寫 f 像彎彎小拐杖"
           ],
           "factGroundingSourceId": "115-s1/g1/english#u2"
         },
         {
           "sceneId": "u2-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "第6–10週：禮貌小劇場：友善社交實踐家：進場前暖身確認",
-          "narrationText": "準備好挑戰「第6–10週：禮貌小劇場：友善社交實踐家」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "小手熱身題",
+          "narrationText": "選對有禮貌的英文句子就過關囉！",
           "cognitiveChunks": [
-            "掌握「第6–10週：禮貌小劇場：友善社交實踐家」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "不小心撞到人要說 I'm sorry."
           ],
           "warmupCheck": {
-            "prompt": "在「D, E, F」這三個大寫字母中，排在「D」和「F」中間的是誰？",
+            "prompt": "走路不小心輕輕撞到同學時，要用哪一句英文說「對不起」？",
             "options": [
-              "C",
-              "G",
-              "H",
-              "E"
+              "Thank you!",
+              "I'm sorry.",
+              "Please.",
+              "Hello!"
             ],
-            "answerIndex": 3,
-            "feedbackCorrect": "太棒了！你已經掌握「第6–10週：禮貌小劇場：友善社交實踐家」的重點：照字母順序數下去：A, B, C, D, E, F，排在 D 和 F 中間的是 E。",
-            "feedbackRetry": "沒關係再試一次！小提示：唸唸看 D, ___, F，中間空著的那個字母有三條橫線喔！"
+            "answerIndex": 1,
+            "feedbackCorrect": "好棒！不小心撞到別人時說「I'm sorry.」很有禮貌喔！",
+            "feedbackRetry": "想一想，哪一句裡面有 sorry 這個道歉的字呢？"
           },
           "factGroundingSourceId": "115-s1/g1/english#u2"
         }
@@ -274,17 +229,17 @@
           "sceneId": "u3-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "認識字母 G、H、I 與安全標誌",
-          "narrationText": "歡迎來到「第11–15週：安全標誌設計師（安全教育含交通安全）」！這堂課的重點是：掌握「第11–15週：安全標誌設計師（安全教育含交通安全）」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「第11–15週：安全標誌設計師（安全教育含交通安全）」常見的錯誤觀念並說明原因。",
+          "narrationText": "這單元我們認識字母 G、H、I，並學到交通與遊戲安全標誌上的重要單字 STOP（停）和 Go（走）。",
           "cognitiveChunks": [
-            "掌握「第11–15週：安全標誌設計師（安全教育含交通安全）」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「第11–15週：安全標誌設計師（安全教育含交通安全）」的觀念用在生活情境與題目判斷上"
+            "字母順序：G、H、I",
+            "STOP ＝ 停下來",
+            "Go ＝ 走、前進"
           ],
-          "analogyAnchor": "把「第11–15週：安全標誌設計師（安全教育含交通安全）」想成一張尋寶圖：先看懂「掌握「第11–15週：安全標誌設計師（安」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "紅燈亮了像大大的 STOP 提醒我們停下腳步；綠燈亮了看清楚左右沒車，才能 Go 安全通過。",
           "visualSpec": {
             "templateId": "flow_cause",
             "params": {
-              "steps": [
+              "nodes": [
                 "看到紅燈 / STOP",
                 "停下來看左右來車",
                 "綠燈 Go 安全通過"
@@ -308,78 +263,55 @@
         {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "第11–15週：安全標誌設計師（安全教育含交通安全）：實戰例題拆解",
-          "narrationText": "我們直接用一題「第11–15週：安全標誌設計師（安全教育含交通安全）」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "設計看得懂的安全標誌",
+          "narrationText": "設計交通安全或遊戲安全標誌時，要用醒目的顏色和清楚的英文字，讓大家一眼就看懂。",
           "cognitiveChunks": [
-            "步驟 1：找出「第11–15週：安全標誌設計師（安全教育含交通安全）」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "G/g、H/h、I/i 大小寫配對",
+            "紅色配 STOP 提醒停下來"
           ],
           "workedExampleData": {
-            "problemStatement": "在「安全標誌設計師」單元繼續學字母！接在「F」後面的三個大寫字母是哪一組？",
+            "problemStatement": "過馬路看到路牌上寫著「STOP」，是什麼意思？要怎麼做？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：從 A 唱到 F 以後，接下來三個字母是什麼呢？，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「G, H, I」。字母順序是 A, B, C, D, E, F, G, H, I，所以接在 F 後面的是 G, H, I。"
+              "第 1 步：認出英文單字「STOP」是「停下來」的意思",
+              "第 2 步：馬上停下腳步，站在安全的地方",
+              "第 3 步：左右看看有沒有來車，確認安全再行動"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「第11–15週：安全標誌設計師（安全教育含交通安全）」這題為什麼選「G, H, I」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：把「STOP」看成「Go」，看到標誌還繼續往前衝。",
+            "selfExplanationPrompt": "想一想：小寫字母 i 頭上有一顆小圓點，它的大寫字母是誰？",
             "keepStepCardVisible": true
           },
-          "factGroundingSourceId": "115-s1/g1/english#u3",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：從 A 唱到 F 以後，接下來三個字母是什麼呢？，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「G, H, I」。字母順序是 A, B, C, D, E, F, G, H, I，所以接在 F 後面的是 G, H, I。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s1/g1/english#u3"
         },
         {
           "sceneId": "u3-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "G、H、I 小寫長什麼樣子？",
           "topicSignalTitle": "記住 g、h、i 的小特徵",
-          "narrationText": "延伸思考「記住 g、h、i 的小特徵」：字母學習：認識字母 GHI，完成字母學習單並進行小組身體律動表演。 此外，安全教育：認識遊戲或交通安全相關規則，針對遊戲或交通安全進行圖文標誌創作並上台分享設計理念。",
+          "narrationText": "g 的底下有彎彎小尾巴，h 的左邊有一條高高像椅背的線，i 的頭頂戴著一顆小圓點。",
           "cognitiveChunks": [
-            "字母學習：認識字母 GHI，完成字母學習單並進行小組身體律動表演。",
-            "安全教育：認識遊戲或交通安全相關規則，針對遊戲或交通安全進行圖文標誌創作並上台分享設計理念。",
-            "關鍵詞彙：G、H、I",
-            "延伸提問：能用自己的話解釋「記住 g、h、i 的小特徵」嗎？"
+            "g 有小尾巴、h 有高椅背",
+            "i 頭頂有小圓點"
           ],
           "factGroundingSourceId": "115-s1/g1/english#u3"
         },
         {
           "sceneId": "u3-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "第11–15週：安全標誌設計師（安全教育含交通安全）：進場前暖身確認",
-          "narrationText": "準備好挑戰「第11–15週：安全標誌設計師（安全教育含交通安全）」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "小手熱身題",
+          "narrationText": "來認認看這組字母順序！",
           "cognitiveChunks": [
-            "掌握「第11–15週：安全標誌設計師（安全教育含交通安全）」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "A 到 I 的字母順序"
           ],
           "warmupCheck": {
-            "prompt": "大寫字母「H」的小寫長得像一張有高高椅背的小椅子，它是哪一個？",
+            "prompt": "接在「D, E, F」後面的三個大寫字母是哪一組？",
             "options": [
-              "h",
-              "n",
-              "m",
-              "r"
+              "A, B, C",
+              "G, H, I",
+              "J, K, L"
             ],
-            "answerIndex": 0,
-            "feedbackCorrect": "太棒了！你已經掌握「第11–15週：安全標誌設計師（安全教育含交通安全）」的重點：大寫「H」配對的小寫是「h」，左邊有一條長長的直線像椅背。",
-            "feedbackRetry": "沒關係再試一次！小提示：「h」和「n」長得很像，但是「h」左邊的線特別高喔！"
+            "answerIndex": 1,
+            "feedbackCorrect": "答對了！D, E, F 後面就是 G, H, I！",
+            "feedbackRetry": "從 A 開始唱一遍到 F，接下來三個字母是誰呢？"
           },
           "factGroundingSourceId": "115-s1/g1/english#u3"
         }
@@ -397,25 +329,25 @@
           "sceneId": "u4-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "認識字母 J、K、L、M 與收納單字",
-          "narrationText": "歡迎來到「第16–21週：探索大冒險：收納小管家（戶外教育）」！這堂課的重點是：掌握「第16–21週：探索大冒險：收納小管家（戶外教育）」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「第16–21週：探索大冒險：收納小管家（戶外教育）」常見的錯誤觀念並說明原因。",
+          "narrationText": "這單元認識字母 J、K、L、M，學說教室裡的書本 book、書包 bag、鉛筆 pencil，並共讀《Alphabet City》複習 A 到 M。",
           "cognitiveChunks": [
-            "掌握「第16–21週：探索大冒險：收納小管家（戶外教育）」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「第16–21週：探索大冒險：收納小管家（戶外教育）」的觀念用在生活情境與題目判斷上"
+            "字母順序：J、K、L、M",
+            "book（書本）、bag（書包）、pencil（鉛筆）",
+            "複習這學期學過的 A 到 M"
           ],
-          "analogyAnchor": "把「第16–21週：探索大冒險：收納小管家（戶外教育）」想成一張尋寶圖：先看懂「掌握「第16–21週：探索大冒險：收納小」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "當個小小收納管家，把 book 收進 bag，pencil 放回鉛筆盒，教室桌面就乾淨整齊。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "第16–21週：探索大冒險：收納小管家（戶外教育）",
+              "leftTitle": "字母 J K L M",
               "leftPoints": [
-                "掌握「第16–21週：探索大冒險：收納小管家（戶外教育）」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "J/j（小雨傘鉤子）、K/k",
+                "L/l、M/m（兩個小拱門）"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "教室收納單字",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "book（書本）、bag（書包）",
+                "pencil（鉛筆）"
               ]
             },
             "spatialLabels": [
@@ -436,78 +368,56 @@
         {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "第16–21週：探索大冒險：收納小管家（戶外教育）：實戰例題拆解",
-          "narrationText": "我們直接用一題「第16–21週：探索大冒險：收納小管家（戶外教育）」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "整理教室物品與複習 A 到 M",
+          "narrationText": "整理書包時可以一邊說出物品的英文單字，複習《Alphabet City》時則把 A 到 M 依序唸一遍。",
           "cognitiveChunks": [
-            "步驟 1：找出「第16–21週：探索大冒險：收納小管家（戶外教育）」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "J, K, L, M 排在 I 後面",
+            "book 是書本、bag 是書包"
           ],
           "workedExampleData": {
-            "problemStatement": "在「探索大冒險」裡認識了「J, K, L, M」。排在「K」後面、「M」前面的字母是哪一個？",
+            "problemStatement": "這學期我們一共學了哪些英文字母？「Z」有在裡面嗎？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：念一念 J, K, ___, M，中間空著的那一個大寫像一個直角喔！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「L」。這四個字母的順序是 J, K, L, M，所以排在 K 後面、M 前面的是 L。"
+              "第 1 步：第一單元學 A–C，第二單元學 D–F",
+              "第 2 步：第三單元學 G–I，第四單元學 J–M",
+              "第 3 步：這學期學到 M 為止，「Z」在 26 個字母最後面，還沒學到"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「第16–21週：探索大冒險：收納小管家（戶外教育）」這題為什麼選「L」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：以為這學期已經把 A 到 Z 全部 26 個字母都學完了。",
+            "selfExplanationPrompt": "想一想：小寫字母 m 有幾個彎彎的小拱門呢？",
             "keepStepCardVisible": true
           },
-          "factGroundingSourceId": "115-s1/g1/english#u4",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：念一念 J, K, ___, M，中間空著的那一個大寫像一個直角喔！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「L」。這四個字母的順序是 J, K, L, M，所以排在 K 後面、M 前面的是 L。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s1/g1/english#u4"
         },
         {
           "sceneId": "u4-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "m 和 n 怎麼分？",
           "topicSignalTitle": "小寫 m 和 n 差在哪裡？",
-          "narrationText": "延伸思考「小寫 m 和 n 差在哪裡？」：字母學習與戶外尋寶：認識字母 JKLM，利用學校操場或戶外花園設置字母尋寶路線並進行律動表演。 此外，收納與單字：辨識教室中的個人物品並依清單分類收納，能說出簡單的物品類英文單字。",
+          "narrationText": "m 有「兩個」小拱門，n 只有「一個」小拱門；M/m 是這個單元最後一個字母好朋友喔！",
           "cognitiveChunks": [
-            "字母學習與戶外尋寶：認識字母 JKLM，利用學校操場或戶外花園設置字母尋寶路線並進行律動表演。",
-            "收納與單字：辨識教室中的個人物品並依清單分類收納，能說出簡單的物品類英文單字。",
-            "繪本共讀：共讀繪本《Alphapbet City》（原檔拼寫，即 Alphabet City），複習學過字母並依圖片一角提示說出該字母。",
-            "延伸提問：能用自己的話解釋「小寫 m 和 n 差在哪裡？」嗎？"
+            "m 有兩個拱門",
+            "j 頭上有小點像雨傘握把"
           ],
           "factGroundingSourceId": "115-s1/g1/english#u4"
         },
         {
           "sceneId": "u4-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "第16–21週：探索大冒險：收納小管家（戶外教育）：進場前暖身確認",
-          "narrationText": "準備好挑戰「第16–21週：探索大冒險：收納小管家（戶外教育）」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "小手熱身題",
+          "narrationText": "答對這題，就可以出發尋寶去！",
           "cognitiveChunks": [
-            "掌握「第16–21週：探索大冒險：收納小管家（戶外教育）」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "book 是書本"
           ],
           "warmupCheck": {
-            "prompt": "在「J, K, L, M」裡，小寫字母「j」像一把下面彎彎的小雨傘、頭上還有小點，它的大寫是誰？",
+            "prompt": "當「收納小管家」要把桌上的「書本」收整齊，「書本」的英文怎麼說？",
             "options": [
-              "I",
-              "L",
-              "J",
-              "K"
+              "book",
+              "bag",
+              "pencil",
+              "stop"
             ],
-            "answerIndex": 2,
-            "feedbackCorrect": "太棒了！你已經掌握「第16–21週：探索大冒險：收納小管家（戶外教育）」的重點：大寫「J」和小寫「j」是一對，只有小寫「j」上面多了一個點。",
-            "feedbackRetry": "沒關係再試一次！小提示：大小寫長得都很像小鉤子喔！"
+            "answerIndex": 0,
+            "feedbackCorrect": "答對了！book 就是書本！",
+            "feedbackRetry": "想一想，開頭是 b、中間有兩個 oo 的那個單字喔！"
           },
           "factGroundingSourceId": "115-s1/g1/english#u4"
         }

@@ -459,7 +459,7 @@ describe('LessonPlayer & WrongBook', () => {
 
     // Asking tutor for help highlights 1 wrong option to eliminate
     fireEvent.click(
-      screen.getByRole('button', { name: /老師，這段我有點不懂/ }),
+      screen.getByRole('button', { name: /這頁有點卡？點這裡請小智老師換個說法/ }),
     );
     expect(screen.getByText('可先排除')).toBeInTheDocument();
 
@@ -1088,5 +1088,113 @@ describe('Engagement, Hanzi & Deep Teaching Features', () => {
     expect(screen.getByRole('img', { name: '時間演進軸' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /時期 1/ }));
     expect(onNodeSpeak).toHaveBeenCalledWith('荷西時期');
+  });
+
+  it('LessonDiagram renders line_chart, lever_balance, circuit_switch, word_parts, decimal number_line, and flow_cause step stripping', () => {
+    const onNodeSpeak = vi.fn();
+
+    const { rerender } = render(
+      <LessonDiagram
+        spec={{
+          templateId: 'line_chart',
+          params: {
+            points: ['6時:20', '12時:30', '18時:24'],
+            unit: '℃',
+            highlightSegment: 0,
+          },
+          spatialLabels: [{ id: 'l1', text: '一日氣溫折線變化', anchorPointId: 'bottom' }],
+        }}
+        onNodeSpeak={onNodeSpeak}
+      />,
+    );
+    expect(screen.getByRole('img', { name: '折線圖變化趨勢' })).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: '6時 到 12時：從 20℃ 變到 30℃，相差 +10℃',
+      }),
+    );
+    expect(onNodeSpeak).toHaveBeenCalledWith(
+      '6時 到 12時：從 20℃ 變到 30℃，相差 +10℃',
+    );
+
+    rerender(
+      <LessonDiagram
+        spec={{
+          templateId: 'lever_balance',
+          params: { loadArm: 2, effortArm: 4 },
+          spatialLabels: [{ id: 'l1', text: '施力臂較長更省力', anchorPointId: 'bottom' }],
+        }}
+        onNodeSpeak={onNodeSpeak}
+      />,
+    );
+    expect(screen.getByRole('img', { name: /槓桿原理圖/ })).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole('button', { name: '支點：槓桿支撐旋轉的中心' }),
+    );
+    expect(onNodeSpeak).toHaveBeenCalledWith(expect.stringContaining('支點'));
+
+    rerender(
+      <LessonDiagram
+        spec={{
+          templateId: 'circuit_switch',
+          params: { closed: 1 },
+          spatialLabels: [{ id: 'l1', text: '閉合開關形成通路', anchorPointId: 'bottom' }],
+        }}
+        onNodeSpeak={onNodeSpeak}
+      />,
+    );
+    expect(
+      screen.getByRole('img', { name: '簡易電路圖：目前為通路，燈泡發亮' }),
+    ).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole('button', { name: '開關：控制電路形成通路或斷路' }),
+    );
+    expect(onNodeSpeak).toHaveBeenCalledWith(
+      expect.stringContaining('開關壓下閉合時'),
+    );
+
+    rerender(
+      <LessonDiagram
+        spec={{
+          templateId: 'word_parts',
+          params: { items: ['清|水部|清水乾淨', '晴|日部|太陽晴天'] },
+          spatialLabels: [{ id: 'l1', text: '形近字部件辨析', anchorPointId: 'bottom' }],
+        }}
+        onNodeSpeak={onNodeSpeak}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /清/ }));
+    expect(onNodeSpeak).toHaveBeenCalledWith('清（水部）：清水乾淨');
+
+    rerender(
+      <LessonDiagram
+        spec={{
+          templateId: 'number_line',
+          params: { markers: ['千分位:0.001', '個位:1', '千位:1000'] },
+          spatialLabels: [{ id: 'l1', text: '十進位位置比較', anchorPointId: 'bottom' }],
+        }}
+        onNodeSpeak={onNodeSpeak}
+      />,
+    );
+    expect(
+      screen.getByRole('img', { name: '十進位階梯數線圖' }),
+    ).toBeInTheDocument();
+
+    rerender(
+      <LessonDiagram
+        spec={{
+          templateId: 'flow_cause',
+          params: { steps: ['第 1 步（先看題）：找出條件', '第 2 步：畫圖計算'] },
+          spatialLabels: [{ id: 'l1', text: '兩步解題法', anchorPointId: 'bottom' }],
+        }}
+        onNodeSpeak={onNodeSpeak}
+      />,
+    );
+    expect(
+      screen.getByRole('img', { name: '解題步驟流程圖' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('找出條件')).toBeInTheDocument();
+    expect(screen.getByText('畫圖計算')).toBeInTheDocument();
+    expect(screen.queryByText(/第 1 步/)).toBeNull();
   });
 });

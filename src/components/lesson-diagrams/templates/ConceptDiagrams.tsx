@@ -3,7 +3,9 @@ import type { SpatialLabel } from '../../../types/lesson';
 import {
   compactDiagramLabel,
   listParam,
+  numParam,
   strParam,
+  stripStepPrefix,
   wrapSvgText,
   type DiagramParams,
   type NodeSelectHandler,
@@ -20,7 +22,9 @@ export function FlowCauseTemplate({
   activeIndex: number | null;
   onSelectNode: NodeSelectHandler;
 }) {
-  const nodes = listParam(params, 'nodes');
+  const nodesParam = listParam(params, 'nodes');
+  const stepsParam = listParam(params, 'steps');
+  const nodes = nodesParam.length > 0 ? nodesParam : stepsParam;
   const displayNodes =
     nodes.length > 0 ? nodes.slice(0, 4) : labels.slice(0, 4).map((l) => l.text);
   const count = Math.max(2, displayNodes.length);
@@ -47,7 +51,8 @@ export function FlowCauseTemplate({
           idx === count - 1
             ? stepColors[3]
             : stepColors[idx % (stepColors.length - 1)];
-        const shortLabel = compactDiagramLabel(fullText, count >= 4 ? 6 : 8);
+        const cleanedText = stripStepPrefix(fullText);
+        const shortLabel = compactDiagramLabel(cleanedText, count >= 4 ? 6 : 8);
         const lines = wrapSvgText(shortLabel, count >= 4 ? 5 : 7);
         const isActive = activeIndex === idx;
 
@@ -540,6 +545,11 @@ export function ConceptMapTemplate({
           </g>
         )}
       </svg>
+      {activeIndex === null && displayBranches.length > 0 && (
+        <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-center text-[11px] font-bold text-slate-600">
+          👆 點上方任一數字節點，即可看完整重點並語音朗讀
+        </div>
+      )}
     </div>
   );
 }
@@ -835,3 +845,447 @@ export function TimelineTemplate({
     </svg>
   );
 }
+
+export function LeverBalanceTemplate({
+  params,
+  labels,
+  activeIndex,
+  onSelectNode,
+}: {
+  params: DiagramParams;
+  labels: SpatialLabel[];
+  activeIndex: number | null;
+  onSelectNode: NodeSelectHandler;
+}) {
+  const loadArm = Math.max(1, Math.min(5, Math.round(numParam(params, 'loadArm', 2))));
+  const effortArm = Math.max(1, Math.min(6, Math.round(numParam(params, 'effortArm', 4))));
+
+  const fulcrumX = 185;
+  const beamY = 82;
+  const unitPx = 28;
+  const loadX = fulcrumX - loadArm * unitPx;
+  const effortX = fulcrumX + effortArm * unitPx;
+  const beamLeft = Math.min(40, loadX - 24);
+  const beamRight = Math.max(360, effortX + 24);
+
+  const isEffortSaving = effortArm > loadArm;
+  const isEqual = effortArm === loadArm;
+  const statusText = isEffortSaving
+    ? `施力臂(${effortArm}) ＞ 抗力臂(${loadArm}) → 省力！`
+    : isEqual
+      ? `施力臂(${effortArm}) ＝ 抗力臂(${loadArm}) → 不省力也不費力`
+      : `施力臂(${effortArm}) ＜ 抗力臂(${loadArm}) → 費力但省時！`;
+  const statusColor = isEffortSaving
+    ? { bg: '#dcfce7', stroke: '#16a34a', text: '#166534' }
+    : isEqual
+      ? { bg: '#e0f2fe', stroke: '#0284c7', text: '#075985' }
+      : { bg: '#ffe4e6', stroke: '#e11d48', text: '#9f1239' };
+
+  return (
+    <svg
+      viewBox="0 0 430 184"
+      className="h-auto w-full max-w-xl"
+      role="img"
+      aria-label={`槓桿原理圖：${statusText}`}
+    >
+      {/* 狀態結論橫幅 */}
+      <rect
+        x="45"
+        y="6"
+        width="340"
+        height="26"
+        rx="13"
+        fill={statusColor.bg}
+        stroke={statusColor.stroke}
+        strokeWidth="1.8"
+      />
+      <text
+        x="215"
+        y="23"
+        textAnchor="middle"
+        style={{ fill: statusColor.text }}
+        className="text-[11px] font-black"
+      >
+        {statusText}
+      </text>
+
+      {/* 槓桿橫木 */}
+      <line
+        x1={beamLeft}
+        y1={beamY}
+        x2={beamRight}
+        y2={beamY}
+        stroke="#334155"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+
+      {/* 抗力臂與施力臂標示線 */}
+      <line x1={loadX} y1="98" x2={fulcrumX} y2="98" stroke="#d97706" strokeWidth="2.2" />
+      <text
+        x={(loadX + fulcrumX) / 2}
+        y="112"
+        textAnchor="middle"
+        className="fill-amber-800 text-[10px] font-black"
+      >
+        抗力臂 {loadArm}
+      </text>
+
+      <line x1={fulcrumX} y1="98" x2={effortX} y2="98" stroke="#0284c7" strokeWidth="2.2" />
+      <text
+        x={(fulcrumX + effortX) / 2}
+        y="112"
+        textAnchor="middle"
+        className="fill-sky-800 text-[10px] font-black"
+      >
+        施力臂 {effortArm}
+      </text>
+
+      {/* 抗力點（重物） */}
+      <g
+        role="button"
+        tabIndex={0}
+        style={{ cursor: 'pointer' }}
+        aria-label="抗力點：物體重量所在的位置"
+        onClick={() =>
+          onSelectNode(0, '抗力點', '抗力點是重物所在的位置，離支點越近越好拿起來！')
+        }
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelectNode(0, '抗力點', '抗力點是重物所在的位置，離支點越近越好拿起來！');
+          }
+        }}
+      >
+        <rect
+          x={loadX - 18}
+          y={beamY - 36}
+          width="36"
+          height="30"
+          rx="6"
+          fill="#fef3c7"
+          stroke={activeIndex === 0 ? '#0f172a' : '#d97706'}
+          strokeWidth={activeIndex === 0 ? '3' : '2'}
+        />
+        <text x={loadX} y={beamY - 17} textAnchor="middle" className="fill-amber-950 text-[10px] font-black">
+          重物
+        </text>
+      </g>
+
+      {/* 支點（三角形） */}
+      <g
+        role="button"
+        tabIndex={0}
+        style={{ cursor: 'pointer' }}
+        aria-label="支點：槓桿支撐旋轉的中心"
+        onClick={() =>
+          onSelectNode(1, '支點', '支點是槓桿支撐並轉動的中心點，像蹺蹺板中間的軸！')
+        }
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelectNode(1, '支點', '支點是槓桿支撐並轉動的中心點，像蹺蹺板中間的軸！');
+          }
+        }}
+      >
+        <polygon
+          points={`${fulcrumX},${beamY + 3} ${fulcrumX - 16},${beamY + 42} ${fulcrumX + 16},${beamY + 42}`}
+          fill="#ede9fe"
+          stroke={activeIndex === 1 ? '#0f172a' : '#7c3aed'}
+          strokeWidth={activeIndex === 1 ? '3' : '2.2'}
+        />
+        <text x={fulcrumX} y={beamY + 56} textAnchor="middle" className="fill-violet-900 text-[10px] font-black">
+          支點
+        </text>
+      </g>
+
+      {/* 施力點（往下推箭頭） */}
+      <g
+        role="button"
+        tabIndex={0}
+        style={{ cursor: 'pointer' }}
+        aria-label="施力點：我們手出力的位置"
+        onClick={() =>
+          onSelectNode(2, '施力點', '施力點是我們出力的位置；離支點越遠（施力臂越長）就越省力！')
+        }
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelectNode(2, '施力點', '施力點是我們出力的位置；離支點越遠（施力臂越長）就越省力！');
+          }
+        }}
+      >
+        <line
+          x1={effortX}
+          y1={beamY - 38}
+          x2={effortX}
+          y2={beamY - 8}
+          stroke={activeIndex === 2 ? '#0f172a' : '#0284c7'}
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+        <path
+          d={`M ${effortX - 7} ${beamY - 16} L ${effortX} ${beamY - 6} L ${effortX + 7} ${beamY - 16}`}
+          fill="none"
+          stroke={activeIndex === 2 ? '#0f172a' : '#0284c7'}
+          strokeWidth="3.2"
+          strokeLinecap="round"
+        />
+        <text x={effortX} y={beamY - 43} textAnchor="middle" className="fill-sky-900 text-[10px] font-black">
+          施力點
+        </text>
+      </g>
+
+      <text x="215" y="172" textAnchor="middle" className="fill-slate-600 text-[11px] font-black">
+        {labels[0]?.text ?? '調長施力臂看看省力變化（點三點看說明）'}
+      </text>
+    </svg>
+  );
+}
+
+export function CircuitSwitchTemplate({
+  params,
+  labels,
+  activeIndex,
+  onSelectNode,
+}: {
+  params: DiagramParams;
+  labels: SpatialLabel[];
+  activeIndex: number | null;
+  onSelectNode: NodeSelectHandler;
+}) {
+  const closed = Math.round(numParam(params, 'closed', 1)) === 1;
+
+  return (
+    <svg
+      viewBox="0 0 420 176"
+      className="h-auto w-full max-w-lg"
+      role="img"
+      aria-label={`簡易電路圖：目前為${closed ? '通路，燈泡發亮' : '斷路，燈泡熄滅'}`}
+    >
+      {/* 狀態橫幅 */}
+      <rect
+        x="75"
+        y="6"
+        width="270"
+        height="24"
+        rx="12"
+        fill={closed ? '#fef9c3' : '#f1f5f9'}
+        stroke={closed ? '#eab308' : '#94a3b8'}
+        strokeWidth="1.8"
+      />
+      <text
+        x="210"
+        y="22"
+        textAnchor="middle"
+        className={`text-[11px] font-black ${closed ? 'fill-amber-900' : 'fill-slate-600'}`}
+      >
+        {closed ? '⚡ 通路（封閉迴路）：電流流通，燈泡亮！' : '⭕ 斷路（迴路未接通）：電流中斷，燈泡滅'}
+      </text>
+
+      {/* 導線外框 */}
+      <path
+        d="M 90 64 L 90 134 L 330 134 L 330 64 L 245 64"
+        fill="none"
+        stroke={closed ? '#0284c7' : '#94a3b8'}
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
+      <line
+        x1="90"
+        y1="64"
+        x2="165"
+        y2="64"
+        stroke={closed ? '#0284c7' : '#94a3b8'}
+        strokeWidth="3.5"
+      />
+
+      {/* 開關 */}
+      <g
+        role="button"
+        tabIndex={0}
+        style={{ cursor: 'pointer' }}
+        aria-label="開關：控制電路形成通路或斷路"
+        onClick={() =>
+          onSelectNode(
+            0,
+            '開關',
+            closed
+              ? '開關壓下閉合時，電線接成完整圓圈（通路），燈泡就會亮！'
+              : '開關打開斷開時，電線沒有接通（斷路），電流過不去，燈泡就不會亮。',
+          )
+        }
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelectNode(
+              0,
+              '開關',
+              closed
+                ? '開關壓下閉合時，電線接成完整圓圈（通路），燈泡就會亮！'
+                : '開關打開斷開時，電線沒有接通（斷路），電流過不去，燈泡就不會亮。',
+            );
+          }
+        }}
+      >
+        <circle cx="165" cy="64" r="5" fill="#0f172a" />
+        <circle cx="245" cy="64" r="5" fill="#0f172a" />
+        <line
+          x1="165"
+          y1="64"
+          x2={closed ? 245 : 235}
+          y2={closed ? 64 : 40}
+          stroke={activeIndex === 0 ? '#e11d48' : '#0f172a'}
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+        <text x="205" y="54" textAnchor="middle" className="fill-slate-700 text-[10px] font-black">
+          開關({closed ? '閉合' : '打開'})
+        </text>
+      </g>
+
+      {/* 電池 */}
+      <g
+        role="button"
+        tabIndex={0}
+        style={{ cursor: 'pointer' }}
+        aria-label="電池：提供電力，必須連接正極與負極"
+        onClick={() =>
+          onSelectNode(1, '電池', '電池有正極（＋）和負極（－），導線必須同時接好兩極才能形成迴路。')
+        }
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelectNode(1, '電池', '電池有正極（＋）和負極（－），導線必須同時接好兩極才能形成迴路。');
+          }
+        }}
+      >
+        <rect
+          x="56"
+          y="78"
+          width="68"
+          height="36"
+          rx="8"
+          fill="#e0f2fe"
+          stroke={activeIndex === 1 ? '#0f172a' : '#0284c7'}
+          strokeWidth="2.2"
+        />
+        <text x="90" y="100" textAnchor="middle" className="fill-sky-950 text-[11px] font-black">
+          ＋ 電池 －
+        </text>
+      </g>
+
+      {/* 燈泡 */}
+      <g
+        role="button"
+        tabIndex={0}
+        style={{ cursor: 'pointer' }}
+        aria-label="燈泡：電流通過燈絲才會發光"
+        onClick={() =>
+          onSelectNode(2, '燈泡', '燈泡下方有兩個接點，必須接進封閉迴路裡讓電流流過才會發亮！')
+        }
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelectNode(2, '燈泡', '燈泡下方有兩個接點，必須接進封閉迴路裡讓電流流過才會發亮！');
+          }
+        }}
+      >
+        {closed && (
+          <circle cx="330" cy="96" r="28" fill="#fef08a" opacity="0.55" />
+        )}
+        <circle
+          cx="330"
+          cy="96"
+          r="20"
+          fill={closed ? '#fde047' : '#f8fafc'}
+          stroke={activeIndex === 2 ? '#0f172a' : closed ? '#ca8a04' : '#64748b'}
+          strokeWidth="2.5"
+        />
+        <text x="330" y="100" textAnchor="middle" className="fill-slate-900 text-[11px] font-black">
+          {closed ? '💡亮' : '燈泡'}
+        </text>
+      </g>
+
+      <text x="210" y="164" textAnchor="middle" className="fill-slate-600 text-[11px] font-black">
+        {labels[0]?.text ?? '點下方切換「開關狀態」看通路與斷路差異'}
+      </text>
+    </svg>
+  );
+}
+
+export function WordPartsTemplate({
+  params,
+  labels,
+  activeIndex,
+  onSelectNode,
+}: {
+  params: DiagramParams;
+  labels: SpatialLabel[];
+  activeIndex: number | null;
+  onSelectNode: NodeSelectHandler;
+}) {
+  const rawItems = listParam(params, 'items');
+  const parsedItems = rawItems
+    .map((entry) => {
+      const [word, part, tip] = entry.split('|');
+      if (!word) return null;
+      return {
+        word: word.trim(),
+        part: (part || '部首／讀音').trim(),
+        tip: (tip || word).trim(),
+      };
+    })
+    .filter((item): item is { word: string; part: string; tip: string } => item !== null)
+    .slice(0, 3);
+
+  const items =
+    parsedItems.length >= 2
+      ? parsedItems
+      : [
+          { word: '字組 A', part: '關鍵部件', tip: '觀察部首或讀音差異' },
+          { word: '字組 B', part: '對照部件', tip: '放進語詞與句子裡比較' },
+        ];
+
+  const palettes = [
+    { bg: 'bg-sky-50 border-sky-200', badge: 'bg-sky-600', active: 'ring-2 ring-sky-500 border-sky-500' },
+    { bg: 'bg-amber-50 border-amber-200', badge: 'bg-amber-600', active: 'ring-2 ring-amber-500 border-amber-500' },
+    { bg: 'bg-emerald-50 border-emerald-200', badge: 'bg-emerald-600', active: 'ring-2 ring-emerald-500 border-emerald-500' },
+  ];
+
+  return (
+    <div className="w-full space-y-2">
+      <div className={`grid gap-3 ${items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+        {items.map((item, idx) => {
+          const pal = palettes[idx % palettes.length];
+          const isActive = activeIndex === idx;
+          const detail = `${item.word}（${item.part}）：${item.tip}`;
+          return (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => onSelectNode(idx, `${item.word}｜${item.part}`, detail)}
+              className={`flex flex-col items-center gap-1.5 rounded-2xl border-2 p-3 text-center transition ${pal.bg} ${
+                isActive ? pal.active : 'hover:opacity-90'
+              }`}
+            >
+              <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-black text-white ${pal.badge}`}>
+                {item.part}
+              </span>
+              <span className="text-2xl font-black tracking-wide text-slate-900">
+                {item.word}
+              </span>
+              <span className="text-xs font-bold text-slate-700">{item.tip}</span>
+            </button>
+          );
+        })}
+      </div>
+      {labels[0] && (
+        <div className="text-center text-[11px] font-black text-slate-500">
+          {labels[0].text}
+        </div>
+      )}
+    </div>
+  );
+}
+

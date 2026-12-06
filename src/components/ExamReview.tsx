@@ -419,9 +419,15 @@ export function ExamReview({
 
       if (lesson) {
         for (const scene of lesson.scenes) {
-          for (const chunk of scene.cognitiveChunks ?? []) {
-            const trimmed = chunk.trim();
-            if (trimmed) keyPointsSet.add(trimmed);
+          if (
+            scene.componentType === 'ANCHOR_SCENE' ||
+            scene.componentType === 'TOPIC_SIGNAL_BOX' ||
+            scene.componentType === 'SPATIAL_3D_SCENE'
+          ) {
+            for (const chunk of scene.cognitiveChunks ?? []) {
+              const trimmed = chunk.trim();
+              if (trimmed) keyPointsSet.add(trimmed);
+            }
           }
           if (scene.analogyAnchor?.trim()) {
             analogiesSet.add(scene.analogyAnchor.trim());
@@ -432,6 +438,14 @@ export function ExamReview({
               commonErrorsSet.add(
                 scene.workedExampleData.commonErrorContrast.trim(),
               );
+            }
+          }
+        }
+        if (keyPointsSet.size === 0) {
+          for (const scene of lesson.scenes) {
+            for (const chunk of scene.cognitiveChunks ?? []) {
+              const trimmed = chunk.trim();
+              if (trimmed) keyPointsSet.add(trimmed);
             }
           }
         }

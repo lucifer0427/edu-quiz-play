@@ -18,25 +18,25 @@
           "sceneId": "u0-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "認識 26 個英文字母大小寫",
-          "narrationText": "歡迎來到「Get Ready」！這堂課的重點是：掌握「Get Ready」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Get Ready」常見的錯誤觀念並說明原因。",
+          "narrationText": "英語世界由 26 個字母組成，每個字母都有大寫和小寫兩種字形，認清順序與字形方向是閱讀的第一步。",
           "cognitiveChunks": [
-            "掌握「Get Ready」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Get Ready」的觀念用在生活情境與題目判斷上"
+            "26 個字母從 A 到 Z 有固定順序",
+            "每個字母都有大寫與小寫配對",
+            "分清楚 b/d、p/q 的方向"
           ],
-          "analogyAnchor": "把「Get Ready」想成一張尋寶圖：先看懂「掌握「Get Ready」的核心知識與生」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "就像每個名字都有正裝和大寫頭銜，字母也有大寫（領頭用）和小寫（平時寫詞用）。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Get Ready",
+              "leftTitle": "形狀相同（大小不同）",
               "leftPoints": [
-                "掌握「Get Ready」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "C / c、O / o、S / s",
+                "只差在格線高低與大小"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "容易混淆的方向雙胞胎",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "b 肚子向右、d 肚子向左",
+                "p 圓圈向右、q 圓圈向左"
               ]
             },
             "spatialLabels": [
@@ -57,76 +57,56 @@
         {
           "sceneId": "u0-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Get Ready：實戰例題拆解",
-          "narrationText": "我們直接用一題「Get Ready」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "分辨大小寫配對與字母順序",
+          "narrationText": "檢查字母配對時，先在心裡唱字母歌確認位置，再用「左右方向」檢查容易搞混的 b、d、p、q。",
           "cognitiveChunks": [
-            "步驟 1：找出「Get Ready」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "利用字母歌確認前後順序",
+            "檢查大小寫是否為同一字母"
           ],
           "workedExampleData": {
-            "problemStatement": "在「Get Ready」暖身單元練習認讀 26 個英文字母時，下列哪一組「大寫與小寫」的配對完全正確？",
+            "problemStatement": "如何判斷「b - d」與「G - g」哪一組才是正確的大小寫配對？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：仔細看清楚方向與上下！別被長得像雙胞胎的 b、d、p、q 騙倒了喔！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「G - g」。大寫 G 配對小寫 g 是正確的！b 和 d 方向相反、p 和 q 方向相反、M 和 W 則是上下顛倒的兩個不同字母。"
+              "第 1 步：確認 b 和 d 都是小寫字母，B 的小寫才是 b、D 的小寫才是 d",
+              "第 2 步：檢查 G 的小寫是 g，大小寫正確配對",
+              "第 3 步：因此只有 G - g 是正確的大小寫配對"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Get Ready」這題為什麼選「G - g」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：看到 b 和 d 長得左右對稱，就誤以為兩者是大小寫關係。",
+            "selfExplanationPrompt": "想一想：老師上課說「Get ready!」時，是在請大家做什麼？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s1/g3/english#u0",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：仔細看清楚方向與上下！別被長得像雙胞胎的 b、d、p、q 騙倒了喔！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「G - g」。大寫 G 配對小寫 g 是正確的！b 和 d 方向相反、p 和 q 方向相反、M 和 W 則是上下顛倒的兩個不同字母。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s1/g3/english#u0"
         },
         {
           "sceneId": "u0-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "開學第一句課室英語：Get ready!",
           "topicSignalTitle": "聽到老師說「Get ready!」是什麼意思？",
-          "narrationText": "延伸思考「聽到老師說「Get ready!」是什麼意思？」：第1週部定英語（1節/週）起始暖身單元，融入閱讀素養教育；三上整體目標含能聽辨、認讀 26 個大小寫字母（p.91）。",
+          "narrationText": "「Get ready!」就是「準備好了！」或「做好準備！」，常在課堂活動或遊戲開始前使用。",
           "cognitiveChunks": [
-            "第1週部定英語（1節/週）起始暖身單元，融入閱讀素養教育；三上整體目標含能聽辨、認讀 26 個大小寫字母（p.91）。",
-            "延伸提問：能用自己的話解釋「聽到老師說「Get ready!」是什麼意思？」嗎？"
+            "Get ready!＝做好準備！",
+            "apple, ant 字首都是 a"
           ],
           "factGroundingSourceId": "115-s1/g3/english#u0"
         },
         {
           "sceneId": "u0-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Get Ready：進場前暖身確認",
-          "narrationText": "準備好挑戰「Get Ready」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "先檢查一題字母大小寫配對，再進場挑戰關卡！",
           "cognitiveChunks": [
-            "掌握「Get Ready」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "認清每個字母的大小寫"
           ],
           "warmupCheck": {
-            "prompt": "按照 26 個英文字母從 A 到 Z 的排列順序，接在「L, M, N」後面的三個大寫字母依序是哪一組？",
+            "prompt": "下面哪一組英文字母的大小寫配對「完全正確」？",
             "options": [
-              "P, Q, R",
-              "O, P, Q",
-              "K, O, P",
-              "Q, R, S"
+              "B - d",
+              "G - g",
+              "P - q",
+              "M - w"
             ],
             "answerIndex": 1,
-            "feedbackCorrect": "太棒了！你已經掌握「Get Ready」的重點：26 個字母中段順序為「... K, L, M, N, O, P, Q, R ...」，所以緊接在 N 後面的是 O, P, Q。",
-            "feedbackRetry": "沒關係再試一次！小提示：在心裡唱一段英語字母歌：A B C D E F G, H I J K L M N ..."
+            "feedbackCorrect": "答對了！G 的小寫就是 g。",
+            "feedbackRetry": "注意 b/d 和 p/q 是不同的字母喔，M 的小寫則是 m 不是 w。"
           },
           "factGroundingSourceId": "115-s1/g3/english#u0"
         }
@@ -144,17 +124,17 @@
           "sceneId": "u1-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "生日祝福與年齡問答",
-          "narrationText": "歡迎來到「Unit 1 The Birthday Party」！這堂課的重點是：掌握「Unit 1 The Birthday Party」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Unit 1 The Birthday Party」常見的錯誤觀念並說明原因。",
+          "narrationText": "參加生日派對時，我們會說 Happy birthday!，也能用 How old are you? 和 I am ... years old. 問答年齡。",
           "cognitiveChunks": [
-            "掌握「Unit 1 The Birthday Party」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Unit 1 The Birthday Party」的觀念用在生活情境與題目判斷上"
+            "Happy birthday!＝生日快樂！",
+            "問年齡：How old are you?",
+            "答年齡：I am + 數字 + years old."
           ],
-          "analogyAnchor": "把「Unit 1 The Birthday Party」想成一張尋寶圖：先看懂「掌握「Unit 1 The Birthd」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "就像點亮蛋糕上的蠟燭數一數有幾根，用英文數字 1 到 10 說出自己的歲數。",
           "visualSpec": {
             "templateId": "flow_cause",
             "params": {
-              "steps": [
+              "nodes": [
                 "祝賀 Happy birthday!",
                 "送禮 This is for you.",
                 "道謝 Thank you!"
@@ -178,77 +158,56 @@
         {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Unit 1 The Birthday Party：實戰例題拆解",
-          "narrationText": "我們直接用一題「Unit 1 The Birthday Party」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "看懂年齡問句與數字 1–10",
+          "narrationText": "聽到「How old are you?」時，關鍵字是「old（幾歲）」，回答時記得說「I am + 數字 + years old.」。",
           "cognitiveChunks": [
-            "步驟 1：找出「Unit 1 The Birthday Party」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "five(5), six(6), seven(7)",
+            "eight(8), nine(9), ten(10)"
           ],
           "workedExampleData": {
-            "problemStatement": "單元標題「The Birthday Party」是「生日派對」。參加好朋友的生日派對時，最常用哪一句英文獻上生日祝福？",
+            "problemStatement": "同學問你「How old are you?」，你今年 8 歲該怎麼用英文回答？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：點喇叭聽聽看，哪一句裡面有單元標題出現的 birthday？，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「Happy birthday!」。「Happy birthday!」就是「生日快樂！」的意思，是生日派對上必備的祝福語。"
+              "第 1 步：聽懂問句裡有「How old」，知道是在問年齡",
+              "第 2 步：找出數字 8 的英文單字「eight」",
+              "第 3 步：套入句型回答「I am eight years old.」"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Unit 1 The Birthday Party」這題為什麼選「Happy birthday!」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：把「How old are you?」和「How are you?」混淆，誤答成 I am fine, thank you.。",
+            "selfExplanationPrompt": "想一想：把禮物交給朋友時，要說哪一句英文才親切又有禮貌？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s1/g3/english#u1",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：點喇叭聽聽看，哪一句裡面有單元標題出現的 birthday？，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「Happy birthday!」。「Happy birthday!」就是「生日快樂！」的意思，是生日派對上必備的祝福語。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s1/g3/english#u1"
         },
         {
           "sceneId": "u1-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "送禮物與道謝的禮貌對話",
           "topicSignalTitle": "「This is for you.」和「Thank you!」怎麼搭配？",
-          "narrationText": "延伸思考「「This is for you.」和「Thank you!」怎麼搭配？」：第2-4週授課（1節/週），融入國際教育、品德教育、閱讀素養教育。 此外，三上學習目標（p.91）：能理解故事內容（如年齡、情緒與感覺、常見玩具、常見顏色等），認讀並使用各課主題字彙、對話與歌謠。",
+          "narrationText": "送卡片或禮物時說「This is for you.（這是給你的。）」，收到禮物的人微笑回答「Thank you!（謝謝你！）」。",
           "cognitiveChunks": [
-            "第2-4週授課（1節/週），融入國際教育、品德教育、閱讀素養教育。",
-            "三上學習目標（p.91）：能理解故事內容（如年齡、情緒與感覺、常見玩具、常見顏色等），認讀並使用各課主題字彙、對話與歌謠。",
-            "延伸提問：能用自己的話解釋「「This is for you.」和「Thank you!」怎麼搭配？」嗎？"
+            "This is for you.＝這是給你的。",
+            "Thank you!＝謝謝你！"
           ],
           "factGroundingSourceId": "115-s1/g3/english#u1"
         },
         {
           "sceneId": "u1-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Unit 1 The Birthday Party：進場前暖身確認",
-          "narrationText": "準備好挑戰「Unit 1 The Birthday Party」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "先練習一題年齡問答，準備好就開始挑戰！",
           "cognitiveChunks": [
-            "掌握「Unit 1 The Birthday Party」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "How old are you? 問年齡"
           ],
           "warmupCheck": {
-            "prompt": "三上學習目標包含詢問與回答「年齡」。在生日派對上認識新朋友時，如果想用英文問他「你幾歲？」，該用哪一句問句？",
+            "prompt": "想知道新朋友今年幾歲，應該用哪一句英文提問？",
             "options": [
               "What color is it?",
-              "How's the weather?",
-              "Where is the cake?",
-              "How old are you?"
+              "How old are you?",
+              "Thank you!",
+              "Happy birthday!"
             ],
-            "answerIndex": 3,
-            "feedbackCorrect": "太棒了！你已經掌握「Unit 1 The Birthday Party」的重點：詢問對方幾歲要用「How old are you?」（old 是年齡多大的意思）。",
-            "feedbackRetry": "沒關係再試一次！小提示：點喇叭聽聽看問「年齡幾歲」的句子，裡面有 old 這個字喔！"
+            "answerIndex": 1,
+            "feedbackCorrect": "答對了！用「How old are you?」詢問對方幾歲。",
+            "feedbackRetry": "問年齡的句子裡會有「old（幾歲）」這個字喔！"
           },
           "factGroundingSourceId": "115-s1/g3/english#u1"
         }
@@ -266,25 +225,25 @@
           "sceneId": "u2-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "表達情緒、感覺與關心他人",
-          "narrationText": "歡迎來到「Unit 2 Poor Kevin」！這堂課的重點是：掌握「Unit 2 Poor Kevin」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Unit 2 Poor Kevin」常見的錯誤觀念並說明原因。",
+          "narrationText": "從〈Poor Kevin〉我們學會用 happy、sad、angry、tired、hungry 說出心情與感覺，並懂得關心身邊難過的朋友。",
           "cognitiveChunks": [
-            "掌握「Unit 2 Poor Kevin」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Unit 2 Poor Kevin」的觀念用在生活情境與題目判斷上"
+            "happy（開心）／sad（難過）",
+            "tired（累的）／hungry（餓的）",
+            "Poor Kevin! 表達同情與關心"
           ],
-          "analogyAnchor": "把「Unit 2 Poor Kevin」想成一張尋寶圖：先看懂「掌握「Unit 2 Poor Kevin」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "心情就像天空的晴雨變化，用「How are you?」問候，就是幫朋友撐起一把關心的傘。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Unit 2 Poor Kevin",
+              "leftTitle": "心情情緒詞",
               "leftPoints": [
-                "掌握「Unit 2 Poor Kevin」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "happy（開心的）",
+                "sad（難過的）、angry（生氣的）"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "身體感受詞",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "tired（累的）",
+                "hungry（肚子餓的）"
               ]
             },
             "spatialLabels": [
@@ -305,76 +264,56 @@
         {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Unit 2 Poor Kevin：實戰例題拆解",
-          "narrationText": "我們直接用一題「Unit 2 Poor Kevin」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "用英文問候並表達自己的感受",
+          "narrationText": "遇到朋友時先問一句「How are you?（你好嗎？）」，回答時用「I am + 感覺形容詞.」就能清楚說出自己的狀態。",
           "cognitiveChunks": [
-            "步驟 1：找出「Unit 2 Poor Kevin」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "問候近況：How are you?",
+            "表達感受：I am happy / sad / tired."
           ],
           "workedExampleData": {
-            "problemStatement": "Unit 2 的標題是「Poor Kevin」。在日常英語對話裡，聽到朋友說「Poor Kevin!」通常表達什麼樣的情感或語氣？",
+            "problemStatement": "剛跑完操場流了滿身汗，想用英文說「我累了」，該怎麼填空：「I am ______.」？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：想一想這個單元對應的三上主題是「情緒與感覺」以及「品德／家庭教育」喔！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「覺得他遇到倒楣或難過的事，對他表達關心與同情」。「Poor + 人名」在口語中常表達「真可憐、真替他難過」的同情與關懷，例如看到朋友跌倒或生病時。"
+              "第 1 步：回想身體感受的單字：tired（累的）、hungry（餓的）",
+              "第 2 步：剛跑完操場想休息，對應的單字是「tired」",
+              "第 3 步：完成句子「I am tired.」"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Unit 2 Poor Kevin」這題為什麼選「覺得他遇到倒楣或難過的事，對他表達關心與同情」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：把顏色（如 blue）或數字（如 seven）放進「I am ______.」來形容疲倦或飢餓。",
+            "selfExplanationPrompt": "想一想：當同學說「I am sad.」時，你可以用什麼行動展現關心與同理心？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s1/g3/english#u2",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：想一想這個單元對應的三上主題是「情緒與感覺」以及「品德／家庭教育」喔！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「覺得他遇到倒楣或難過的事，對他表達關心與同情」。「Poor + 人名」在口語中常表達「真可憐、真替他難過」的同情與關懷，例如看到朋友跌倒或生病時。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s1/g3/english#u2"
         },
         {
           "sceneId": "u2-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "聽懂「Poor + 人名」的關心語氣",
           "topicSignalTitle": "為什麼要說「Poor Kevin!」？",
-          "narrationText": "延伸思考「為什麼要說「Poor Kevin!」？」：第5-8週授課（1節/週），融入家庭教育、品德教育、閱讀素養教育。",
+          "narrationText": "「Poor Kevin!」不是說他沒有錢，而是「可憐的 Kevin！真替他難過！」的同理關心語氣喔。",
           "cognitiveChunks": [
-            "第5-8週授課（1節/週），融入家庭教育、品德教育、閱讀素養教育。",
-            "延伸提問：能用自己的話解釋「為什麼要說「Poor Kevin!」？」嗎？"
+            "Poor + 人名＝替對方感到難過",
+            "看到朋友難過要主動傾聽陪伴"
           ],
           "factGroundingSourceId": "115-s1/g3/english#u2"
         },
         {
           "sceneId": "u2-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Unit 2 Poor Kevin：進場前暖身確認",
-          "narrationText": "準備好挑戰「Unit 2 Poor Kevin」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "試著找出「肚子餓」對應的英語單字吧！",
           "cognitiveChunks": [
-            "掌握「Unit 2 Poor Kevin」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "hungry＝飢餓的"
           ],
           "warmupCheck": {
-            "prompt": "早上到學校看見同學臉色不太對勁，想用英文親切地關心「你好嗎？／你還好嗎？」，應該用哪一句問候？",
+            "prompt": "快到午餐時間肚子好餓，下面哪一句英文表示「我肚子餓了」？",
             "options": [
-              "How are you?",
-              "What is your name?",
-              "How many apples?",
-              "Who are you?"
+              "I am happy.",
+              "I am hungry.",
+              "I am eight.",
+              "I am fine."
             ],
-            "answerIndex": 0,
-            "feedbackCorrect": "太棒了！你已經掌握「Unit 2 Poor Kevin」的重點：「How are you?」是用來關心對方近況、身體或心情好不好的經典問候句。",
-            "feedbackRetry": "沒關係再試一次！小提示：聽聽看語音念出的經典問候句「How are you?」！"
+            "answerIndex": 1,
+            "feedbackCorrect": "答對了！hungry 就是「肚子餓的」。",
+            "feedbackRetry": "happy 是開心、eight 是八歲、fine 是很好，哪一個才是「餓了」呢？"
           },
           "factGroundingSourceId": "115-s1/g3/english#u2"
         }
@@ -392,25 +331,25 @@
           "sceneId": "u3-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "期中整合：字母、問候與看圖預測",
-          "narrationText": "歡迎來到「Review 1」！這堂課的重點是：掌握「Review 1」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Review 1」常見的錯誤觀念並說明原因。",
+          "narrationText": "Review 1 把前兩單元的字母大小寫、年齡問答、情緒感覺串聯起來，並練習讀故事前先看標題和插圖預測內容。",
           "cognitiveChunks": [
-            "掌握「Review 1」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Review 1」的觀念用在生活情境與題目判斷上"
+            "看圖與標題先預測故事內容",
+            "區分 How are you? 與 How old are you?",
+            "複習大小寫配對與字首發音"
           ],
-          "analogyAnchor": "把「Review 1」想成一張尋寶圖：先看懂「掌握「Review 1」的核心知識與生活」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "看故事前先看插圖和標題，就像看電影前先看預告片，能幫我們更快聽懂故事。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Review 1",
+              "leftTitle": "How are you?",
               "leftPoints": [
-                "掌握「Review 1」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "問心情或近況（你好嗎？）",
+                "答：I am fine, thank you."
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "How old are you?",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "問年齡（你幾歲？）",
+                "答：I am nine years old."
               ]
             },
             "spatialLabels": [
@@ -431,76 +370,56 @@
         {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Review 1：實戰例題拆解",
-          "narrationText": "我們直接用一題「Review 1」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "詞彙分類與看圖預測策略",
+          "narrationText": "複習單字時把同類字放在一起（例如情緒詞、數字詞），遇到新故事則先觀察人物表情來推測心情。",
           "cognitiveChunks": [
-            "步驟 1：找出「Review 1」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "單字分類記憶更不容易忘",
+            "觀察插圖表情推測角色情緒"
           ],
           "workedExampleData": {
-            "problemStatement": "在「Review 1」期中複習 26 個英文字母時，請當小小糾察隊找出哪一組大小寫「完全正確」沒有寫錯？",
+            "problemStatement": "從「happy, sad, cake, angry」四個字中，找出不同類的單字。",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：排除掉長得很像的 b/d、p/q 還有 F/t，正確答案只有一個！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「H - h」。「H - h」大小寫配對正確；b 與 d、p 與 q 都是容易混淆的不同字母，F 的小寫則是 f 不是 t。"
+              "第 1 步：確認 happy（開心）、sad（難過）、angry（生氣）都是情緒感覺",
+              "第 2 步：cake（蛋糕）是食物名詞，不屬於情緒類",
+              "第 3 步：找出不同類的是 cake"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Review 1」這題為什麼選「H - h」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：沒有把每個字的中文意思先想過一次，看到四個字都是小寫就隨便猜一個。",
+            "selfExplanationPrompt": "想一想：birthday 和 boy 這兩個單字，開頭的第一個字母和發音有什麼相同之處？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s1/g3/english#u3",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：排除掉長得很像的 b/d、p/q 還有 F/t，正確答案只有一個！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「H - h」。「H - h」大小寫配對正確；b 與 d、p 與 q 都是容易混淆的不同字母，F 的小寫則是 f 不是 t。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s1/g3/english#u3"
         },
         {
           "sceneId": "u3-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "期中暖身小提醒：大小寫別寫反",
           "topicSignalTitle": "「H - h」和「Q - q」怎麼記才不會錯？",
-          "narrationText": "延伸思考「「H - h」和「Q - q」怎麼記才不會錯？」：第9-10週複習單元（1節/週），融入閱讀素養教育；複習前兩單元字彙、句型與字母。",
+          "narrationText": "複習字母時要特別留意 F 的小寫是 f（不是 t）、Q 的小寫是 q（圓圈在左、尾巴向下彎），多寫幾次印象最深刻。",
           "cognitiveChunks": [
-            "第9-10週複習單元（1節/週），融入閱讀素養教育；複習前兩單元字彙、句型與字母。",
-            "延伸提問：能用自己的話解釋「「H - h」和「Q - q」怎麼記才不會錯？」嗎？"
+            "H - h、Q - q 正確配對",
+            "b / d、p / q 注意左右方向"
           ],
           "factGroundingSourceId": "115-s1/g3/english#u3"
         },
         {
           "sceneId": "u3-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Review 1：進場前暖身確認",
-          "narrationText": "準備好挑戰「Review 1」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "來做一題期中對話配對練習！",
           "cognitiveChunks": [
-            "掌握「Review 1」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "依問句關鍵字選回答"
           ],
           "warmupCheck": {
-            "prompt": "對話配對複習：當好朋友用英文關心地問你「How are you?」，而你今天精神飽滿、心情很好，哪一個回答最自然？",
+            "prompt": "同學問你「How are you?」時，下面哪一個回答最有禮貌且正確？",
             "options": [
               "I am ten.",
               "Happy birthday!",
               "I am fine, thank you.",
-              "Goodbye!"
+              "It is a ball."
             ],
             "answerIndex": 2,
-            "feedbackCorrect": "太棒了！你已經掌握「Review 1」的重點：別人問候「How are you?（你好嗎？）」時，標準又有禮貌的回答是「I am fine, thank you.（我很好，謝謝你。）」",
-            "feedbackRetry": "沒關係再試一次！小提示：別人問你「好不好」，記得要先說自己很好，再向對方道謝喔！"
+            "feedbackCorrect": "答對了！回答「I am fine, thank you.」既禮貌又道地。",
+            "feedbackRetry": "「How are you?」是在問你好不好，不是問幾歲喔！"
           },
           "factGroundingSourceId": "115-s1/g3/english#u3"
         }
@@ -518,25 +437,25 @@
           "sceneId": "u4-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "認識玩具單字與指物問答",
-          "narrationText": "歡迎來到「Unit 3 At B&J’s Toys」！這堂課的重點是：掌握「Unit 3 At B&J’s Toys」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Unit 3 At B&J’s Toys」常見的錯誤觀念並說明原因。",
+          "narrationText": "歡迎來到 B&J 玩具店！這單元我們要認識 ball、doll、kite、robot、car 等常見玩具，並練習用 What is this? 提問。",
           "cognitiveChunks": [
-            "掌握「Unit 3 At B&J’s Toys」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Unit 3 At B&J’s Toys」的觀念用在生活情境與題目判斷上"
+            "ball（球）、doll（洋娃娃）",
+            "kite（風箏）、robot（機器人）",
+            "問：What is this? 答：It is a ..."
           ],
-          "analogyAnchor": "把「Unit 3 At B&J’s Toys」想成一張尋寶圖：先看懂「掌握「Unit 3 At B&J’s T」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "在玩具店看到沒見過的新玩具，指著它問「What is this?」，店員就會用「It is a ...」介紹給你。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Unit 3 At B&J’s Toys",
+              "leftTitle": "問這是什麼？",
               "leftPoints": [
-                "掌握「Unit 3 At B&J’s Toys」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "What is this?",
+                "答：It is a robot."
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "確認是不是某玩具？",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "Is it a ball?",
+                "答：Yes, it is."
               ]
             },
             "spatialLabels": [
@@ -557,76 +476,56 @@
         {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Unit 3 At B&J’s Toys：實戰例題拆解",
-          "narrationText": "我們直接用一題「Unit 3 At B&J’s Toys」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "玩具名稱配對與問答結構",
+          "narrationText": "看到「What is this?」或「Is it a ...?」的問句時，回答都要用「It is ...」或「Yes, it is.」來對應。",
           "cognitiveChunks": [
-            "步驟 1：找出「Unit 3 At B&J’s Toys」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "What is this? → It is a + 單字.",
+            "Is it a ...? → Yes, it is."
           ],
           "workedExampleData": {
-            "problemStatement": "Unit 3 的標題是「At B&J’s Toys」。從標題出現的單字「toys」可以知道，這個故事發生的場所主要與什麼物品有關？",
+            "problemStatement": "朋友拿著一個禮物盒問你「Is it a ball?」，打開一看裡面真的是球，怎麼回答？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：三上學習目標之一就是認識「常見玩具」，看看標題哪個字代表玩具！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「玩具與玩具店」。「toy」是玩具，「toys」是玩具的複數形；加上店名 B&J's Toys，就是「在 B&J 玩具店」。"
+              "第 1 步：確認問句開頭是「Is it ...?」，是要回答是不是",
+              "第 2 步：盒子裡真的是球，所以要給肯定回答",
+              "第 3 步：回答「Yes, it is.」"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Unit 3 At B&J’s Toys」這題為什麼選「玩具與玩具店」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：回答成「I am eight.」或「Yes, I am.」，忘了物品要用 it 來代稱。",
+            "selfExplanationPrompt": "想一想：長大後不常玩的舊玩具，怎麼處理最符合愛護環境與分享的精神？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s1/g3/english#u4",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：三上學習目標之一就是認識「常見玩具」，看看標題哪個字代表玩具！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「玩具與玩具店」。「toy」是玩具，「toys」是玩具的複數形；加上店名 B&J's Toys，就是「在 B&J 玩具店」。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s1/g3/english#u4"
         },
         {
           "sceneId": "u4-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "品德與環境教育：Share your toys!",
           "topicSignalTitle": "舊玩具不玩了可以怎麼做？",
-          "narrationText": "延伸思考「舊玩具不玩了可以怎麼做？」：第11-14週授課（1節/週），融入環境教育、品德教育、閱讀素養教育。",
+          "narrationText": "把保存完好的舊玩具擦拭乾淨後，分享或捐贈給需要的弟弟妹妹，既能減少垃圾浪費，又能傳遞溫暖愛心。",
           "cognitiveChunks": [
-            "第11-14週授課（1節/週），融入環境教育、品德教育、閱讀素養教育。",
-            "延伸提問：能用自己的話解釋「舊玩具不玩了可以怎麼做？」嗎？"
+            "愛惜玩具不隨意破壞丟棄",
+            "整理捐贈分享讓玩具延續生命"
           ],
           "factGroundingSourceId": "115-s1/g3/english#u4"
         },
         {
           "sceneId": "u4-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Unit 3 At B&J’s Toys：進場前暖身確認",
-          "narrationText": "準備好挑戰「Unit 3 At B&J’s Toys」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "先辨認一個常見玩具的英文單字吧！",
           "cognitiveChunks": [
-            "掌握「Unit 3 At B&J’s Toys」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "doll＝洋娃娃、kite＝風箏"
           ],
           "warmupCheck": {
-            "prompt": "走進玩具店看到球類區擺著籃球和足球。請問下面哪一個英文單字是指「球」？",
+            "prompt": "天氣晴朗微風吹來，適合去公園放飛天空的玩具「風箏」英文是什麼？",
             "options": [
-              "kite",
-              "car",
               "ball",
-              "doll"
+              "doll",
+              "kite",
+              "car"
             ],
             "answerIndex": 2,
-            "feedbackCorrect": "太棒了！你已經掌握「Unit 3 At B&J’s Toys」的重點：「ball」是球；kite 是風箏、car 是汽車、doll 是洋娃娃。",
-            "feedbackRetry": "沒關係再試一次！小提示：點喇叭聽聽看「一顆球（a ball）」的英語發音！"
+            "feedbackCorrect": "答對了！kite 就是風箏。",
+            "feedbackRetry": "ball 是球、doll 是洋娃娃、car 是車子，剩下一種就是風箏喔！"
           },
           "factGroundingSourceId": "115-s1/g3/english#u4"
         }
@@ -644,25 +543,25 @@
           "sceneId": "u5-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "認識常見顏色與聖誕節慶文化",
-          "narrationText": "歡迎來到「Unit 4 Baby Dragon’s Toys & Merry Christmas!」！這堂課的重點是：掌握「Unit 4 Baby Dragon’s Toys & Merry Christmas!」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Unit 4 Baby Dragon’s Toys & Merry Christmas!」常見的錯誤觀念並說明原因。",
+          "narrationText": "這單元帶我們學會 red、blue、yellow、green 等顏色詞彙，並結合 Merry Christmas! 認識國外聖誕節的祝福與習俗。",
           "cognitiveChunks": [
-            "掌握「Unit 4 Baby Dragon’s Toys & Merry Christmas!」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Unit 4 Baby Dragon’s Toys & Merry Christmas!」的觀念用在生活情境與題目判斷上"
+            "red（紅）、green（綠）",
+            "blue（藍）、yellow（黃）",
+            "Merry Christmas!＝聖誕節快樂！"
           ],
-          "analogyAnchor": "把「Unit 4 Baby Dragon’s Toys & Merry Christmas!」想成一張尋寶圖：先看懂「掌握「Unit 4 Baby Drago」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "聖誕樹上有紅色的彩球（red）、綠色的松葉（green）和黃色星星（yellow），把顏色和物品連起來就更好記。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Unit 4 Baby Dragon’s Toys & Merry Christmas!",
+              "leftTitle": "顏色問答",
               "leftPoints": [
-                "掌握「Unit 4 Baby Dragon’s Toys & Merry Christmas!」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "問：What color is it?",
+                "答：It is red / blue."
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "聖誕節慶",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "Merry Christmas!",
+                "裝飾聖誕樹、交換禮物（gift）"
               ]
             },
             "spatialLabels": [
@@ -683,78 +582,56 @@
         {
           "sceneId": "u5-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Unit 4 Baby Dragon’s Toys & Merry Christmas!：實戰例題拆解",
-          "narrationText": "我們直接用一題「Unit 4 Baby Dragon’s Toys & Merry Christmas!」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "把「顏色」和「玩具」組合成句子",
+          "narrationText": "在英文裡，描述物品的顏色時，要把顏色字放在物品名稱的前面，例如「a red car（一輛紅色的車）」。",
           "cognitiveChunks": [
-            "步驟 1：找出「Unit 4 Baby Dragon’s Toys & Merry Christmas!」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "It is a + 顏色 + 物品.",
+            "gift＝禮物"
           ],
           "workedExampleData": {
-            "problemStatement": "三上學習目標包含認識「常見顏色」。在聖誕節布置中常看見經典的「紅色」與「綠色」，這兩種顏色的英文分別是哪一組？",
+            "problemStatement": "讀到句子「It is a red car.」時，怎麼理解它的中文意思？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：紅色的聖誕帽是 red，綠色的聖誕樹是 green！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「red and green」。「red」是紅色，「green」是綠色；blue 是藍色、yellow 是黃色、black 是黑色、white 是白色。"
+              "第 1 步：先找出顏色單字「red」，代表紅色的",
+              "第 2 步：再找出後面的物品單字「car」，代表車子",
+              "第 3 步：合起來翻譯成「它是一輛紅色的車子。」"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Unit 4 Baby Dragon’s Toys & Merry Christmas!」這題為什麼選「red and green」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：只看第一個字或把顏色記反（例如把 blue 記成紅色、red 記成綠色）。",
+            "selfExplanationPrompt": "想一想：12 月的聖誕節有哪些常見的國外節慶習俗？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s1/g3/english#u5",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：紅色的聖誕帽是 red，綠色的聖誕樹是 green！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「red and green」。「red」是紅色，「green」是綠色；blue 是藍色、yellow 是黃色、black 是黑色、white 是白色。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s1/g3/english#u5"
         },
         {
           "sceneId": "u5-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "文化之窗：Christmas 節慶習俗",
           "topicSignalTitle": "國外聖誕節通常怎麼慶祝？",
-          "narrationText": "延伸思考「國外聖誕節通常怎麼慶祝？」：第15、17-18週授課（1節/週），融入科技教育、品德教育、閱讀素養教育。 此外，注意 5-1-1 課程架構表（p.90）載「Unit 4 Baby Dragon’s Gift」，5-2 進度總表（p.570-572）載「Unit 4 Baby Dragon’s Toys」。",
+          "narrationText": "12 月聖誕節期間，人們常會裝飾聖誕樹（Christmas tree）、唱聖誕歌、寄卡片與交換禮物（gift），互相說聲 Merry Christmas!。",
           "cognitiveChunks": [
-            "第15、17-18週授課（1節/週），融入科技教育、品德教育、閱讀素養教育。",
-            "注意 5-1-1 課程架構表（p.90）載「Unit 4 Baby Dragon’s Gift」，5-2 進度總表（p.570-572）載「Unit 4 Baby Dragon’s Toys」。",
-            "第16週節慶教學（1節/週），融入品德教育、國際教育、閱讀素養教育（學習表現 8-Ⅱ-3 了解國外主要節慶習俗）。",
-            "延伸提問：能用自己的話解釋「國外聖誕節通常怎麼慶祝？」嗎？"
+            "聖誕節在 12 月冬天",
+            "裝飾聖誕樹、送卡片與禮物"
           ],
           "factGroundingSourceId": "115-s1/g3/english#u5"
         },
         {
           "sceneId": "u5-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Unit 4 Baby Dragon’s Toys & Merry Christmas!：進場前暖身確認",
-          "narrationText": "準備好挑戰「Unit 4 Baby Dragon’s Toys & Merry Christmas!」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "試著用顏色單字回答看看這題！",
           "cognitiveChunks": [
-            "掌握「Unit 4 Baby Dragon’s Toys & Merry Christmas!」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "red（紅）、green（綠）、blue（藍）、yellow（黃）"
           ],
           "warmupCheck": {
-            "prompt": "第 16 週節慶教學「Culture & Festivals ∣ Merry Christmas!」介紹國外重要節慶。請問在卡片上寫下「Merry Christmas!」，是祝福對方什麼節日快樂？",
+            "prompt": "晴朗天空的「藍色」和向日葵的「黃色」，英文分別是哪一組？",
             "options": [
-              "聖誕節快樂",
-              "中秋節快樂",
-              "端午節快樂",
-              "兒童節快樂"
+              "red and green",
+              "blue and yellow",
+              "black and white",
+              "green and blue"
             ],
-            "answerIndex": 0,
-            "feedbackCorrect": "太棒了！你已經掌握「Unit 4 Baby Dragon’s Toys & Merry Christmas!」的重點：「Merry Christmas!」就是「聖誕節快樂！」，「Merry」帶有歡樂喜慶的意思。",
-            "feedbackRetry": "沒關係再試一次！小提示：點喇叭聽聽看 12 月冬天大街小巷常聽見的那句祝福語！"
+            "answerIndex": 1,
+            "feedbackCorrect": "答對了！blue 是藍色、yellow 是黃色。",
+            "feedbackRetry": "red 和 green 是聖誕節常見的紅和綠喔，再找找藍色與黃色！"
           },
           "factGroundingSourceId": "115-s1/g3/english#u5"
         }
@@ -772,25 +649,25 @@
           "sceneId": "u6-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "期末總複習：四大主題單字與句型",
-          "narrationText": "歡迎來到「Review 2」！這堂課的重點是：掌握「Review 2」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Review 2」常見的錯誤觀念並說明原因。",
+          "narrationText": "Review 2 整合了三上所學的 26 個字母、數字年齡、情緒感覺、玩具與顏色，用分類記憶法把全部重點串在一起！",
           "cognitiveChunks": [
-            "掌握「Review 2」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Review 2」的觀念用在生活情境與題目判斷上"
+            "字母尾段順序：U, V, W, X, Y, Z",
+            "四大主題：數字、情緒、玩具、顏色",
+            "問物答 It is ...、問歲答 I am ..."
           ],
-          "analogyAnchor": "把「Review 2」想成一張尋寶圖：先看懂「掌握「Review 2」的核心知識與生活」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "把單字放進「數字盒、情緒盒、玩具盒、顏色盒」四個收納箱，考前複習一下就全部找得到。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Review 2",
+              "leftTitle": "情緒 & 數字",
               "leftPoints": [
-                "掌握「Review 2」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "happy, sad, tired, hungry",
+                "one ~ ten（問答年齡）"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "玩具 & 顏色",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "ball, doll, kite, car, robot",
+                "red, blue, yellow, green"
               ]
             },
             "spatialLabels": [
@@ -811,77 +688,56 @@
         {
           "sceneId": "u6-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Review 2：實戰例題拆解",
-          "narrationText": "我們直接用一題「Review 2」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "綜合情境對話配對檢核",
+          "narrationText": "期末考題常把問候、年齡、玩具和顏色混在一起考，讀題時只要先圈出關鍵字（如 What、How old、color），就能選對回答。",
           "cognitiveChunks": [
-            "步驟 1：找出「Review 2」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "先抓問句開頭關鍵字",
+            "確認主詞是 I（人）還是 It（物品）"
           ],
           "workedExampleData": {
-            "problemStatement": "三上單字主題總複習！如果要把單字按照「同一類別」整理進單字本，下面哪一組四個字全部都屬於「常見顏色（Colors）」？",
+            "problemStatement": "同學指著桌上問「What is that?（那是什麼？）」，下面哪個回答正確？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：點喇叭聽聽看四種顏色的念法！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「red, blue, yellow, green」。red（紅）、blue（藍）、yellow（黃）、green（綠）全部都是顏色單字；其餘三組分別是玩具、情緒感覺與數字。"
+              "第 1 步：看到「What is that?」知道是在問遠一點的物品名稱",
+              "第 2 步：問物品要用「It is a/an + 物品.」回答",
+              "第 3 步：選出「It is a yo-yo.（它是一個溜溜球。）」"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Review 2」這題為什麼選「red, blue, yellow, green」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：看到問句就誤選「I am happy.」或「Merry Christmas!」，忽略主詞應該是 It。",
+            "selfExplanationPrompt": "想一想：在字母表最後面的四個大寫字母，順序是不是 W, X, Y, Z？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s1/g3/english#u6",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：點喇叭聽聽看四種顏色的念法！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「red, blue, yellow, green」。red（紅）、blue（藍）、yellow（黃）、green（綠）全部都是顏色單字；其餘三組分別是玩具、情緒感覺與數字。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s1/g3/english#u6"
         },
         {
           "sceneId": "u6-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "三上英語總檢查清單",
           "topicSignalTitle": "進入總複習關卡前最後確認！",
-          "narrationText": "延伸思考「進入總複習關卡前最後確認！」：第19-21週複習單元（1節/週），融入閱讀素養教育。 此外，補充備註：大忠國小三年級另有校訂彈性課程【雙語讀劇】（每週1節，蔡瓊瑤設計，見 6-1 p.640、6-2-1 p.691-699、6-4 p.1070-1078、6-5 p.1134），三上單元包含「我是大明星」、「中秋傳說：雙語讀劇創意家」、「數字的演繹——你幾歲？」、「萬聖節戶外讀劇——怪獸出沒中」、「這是什麼？文具異想世界」、「聖誕森林戶外讀劇體驗」、「生活裡的調色盤」、「角色『色』計師：我的自畫像」。",
+          "narrationText": "確認你已經分得清楚 ball（球）與 kite（風箏）、red（紅）與 blue（藍）、happy（開心）與 sad（難過），就可以迎接最終挑戰囉！",
           "cognitiveChunks": [
-            "第19-21週複習單元（1節/週），融入閱讀素養教育。",
-            "補充備註：大忠國小三年級另有校訂彈性課程【雙語讀劇】（每週1節，蔡瓊瑤設計，見 6-1 p.640、6-2-1 p.691-699、6-4 p.1070-1078、6-5 p.1134），三上單元包含「我是大明星」、「中秋傳說：雙語讀劇創意家」、「數字的演繹——你幾歲？」、「萬聖節戶外讀劇——怪獸出沒中」、「這是什麼？文具異想世界」、「聖誕森林戶外讀劇體驗」、「生活裡的調色盤」、「角色『色』計師：我的自畫像」。",
-            "延伸提問：能用自己的話解釋「進入總複習關卡前最後確認！」嗎？"
+            "happy 開心 / sad 難過",
+            "Hello! I am nine years old."
           ],
           "factGroundingSourceId": "115-s1/g3/english#u6"
         },
         {
           "sceneId": "u6-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Review 2：進場前暖身確認",
-          "narrationText": "準備好挑戰「Review 2」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "最後一題暖身，檢查四大顏色單字是否都記熟了！",
           "cognitiveChunks": [
-            "掌握「Review 2」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "顏色類單字辨識"
           ],
           "warmupCheck": {
-            "prompt": "問答配對總複習：當同學指著桌上的玩具用英文問你「What is that?（那是什麼？）」時，下面哪一個回答文法與語意最正確？",
+            "prompt": "下面哪一組英文單字全部都屬於「常見顏色（Colors）」？",
             "options": [
-              "I am happy.",
-              "Yes, I am nine.",
-              "Merry Christmas!",
-              "It is a yo-yo."
+              "ball, doll, kite, car",
+              "red, blue, yellow, green",
+              "happy, sad, angry, tired",
+              "six, seven, eight, nine"
             ],
-            "answerIndex": 3,
-            "feedbackCorrect": "太棒了！你已經掌握「Review 2」的重點：問物品「What is that?」時，要用「It is a/an + 物品名稱.」回答，「It is a yo-yo.（它是一個溜溜球。）」最正確。",
-            "feedbackRetry": "沒關係再試一次！小提示：問「那是什麼東西」，記得要用「It is ...」開頭回答物品喔！"
+            "answerIndex": 1,
+            "feedbackCorrect": "太棒了！red, blue, yellow, green 都是顏色單字，準備好挑戰 Review 2 了！",
+            "feedbackRetry": "第一組是玩具、第三組是情緒、第四組是數字喔，哪一組才是顏色呢？"
           },
           "factGroundingSourceId": "115-s1/g3/english#u6"
         }

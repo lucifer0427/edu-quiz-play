@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { HOLLOW_QUESTION_PATTERNS } from './purge-hollow-questions.mjs';
 
 const ROOT = process.cwd();
 const PACKS_DIR = path.join(ROOT, 'src', 'data', 'curriculum', 'packs');
@@ -44,13 +45,20 @@ function evalSimpleMath(prompt) {
 const errors = [];
 let totalQuestions = 0;
 let totalWarmups = 0;
+let hollowQuestions = 0;
 
 for (const file of walkJsonFiles(PACKS_DIR)) {
   const rel = path.relative(ROOT, file).replace(/\\/g, '/');
   const pack = JSON.parse(fs.readFileSync(file, 'utf8'));
 
   for (const stage of pack.stages || []) {
-    for (const q of stage.questions || []) {
+    const questions = stage.questions || [];
+    if (!stage.generator && questions.length < 8) {
+      errors.push(
+        `靜態關卡題數不足 8 題（僅 ${questions.length} 題）：${rel} (${stage.id})`,
+      );
+    }
+    for (const q of questions) {
       totalQuestions += 1;
       const opts = Array.isArray(q.options)
         ? q.options.map((o) => String(o).trim())
@@ -71,6 +79,11 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
       const prompt = String(q.prompt || '').trim();
       const explanation = String(q.explanation || '').trim();
       const hint = String(q.hint || '').trim();
+
+      if (HOLLOW_QUESTION_PATTERNS.some((re) => re.test(prompt))) {
+        hollowQuestions += 1;
+        errors.push(`命中空泛樣板題：${rel} (${q.id}) -> ${prompt.slice(0, 40)}`);
+      }
 
       // 1. Forbidden tokens or placeholder options
       for (const opt of opts) {
@@ -167,5 +180,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `題庫正確性驗證通過：${totalQuestions} 題靜態題 + ${totalWarmups} 題微課程暖身題（0 錯誤）`,
+  `題庫正確性驗證通過：${totalQuestions} 題靜態題 + ${totalWarmups} 題微課程暖身題（0 錯誤，樣板題 ${hollowQuestions} 題）`,
 );

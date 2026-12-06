@@ -85,7 +85,24 @@ function buildCognitiveChunks(
 ): string[] {
   const chunks: string[] = [];
 
-  if (unitSummary?.lessonTitles && unitSummary.lessonTitles.length > 0) {
+  if (Array.isArray(stage.questions)) {
+    for (const q of stage.questions) {
+      const exp = sanitizeLessonText(q.explanation || '');
+      if (
+        exp &&
+        exp.length >= 10 &&
+        !/核心目標為|核心概念與現象|才是真正學以致用|能幫助我們真正理解/.test(exp)
+      ) {
+        const shortExp = exp.length > 44 ? `${exp.slice(0, 42).replace(/[，、。；：]+$/, '')}。` : exp;
+        if (!chunks.includes(shortExp)) {
+          chunks.push(shortExp);
+        }
+      }
+      if (chunks.length >= 3) break;
+    }
+  }
+
+  if (unitSummary?.lessonTitles && unitSummary.lessonTitles.length > 0 && chunks.length < 3) {
     for (const rawTitle of unitSummary.lessonTitles) {
       const cleaned = sanitizeLessonText(rawTitle);
       if (cleaned && !chunks.includes(cleaned)) {
@@ -96,17 +113,17 @@ function buildCognitiveChunks(
   }
 
   const desc = sanitizeLessonText(stage.description);
-  if (desc && !chunks.includes(desc) && chunks.length < 4) {
+  if (desc && !chunks.includes(desc) && chunks.length < 3) {
     chunks.push(desc);
   }
 
   if (chunks.length === 0) {
     const title = sanitizeLessonText(stage.title) || '本單元核心概念';
-    chunks.push(`掌握「${title}」的核心定義與判斷方法`);
-    chunks.push('先讀懂關鍵線索，再對照正確範例一步步完成練習');
+    chunks.push(`看懂「${title}」的原理定義與關鍵條件`);
+    chunks.push('對照生活實例並分辨容易混淆的選項');
   }
 
-  return chunks.slice(0, 4);
+  return chunks.slice(0, 3);
 }
 
 function buildAnchorVisualSpec(
@@ -117,6 +134,19 @@ function buildAnchorVisualSpec(
   const contextText = `${stage.title} ${stage.description}`;
 
   if (lessonSubject === 'MATH') {
+    if (/折線圖/.test(contextText)) {
+      return {
+        templateId: 'line_chart',
+        params: {
+          points: ['1月:16', '2月:18', '3月:21', '4月:26'],
+          unit: '℃',
+        },
+        spatialLabels: [
+          { id: 'l1', text: '點線段看相鄰變化', anchorPointId: 'bottom' },
+        ],
+      };
+    }
+
     if (/分數|約分|通分|擴分|帶分數|假分數/.test(contextText)) {
       return {
         templateId: 'fraction_bar',
@@ -257,6 +287,26 @@ function buildAnchorVisualSpec(
       ?.map((t) => clampSpatialLabel(t, '單元重點'))
       .filter(Boolean)
       .slice(0, 4) ?? [];
+
+  if (/槓桿|支點|施力臂|抗力臂|省力|費力/.test(contextText)) {
+    return {
+      templateId: 'lever_balance',
+      params: { loadArm: 2, effortArm: 4 },
+      spatialLabels: [
+        { id: 'l1', text: '調長施力臂看變化', anchorPointId: 'bottom' },
+      ],
+    };
+  }
+
+  if (/電路|燈泡|通路|斷路|開關|電池/.test(contextText)) {
+    return {
+      templateId: 'circuit_switch',
+      params: { closed: 1 },
+      spatialLabels: [
+        { id: 'l1', text: '切換開關看通斷路', anchorPointId: 'bottom' },
+      ],
+    };
+  }
 
   if (/循環|蒸發|凝結|降水|四季|晝夜|月相|生命週期|昆蟲|變態|食物鏈/.test(contextText)) {
     const cycleNodes =
@@ -461,100 +511,6 @@ function buildWarmupCheckData(
   };
 }
 
-function sanitizeDiagramPhrase(text: string, fallback: string): string {
-  const cleaned = sanitizeLessonText(text)
-    .replace(/^第\s*\d+\s*步[：:]\s*/u, '')
-    .replace(/[「」『』]/g, '')
-    .trim();
-  if (!cleaned) return fallback;
-  // 移除結尾不完整的標點或連接詞，避免出現斷頭殘句
-  const trimmed = cleaned.replace(/[，、。；：]+$/u, '').trim();
-  if (!trimmed || /[的與和、，「（或把從是]$/u.test(trimmed)) {
-    return fallback;
-  }
-  return trimmed;
-}
-
-function buildStepFlowVisualSpec(
-  stage: Stage,
-  subject: LessonSubject,
-  anchorVisualSpec: LessonVisualSpec,
-  unitSummary?: CurriculumUnitSummary,
-): LessonVisualSpec {
-  const cleanTitle = sanitizeDiagramPhrase(stage.title, '本單元核心');
-  const unitLessons =
-    unitSummary?.lessonTitles
-      ?.map((t) => sanitizeDiagramPhrase(t, ''))
-      .filter((t) => t.length >= 2 && t.length <= 16)
-      .slice(0, 3) ?? [];
-
-  if (subject === 'LANGUAGE') {
-    const branches =
-      unitLessons.length >= 2
-        ? [...unitLessons, '統整字形語意與句型']
-        : ['讀懂題意：先找出題幹關鍵問句', '字詞脈絡：結合部首、讀音與前後文', '代入檢查：放回原句念一次確認通順'];
-    return {
-      templateId: 'concept_map',
-      params: {
-        center: cleanTitle,
-        branches,
-      },
-      spatialLabels: [
-        { id: 'l1', text: '語文知識心智圖', anchorPointId: 'bottom' },
-      ],
-    };
-  }
-
-  if (subject === 'SCIENCE_SOCIAL') {
-    const branches =
-      unitLessons.length >= 2
-        ? [...unitLessons, '歸納原理並應用於生活']
-        : ['觀察特徵：留意現象與變化條件', '因果規律：理解背後原理與關聯', '生活應用：結合實例排除錯誤敘述'];
-    return {
-      templateId: 'concept_map',
-      params: {
-        center: cleanTitle,
-        branches,
-      },
-      spatialLabels: [
-        { id: 'l1', text: '單元知識心智圖', anchorPointId: 'bottom' },
-      ],
-    };
-  }
-
-  if (anchorVisualSpec.templateId === 'flow_cause') {
-    return {
-      templateId: 'concept_compare',
-      params: {
-        leftTitle: '正確解題思路',
-        rightTitle: '最常見陷阱',
-        leftPoints: [
-          `先確認「${cleanTitle}」的關鍵條件與單位`,
-          '照步驟拆解關係，一步步檢查答案合理性',
-        ],
-        rightPoints: [
-          '跳過審題直接心算或猜測，漏看關鍵字',
-          '忘記核對單位、正負方向或進退位',
-        ],
-      },
-      spatialLabels: [
-        { id: 'l1', text: '正確思路', anchorPointId: 'left' },
-        { id: 'l2', text: '避開陷阱', anchorPointId: 'right' },
-      ],
-    };
-  }
-
-  return {
-    templateId: 'flow_cause',
-    params: {
-      nodes: ['圈出已知條件', '畫圖或列算式', '檢查單位合理性'],
-    },
-    spatialLabels: [
-      { id: 'l1', text: '數學解題三步驟', anchorPointId: 'bottom' },
-    ],
-  };
-}
-
 function buildWorkedExampleVisualSpec(
   subject: LessonSubject,
   workedExampleData: WorkedExampleData,
@@ -645,8 +601,35 @@ function buildWorkedExampleVisualSpec(
   };
 }
 
+function buildWorkedExampleActionNodes(
+  steps: string[],
+  fallbackNodes: unknown,
+): string[] {
+  const safeFallback = Array.isArray(fallbackNodes)
+    ? fallbackNodes.map((item) => String(item).trim()).filter(Boolean)
+    : ['找出關鍵條件', '對照規則判斷', '核對合理答案'];
+
+  const extractedTags = steps
+    .map((s) => {
+      const match = sanitizeLessonText(s).match(
+        /^第\s*[0-9一二三四]+\s*步[（(]([^）()]{2,12})[）)]/u,
+      );
+      return match?.[1]?.trim() ?? '';
+    })
+    .filter(
+      (tag) =>
+        tag.length >= 2 &&
+        tag.length <= 12 &&
+        !/[「」『』"'（）()]/.test(tag) &&
+        !/[的了和與或是在把被讓]$/.test(tag),
+    )
+    .slice(0, 3);
+
+  return extractedTags.length >= 2 ? extractedTags : safeFallback;
+}
+
 /**
- * 依據關卡、題庫與課綱單元摘要，確定性合成 4 幕符合雙層認知護欄的圖解式互動微課程。
+ * 依據關卡、題庫與課綱單元摘要，確定性合成 3 幕符合雙層認知護欄的圖解式互動微課程。
  */
 export function synthesizeLessonForStage(
   stage: Stage,
@@ -658,12 +641,6 @@ export function synthesizeLessonForStage(
   const cleanTitle = sanitizeLessonText(stage.title) || '觀念導航';
   const chunks = buildCognitiveChunks(stage, unitSummary);
   const anchorVisualSpec = buildAnchorVisualSpec(stage, subject, unitSummary);
-  const stepFlowVisualSpec = buildStepFlowVisualSpec(
-    stage,
-    subject,
-    anchorVisualSpec,
-    unitSummary,
-  );
 
   const questions = Array.isArray(stage.questions) ? stage.questions : [];
   const exampleQuestion = questions[0];
@@ -673,97 +650,76 @@ export function synthesizeLessonForStage(
     ageBand,
     exampleQuestion,
   );
-  const exampleVisualSpec = buildWorkedExampleVisualSpec(
+  const rawExampleVisualSpec = buildWorkedExampleVisualSpec(
     subject,
     workedExampleData,
   );
+  const exampleVisualSpec: LessonVisualSpec =
+    rawExampleVisualSpec.templateId === 'flow_cause'
+      ? {
+          templateId: 'flow_cause',
+          params: {
+            nodes: buildWorkedExampleActionNodes(
+              workedExampleData.steps,
+              rawExampleVisualSpec.params?.nodes,
+            ),
+          },
+          spatialLabels: rawExampleVisualSpec.spatialLabels,
+        }
+      : rawExampleVisualSpec;
+
   const warmupCheck = buildWarmupCheckData(stage, ageBand, questions);
 
+  const rawDesc = sanitizeLessonText(stage.description);
   const anchorNarration =
-    sanitizeLessonText(
-      `歡迎來到「${cleanTitle}」！先看上方圖解，再點讀下方 ${chunks.length} 張重點卡掌握核心觀念。`,
-    ) || `一起透過圖解認識「${cleanTitle}」的核心概念！`;
-
-  const stepFlowNarration =
-    subject === 'MATH'
-      ? `看懂「${cleanTitle}」的概念後，解題時請照著上方流程圖操作：先圈出已知條件與單位，再畫圖或列式推導，最後回頭驗算是否合理。`
-      : subject === 'LANGUAGE'
-        ? `透過上方知識心智圖，把「${cleanTitle}」的重點串連起來：先讀懂題目問什麼，再從字形、詞性或前後文找線索，最後代回原句確認通順。`
-        : `透過上方知識心智圖，把「${cleanTitle}」的觀念架構整理清楚：先觀察現象與特徵，再連結因果原理，最後回到題目條件做確認。`;
+    rawDesc && rawDesc.length >= 12
+      ? rawDesc
+      : `透過上方圖解看懂「${cleanTitle}」的核心規則：${chunks[0]}`;
 
   const exampleNarration =
     subject === 'MATH'
-      ? '接著看一題實際示範：結合上方例題圖解，左邊照著步驟一步步推導，右邊提醒你最容易踩到的陷阱。'
-      : '接著透過一題真實例題，結合上方拆解圖對照正確思考脈絡與常見誤區，建立穩固的判斷標準。';
+      ? '實際帶算一題看看！先點上方圖解或左欄步驟對照運算，再留意右欄最常錯的地方。'
+      : '用真實例題練習判斷！先對照左欄思考線索，再檢查右欄容易混淆的陷阱。';
 
   const warmupNarration =
     questions.length > 0
-      ? `準備好挑戰「${cleanTitle}」的 ${questions.length} 題實戰關卡了嗎？先答對這題零懲罰暖身，就能解鎖 +10 XP！`
-      : '最後來一題零懲罰暖身小試，答對就能解鎖 +10 XP 並上場挑戰！';
+      ? `進入 ${questions.length} 題實戰關卡前，先答對這題暖身小試解鎖 +10 XP！`
+      : '進入實戰前先答對這題零扣血暖身小試！';
 
   const scenes: LessonScene[] = [
     {
       sceneId: 's1-anchor',
       componentType: 'ANCHOR_SCENE',
-      title: `圖解核心「${cleanTitle}」`,
+      title: `${cleanTitle}：看懂核心原理`,
       narrationText: anchorNarration,
       cognitiveChunks: chunks,
-      analogyAnchor: sanitizeLessonText(stage.description) || undefined,
+      analogyAnchor:
+        chunks.length > 1
+          ? `記住關鍵對照：${chunks[0]}（搭配圖解更好記）`
+          : undefined,
       visualSpec: anchorVisualSpec,
       factGroundingSourceId,
     },
     {
-      sceneId: 's2-step-flow',
-      componentType: 'ANCHOR_SCENE',
-      title:
-        subject === 'MATH'
-          ? '思考流程與解題口訣圖解'
-          : '知識架構心智圖與學習口訣',
-      narrationText: stepFlowNarration,
-      cognitiveChunks:
-        subject === 'MATH'
-          ? [
-              '第 1 步：圈出題目數字、單位與要求',
-              '第 2 步：用圖示或算式整理數量關係',
-              '第 3 步：代回原題檢查大小與單位是否合理',
-            ]
-          : subject === 'LANGUAGE'
-            ? [
-                '第 1 步：先讀懂題幹到底在問什麼',
-                '第 2 步：從上下文、部首或詞性找線索',
-                '第 3 步：把選項代回原句念一次確認通順',
-              ]
-            : [
-                '第 1 步：先分辨題目觀察的對象與條件',
-                '第 2 步：連結課本學過的特徵、因果或規律',
-                '第 3 步：逐一排除矛盾選項，選出最完整答案',
-              ],
-      analogyAnchor:
-        '把思考步驟當成檢查清單，一格一格打勾就不會漏看關鍵條件！',
-      visualSpec: stepFlowVisualSpec,
-      factGroundingSourceId,
-    },
-    {
-      sceneId: 's3-example',
+      sceneId: 's2-example',
       componentType: 'WORKED_EXAMPLE_SPLIT',
-      title: '示範拆解與易錯對比',
+      title: '跟著做一題與易錯對比',
       narrationText: exampleNarration,
       cognitiveChunks: [
-        '先圈出題幹已知條件與要回答的目標',
-        '照步驟核對關係，避開右欄常見陷阱',
+        '先圈出已知條件再動手判斷',
+        '對照右欄避錯提醒避開常見陷阱',
       ],
       visualSpec: exampleVisualSpec,
       workedExampleData,
       factGroundingSourceId,
     },
     {
-      sceneId: 's4-warmup',
+      sceneId: 's3-warmup',
       componentType: 'WARMUP_CHECK',
       title: '零懲罰暖身小試',
       narrationText: warmupNarration,
       cognitiveChunks: [
-        '套用剛剛學到的判斷步驟完成暖身題',
-        '答錯不扣愛心，看提示再試一次就會懂',
+        '套用剛剛學會的規則完成暖身確認',
       ],
       warmupCheck,
       factGroundingSourceId,

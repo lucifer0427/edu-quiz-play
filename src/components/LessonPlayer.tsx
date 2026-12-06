@@ -3,17 +3,14 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
-  GraduationCap,
   HelpCircle,
   Info,
   Lightbulb,
-  MessageCircleHeart,
-  Sparkles,
   Swords,
   Volume2,
 } from 'lucide-react';
 import { lazy, Suspense, useEffect, useState } from 'react';
-import type { LessonScript } from '../types/lesson';
+import type { LessonScene, LessonScript } from '../types/lesson';
 import type { Stage } from '../types/quiz';
 import { playCorrect, playTap, playWrong } from '../utils/sound';
 import { isSpeechSupported, speakText, stopSpeech } from '../utils/speech';
@@ -39,6 +36,14 @@ export interface LessonPlayerProps {
   onExit: () => void;
 }
 
+function getSceneStepLabel(scene: LessonScene, idx: number): string {
+  if (scene.componentType === 'WORKED_EXAMPLE_SPLIT') return '跟著做一題';
+  if (scene.componentType === 'WARMUP_CHECK') return '小試身手';
+  if (scene.componentType === 'TOPIC_SIGNAL_BOX') return '延伸補充';
+  if (scene.componentType === 'SPATIAL_3D_SCENE') return '立體觀察';
+  return idx === 0 ? '看懂原理' : '重點整理';
+}
+
 export function LessonPlayer({
   lesson,
   stage,
@@ -58,9 +63,9 @@ export function LessonPlayer({
   const [checkedChunks, setCheckedChunks] = useState<Record<string, boolean>>(
     {},
   );
-  const [tutorStatus, setTutorStatus] = useState<'idle' | 'understood' | 'reexplain'>('idle');
-  const [workedExampleActiveStep, setWorkedExampleActiveStep] = useState<number>(0);
-  const [showExtraNotes, setShowExtraNotes] = useState(false);
+  const [tutorHelpOpen, setTutorHelpOpen] = useState(false);
+  const [workedExampleActiveStep, setWorkedExampleActiveStep] =
+    useState<number>(0);
   const speechAvailable = isSpeechSupported();
 
   const scenes = lesson.scenes;
@@ -94,9 +99,8 @@ export function LessonPlayer({
     setWarmupSelected(null);
     setWarmupPassedOnce(false);
     setCheckedChunks({});
-    setTutorStatus('idle');
+    setTutorHelpOpen(false);
     setWorkedExampleActiveStep(0);
-    setShowExtraNotes(false);
     return () => {
       stopSpeech();
     };
@@ -120,48 +124,11 @@ export function LessonPlayer({
   if (!currentScene) return null;
 
   const progressPercent = Math.round(((sceneIndex + 1) / scenes.length) * 100);
-
-  const sceneStageLabel = (() => {
-    if (currentScene.componentType === 'WORKED_EXAMPLE_SPLIT') {
-      return '示範對比';
-    }
-    if (currentScene.componentType === 'WARMUP_CHECK') {
-      return '暖身確認';
-    }
-    if (currentScene.componentType === 'TOPIC_SIGNAL_BOX') {
-      return '延伸補充';
-    }
-    if (currentScene.componentType === 'SPATIAL_3D_SCENE') {
-      return '空間觀察';
-    }
-    return sceneIndex === 0 ? '觀念圖解' : '思考流程';
-  })();
-
-  const tutorIntro = (() => {
-    if (sceneIndex === 0) {
-      return isLowerGrade
-        ? '我是小智老師，先看圖解，再點讀下方重點卡喔！'
-        : '我是小智老師，先抓穩這課的核心觀念，等一下闖關會更順手！';
-    }
-    if (currentScene.componentType === 'WORKED_EXAMPLE_SPLIT') {
-      return isLowerGrade
-        ? '一起看示範題，左邊看步驟、右邊避開陷阱！'
-        : '看一題實戰拆解：左邊照步驟思考，右邊避開最常見的陷阱。';
-    }
-    if (currentScene.componentType === 'WARMUP_CHECK') {
-      return '進場前零扣血暖身！答對就能解鎖 +10 XP 與實戰挑戰喔！';
-    }
-    if (currentScene.componentType === 'TOPIC_SIGNAL_BOX') {
-      return '這區是延伸補充，幫你把觀念連得更完整！';
-    }
-    return isLowerGrade
-      ? '把剛剛學到的重點連成小地圖，等一下就不會忘記！'
-      : '把本課重點連成知識架構，作答時能更快找出線索！';
-  })();
+  const sceneStageLabel = getSceneStepLabel(currentScene, sceneIndex);
 
   const eliminatedWarmupOptionIndex = (() => {
     if (
-      tutorStatus !== 'reexplain' ||
+      !tutorHelpOpen ||
       currentScene.componentType !== 'WARMUP_CHECK' ||
       !currentScene.warmupCheck
     ) {
@@ -186,7 +153,7 @@ export function LessonPlayer({
       const trap = currentScene.workedExampleData?.commonErrorContrast;
       return [
         firstStep ? `先看第 1 步：「${firstStep}」` : '先看左欄第 1 步找線索。',
-        trap ? `再特別留意紅框陷阱：${trap}` : '',
+        trap ? `再特別留意紅框避錯提醒：${trap}` : '',
       ]
         .filter(Boolean)
         .join(' ');
@@ -199,16 +166,16 @@ export function LessonPlayer({
         eliminatedWarmupOptionIndex !== null
           ? `小智老師先幫你排除第 ${eliminatedWarmupOptionIndex + 1} 個選項「${currentScene.warmupCheck.options[eliminatedWarmupOptionIndex]}」，`
           : '';
-      return `${eliminatedHint}試著從剩下的選項中，找出符合題幹條件的答案！提示：${currentScene.warmupCheck.feedbackRetry}`;
+      return `${eliminatedHint}試著從剩下的選項中，找出符合本課規則的答案！提示：${currentScene.warmupCheck.feedbackRetry}`;
     }
     const parts: string[] = [];
     if (currentScene.analogyAnchor) {
-      parts.push(`你可以這樣想：${currentScene.analogyAnchor}`);
+      parts.push(`換個方式想像：${currentScene.analogyAnchor}`);
     }
     if (currentScene.cognitiveChunks.length > 0) {
       const targetIdx = firstUncheckedChunkIdx >= 0 ? firstUncheckedChunkIdx : 0;
       parts.push(
-        `建議先看上方圖解，再點讀第 ${targetIdx + 1} 張重點卡：「${currentScene.cognitiveChunks[targetIdx]}」。`,
+        `先看上方圖解，再點讀第 ${targetIdx + 1} 條規則：「${currentScene.cognitiveChunks[targetIdx]}」。`,
       );
     }
     return parts.join(' ');
@@ -219,9 +186,8 @@ export function LessonPlayer({
     playTap();
     stopSpeech();
     setWarmupSelected(null);
-    setTutorStatus('idle');
+    setTutorHelpOpen(false);
     setWorkedExampleActiveStep(0);
-    setShowExtraNotes(false);
     setSceneIndex((prev) => prev - 1);
   };
 
@@ -230,9 +196,8 @@ export function LessonPlayer({
     playTap();
     stopSpeech();
     setWarmupSelected(null);
-    setTutorStatus('idle');
+    setTutorHelpOpen(false);
     setWorkedExampleActiveStep(0);
-    setShowExtraNotes(false);
     setSceneIndex((prev) => prev + 1);
   };
 
@@ -357,115 +322,39 @@ export function LessonPlayer({
           )}
         </div>
 
-        {/* 1-on-1 Private Tutor Companion Bubble */}
-        <div className="rounded-2xl border-2 border-amber-200 bg-gradient-to-r from-amber-50 via-orange-50/60 to-sky-50/70 p-4">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-400 text-slate-900 shadow-xs">
-                <GraduationCap className="h-5 w-5" />
-              </div>
-              <div className="space-y-1">
-                <div className="flex items-center gap-1.5 text-xs font-black text-amber-900">
-                  <Sparkles className="h-3.5 w-3.5 text-amber-600" />
-                  <span>小智家教老師陪你學</span>
-                </div>
-                <p className="text-xs leading-relaxed font-bold text-slate-700 sm:text-sm">
-                  {tutorIntro}
-                </p>
-              </div>
-            </div>
-
-            {speechAvailable && (
-              <button
-                type="button"
-                onClick={() => {
-                  playTap();
-                  speakText(`${tutorIntro} ${currentScene.narrationText}`, 'zh-TW', {
-                    grade: speechGrade,
-                    slowMode: speechSlowMode,
-                  });
-                }}
-                className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-amber-300 bg-white px-2.5 py-1.5 text-xs font-black text-amber-900 hover:bg-amber-100"
-              >
-                <Volume2 className="h-3.5 w-3.5" />
-                <span>聽老師講解</span>
-              </button>
-            )}
+        {/* 三步學習階梯膠囊列 */}
+        {scenes.length > 1 && (
+          <div className="flex flex-wrap items-center gap-2">
+            {scenes.map((sc, idx) => {
+              const isCurrent = idx === sceneIndex;
+              const isDone = idx < sceneIndex;
+              return (
+                <button
+                  key={sc.sceneId}
+                  type="button"
+                  onClick={() => {
+                    playTap();
+                    stopSpeech();
+                    setWarmupSelected(null);
+                    setTutorHelpOpen(false);
+                    setWorkedExampleActiveStep(0);
+                    setSceneIndex(idx);
+                  }}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-black transition ${
+                    isCurrent
+                      ? 'border-sky-500 bg-sky-500 text-white shadow-xs'
+                      : isDone
+                        ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                  }`}
+                >
+                  <span>{isDone ? '✓' : `${idx + 1}.`}</span>
+                  <span>{getSceneStepLabel(sc, idx)}</span>
+                </button>
+              );
+            })}
           </div>
-
-          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-amber-200/70 pt-3">
-            <button
-              type="button"
-              onClick={() => {
-                playTap();
-                setTutorStatus((prev) =>
-                  prev === 'understood' ? 'idle' : 'understood',
-                );
-              }}
-              aria-pressed={tutorStatus === 'understood'}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-black transition ${
-                tutorStatus === 'understood'
-                  ? 'border-emerald-400 bg-emerald-100 text-emerald-900'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-emerald-50'
-              }`}
-            >
-              <MessageCircleHeart className="h-3.5 w-3.5 text-emerald-600" />
-              <span>這段我聽懂了 ✓</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                playTap();
-                setTutorStatus((prev) =>
-                  prev === 'reexplain' ? 'idle' : 'reexplain',
-                );
-              }}
-              aria-pressed={tutorStatus === 'reexplain'}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-black transition ${
-                tutorStatus === 'reexplain'
-                  ? 'border-sky-400 bg-sky-100 text-sky-900'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-sky-50'
-              }`}
-            >
-              <HelpCircle className="h-3.5 w-3.5 text-sky-600" />
-              <span>老師，這段我有點不懂？</span>
-            </button>
-          </div>
-
-          {tutorStatus === 'understood' && (
-            <div className="mt-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-900">
-              🌟 小智老師：太棒了！你已經抓到這幕的關鍵重點，繼續往下看或點讀下方重點卡吧！
-            </div>
-          )}
-
-          {tutorStatus === 'reexplain' && (
-            <div className="mt-2.5 space-y-2 rounded-xl border border-sky-200 bg-white p-3.5 text-xs leading-relaxed font-bold text-slate-700 sm:text-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-black text-sky-900">
-                  💬 小智老師換個更簡單的方式說給你聽：
-                </span>
-                {speechAvailable && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playTap();
-                      speakText(tutorReexplainText, 'zh-TW', {
-                        grade: speechGrade,
-                        slowMode: true,
-                      });
-                    }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-black text-sky-800 hover:bg-sky-100"
-                  >
-                    <Volume2 className="h-3 w-3" />
-                    <span>聽老師慢慢說</span>
-                  </button>
-                )}
-              </div>
-              <p>{tutorReexplainText}</p>
-            </div>
-          )}
-        </div>
+        )}
 
         {currentScene.componentType === 'ANCHOR_SCENE' && (
           <div className="space-y-4">
@@ -478,41 +367,28 @@ export function LessonPlayer({
             )}
 
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              <p className="text-sm leading-relaxed font-bold text-slate-800 sm:text-base">
+              <p
+                className={`leading-relaxed font-bold text-slate-800 ${
+                  isLowerGrade ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
+                }`}
+              >
                 {currentScene.narrationText}
               </p>
             </div>
 
             {currentScene.analogyAnchor && (
-              <div className="rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-2.5 text-xs font-bold text-amber-900 sm:text-sm">
-                <button
-                  type="button"
-                  onClick={() => {
-                    playTap();
-                    setShowExtraNotes((prev) => !prev);
-                  }}
-                  aria-expanded={showExtraNotes || tutorStatus === 'reexplain'}
-                  className="flex w-full items-center justify-between gap-2 text-left font-black text-amber-900"
-                >
-                  <span className="flex items-center gap-2">
-                    <Lightbulb className="h-4 w-4 shrink-0 text-amber-600" />
-                    <span>生活類比小故事（點擊展開）</span>
-                  </span>
-                  <span className="text-[11px] text-amber-700">
-                    {showExtraNotes || tutorStatus === 'reexplain' ? '收起 ▲' : '看例子 ▼'}
-                  </span>
-                </button>
-                {(showExtraNotes || tutorStatus === 'reexplain') && (
-                  <p className="mt-2 border-t border-amber-200/70 pt-2 leading-relaxed">
-                    {currentScene.analogyAnchor}
-                  </p>
-                )}
+              <div className="flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-xs leading-relaxed font-bold text-amber-950 sm:text-sm">
+                <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                <div>
+                  <span className="font-black text-amber-800">💡 生活想像一下：</span>
+                  <span>{currentScene.analogyAnchor}</span>
+                </div>
               </div>
             )}
 
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-black text-slate-500">
-                <span>點擊重點卡可單獨朗讀並標記「我看懂了」：</span>
+                <span>📌 核心規則（點一張可朗讀並記住）：</span>
                 <span className="rounded-full bg-sky-100 px-2 py-0.5 text-sky-800">
                   已掌握{' '}
                   {
@@ -520,7 +396,7 @@ export function LessonPlayer({
                       (_c, i) => checkedChunks[`${currentScene.sceneId}-${i}`],
                     ).length
                   }{' '}
-                  / {currentScene.cognitiveChunks.length} 個重點
+                  / {currentScene.cognitiveChunks.length}
                 </span>
               </div>
               <div className="grid gap-2 sm:grid-cols-2">
@@ -528,7 +404,7 @@ export function LessonPlayer({
                   const key = `${currentScene.sceneId}-${idx}`;
                   const checked = Boolean(checkedChunks[key]);
                   const isTutorHighlighted =
-                    tutorStatus === 'reexplain' &&
+                    tutorHelpOpen &&
                     !checked &&
                     idx ===
                       (firstUncheckedChunkIdx >= 0 ? firstUncheckedChunkIdx : 0);
@@ -581,6 +457,10 @@ export function LessonPlayer({
 
         {currentScene.componentType === 'WORKED_EXAMPLE_SPLIT' && (
           <div className="space-y-4">
+            <p className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-relaxed font-bold text-slate-800 sm:text-base">
+              {currentScene.narrationText}
+            </p>
+
             {currentScene.visualSpec && (
               <LessonDiagram
                 key={currentScene.sceneId}
@@ -590,18 +470,21 @@ export function LessonPlayer({
               />
             )}
 
-            <p className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-relaxed font-bold text-slate-800">
-              {currentScene.narrationText}
-            </p>
-
             {currentScene.workedExampleData && (
               <WorkedExampleSplit
                 data={currentScene.workedExampleData}
-                title="正反示範對比（點擊步驟可同步亮起上方圖解）"
+                title="正反示範對比（點步驟可同步亮起上方圖解）"
                 activeStepIndex={workedExampleActiveStep}
                 onActiveStepChange={(stepIdx) => {
                   playTap();
                   setWorkedExampleActiveStep(stepIdx);
+                }}
+                onSpeakStep={(stepText) => {
+                  if (!speechAvailable) return;
+                  speakText(stepText, 'zh-TW', {
+                    grade: speechGrade,
+                    slowMode: speechSlowMode,
+                  });
                 }}
               />
             )}
@@ -808,6 +691,49 @@ export function LessonPlayer({
             )}
           </div>
         )}
+
+        {/* 底部按需求助（On-Demand Tutor Help） */}
+        <div className="rounded-2xl border border-sky-100 bg-sky-50/40 px-3.5 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                setTutorHelpOpen((prev) => !prev);
+              }}
+              aria-expanded={tutorHelpOpen}
+              className="inline-flex items-center gap-1.5 text-xs font-black text-sky-800 hover:text-sky-950"
+            >
+              <HelpCircle className="h-4 w-4 text-sky-600" />
+              <span>
+                {tutorHelpOpen
+                  ? '收起小智老師提示'
+                  : '這頁有點卡？點這裡請小智老師換個說法'}
+              </span>
+            </button>
+            {tutorHelpOpen && speechAvailable && (
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  speakText(tutorReexplainText, 'zh-TW', {
+                    grade: speechGrade,
+                    slowMode: true,
+                  });
+                }}
+                className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-white px-2.5 py-1 text-[11px] font-black text-sky-800 hover:bg-sky-100"
+              >
+                <Volume2 className="h-3 w-3" />
+                <span>慢速聽提示</span>
+              </button>
+            )}
+          </div>
+          {tutorHelpOpen && (
+            <p className="mt-2 border-t border-sky-200/70 pt-2 text-xs leading-relaxed font-bold text-slate-700 sm:text-sm">
+              💬 小智老師：{tutorReexplainText}
+            </p>
+          )}
+        </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
           <button

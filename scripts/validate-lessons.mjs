@@ -32,6 +32,10 @@ const ALLOWED_TEMPLATES = new Set([
   'place_value',
   'cycle_loop',
   'timeline',
+  'line_chart',
+  'lever_balance',
+  'circuit_switch',
+  'word_parts',
 ]);
 const BANNED_SEDUCTIVE_TOKENS = [
   '吉祥物',
@@ -41,6 +45,31 @@ const BANNED_SEDUCTIVE_TOKENS = [
   '華麗動畫',
   '炫酷',
 ];
+
+const HOLLOW_LESSON_PATTERNS = [
+  /掌握「[^」]+」的核心知識與生活應用/,
+  /想成一張尋寶圖/,
+  /探索指南，先看懂核心線索/,
+  /我們要一起掌握本課最重要的學習重點與應用/,
+  /過關關鍵：能把「[^」]+」的觀念用在生活情境與題目判斷上/,
+  /掌握重點不迷路/,
+  /哪一項才是正確的學習重點/,
+  /數學學習三步驟/,
+  /英語學習三步驟/,
+  /學習行動小秘訣/,
+  /先圈出題目中的數字、單位與關鍵問句，想清楚要用哪個運算或圖形概念/,
+  /第 1 步（圈出條件）：找出題目給的數字與單位/,
+];
+
+function checkHollowBoilerplate(text, where, errors) {
+  if (typeof text !== 'string' || !text) return;
+  for (const re of HOLLOW_LESSON_PATTERNS) {
+    if (re.test(text)) {
+      errors.push(`${where} 含空洞套話（命中 ${re.source}）`);
+      break;
+    }
+  }
+}
 
 function walkJsonFiles(dir) {
   if (!fs.existsSync(dir)) return [];
@@ -274,6 +303,26 @@ export function validateLessonPack(
       checkSeductiveTokens(scene.narrationText, sceneWhere, errors);
       checkSeductiveTokens(scene.analogyAnchor, sceneWhere, errors);
       checkSeductiveTokens(scene.topicSignalTitle, sceneWhere, errors);
+      checkHollowBoilerplate(scene.title, `${sceneWhere} title`, errors);
+      checkHollowBoilerplate(scene.narrationText, `${sceneWhere} narrationText`, errors);
+      checkHollowBoilerplate(scene.analogyAnchor, `${sceneWhere} analogyAnchor`, errors);
+      if (Array.isArray(scene.cognitiveChunks)) {
+        scene.cognitiveChunks.forEach((c, idx) =>
+          checkHollowBoilerplate(c, `${sceneWhere} cognitiveChunks[${idx}]`, errors),
+        );
+      }
+      if (scene.workedExampleData) {
+        (scene.workedExampleData.steps || []).forEach((st, idx) =>
+          checkHollowBoilerplate(st, `${sceneWhere} steps[${idx}]`, errors),
+        );
+      }
+      if (scene.warmupCheck) {
+        checkHollowBoilerplate(
+          scene.warmupCheck.prompt,
+          `${sceneWhere} warmupCheck.prompt`,
+          errors,
+        );
+      }
 
       if (typeof scene.narrationText === 'string') {
         if (/「([^」]+)」的「\1」/.test(scene.narrationText)) {
@@ -352,15 +401,30 @@ export function validateLessonPack(
             );
           }
           checkSeductiveTokens(text, `${sceneWhere} ${fieldName}`, errors);
+          checkHollowBoilerplate(text, `${sceneWhere} ${fieldName}`, errors);
         };
 
-        if (
-          scene.visualSpec.templateId === 'flow_cause' &&
-          Array.isArray(params.nodes)
-        ) {
-          params.nodes.forEach((node, idx) =>
-            checkDiagramPhrase(node, `flow_cause.nodes[${idx}]`),
-          );
+        if (scene.visualSpec.templateId === 'flow_cause') {
+          if (!Array.isArray(params.nodes) || params.nodes.length === 0) {
+            if (Array.isArray(params.steps)) {
+              errors.push(
+                `${sceneWhere} flow_cause 不可僅使用 params.steps，請正規化為 params.nodes`,
+              );
+            }
+          } else {
+            params.nodes.forEach((node, idx) => {
+              checkDiagramPhrase(node, `flow_cause.nodes[${idx}]`);
+              if (
+                typeof node === 'string' &&
+                /^第\s*[0-9一二三四]+\s*步/.test(node.trim()) &&
+                [...node.trim()].length > 16
+              ) {
+                errors.push(
+                  `${sceneWhere} flow_cause.nodes[${idx}] 不可放「第X步…」長段文字（${node.slice(0, 14)}…）`,
+                );
+              }
+            });
+          }
         }
 
         if (scene.visualSpec.templateId === 'concept_map') {
@@ -377,6 +441,16 @@ export function validateLessonPack(
         }
 
         if (scene.visualSpec.templateId === 'concept_compare') {
+          checkHollowBoilerplate(
+            params.leftTitle,
+            `${sceneWhere} concept_compare.leftTitle`,
+            errors,
+          );
+          checkHollowBoilerplate(
+            params.rightTitle,
+            `${sceneWhere} concept_compare.rightTitle`,
+            errors,
+          );
           if (Array.isArray(params.leftPoints)) {
             params.leftPoints.forEach((pt, idx) =>
               checkDiagramPhrase(pt, `concept_compare.leftPoints[${idx}]`),
@@ -528,8 +602,15 @@ function runGuardrailSelfTests(validStageIds, sourceUnitIndex) {
             sceneId: 's3',
             componentType: 'SPATIAL_3D_SCENE',
             title: '語文禁止3D',
-            narrationText: '測試',
+            narrationText: '把測試單元想成一張尋寶圖就能過關',
             cognitiveChunks: ['重點1'],
+            visualSpec: {
+              templateId: 'flow_cause',
+              params: {
+                nodes: ['第 1 步（圈出條件）：這是一段太長而且開頭是第1步的圖解文字'],
+              },
+              spatialLabels: [{ id: 'l1', text: '流程圖', anchorPointId: 'bottom' }],
+            },
             factGroundingSourceId: '115-s1/g5/math#u1',
           },
         ],
@@ -550,6 +631,8 @@ function runGuardrailSelfTests(validStageIds, sourceUnitIndex) {
   assert.ok(errs.some((e) => e.includes('1–12 字')));
   assert.ok(errs.some((e) => e.includes('keepStepCardVisible')));
   assert.ok(errs.some((e) => e.includes('語文科嚴禁使用 SPATIAL_3D_SCENE')));
+  assert.ok(errs.some((e) => e.includes('含空洞套話')));
+  assert.ok(errs.some((e) => e.includes('不可放「第X步…」長段文字')));
 }
 
 function main() {

@@ -18,25 +18,25 @@
           "sceneId": "u0-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "三下暖身：課室指令與母音字母",
-          "narrationText": "歡迎來到「Get Ready」！這堂課的重點是：掌握「Get Ready」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Get Ready」常見的錯誤觀念並說明原因。",
+          "narrationText": "新學期開始了！複習教室常用指令（Open your book、Listen carefully）、五個母音字母 a, e, i, o, u，以及字尾與字首音的觀察。",
           "cognitiveChunks": [
-            "掌握「Get Ready」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Get Ready」的觀念用在生活情境與題目判斷上"
+            "五個母音字母：a, e, i, o, u",
+            "Open your book.＝打開課本",
+            "Nice to see you again!＝很高興再見到你"
           ],
-          "analogyAnchor": "把「Get Ready」想成一張尋寶圖：先看懂「掌握「Get Ready」的核心知識與生」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "五個母音字母就像英語單字的發動機，幾乎每個單字裡面都找得到它們！",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Get Ready",
+              "leftTitle": "課室英語指令",
               "leftPoints": [
-                "掌握「Get Ready」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "Open your book, please.",
+                "Stand up. / Listen carefully."
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "拼讀基礎觀察",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "母音字母：a, e, i, o, u",
+                "比對字首(bed/red)與字尾(cat/cap)"
               ]
             },
             "spatialLabels": [
@@ -57,76 +57,56 @@
         {
           "sceneId": "u0-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Get Ready：實戰例題拆解",
-          "narrationText": "我們直接用一題「Get Ready」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "用字母拼讀比對相似單字",
+          "narrationText": "看到長得很像的兩個單字（如 cat 和 cap，或 bed 和 red）時，一個字母一個字母對齊看，就能立刻找出差別！",
           "cognitiveChunks": [
-            "步驟 1：找出「Get Ready」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "cat vs cap：字尾 t 與 p 不同",
+            "bed vs red：字首 b 與 r 不同"
           ],
           "workedExampleData": {
-            "problemStatement": "新學期第一節英語課開始了，老師笑著請全班同學「打開課本」，教室裡最常聽見哪一句課室英語？",
+            "problemStatement": "比較「cat」和「cap」哪一個位置的字母不同？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：想一想「打開（open）」和「課本（book）」這兩個字合起來是哪一句！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「Open your book, please.」。\"Open your book, please.\" 意思是「請打開你的課本。」；open 是打開，book 是課本。"
+              "第 1 步：先看第一個字母，都是 c",
+              "第 2 步：再看中間的母音，都是 a",
+              "第 3 步：看最後一個字母，一個是 t、一個是 p，所以是字尾不同"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Get Ready」這題為什麼選「Open your book, please.」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：只看開頭都是 ca 就以為兩個字意思或讀音一樣。",
+            "selfExplanationPrompt": "想一想：拿到新課本先看目錄頁（單元名稱與頁碼），對學習有什麼好處？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s2/g3/english#u0",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：想一想「打開（open）」和「課本（book）」這兩個字合起來是哪一句！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「Open your book, please.」。\"Open your book, please.\" 意思是「請打開你的課本。」；open 是打開，book 是課本。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g3/english#u0"
         },
         {
           "sceneId": "u0-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "開學問候與課室禮儀",
           "topicSignalTitle": "遇到好久不見的朋友怎麼用英文打招呼？",
-          "narrationText": "延伸思考「遇到好久不見的朋友怎麼用英文打招呼？」：第1週部定英語（1節/週）起始暖身單元，融入閱讀素養教育。",
+          "narrationText": "放完寒假回到學校遇見朋友，微笑說聲「Nice to see you again!（很高興再見到你！）」，聽故事時記得「Listen carefully!（仔細聽！）」。",
           "cognitiveChunks": [
-            "第1週部定英語（1節/週）起始暖身單元，融入閱讀素養教育。",
-            "延伸提問：能用自己的話解釋「遇到好久不見的朋友怎麼用英文打招呼？」嗎？"
+            "Nice to see you again!",
+            "Listen carefully!＝仔細聽"
           ],
           "factGroundingSourceId": "115-s2/g3/english#u0"
         },
         {
           "sceneId": "u0-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Get Ready：進場前暖身確認",
-          "narrationText": "準備好挑戰「Get Ready」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "先用這題確認五個英語母音字母，再進場挑戰關卡！",
           "cognitiveChunks": [
-            "掌握「Get Ready」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "母音字母＝a, e, i, o, u"
           ],
           "warmupCheck": {
-            "prompt": "暖身練習字母拼讀基礎！在 26 個英文字母中，下列哪一組五個字母全部都是「母音字母（vowels）」？",
+            "prompt": "在 26 個英文字母中，哪一組五個字母全部都是「母音字母（vowels）」？",
             "options": [
               "b, c, d, f, g",
-              "m, n, p, q, r",
               "a, e, i, o, u",
+              "m, n, p, q, r",
               "s, t, v, w, x"
             ],
-            "answerIndex": 2,
-            "feedbackCorrect": "太棒了！你已經掌握「Get Ready」的重點：英語的五個基本母音字母就是 a, e, i, o, u，學習字母拼讀（Phonics）時每個單字幾乎都離不開它們喔！",
-            "feedbackRetry": "沒關係再試一次！小提示：念念看五個最基本的母音字母：a, e, i, o, ..."
+            "answerIndex": 1,
+            "feedbackCorrect": "答對了！a, e, i, o, u 就是五個基本母音字母。",
+            "feedbackRetry": "回想一下我們常唸的「a, e, i, o, u」五個母音喔！"
           },
           "factGroundingSourceId": "115-s2/g3/english#u0"
         }
@@ -144,25 +124,25 @@
           "sceneId": "u1-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "認識動物單字、a / an 與複數 -s",
-          "narrationText": "歡迎來到「Unit 1 Funny Animals」！這堂課的重點是：掌握「Unit 1 Funny Animals」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Unit 1 Funny Animals」常見的錯誤觀念並說明原因。",
+          "narrationText": "這單元帶我們認識各種動物名稱！說「一隻」時要注意字首發母音用 an（如 an elephant），超過一隻時字尾要加 -s（如 two ducks）。",
           "cognitiveChunks": [
-            "掌握「Unit 1 Funny Animals」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Unit 1 Funny Animals」的觀念用在生活情境與題目判斷上"
+            "字首發母音用 an（an elephant）",
+            "超過一隻加 -s（two ducks, three bears）",
+            "短母音 a：cat, rat（-at 音組）"
           ],
-          "analogyAnchor": "把「Unit 1 Funny Animals」想成一張尋寶圖：先看懂「掌握「Unit 1 Funny Anim」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "就像一隻大象念起來「a elephant」會卡住，加上 n 變成「an elephant」就變得好唸又順口！",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Unit 1 Funny Animals",
+              "leftTitle": "單數（一隻）",
               "leftPoints": [
-                "掌握「Unit 1 Funny Animals」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "字首子音：a tiger, a monkey",
+                "字首母音：an elephant, an ant"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "複數（兩隻以上）",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "不加 a / an",
+                "名詞字尾加 -s：two ducks, three bears"
               ]
             },
             "spatialLabels": [
@@ -183,77 +163,56 @@
         {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Unit 1 Funny Animals：實戰例題拆解",
-          "narrationText": "我們直接用一題「Unit 1 Funny Animals」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "判斷該用 a、an 還是加 -s",
+          "narrationText": "看到動物數量題時，先看數量是 1 隻還是 2 隻以上：1 隻就看字首是不是母音決定 a 或 an；2 隻以上就直接去掉 a/an 並在字尾加 -s。",
           "cognitiveChunks": [
-            "步驟 1：找出「Unit 1 Funny Animals」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "先數數量：1 隻用 a/an，多隻加 -s",
+            "cat 與 rat 同屬短母音 -at 音組"
           ],
           "workedExampleData": {
-            "problemStatement": "Unit 1 的標題是「Funny Animals」。在故事中看見一群做出逗趣動作的小動物時，標題裡的「funny」在中文裡是什麼意思？",
+            "problemStatement": "想用英文寫「兩隻鴨子」，應該寫「two duck」還是「two ducks」？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：點喇叭聽聽看 \"funny animals\"，想一想看到動物表演逗趣動作時你會怎麼笑！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「有趣的、滑稽好玩的」。\"funny\" 的意思是「有趣的、好笑的」，所以 \"Funny Animals\" 可以指「有趣的動物們」。"
+              "第 1 步：數量是 two（兩隻），屬於複數",
+              "第 2 步：複數前面不可以放 a 或 an",
+              "第 3 步：在 duck 字尾加上 s，寫成「two ducks」"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Unit 1 Funny Animals」這題為什麼選「有趣的、滑稽好玩的」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：寫成「two duck」（忘了加 s）或「a ducks」（把代表 1 的 a 和複數 s 混在一起）。",
+            "selfExplanationPrompt": "想一想：在動物園看見告示牌「Be kind to animals.」，是在提醒我們什麼？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s2/g3/english#u1",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：點喇叭聽聽看 \"funny animals\"，想一想看到動物表演逗趣動作時你會怎麼笑！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「有趣的、滑稽好玩的」。\"funny\" 的意思是「有趣的、好笑的」，所以 \"Funny Animals\" 可以指「有趣的動物們」。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g3/english#u1"
         },
         {
           "sceneId": "u1-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "戶外與品德教育：Be kind to animals.",
           "topicSignalTitle": "參觀動物園或生態公園要遵守什麼禮儀？",
-          "narrationText": "延伸思考「參觀動物園或生態公園要遵守什麼禮儀？」：第2-5週授課（1節/週），融入戶外教育、品德教育、閱讀素養教育。 此外，三下學習目標（p.91）：能將各課主題故事（如動物、能力、家人與職業等）運用在生活對話中，並聽辨、認讀字音及其字母拼讀單字。",
+          "narrationText": "「Be kind to animals.（善待動物）」提醒我們不拍打玻璃、不亂餵食人類零食，友善尊重每一隻小生命。",
           "cognitiveChunks": [
-            "第2-5週授課（1節/週），融入戶外教育、品德教育、閱讀素養教育。",
-            "三下學習目標（p.91）：能將各課主題故事（如動物、能力、家人與職業等）運用在生活對話中，並聽辨、認讀字音及其字母拼讀單字。",
-            "延伸提問：能用自己的話解釋「參觀動物園或生態公園要遵守什麼禮儀？」嗎？"
+            "funny＝有趣的、滑稽的",
+            "Be kind to animals.＝善待動物"
           ],
           "factGroundingSourceId": "115-s2/g3/english#u1"
         },
         {
           "sceneId": "u1-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Unit 1 Funny Animals：進場前暖身確認",
-          "narrationText": "準備好挑戰「Unit 1 Funny Animals」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "來檢核一下 a 和 an 的用法吧！",
           "cognitiveChunks": [
-            "掌握「Unit 1 Funny Animals」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "字首發母音用 an"
           ],
           "warmupCheck": {
-            "prompt": "動物主題詞彙挑戰：在動物園看到長鼻子的大象與喜歡吃香蕉的猴子，這兩種動物的英文單字依序是哪一組？",
+            "prompt": "用英文說「一隻大象」，下面哪一個寫法正確？",
             "options": [
-              "bear, tiger",
-              "bird, duck",
-              "lion, zebra",
-              "elephant, monkey"
+              "a elephant",
+              "an elephant",
+              "two elephant",
+              "an elephants"
             ],
-            "answerIndex": 3,
-            "feedbackCorrect": "太棒了！你已經掌握「Unit 1 Funny Animals」的重點：elephant 是大象，monkey 是猴子；bear 是熊、tiger 是老虎、bird 是鳥、duck 是鴨子、lion 是獅子、zebra 是斑馬。",
-            "feedbackRetry": "沒關係再試一次！小提示：找找看字數比較長、開頭是 e 的「大象」，還有 m 開頭的「猴子」！"
+            "answerIndex": 1,
+            "feedbackCorrect": "答對了！elephant 字首 e 發母音，所以要用 an elephant。",
+            "feedbackRetry": "elephant 的第一個字母是母音 e 喔，單數前面應該用 an！"
           },
           "factGroundingSourceId": "115-s2/g3/english#u1"
         }
@@ -271,25 +230,25 @@
           "sceneId": "u2-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "用 Can 問答能力與團隊合作",
-          "narrationText": "歡迎來到「Unit 2 Teamwork」！這堂課的重點是：掌握「Unit 2 Teamwork」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Unit 2 Teamwork」常見的錯誤觀念並說明原因。",
+          "narrationText": "用「Can you + 原形動詞?」問別人會不會做某件事，會就答「Yes, I can.」，不會就答「No, I can't.」。每個人專長不同，Teamwork 讓大家更強！",
           "cognitiveChunks": [
-            "掌握「Unit 2 Teamwork」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Unit 2 Teamwork」的觀念用在生活情境與題目判斷上"
+            "問能力：Can you swim / sing?",
+            "答：Yes, I can. / No, I can't.",
+            "can 後面一定要接原形動詞"
           ],
-          "analogyAnchor": "把「Unit 2 Teamwork」想成一張尋寶圖：先看懂「掌握「Unit 2 Teamwork」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "就像運動會接力賽，有人跑得快（run）、有人跳得高（jump），互助合作就是最棒的 Teamwork！",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Unit 2 Teamwork",
+              "leftTitle": "肯定能力",
               "leftPoints": [
-                "掌握「Unit 2 Teamwork」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "Yes, I can.",
+                "A bird can fly.（接原形動詞）"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "否定能力",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "No, I can't.（can't = cannot）",
+                "Let's help each other!"
               ]
             },
             "spatialLabels": [
@@ -310,76 +269,56 @@
         {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Unit 2 Teamwork：實戰例題拆解",
-          "narrationText": "我們直接用一題「Unit 2 Teamwork」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "檢查 can 後面的動詞形態",
+          "narrationText": "助動詞 can 是一個很強的幫手，它後面的動作單字（如 fly, swim, dance）永遠保持乾淨的「原形」，不用加 s 或 ing！",
           "cognitiveChunks": [
-            "步驟 1：找出「Unit 2 Teamwork」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "can 本身不加 s",
+            "can 後面的動詞不加 s 也不加 ing"
           ],
           "workedExampleData": {
-            "problemStatement": "Unit 2 的標題是「Teamwork」。在運動會大隊接力或班級分組挑戰時，老師稱讚全組展現了很棒的「Teamwork」，這個單字是什麼意思？",
+            "problemStatement": "想用英文寫「一隻小鳥會飛」，下面哪一句文法對：「A bird can flying.」還是「A bird can fly.」？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：先拆開看：「team（團隊）」加上「work（一起做）」，代表大家怎麼完成任務？，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「團隊合作、同心協力」。\"team\" 是隊伍、團隊，\"work\" 是工作、努力，合起來 \"Teamwork\" 就是「團隊合作」。"
+              "第 1 步：找到助動詞「can」",
+              "第 2 步：確認黃金規則：can 後面必須接原形動詞",
+              "第 3 步：fly 是原形動詞，flying 加了 ing 不對，所以選「A bird can fly.」"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Unit 2 Teamwork」這題為什麼選「團隊合作、同心協力」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：寫成「A bird cans fly.」或「A bird is can fly.」。",
+            "selfExplanationPrompt": "想一想：當同學不會某個動作時，說「Let's help each other!」是什麼意思？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s2/g3/english#u2",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：先拆開看：「team（團隊）」加上「work（一起做）」，代表大家怎麼完成任務？，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「團隊合作、同心協力」。\"team\" 是隊伍、團隊，\"work\" 是工作、努力，合起來 \"Teamwork\" 就是「團隊合作」。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g3/english#u2"
         },
         {
           "sceneId": "u2-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "人權與品德：Teamwork & Help Each Other",
           "topicSignalTitle": "為什麼「Let's help each other!」很重要？",
-          "narrationText": "延伸思考「為什麼「Let's help each other!」很重要？」：第6-9週授課（1節/週），融入人權教育、戶外教育、品德教育、閱讀素養教育。",
+          "narrationText": "每個人都有擅長與還在練習的事，互相尊重、說聲「Let's help each other!（讓我們彼此幫忙！）」，才能發揮真正的團隊精神。",
           "cognitiveChunks": [
-            "第6-9週授課（1節/週），融入人權教育、戶外教育、品德教育、閱讀素養教育。",
-            "延伸提問：能用自己的話解釋「為什麼「Let's help each other!」很重要？」嗎？"
+            "Teamwork＝團隊合作",
+            "jump 跳、run 跑、dance 跳"
           ],
           "factGroundingSourceId": "115-s2/g3/english#u2"
         },
         {
           "sceneId": "u2-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Unit 2 Teamwork：進場前暖身確認",
-          "narrationText": "準備好挑戰「Unit 2 Teamwork」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "來練習一題 Can 的否定回答吧！",
           "cognitiveChunks": [
-            "掌握「Unit 2 Teamwork」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "Can you...? 否定答 No, I can't."
           ],
           "warmupCheck": {
-            "prompt": "夏天的泳池派對前，你想用英文問組員「你會游泳嗎？」，哪一句問句的用法最正確？",
+            "prompt": "朋友問你「Can you swim?」，如果你還不會游泳，該怎麼回答？",
             "options": [
-              "Can you swim?",
-              "What color can you?",
-              "Are you swim?",
-              "How old can you swim?"
+              "No, I am not.",
+              "No, I can't.",
+              "Yes, I can.",
+              "No, it isn't."
             ],
-            "answerIndex": 0,
-            "feedbackCorrect": "太棒了！你已經掌握「Unit 2 Teamwork」的重點：詢問別人「會不會做某個動作（能力）」要用「Can you + 原形動詞?」，游泳是 swim，所以問 \"Can you swim?\"。",
-            "feedbackRetry": "沒關係再試一次！小提示：表示「會、能夠」的字是 Can，放在句首問「你會……嗎？」！"
+            "answerIndex": 1,
+            "feedbackCorrect": "答對了！用 Can 問就用 can 回答，否定是 No, I can't.。",
+            "feedbackRetry": "問句開頭是 Can 喔，所以否定回答要用 can't 才對！"
           },
           "factGroundingSourceId": "115-s2/g3/english#u2"
         }
@@ -397,25 +336,25 @@
           "sceneId": "u3-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "期中整合：動物能力、拼字與短母音 i",
-          "narrationText": "歡迎來到「Review 1」！這堂課的重點是：掌握「Review 1」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Review 1」常見的錯誤觀念並說明原因。",
+          "narrationText": "Review 1 把動物單字和動作能力合起來造句（例如 A fish can swim.），並複習短母音 i（pig, big, dig）以及常錯拼字（rabbit）。",
           "cognitiveChunks": [
-            "掌握「Review 1」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Review 1」的觀念用在生活情境與題目判斷上"
+            "結合動物與能力：Can a dog jump?",
+            "短母音 i：pig, big, dig",
+            "工作合作：They can work together."
           ],
-          "analogyAnchor": "把「Review 1」想成一張尋寶圖：先看懂「掌握「Review 1」的核心知識與生活」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "把動物卡和動作卡配對起來，還要檢查單字有沒有少寫字母（例如兔子 rabbit 有兩個 b）。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Review 1",
+              "leftTitle": "動物與代名詞",
               "leftPoints": [
-                "掌握「Review 1」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "Can a dog jump?",
+                "Yes, it can.（單數動物用 it）"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "拼讀與拼字重點",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "短母音 i：pig, big, dig",
+                "雙寫字母：rabbit（兩個 b）"
               ]
             },
             "spatialLabels": [
@@ -436,76 +375,56 @@
         {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Review 1：實戰例題拆解",
-          "narrationText": "我們直接用一題「Review 1」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "用事實與文法雙重檢查句子",
+          "narrationText": "做「動物＋能力」閱讀判斷題時，不只要看文法有沒有寫錯，還要想一想這隻動物在真實世界裡是不是真的會做那個動作！",
           "cognitiveChunks": [
-            "步驟 1：找出「Review 1」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "檢查 1：是否符合自然事實",
+            "檢查 2：主詞與代名詞 it 是否一致"
           ],
           "workedExampleData": {
-            "problemStatement": "跨單元知識整合！將 Unit 1 的「動物」與 Unit 2 的「能力」合起來判斷，下面哪一句英文描述最符合自然界的事實？",
+            "problemStatement": "老師指著小狗問「Can a dog jump?」，怎麼回答最正確？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：檢查動物名稱（fish, elephant, turtle）和後面的動作（swim, fly, run）哪一個合理！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「A fish can swim.」。\"A fish can swim.\"（魚會游泳）完全符合自然事實；魚和大象都不會在天空飛，烏龜跑步也不會比獅子快。"
+              "第 1 步：確認事實：小狗的確會跳躍，所以是肯定回答",
+              "第 2 步：a dog 是單數動物，回答時用代名詞「it」代替",
+              "第 3 步：問句用 Can 開頭，回答為「Yes, it can.」"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Review 1」這題為什麼選「A fish can swim.」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：回答成「Yes, it is.」（用錯 be 動詞）或「No, it can.」（前後矛盾）。",
+            "selfExplanationPrompt": "想一想：在繪本裡讀到「They can work together.」，是在稱讚角色做到什麼？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s2/g3/english#u3",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：檢查動物名稱（fish, elephant, turtle）和後面的動作（swim, fly, run）哪一個合理！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「A fish can swim.」。\"A fish can swim.\"（魚會游泳）完全符合自然事實；魚和大象都不會在天空飛，烏龜跑步也不會比獅子快。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g3/english#u3"
         },
         {
           "sceneId": "u3-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "期中拼字小提醒：rabbit 有兩個 b",
           "topicSignalTitle": "哪些動物與動作單字最容易拼錯？",
-          "narrationText": "延伸思考「哪些動物與動作單字最容易拼錯？」：第10週複習單元（1節/週），融入閱讀素養教育。",
+          "narrationText": "rabbit（兔子）中間有兩個 b（r-a-b-b-i-t），像兔子的兩隻長耳朵；swimming 中間有兩個 m，monkey 尾巴是 -key 喔。",
           "cognitiveChunks": [
-            "第10週複習單元（1節/週），融入閱讀素養教育。",
-            "延伸提問：能用自己的話解釋「哪些動物與動作單字最容易拼錯？」嗎？"
+            "rabbit 雙寫 b",
+            "pig, big, dig 同屬 -ig 音組"
           ],
           "factGroundingSourceId": "115-s2/g3/english#u3"
         },
         {
           "sceneId": "u3-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Review 1：進場前暖身確認",
-          "narrationText": "準備好挑戰「Review 1」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "試著找出和「pig」含有相同短母音 i 的單字組合吧！",
           "cognitiveChunks": [
-            "掌握「Review 1」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "短母音 i（-ig 音組）"
           ],
           "warmupCheck": {
-            "prompt": "單字分類複習：整理單字卡時，請幫忙找出哪一組的三個英文單字「全部都是動物（Animals）」？",
+            "prompt": "下面哪一組單字都含有和「pig（豬）」一樣的短母音 i？",
             "options": [
-              "swim, jump, run",
-              "tiger, zebra, lion",
-              "book, pencil, ruler",
-              "red, blue, green"
+              "hat, mat",
+              "big, dig",
+              "pen, ten",
+              "box, fox"
             ],
             "answerIndex": 1,
-            "feedbackCorrect": "太棒了！你已經掌握「Review 1」的重點：tiger（老虎）、zebra（斑馬）、lion（獅子）全都是動物單字；其他三組分別是動作、文具和顏色。",
-            "feedbackRetry": "沒關係再試一次！小提示：挑出三個你在動物園裡都看得到的單字！"
+            "feedbackCorrect": "答對了！pig, big, dig 都是短母音 i 的 -ig 音組。",
+            "feedbackRetry": "找找看中間母音字母都是「i」而且跟 pig 押韻的兩個字喔！"
           },
           "factGroundingSourceId": "115-s2/g3/english#u3"
         }
@@ -523,25 +442,25 @@
           "sceneId": "u4-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "描述怪獸外觀與母親節感恩祝福",
-          "narrationText": "歡迎來到英語課「Unit 3 The Monster Parade & Mother’s Day」的「Unit 3 The Monster Parade & Mother's Day」！這堂課的重點是：掌握「Unit 3 The Monster Parade & Mother's Day」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Unit 3 The Monster Parade & Mother's Day」常見的錯誤觀念並說明原因。",
+          "narrationText": "在怪獸大遊行（The Monster Parade）裡，我們學會用「It has ...」描述大眼睛（two big eyes）、大鼻子；也學會用英文祝福媽媽母親節快樂！",
           "cognitiveChunks": [
-            "掌握「Unit 3 The Monster Parade & Mother's Day」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Unit 3 The Monster Parade & Mother's Day」的觀念用在生活情境與題目判斷上"
+            "It has + 身體部位（單數主詞配 has）",
+            "兩隻眼睛要加 s：two big eyes",
+            "Happy Mother's Day!（五月 May 第二個星期日 Sunday）"
           ],
-          "analogyAnchor": "把「Unit 3 The Monster Parade & Mother's Day」想成一張尋寶圖：先看懂「掌握「Unit 3 The Monste」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "就像替可愛小怪獸畫自畫像，數清楚牠有幾個鼻子（a big nose）、幾隻眼睛（two big eyes），再用 has 介紹牠！",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Unit 3 The Monster Parade & Mother's Day",
+              "leftTitle": "描述怪獸外觀",
               "leftPoints": [
-                "掌握「Unit 3 The Monster Parade & Mother's Day」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "It's cute!（牠好可愛！）",
+                "It has two big eyes / a big nose."
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "母親節節慶",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "May（五月）第二個 Sunday（星期日）",
+                "Happy Mother's Day! I love you, Mom!"
               ]
             },
             "spatialLabels": [
@@ -562,77 +481,56 @@
         {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Unit 3 The Monster Parade & Mother's Day：實戰例題拆解",
-          "narrationText": "我們直接用一題「Unit 3 The Monster Parade & Mother's Day」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "用「It has ...」正確描述身體部位",
+          "narrationText": "主詞是「It」時，表示「有」要用「has」而不是 have；另外形容詞（如 big）要放在名詞（eyes）的前面喔！",
           "cognitiveChunks": [
-            "步驟 1：找出「Unit 3 The Monster Parade & Mother's Day」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "It has（不用 It have）",
+            "形容詞放名詞前面：two big eyes"
           ],
           "workedExampleData": {
-            "problemStatement": "Unit 3 的標題是「The Monster Parade」。故事裡的主角「monster」指的是什麼？",
+            "problemStatement": "想寫「牠有兩隻大眼睛」，下面哪一句正確：「It have two big eye.」還是「It has two big eyes.」？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：聽聽看語音唸的 \"The Monster Parade\"，想像一群可愛的生物走在遊行隊伍裡！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「怪獸、小怪物」。\"monster\" 是怪獸、怪物，\"The Monster Parade\" 就是「怪獸大遊行」。"
+              "第 1 步：主詞是第三人稱單數 It，動詞要用「has」",
+              "第 2 步：形容詞 big 放在名詞前面，變成「big eyes」",
+              "第 3 步：因為是兩隻眼睛（two），eye 要加 s，所以寫「It has two big eyes.」"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Unit 3 The Monster Parade & Mother's Day」這題為什麼選「怪獸、小怪物」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：誤寫成「It have ...」或忘記把兩隻眼睛加上複數 s。",
+            "selfExplanationPrompt": "想一想：母親節是五月的第二個星期日，英文裡的「五月」和「星期日」怎麼拼？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s2/g3/english#u4",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：聽聽看語音唸的 \"The Monster Parade\"，想像一群可愛的生物走在遊行隊伍裡！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「怪獸、小怪物」。\"monster\" 是怪獸、怪物，\"The Monster Parade\" 就是「怪獸大遊行」。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g3/english#u4"
         },
         {
           "sceneId": "u4-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "家庭與國際教育：Mother's Day",
           "topicSignalTitle": "母親節卡片可以寫哪些溫暖的英文？",
-          "narrationText": "延伸思考「母親節卡片可以寫哪些溫暖的英文？」：第11-12、14-15週授課（1節/週），融入家庭教育、品德教育、閱讀素養教育。 此外，第13週節慶教學（1節/週），融入國際教育、閱讀素養教育。",
+          "narrationText": "在卡片寫上「Happy Mother's Day!」、「I love you, Mom! Thank you!」或「I can help you, Mom!」，用行動感謝媽媽的辛勞。",
           "cognitiveChunks": [
-            "第11-12、14-15週授課（1節/週），融入家庭教育、品德教育、閱讀素養教育。",
-            "第13週節慶教學（1節/週），融入國際教育、閱讀素養教育。",
-            "延伸提問：能用自己的話解釋「母親節卡片可以寫哪些溫暖的英文？」嗎？"
+            "Happy Mother's Day!",
+            "I love you, Mom! Thank you!"
           ],
           "factGroundingSourceId": "115-s2/g3/english#u4"
         },
         {
           "sceneId": "u4-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Unit 3 The Monster Parade & Mother's Day：進場前暖身確認",
-          "narrationText": "準備好挑戰「Unit 3 The Monster Parade & Mother's Day」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "先檢核一題「It has ...」的文法再出發！",
           "cognitiveChunks": [
-            "掌握「Unit 3 The Monster Parade & Mother's Day」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "It has + 數量 + 形容詞 + 部位"
           ],
           "warmupCheck": {
-            "prompt": "在熱鬧的遊行隊伍中，看到一隻圓滾滾、呆萌呆萌的小怪獸，想用英文誇獎「牠好可愛！」，應該說哪一句？",
+            "prompt": "想誇獎一隻可愛小怪獸「牠有兩隻大眼睛」，下面哪一句英文完全正確？",
             "options": [
-              "It is seven!",
-              "It is blue and red!",
-              "It's cute!",
-              "I'm hungry!"
+              "It have two big eye.",
+              "It has two big eyes.",
+              "It has two eye big.",
+              "It is two big eyes."
             ],
-            "answerIndex": 2,
-            "feedbackCorrect": "太棒了！你已經掌握「Unit 3 The Monster Parade & Mother's Day」的重點：\"cute\" 的意思是「可愛的」，看到可愛的事物或小動物常說 \"It's cute!\"（或 \"So cute!\"）。",
-            "feedbackRetry": "沒關係再試一次！小提示：記得這個字只有四個字母 c-u-t-e，就是用來誇獎很可愛！"
+            "answerIndex": 1,
+            "feedbackCorrect": "答對了！It 後面用 has，而且兩隻眼睛是 two big eyes。",
+            "feedbackRetry": "記得「It」要配 has，而且「兩隻眼睛」字尾要加 s 喔！"
           },
           "factGroundingSourceId": "115-s2/g3/english#u4"
         }
@@ -650,25 +548,25 @@
           "sceneId": "u5-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "介紹家人稱謂、職業與性別平等",
-          "narrationText": "歡迎來到英語課「Unit 4 Jello’s Family」的「Unit 4 Jello's Family」！這堂課的重點是：掌握「Unit 4 Jello's Family」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Unit 4 Jello's Family」常見的錯誤觀念並說明原因。",
+          "narrationText": "這單元認識 family（家人）稱謂與 doctor、teacher、nurse、cook 等職業！問人是誰用 Who is he / she?，而且每個職業男女都能勝任。",
           "cognitiveChunks": [
-            "掌握「Unit 4 Jello's Family」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Unit 4 Jello's Family」的觀念用在生活情境與題目判斷上"
+            "問男生：Who is he? / 問女生：Who is she?",
+            "常見職業：doctor, teacher, nurse, cook",
+            "性別平等：男女都能從事任何職業"
           ],
-          "analogyAnchor": "把「Unit 4 Jello's Family」想成一張尋寶圖：先看懂「掌握「Unit 4 Jello's Fa」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "就像打開家庭相簿，指著男生用 he、女生用 she，驕傲地向朋友介紹每位家人的工作與貢獻。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Unit 4 Jello's Family",
+              "leftTitle": "家人稱謂 & 代名詞",
               "leftPoints": [
-                "掌握「Unit 4 Jello's Family」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "男生 (he)：father, brother, grandfather",
+                "女生 (she)：mother, sister, grandmother"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "職業介紹 & 性別平等",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "He is a doctor. / She is a cook.",
+                "男女都能當醫生、護理師或警察"
               ]
             },
             "spatialLabels": [
@@ -689,76 +587,56 @@
         {
           "sceneId": "u5-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Unit 4 Jello's Family：實戰例題拆解",
-          "narrationText": "我們直接用一題「Unit 4 Jello's Family」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "「Is he / she a ...?」的肯定簡答規則",
+          "narrationText": "當別人問「Is she a teacher?」時，回答的主詞要跟問句一樣用 she，而且肯定簡答的句尾不可以縮寫成 she's 喔！",
           "cognitiveChunks": [
-            "步驟 1：找出「Unit 4 Jello's Family」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "問 she 就答 she，問 he 就答 he",
+            "Yes, she is.（簡答不縮寫）"
           ],
           "workedExampleData": {
-            "problemStatement": "Unit 4 的標題是「Jello's Family」。標題裡的「family」代表這個單元的主要生活主題是什麼？",
+            "problemStatement": "同學指著阿姨問「Is she a teacher?」，如果是對的，該怎麼簡答？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：搭配三下學習目標中的「家人與職業」，猜猜看 family 指誰呢？，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「家庭與家人」。\"family\" 是「家庭、家人」，\"Jello's family\" 意思就是「Jello 的家人」。"
+              "第 1 步：確認問句的主詞是女性的「she」",
+              "第 2 步：確認是肯定回答，開頭用「Yes,」",
+              "第 3 步：照抄主詞和 be 動詞，回答「Yes, she is.」"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Unit 4 Jello's Family」這題為什麼選「家庭與家人」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：回答成「Yes, he is.」（性別代名詞用錯）或「No, she is.」（Yes/No 與後面矛盾）。",
+            "selfExplanationPrompt": "想一想：為什麼「A woman can be a police officer, and a man can be a nurse.」體現了性別平等？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s2/g3/english#u5",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：搭配三下學習目標中的「家人與職業」，猜猜看 family 指誰呢？，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「家庭與家人」。\"family\" 是「家庭、家人」，\"Jello's family\" 意思就是「Jello 的家人」。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g3/english#u5"
         },
         {
           "sceneId": "u5-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "性別平等教育：夢想不被性別限制",
           "topicSignalTitle": "男生可以當護理師、女生可以當警察嗎？",
-          "narrationText": "延伸思考「男生可以當護理師、女生可以當警察嗎？」：第16-19週授課（1節/週），融入性別平等教育、品德教育、閱讀素養教育。",
+          "narrationText": "當然可以！任何性別都能自由選擇自己喜歡且擅長的工作，每個職業都值得我們尊敬與感謝。",
           "cognitiveChunks": [
-            "第16-19週授課（1節/週），融入性別平等教育、品德教育、閱讀素養教育。",
-            "延伸提問：能用自己的話解釋「男生可以當護理師、女生可以當警察嗎？」嗎？"
+            "doctor 醫生、cook 廚師",
+            "nurse 護理師、police officer 警察"
           ],
           "factGroundingSourceId": "115-s2/g3/english#u5"
         },
         {
           "sceneId": "u5-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Unit 4 Jello's Family：進場前暖身確認",
-          "narrationText": "準備好挑戰「Unit 4 Jello's Family」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "先練習一題家人稱謂分類吧！",
           "cognitiveChunks": [
-            "掌握「Unit 4 Jello's Family」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "區分男性與女性家人稱謂"
           ],
           "warmupCheck": {
-            "prompt": "看家庭相簿時，你想指著照片裡的一位男姓親戚問朋友「他是誰？」，應該選用哪一句正確的英文問句？",
+            "prompt": "下面哪一組英文單字「全部都是女性家庭成員」？",
             "options": [
-              "Where is he?",
-              "What time is it?",
-              "How is she?",
-              "Who is he?"
+              "father, brother, grandfather",
+              "mother, sister, grandmother",
+              "father, mother, brother",
+              "brother, uncle, grandfather"
             ],
-            "answerIndex": 3,
-            "feedbackCorrect": "太棒了！你已經掌握「Unit 4 Jello's Family」的重點：疑問詞 \"Who\" 用來詢問「誰」，男生要用代名詞 he，因此「他是誰？」是 \"Who is he?\"。",
-            "feedbackRetry": "沒關係再試一次！小提示：問「是誰」要用 W 開頭的 Who，而且照片裡是男生喔！"
+            "answerIndex": 1,
+            "feedbackCorrect": "答對了！mother（媽媽）、sister（姊妹）、grandmother（祖母／外婆）都是女性家人。",
+            "feedbackRetry": "注意把含有 father、brother 或 grandfather 的選項排除掉喔！"
           },
           "factGroundingSourceId": "115-s2/g3/english#u5"
         }
@@ -776,25 +654,25 @@
           "sceneId": "u6-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "三下總複習：職業、疑問詞與短文閱讀",
-          "narrationText": "歡迎來到「Review 2」！這堂課的重點是：掌握「Review 2」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Review 2」常見的錯誤觀念並說明原因。",
+          "narrationText": "Review 2 整合整個三下的家人、職業、動作與怪獸外觀單字，複習短母音 o（dog, box, hot）與短文閱讀理解技巧！",
           "cognitiveChunks": [
-            "掌握「Review 2」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Review 2」的觀念用在生活情境與題目判斷上"
+            "疑問詞：Who 問人、Can 問能力",
+            "代名詞：he（男）、she（女）、it（動物/物）",
+            "短母音 o：dog, box, hot, pot, fox"
           ],
-          "analogyAnchor": "把「Review 2」想成一張尋寶圖：先看懂「掌握「Review 2」的核心知識與生活」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "讀英文短文就像玩偵探解謎：圈出「family、cook、cakes」等認識的關鍵字，就能輕鬆看懂整段意思！",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Review 2",
+              "leftTitle": "疑問詞與代名詞",
               "leftPoints": [
-                "掌握「Review 2」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "Who is she? / Can you sing?",
+                "brother → he, sister → she, elephant → it"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "短母音 o & 閱讀",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "dog, box, hot, pot, fox（短母音 o）",
+                "圈關鍵字看懂短文意思"
               ]
             },
             "spatialLabels": [
@@ -815,77 +693,56 @@
         {
           "sceneId": "u6-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Review 2：實戰例題拆解",
-          "narrationText": "我們直接用一題「Review 2」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "用關鍵字解讀英語短文",
+          "narrationText": "讀一段自我介紹短文時，不用害怕遇到不熟的小字，只要抓出「人稱（father）、職業（cook）、動作或物品（make yummy cakes）」，就能完整理解！",
           "cognitiveChunks": [
-            "步驟 1：找出「Review 2」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "抓出人物＋職業＋會做的事",
+            "區分短母音 o 與 u（如 box vs bus）"
           ],
           "workedExampleData": {
-            "problemStatement": "三下字彙分類總複習：請找出下面四組單字中，哪一組「全部四個字都屬於職業（Jobs）」？",
+            "problemStatement": "讀短文：「My father is a cook. He can make yummy cakes.」，這是什麼意思？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：找出一整排都是工作頭銜的選項！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「teacher, doctor, nurse, cook」。teacher（老師）、doctor（醫生）、nurse（護理師）、cook（廚師）全都是職業名稱；其餘三組分別是動物、家人與動作。"
+              "第 1 步：看到「My father is a cook.」，知道爸爸的職業是廚師",
+              "第 2 步：看到「He can make yummy cakes.」，知道他會做美味的蛋糕",
+              "第 3 步：合起來就是「Leo 的爸爸是一位很會做美味蛋糕的廚師」"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Review 2」這題為什麼選「teacher, doctor, nurse, cook」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：只看到 yummy cakes 就誤猜是 Leo 自己每天做蛋糕，沒有看清主詞是 My father 和 He。",
+            "selfExplanationPrompt": "想一想：dog, box, hot, bus 四個字裡，哪一個的母音字母與發音和其他三個不同？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s2/g3/english#u6",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：找出一整排都是工作頭銜的選項！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「teacher, doctor, nurse, cook」。teacher（老師）、doctor（醫生）、nurse（護理師）、cook（廚師）全都是職業名稱；其餘三組分別是動物、家人與動作。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g3/english#u6"
         },
         {
           "sceneId": "u6-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "三下英語總檢查清單",
           "topicSignalTitle": "進入期末總複習關卡前最後確認！",
-          "narrationText": "延伸思考「進入期末總複習關卡前最後確認！」：第20-21週複習單元（1節/週），融入閱讀素養教育。 此外，補充備註：大忠國小三年級另有校訂彈性課程【雙語讀劇】（每週1節，簡明玉設計，見 6-1 p.640、6-2-1 p.699-704、6-4 p.1078-1086、6-5 p.1134），三下單元包含「字母大亂鬥」、「寵物與我」、「箇中好手」、「節慶介紹：母親節」、「我的家庭」、「職業萬花筒」、「向世界說謝謝」。",
+          "narrationText": "確認你已經能分清楚「職業類（teacher, doctor, nurse, cook）」與「家人類（brother, sister）」單字，並會用 he, she, it 替換主詞，就可以出發挑戰囉！",
           "cognitiveChunks": [
-            "第20-21週複習單元（1節/週），融入閱讀素養教育。",
-            "補充備註：大忠國小三年級另有校訂彈性課程【雙語讀劇】（每週1節，簡明玉設計，見 6-1 p.640、6-2-1 p.699-704、6-4 p.1078-1086、6-5 p.1134），三下單元包含「字母大亂鬥」、「寵物與我」、「箇中好手」、「節慶介紹：母親節」、「我的家庭」、「職業萬花筒」、「向世界說謝謝」。",
-            "延伸提問：能用自己的話解釋「進入期末總複習關卡前最後確認！」嗎？"
+            "teacher, doctor, nurse, cook 都是職業",
+            "Happy Mother's Day! I love my family."
           ],
           "factGroundingSourceId": "115-s2/g3/english#u6"
         },
         {
           "sceneId": "u6-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Review 2：進場前暖身確認",
-          "narrationText": "準備好挑戰「Review 2」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "最後一題暖身，檢查代名詞 he, she, it 的替換是否都熟練了！",
           "cognitiveChunks": [
-            "掌握「Review 2」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "男用 he、女用 she、動物用 it"
           ],
           "warmupCheck": {
-            "prompt": "句型疑問詞總配對：想要用英文分別問「她是誰？」與「你會唱歌嗎？」，兩句的開頭空格「____ is she? / ____ you sing?」依序該填入哪兩個字？",
+            "prompt": "用代名詞分別代替「my brother（哥哥）」、「my sister（姊姊）」與「an elephant（大象）」，依序是哪一組？",
             "options": [
-              "Who / Can",
-              "What / Is",
-              "How / Are",
-              "Where / Who"
+              "she, he, it",
+              "he, she, it",
+              "it, he, she",
+              "he, it, she"
             ],
-            "answerIndex": 0,
-            "feedbackCorrect": "太棒了！你已經掌握「Review 2」的重點：問人「是誰」用 Who（Who is she?）；問是否擁有「能力」用 Can（Can you sing?）。",
-            "feedbackRetry": "沒關係再試一次！小提示：問人物身分用 W 開頭的 Who，問會不會做某個動作則用 C 開頭的 Can！"
+            "answerIndex": 1,
+            "feedbackCorrect": "完全正確！男生用 he、女生用 she、動物用 it，準備好挑戰 Review 2 了！",
+            "feedbackRetry": "再確認一次順序：哥哥（男）→ 姊姊（女）→ 大象（動物）喔！"
           },
           "factGroundingSourceId": "115-s2/g3/english#u6"
         }

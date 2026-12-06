@@ -8,6 +8,7 @@ interface WorkedExampleSplitProps {
   title?: string;
   activeStepIndex?: number;
   onActiveStepChange?: (idx: number) => void;
+  onSpeakStep?: (stepText: string) => void;
   onDismiss?: () => void;
 }
 
@@ -17,6 +18,7 @@ export function WorkedExampleSplit({
   title = '🧭 解題示範對比卡（先穩住觀念再繼續！）',
   activeStepIndex,
   onActiveStepChange,
+  onSpeakStep,
   onDismiss,
 }: WorkedExampleSplitProps) {
   const [revealedCount, setRevealedCount] = useState<number>(() =>
@@ -64,7 +66,7 @@ export function WorkedExampleSplit({
         <div className="rounded-xl border border-emerald-200 bg-white p-3.5">
           <div className="mb-2 flex items-center gap-1.5 text-xs font-black text-emerald-800 sm:text-sm">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-            <span>正確思考步驟</span>
+            <span>✅ 正確思考步驟</span>
           </div>
 
           <ol className="space-y-1.5">
@@ -74,7 +76,10 @@ export function WorkedExampleSplit({
                 <li key={idx}>
                   <button
                     type="button"
-                    onClick={() => onActiveStepChange?.(idx)}
+                    onClick={() => {
+                      onActiveStepChange?.(idx);
+                      onSpeakStep?.(step);
+                    }}
                     className={`w-full rounded-lg px-2.5 py-1.5 text-left text-xs leading-relaxed font-bold transition sm:text-sm ${
                       isStepActive
                         ? 'bg-emerald-100 text-emerald-950 ring-2 ring-emerald-500'
@@ -110,7 +115,7 @@ export function WorkedExampleSplit({
           <div>
             <div className="mb-2 flex items-center gap-1.5 text-xs font-black text-rose-800 sm:text-sm">
               <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
-              <span>小心這個錯誤陷阱</span>
+              <span>❌ 容易踩的雷（避錯提醒）</span>
             </div>
             <p className="rounded-lg bg-white/90 px-3 py-2 text-xs leading-relaxed font-bold text-rose-900 sm:text-sm">
               {data.commonErrorContrast}

@@ -1,6 +1,7 @@
 import type { SpatialLabel } from '../../../types/lesson';
 import {
   gcd,
+  listParam,
   numParam,
   strParam,
   type DiagramParams,
@@ -300,6 +301,43 @@ export function RectGeometryTemplate({
   );
 }
 
+interface ParsedMarker {
+  value: number;
+  label: string;
+}
+
+function parseNumberLineMarkers(raw: unknown): ParsedMarker[] {
+  if (!Array.isArray(raw)) return [];
+  const out: ParsedMarker[] = [];
+  for (const item of raw) {
+    if (item && typeof item === 'object' && 'value' in item) {
+      const obj = item as { value?: unknown; label?: unknown };
+      const v = Number(obj.value);
+      if (Number.isFinite(v)) {
+        out.push({
+          value: v,
+          label: typeof obj.label === 'string' && obj.label.trim() ? obj.label.trim() : String(v),
+        });
+      }
+    } else if (typeof item === 'string' && item.includes(':')) {
+      const [labelPart, valPart] = item.split(':');
+      const v = Number(valPart);
+      if (Number.isFinite(v)) {
+        out.push({ value: v, label: labelPart.trim() || String(v) });
+      }
+    }
+  }
+  return out;
+}
+
+function formatTickValue(v: number, step: number): string {
+  if (Math.abs(v) < 1e-9) return '0';
+  if (step >= 1 && Number.isInteger(Math.round(v * 1e6) / 1e6)) {
+    return String(Math.round(v));
+  }
+  return String(Number(v.toFixed(4)));
+}
+
 export function NumberLineTemplate({
   params,
   labels,
@@ -307,39 +345,127 @@ export function NumberLineTemplate({
   params: DiagramParams;
   labels: SpatialLabel[];
 }) {
-  const min = Math.round(numParam(params, 'min', 0));
-  const max = Math.max(min + 2, Math.round(numParam(params, 'max', 12)));
-  const step = Math.max(1, Math.round(numParam(params, 'step', 1)));
-  const stepA = Math.round(numParam(params, 'stepA', 0));
-  const stepB = Math.round(numParam(params, 'stepB', 0));
-  const highlight = numParam(params, 'highlight', Number.NaN);
+  const min = numParam(params, 'min', 0);
+  const rawMax = numParam(params, 'max', 12);
+  const max = rawMax > min ? rawMax : min + 2;
+  const span = max - min;
+  const fallbackStep = span <= 2 ? 0.2 : span >= 1000 ? Math.max(1, Math.round(span / 10)) : 1;
+  const rawStep = numParam(params, 'step', fallbackStep);
+  const step = rawStep > 0 ? rawStep : fallbackStep;
+  const stepA = numParam(params, 'stepA', 0);
+  const stepB = numParam(params, 'stepB', 0);
 
-  const startX = 26;
-  const endX = 354;
+  const highlightList: number[] = Array.isArray(params.highlight)
+    ? params.highlight.map((h) => Number(h)).filter((n) => Number.isFinite(n))
+    : Number.isFinite(numParam(params, 'highlight', Number.NaN))
+      ? [numParam(params, 'highlight', Number.NaN)]
+      : [];
+
+  const markers = parseNumberLineMarkers(params.markers);
+
+  const startX = 28;
+  const endX = 352;
   const lineY = 74;
-  const toX = (v: number) => startX + ((v - min) / (max - min)) * (endX - startX);
 
+  // 若 markers 橫跨多個數量級（如 0.001 ~ 1000 十進位），改用等距階梯呈現避免標籤重疊
+  const useLogMarkerLayout =
+    markers.length >= 2 &&
+    markers.every((m) => m.value > 0) &&
+    Math.max(...markers.map((m) => m.value)) / Math.min(...markers.map((m) => m.value)) >= 50;
+
+  if (markers.length >= 2 && useLogMarkerLayout) {
+    const stepW = (endX - startX) / (markers.length - 1);
+    return (
+      <svg
+        viewBox="0 0 380 128"
+        className="h-auto w-full max-w-lg"
+        role="img"
+        aria-label="十進位階梯數線圖"
+      >
+        {labels[0] && (
+          <text
+            x="190"
+            y="16"
+            textAnchor="middle"
+            className="fill-slate-800 text-xs font-black"
+          >
+            {labels[0].text}
+          </text>
+        )}
+        <line x1={startX} y1={lineY} x2={endX} y2={lineY} stroke="#0f172a" strokeWidth="2.5" />
+        {markers.map((m, idx) => {
+          const x = startX + idx * stepW;
+          return (
+            <g key={`${m.value}-${idx}`}>
+              {idx < markers.length - 1 && (
+                <path
+                  d={`M ${x} ${lineY - 6} Q ${x + stepW / 2} ${lineY - 30} ${x + stepW} ${lineY - 6}`}
+                  fill="none"
+                  stroke="#0284c7"
+                  strokeWidth="1.8"
+                  strokeDasharray="3 2"
+                />
+              )}
+              {idx < markers.length - 1 && (
+                <text
+                  x={x + stepW / 2}
+                  y={lineY - 24}
+                  textAnchor="middle"
+                  className="fill-sky-700 text-[9px] font-black"
+                >
+                  ×10
+                </text>
+              )}
+              <circle cx={x} cy={lineY} r="5.5" fill="#0ea5e9" stroke="#0f172a" strokeWidth="1.5" />
+              <text
+                x={x}
+                y={lineY + 18}
+                textAnchor="middle"
+                className="fill-slate-900 text-[10px] font-black"
+              >
+                {m.value}
+              </text>
+              <text
+                x={x}
+                y={lineY + 32}
+                textAnchor="middle"
+                className="fill-sky-800 text-[10px] font-black"
+              >
+                {m.label}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    );
+  }
+
+  const toX = (v: number) => startX + ((v - min) / span) * (endX - startX);
+
+  const safeStep = span / step > 20 ? span / 10 : step;
   const ticks: number[] = [];
-  for (let v = min; v <= max && ticks.length <= 25; v += step) {
+  for (let i = 0; i <= 20; i++) {
+    const v = Number((min + i * safeStep).toFixed(6));
+    if (v > max + 1e-6) break;
     ticks.push(v);
   }
 
   const jumpsA: number[] = [];
-  if (stepA > 0) {
-    for (let v = min; v + stepA <= max; v += stepA) {
+  if (stepA > 0 && span / stepA <= 20) {
+    for (let v = min; v + stepA <= max + 1e-6; v = Number((v + stepA).toFixed(6))) {
       jumpsA.push(v);
     }
   }
 
   const jumpsB: number[] = [];
-  if (stepB > 0) {
-    for (let v = min; v + stepB <= max; v += stepB) {
+  if (stepB > 0 && span / stepB <= 20) {
+    for (let v = min; v + stepB <= max + 1e-6; v = Number((v + stepB).toFixed(6))) {
       jumpsB.push(v);
     }
   }
 
   const commonMultiples: number[] = [];
-  if (stepA > 0 && stepB > 0) {
+  if (stepA >= 1 && stepB >= 1 && Number.isInteger(stepA) && Number.isInteger(stepB)) {
     const lcmVal = (stepA * stepB) / gcd(stepA, stepB);
     for (let v = lcmVal; v <= max; v += lcmVal) {
       commonMultiples.push(v);
@@ -348,7 +474,7 @@ export function NumberLineTemplate({
 
   return (
     <svg
-      viewBox="0 0 380 120"
+      viewBox="0 0 380 124"
       className="h-auto w-full max-w-lg"
       role="img"
       aria-label={`數線圖 ${min} 到 ${max}`}
@@ -407,7 +533,7 @@ export function NumberLineTemplate({
       {ticks.map((v) => {
         const x = toX(v);
         const isCommon = commonMultiples.includes(v);
-        const isMarked = Number.isFinite(highlight) && Math.abs(v - highlight) < 1e-6;
+        const isMarked = highlightList.some((h) => Math.abs(v - h) < 1e-6);
         return (
           <g key={v}>
             <line
@@ -436,7 +562,24 @@ export function NumberLineTemplate({
                 isCommon || isMarked ? 'fill-rose-700' : 'fill-slate-700'
               }`}
             >
-              {v}
+              {formatTickValue(v, safeStep)}
+            </text>
+          </g>
+        );
+      })}
+
+      {markers.map((m, idx) => {
+        const x = toX(Math.max(min, Math.min(max, m.value)));
+        return (
+          <g key={`mk-${idx}`}>
+            <circle cx={x} cy={lineY} r="5.5" fill="#0284c7" stroke="#0f172a" strokeWidth="1.5" />
+            <text
+              x={x}
+              y={lineY - 12}
+              textAnchor="middle"
+              className="fill-sky-800 text-[9px] font-black"
+            >
+              {m.label}
             </text>
           </g>
         );
@@ -445,7 +588,7 @@ export function NumberLineTemplate({
       {labels[1] && (
         <text
           x="190"
-          y="113"
+          y="115"
           textAnchor="middle"
           className="fill-slate-600 text-[11px] font-bold"
         >
@@ -732,3 +875,219 @@ export function PlaceValueTemplate({
     </svg>
   );
 }
+
+interface LinePoint {
+  label: string;
+  value: number;
+}
+
+export function LineChartTemplate({
+  params,
+  labels,
+  activeIndex,
+  onSelectNode,
+}: {
+  params: DiagramParams;
+  labels: SpatialLabel[];
+  activeIndex: number | null;
+  onSelectNode: NodeSelectHandler;
+}) {
+  const unit = strParam(params, 'unit', '');
+  const rawPoints = listParam(params, 'points');
+  const parsedPoints: LinePoint[] = rawPoints
+    .map((entry) => {
+      const [lbl, valStr] = entry.split(':');
+      const v = Number(valStr);
+      if (!lbl || !Number.isFinite(v)) return null;
+      return { label: lbl.trim(), value: v };
+    })
+    .filter((p): p is LinePoint => p !== null);
+
+  const points: LinePoint[] =
+    parsedPoints.length >= 2
+      ? parsedPoints
+      : [
+          { label: '1月', value: 16 },
+          { label: '2月', value: 18 },
+          { label: '3月', value: 21 },
+          { label: '4月', value: 26 },
+        ];
+
+  const vals = points.map((p) => p.value);
+  const minVal = Math.min(...vals);
+  const maxVal = Math.max(...vals);
+  const pad = Math.max(2, Math.ceil((maxVal - minVal) * 0.25));
+  const yMin = Math.floor(minVal - pad);
+  const yMax = Math.ceil(maxVal + pad);
+  const ySpan = Math.max(1, yMax - yMin);
+
+  const leftX = 52;
+  const rightX = 398;
+  const topY = 26;
+  const bottomY = 140;
+  const stepX = (rightX - leftX) / Math.max(1, points.length - 1);
+  const toX = (i: number) => leftX + i * stepX;
+  const toY = (v: number) => bottomY - ((v - yMin) / ySpan) * (bottomY - topY);
+
+  const paramSeg = Math.round(numParam(params, 'highlightSegment', 0));
+  const selectedSeg =
+    activeIndex !== null
+      ? Math.max(0, Math.min(points.length - 2, activeIndex))
+      : Math.max(0, Math.min(points.length - 2, paramSeg));
+
+  return (
+    <svg
+      viewBox="0 0 430 186"
+      className="h-auto w-full max-w-xl"
+      role="img"
+      aria-label="折線圖變化趨勢"
+    >
+      {/* 格線與座標軸 */}
+      {[0, 0.5, 1].map((ratio, idx) => {
+        const y = bottomY - ratio * (bottomY - topY);
+        const tickVal = Math.round(yMin + ratio * ySpan);
+        return (
+          <g key={idx}>
+            <line
+              x1={leftX}
+              y1={y}
+              x2={rightX}
+              y2={y}
+              stroke="#e2e8f0"
+              strokeWidth="1"
+              strokeDasharray="3 3"
+            />
+            <text
+              x={leftX - 8}
+              y={y + 4}
+              textAnchor="end"
+              className="fill-slate-500 text-[10px] font-bold"
+            >
+              {tickVal}
+              {unit}
+            </text>
+          </g>
+        );
+      })}
+      <line x1={leftX} y1={topY - 6} x2={leftX} y2={bottomY} stroke="#334155" strokeWidth="2" />
+      <line x1={leftX} y1={bottomY} x2={rightX + 12} y2={bottomY} stroke="#334155" strokeWidth="2" />
+
+      {/* 相鄰區間線段 */}
+      {points.slice(0, -1).map((pt, idx) => {
+        const next = points[idx + 1];
+        const x1 = toX(idx);
+        const y1 = toY(pt.value);
+        const x2 = toX(idx + 1);
+        const y2 = toY(next.value);
+        const diff = Number((next.value - pt.value).toFixed(2));
+        const diffText =
+          diff > 0 ? `+${diff}${unit}` : diff < 0 ? `${diff}${unit}` : `不變 (0${unit})`;
+        const isSegActive = idx === selectedSeg;
+        const detail = `${pt.label} 到 ${next.label}：從 ${pt.value}${unit} 變到 ${next.value}${unit}，相差 ${diffText}`;
+
+        return (
+          <g
+            key={`seg-${idx}`}
+            role="button"
+            tabIndex={0}
+            style={{ cursor: 'pointer' }}
+            aria-label={detail}
+            onClick={() => onSelectNode(idx, `${pt.label}→${next.label}`, detail)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onSelectNode(idx, `${pt.label}→${next.label}`, detail);
+              }
+            }}
+          >
+            <line
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              stroke="transparent"
+              strokeWidth="16"
+            />
+            <line
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              stroke={isSegActive ? '#e11d48' : '#0284c7'}
+              strokeWidth={isSegActive ? '4.5' : '2.8'}
+              strokeLinecap="round"
+            />
+            {isSegActive && (
+              <g>
+                <rect
+                  x={(x1 + x2) / 2 - 30}
+                  y={Math.min(y1, y2) - 22}
+                  width="60"
+                  height="18"
+                  rx="9"
+                  fill="#ffe4e6"
+                  stroke="#e11d48"
+                  strokeWidth="1.2"
+                />
+                <text
+                  x={(x1 + x2) / 2}
+                  y={Math.min(y1, y2) - 9}
+                  textAnchor="middle"
+                  className="fill-rose-800 text-[10px] font-black"
+                >
+                  {diffText}
+                </text>
+              </g>
+            )}
+          </g>
+        );
+      })}
+
+      {/* 資料點與標籤 */}
+      {points.map((pt, idx) => {
+        const x = toX(idx);
+        const y = toY(pt.value);
+        const isEndOfActive = idx === selectedSeg || idx === selectedSeg + 1;
+        return (
+          <g key={`pt-${idx}`}>
+            <circle
+              cx={x}
+              cy={y}
+              r={isEndOfActive ? '6' : '4.5'}
+              fill={isEndOfActive ? '#e11d48' : '#0284c7'}
+              stroke="#ffffff"
+              strokeWidth="2"
+            />
+            <text
+              x={x}
+              y={y + (y < 45 ? 16 : -10)}
+              textAnchor="middle"
+              className="fill-slate-800 text-[10px] font-black"
+            >
+              {pt.value}
+              {unit}
+            </text>
+            <text
+              x={x}
+              y={bottomY + 15}
+              textAnchor="middle"
+              className="fill-slate-700 text-[10px] font-black"
+            >
+              {pt.label}
+            </text>
+          </g>
+        );
+      })}
+
+      <text
+        x="215"
+        y="177"
+        textAnchor="middle"
+        className="fill-slate-600 text-[11px] font-black"
+      >
+        {labels[0]?.text ?? '點任一段折線看相鄰兩點差值'}
+      </text>
+    </svg>
+  );
+}
+

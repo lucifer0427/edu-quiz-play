@@ -18,25 +18,25 @@
           "sceneId": "u0-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "數字 21–30 拼字規律與品德鼓勵",
-          "narrationText": "歡迎來到「開學預備 & Starter」！這堂課的重點是：掌握「開學預備 & Starter」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「開學預備 & Starter」常見的錯誤觀念並說明原因。",
+          "narrationText": "Starter 暖身單元帶大家學會數字 21 到 30 的英文拼法與 5 的倍數節奏，並用溫暖禮貌的英語鼓勵組員。",
           "cognitiveChunks": [
-            "掌握「開學預備 & Starter」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「開學預備 & Starter」的觀念用在生活情境與題目判斷上"
+            "21–29：twenty-one 到 twenty-nine（加連字號）",
+            "30：thirty（字尾是 -ty）",
+            "鼓勵同學：Take your time. You can do it!"
           ],
-          "analogyAnchor": "把「開學預備 & Starter」想成一張尋寶圖：先看懂「掌握「開學預備 & Starter」的核」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "拼 21 到 29 就像先把「20」twenty 放前面，中間牽一條連字號小橋，再把 1 到 9 接在後面；到 30 才換成 thirty。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "開學預備 & Starter",
+              "leftTitle": "21–29（twenty-個位）",
               "leftPoints": [
-                "掌握「開學預備 & Starter」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "twenty-three (23)、twenty-five (25)",
+                "twenty-eight (28)、twenty-nine (29)"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "30（thirty）與倍數",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "30 是 thirty，13 才是 thirteen",
+                "5 的倍數：25, 30；偶數：22, 24, 26"
               ]
             },
             "spatialLabels": [
@@ -57,77 +57,57 @@
         {
           "sceneId": "u0-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "開學預備 & Starter：實戰例題拆解",
-          "narrationText": "我們直接用一題「開學預備 & Starter」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "分辨 thirty 與 thirteen，數出倍數與偶數",
+          "narrationText": "13 (thirteen) 和 30 (thirty) 念起來很像，要聽清楚字尾是 -teen 還是 -ty；21 到 30 的 5 的倍數則是 25 與 30。",
           "cognitiveChunks": [
-            "步驟 1：找出「開學預備 & Starter」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "twenty-eight ＝ 28（不是 18）",
+            "21–30 間 5 的倍數：twenty-five, thirty",
+            "偶數跳數：22 → 24 → 26"
           ],
           "workedExampleData": {
-            "problemStatement": "在 Starter 暖身單元要學會數字 21 到 30。請問數字「25」的正確英文拼法是哪一個？",
+            "problemStatement": "在 21 到 30 之間，哪兩個數字是 5 的倍數？「30」的英文又該怎麼拼？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：先說「20」twenty，加上連字號後接「5」five！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「twenty-five」。「20」是 twenty、「5」是 five，合起來寫成 twenty-five；fifty-two 是 52，twenty-four 是 24。"
+              "第 1 步：5 的倍數個位數字一定是 5 或 0，在 21–30 間是 25 和 30",
+              "第 2 步：25 是 twenty-five，30 是 thirty",
+              "第 3 步：注意 30 字尾是 -ty（thirteen 是 13）"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「開學預備 & Starter」這題為什麼選「twenty-five」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：把 30 誤選成 thirteen 或 twenty-ten，或把 25 拼成 fifty-two。",
+            "selfExplanationPrompt": "想一想：當組員上台緊張忘詞時，說 \"Take your time. You can do it!\" 傳達了什麼心意？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s2/g4/english#u0",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：先說「20」twenty，加上連字號後接「5」five！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「twenty-five」。「20」是 twenty、「5」是 five，合起來寫成 twenty-five；fifty-two 是 52，twenty-four 是 24。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g4/english#u0"
         },
         {
           "sceneId": "u0-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "雙語讀劇小技巧：偶數節奏",
           "topicSignalTitle": "偶數拍拍手：twenty-two 接著念什麼？",
-          "narrationText": "延伸思考「偶數拍拍手：twenty-two 接著念什麼？」：第1-2週起始暖身單元（融入品德教育）；四下學習目標1（p.97）：能聽辨並說出數字 21-30。 此外，彈性學習課程【雙語讀劇】第1-3週配合「數字魔法劇團」（5 的倍數與偶數節奏、雙語讀劇表達）。",
+          "narrationText": "只數偶數時每次加 2：twenty-two (22)、twenty-four (24)、twenty-six (26)、twenty-eight (28)、thirty (30)。",
           "cognitiveChunks": [
-            "第1-2週起始暖身單元（融入品德教育）；四下學習目標1（p.97）：能聽辨並說出數字 21-30。",
-            "彈性學習課程【雙語讀劇】第1-3週配合「數字魔法劇團」（5 的倍數與偶數節奏、雙語讀劇表達）。",
-            "延伸提問：能用自己的話解釋「偶數拍拍手：twenty-two 接著念什麼？」嗎？"
+            "22 → 24 → 26 → 28 → 30",
+            "每次跳 2 個數"
           ],
           "factGroundingSourceId": "115-s2/g4/english#u0"
         },
         {
           "sceneId": "u0-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "開學預備 & Starter：進場前暖身確認",
-          "narrationText": "準備好挑戰「開學預備 & Starter」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "先做一題數字 21–30 拼字確認，準備進場挑戰！",
           "cognitiveChunks": [
-            "掌握「開學預備 & Starter」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "twenty- + 個位數；30 ＝ thirty"
           ],
           "warmupCheck": {
-            "prompt": "聽聽看並讀出這個英文數字：\"twenty-eight\"，請問它代表哪一個阿拉伯數字？",
+            "prompt": "英文數字「twenty-seven」代表哪一個阿拉伯數字？",
             "options": [
-              "18",
-              "23",
-              "26",
-              "28"
+              "17",
+              "27",
+              "72",
+              "26"
             ],
-            "answerIndex": 3,
-            "feedbackCorrect": "太棒了！你已經掌握「開學預備 & Starter」的重點：twenty 是 20，eight 是 8，合起來 twenty-eight 就是 28（18 則是 eighteen）。",
-            "feedbackRetry": "沒關係再試一次！小提示：twenty 是「二十」，再聽清楚後面的 eight 是幾喔！"
+            "answerIndex": 1,
+            "feedbackCorrect": "完全正確！twenty 是 20，seven 是 7，合起來就是 27。",
+            "feedbackRetry": "twenty 是「二十」，再看看後面的 seven 是幾喔！"
           },
           "factGroundingSourceId": "115-s2/g4/english#u0"
         }
@@ -145,13 +125,13 @@
           "sceneId": "u1-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "詢問時間與「該做某事了」句型",
-          "narrationText": "歡迎來到「Unit 1 What Time Is It?」！這堂課的重點是：掌握「Unit 1 What Time Is It?」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Unit 1 What Time Is It?」常見的錯誤觀念並說明原因。",
+          "narrationText": "問現在幾點用「What time is it?」，回答「It's + 時刻.」；提醒別人該做某件事時，則用「It's time to + 原形動詞.」。",
           "cognitiveChunks": [
-            "掌握「Unit 1 What Time Is It?」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Unit 1 What Time Is It?」的觀念用在生活情境與題目判斷上"
+            "整點：It's four o'clock.",
+            "幾點幾分：It's seven thirty.",
+            "該做某事：It's time to + 原形動詞."
           ],
-          "analogyAnchor": "把「Unit 1 What Time Is It?」想成一張尋寶圖：先看懂「掌握「Unit 1 What Time」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "「It's time to ...」就像鬧鐘響起後的提醒語：to 後面要接不加 -ing 的原形動詞（例如 go to bed, eat breakfast）。",
           "visualSpec": {
             "templateId": "clock_face",
             "params": {
@@ -177,78 +157,57 @@
         {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Unit 1 What Time Is It?：實戰例題拆解",
-          "narrationText": "我們直接用一題「Unit 1 What Time Is It?」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "時間表達文法與長短母音 -a_e, -i_e",
+          "narrationText": "報讀時刻要先唸小時再唸分鐘；「It's time to ...」的 to 後面不能加 -ing。Phonics 則練習分辨長母音 -a_e (cake, make) 與 -i_e (time, bike)。",
           "cognitiveChunks": [
-            "步驟 1：找出「Unit 1 What Time Is It?」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "It's time to eat breakfast.（不用 eating）",
+            "長母音 -a_e：cake, make（對比短母音 cat, hat）",
+            "長母音 -i_e：time, bike（對比短母音 sit, pig）"
           ],
           "workedExampleData": {
-            "problemStatement": "忘記戴手錶時，想問旁邊的同學「現在幾點了？」，應該說下面哪一句英文問句？",
+            "problemStatement": "如何用英文正確說「現在 7 點 30 分，該吃早餐了」？並找出長母音 -a_e 例字。",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：問「幾點」時，句子裡一定要有表示時間的單字 time！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「What time is it?」。\"What time is it?\" 用來詢問「現在幾點了？」；time 在這裡指「時間、時刻」。"
+              "第 1 步：7:30 先唸小時再唸分鐘，寫成 It's seven thirty.",
+              "第 2 步：該吃早餐了用 It's time to + 原形動詞：It's time to eat breakfast.",
+              "第 3 步：字尾有不發音 e 的 cake, make 發長母音 /eɪ/（-a_e 音組）"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Unit 1 What Time Is It?」這題為什麼選「What time is it?」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：寫成 It's time to eating breakfast.，或把 4 點誤寫成 forty o'clock。",
+            "selfExplanationPrompt": "想一想：24 小時制的「16:00」換算成 12 小時制的英語整點，應該怎麼說？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s2/g4/english#u1",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：問「幾點」時，句子裡一定要有表示時間的單字 time！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「What time is it?」。\"What time is it?\" 用來詢問「現在幾點了？」；time 在這裡指「時間、時刻」。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g4/english#u1"
         },
         {
           "sceneId": "u1-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "Magic e（不發音的 e）魔法",
           "topicSignalTitle": "為什麼字尾加一個 e，母音念法就變長了？",
-          "narrationText": "延伸思考「為什麼字尾加一個 e，母音念法就變長了？」：主題：時間（第3-6週）；融入國際教育。 此外，四下字母拼讀跨單元目標（p.97目標8）：能聽辨及運用字母拼讀法，讀出以短母音與長母音 –a-, -a_e, -e-, -e_e, -i, -i_e, -o-, -o_e, -u-, -u_e 所組成的音組及例字。",
+          "narrationText": "在 cap（帽子）或 sit（坐）字尾加上不發音的 e，母音就會變成字母原本的長音：a 念 /eɪ/（cake, make），i 念 /aɪ/（time, bike）。",
           "cognitiveChunks": [
-            "主題：時間（第3-6週）；融入國際教育。",
-            "四下字母拼讀跨單元目標（p.97目標8）：能聽辨及運用字母拼讀法，讀出以短母音與長母音 –a-, -a_e, -e-, -e_e, -i, -i_e, -o-, -o_e, -u-, -u_e 所組成的音組及例字。",
-            "彈性學習課程【雙語讀劇】第4-6週配合「時間高手」（12/24 小時制與 What time is it? / It's time to...）。",
-            "延伸提問：能用自己的話解釋「為什麼字尾加一個 e，母音念法就變長了？」嗎？"
+            "短 -a- (cat) vs. 長 -a_e (cake)",
+            "短 -i- (sit) vs. 長 -i_e (bike)"
           ],
           "factGroundingSourceId": "115-s2/g4/english#u1"
         },
         {
           "sceneId": "u1-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Unit 1 What Time Is It?：進場前暖身確認",
-          "narrationText": "準備好挑戰「Unit 1 What Time Is It?」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "先用這題確認 \"It's time to ...\" 的動詞形式！",
           "cognitiveChunks": [
-            "掌握「Unit 1 What Time Is It?」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "It's time to + 原形動詞"
           ],
           "warmupCheck": {
-            "prompt": "放學了，時鐘指在下午 4 點整（24 小時制為 16:00）。回答 \"What time is it?\" 時，哪一句最正確？",
+            "prompt": "晚上十點了，想提醒妹妹「該去睡覺了」，哪一句英文文法完全正確？",
             "options": [
-              "It's four dollars.",
-              "It's forty o'clock.",
-              "It's four o'clock.",
-              "It's four years old."
+              "It's time to going to bed.",
+              "It's time to go to bed.",
+              "It's time go to bed.",
+              "What time is bed?"
             ],
-            "answerIndex": 2,
-            "feedbackCorrect": "太棒了！你已經掌握「Unit 1 What Time Is It?」的重點：整點時刻用「It's + 數字 + o'clock.」表示，所以 4 點整（或 16:00 換算為 12 小時制的 4 點）是 \"It's four o'clock.\"。",
-            "feedbackRetry": "沒關係再試一次！小提示：整點後面常搭配 o'clock，而且「4」是 four 不是 forty 喔！"
+            "answerIndex": 1,
+            "feedbackCorrect": "完全正確！to 後面要接原形動詞 go，不能加 -ing。",
+            "feedbackRetry": "記得 \"It's time to\" 後面必須接不加 -ing 的原形動詞喔！"
           },
           "factGroundingSourceId": "115-s2/g4/english#u1"
         }
@@ -266,25 +225,25 @@
           "sceneId": "u2-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "現在進行式問答與復活節（Easter）文化",
-          "narrationText": "歡迎來到英語課「Unit 2 What Are You Doing?（含 Festival Happy Easter）」的「Unit 2 What Are You Doing? & Happy Easter」！這堂課的重點是：掌握「Unit 2 What Are You Doing? & Happy Easter」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Unit 2 What Are You Doing? & Happy Easter」常見的錯誤觀念並說明原因。",
+          "narrationText": "想知道別人正在做什麼，問「What are you doing?」，回答要用「I am + 動詞-ing.」。節慶單元則認識復活節彩蛋與復活節兔習俗。",
           "cognitiveChunks": [
-            "掌握「Unit 2 What Are You Doing? & Happy Easter」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Unit 2 What Are You Doing? & Happy Easter」的觀念用在生活情境與題目判斷上"
+            "問正在做什麼：What are you doing?",
+            "回答：I am drawing / cooking / reading / writing.",
+            "復活節：Happy Easter! / Easter eggs / Easter bunny"
           ],
-          "analogyAnchor": "把「Unit 2 What Are You Doing? & Happy Easter」想成一張尋寶圖：先看懂「掌握「Unit 2 What Are Y」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "現在進行式就像手機正在錄影的「ING 進行中」符號：不能只有動詞，前面一定要有 be 動詞 am 當電源，字尾還要加上 -ing。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Unit 2 What Are You Doing? & Happy Easter",
+              "leftTitle": "問句（正在做什麼）",
               "leftPoints": [
-                "掌握「Unit 2 What Are You Doing? & Happy Easter」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "What are you doing?",
+                "（注意 be 動詞 are + doing）"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "答句（I am + 動詞-ing）",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "I am drawing. / cooking.",
+                "I am reading. / writing."
               ]
             },
             "spatialLabels": [
@@ -305,78 +264,57 @@
         {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Unit 2 What Are You Doing? & Happy Easter：實戰例題拆解",
-          "narrationText": "我們直接用一題「Unit 2 What Are You Doing? & Happy Easter」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "現在進行式兩大必備元件與復活節祝福",
+          "narrationText": "回答 \"What are you doing?\" 時，最常漏掉 be 動詞 am 或忘記加 -ing；遇到復活節時則用 \"Happy Easter!\" 送上祝福。",
           "cognitiveChunks": [
-            "步驟 1：找出「Unit 2 What Are You Doing? & Happy Easter」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "不可寫成 I am draw. 或 I drawing.",
+            "write 去 e 加 -ing → writing",
+            "彩繪彩蛋與尋找彩蛋是 Easter 經典活動"
           ],
           "workedExampleData": {
-            "problemStatement": "看見好朋友坐在桌前不知道在忙什麼，想問他「你現在正在做什麼？」，要用哪一句英文問句？",
+            "problemStatement": "同學問 \"What are you doing?\" 時，如何正確回答「我正在畫畫」？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：記得本單元的核心問句！doing 表示「正在做……」。，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「What are you doing?」。\"What are you doing?\" 用來詢問對方「你正在做什麼？」；Where are you? 問在哪裡，What time is it? 問時間。"
+              "第 1 步：主詞用 I，搭配專屬的 be 動詞 am",
+              "第 2 步：把動作 draw（畫畫）字尾加上 -ing 變成 drawing",
+              "第 3 步：組合成完整句子：I am drawing."
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Unit 2 What Are You Doing? & Happy Easter」這題為什麼選「What are you doing?」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：漏掉 am 寫成 I drawing.，或忘記加 -ing 寫成 I am draw.。",
+            "selfExplanationPrompt": "想一想：如果問復活節小兔 \"What are you doing?\"，牠回答 \"I am hiding Easter eggs.\" 是什麼意思？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s2/g4/english#u2",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：記得本單元的核心問句！doing 表示「正在做……」。，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「What are you doing?」。\"What are you doing?\" 用來詢問對方「你正在做什麼？」；Where are you? 問在哪裡，What time is it? 問時間。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g4/english#u2"
         },
         {
           "sceneId": "u2-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "認識節慶文化：Easter（復活節）",
           "topicSignalTitle": "Easter 和中秋節、聖誕節有什麼不同？",
-          "narrationText": "延伸思考「Easter 和中秋節、聖誕節有什麼不同？」：主題：動作（第7-10週）；融入國際教育、品德教育。 此外，彈性學習課程【雙語讀劇】第7-10週配合「現在進行曲」（What are you doing? / I am [action]-ing.）。",
+          "narrationText": "復活節（Easter）在春天慶祝，象徵新生與希望，經典習俗有彩繪復活節彩蛋（Easter eggs）、尋蛋遊戲與復活節兔（Easter bunny）。",
           "cognitiveChunks": [
-            "主題：動作（第7-10週）；融入國際教育、品德教育。",
-            "彈性學習課程【雙語讀劇】第7-10週配合「現在進行曲」（What are you doing? / I am [action]-ing.）。",
-            "第10週（併同 Unit 2 實施）；認識中外主要節慶習俗及由來（四下目標9；融入國際教育）。",
-            "延伸提問：能用自己的話解釋「Easter 和中秋節、聖誕節有什麼不同？」嗎？"
+            "祝福語：Happy Easter!",
+            "代表物：Easter eggs, Easter bunny"
           ],
           "factGroundingSourceId": "115-s2/g4/english#u2"
         },
         {
           "sceneId": "u2-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Unit 2 What Are You Doing? & Happy Easter：進場前暖身確認",
-          "narrationText": "準備好挑戰「Unit 2 What Are You Doing? & Happy Easter」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "練習一題現在進行式答句文法檢查！",
           "cognitiveChunks": [
-            "掌握「Unit 2 What Are You Doing? & Happy Easter」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "I am + 動詞-ing"
           ],
           "warmupCheck": {
-            "prompt": "朋友問你：\"What are you doing?\" 如果你「正在畫畫（draw）」，下列哪一個英文回答的文法完全正確？",
+            "prompt": "媽媽問你：\"What are you doing?\"，如果你「正在閱讀」，哪一句文法完全正確？",
             "options": [
-              "I am drawing.",
-              "I am draw.",
-              "You are drawing.",
-              "I drawing now."
+              "I am read.",
+              "I reading.",
+              "I am reading.",
+              "It's reading."
             ],
-            "answerIndex": 0,
-            "feedbackCorrect": "太棒了！你已經掌握「Unit 2 What Are You Doing? & Happy Easter」的重點：表達「我正在做某個動作」要用現在進行式「I am + 動詞-ing.」，所以畫畫要回答 \"I am drawing.\"，不能少掉 am 或 -ing。",
-            "feedbackRetry": "沒關係再試一次！小提示：回答「我正在……」，必須同時有 be 動詞 am 和字尾 -ing 喔！"
+            "answerIndex": 2,
+            "feedbackCorrect": "完全正確！be 動詞 am 和字尾 -ing 都有寫出來，就是標準的現在進行式。",
+            "feedbackRetry": "記得回答「我正在……」時，am 和 -ing 兩個好朋友缺一不可喔！"
           },
           "factGroundingSourceId": "115-s2/g4/english#u2"
         }
@@ -394,25 +332,25 @@
           "sceneId": "u3-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "校園生活統整：時間問答 vs. 動作問答",
-          "narrationText": "歡迎來到英語課「Review 1」的「Review 1 我們的學校生活」！這堂課的重點是：掌握「Review 1 我們的學校生活」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Review 1 我們的學校生活」常見的錯誤觀念並說明原因。",
+          "narrationText": "Review 1 把時間和動作結合到校園作息裡：中午 12 點吃午餐（It's twelve o'clock. It's time to have lunch.），並複習母音 -e-/-e_e 與 -o-/-o_e。",
           "cognitiveChunks": [
-            "掌握「Review 1 我們的學校生活」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Review 1 我們的學校生活」的觀念用在生活情境與題目判斷上"
+            "What time is it? → 答時刻（It's ...）",
+            "What are you doing? → 答動作（I am ...-ing.）",
+            "長母音 -e_e (Pete) 與 -o_e (note, home)"
           ],
-          "analogyAnchor": "把「Review 1 我們的學校生活」想成一張尋寶圖：先看懂「掌握「Review 1 我們的學校生活」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "分清楚兩個「What」問句：看到 time 就看時鐘回答幾點鐘；看到 doing 就看雙手正在做什麼動作。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Review 1 我們的學校生活",
+              "leftTitle": "What time is it?（問時間）",
               "leftPoints": [
-                "掌握「Review 1 我們的學校生活」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "It's twelve o'clock.",
+                "It's time to have lunch."
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "What are you doing?（問動作）",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "I am singing. / reading.",
+                "I am writing my homework."
               ]
             },
             "spatialLabels": [
@@ -433,76 +371,57 @@
         {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Review 1 我們的學校生活：實戰例題拆解",
-          "narrationText": "我們直接用一題「Review 1 我們的學校生活」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "校園情境閱讀與 -o_e / -e_e 拼讀",
+          "narrationText": "讀校園短句時，抓出時間與動作關鍵字就能立刻理解文意；Phonics 則練習分辨短母音 dog/box 與長母音 note/home。",
           "cognitiveChunks": [
-            "步驟 1：找出「Review 1 我們的學校生活」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "School is over! ＝ 放學了！",
+            "cleaning the classroom ＝ 打掃教室",
+            "-e_e: Pete（對比 bed, pet）；-o_e: home, note（對比 hot, dog）"
           ],
           "workedExampleData": {
-            "problemStatement": "校園生活對話：午休前小晴看著時鐘說：\"It's twelve o'clock. It's time to ___!\" 考量學校中午 12 點的作息，空格填哪一個最適合？",
+            "problemStatement": "讀懂句子：\"It's three thirty. Tom is cleaning the classroom with his friends.\"，並找出與 note 同母音的字。",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：中午 12 點在學校通常準備要吃哪一餐呢？，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「have lunch」。在學校生活裡，中午 12 點（twelve o'clock）是吃午餐（have lunch）的時間。"
+              "第 1 步：three thirty 是下午三點三十分",
+              "第 2 步：cleaning the classroom with his friends 是和朋友們一起打掃教室",
+              "第 3 步：note 和 home 都是 -o_e 長母音音組，發 /oʊ/ 音"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Review 1 我們的學校生活」這題為什麼選「have lunch」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：把 \"What time is it?\" 錯答成 \"I am reading.\"，答非所問。",
+            "selfExplanationPrompt": "想一想：在音樂課上想告訴老師「我正在唱歌」，應該說 \"I am singing.\" 還是 \"I am sleeping.\"？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s2/g4/english#u3",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：中午 12 點在學校通常準備要吃哪一餐呢？，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「have lunch」。在學校生活裡，中午 12 點（twelve o'clock）是吃午餐（have lunch）的時間。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g4/english#u3"
         },
         {
           "sceneId": "u3-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "短母音 vs. 長母音速查站",
           "topicSignalTitle": "bed 和 Pete、dog 和 home 差在哪？",
-          "narrationText": "延伸思考「bed 和 Pete、dog 和 home 差在哪？」：第11週；統整 Unit 1 與 Unit 2 學習內容之情境複習（融入品德教育）。",
+          "narrationText": "沒有字尾不發音 e 時，母音通常發短音（bed /ɛ/、dog /ɑ/）；字尾加上不發音 e 後，就變成母音字母本身的長音（Pete /iː/、home /oʊ/）。",
           "cognitiveChunks": [
-            "第11週；統整 Unit 1 與 Unit 2 學習內容之情境複習（融入品德教育）。",
-            "延伸提問：能用自己的話解釋「bed 和 Pete、dog 和 home 差在哪？」嗎？"
+            "短 -e- (bed, pet) vs. 長 -e_e (Pete)",
+            "短 -o- (dog, box) vs. 長 -o_e (home, note)"
           ],
           "factGroundingSourceId": "115-s2/g4/english#u3"
         },
         {
           "sceneId": "u3-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Review 1 我們的學校生活：進場前暖身確認",
-          "narrationText": "準備好挑戰「Review 1 我們的學校生活」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "練習一題 Review 1 問答配對，確認沒有答非所問！",
           "cognitiveChunks": [
-            "掌握「Review 1 我們的學校生活」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "問時刻答 It's...；問動作答 I am ...-ing."
           ],
           "warmupCheck": {
-            "prompt": "問答配對檢查：下面哪一組「問句與回答」在語意與文法上都完全正確？",
+            "prompt": "下列哪一組「問句與回答」配對完全正確？",
             "options": [
-              "What time is it? — I am reading.",
+              "What time is it? — I am singing.",
               "What are you doing? — It's ten o'clock.",
-              "What time is it? — Yes, I am singing.",
-              "What are you doing? — I am writing my homework."
+              "What are you doing? — I am writing my homework.",
+              "What time is it? — Yes, I am."
             ],
-            "answerIndex": 3,
-            "feedbackCorrect": "太棒了！你已經掌握「Review 1 我們的學校生活」的重點：\"What are you doing?\" 問正在做的動作，回答 \"I am writing my homework.\"（我正在寫功課）最正確；問時間則要回答時刻。",
-            "feedbackRetry": "沒關係再試一次！小提示：問「時間」要答幾點，問「做什麼」要答正在做的事！"
+            "answerIndex": 2,
+            "feedbackCorrect": "完全正確！問「正在做什麼」就回答「我正在寫功課」。",
+            "feedbackRetry": "注意問句是問時間（time）還是問動作（doing），別答非所問喔！"
           },
           "factGroundingSourceId": "115-s2/g4/english#u3"
         }
@@ -520,25 +439,25 @@
           "sceneId": "u4-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "詢問人的位置與常見房間名稱",
-          "narrationText": "歡迎來到「Unit 3 Where Are You?」！這堂課的重點是：掌握「Unit 3 Where Are You?」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Unit 3 Where Are You?」常見的錯誤觀念並說明原因。",
+          "narrationText": "用「Where are you?」問人在哪裡，回答時用「I'm in the + 房間名稱.」。在房間「裡面」記得搭配介系詞 in。",
           "cognitiveChunks": [
-            "掌握「Unit 3 Where Are You?」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Unit 3 Where Are You?」的觀念用在生活情境與題目判斷上"
+            "kitchen（廚房）、dining room（餐廳）",
+            "bedroom（臥室）、bathroom（浴室）",
+            "living room（客廳）；回答用 I'm / He's / She's in the..."
           ],
-          "analogyAnchor": "把「Unit 3 Where Are You?」想成一張尋寶圖：先看懂「掌握「Unit 3 Where Are」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "房間單字很多都是「功能 + room」拼起來的：床 (bed) + room = 臥室、洗澡 (bath) + room = 浴室、生活 (living) + room = 客廳。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Unit 3 Where Are You?",
+              "leftTitle": "單字合寫（不空格）",
               "leftPoints": [
-                "掌握「Unit 3 Where Are You?」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "bedroom（臥室）",
+                "bathroom（浴室）、kitchen（廚房）"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "兩個字分開寫",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "living room（客廳）",
+                "dining room（餐廳／飯廳）"
               ]
             },
             "spatialLabels": [
@@ -559,77 +478,57 @@
         {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Unit 3 Where Are You?：實戰例題拆解",
-          "narrationText": "我們直接用一題「Unit 3 Where Are You?」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "空間對話主詞切換與介系詞 in",
+          "narrationText": "問「Where are you?」時用「I'm in the ...」回答；問「Where is Dad?」時爸爸是男生，改用「He's in the ...」回答。",
           "cognitiveChunks": [
-            "步驟 1：找出「Unit 3 Where Are You?」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "問 you → 答 I'm",
+            "問 Dad（男生）→ 答 He's",
+            "在房間裡面固定用介系詞 in"
           ],
           "workedExampleData": {
-            "problemStatement": "和家人在房子裡玩捉迷藏，想大聲問對方「你在哪裡？」，最正確的英文問句是哪一個？",
+            "problemStatement": "弟弟在浴室裡洗手，媽媽問 \"Where are you?\"，弟弟該怎麼回答？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：問「在哪裡」時，疑問詞要使用 Where 開頭喔！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「Where are you?」。\"Where are you?\" 意思是「你在哪裡？」；where 是詢問地點的疑問詞。"
+              "第 1 步：媽媽問 you，弟弟回答自己的位置主詞用 I'm",
+              "第 2 步：在房間「裡面」要用介系詞 in，加上指定房間 the bathroom",
+              "第 3 步：組合成完整句子：I'm in the bathroom."
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Unit 3 Where Are You?」這題為什麼選「Where are you?」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：介系詞誤用成 on（I'm on the bedroom.），或忘記切換主詞寫成 You're in the kitchen.。",
+            "selfExplanationPrompt": "想一想：如果句子寫 \"I'm in the dining room. I'm eating dinner!\"，這是家裡的哪一個空間？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s2/g4/english#u4",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：問「在哪裡」時，疑問詞要使用 Where 開頭喔！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「Where are you?」。\"Where are you?\" 意思是「你在哪裡？」；where 是詢問地點的疑問詞。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g4/english#u4"
         },
         {
           "sceneId": "u4-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "房間名稱記憶小幫手",
           "topicSignalTitle": "kitchen（廚房）和 dining room（餐廳）怎麼分？",
-          "narrationText": "延伸思考「kitchen（廚房）和 dining room（餐廳）怎麼分？」：主題：房間名稱（第12-15週，第12週含第一次評量 Exam 1）；融入國際教育、閱讀素養教育。 此外，彈性學習課程【雙語讀劇】第14-16週配合「夢想『家』：空間與對話的編織」（客廳、廚房、臥室等空間詞彙）。",
+          "narrationText": "kitchen 是洗菜、煮飯做菜的「廚房」；dining room 則是全家人坐下來吃晚餐（eating dinner）的「餐廳／飯廳」。",
           "cognitiveChunks": [
-            "主題：房間名稱（第12-15週，第12週含第一次評量 Exam 1）；融入國際教育、閱讀素養教育。",
-            "彈性學習課程【雙語讀劇】第14-16週配合「夢想『家』：空間與對話的編織」（客廳、廚房、臥室等空間詞彙）。",
-            "延伸提問：能用自己的話解釋「kitchen（廚房）和 dining room（餐廳）怎麼分？」嗎？"
+            "kitchen：煮飯的廚房",
+            "dining room：吃飯的餐廳"
           ],
           "factGroundingSourceId": "115-s2/g4/english#u4"
         },
         {
           "sceneId": "u4-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Unit 3 Where Are You?：進場前暖身確認",
-          "narrationText": "準備好挑戰「Unit 3 Where Are You?」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "先確認房間單字與介系詞 in 的用法，再進場挑戰！",
           "cognitiveChunks": [
-            "掌握「Unit 3 Where Are You?」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "I'm in the + 房間名稱."
           ],
           "warmupCheck": {
-            "prompt": "房間名稱單字：爸爸正站在流理臺前面洗青菜準備煮晚餐，請問他所在的「廚房」英文是哪一個單字？",
+            "prompt": "晚上準備上床睡覺的「臥室」，英文單字是哪一個？",
             "options": [
-              "bedroom",
               "bathroom",
+              "bedroom",
               "kitchen",
               "living room"
             ],
-            "answerIndex": 2,
-            "feedbackCorrect": "太棒了！你已經掌握「Unit 3 Where Are You?」的重點：kitchen 是「廚房」；bedroom 是臥室，bathroom 是浴室，living room 是客廳。",
-            "feedbackRetry": "沒關係再試一次！小提示：點喇叭聽聽看「廚房」的唸法，字首發 /k/ 的音！"
+            "answerIndex": 1,
+            "feedbackCorrect": "完全正確！bed（床）加上 room（房間）就是 bedroom（臥室）。",
+            "feedbackRetry": "臥室裡面有床（bed），把 bed 和 room 合起來看喔！"
           },
           "factGroundingSourceId": "115-s2/g4/english#u4"
         }
@@ -647,25 +546,26 @@
           "sceneId": "u5-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "方位介系詞 in / on / under 與物品代名詞",
-          "narrationText": "歡迎來到英語課「Unit 4 Where’s My Hat?」的「Unit 4 Where's My Hat?」！這堂課的重點是：掌握「Unit 4 Where's My Hat?」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Unit 4 Where's My Hat?」常見的錯誤觀念並說明原因。",
+          "narrationText": "尋找單數物品問「Where's my ...?」，回答用「It's + 介系詞 + the + 家具.」。學會分辨 in（裡面）、on（上面）、under（下面）。",
           "cognitiveChunks": [
-            "掌握「Unit 4 Where's My Hat?」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Unit 4 Where's My Hat?」的觀念用在生活情境與題目判斷上"
+            "in：在……裡面；on：在……上面",
+            "under：在……下面",
+            "單數物品（my hat）用 It's 回答"
           ],
-          "analogyAnchor": "把「Unit 4 Where's My Hat?」想成一張尋寶圖：先看懂「掌握「Unit 4 Where's My」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "想像一隻可愛的小貓玩捉迷藏：鑽進盒子裡是 in the box、跳上桌子是 on the desk、躲在椅子底下是 under the chair。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Unit 4 Where's My Hat?",
+              "leftTitle": "三大方位介系詞",
               "leftPoints": [
-                "掌握「Unit 4 Where's My Hat?」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "in（在裡面）：in the pencil case",
+                "on（在上面）：on the desk",
+                "under（在下面）：under the chair"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "單數物品代名詞",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "Where's my hat?（單數）",
+                "It's on the bed.（用 It's）"
               ]
             },
             "spatialLabels": [
@@ -686,77 +586,57 @@
         {
           "sceneId": "u5-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Unit 4 Where's My Hat?：實戰例題拆解",
-          "narrationText": "我們直接用一題「Unit 4 Where's My Hat?」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "正確搭配代名詞與長短母音 -u- / -u_e",
+          "narrationText": "回答單數物品位置一定要用「It's」開頭，不可用「I'm」或「They're」；Phonics 則練習分辨短母音 -u- (cup, sun) 與長母音 -u_e (cute, cube, tube)。",
           "cognitiveChunks": [
-            "步驟 1：找出「Unit 4 Where's My Hat?」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "my hat 是單數物品 → It's on the bed.",
+            "短母音 -u-：cup, bus, sun（發 /ʌ/）",
+            "長母音 -u_e：cute, cube, tube"
           ],
           "workedExampleData": {
-            "problemStatement": "出門前遍尋不著自己的帽子，想問家人「我的帽子在哪裡？」，下面哪一句英文問句最正確？",
+            "problemStatement": "妹妹問 \"Where's my hat?\"（在床上），怎麼回答？又如何分辨 cute 與 cup？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：問東西「在哪裡」用 Where's，hat 是帽子喔！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「Where's my hat?」。\"Where's my hat?\" 是 \"Where is my hat?\" 的縮寫，用來詢問單數物品「我的帽子在哪裡？」。"
+              "第 1 步：hat 只有一頂而且是物品，回答開頭用 It's",
+              "第 2 步：在床「上面」用介系詞 on，寫成 It's on the bed.",
+              "第 3 步：cute 結尾有不發音 e 屬於長母音 -u_e；cup 則是短母音 -u-"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Unit 4 Where's My Hat?」這題為什麼選「Where's my hat?」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：回答帽子位置時誤用 They're（複數）或 I'm（人），或混淆 on 與 under。",
+            "selfExplanationPrompt": "想一想：如果球滾到桌子「下面」，介系詞應該用 in、on 還是 under？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s2/g4/english#u5",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：問東西「在哪裡」用 Where's，hat 是帽子喔！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「Where's my hat?」。\"Where's my hat?\" 是 \"Where is my hat?\" 的縮寫，用來詢問單數物品「我的帽子在哪裡？」。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g4/english#u5"
         },
         {
           "sceneId": "u5-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "長短母音 u 拼讀小筆記",
           "topicSignalTitle": "cube 和 cup 唸起來哪裡不一樣？",
-          "narrationText": "延伸思考「cube 和 cup 唸起來哪裡不一樣？」：主題：位置（第16-19週）；融入國際教育、科技教育。 此外，彈性學習課程【雙語讀劇】第19-21週配合「空間定位高手：誰動了我的家具？」（方位介系詞與空間指令）。",
+          "narrationText": "沒有字尾 e 的 cup、sun、duck 發短音 /ʌ/；加上字尾不發音 e 變成 cube、cute、tube 時，母音 u 就發長音 /juː/ 或 /uː/。",
           "cognitiveChunks": [
-            "主題：位置（第16-19週）；融入國際教育、科技教育。",
-            "彈性學習課程【雙語讀劇】第19-21週配合「空間定位高手：誰動了我的家具？」（方位介系詞與空間指令）。",
-            "延伸提問：能用自己的話解釋「cube 和 cup 唸起來哪裡不一樣？」嗎？"
+            "短母音 -u-：cup, sun, duck",
+            "長母音 -u_e：cube, cute, tube"
           ],
           "factGroundingSourceId": "115-s2/g4/english#u5"
         },
         {
           "sceneId": "u5-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Unit 4 Where's My Hat?：進場前暖身確認",
-          "narrationText": "準備好挑戰「Unit 4 Where's My Hat?」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "用這題確認三大方位介系詞 in, on, under！",
           "cognitiveChunks": [
-            "掌握「Unit 4 Where's My Hat?」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "in（裡面）、on（上面）、under（下面）"
           ],
           "warmupCheck": {
-            "prompt": "方位介系詞挑戰：如果想表達「書本在書桌『上面』」，句子裡的空格應該填入哪一個介系詞？\"The book is ___ the desk.\"",
+            "prompt": "想表達「鉛筆在鉛筆盒裡面」，下列哪一個介系詞正確？\"The pencil is ___ the pencil case.\"",
             "options": [
               "in",
               "on",
               "under",
               "between"
             ],
-            "answerIndex": 1,
-            "feedbackCorrect": "太棒了！你已經掌握「Unit 4 Where's My Hat?」的重點：on 表示「在……上面（接觸表面）」；in 是「在……裡面」，under 是「在……下面」，between 是「在兩者之間」。",
-            "feedbackRetry": "沒關係再試一次！小提示：只有兩個字母的介系詞，表示東西平放在書桌「上面」！"
+            "answerIndex": 0,
+            "feedbackCorrect": "完全正確！在容器或房間「裡面」用介系詞 in。",
+            "feedbackRetry": "鉛筆被收進鉛筆盒「裡面」去了，要用兩個字母的 in 喔！"
           },
           "factGroundingSourceId": "115-s2/g4/english#u5"
         }
@@ -774,25 +654,25 @@
           "sceneId": "u6-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "空間問答總複習與世界地標文化",
-          "narrationText": "歡迎來到「Review 2, Final Review & Culture Landmarks Around the World」！這堂課的重點是：掌握「Review 2, Final Review & Culture Landmarks Around the World」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「Review 2, Final Review & Culture Landmarks Around the World」常見的錯誤觀念並說明原因。",
+          "narrationText": "期末總複習整合了「時間、動作、房間、方位」四大主題，並在 Culture 單元「Landmarks Around the World」認識世界各地著名地標。",
           "cognitiveChunks": [
-            "掌握「Review 2, Final Review & Culture Landmarks Around the World」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「Review 2, Final Review & Culture Landmarks Around the World」的觀念用在生活情境與題目判斷上"
+            "問人位置：Where are you? → I'm in the ...",
+            "問物位置：Where's my bag? → It's on / in / under ...",
+            "世界地標：Taipei 101 (Taiwan)、Eiffel Tower (France)"
           ],
-          "analogyAnchor": "把「Review 2, Final Review & Culture Landmarks Around the World」想成一張尋寶圖：先看懂「掌握「Review 2, Final R」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "全冊英語句型就像一張居家與世界地圖：先定位人在哪個房間、物品在哪個方位，再把視野放大到認識世界各地的著名地標。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "Review 2, Final Review & Culture Landmarks Around the World",
+              "leftTitle": "問人在哪（Where are you?）",
               "leftPoints": [
-                "掌握「Review 2, Final Review & Culture Landmarks Around the World」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "回答用 I'm / He's / She's",
+                "I'm in the bedroom."
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "問物在哪（Where's my ...?）",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "單數物品回答用 It's",
+                "It's on the sofa in the living room."
               ]
             },
             "spatialLabels": [
@@ -813,68 +693,49 @@
         {
           "sceneId": "u6-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "Review 2, Final Review & Culture Landmarks Around the World：實戰例題拆解",
-          "narrationText": "我們直接用一題「Review 2, Final Review & Culture Landmarks Around the World」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "跨單元綜合閱讀與世界地標配對",
+          "narrationText": "讀懂長句時，依序抓出「時間、誰在做什麼、在哪個空間方位」三個線索，就能輕鬆回答所有閱讀理解題。",
           "cognitiveChunks": [
-            "步驟 1：找出「Review 2, Final Review & Culture Landmarks Around the World」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "eight thirty ＝ 8:30；evening ＝ 晚上",
+            "cooking in the kitchen ＝ 在廚房煮飯",
+            "Taipei 101（臺灣）、Eiffel Tower（法國巴黎）"
           ],
           "workedExampleData": {
-            "problemStatement": "Review 2 房間整理閱讀：\"My cap is on the desk, and my shoes are under the bed.\" 讀完這句話，請問鴨舌帽（cap）和鞋子（shoes）分別在哪裡？",
+            "problemStatement": "讀懂句子：\"It's eight thirty in the evening. Dad is cooking in the kitchen, and my cat is sleeping under the table.\"",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：分清楚介系詞 on（上面）和 under（下面）各自搭配的家具喔！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「鴨舌帽在書桌上面，鞋子在床底下」。\"on the desk\" 是在書桌上面，\"under the bed\" 是在床底下。"
+              "第 1 步：抓出時間線索：eight thirty in the evening（晚上八點半）",
+              "第 2 步：抓出爸爸的動作與位置：cooking in the kitchen（在廚房煮飯）",
+              "第 3 步：抓出貓咪的動作與位置：sleeping under the table（在桌子底下睡覺）"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「Review 2, Final Review & Culture Landmarks Around the World」這題為什麼選「鴨舌帽在書桌上面，鞋子在床底下」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：問物品 \"Where's my bag?\" 時錯答成 \"I'm in the bedroom.\"，或把巴黎艾菲爾鐵塔配錯國家。",
+            "selfExplanationPrompt": "想一想：認識世界各地不同文化風格的地標時，我們應該抱持什麼樣的態度？",
             "keepStepCardVisible": false
           },
-          "factGroundingSourceId": "115-s2/g4/english#u6",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：分清楚介系詞 on（上面）和 under（下面）各自搭配的家具喔！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「鴨舌帽在書桌上面，鞋子在床底下」。\"on the desk\" 是在書桌上面，\"under the bed\" 是在床底下。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g4/english#u6"
         },
         {
           "sceneId": "u6-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "Landmarks Around the World 國際視野",
           "topicSignalTitle": "從 Taipei 101 到世界各國地標",
-          "narrationText": "延伸思考「從 Taipei 101 到世界各國地標」：第20週；整合 Unit 3 與 Unit 4 及全冊字彙句型總複習（融入品德教育）。 此外，第21週；進行第二次評量及讀者劇場秀，並透過 Culture 單元（Landmarks Around the World）認識外國風土民情與世界地標文化（四下目標10；融入多元文化教育、國際教育）。",
+          "narrationText": "Taipei 101 是臺灣臺北的代表地標，Eiffel Tower（艾菲爾鐵塔）在法國巴黎，Statue of Liberty 在美國，Mount Fuji 在日本。用尊重與欣賞的心認識各地文化！",
           "cognitiveChunks": [
-            "第20週；整合 Unit 3 與 Unit 4 及全冊字彙句型總複習（融入品德教育）。",
-            "第21週；進行第二次評量及讀者劇場秀，並透過 Culture 單元（Landmarks Around the World）認識外國風土民情與世界地標文化（四下目標10；融入多元文化教育、國際教育）。",
-            "延伸提問：能用自己的話解釋「從 Taipei 101 到世界各國地標」嗎？"
+            "Taipei 101 — Taipei, Taiwan",
+            "Eiffel Tower — Paris, France",
+            "Mount Fuji (日本)、Statue of Liberty (美國)"
           ],
           "factGroundingSourceId": "115-s2/g4/english#u6"
         },
         {
           "sceneId": "u6-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "Review 2, Final Review & Culture Landmarks Around the World：進場前暖身確認",
-          "narrationText": "準備好挑戰「Review 2, Final Review & Culture Landmarks Around the World」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "用這題確認人與物品的地點問答主詞差別，準備迎接期末大挑戰！",
           "cognitiveChunks": [
-            "掌握「Review 2, Final Review & Culture Landmarks Around the World」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "問人在哪答 I'm...；問單數物在哪答 It's..."
           ],
           "warmupCheck": {
-            "prompt": "Final Review 句型大考驗：比較問句 \"Where are you?\" 和 \"Where's my bag?\"，下面哪一組對話的問答完全正確？",
+            "prompt": "下列哪一組地點問答對話完全正確？",
             "options": [
               "Where are you? — It's under the chair.",
               "Where's my bag? — I'm in the bedroom.",
@@ -882,8 +743,8 @@
               "Where are you? — It's nine o'clock."
             ],
             "answerIndex": 2,
-            "feedbackCorrect": "太棒了！你已經掌握「Review 2, Final Review & Culture Landmarks Around the World」的重點：問物品 \"Where's my bag?\" 要回答 \"It's...\"（例如在客廳的沙發上）；問人 \"Where are you?\" 則要回答 \"I'm...\"。",
-            "feedbackRetry": "沒關係再試一次！小提示：問「你在哪裡」和問「包包在哪裡」，回答的主詞（I'm 還是 It's）可不一樣喔！"
+            "feedbackCorrect": "完全正確！問「我的包包在哪裡」，用單數物品代名詞 It's 回答在客廳沙發上。",
+            "feedbackRetry": "記得問「你（you）」要答 I'm，問「包包（bag）」要答 It's 喔！"
           },
           "factGroundingSourceId": "115-s2/g4/english#u6"
         }

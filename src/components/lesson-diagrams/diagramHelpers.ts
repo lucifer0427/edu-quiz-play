@@ -6,13 +6,19 @@ export interface NodeFocusState {
 
 export type NodeSelectHandler = (index: number, label: string, detail: string) => void;
 
-export type DiagramParams = Record<string, number | string | string[]>;
+export type DiagramParams = Record<string, unknown>;
 
 export function compactDiagramLabel(text: string, maxChars = 8): string {
   const head = text.split(/[：:（(]/)[0]?.trim() || text.trim();
   const chars = [...head];
   if (chars.length <= maxChars) return head;
   return `${chars.slice(0, maxChars - 1).join('')}…`;
+}
+
+export function stripStepPrefix(text: string): string {
+  return text
+    .replace(/^第\s*[0-9一二三四]+\s*步(?:（[^）]*）|\([^)]*\))?[：:]?\s*/u, '')
+    .trim();
 }
 
 export function numParam(params: DiagramParams, key: string, fallback: number): number {

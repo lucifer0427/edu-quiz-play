@@ -9,15 +9,19 @@ import {
   type NodeSelectHandler,
 } from './diagramHelpers';
 import {
+  CircuitSwitchTemplate,
   ConceptCompareTemplate,
   ConceptMapTemplate,
   CycleLoopTemplate,
   FlowCauseTemplate,
+  LeverBalanceTemplate,
   TimelineTemplate,
+  WordPartsTemplate,
 } from './templates/ConceptDiagrams';
 import {
   ClockFaceTemplate,
   FractionBarTemplate,
+  LineChartTemplate,
   NumberLineTemplate,
   PlaceValueTemplate,
   RectGeometryTemplate,
@@ -32,6 +36,38 @@ interface LessonDiagramProps {
 function resolveDefaultInteractiveParam(spec: LessonVisualSpec) {
   if (spec.interactiveParam) return spec.interactiveParam;
   const p = spec.params ?? {};
+  if (spec.templateId === 'lever_balance') {
+    return {
+      key: 'effortArm',
+      label: '調整施力臂長度',
+      min: 1,
+      max: 6,
+      step: 1,
+      unit: '格',
+    };
+  }
+  if (spec.templateId === 'circuit_switch') {
+    return {
+      key: 'closed',
+      label: '切換開關 (0斷 / 1通)',
+      min: 0,
+      max: 1,
+      step: 1,
+    };
+  }
+  if (spec.templateId === 'line_chart') {
+    const pts = Array.isArray(p.points) ? p.points.length : 4;
+    if (pts >= 3) {
+      return {
+        key: 'highlightSegment',
+        label: '切換觀察區間',
+        min: 0,
+        max: pts - 2,
+        step: 1,
+      };
+    }
+    return undefined;
+  }
   if (spec.templateId === 'place_value') {
     const val = Math.round(numParam(p, 'value', 1204));
     return {
@@ -53,15 +89,19 @@ function resolveDefaultInteractiveParam(spec: LessonVisualSpec) {
     };
   }
   if (spec.templateId === 'number_line') {
-    const min = Math.round(numParam(p, 'min', 0));
-    const max = Math.max(min + 2, Math.round(numParam(p, 'max', 12)));
-    const step = Math.max(1, Math.round(numParam(p, 'step', 1)));
+    const min = numParam(p, 'min', 0);
+    const rawMax = numParam(p, 'max', 12);
+    const max = rawMax > min ? rawMax : min + 2;
+    const span = max - min;
+    const hasMarkers = Array.isArray(p.markers) && p.markers.length >= 2;
+    if (hasMarkers && span >= 50) return undefined;
+    const step = numParam(p, 'step', span <= 2 ? 0.2 : 1);
     return {
       key: 'highlight',
       label: '數線跳格位置',
       min,
       max,
-      step,
+      step: step > 0 ? step : 1,
     };
   }
   if (spec.templateId === 'clock_face') {
@@ -158,9 +198,45 @@ export function LessonDiagram({
         return <RectGeometryTemplate params={effectiveParams} labels={labels} />;
       case 'number_line':
         return <NumberLineTemplate params={effectiveParams} labels={labels} />;
+      case 'line_chart':
+        return (
+          <LineChartTemplate
+            params={effectiveParams}
+            labels={labels}
+            activeIndex={activeIndex}
+            onSelectNode={handleSelectNode}
+          />
+        );
       case 'place_value':
         return (
           <PlaceValueTemplate
+            params={effectiveParams}
+            labels={labels}
+            activeIndex={activeIndex}
+            onSelectNode={handleSelectNode}
+          />
+        );
+      case 'lever_balance':
+        return (
+          <LeverBalanceTemplate
+            params={effectiveParams}
+            labels={labels}
+            activeIndex={activeIndex}
+            onSelectNode={handleSelectNode}
+          />
+        );
+      case 'circuit_switch':
+        return (
+          <CircuitSwitchTemplate
+            params={effectiveParams}
+            labels={labels}
+            activeIndex={activeIndex}
+            onSelectNode={handleSelectNode}
+          />
+        );
+      case 'word_parts':
+        return (
+          <WordPartsTemplate
             params={effectiveParams}
             labels={labels}
             activeIndex={activeIndex}

@@ -18,25 +18,25 @@
           "sceneId": "u1-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "認識字母 N、O、P 與健康好習慣",
-          "narrationText": "歡迎來到英語課「第1–5週：保持健康」的「保持健康」！這堂課的重點是：掌握「保持健康」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「保持健康」常見的錯誤觀念並說明原因。",
+          "narrationText": "這單元我們認識英文字母 N、O、P，用身體跳「健康密碼舞」，並設計 5 個有益健康的生活守則。",
           "cognitiveChunks": [
-            "掌握「保持健康」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「保持健康」的觀念用在生活情境與題目判斷上"
+            "字母順序：N、O、P",
+            "大小寫配對：N/n、O/o、P/p",
+            "早睡早起、多喝水、常運動"
           ],
-          "analogyAnchor": "把「保持健康」想成一張尋寶圖：先看懂「掌握「保持健康」的核心知識與生活應用」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "雙手圍成一個大圓圈像字母 O，每天多喝水、多運動，身體就圓圓滿滿充滿活力。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "保持健康",
+              "leftTitle": "字母 N O P",
               "leftPoints": [
-                "掌握「保持健康」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "N 配 n（1 個小拱門）",
+                "O 配 o、P 配 p（圓圈在右）"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "健康生活守則",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "早睡早起、多喝開水",
+                "飯前洗手、天天吃蔬果"
               ]
             },
             "spatialLabels": [
@@ -57,78 +57,55 @@
         {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "保持健康：實戰例題拆解",
-          "narrationText": "我們直接用一題「保持健康」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "分辨 N、O、P 的小寫字母",
+          "narrationText": "小寫 n 只有一個彎彎拱門（m 有兩個）；小寫 p 的圓圈在右邊，跟大寫 P 同方向。",
           "cognitiveChunks": [
-            "步驟 1：找出「保持健康」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "n 一個拱門、m 兩個拱門",
+            "p 的圓圈在右邊"
           ],
           "workedExampleData": {
-            "problemStatement": "在「保持健康」單元認識了字母 N、O、P。大寫字母「N」的小寫字母是哪一個？",
+            "problemStatement": "把大寫字母「N, O, P」通通變成小寫，要怎麼寫？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：找找看小寫裡面只有一個小拱門、左邊沒有長長高高的線的那一個！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「n」。大寫「N」的小寫是「n」，只有一個彎彎的小拱門；「m」有兩個拱門，方向要看清楚喔。"
+              "第 1 步：大寫 N 變小寫是 n（一個小拱門）",
+              "第 2 步：大寫 O 變小寫是 o（圓滾滾縮小）",
+              "第 3 步：大寫 P 變小寫是 p（圓圈在右邊），合起來是 n, o, p"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「保持健康」這題為什麼選「n」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：把 n 寫成兩個拱門的 m，或是把圓圈在右邊的 p 寫成圓圈在左邊的 q。",
+            "selfExplanationPrompt": "想一想：在 N, O, P 這三個字母裡，排在 N 和 P 中間的是誰？",
             "keepStepCardVisible": true
           },
-          "factGroundingSourceId": "115-s2/g1/english#u1",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：找找看小寫裡面只有一個小拱門、左邊沒有長長高高的線的那一個！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「n」。大寫「N」的小寫是「n」，只有一個彎彎的小拱門；「m」有兩個拱門，方向要看清楚喔。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g1/english#u1"
         },
         {
           "sceneId": "u1-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "我的健康密碼守則",
           "topicSignalTitle": "哪些習慣對身體最健康？",
-          "narrationText": "延伸思考「哪些習慣對身體最健康？」：英語字母基礎：一下整體學習目標包含了解 26 個英文字母的字形、名稱與發音，並能以簡單英文語句溝通（p.656-657）。 此外，字母學習：認識字母 N、O、P，用身體創造字母並描寫字母，完成「NOP 健康密碼學習單」及小組編創「健康密碼舞」。",
+          "narrationText": "早睡早起、多喝開水、常做運動、飯前洗手和天天吃蔬菜水果，都是保護身體不生病的好習慣。",
           "cognitiveChunks": [
-            "英語字母基礎：一下整體學習目標包含了解 26 個英文字母的字形、名稱與發音，並能以簡單英文語句溝通（p.656-657）。",
-            "字母學習：認識字母 N、O、P，用身體創造字母並描寫字母，完成「NOP 健康密碼學習單」及小組編創「健康密碼舞」。",
-            "健康生活實踐：認識有益健康的生活習慣，為自己設計 5 個有益健康的生活習慣守則並上台分享。",
-            "延伸提問：能用自己的話解釋「哪些習慣對身體最健康？」嗎？"
+            "少吃糖果汽水、多喝白開水",
+            "天天運動睡飽飽"
           ],
           "factGroundingSourceId": "115-s2/g1/english#u1"
         },
         {
           "sceneId": "u1-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "保持健康：進場前暖身確認",
-          "narrationText": "準備好挑戰「保持健康」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "小手熱身題",
+          "narrationText": "認認看接在 M 後面的字母吧！",
           "cognitiveChunks": [
-            "掌握「保持健康」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "M 後面是 N, O, P"
           ],
           "warmupCheck": {
-            "prompt": "圓圓的像甜甜圈、可以用雙手圍成一個大圓圈的是字母「O」。下面哪一組「O」的大小寫配對正確？",
+            "prompt": "照英文字母順序唸過去，緊接在「M」後面的三個大寫字母是哪一組？",
             "options": [
-              "O / c",
-              "O / a",
-              "O / o",
-              "O / e"
+              "J, K, L",
+              "N, O, P",
+              "Q, R, S"
             ],
-            "answerIndex": 2,
-            "feedbackCorrect": "太棒了！你已經掌握「保持健康」的重點：大寫「O」和小寫「o」都是封口圓圓的形狀，只是一個比較大、一個比較小。",
-            "feedbackRetry": "沒關係再試一次！小提示：大寫和小寫都長得圓滾滾、沒有缺口的一對好朋友是誰呢？"
+            "answerIndex": 1,
+            "feedbackCorrect": "答對了！M 後面就是 N, O, P！",
+            "feedbackRetry": "從 J, K, L, M 接著往下唸，後面三個字母是誰呢？"
           },
           "factGroundingSourceId": "115-s2/g1/english#u1"
         }
@@ -146,25 +123,25 @@
           "sceneId": "u2-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "認識字母 Q、R、S 與校外教學安全",
-          "narrationText": "歡迎來到英語課「第6–9週：實地考察（安全教育含交通安全）」的「實地考察」！這堂課的重點是：掌握「實地考察」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「實地考察」常見的錯誤觀念並說明原因。",
+          "narrationText": "這單元我們學字母 Q、R、S，並練習校外教學時在公共場所控制音量、排隊守秩序和注意交通安全。",
           "cognitiveChunks": [
-            "掌握「實地考察」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「實地考察」的觀念用在生活情境與題目判斷上"
+            "字母順序：Q、R、S",
+            "大小寫配對：Q/q、R/r、S/s",
+            "公共場所輕聲細語、過馬路停看聽"
           ],
-          "analogyAnchor": "把「實地考察」想成一張尋寶圖：先看懂「掌握「實地考察」的核心知識與生活應用」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "小寫 s 像彎彎的小蛇，校外教學大家就像排隊的小火車，跟緊老師守秩序最安全。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "實地考察",
+              "leftTitle": "字母 Q R S",
               "leftPoints": [
-                "掌握「實地考察」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "Q 配 q（圓圈在左）、R 配 r",
+                "S 配 s（彎彎像小蛇）"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "實地考察禮儀安全",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "安靜館舍輕聲細語、排隊不推擠",
+                "跟緊老師，過馬路先停看聽"
               ]
             },
             "spatialLabels": [
@@ -185,78 +162,56 @@
         {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "實地考察：實戰例題拆解",
-          "narrationText": "我們直接用一題「實地考察」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "分清楚 p 和 q 的方向",
+          "narrationText": "小寫 p 和 q 常常讓人看錯！記住：p 的圓圈在右邊，q 的圓圈在左邊，尾巴直直往下。",
           "cognitiveChunks": [
-            "步驟 1：找出「實地考察」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "q 的圓圈在左邊、尾巴直直",
+            "r 像小嫩芽向右伸出"
           ],
           "workedExampleData": {
-            "problemStatement": "在「實地考察」單元認識字母 Q、R、S！大寫字母「Q」的小寫字母是哪一個？",
+            "problemStatement": "下面哪一個小寫字母是「Q」的好朋友？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：「q」的圓圈在左邊、尾巴直直的沒有勾起來喔！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「q」。大寫「Q」配對的小寫字母是「q」，圓圈在左邊、直線直直往下垂。"
+              "第 1 步：記住 Q 的小寫圓肚子在左邊",
+              "第 2 步：檢查右邊的直線，是直直往下沒有彎勾的（g 才有彎勾）",
+              "第 3 步：找到圓圈在左、直線直直的「q」"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「實地考察」這題為什麼選「q」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：把圓圈在左邊但尾巴彎起來的「g」，或圓圈在右邊的「p」當成 q。",
+            "selfExplanationPrompt": "想一想：在 P, Q, ___, S 裡面，中間空著的大寫字母是誰？",
             "keepStepCardVisible": true
           },
-          "factGroundingSourceId": "115-s2/g1/english#u2",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：「q」的圓圈在左邊、尾巴直直的沒有勾起來喔！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「q」。大寫「Q」配對的小寫字母是「q」，圓圈在左邊、直線直直往下垂。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g1/english#u2"
         },
         {
           "sceneId": "u2-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "公共場所音量與交通安全",
           "topicSignalTitle": "校外教學要注意哪些事？",
-          "narrationText": "延伸思考「校外教學要注意哪些事？」：字母學習：認識字母 QRS，完成字母學習單並結合身體律動與音樂進行小組表演。 此外，安全教育與禮節：學習在公共場所遵守禮節和秩序、校外教學安全注意事項與避免潛在危險，練習不同情境說話音量並演出安全小小行動劇。",
+          "narrationText": "在博物館或圖書館參觀時要放輕說話音量；走在馬路上要排好隊跟緊老師，過馬路先停看聽再走。",
           "cognitiveChunks": [
-            "字母學習：認識字母 QRS，完成字母學習單並結合身體律動與音樂進行小組表演。",
-            "安全教育與禮節：學習在公共場所遵守禮節和秩序、校外教學安全注意事項與避免潛在危險，練習不同情境說話音量並演出安全小小行動劇。",
-            "關鍵詞彙：Q、R、S",
-            "延伸提問：能用自己的話解釋「校外教學要注意哪些事？」嗎？"
+            "安靜場所放輕音量慢慢說",
+            "跟緊隊伍不脫隊、過馬路停看聽"
           ],
           "factGroundingSourceId": "115-s2/g1/english#u2"
         },
         {
           "sceneId": "u2-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "實地考察：進場前暖身確認",
-          "narrationText": "準備好挑戰「實地考察」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "小手熱身題",
+          "narrationText": "試試看這題字母大小寫配對！",
           "cognitiveChunks": [
-            "掌握「實地考察」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "R 配 r，S 配 s"
           ],
           "warmupCheck": {
-            "prompt": "大寫字母「R」像站好往前踢出一小步的樣子，它配對的小寫字母是誰呢？",
+            "prompt": "大寫字母「R」的小寫字母是哪一個？",
             "options": [
+              "r",
               "n",
               "v",
-              "k",
-              "r"
+              "k"
             ],
-            "answerIndex": 3,
-            "feedbackCorrect": "太棒了！你已經掌握「實地考察」的重點：大寫「R」配對的小寫是「r」，像一株小小的嫩芽向右邊伸出一小點。",
-            "feedbackRetry": "沒關係再試一次！小提示：找找看小寫裡面像小樹苗一樣往右邊伸出小小彎芽的那一個！"
+            "answerIndex": 0,
+            "feedbackCorrect": "答對了！R 的小寫就是像小嫩芽一樣的 r！",
+            "feedbackRetry": "找找看小寫裡面像小樹苗往右邊伸出小小彎芽的那一個！"
           },
           "factGroundingSourceId": "115-s2/g1/english#u2"
         }
@@ -274,25 +229,25 @@
           "sceneId": "u3-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "用 Hello、Good morning、Hey 交朋友",
-          "narrationText": "歡迎來到英語課「第10–14週：活力交朋友」的「活力交朋友」！這堂課的重點是：掌握「活力交朋友」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「活力交朋友」常見的錯誤觀念並說明原因。",
+          "narrationText": "這單元我們用 Hello!、Good morning! 和 Hey! 跟大家打招呼，編創 H-E-Y 早安操，並共讀《Yo! Yes?》學會關心同學。",
           "cognitiveChunks": [
-            "掌握「活力交朋友」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「活力交朋友」的觀念用在生活情境與題目判斷上"
+            "Good morning! ＝ 早安！",
+            "Hello! / Hey! ＝ 你好！嘿！",
+            "共讀《Yo! Yes?》主動幫忙交朋友"
           ],
-          "analogyAnchor": "把「活力交朋友」想成一張尋寶圖：先看懂「掌握「活力交朋友」的核心知識與生活應用」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "早上進校門大聲說一句 Good morning!，就像送給老師和同學一個陽光微笑。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "活力交朋友",
+              "leftTitle": "英文問候語",
               "leftPoints": [
-                "掌握「活力交朋友」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "Good morning!（早安！）",
+                "Hello! / Hey!（你好！嘿！）"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "活力密碼 H E Y",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "H 配 h、E 配 e、Y 配 y",
+                "主動幫忙掉東西的同學"
               ]
             },
             "spatialLabels": [
@@ -313,78 +268,55 @@
         {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "活力交朋友：實戰例題拆解",
-          "narrationText": "我們直接用一題「活力交朋友」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "配對活力密碼 H、E、Y",
+          "narrationText": "把大寫 H, E, Y 變成小寫時，H 變成有高椅背的 h，E 變成笑臉般的 e，Y 變成有小尾巴的 y。",
           "cognitiveChunks": [
-            "步驟 1：找出「活力交朋友」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "H → h、E → e、Y → y",
+            "早上見面說 Good morning!"
           ],
           "workedExampleData": {
-            "problemStatement": "在「活力交朋友」單元學早安操！早上到學校遇見老師或同學，想用英文說「早安！」，要說哪一句？",
+            "problemStatement": "早上到學校遇見老師，要說哪一句英文？把「H, E, Y」變成小寫是什麼？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：點喇叭聽聽看，包含 morning（早上）的那一句就是「早安」喔！，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「Good morning!」。「Good morning!」是英文的「早安！」，早上見面說這句話非常有活力又有禮貌。"
+              "第 1 步：早上見面打招呼，說「Good morning!」（早安！）",
+              "第 2 步：朋友間熱情打招呼也可以說「Hey!」或「Hello!」",
+              "第 3 步：大寫 H, E, Y 變成小寫是「h, e, y」"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「活力交朋友」這題為什麼選「Good morning!」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：把早安說成晚安「Good night!」，或是把小寫 h 寫成 n。",
+            "selfExplanationPrompt": "想一想：讀完《Yo! Yes?》後，看到同學書本掉滿地時該怎麼做？",
             "keepStepCardVisible": true
           },
-          "factGroundingSourceId": "115-s2/g1/english#u3",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：點喇叭聽聽看，包含 morning（早上）的那一句就是「早安」喔！，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「Good morning!」。「Good morning!」是英文的「早安！」，早上見面說這句話非常有活力又有禮貌。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g1/english#u3"
         },
         {
           "sceneId": "u3-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "《Yo! Yes?》交朋友小秘訣",
           "topicSignalTitle": "怎麼讓害羞的新同學開心起來？",
-          "narrationText": "延伸思考「怎麼讓害羞的新同學開心起來？」：英文問候語與活力伸展：練習用英文打招呼（\"Hello\" / \"Good morning\" / \"Hey\"），結合活力密碼字母 H、E、Y 身體伸展動作編成「早安健康操」。 此外，繪本共讀：閱讀線上繪本《Yo! Yes?》，口頭發表閱讀心得並小組討論同學間需要幫助的情況與處理方式。",
+          "narrationText": "看到害羞或需要幫忙的同學，主動微笑說 Hello!、幫忙撿起掉落的書本，就能交到好朋友！",
           "cognitiveChunks": [
-            "英文問候語與活力伸展：練習用英文打招呼（\"Hello\" / \"Good morning\" / \"Hey\"），結合活力密碼字母 H、E、Y 身體伸展動作編成「早安健康操」。",
-            "繪本共讀：閱讀線上繪本《Yo! Yes?》，口頭發表閱讀心得並小組討論同學間需要幫助的情況與處理方式。",
-            "關鍵詞彙：Hello、Good morning、Hey、H、E",
-            "延伸提問：能用自己的話解釋「怎麼讓害羞的新同學開心起來？」嗎？"
+            "主動伸出援手幫忙同學",
+            "用微笑和問候交朋友"
           ],
           "factGroundingSourceId": "115-s2/g1/english#u3"
         },
         {
           "sceneId": "u3-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "活力交朋友：進場前暖身確認",
-          "narrationText": "準備好挑戰「活力交朋友」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "小手熱身題",
+          "narrationText": "選選看早上見面要說哪一句！",
           "cognitiveChunks": [
-            "掌握「活力交朋友」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "Good morning! 是早安"
           ],
           "warmupCheck": {
-            "prompt": "想用短短又有活力的一句話跟朋友打招呼「嘿！嗨！」，除了 Hello，這個單元還學了哪一句？",
+            "prompt": "早上到學校遇見老師或同學，想用英文說「早安！」，要說哪一句？",
             "options": [
-              "Hey!",
-              "No!",
-              "Stop!",
-              "Bye!"
+              "Good night!",
+              "Good morning!",
+              "Goodbye!"
             ],
-            "answerIndex": 0,
-            "feedbackCorrect": "太棒了！你已經掌握「活力交朋友」的重點：「Hey!」和「Hello!」都是向朋友熱情打招呼的問候語，這個單元還把 H、E、Y 編成早安健康操。",
-            "feedbackRetry": "沒關係再試一次！小提示：點喇叭聽聽看，拼起來剛好就是活力密碼字母 H-E-Y 喔！"
+            "answerIndex": 1,
+            "feedbackCorrect": "答對了！Good morning! 就是早安！",
+            "feedbackRetry": "morning 是早上的意思，找找看有 morning 的那一句喔！"
           },
           "factGroundingSourceId": "115-s2/g1/english#u3"
         }
@@ -402,25 +334,25 @@
           "sceneId": "u4-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "認識字母 W、X、Y、Z 與 Let's play!",
-          "narrationText": "歡迎來到英語課「第15–21週：讓我們去玩吧（戶外教育）」的「讓我們去玩吧」！這堂課的重點是：掌握「讓我們去玩吧」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「讓我們去玩吧」常見的錯誤觀念並說明原因。",
+          "narrationText": "這單元學到 26 個字母的最後四個 W、X、Y、Z，學說邀請句 \"Let's play!\"，並共讀《Chicka Chicka Boom Boom》複習全部字母。",
           "cognitiveChunks": [
-            "掌握「讓我們去玩吧」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「讓我們去玩吧」的觀念用在生活情境與題目判斷上"
+            "最後四個字母：W、X、Y、Z",
+            "邀請同學一起玩：Let's play!",
+            "大小寫配對：W/w、X/x、Y/y、Z/z"
           ],
-          "analogyAnchor": "把「讓我們去玩吧」想成一張尋寶圖：先看懂「掌握「讓我們去玩吧」的核心知識與生活應用」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "大寫 W 和小寫 w 都像開口朝上的皇冠；X 像小叉叉、Z 像閃電，縮小版就是小寫 x 和 z。",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "讓我們去玩吧",
+              "leftTitle": "字母 W X Y Z",
               "leftPoints": [
-                "掌握「讓我們去玩吧」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "W/w（開口朝上）、X/x（小叉叉）",
+                "Y/y、Z/z（最後一個字母）"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "邀請一起玩",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "Let's play!（我們去玩吧！）",
+                "Yes! Let's play!（好啊！）"
               ]
             },
             "spatialLabels": [
@@ -441,78 +373,56 @@
         {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "讓我們去玩吧：實戰例題拆解",
-          "narrationText": "我們直接用一題「讓我們去玩吧」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
+          "title": "區分 w 和 m，開口方向不一樣",
+          "narrationText": "W 和 M 長得很像倒過來的朋友！W 開口朝上，小寫是 w；M 開口朝下，小寫是 m。",
           "cognitiveChunks": [
-            "步驟 1：找出「讓我們去玩吧」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
+            "W/w 開口朝上",
+            "X/x 與 Z/z 大小寫形狀一樣"
           ],
           "workedExampleData": {
-            "problemStatement": "在「讓我們去玩吧」學到最後四個字母「W, X, Y, Z」。26 個英文字母裡的最後一個字母是誰？",
+            "problemStatement": "在《Chicka Chicka Boom Boom》裡找一找，大寫「W, X, Z」的小寫分別是什麼？",
             "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：跟著字母歌從 W, X, Y 唱到最後一個音是哪一個呢？，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「Z」。英文字母從 A 排到 Z 一共 26 個，排在最末尾的就是 Z。"
+              "第 1 步：大寫 W 開口朝上，小寫是縮小版的 w（不是開口朝下的 m）",
+              "第 2 步：大寫 X 像叉叉，小寫是 x",
+              "第 3 步：大寫 Z 像閃電，小寫是 z，排在 26 個字母的最後一個"
             ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「讓我們去玩吧」這題為什麼選「Z」講給自己或家人聽！",
+            "commonErrorContrast": "常見錯誤：把大寫 W 的小寫誤選成倒過來的 m，或把 Z 和 S 搞混。",
+            "selfExplanationPrompt": "想一想：下課想邀請同學一起玩遊戲時，要說哪一句英文？",
             "keepStepCardVisible": true
           },
-          "factGroundingSourceId": "115-s2/g1/english#u4",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：跟著字母歌從 W, X, Y 唱到最後一個音是哪一個呢？，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「Z」。英文字母從 A 排到 Z 一共 26 個，排在最末尾的就是 Z。"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
+          "factGroundingSourceId": "115-s2/g1/english#u4"
         },
         {
           "sceneId": "u4-s3",
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "開心邀請同學：Let's play!",
           "topicSignalTitle": "聽到 Let's play! 要怎麼回答？",
-          "narrationText": "延伸思考「聽到 Let's play! 要怎麼回答？」：字母學習：認識字母 WXYZ，完成字母學習單並進行身體律動小組表演。 此外，人際邀請對話：學習邀請同學一起到戶外玩遊戲，畫出最喜歡的遊戲或玩具並向同學說 \"Let’s play!\"。",
+          "narrationText": "對同學說 \"Let's play!\" 就是「我們一起去玩吧！」；想一起玩可以開心回答 \"Yes! Let's play!\"。",
           "cognitiveChunks": [
-            "字母學習：認識字母 WXYZ，完成字母學習單並進行身體律動小組表演。",
-            "人際邀請對話：學習邀請同學一起到戶外玩遊戲，畫出最喜歡的遊戲或玩具並向同學說 \"Let’s play!\"。",
-            "繪本共讀：共讀繪本《Chicka Chicka Boom Boom》，複習學過的字母並完成彩繪創作字母椰子樹學習單。",
-            "延伸提問：能用自己的話解釋「聽到 Let's play! 要怎麼回答？」嗎？"
+            "Let's play! ＝ 我們去玩吧！",
+            "Z 是第 26 個、最後一個字母"
           ],
           "factGroundingSourceId": "115-s2/g1/english#u4"
         },
         {
           "sceneId": "u4-s4",
           "componentType": "WARMUP_CHECK",
-          "title": "讓我們去玩吧：進場前暖身確認",
-          "narrationText": "準備好挑戰「讓我們去玩吧」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "小手熱身題",
+          "narrationText": "答對這題就能把 26 個字母都收進寶盒囉！",
           "cognitiveChunks": [
-            "掌握「讓我們去玩吧」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "Let's play! 邀請同學一起玩"
           ],
           "warmupCheck": {
-            "prompt": "下課想邀請好朋友一起到戶外玩玩具或遊戲，要對同學說哪一句英文「我們去玩吧！」？",
+            "prompt": "下課想邀請好朋友一起到戶外玩遊戲，要對同學說哪一句英文？",
             "options": [
               "Let's play!",
               "I'm sorry.",
-              "Sit down.",
-              "Good night."
+              "Good night.",
+              "Sit down."
             ],
             "answerIndex": 0,
-            "feedbackCorrect": "太棒了！你已經掌握「讓我們去玩吧」的重點：「Let's play!」的意思是「讓我們去玩吧！」，看到同學時開心說出來就能一起玩遊戲。",
-            "feedbackRetry": "沒關係再試一次！小提示：點喇叭聽聽看，裡面有 play（玩耍）這個字的句子就是邀請語喔！"
+            "feedbackCorrect": "太棒了！Let's play! 我們一起去玩吧！",
+            "feedbackRetry": "找找看裡面有 play（玩耍）這個字的句子喔！"
           },
           "factGroundingSourceId": "115-s2/g1/english#u4"
         }
@@ -530,25 +440,25 @@
           "sceneId": "u5-s1",
           "componentType": "ANCHOR_SCENE",
           "title": "認識字母 T、U、V",
-          "narrationText": "歡迎來到英語課「第15–21週補充：字母 T, U, V 與 26 個字母總複習」的「26 個字母拼圖：T, U, V 與總複習」！這堂課的重點是：掌握「26 個字母拼圖：T, U, V 與總複習」的核心知識與生活應用；先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷；能分辨「26 個字母拼圖：T, U, V 與總複習」常見的錯誤觀念並說明原因。",
+          "narrationText": "在 S 和 W 中間住著 T、U、V 三個好朋友！認識它們的大小寫，就能把 26 個字母全部連起來！",
           "cognitiveChunks": [
-            "掌握「26 個字母拼圖：T, U, V 與總複習」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "過關關鍵：能把「26 個字母拼圖：T, U, V 與總複習」的觀念用在生活情境與題目判斷上"
+            "字母順序：S → T → U → V → W",
+            "大小寫：T/t、U/u、V/v",
+            "A 到 Z 共有 26 個字母"
           ],
-          "analogyAnchor": "把「26 個字母拼圖：T, U, V 與總複習」想成一張尋寶圖：先看懂「掌握「26 個字母拼圖：T, U, V」」，後面的關卡就能迎刃而解！",
+          "analogyAnchor": "u 像圓底小水杯，v 像尖底勝利手勢，兩個好朋友手牽手排在 t 的後面！",
           "visualSpec": {
             "templateId": "concept_compare",
             "params": {
-              "leftTitle": "26 個字母拼圖：T, U, V 與總複習",
+              "leftTitle": "字母 T U V",
               "leftPoints": [
-                "掌握「26 個字母拼圖：T, U, V 與總複習」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷"
+                "T 配 t（橫槓小桌子）",
+                "U 配 u（圓底杯子）、V 配 v（尖底 V）"
               ],
-              "rightTitle": "英語學習三步驟",
+              "rightTitle": "26 字母總整理",
               "rightPoints": [
-                "先抓核心關鍵字與因果關係",
-                "結合生活情境驗證並排除錯誤選項"
+                "Q, R, S, T, U, V, W, X, Y, Z",
+                "每個字母都有大寫和小寫"
               ]
             },
             "spatialLabels": [
@@ -567,99 +477,45 @@
           "factGroundingSourceId": "115-s2/g1/english#u5"
         },
         {
-          "sceneId": "115-s2-g1-english-u5-s1b-map",
-          "componentType": "ANCHOR_SCENE",
-          "title": "26 個字母拼圖：T, U, V 與總複習：知識架構心智圖",
-          "narrationText": "透過上方「26 個字母拼圖：T, U, V 與總複習」知識心智圖，我們把這課拆成核心概念、學習方法、關鍵詞彙與避錯提醒四個分支。先看懂架構再作答，思路會更清晰！",
+          "sceneId": "u5-s2",
+          "componentType": "WORKED_EXAMPLE_SPLIT",
+          "title": "分清楚小寫 u 和 v",
+          "narrationText": "小寫 u 和 v 都是開口向上的字母，看清楚底部形狀就能一秒分出來！",
           "cognitiveChunks": [
-            "掌握「26 個字母拼圖：T, U, V 與總複習」的核心知識與生活應用",
-            "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-            "能分辨「26 個字母拼圖：T, U, V 與總複習」常見的錯誤觀念並說明原因",
-            "避錯提醒：讀清題意再下判斷"
+            "u 的底部圓圓的",
+            "v 的底部尖尖的"
           ],
-          "analogyAnchor": "把心智圖想成知識地圖，記住中心主題與四個分支，複習時一眼就能想起整課重點！",
-          "visualSpec": {
-            "templateId": "concept_map",
-            "params": {
-              "center": "26 個字母拼圖：T, U, V",
-              "branches": [
-                "掌握「26 個字母拼圖：T, U, V 與總複習」的核心知識與生活應用",
-                "先抓住句中的關鍵單字與疑問詞（Who / What / Where / How），搭配情境語氣與時態規則判斷",
-                "能分辨「26 個字母拼圖：T, U, V 與總複習」常見的錯誤觀念並說明原因",
-                "避錯提醒：讀清題意再下判斷"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "字音字形心智圖",
-                "anchorPointId": "bottom"
-              }
-            ]
+          "workedExampleData": {
+            "problemStatement": "在「R, S, ___, U, V」中，空缺的字母是哪一個？",
+            "steps": [
+              "第 1 步：從 R, S 開始念字母順序",
+              "第 2 步：S 的下一個字母是 T",
+              "第 3 步：確認順序為 R, S, T, U, V"
+            ],
+            "commonErrorContrast": "常見錯誤：把 U 和 V 順序顛倒，或把圓底的 u 與尖底的 v 搞混。",
+            "selfExplanationPrompt": "想一想：umbrella 的開頭字母是圓底的 u 還是尖底的 v？",
+            "keepStepCardVisible": true
           },
           "factGroundingSourceId": "115-s2/g1/english#u5"
         },
         {
-          "sceneId": "u5-s2",
-          "componentType": "WORKED_EXAMPLE_SPLIT",
-          "title": "26 個字母拼圖：T, U, V 與總複習：實戰例題拆解",
-          "narrationText": "我們直接用一題「26 個字母拼圖：T, U, V 與總複習」的實戰題來示範！跟著「看清題意 → 對照關鍵線索 → 驗證答案」三步驟思考，就能穩穩避開常見陷阱。",
-          "cognitiveChunks": [
-            "步驟 1：找出「26 個字母拼圖：T, U, V 與總複習」題目中的關鍵條件",
-            "步驟 2：運用本課核心線索與判斷規則篩選選項",
-            "步驟 3：核對正解與原因，確認沒有落入陷阱"
-          ],
-          "workedExampleData": {
-            "problemStatement": "在 26 個英文字母順序裡，排在「S」後面、「U」前面的是哪一個字母？",
-            "steps": [
-              "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-              "第 2 步（核對句型）：唱一次字母歌：Q, R, S, ___...，排除語意不合的選項。",
-              "第 3 步（確認答案）：正解為「T」。字母順序是 Q, R, S, T, U, V, W，排在 S 後面的是 T！"
-            ],
-            "commonErrorContrast": "常見錯誤：只用單字表面意思硬翻中文，忽略了英文問答的語境與時態搭配。",
-            "selfExplanationPrompt": "試著用自己的話，把「26 個字母拼圖：T, U, V 與總複習」這題為什麼選「T」講給自己或家人聽！",
-            "keepStepCardVisible": true
-          },
-          "factGroundingSourceId": "115-s2/g1/english#u5",
-          "visualSpec": {
-            "templateId": "flow_cause",
-            "params": {
-              "nodes": [
-                "第 1 步（抓關鍵字）：先看句子裡的疑問詞、時間字眼或問候情境。",
-                "第 2 步（核對句型）：唱一次字母歌：Q, R, S, ___...，排除語意不合的選項。",
-                "第 3 步（確認答案）：正解為「T」。字母順序是 Q, R, S, T, U, V, W，排在 S 後面的是 T！"
-              ]
-            },
-            "spatialLabels": [
-              {
-                "id": "l1",
-                "text": "語文例題三步驟",
-                "anchorPointId": "bottom"
-              }
-            ]
-          }
-        },
-        {
           "sceneId": "u5-s3",
           "componentType": "WARMUP_CHECK",
-          "title": "26 個字母拼圖：T, U, V 與總複習：進場前暖身確認",
-          "narrationText": "準備好挑戰「26 個字母拼圖：T, U, V 與總複習」的 20 題關卡了嗎？先用這題暖身題確認觀念，答對後就能自信進場闖關！",
+          "title": "進場前暖身確認",
+          "narrationText": "先練習這題字母順序，再進場挑戰 26 個字母關卡！",
           "cognitiveChunks": [
-            "掌握「26 個字母拼圖：T, U, V 與總複習」的核心知識與生活應用",
-            "作答技巧：先讀完四個選項再決定",
-            "遇到不確定的題目善用「提示」功能"
+            "字母順序：S → T → U → V → W"
           ],
           "warmupCheck": {
-            "prompt": "大寫字母「T」像一把小雨傘或小桌子，它的小寫字母是哪一個？",
+            "prompt": "在字母歌裡，排在 S 後面、U 前面的是哪一個字母？",
             "options": [
-              "f",
-              "t",
-              "l",
-              "i"
+              "T",
+              "V",
+              "R"
             ],
-            "answerIndex": 1,
-            "feedbackCorrect": "太棒了！你已經掌握「26 個字母拼圖：T, U, V 與總複習」的重點：T 的小寫是 t，中間有一橫；f 頭頂是彎的，l 是一直線，i 上面有一點。",
-            "feedbackRetry": "沒關係再試一次！小提示：找找看有一橫交叉的 t！"
+            "answerIndex": 0,
+            "feedbackCorrect": "答對了！Q, R, S, T, U, V，S 後面就是 T！",
+            "feedbackRetry": "再唱一次 Q, R, S, ___ , U！"
           },
           "factGroundingSourceId": "115-s2/g1/english#u5"
         }
