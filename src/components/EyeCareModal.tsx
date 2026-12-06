@@ -1,5 +1,5 @@
 import { Eye, Sparkles } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { playTap, playUnlock } from '../utils/sound';
 
 interface EyeCareModalProps {
@@ -13,6 +13,9 @@ const BONUS_COINS = 20;
 
 export function EyeCareModal({ open, onComplete, onSkip }: EyeCareModalProps) {
   const [secondsLeft, setSecondsLeft] = useState(REST_SECONDS);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const onSkipRef = useRef(onSkip);
+  onSkipRef.current = onSkip;
 
   useEffect(() => {
     if (!open) {
@@ -20,10 +23,21 @@ export function EyeCareModal({ open, onComplete, onSkip }: EyeCareModalProps) {
       return;
     }
     setSecondsLeft(REST_SECONDS);
+    dialogRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        playTap();
+        onSkipRef.current();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
     const timer = window.setInterval(() => {
       setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.clearInterval(timer);
+    };
   }, [open]);
 
   if (!open) return null;
@@ -34,8 +48,17 @@ export function EyeCareModal({ open, onComplete, onSkip }: EyeCareModalProps) {
   const done = secondsLeft === 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-emerald-950/70 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-3xl border-4 border-emerald-300 bg-gradient-to-b from-emerald-50 to-white p-6 text-center shadow-2xl">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-emerald-950/70 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="護眼休息提醒"
+    >
+      <div
+        ref={dialogRef}
+        tabIndex={-1}
+        className="w-full max-w-md rounded-3xl border-4 border-emerald-300 bg-gradient-to-b from-emerald-50 to-white p-6 text-center shadow-2xl focus:outline-none"
+      >
         <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 shadow-inner">
           <Eye className="h-8 w-8" />
         </div>

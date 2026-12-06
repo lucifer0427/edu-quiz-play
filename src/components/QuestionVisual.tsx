@@ -195,17 +195,24 @@ function ClockFaceSvg({ params }: { params: Record<string, number | string> }) {
 function NumberLineSvg({ params }: { params: Record<string, number | string> }) {
   const min = toSafeNumber(params.min, 0);
   const max = Math.max(min + 1, toSafeNumber(params.max, 10));
-  const step = Math.max(1, toSafeNumber(params.step, 1));
+  const rawStep = toSafeNumber(params.step, 1);
+  const step = rawStep > 0 ? rawStep : 1;
   const highlight = params.highlight !== undefined ? toSafeNumber(params.highlight, Number.NaN) : Number.NaN;
 
   const startX = 28;
   const endX = 292;
   const lineY = 48;
   const ticks: number[] = [];
-  for (let v = min; v <= max && ticks.length < 13; v += step) {
+  for (let i = 0; i < 13; i++) {
+    const v = Number((min + i * step).toFixed(4));
+    if (v > max + 1e-6) break;
     ticks.push(v);
   }
   const toX = (v: number) => startX + ((v - min) / (max - min)) * (endX - startX);
+  const highlightOnTick =
+    Number.isFinite(highlight) && ticks.some((v) => Math.abs(v - highlight) < 1e-6);
+  const showOffTickHighlight =
+    Number.isFinite(highlight) && !highlightOnTick && highlight >= min && highlight <= max;
 
   return (
     <svg
@@ -247,6 +254,19 @@ function NumberLineSvg({ params }: { params: Record<string, number | string> }) 
           </g>
         );
       })}
+      {showOffTickHighlight && (
+        <g>
+          <circle cx={toX(highlight)} cy={lineY} r="5" fill="#e11d48" />
+          <text
+            x={toX(highlight)}
+            y={lineY - 11}
+            textAnchor="middle"
+            className="fill-rose-600 text-[10px] font-black"
+          >
+            {Number(highlight.toFixed(4))}
+          </text>
+        </g>
+      )}
     </svg>
   );
 }

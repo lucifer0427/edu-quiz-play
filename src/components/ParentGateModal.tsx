@@ -1,5 +1,5 @@
 import { Lock, X } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { playTap } from '../utils/sound';
 
 interface ParentGateModalProps {
@@ -25,12 +25,23 @@ export function ParentGateModal({
 }: ParentGateModalProps) {
   const [answer, setAnswer] = useState('');
   const [error, setError] = useState('');
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
-    if (open) {
-      setAnswer('');
-      setError('');
-    }
+    if (!open) return;
+    setAnswer('');
+    setError('');
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        playTap();
+        setAnswer('');
+        setError('');
+        onCloseRef.current();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
   const challenge = useMemo(() => {

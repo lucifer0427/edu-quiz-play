@@ -17,7 +17,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
 const PACKS_DIR = path.join(ROOT, 'src', 'data', 'curriculum', 'packs');
-const GRADES_DIR = path.join(ROOT, 'src', 'data', 'curriculum', 'grades');
+const CURRICULUM_DIR = path.join(ROOT, 'src', 'data', 'curriculum');
 const LESSONS_DIR = path.join(ROOT, 'src', 'data', 'curriculum', 'lessons');
 
 const LANGUAGE_SUBJECTS = new Set(['mandarin', 'english', 'minnan', 'hakka']);
@@ -39,7 +39,9 @@ function walkJsonFiles(dir) {
 
 function buildUnitSummaryIndex() {
   const index = new Map();
-  for (const filePath of walkJsonFiles(GRADES_DIR)) {
+  for (let grade = 1; grade <= 6; grade++) {
+    const filePath = path.join(CURRICULUM_DIR, `catalog-g${grade}.json`);
+    if (!fs.existsSync(filePath)) continue;
     const gradeCatalog = JSON.parse(fs.readFileSync(filePath, 'utf8'));
     for (const entry of gradeCatalog.entries ?? []) {
       for (const unit of entry.units ?? []) {
@@ -55,6 +57,10 @@ function main() {
   const validStageIds = collectValidStageIds();
   const sourceUnitIndex = collectSourceUnitIndex();
   const unitSummaryIndex = buildUnitSummaryIndex();
+  assert.ok(
+    unitSummaryIndex.size > 0,
+    'unitSummaryIndex 不可為空（請確認 catalog-g1..g6.json 存在）',
+  );
 
   const packFiles = walkJsonFiles(PACKS_DIR);
   assert.equal(

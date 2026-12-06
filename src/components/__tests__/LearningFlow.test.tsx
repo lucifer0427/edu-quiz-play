@@ -25,7 +25,9 @@ import {
 } from '../../utils/storage';
 import { BattleArena } from '../BattleArena';
 import { BattleSummary, type BattleResult } from '../BattleSummary';
+import { CertificateModal } from '../CertificateModal';
 import { DailyMissionCard } from '../DailyMissionCard';
+import { ErrorBoundary } from '../ErrorBoundary';
 import { EyeCareModal } from '../EyeCareModal';
 import { HeroShop } from '../HeroShop';
 import { Navbar } from '../Navbar';
@@ -651,15 +653,87 @@ describe('Engagement, Hanzi & Deep Teaching Features', () => {
       />,
     );
 
-    expect(screen.getByText('What color is the apple?')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /聽力模式/ }));
     expect(
-      screen.queryByText('What color is the apple?'),
+      screen.queryByRole('button', { name: /聽力模式/ }),
     ).not.toBeInTheDocument();
-    expect(screen.getByText(/英語聽力挑戰中/)).toBeInTheDocument();
+    cleanup();
 
-    fireEvent.click(screen.getByRole('button', { name: '偷看題目文字' }));
-    expect(screen.getByText('What color is the apple?')).toBeInTheDocument();
+    const origSpeechDesc = Object.getOwnPropertyDescriptor(
+      window,
+      'speechSynthesis',
+    );
+    const origUtteranceDesc = Object.getOwnPropertyDescriptor(
+      globalThis,
+      'SpeechSynthesisUtterance',
+    );
+
+    class MockUtterance {
+      text: string;
+      lang = 'zh-TW';
+      rate = 1;
+      pitch = 1;
+      voice: SpeechSynthesisVoice | null = null;
+      onend: ((ev: SpeechSynthesisEvent) => void) | null = null;
+      onerror: ((ev: SpeechSynthesisErrorEvent) => void) | null = null;
+      constructor(text: string) {
+        this.text = text;
+      }
+    }
+
+    try {
+      Object.defineProperty(window, 'speechSynthesis', {
+        configurable: true,
+        value: {
+          cancel: vi.fn(),
+          speak: vi.fn(),
+          getVoices: () => [],
+          addEventListener: vi.fn(),
+        },
+      });
+      Object.defineProperty(globalThis, 'SpeechSynthesisUtterance', {
+        configurable: true,
+        writable: true,
+        value: MockUtterance,
+      });
+
+      render(
+        <BattleArena
+          stage={englishStage}
+          selectedAvatarId="hero-knight"
+          currentXp={0}
+          battleMode="stage"
+          focusMode={true}
+          onFinishBattle={vi.fn()}
+          onExit={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByText('What color is the apple?')).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: /聽力模式/ }));
+      expect(
+        screen.queryByText('What color is the apple?'),
+      ).not.toBeInTheDocument();
+      expect(screen.getByText(/英語聽力挑戰中/)).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: '偷看題目文字' }));
+      expect(screen.getByText('What color is the apple?')).toBeInTheDocument();
+    } finally {
+      if (origSpeechDesc) {
+        Object.defineProperty(window, 'speechSynthesis', origSpeechDesc);
+      } else {
+        delete (window as unknown as Record<string, unknown>).speechSynthesis;
+      }
+      if (origUtteranceDesc) {
+        Object.defineProperty(
+          globalThis,
+          'SpeechSynthesisUtterance',
+          origUtteranceDesc,
+        );
+      } else {
+        delete (globalThis as unknown as Record<string, unknown>)
+          .SpeechSynthesisUtterance;
+      }
+    }
   });
 
   it('HeroShop gates parent reward creation behind ParentGateModal', () => {
@@ -1196,5 +1270,171 @@ describe('Engagement, Hanzi & Deep Teaching Features', () => {
     expect(screen.getByText('找出條件')).toBeInTheDocument();
     expect(screen.getByText('畫圖計算')).toBeInTheDocument();
     expect(screen.queryByText(/第 1 步/)).toBeNull();
+  });
+
+  it('ErrorBoundary catches render errors and recovers cleanly on retry', () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    let shouldThrow = true;
+    function BuggyChild() {
+      if (shouldThrow) {
+        throw new Error('simulated render crash');
+      }
+      return <div>安全恢復後的內容</div>;
+    }
+
+    try {
+      render(
+        <ErrorBoundary>
+          <BuggyChild />
+        </ErrorBoundary>,
+      );
+
+      expect(screen.getByText('畫面遇到一點小狀況')).toBeInTheDocument();
+      shouldThrow = false;
+      fireEvent.click(screen.getByRole('button', { name: '重試' }));
+      expect(screen.getByText('安全恢復後的內容')).toBeInTheDocument();
+    } finally {
+      errorSpy.mockRestore();
+    }
+  });
+
+  it('BattleSummary hides star improvement in mock-exam mode and renders repaired badge once in stage mode', () => {
+    const mockExamResult: BattleResult = {
+      stageId: 'mock-1',
+      subjectId: 'math',
+      stageTitle: '數學模擬考',
+      stars: 3,
+      xpEarned: 60,
+      coinsEarned: 30,
+      correctCount: 5,
+      totalCount: 5,
+      wrongQuestions: [],
+      solvedWrongIds: [],
+      isReviewMode: false,
+      battleMode: 'mock-exam',
+      attemptOutcomes: [],
+      repairedCount: 0,
+    };
+
+    const { rerender } = render(
+      <BattleSummary
+        result={mockExamResult}
+        stage={SAMPLE_STAGE}
+        selectedAvatarId="hero-knight"
+        initialXp={0}
+        previousStars={0}
+        maxCombo={5}
+        focusMode={true}
+        speechSlowMode={false}
+        onRetry={vi.fn()}
+        onExit={vi.fn()}
+      />,
+    );
+
+    expect(screen.queryByText(/比上次進步了/)).not.toBeInTheDocument();
+
+    rerender(
+      <BattleSummary
+        result={{
+          ...mockExamResult,
+          battleMode: 'stage',
+          repairedCount: 2,
+        }}
+        stage={SAMPLE_STAGE}
+        selectedAvatarId="hero-knight"
+        initialXp={0}
+        previousStars={1}
+        maxCombo={3}
+        focusMode={true}
+        speechSlowMode={false}
+        onRetry={vi.fn()}
+        onExit={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText(/比上次進步了 \+2 顆星/)).toBeInTheDocument();
+    expect(screen.getAllByText(/即時重測修復 2 題觀念/)).toHaveLength(1);
+  });
+
+  it('LessonDiagram renders improper fractions, percentages, and updates line_chart via stepper override', () => {
+    const { rerender } = render(
+      <LessonDiagram
+        spec={{
+          templateId: 'fraction_bar',
+          params: { numerator: 12, denominator: 5 },
+          spatialLabels: [{ id: 'l1', text: '假分數換帶分數', anchorPointId: 'top' }],
+        }}
+      />,
+    );
+
+    expect(
+      screen.getByRole('img', { name: '假分數長條圖 12/5' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('12')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '減少 塗色分子數' }));
+    expect(
+      screen.getByRole('img', { name: '假分數長條圖 11/5' }),
+    ).toBeInTheDocument();
+
+    rerender(
+      <LessonDiagram
+        spec={{
+          templateId: 'fraction_bar',
+          params: { numerator: 75, denominator: 100 },
+          spatialLabels: [{ id: 'l1', text: '百分之七十五', anchorPointId: 'top' }],
+        }}
+      />,
+    );
+
+    expect(
+      screen.getByRole('img', { name: '百分比長條圖 75/100' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/75%/)).toBeInTheDocument();
+
+    rerender(
+      <LessonDiagram
+        spec={{
+          templateId: 'line_chart',
+          params: {
+            points: ['6時:20', '12時:30', '18時:25'],
+            unit: '℃',
+            highlightSegment: 0,
+          },
+          spatialLabels: [],
+        }}
+      />,
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: '6時 到 12時：從 20℃ 變到 30℃，相差 +10℃',
+      }),
+    );
+    expect(screen.getByText(/6時 到 12時/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '增加 切換觀察區間' }));
+    expect(screen.queryByText(/6時 到 12時/)).not.toBeInTheDocument();
+    expect(screen.getByText('1')).toBeInTheDocument();
+  });
+
+  it('CertificateModal exposes dialog accessibility attributes, focuses panel, and closes on Escape', () => {
+    const onClose = vi.fn();
+    render(
+      <CertificateModal
+        open={true}
+        nickname="小智"
+        achievementTitle="全勤挑戰王"
+        subtitle="連續 7 天完成任務"
+        onClose={onClose}
+      />,
+    );
+
+    const dialog = screen.getByRole('dialog', { name: '榮譽冒險小獎狀' });
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(dialog.querySelector('[tabindex="-1"]')).toBe(document.activeElement);
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

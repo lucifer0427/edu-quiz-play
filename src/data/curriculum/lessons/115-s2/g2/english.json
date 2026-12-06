@@ -121,9 +121,11 @@
           "visualSpec": {
             "templateId": "flow_cause",
             "params": {
-              "step1": "Reduce（減量少拿）",
-              "step2": "Reuse（重複使用）",
-              "step3": "Recycle（資源回收）"
+              "nodes": [
+                "Reduce（減量少拿）",
+                "Reuse（重複使用）",
+                "Recycle（資源回收）"
+              ]
             },
             "spatialLabels": [
               {

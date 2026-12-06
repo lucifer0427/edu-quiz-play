@@ -677,10 +677,10 @@
           "visualSpec": {
             "templateId": "rect_geometry",
             "params": {
-              "width": 10,
               "height": 4,
               "unit": "半徑",
-              "formula": "半徑 × 3.14 × 半徑"
+              "formula": "半徑 × 3.14 × 半徑",
+              "base": 10
             },
             "spatialLabels": [
               {

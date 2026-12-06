@@ -11,29 +11,169 @@ import {
 export function FractionBarTemplate({
   params,
   labels,
+  useStaticLabels = true,
 }: {
   params: DiagramParams;
   labels: SpatialLabel[];
+  useStaticLabels?: boolean;
 }) {
-  const denominator = Math.max(
+  const rawDenominator = Math.max(
     1,
-    Math.min(12, Math.round(numParam(params, 'denominator', 4))),
-  );
-  const numerator = Math.max(
-    0,
-    Math.min(denominator, Math.round(numParam(params, 'numerator', 1))),
+    Math.min(1000, Math.round(numParam(params, 'denominator', 4))),
   );
   const scaleFactor = Math.max(
     1,
     Math.min(4, Math.round(numParam(params, 'scaleFactor', 1))),
   );
-
   const width = 360;
   const barX = 28;
   const barW = width - 56;
-  const showExpanded = scaleFactor > 1;
+
+  if (rawDenominator > 12) {
+    const numerator = Math.max(
+      0,
+      Math.min(rawDenominator, Math.round(numParam(params, 'numerator', 50))),
+    );
+    const pct = Number(((numerator / rawDenominator) * 100).toFixed(1));
+    const fillW = (barW * numerator) / rawDenominator;
+    const headerLabel =
+      (useStaticLabels ? labels[0]?.text : undefined) ??
+      `${numerator}/${rawDenominator}（${pct}%）`;
+    const footerLabel =
+      (useStaticLabels ? labels[1]?.text : undefined) ??
+      `整體平分 ${rawDenominator} 份，佔 ${numerator} 份（${pct}%）`;
+
+    return (
+      <svg
+        viewBox="0 0 360 106"
+        className="h-auto w-full max-w-md"
+        role="img"
+        aria-label={`百分比長條圖 ${numerator}/${rawDenominator}`}
+      >
+        <text
+          x={width / 2}
+          y="18"
+          textAnchor="middle"
+          className="fill-slate-800 text-xs font-black"
+        >
+          {headerLabel}
+        </text>
+        <rect
+          x={barX}
+          y={28}
+          width={barW}
+          height={36}
+          rx="4"
+          fill="#f8fafc"
+          stroke="#334155"
+          strokeWidth="2"
+        />
+        {fillW > 0 && (
+          <rect
+            x={barX + 1}
+            y={29}
+            width={Math.max(0, fillW - 2)}
+            height={34}
+            rx="3"
+            fill="#0ea5e9"
+          />
+        )}
+        {Array.from({ length: 9 }).map((_, idx) => {
+          const tickX = barX + ((idx + 1) * barW) / 10;
+          return (
+            <line
+              key={idx}
+              x1={tickX}
+              y1={28}
+              x2={tickX}
+              y2={64}
+              stroke="#475569"
+              strokeWidth="1"
+              strokeDasharray="3 2"
+            />
+          );
+        })}
+        <text
+          x={width / 2}
+          y="86"
+          textAnchor="middle"
+          className="fill-slate-600 text-[11px] font-bold"
+        >
+          {footerLabel}
+        </text>
+      </svg>
+    );
+  }
+
+  const denominator = rawDenominator;
+  const numerator = Math.max(
+    0,
+    Math.min(denominator * 4, Math.round(numParam(params, 'numerator', 1))),
+  );
+  const isImproper = numerator > denominator;
+  const showExpanded = !isImproper && scaleFactor > 1;
   const expandedDen = denominator * scaleFactor;
   const expandedNum = numerator * scaleFactor;
+
+  if (isImproper) {
+    const barsCount = Math.min(4, Math.ceil(numerator / denominator));
+    const whole = Math.floor(numerator / denominator);
+    const rem = numerator % denominator;
+    const mixedLabel = rem === 0 ? `${whole}` : `${whole} 又 ${rem}/${denominator}`;
+    const svgH = 38 + barsCount * 38 + 22;
+    const headerLabel =
+      (useStaticLabels ? labels[0]?.text : undefined) ??
+      `假分數：${numerator}/${denominator} ＝ ${mixedLabel}`;
+    const footerLabel =
+      (useStaticLabels ? labels[1]?.text : undefined) ??
+      `每條 ${denominator} 等份，共塗 ${numerator} 份`;
+
+    return (
+      <svg
+        viewBox={`0 0 360 ${svgH}`}
+        className="h-auto w-full max-w-md"
+        role="img"
+        aria-label={`假分數長條圖 ${numerator}/${denominator}`}
+      >
+        <text
+          x={width / 2}
+          y="18"
+          textAnchor="middle"
+          className="fill-slate-800 text-xs font-black"
+        >
+          {headerLabel}
+        </text>
+        {Array.from({ length: barsCount }).map((_, bIdx) => (
+          <g key={bIdx}>
+            {Array.from({ length: denominator }).map((__, idx) => {
+              const cellW = barW / denominator;
+              const filled = bIdx * denominator + idx < numerator;
+              return (
+                <rect
+                  key={idx}
+                  x={barX + idx * cellW}
+                  y={28 + bIdx * 38}
+                  width={cellW}
+                  height={30}
+                  fill={filled ? '#0ea5e9' : '#f8fafc'}
+                  stroke="#334155"
+                  strokeWidth="2"
+                />
+              );
+            })}
+          </g>
+        ))}
+        <text
+          x={width / 2}
+          y={svgH - 8}
+          textAnchor="middle"
+          className="fill-slate-600 text-[11px] font-bold"
+        >
+          {footerLabel}
+        </text>
+      </svg>
+    );
+  }
 
   return (
     <svg
@@ -48,7 +188,8 @@ export function FractionBarTemplate({
         textAnchor="middle"
         className="fill-slate-800 text-xs font-black"
       >
-        {labels[0]?.text ?? `原分數：${numerator}/${denominator}`}
+        {(useStaticLabels ? labels[0]?.text : undefined) ??
+          `原分數：${numerator}/${denominator}`}
       </text>
 
       {Array.from({ length: denominator }).map((_, idx) => {
@@ -76,7 +217,7 @@ export function FractionBarTemplate({
             textAnchor="middle"
             className="fill-emerald-800 text-xs font-black"
           >
-            {labels[1]?.text ??
+            {(useStaticLabels ? labels[1]?.text : undefined) ??
               `擴分 ×${scaleFactor} 後：${expandedNum}/${expandedDen}（等值）`}
           </text>
           {Array.from({ length: expandedDen }).map((_, idx) => {
@@ -101,7 +242,7 @@ export function FractionBarTemplate({
             textAnchor="middle"
             className="fill-slate-600 text-[11px] font-bold"
           >
-            {labels[2]?.text ??
+            {(useStaticLabels ? labels[2]?.text : undefined) ??
               `著色長度完全相同：${numerator}/${denominator} = ${expandedNum}/${expandedDen}`}
           </text>
         </>
@@ -112,7 +253,8 @@ export function FractionBarTemplate({
           textAnchor="middle"
           className="fill-slate-600 text-[11px] font-bold"
         >
-          {labels[1]?.text ?? `共 ${denominator} 等份，取其中 ${numerator} 份`}
+          {(useStaticLabels ? labels[1]?.text : undefined) ??
+            `共 ${denominator} 等份，取其中 ${numerator} 份`}
         </text>
       )}
     </svg>
@@ -122,15 +264,23 @@ export function FractionBarTemplate({
 export function RectGeometryTemplate({
   params,
   labels,
+  useStaticLabels = true,
 }: {
   params: DiagramParams;
   labels: SpatialLabel[];
+  useStaticLabels?: boolean;
 }) {
   const shape = strParam(params, 'shape', 'rect');
-  const base = Math.max(2, Math.min(20, numParam(params, 'base', 6)));
+  const rawBase =
+    params.base !== undefined ? numParam(params, 'base', 6) : numParam(params, 'width', 6);
+  const base = Math.max(2, Math.min(20, rawBase));
   const topBase = Math.max(1, Math.min(18, numParam(params, 'topBase', 4)));
   const height = Math.max(2, Math.min(16, numParam(params, 'height', 4)));
-  const unit = strParam(params, 'unit', 'cm');
+  const unit = strParam(params, 'unit', strParam(params, 'unitLabel', 'cm'));
+  const showRightAngles = Boolean(params.showRightAngles);
+  const showSymmetryAxes = Boolean(params.showSymmetryAxes);
+  const showGrid = Boolean(params.showGrid);
+  const formula = strParam(params, 'formula', '');
 
   const drawW = Math.min(200, Math.max(96, base * 16));
   const drawH = Math.min(92, Math.max(54, height * 12));
@@ -152,14 +302,17 @@ export function RectGeometryTemplate({
       : drawW;
 
   const baseLabel =
-    labels.find((l) => l.anchorPointId === 'bottom')?.text ??
+    (useStaticLabels ? labels.find((l) => l.anchorPointId === 'bottom')?.text : undefined) ??
     `底 ${base} ${unit}`;
   const heightLabel =
-    labels.find((l) => l.anchorPointId === 'height')?.text ??
+    (useStaticLabels ? labels.find((l) => l.anchorPointId === 'height')?.text : undefined) ??
     `高 ${height} ${unit}`;
   const topLabel =
-    labels.find((l) => l.anchorPointId === 'top')?.text ??
+    (useStaticLabels ? labels.find((l) => l.anchorPointId === 'top')?.text : undefined) ??
     (shape === 'trapezoid' ? `上底 ${topBase} ${unit}` : '');
+  const centerCaption =
+    (useStaticLabels ? labels.find((l) => l.anchorPointId === 'center')?.text : undefined) ??
+    (formula ? `公式：${formula}` : `面積 = ${areaText} ${unit}²`);
 
   return (
     <svg
@@ -252,26 +405,94 @@ export function RectGeometryTemplate({
             stroke="#0f172a"
             strokeWidth="2.5"
           />
+          {skew === 0 && showGrid && (
+            <>
+              {Array.from({ length: Math.max(1, Math.min(12, Math.round(base)) - 1) }).map((_, idx) => {
+                const cols = Math.min(12, Math.round(base));
+                const gx = leftX + ((idx + 1) * drawW) / cols;
+                return (
+                  <line
+                    key={`vc-${idx}`}
+                    x1={gx}
+                    y1={topY}
+                    x2={gx}
+                    y2={bottomY}
+                    stroke="#64748b"
+                    strokeWidth="1"
+                    strokeDasharray="3 3"
+                  />
+                );
+              })}
+              {Array.from({ length: Math.max(1, Math.min(10, Math.round(height)) - 1) }).map((_, idx) => {
+                const rows = Math.min(10, Math.round(height));
+                const gy = topY + ((idx + 1) * drawH) / rows;
+                return (
+                  <line
+                    key={`hr-${idx}`}
+                    x1={leftX}
+                    y1={gy}
+                    x2={rightX}
+                    y2={gy}
+                    stroke="#64748b"
+                    strokeWidth="1"
+                    strokeDasharray="3 3"
+                  />
+                );
+              })}
+            </>
+          )}
+          {skew === 0 && showRightAngles && (
+            <>
+              <rect x={leftX} y={topY} width="9" height="9" fill="none" stroke="#e11d48" strokeWidth="1.6" />
+              <rect x={rightX - 9} y={topY} width="9" height="9" fill="none" stroke="#e11d48" strokeWidth="1.6" />
+              <rect x={leftX} y={bottomY - 9} width="9" height="9" fill="none" stroke="#e11d48" strokeWidth="1.6" />
+              <rect x={rightX - 9} y={bottomY - 9} width="9" height="9" fill="none" stroke="#e11d48" strokeWidth="1.6" />
+            </>
+          )}
+          {skew === 0 && showSymmetryAxes && (
+            <>
+              <line
+                x1={cx}
+                y1={topY - 8}
+                x2={cx}
+                y2={bottomY + 8}
+                stroke="#7c3aed"
+                strokeWidth="1.8"
+                strokeDasharray="5 4"
+              />
+              <line
+                x1={leftX - 8}
+                y1={topY + drawH / 2}
+                x2={rightX + 8}
+                y2={topY + drawH / 2}
+                stroke="#7c3aed"
+                strokeWidth="1.8"
+                strokeDasharray="5 4"
+              />
+            </>
+          )}
           <line
-            x1={leftX + skew}
+            x1={skew === 0 ? rightX : leftX + skew}
             y1={topY}
-            x2={leftX + skew}
+            x2={skew === 0 ? rightX : leftX + skew}
             y2={bottomY}
             stroke="#e11d48"
             strokeWidth="2"
             strokeDasharray="5 4"
           />
-          <rect
-            x={leftX + skew}
-            y={bottomY - 10}
-            width="10"
-            height="10"
-            fill="none"
-            stroke="#e11d48"
-            strokeWidth="1.5"
-          />
+          {!(skew === 0 && showRightAngles) && (
+            <rect
+              x={skew === 0 ? rightX - 10 : leftX + skew}
+              y={bottomY - 10}
+              width="10"
+              height="10"
+              fill="none"
+              stroke="#e11d48"
+              strokeWidth="1.5"
+            />
+          )}
           <text
-            x={leftX + skew + 14}
+            x={skew === 0 ? rightX + 10 : leftX + skew + 14}
             y={topY + drawH / 2 + 4}
             className="fill-rose-700 text-xs font-black"
           >
@@ -294,8 +515,7 @@ export function RectGeometryTemplate({
         textAnchor="middle"
         className="fill-sky-800 text-xs font-black"
       >
-        {labels.find((l) => l.anchorPointId === 'center')?.text ??
-          `面積 = ${areaText} ${unit}²`}
+        {centerCaption}
       </text>
     </svg>
   );
@@ -362,6 +582,22 @@ export function NumberLineTemplate({
       : [];
 
   const markers = parseNumberLineMarkers(params.markers);
+  const hasHighlightRange =
+    params.highlightStart !== undefined && params.highlightEnd !== undefined;
+  const rawRangeStart = hasHighlightRange
+    ? numParam(params, 'highlightStart', min)
+    : min;
+  const rawRangeEnd = hasHighlightRange
+    ? numParam(params, 'highlightEnd', max)
+    : min;
+  const rangeLo = Math.max(
+    min,
+    Math.min(max, Math.min(rawRangeStart, rawRangeEnd)),
+  );
+  const rangeHi = Math.max(
+    min,
+    Math.min(max, Math.max(rawRangeStart, rawRangeEnd)),
+  );
 
   const startX = 28;
   const endX = 352;
@@ -530,6 +766,36 @@ export function NumberLineTemplate({
         strokeWidth="2.5"
       />
 
+      {hasHighlightRange && rangeHi > rangeLo && (
+        <g>
+          <line
+            x1={toX(rangeLo)}
+            y1={lineY}
+            x2={toX(rangeHi)}
+            y2={lineY}
+            stroke="#0284c7"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+          <circle
+            cx={toX(rangeLo)}
+            cy={lineY}
+            r="5"
+            fill="#0284c7"
+            stroke="#0f172a"
+            strokeWidth="1.5"
+          />
+          <circle
+            cx={toX(rangeHi)}
+            cy={lineY}
+            r="5"
+            fill="#0284c7"
+            stroke="#0f172a"
+            strokeWidth="1.5"
+          />
+        </g>
+      )}
+
       {ticks.map((v) => {
         const x = toX(v);
         const isCommon = commonMultiples.includes(v);
@@ -567,6 +833,34 @@ export function NumberLineTemplate({
           </g>
         );
       })}
+
+      {highlightList
+        .filter(
+          (h) =>
+            h >= min &&
+            h <= max &&
+            !ticks.some((v) => Math.abs(v - h) < 1e-6),
+        )
+        .map((h, idx) => (
+          <g key={`hl-${idx}`}>
+            <circle
+              cx={toX(h)}
+              cy={lineY}
+              r="5.5"
+              fill="#e11d48"
+              stroke="#0f172a"
+              strokeWidth="1.5"
+            />
+            <text
+              x={toX(h)}
+              y={lineY - 12}
+              textAnchor="middle"
+              className="fill-rose-700 text-[10px] font-black"
+            >
+              {formatTickValue(h, safeStep)}
+            </text>
+          </g>
+        ))}
 
       {markers.map((m, idx) => {
         const x = toX(Math.max(min, Math.min(max, m.value)));
@@ -665,8 +959,111 @@ export function ClockFaceTemplate({
     );
   }
 
-  const hour = numParam(params, 'hour', 3) % 12;
-  const minute = Math.max(0, Math.min(59, numParam(params, 'minute', 0)));
+  const hasSectorSweep =
+    params.startHour !== undefined &&
+    params.endHour !== undefined &&
+    numParam(params, 'startHour', 12) !== numParam(params, 'endHour', 12);
+
+  if (hasSectorSweep) {
+    const sh = numParam(params, 'startHour', 12);
+    const eh = numParam(params, 'endHour', sh);
+    const degPerHour = Math.max(1, numParam(params, 'degreesPerHour', 30));
+    const hourDiff = (((eh - sh) % 12) + 12) % 12 || 12;
+    const sweptAngle = Math.min(360, hourDiff * degPerHour);
+    const startRad = ((sh % 12) * 30 - 90) * (Math.PI / 180);
+    const endRad = (((sh % 12) + hourDiff) * 30 - 90) * (Math.PI / 180);
+    const sx = cx + Math.cos(startRad) * r;
+    const sy = cy + Math.sin(startRad) * r;
+    const ex = cx + Math.cos(endRad) * r;
+    const ey = cy + Math.sin(endRad) * r;
+    const largeArc = sweptAngle > 180 ? 1 : 0;
+    const g = gcd(sweptAngle, 360);
+    const fracLabel =
+      sweptAngle >= 360 ? '1 個完整的圓' : `${sweptAngle / g}/${360 / g} 圓`;
+
+    return (
+      <svg
+        viewBox="0 0 260 180"
+        className="h-auto w-full max-w-xs"
+        role="img"
+        aria-label={`鐘面旋轉角度 ${sh} 點到 ${eh} 點 共 ${sweptAngle} 度`}
+      >
+        <circle cx={cx} cy={cy} r={r} fill="#ffffff" stroke="#0f172a" strokeWidth="2.5" />
+        {sweptAngle >= 360 ? (
+          <circle cx={cx} cy={cy} r={r} fill="#bae6fd" stroke="#0284c7" strokeWidth="2" />
+        ) : (
+          <path
+            d={`M ${cx} ${cy} L ${sx} ${sy} A ${r} ${r} 0 ${largeArc} 1 ${ex} ${ey} Z`}
+            fill="#bae6fd"
+            stroke="#0284c7"
+            strokeWidth="2"
+          />
+        )}
+        {Array.from({ length: 12 }).map((_, i) => {
+          const num = i + 1;
+          const ang = (num * 30 - 90) * (Math.PI / 180);
+          return (
+            <text
+              key={num}
+              x={cx + Math.cos(ang) * 50}
+              y={cy + Math.sin(ang) * 50 + 3.5}
+              textAnchor="middle"
+              className="fill-slate-800 text-[9px] font-black"
+            >
+              {num}
+            </text>
+          );
+        })}
+        <line
+          x1={cx}
+          y1={cy}
+          x2={cx + Math.cos(startRad) * 42}
+          y2={cy + Math.sin(startRad) * 42}
+          stroke="#64748b"
+          strokeWidth="3"
+          strokeDasharray="3 2"
+          strokeLinecap="round"
+        />
+        <line
+          x1={cx}
+          y1={cy}
+          x2={cx + Math.cos(endRad) * 42}
+          y2={cy + Math.sin(endRad) * 42}
+          stroke="#0f172a"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+        />
+        <circle cx={cx} cy={cy} r="4" fill="#0f172a" />
+        <text x="170" y="64" className="fill-sky-900 text-xs font-black">
+          圓心角 {sweptAngle}°
+        </text>
+        <text x="170" y="86" className="fill-emerald-800 text-xs font-black">
+          走了 {hourDiff} 大格（{fracLabel}）
+        </text>
+        {labels[0] && (
+          <text x="170" y="108" className="fill-slate-700 text-[11px] font-bold">
+            {labels[0].text}
+          </text>
+        )}
+        {labels[1] && (
+          <text x="170" y="128" className="fill-slate-600 text-[11px] font-bold">
+            {labels[1].text}
+          </text>
+        )}
+      </svg>
+    );
+  }
+
+  const hour =
+    numParam(
+      params,
+      'hour',
+      numParam(params, 'hours', numParam(params, 'startHour', 3)),
+    ) % 12;
+  const minute = Math.max(
+    0,
+    Math.min(59, numParam(params, 'minute', numParam(params, 'minutes', 0))),
+  );
   const hourAngle = ((hour + minute / 60) * 30 - 90) * (Math.PI / 180);
   const minuteAngle = (minute * 6 - 90) * (Math.PI / 180);
 
@@ -720,11 +1117,13 @@ export function PlaceValueTemplate({
   params,
   labels,
   activeIndex,
+  useStaticLabels = true,
   onSelectNode,
 }: {
   params: DiagramParams;
   labels: SpatialLabel[];
   activeIndex: number | null;
+  useStaticLabels?: boolean;
   onSelectNode: NodeSelectHandler;
 }) {
   const rawVal = Math.max(0, Math.min(9999, Math.round(numParam(params, 'value', 1204))));
@@ -870,7 +1269,8 @@ export function PlaceValueTemplate({
         textAnchor="middle"
         className="fill-slate-700 text-[11px] font-black"
       >
-        {labels[0]?.text ?? `合起來記作：${rawVal}（點任一欄位聽說明）`}
+        {(useStaticLabels ? labels[0]?.text : undefined) ??
+          `合起來記作：${rawVal}（點任一欄位聽說明）`}
       </text>
     </svg>
   );

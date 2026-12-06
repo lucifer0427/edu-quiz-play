@@ -1,5 +1,5 @@
 import { CheckCircle2, RotateCcw, Sparkles, Volume2, X } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Grade, Question } from '../types/quiz';
 import { playCorrect, playTap, playWrong } from '../utils/sound';
 import { isSpeechSupported, speakText, stopSpeech } from '../utils/speech';
@@ -53,6 +53,9 @@ export function EnglishSpellingModal({
   onClose,
 }: EnglishSpellingModalProps) {
   const speechAvailable = isSpeechSupported();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const [index, setIndex] = useState(0);
   const [pickedIds, setPickedIds] = useState<number[]>([]);
   const [status, setStatus] = useState<'idle' | 'correct' | 'wrong'>('idle');
@@ -73,6 +76,15 @@ export function EnglishSpellingModal({
     setPickedIds([]);
     setStatus('idle');
     setScore(0);
+    dialogRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        stopSpeech();
+        onCloseRef.current();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, words]);
 
   useEffect(() => {
@@ -113,8 +125,17 @@ export function EnglishSpellingModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-      <div className="w-full max-w-lg space-y-4 rounded-3xl border-2 border-violet-200 bg-white p-6 shadow-xl">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="英語聽音拼字積木"
+    >
+      <div
+        ref={dialogRef}
+        tabIndex={-1}
+        className="max-h-[90vh] w-full max-w-lg space-y-4 overflow-y-auto rounded-3xl border-2 border-violet-200 bg-white p-6 shadow-xl focus:outline-none"
+      >
         <div className="flex items-center justify-between gap-2">
           <div>
             <span className="rounded-full bg-violet-100 px-2.5 py-0.5 text-xs font-black text-violet-800">

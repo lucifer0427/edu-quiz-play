@@ -10,7 +10,7 @@ import {
   Trash2,
   Volume2,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { BUILTIN_STAGES } from '../data/quizzes';
 import { SUBJECT_META, SUBJECT_ORDER } from '../data/subjects';
 import type {
@@ -30,7 +30,7 @@ import {
   type MasteryStageInfo,
 } from '../utils/fsrs';
 import { playTap } from '../utils/sound';
-import { isSpeechSupported, speakText } from '../utils/speech';
+import { isSpeechSupported, speakText, stopSpeech } from '../utils/speech';
 import { QuestionVisual } from './QuestionVisual';
 
 interface WrongBookProps {
@@ -87,6 +87,12 @@ export function WrongBook({
   onOpenLessonForQuestion,
 }: WrongBookProps) {
   const speechAvailable = isSpeechSupported();
+
+  useEffect(() => {
+    return () => {
+      stopSpeech();
+    };
+  }, []);
   const [subjectFilter, setSubjectFilter] = useState<SubjectId | 'all'>('all');
   const [focusFilter, setFocusFilter] = useState<'all' | 'stubborn' | 'exam'>(
     'all',

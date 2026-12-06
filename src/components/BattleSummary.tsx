@@ -73,7 +73,9 @@ export function BattleSummary({
   const isWrongReview = result.battleMode === 'wrong-review';
   const isMockExam = result.battleMode === 'mock-exam';
   const starImproved =
-    previousStars !== undefined && result.stars > previousStars;
+    result.battleMode === 'stage' &&
+    previousStars !== undefined &&
+    result.stars > previousStars;
   const needsLessonReview =
     Boolean(onReviewLesson) &&
     !isWrongReview &&
@@ -142,14 +144,8 @@ export function BattleSummary({
           </div>
         </div>
 
-        {result.repairedCount > 0 && (
-          <p className="mt-4 rounded-xl bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800">
-            ✨ 本回合已透過即時重測修復了 {result.repairedCount} 題觀念！
-          </p>
-        )}
-
         {(starImproved || result.repairedCount > 0) && (
-          <div className="mt-3 flex flex-wrap justify-center gap-2">
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
             {starImproved && (
               <span className="rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-black text-amber-900">
                 📈 比上次進步了 +{result.stars - (previousStars ?? 0)} 顆星！
@@ -157,7 +153,7 @@ export function BattleSummary({
             )}
             {result.repairedCount > 0 && (
               <span className="rounded-xl bg-teal-100 px-3 py-1.5 text-xs font-black text-teal-900">
-                🔧 本回合靠自己修復了 {result.repairedCount} 題錯題！
+                🔧 本回合已透過即時重測修復 {result.repairedCount} 題觀念！
               </span>
             )}
           </div>
@@ -206,7 +202,6 @@ export function BattleSummary({
                             {
                               grade: stage.curriculum?.grade,
                               slowMode: speechSlowMode,
-                              audioUrl: wq.audioUrl,
                             },
                           )
                         }

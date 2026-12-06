@@ -24,16 +24,24 @@ export function useProfileStorage() {
     setSoundEnabled(loaded.soundEnabled);
     return loaded;
   });
+  const [storageWarning, setStorageWarning] = useState<string | null>(null);
   const [profileSelectorOpen, setProfileSelectorOpen] = useState(() => {
     if (typeof window === 'undefined') return false;
-    return (
-      listProfiles().length >= 2 &&
-      !window.sessionStorage.getItem('edu_profile_chosen')
-    );
+    try {
+      return (
+        listProfiles().length >= 2 &&
+        !window.sessionStorage.getItem('edu_profile_chosen')
+      );
+    } catch {
+      return false;
+    }
   });
 
   useEffect(() => {
-    saveProgress(progress, activeProfileId);
+    const ok = saveProgress(progress, activeProfileId);
+    setStorageWarning(
+      ok ? null : '瀏覽器儲存空間不足或受限，最新進度可能無法保存，建議匯出備份。',
+    );
   }, [activeProfileId, progress]);
 
   useEffect(() => {
@@ -80,7 +88,10 @@ export function useProfileStorage() {
     (imported: PlayerProgress) => {
       setProgress(imported);
       setSoundEnabled(imported.soundEnabled);
-      saveProgress(imported, activeProfileId);
+      const ok = saveProgress(imported, activeProfileId);
+      setStorageWarning(
+        ok ? null : '瀏覽器儲存空間不足或受限，匯入紀錄可能無法持久保存。',
+      );
       setProfiles(syncActiveProfileMeta(imported, activeProfileId));
     },
     [activeProfileId],
@@ -91,6 +102,8 @@ export function useProfileStorage() {
     profiles,
     progress,
     setProgress,
+    storageWarning,
+    dismissStorageWarning: () => setStorageWarning(null),
     profileSelectorOpen,
     setProfileSelectorOpen,
     switchActiveProfile,

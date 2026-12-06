@@ -1,4 +1,5 @@
 import { Award, Printer, Sparkles, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { playTap } from '../utils/sound';
 
 interface CertificateModalProps {
@@ -16,6 +17,23 @@ export function CertificateModal({
   subtitle,
   onClose,
 }: CertificateModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (!open) return;
+    dialogRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        playTap();
+        onCloseRef.current();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
   if (!open) return null;
 
   const today = new Date().toLocaleDateString('zh-TW', {
@@ -31,7 +49,11 @@ export function CertificateModal({
       aria-modal="true"
       aria-label="榮譽冒險小獎狀"
     >
-      <div className="w-full max-w-lg rounded-3xl border-4 border-amber-400 bg-gradient-to-b from-amber-50 via-white to-yellow-50 p-6 text-center shadow-2xl sm:p-8 print:border-amber-500 print:shadow-none">
+      <div
+        ref={dialogRef}
+        tabIndex={-1}
+        className="w-full max-w-lg rounded-3xl border-4 border-amber-400 bg-gradient-to-b from-amber-50 via-white to-yellow-50 p-6 text-center shadow-2xl focus:outline-none sm:p-8 print:border-amber-500 print:shadow-none"
+      >
         <div className="flex justify-end print:hidden">
           <button
             type="button"

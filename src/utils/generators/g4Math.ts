@@ -397,8 +397,10 @@ export function generateG4S1U4Fractions(count = 6): Question[] {
       const num = whole * den + rem;
       const ans = `${whole} 又 ${rem}/${den}`;
       const w1 = `${whole - 1} 又 ${rem}/${den}`;
-      const w2 = `${whole} 又 ${den - rem === rem ? rem + 1 : den - rem}/${den}`;
-      const w3 = `${rem} 又 ${whole}/${den}`;
+      const altRem1 = den - rem === rem ? (rem + 1 < den ? rem + 1 : 1) : den - rem;
+      const w2 = `${whole} 又 ${altRem1}/${den}`;
+      const altRem2 = rem + 1 < den && rem + 1 !== altRem1 ? rem + 1 : rem > 1 ? rem - 1 : 2;
+      const w3 = `${whole + 1} 又 ${altRem2 === rem ? (rem === 1 ? 2 : 1) : altRem2}/${den}`;
       const built = buildStringOptions(ans, [w1, w2, w3]);
       questions.push(
         makeQuestion(
@@ -512,9 +514,9 @@ export function generateG4S1U5Kilometers(count = 6): Question[] {
     } else if (mode === 2) {
       // 公里加減複名數應用
       const km1 = randomInt(2, 5);
-      const m1 = pickRandom([450, 580, 650, 720, 840]);
+      const m1 = pickRandom([550, 650, 720, 840]);
       const km2 = randomInt(1, 3);
-      const m2 = pickRandom([380, 460, 550, 620]);
+      const m2 = pickRandom([480, 560, 620, 750]);
       const totalM = (km1 + km2) * 1000 + m1 + m2;
       const ansKm = Math.floor(totalM / 1000);
       const ansM = totalM % 1000;
@@ -574,7 +576,7 @@ export function generateG4S1U6Division(count = 6): Question[] {
       const divisor = randomInt(4, 9);
       const q = randomInt(320, 980);
       const dividend = divisor * q;
-      const built = buildNumericOptions(q, [q + 10, Math.max(100, q - 10), q + 100], ' 箱');
+      const built = buildNumericOptions(q, [q + 10, Math.max(100, q - 10), q + 100], ' 小盒');
       questions.push(
         makeQuestion(
           'g4s1-u6',
@@ -582,7 +584,7 @@ export function generateG4S1U6Division(count = 6): Question[] {
           i,
           `工廠生產了 ${dividend} 顆電池，每 ${divisor} 顆裝成 1 小盒，總共可以裝成幾小盒？`,
           built,
-          `${dividend} ÷ ${divisor} = ${q} 箱。`,
+          `${dividend} ÷ ${divisor} = ${q} 小盒。`,
           `用總數量 ${dividend} 除以每盒裝的 ${divisor} 顆！`,
         ),
       );
@@ -625,7 +627,7 @@ export function generateG4S1U6Division(count = 6): Question[] {
       const divisor = randomInt(115, 245);
       const q = randomInt(12, 28);
       const dividend = divisor * q;
-      const built = buildNumericOptions(q, [q + 1, q - 1, q + 10], ' 份');
+      const built = buildNumericOptions(q, [q + 1, q - 1, q + 10], ' 套');
       questions.push(
         makeQuestion(
           'g4s1-u6',
@@ -633,7 +635,7 @@ export function generateG4S1U6Division(count = 6): Question[] {
           i,
           `圖書館收到 ${dividend} 元的購書捐款，如果全部買每套 ${divisor} 元的自然百科全書，剛好可以買幾套？`,
           built,
-          `${dividend} ÷ ${divisor} = ${q} 份，可以先估商試乘看看！`,
+          `${dividend} ÷ ${divisor} = ${q} 套，可以先估商試乘看看！`,
           `把除數 ${divisor} 看成大約 ${Math.round(divisor / 100) * 100} 來估商，會更快找到答案喔！`,
         ),
       );
@@ -716,7 +718,7 @@ export function generateG4S1U8TwoStepOps(count = 6): Question[] {
       const boxes = pickRandom([3, 4, 5]);
       const q = randomInt(5, 12);
       const total = perBox * boxes * q;
-      const built = buildNumericOptions(q, [q * boxes, q * perBox, q + 4], ' 條');
+      const built = buildNumericOptions(q, [q * boxes, q * perBox, q + 4], ' 顆');
       questions.push(
         makeQuestion(
           'g4s1-u8',

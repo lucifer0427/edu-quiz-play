@@ -15,7 +15,7 @@ import {
 } from '../data/hanziVocab';
 import type { CustomHanziList, Grade, PlayerProgress } from '../types/quiz';
 import { playCorrect, playTap, playVictory } from '../utils/sound';
-import { isSpeechSupported, speakText } from '../utils/speech';
+import { isSpeechSupported, speakText, stopSpeech } from '../utils/speech';
 
 export interface HanziPracticeProps {
   progress: PlayerProgress;
@@ -53,6 +53,12 @@ export function HanziPractice({
   const [completedInSession, setCompletedInSession] = useState<string[]>([]);
   const [dictationPassed, setDictationPassed] = useState<string[]>([]);
   const [dictationRevealed, setDictationRevealed] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      stopSpeech();
+    };
+  }, []);
 
   useEffect(() => {
     if (initialChars && initialChars.length > 0) {
@@ -236,8 +242,13 @@ export function HanziPractice({
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    canvas.setPointerCapture(e.pointerId);
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore synthetic events without active pointer id
+    }
     const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
     const x = ((e.clientX - rect.left) / rect.width) * CANVAS_SIZE;
     const y = ((e.clientY - rect.top) / rect.height) * CANVAS_SIZE;
     const ctx = canvas.getContext('2d');
@@ -256,6 +267,7 @@ export function HanziPractice({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
     const x = ((e.clientX - rect.left) / rect.width) * CANVAS_SIZE;
     const y = ((e.clientY - rect.top) / rect.height) * CANVAS_SIZE;
     const ctx = canvas.getContext('2d');

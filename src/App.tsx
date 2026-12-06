@@ -3,6 +3,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import type { BattleResult } from './components/BattleArena';
 import type { MockExamFinishPayload } from './components/MockExamArena';
 import { CertificateModal } from './components/CertificateModal';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Navbar } from './components/Navbar';
 import { WorldMap } from './components/WorldMap';
 import { loadLessonPack } from './data/curriculum/lessonLoader';
@@ -59,6 +60,8 @@ export function App() {
     setProgress,
     profileSelectorOpen,
     setProfileSelectorOpen,
+    storageWarning,
+    dismissStorageWarning,
     switchActiveProfile,
     createNewProfile,
     deleteExistingProfile,
@@ -97,7 +100,7 @@ export function App() {
   const [duoOpen, setDuoOpen] = useState(false);
   const [mathToolsOpen, setMathToolsOpen] = useState(false);
   const { eyeCareOpen, setEyeCareOpen } = useEyeCareTimer({
-    enabled: progress.eyeCareEnabled !== false,
+    enabled: progress.eyeCareEnabled !== false && !activeMockExam,
     resetKey: activeProfileId,
   });
   const prevBadgeIdsRef = useRef<Set<string>>(
@@ -115,11 +118,15 @@ export function App() {
     if (defs.length === 0) return;
     playUnlock();
     setRecentBadges(defs);
+  }, [progress.unlockedBadgeIds]);
+
+  useEffect(() => {
+    if (recentBadges.length === 0) return;
     const timer = window.setTimeout(() => {
       setRecentBadges([]);
     }, 4500);
     return () => window.clearTimeout(timer);
-  }, [progress.unlockedBadgeIds]);
+  }, [recentBadges]);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -154,6 +161,8 @@ export function App() {
       };
     });
     if (playImmediately) {
+      setActiveMockExam(null);
+      setActiveLesson(null);
       setActiveBattle({ stage: sharedStage, mode: 'stage' });
     }
     setSharedStage(null);
@@ -235,6 +244,7 @@ export function App() {
       prevBadgeIdsRef.current = new Set(next.unlockedBadgeIds ?? []);
       setRecentBadges([]);
       setActiveBattle(null);
+      setActiveMockExam(null);
       setActiveLesson(null);
     },
     [createNewProfile],
@@ -247,6 +257,7 @@ export function App() {
       prevBadgeIdsRef.current = new Set(next.unlockedBadgeIds ?? []);
       setRecentBadges([]);
       setActiveBattle(null);
+      setActiveMockExam(null);
       setActiveLesson(null);
     },
     [deleteExistingProfile],
@@ -259,6 +270,7 @@ export function App() {
       setRecentBadges([]);
       importProfileProgress(imported);
       setActiveBattle(null);
+      setActiveMockExam(null);
       setActiveLesson(null);
     },
     [importProfileProgress],
@@ -343,7 +355,7 @@ export function App() {
         grade,
         subjectId,
       );
-      if (!pack || !lessonPack || pack.stages.length === 0) return;
+      if (!pack || pack.stages.length === 0) return;
       const targetStage =
         (sourceStageId
           ? pack.stages.find((s) => s.id === sourceStageId)
@@ -701,6 +713,7 @@ export function App() {
           )
         : null;
     const { lesson } = resolveLessonForStage(pack, stage);
+    setActiveMockExam(null);
     setActiveBattle(null);
     setActiveLesson({ lesson, stage });
   }, []);
@@ -748,6 +761,8 @@ export function App() {
       delete nextFsrsCards[questionId];
       const nextReasonTags = { ...(prev.wrongReasonTags ?? {}) };
       delete nextReasonTags[questionId];
+      const nextMistakeCounts = { ...(prev.wrongMistakeCounts ?? {}) };
+      delete nextMistakeCounts[questionId];
       return {
         ...prev,
         wrongQuestionIds: prev.wrongQuestionIds.filter(
@@ -755,6 +770,7 @@ export function App() {
         ),
         wrongQuestionSnapshots: nextSnapshots,
         wrongReasonTags: nextReasonTags,
+        wrongMistakeCounts: nextMistakeCounts,
         fsrsCards: nextFsrsCards,
       };
     });
@@ -774,6 +790,23 @@ export function App() {
     }));
   };
 
+  const isOverlayOpen = Boolean(
+    duoOpen ||
+      mathToolsOpen ||
+      eyeCareOpen ||
+      profileSelectorOpen ||
+      certificateState.open,
+  );
+
+  const markProfileChosenSession = () => {
+    if (typeof window === 'undefined') return;
+    try {
+      window.sessionStorage.setItem('edu_profile_chosen', '1');
+    } catch {
+      // ignore storage access failures in private browsing
+    }
+  };
+
   return (
     <div
       className={`min-h-screen bg-amber-50 pb-12 ${
@@ -786,6 +819,12 @@ export function App() {
         profiles={profiles}
         activeProfileId={activeProfileId}
         onChangeTab={(tab) => {
+          if (
+            activeMockExam &&
+            !window.confirm('段考模擬考作答中，確定要離開並放棄本次作答嗎？')
+          ) {
+            return;
+          }
           playTap();
           setActiveBattle(null);
           setActiveMockExam(null);
@@ -814,6 +853,22 @@ export function App() {
         }}
       />
 
+      {storageWarning && (
+        <div className="mx-auto mt-3 max-w-4xl px-4 print:hidden">
+          <div className="flex items-center justify-between gap-3 rounded-2xl border-2 border-rose-300 bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-800 shadow-xs sm:text-sm">
+            <span>⚠️ {storageWarning}</span>
+            <button
+              type="button"
+              onClick={dismissStorageWarning}
+              aria-label="關閉儲存警告"
+              className="rounded-lg p-1 text-rose-600 hover:bg-rose-100"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {recentBadges.length > 0 && (
         <div className="mx-auto mt-3 max-w-4xl px-4 print:hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-violet-300 bg-gradient-to-r from-violet-50 to-amber-50 px-4 py-3 shadow-sm">
@@ -838,8 +893,8 @@ export function App() {
         </div>
       )}
 
-      {sharedStage && !activeBattle && !activeLesson && (
-        <div className="mx-auto mt-4 max-w-4xl px-4">
+      {sharedStage && !activeBattle && !activeLesson && !activeMockExam && (
+        <div className="mx-auto mt-4 max-w-4xl px-4 print:hidden">
           <div className="animate-pop-in flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-amber-400 bg-gradient-to-r from-amber-100 to-yellow-100 px-4 py-3 shadow-sm">
             <div className="flex items-center gap-2.5">
               <Sparkles className="h-5 w-5 shrink-0 text-amber-600" />
@@ -882,212 +937,139 @@ export function App() {
         </div>
       )}
 
-      <main>
-        {activeMockExam ? (
-          <Suspense
-            fallback={
-              <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-                正在準備真實段考考場...
-              </div>
-            }
-          >
-            <MockExamArena
-              stage={activeMockExam.stage}
-              grade={activeMockExam.grade}
-              semester={activeMockExam.semester}
-              timeLimitSec={activeMockExam.timeLimitSec}
-              previousRecord={(progress.mockExamHistory ?? []).find(
-                (r) =>
-                  r.subjectId === activeMockExam.stage.subjectId &&
-                  r.grade === activeMockExam.grade &&
-                  r.semester === activeMockExam.semester,
-              )}
-              speechSlowMode={progress.speechRateMode === 'slow'}
-              onFinishExam={handleFinishMockExam}
-              onRetryWrongOnly={(wrongQs) => {
-                setActiveMockExam({
-                  ...activeMockExam,
-                  stage: {
-                    ...activeMockExam.stage,
-                    id: `exam-retry-${Date.now()}`,
-                    title: `${activeMockExam.stage.title}（錯題重考）`,
-                    questions: wrongQs,
-                  },
-                  timeLimitSec: undefined,
-                });
-              }}
-              onOpenUnitLesson={(stageTitle) => {
-                void handleOpenLessonForWrongQuestion(
-                  activeMockExam.stage.subjectId,
-                  stageTitle,
-                  activeMockExam.grade,
-                  activeMockExam.semester,
-                );
-              }}
-              onExit={() => setActiveMockExam(null)}
-            />
-          </Suspense>
-        ) : activeBattle ? (
-          <Suspense
-            fallback={
-              <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-                正在準備冒險對戰關卡...
-              </div>
-            }
-          >
-            <BattleArena
-              stage={activeBattle.stage}
-              selectedAvatarId={progress.selectedAvatarId}
-              currentXp={progress.xp}
-              previousStars={progress.stageStars[activeBattle.stage.id] ?? 0}
-              battleMode={activeBattle.mode}
-              isWrongReviewMode={activeBattle.mode === 'wrong-review'}
-              focusMode={Boolean(progress.focusMode)}
-              speechSlowMode={progress.speechRateMode === 'slow'}
-              autoReadQuestion={Boolean(progress.autoReadQuestion)}
-              onToggleFocusMode={handleToggleFocusMode}
-              onToggleSpeechSlow={handleToggleSpeechSlow}
-              onToggleAutoRead={handleToggleAutoRead}
-              onReviewLesson={
-                activeBattle.stage.subjectId !== 'custom'
-                  ? () => {
-                      void handleReviewStageLesson(activeBattle.stage);
-                    }
-                  : undefined
+      <ErrorBoundary>
+        <main className={certificateState.open ? 'print:hidden' : undefined}>
+          {activeMockExam ? (
+            <Suspense
+              fallback={
+                <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
+                  正在準備真實段考考場...
+                </div>
               }
-              onOpenCertificate={() =>
-                setCertificateState({
-                  open: true,
-                  title: `成功通關「${activeBattle.stage.title}」`,
-                  subtitle: '完成關卡挑戰，持續累積學習能量！',
-                })
+            >
+              <MockExamArena
+                key={activeMockExam.stage.id}
+                stage={activeMockExam.stage}
+                grade={activeMockExam.grade}
+                semester={activeMockExam.semester}
+                timeLimitSec={activeMockExam.timeLimitSec}
+                previousRecord={(progress.mockExamHistory ?? []).find(
+                  (r) =>
+                    r.subjectId === activeMockExam.stage.subjectId &&
+                    r.grade === activeMockExam.grade &&
+                    r.semester === activeMockExam.semester,
+                )}
+                speechSlowMode={progress.speechRateMode === 'slow'}
+                onFinishExam={handleFinishMockExam}
+                onRetryWrongOnly={(wrongQs) => {
+                  setActiveMockExam({
+                    ...activeMockExam,
+                    stage: {
+                      ...activeMockExam.stage,
+                      id: `exam-retry-${Date.now()}`,
+                      title: `${activeMockExam.stage.title}（錯題重考）`,
+                      questions: wrongQs,
+                    },
+                    timeLimitSec: undefined,
+                  });
+                }}
+                onOpenUnitLesson={(stageTitle, sourceStageId) => {
+                  void handleOpenLessonForWrongQuestion(
+                    activeMockExam.stage.subjectId,
+                    stageTitle,
+                    activeMockExam.grade,
+                    activeMockExam.semester,
+                    sourceStageId,
+                  );
+                }}
+                onExit={() => setActiveMockExam(null)}
+              />
+            </Suspense>
+          ) : activeBattle ? (
+            <Suspense
+              fallback={
+                <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
+                  正在準備冒險對戰關卡...
+                </div>
               }
-              onFinishBattle={handleFinishBattle}
-              onExit={() => setActiveBattle(null)}
-            />
-          </Suspense>
-        ) : activeLesson ? (
-          <Suspense
-            fallback={
-              <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-                正在載入微課程內容...
-              </div>
-            }
-          >
-            <LessonPlayer
-              lesson={activeLesson.lesson}
-              stage={activeLesson.stage}
-              alreadyCompleted={Boolean(
-                progress.completedLessonIds?.includes(
-                  activeLesson.lesson.lessonId,
-                ),
-              )}
-              focusMode={Boolean(progress.focusMode)}
-              speechSlowMode={progress.speechRateMode === 'slow'}
-              autoReadQuestion={Boolean(progress.autoReadQuestion)}
-              onToggleSpeechSlow={handleToggleSpeechSlow}
-              onToggleAutoRead={handleToggleAutoRead}
-              onCompleteAndStartQuiz={() => {
-                markLessonCompleted(activeLesson.lesson.lessonId);
-                const targetStage = activeLesson.stage;
-                setActiveLesson(null);
-                setActiveBattle({ stage: targetStage, mode: 'stage' });
-              }}
-              onCompleteAndExit={() => {
-                markLessonCompleted(activeLesson.lesson.lessonId);
-                setActiveLesson(null);
-              }}
-              onSkipToQuizWithoutReward={() => {
-                const targetStage = activeLesson.stage;
-                setActiveLesson(null);
-                setActiveBattle({ stage: targetStage, mode: 'stage' });
-              }}
-              onExit={() => setActiveLesson(null)}
-            />
-          </Suspense>
-        ) : activeTab === 'map' ? (
-          <WorldMap
-            progress={progress}
-            profiles={profiles}
-            onStartStage={(stage) => {
-              playTap();
-              setActiveBattle({ stage, mode: 'stage' });
-            }}
-            onStartLesson={(lesson, stage) => {
-              playTap();
-              setActiveLesson({ lesson, stage });
-            }}
-            onPracticeHanzi={handlePracticeStageHanzi}
-            onGoWrongBook={() => {
-              playTap();
-              setActiveTab('wrong');
-            }}
-            onGoExamReview={() => {
-              playTap();
-              setActiveTab('exam');
-            }}
-            onGoHanzi={() => {
-              playTap();
-              setHanziContext(null);
-              setActiveTab('hanzi');
-            }}
-            onOpenCertificate={() =>
-              setCertificateState({
-                open: true,
-                title: `達成今日學習目標（連續 ${progress.studyStreakDays ?? 1} 天）`,
-                subtitle: '每天穩穩進步一點點，就是最棒的冒險家！',
-              })
-            }
-            onGoTeacher={() => {
-              playTap();
-              setActiveTab('teacher');
-            }}
-            onUpdateDailyGoal={(goal) => {
-              setProgress((prev) => ({ ...prev, dailyGoalQuestions: goal }));
-            }}
-            onUpdatePreferences={handleUpdatePreferences}
-            onUpdateMapFilter={handleUpdateMapFilter}
-          />
-        ) : activeTab === 'hanzi' ? (
-          <Suspense
-            fallback={
-              <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-                正在載入平板手寫國字練字坊...
-              </div>
-            }
-          >
-            <HanziPractice
+            >
+              <BattleArena
+                key={activeBattle.stage.id}
+                stage={activeBattle.stage}
+                selectedAvatarId={progress.selectedAvatarId}
+                currentXp={progress.xp}
+                previousStars={progress.stageStars[activeBattle.stage.id] ?? 0}
+                battleMode={activeBattle.mode}
+                isWrongReviewMode={activeBattle.mode === 'wrong-review'}
+                focusMode={Boolean(progress.focusMode)}
+                speechSlowMode={progress.speechRateMode === 'slow'}
+                autoReadQuestion={Boolean(progress.autoReadQuestion)}
+                isOverlayOpen={isOverlayOpen}
+                onToggleFocusMode={handleToggleFocusMode}
+                onToggleSpeechSlow={handleToggleSpeechSlow}
+                onToggleAutoRead={handleToggleAutoRead}
+                onReviewLesson={
+                  activeBattle.stage.subjectId !== 'custom'
+                    ? () => {
+                        void handleReviewStageLesson(activeBattle.stage);
+                      }
+                    : undefined
+                }
+                onOpenCertificate={() =>
+                  setCertificateState({
+                    open: true,
+                    title: `成功通關「${activeBattle.stage.title}」`,
+                    subtitle: '完成關卡挑戰，持續累積學習能量！',
+                  })
+                }
+                onFinishBattle={handleFinishBattle}
+                onExit={() => setActiveBattle(null)}
+              />
+            </Suspense>
+          ) : activeLesson ? (
+            <Suspense
+              fallback={
+                <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
+                  正在載入微課程內容...
+                </div>
+              }
+            >
+              <LessonPlayer
+                key={activeLesson.lesson.lessonId}
+                lesson={activeLesson.lesson}
+                stage={activeLesson.stage}
+                alreadyCompleted={Boolean(
+                  progress.completedLessonIds?.includes(
+                    activeLesson.lesson.lessonId,
+                  ),
+                )}
+                focusMode={Boolean(progress.focusMode)}
+                speechSlowMode={progress.speechRateMode === 'slow'}
+                autoReadQuestion={Boolean(progress.autoReadQuestion)}
+                onToggleSpeechSlow={handleToggleSpeechSlow}
+                onToggleAutoRead={handleToggleAutoRead}
+                onCompleteAndStartQuiz={() => {
+                  markLessonCompleted(activeLesson.lesson.lessonId);
+                  const targetStage = activeLesson.stage;
+                  setActiveLesson(null);
+                  setActiveBattle({ stage: targetStage, mode: 'stage' });
+                }}
+                onCompleteAndExit={() => {
+                  markLessonCompleted(activeLesson.lesson.lessonId);
+                  setActiveLesson(null);
+                }}
+                onSkipToQuizWithoutReward={() => {
+                  const targetStage = activeLesson.stage;
+                  setActiveLesson(null);
+                  setActiveBattle({ stage: targetStage, mode: 'stage' });
+                }}
+                onExit={() => setActiveLesson(null)}
+              />
+            </Suspense>
+          ) : activeTab === 'map' ? (
+            <WorldMap
               progress={progress}
-              initialChars={hanziContext?.chars}
-              initialTitle={hanziContext?.title}
-              onCompleteHanzi={handleCompleteHanzi}
-              onSaveCustomList={handleSaveCustomHanziList}
-              onDeleteCustomList={handleDeleteCustomHanziList}
-            />
-          </Suspense>
-        ) : activeTab === 'exam' ? (
-          <Suspense
-            fallback={
-              <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-                正在載入考前重點複習...
-              </div>
-            }
-          >
-            <ExamReview
-              progress={progress}
-              onStartMockExam={(mockStage) => {
-                playTap();
-                setActiveBattle({ stage: mockStage, mode: 'mock-exam' });
-              }}
-              onStartRealMockExam={(mockStage, examGrade, examSemester, timeLimitSec) => {
-                playTap();
-                setActiveMockExam({
-                  stage: mockStage,
-                  grade: examGrade,
-                  semester: examSemester,
-                  timeLimitSec,
-                });
-              }}
+              profiles={profiles}
               onStartStage={(stage) => {
                 playTap();
                 setActiveBattle({ stage, mode: 'stage' });
@@ -1096,84 +1078,169 @@ export function App() {
                 playTap();
                 setActiveLesson({ lesson, stage });
               }}
-              onUpdateExamPlan={handleUpdateExamPlan}
+              onPracticeHanzi={handlePracticeStageHanzi}
+              onGoWrongBook={() => {
+                playTap();
+                setActiveTab('wrong');
+              }}
+              onGoExamReview={() => {
+                playTap();
+                setActiveTab('exam');
+              }}
+              onGoHanzi={() => {
+                playTap();
+                setHanziContext(null);
+                setActiveTab('hanzi');
+              }}
+              onOpenCertificate={() =>
+                setCertificateState({
+                  open: true,
+                  title: `達成今日學習目標（連續 ${progress.studyStreakDays ?? 1} 天）`,
+                  subtitle: '每天穩穩進步一點點，就是最棒的冒險家！',
+                })
+              }
+              onGoTeacher={() => {
+                playTap();
+                setActiveTab('teacher');
+              }}
+              onUpdateDailyGoal={(goal) => {
+                setProgress((prev) => ({ ...prev, dailyGoalQuestions: goal }));
+              }}
+              onUpdatePreferences={handleUpdatePreferences}
               onUpdateMapFilter={handleUpdateMapFilter}
             />
-          </Suspense>
-        ) : activeTab === 'wrong' ? (
-          <Suspense
-            fallback={
-              <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-                正在載入記憶樹錯題本...
-              </div>
-            }
-          >
-            <WrongBook
-              progress={progress}
-              onRemoveWrongId={handleRemoveWrongId}
-              onSetWrongReasonTag={handleSetWrongReasonTag}
-              onStartWrongReview={(reviewStage) =>
-                setActiveBattle({ stage: reviewStage, mode: 'wrong-review' })
+          ) : activeTab === 'hanzi' ? (
+            <Suspense
+              fallback={
+                <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
+                  正在載入平板手寫國字練字坊...
+                </div>
               }
-              onOpenLessonForQuestion={(
-                subjectId,
-                stageTitle,
-                sourceGrade,
-                sourceSemester,
-                sourceStageId,
-              ) => {
-                void handleOpenLessonForWrongQuestion(
+            >
+              <HanziPractice
+                key={activeProfileId}
+                progress={progress}
+                initialChars={hanziContext?.chars}
+                initialTitle={hanziContext?.title}
+                onCompleteHanzi={handleCompleteHanzi}
+                onSaveCustomList={handleSaveCustomHanziList}
+                onDeleteCustomList={handleDeleteCustomHanziList}
+              />
+            </Suspense>
+          ) : activeTab === 'exam' ? (
+            <Suspense
+              fallback={
+                <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
+                  正在載入考前重點複習...
+                </div>
+              }
+            >
+              <ExamReview
+                key={activeProfileId}
+                progress={progress}
+                onStartMockExam={(mockStage) => {
+                  playTap();
+                  setActiveBattle({ stage: mockStage, mode: 'mock-exam' });
+                }}
+                onStartRealMockExam={(mockStage, examGrade, examSemester, timeLimitSec) => {
+                  playTap();
+                  setActiveMockExam({
+                    stage: mockStage,
+                    grade: examGrade,
+                    semester: examSemester,
+                    timeLimitSec,
+                  });
+                }}
+                onStartStage={(stage) => {
+                  playTap();
+                  setActiveBattle({ stage, mode: 'stage' });
+                }}
+                onStartLesson={(lesson, stage) => {
+                  playTap();
+                  setActiveLesson({ lesson, stage });
+                }}
+                onUpdateExamPlan={handleUpdateExamPlan}
+                onUpdateMapFilter={handleUpdateMapFilter}
+              />
+            </Suspense>
+          ) : activeTab === 'wrong' ? (
+            <Suspense
+              fallback={
+                <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
+                  正在載入記憶樹錯題本...
+                </div>
+              }
+            >
+              <WrongBook
+                key={activeProfileId}
+                progress={progress}
+                onRemoveWrongId={handleRemoveWrongId}
+                onSetWrongReasonTag={handleSetWrongReasonTag}
+                onStartWrongReview={(reviewStage) =>
+                  setActiveBattle({ stage: reviewStage, mode: 'wrong-review' })
+                }
+                onOpenLessonForQuestion={(
                   subjectId,
                   stageTitle,
                   sourceGrade,
                   sourceSemester,
                   sourceStageId,
-                );
-              }}
-            />
-          </Suspense>
-        ) : activeTab === 'shop' ? (
-          <Suspense
-            fallback={
-              <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-                正在載入英雄商店...
-              </div>
-            }
-          >
-            <HeroShop
-              progress={progress}
-              onSelectAvatar={handleSelectAvatar}
-              onUnlockAvatar={handleUnlockAvatar}
-              onUpdateNickname={handleUpdateNickname}
-              onRedeemFamilyReward={handleRedeemFamilyReward}
-              onMarkRewardUsed={handleMarkRewardUsed}
-              onUpdateFamilyRewards={handleUpdateFamilyRewards}
-              onUpdateParentPin={handleUpdateParentPin}
-              onToggleEyeCare={handleToggleEyeCare}
-              onUpdateDefaultGrade={handleUpdateDefaultGrade}
-              onImportProgress={handleImportProgress}
-            />
-          </Suspense>
-        ) : (
-          <Suspense
-            fallback={
-              <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-                正在載入老師出題專區...
-              </div>
-            }
-          >
-            <TeacherPanel
-              progress={progress}
-              onAddCustomStage={handleAddCustomStage}
-              onDeleteCustomStage={handleDeleteCustomStage}
-              onImportProgress={handleImportProgress}
-              onStartStage={(stage) =>
-                setActiveBattle({ stage, mode: 'stage' })
+                ) => {
+                  void handleOpenLessonForWrongQuestion(
+                    subjectId,
+                    stageTitle,
+                    sourceGrade,
+                    sourceSemester,
+                    sourceStageId,
+                  );
+                }}
+              />
+            </Suspense>
+          ) : activeTab === 'shop' ? (
+            <Suspense
+              fallback={
+                <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
+                  正在載入英雄商店...
+                </div>
               }
-            />
-          </Suspense>
-        )}
-      </main>
+            >
+              <HeroShop
+                key={activeProfileId}
+                progress={progress}
+                onSelectAvatar={handleSelectAvatar}
+                onUnlockAvatar={handleUnlockAvatar}
+                onUpdateNickname={handleUpdateNickname}
+                onRedeemFamilyReward={handleRedeemFamilyReward}
+                onMarkRewardUsed={handleMarkRewardUsed}
+                onUpdateFamilyRewards={handleUpdateFamilyRewards}
+                onUpdateParentPin={handleUpdateParentPin}
+                onToggleEyeCare={handleToggleEyeCare}
+                onUpdateDefaultGrade={handleUpdateDefaultGrade}
+                onImportProgress={handleImportProgress}
+              />
+            </Suspense>
+          ) : (
+            <Suspense
+              fallback={
+                <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
+                  正在載入老師出題專區...
+                </div>
+              }
+            >
+              <TeacherPanel
+                key={activeProfileId}
+                progress={progress}
+                onAddCustomStage={handleAddCustomStage}
+                onDeleteCustomStage={handleDeleteCustomStage}
+                onImportProgress={handleImportProgress}
+                onStartStage={(stage) =>
+                  setActiveBattle({ stage, mode: 'stage' })
+                }
+              />
+            </Suspense>
+          )}
+        </main>
+      </ErrorBoundary>
 
       <CertificateModal
         open={certificateState.open}
@@ -1229,21 +1296,15 @@ export function App() {
             profiles={profiles}
             activeProfileId={activeProfileId}
             onSelectProfile={(id) => {
-              if (typeof window !== 'undefined') {
-                window.sessionStorage.setItem('edu_profile_chosen', '1');
-              }
+              markProfileChosenSession();
               handleSwitchProfile(id);
             }}
             onCreateProfile={(name, grade) => {
-              if (typeof window !== 'undefined') {
-                window.sessionStorage.setItem('edu_profile_chosen', '1');
-              }
+              markProfileChosenSession();
               handleCreateProfile(name, grade);
             }}
             onClose={() => {
-              if (typeof window !== 'undefined') {
-                window.sessionStorage.setItem('edu_profile_chosen', '1');
-              }
+              markProfileChosenSession();
               setProfileSelectorOpen(false);
             }}
           />

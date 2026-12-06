@@ -123,9 +123,11 @@
           "visualSpec": {
             "templateId": "flow_cause",
             "params": {
-              "step1": "位值對齊",
-              "step2": "先算個位",
-              "step3": "進位或借位後算十位"
+              "nodes": [
+                "位值對齊",
+                "先算個位",
+                "進位或借位後算十位"
+              ]
             },
             "spatialLabels": [
               {
@@ -391,9 +393,11 @@
           "visualSpec": {
             "templateId": "flow_cause",
             "params": {
-              "step1": "直接倒水比較",
-              "step2": "借用相同容器間接比較",
-              "step3": "用相同小杯子數杯數"
+              "nodes": [
+                "直接倒水比較",
+                "借用相同容器間接比較",
+                "用相同小杯子數杯數"
+              ]
             },
             "spatialLabels": [
               {
@@ -477,9 +481,11 @@
           "visualSpec": {
             "templateId": "flow_cause",
             "params": {
-              "step1": "原本數量",
-              "step2": "第一步變化",
-              "step3": "第二步變化"
+              "nodes": [
+                "原本數量",
+                "第一步變化",
+                "第二步變化"
+              ]
             },
             "spatialLabels": [
               {
@@ -848,9 +854,9 @@
           "visualSpec": {
             "templateId": "rect_geometry",
             "params": {
-              "width": 6,
               "height": 4,
-              "unit": "格"
+              "unit": "格",
+              "base": 6
             },
             "spatialLabels": [
               {

@@ -175,22 +175,35 @@ export function reviewFsrsCard(
       lastReviewedAt: now.toISOString(),
       reps: nextCard.reps,
       lapses: nextCard.lapses,
-      state: base.state === 'review' ? 'relearning' : 'learning',
+      state:
+        base.state === 'review' || base.state === 'relearning'
+          ? 'relearning'
+          : 'learning',
     };
   }
+
+  const nextState = STATE_TO_STATUS[nextCard.state] ?? 'review';
+  const wasUnconsolidated =
+    (base.state === 'learning' || base.state === 'relearning') &&
+    base.stability < 1 &&
+    nextCard.scheduled_days > 1;
+  const scheduledDays = wasUnconsolidated ? 1 : nextCard.scheduled_days;
+  const dueAt = wasUnconsolidated
+    ? new Date(now.getTime() + MS_PER_DAY).toISOString()
+    : nextCard.due.toISOString();
 
   return {
     questionId,
     stability: nextCard.stability,
     difficulty: nextCard.difficulty,
     elapsedDays,
-    scheduledDays: nextCard.scheduled_days,
+    scheduledDays,
     learningSteps: nextCard.learning_steps,
-    dueAt: nextCard.due.toISOString(),
+    dueAt,
     lastReviewedAt: now.toISOString(),
     reps: nextCard.reps,
     lapses: nextCard.lapses,
-    state: STATE_TO_STATUS[nextCard.state] ?? 'review',
+    state: nextState,
   };
 }
 
@@ -213,7 +226,15 @@ export function isCardMastered(card: FsrsCardState | undefined): boolean {
 export function getMasteryStage(
   card: FsrsCardState | undefined,
 ): MasteryStageInfo {
-  if (isCardMastered(card) || (card && card.stability >= 21)) {
+  if (!card || card.state === 'learning' || card.state === 'relearning') {
+    return {
+      level: 'new',
+      emoji: '🌱',
+      label: card?.state === 'relearning' ? '待重練複習' : '剛學會',
+      badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+    };
+  }
+  if (isCardMastered(card)) {
     return {
       level: 'mastered',
       emoji: '🌳',
@@ -221,7 +242,7 @@ export function getMasteryStage(
       badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
     };
   }
-  if (card && card.stability >= 3) {
+  if (card.stability >= 3) {
     return {
       level: 'growing',
       emoji: '🌿',
@@ -251,6 +272,8 @@ export function countDueWrongQuestions(
   return dueCount;
 }
 
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
 export function migrateWrongIdsToFsrs(
   wrongQuestionIds: string[],
   existingCards?: Record<string, FsrsCardState>,
@@ -258,8 +281,9 @@ export function migrateWrongIdsToFsrs(
 ): Record<string, FsrsCardState> {
   const migrated: Record<string, FsrsCardState> = {};
 
-  if (existingCards && typeof existingCards === 'object') {
+  if (existingCards && typeof existingCards === 'object' && !Array.isArray(existingCards)) {
     for (const [id, rawCard] of Object.entries(existingCards)) {
+      if (UNSAFE_KEYS.has(id) || id.trim() === '') continue;
       if (isValidFsrsCardState(rawCard)) {
         migrated[id] = {
           ...rawCard,
@@ -279,7 +303,12 @@ export function migrateWrongIdsToFsrs(
   }
 
   for (const id of wrongQuestionIds) {
-    if (typeof id === 'string' && id.trim() !== '' && !migrated[id]) {
+    if (
+      typeof id === 'string' &&
+      id.trim() !== '' &&
+      !UNSAFE_KEYS.has(id) &&
+      !Object.prototype.hasOwnProperty.call(migrated, id)
+    ) {
       migrated[id] = createInitialFsrsCard(id, now);
     }
   }

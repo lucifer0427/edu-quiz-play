@@ -20,7 +20,7 @@ import {
   TrendingUp,
   Volume2,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   findLessonForStage,
   loadLessonPack,
@@ -281,6 +281,7 @@ export function ExamReview({
     title: string;
     questions: Question[];
   } | null>(null);
+  const printTimerRef = useRef<number | null>(null);
   const [spellingModalOpen, setSpellingModalOpen] = useState(false);
 
   const semesterEntries = useMemo(
@@ -291,10 +292,12 @@ export function ExamReview({
   // 載入該年級的課綱目錄
   useEffect(() => {
     let active = true;
-    loadGradeEntries(grade).then((entries) => {
-      if (!active) return;
-      setGradeEntries(entries);
-    });
+    loadGradeEntries(grade)
+      .then((entries) => {
+        if (!active) return;
+        setGradeEntries(entries);
+      })
+      .catch(() => {});
     return () => {
       active = false;
     };
@@ -352,7 +355,10 @@ export function ExamReview({
     if (preset === 'midterm') {
       nextIds = stages.slice(0, half).map((s) => s.id);
     } else if (preset === 'final') {
-      nextIds = stages.slice(half).map((s) => s.id);
+      nextIds =
+        stages.length <= 1
+          ? stages.map((s) => s.id)
+          : stages.slice(half).map((s) => s.id);
     } else if (preset === 'all') {
       nextIds = stages.map((s) => s.id);
     } else {
@@ -371,6 +377,9 @@ export function ExamReview({
   useEffect(() => {
     return () => {
       stopSpeech();
+      if (printTimerRef.current !== null) {
+        window.clearTimeout(printTimerRef.current);
+      }
     };
   }, []);
 
@@ -399,12 +408,15 @@ export function ExamReview({
         }
       }
       for (const snap of snapshotList) {
-        if (
-          wrongIdSet.has(snap.id) &&
+        if (!wrongIdSet.has(snap.id) || wrongMap.has(snap.id)) continue;
+        const matchedByStageId = snap.sourceStageId === stage.id;
+        const matchedByMeta =
+          !snap.sourceStageId &&
           snap.subjectId === stage.subjectId &&
           snap.stageTitle === stage.title &&
-          !wrongMap.has(snap.id)
-        ) {
+          (snap.sourceGrade === undefined || snap.sourceGrade === grade) &&
+          (snap.sourceSemester === undefined || snap.sourceSemester === semester);
+        if (matchedByStageId || matchedByMeta) {
           wrongMap.set(snap.id, snap);
         }
       }
@@ -466,10 +478,12 @@ export function ExamReview({
       };
     });
   }, [
-    quizPack,
+    grade,
     lessonPack,
     progress.stageStars,
     progress.wrongQuestionSnapshots,
+    quizPack,
+    semester,
     wrongIdSet,
   ]);
 
@@ -485,11 +499,14 @@ export function ExamReview({
         progress.fsrsCards,
         progress.stageStars,
         progress.wrongQuestionIds,
+        new Date(),
+        progress.wrongQuestionSnapshots,
       ),
     [
       progress.fsrsCards,
       progress.stageStars,
       progress.wrongQuestionIds,
+      progress.wrongQuestionSnapshots,
       selectedDigests,
     ],
   );
@@ -720,7 +737,11 @@ export function ExamReview({
         title: assembled.title,
         questions: assembled.questions,
       });
-      setTimeout(() => {
+      if (printTimerRef.current !== null) {
+        window.clearTimeout(printTimerRef.current);
+      }
+      printTimerRef.current = window.setTimeout(() => {
+        printTimerRef.current = null;
         window.print();
       }, 120);
     } finally {

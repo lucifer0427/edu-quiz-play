@@ -12,6 +12,8 @@ export function shufflePick<T>(items: T[], count: number): T[] {
   return arr.slice(0, count);
 }
 
+let duoFallbackSeq = 0;
+
 export function buildFallbackMathQuestions(grade: Grade, count = 12): Question[] {
   const maxBase = grade <= 2 ? 9 : grade <= 4 ? 25 : 50;
   const list: Question[] = [];
@@ -21,16 +23,22 @@ export function buildFallbackMathQuestions(grade: Grade, count = 12): Question[]
     const useMul = grade >= 2 && i % 2 === 0;
     const ans = useMul ? a * b : a + b;
     const prompt = useMul ? `${a} × ${b} = ?` : `${a} + ${b} = ?`;
-    const wrong1 = ans + 2;
-    const wrong2 = Math.max(1, ans - 3);
-    const wrong3 = ans + 10;
-    const opts = [String(ans), String(wrong1), String(wrong2), String(wrong3)];
+    const optSet = new Set<number>([ans]);
+    for (const cand of [ans + 2, ans - 3, ans + 10, ans + 1, ans + 4, ans - 1]) {
+      if (optSet.size >= 4) break;
+      if (cand > 0 && cand !== ans) optSet.add(cand);
+    }
+    let nextCand = ans + 5;
+    while (optSet.size < 4) {
+      optSet.add(nextCand++);
+    }
+    const opts = Array.from(optSet).map(String);
     for (let j = opts.length - 1; j > 0; j--) {
       const k = Math.floor(Math.random() * (j + 1));
       [opts[j], opts[k]] = [opts[k], opts[j]];
     }
     list.push({
-      id: `duo-fallback-${grade}-${i}-${Date.now()}`,
+      id: `duo-fallback-${grade}-${i}-${Date.now()}-${++duoFallbackSeq}`,
       prompt,
       options: opts as [string, string, string, string],
       answerIndex: opts.indexOf(String(ans)),

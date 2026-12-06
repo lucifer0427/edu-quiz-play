@@ -53,7 +53,7 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
 
   for (const stage of pack.stages || []) {
     const questions = stage.questions || [];
-    if (!stage.generator && questions.length < 8) {
+    if (!stage.generatorId && !stage.isDynamicMath && questions.length < 8) {
       errors.push(
         `靜態關卡題數不足 8 題（僅 ${questions.length} 題）：${rel} (${stage.id})`,
       );
@@ -79,6 +79,15 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
       const prompt = String(q.prompt || '').trim();
       const explanation = String(q.explanation || '').trim();
       const hint = String(q.hint || '').trim();
+
+      if (
+        prompt.includes('**') ||
+        explanation.includes('**') ||
+        hint.includes('**') ||
+        opts.some((o) => o.includes('**'))
+      ) {
+        errors.push(`題目內容含未解析 Markdown（**）：${rel} (${q.id})`);
+      }
 
       if (HOLLOW_QUESTION_PATTERNS.some((re) => re.test(prompt))) {
         hollowQuestions += 1;
@@ -154,6 +163,16 @@ for (const file of walkJsonFiles(LESSONS_DIR)) {
         const opts = Array.isArray(wc.options)
           ? wc.options.map((o) => String(o).trim())
           : [];
+        if (
+          String(wc.prompt || '').includes('**') ||
+          String(wc.feedbackCorrect || '').includes('**') ||
+          String(wc.feedbackRetry || '').includes('**') ||
+          opts.some((o) => o.includes('**'))
+        ) {
+          errors.push(
+            `微課程暖身題含未解析 Markdown（**）：${rel} (${lesson.lessonId})`,
+          );
+        }
         if (
           opts.length < 3 ||
           opts.length > 4 ||

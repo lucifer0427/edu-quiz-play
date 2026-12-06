@@ -43,7 +43,7 @@ interface MockExamArenaProps {
   speechSlowMode?: boolean;
   onFinishExam: (payload: MockExamFinishPayload) => void;
   onRetryWrongOnly: (wrongQuestions: Question[]) => void;
-  onOpenUnitLesson?: (stageTitle: string) => void;
+  onOpenUnitLesson?: (stageTitle: string, sourceStageId?: string) => void;
   onExit: () => void;
 }
 
@@ -83,6 +83,7 @@ export function MockExamArena({
 
   const submittedRef = useRef(false);
   const startedAtRef = useRef(Date.now());
+  const confirmDialogRef = useRef<HTMLDivElement>(null);
   const baselinePrevRecordRef = useRef<MockExamRecord | undefined>(
     previousRecord,
   );
@@ -96,6 +97,7 @@ export function MockExamArena({
     setCurrentIndex(0);
     setAnswers({});
     setFlagged({});
+    setScratchpadOpen(false);
     setConfirmSubmitOpen(false);
     setElapsedSec(0);
     setSubmittedPayload(null);
@@ -105,6 +107,19 @@ export function MockExamArena({
       stopSpeech();
     };
   }, [stage.id]);
+
+  useEffect(() => {
+    if (!confirmSubmitOpen) return;
+    confirmDialogRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        playTap();
+        setConfirmSubmitOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [confirmSubmitOpen]);
 
   const submitExam = useCallback(() => {
     if (submittedRef.current) return;
@@ -372,7 +387,10 @@ export function MockExamArena({
                         type="button"
                         onClick={() => {
                           playTap();
-                          onOpenUnitLesson(u.stageTitle);
+                          const sourceStageId = questions.find(
+                            (q) => q.stageTitle === u.stageTitle && q.sourceStageId,
+                          )?.sourceStageId;
+                          onOpenUnitLesson(u.stageTitle, sourceStageId);
                         }}
                         className="mt-2 inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-black text-sky-700 shadow-2xs hover:bg-sky-50"
                       >
@@ -754,8 +772,17 @@ export function MockExamArena({
 
       {/* 交卷前確認對話框 */}
       {confirmSubmitOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-md space-y-4 rounded-3xl border-2 border-amber-200 bg-white p-6 shadow-xl">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="交卷前確認"
+        >
+          <div
+            ref={confirmDialogRef}
+            tabIndex={-1}
+            className="w-full max-w-md space-y-4 rounded-3xl border-2 border-amber-200 bg-white p-6 shadow-xl focus:outline-none"
+          >
             <div className="flex items-center gap-2.5 text-amber-800">
               <AlertCircle className="h-6 w-6 shrink-0 text-amber-500" />
               <h3 className="text-lg font-black">交卷前再確認一下！</h3>

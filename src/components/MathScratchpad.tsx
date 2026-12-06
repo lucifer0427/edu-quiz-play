@@ -32,8 +32,9 @@ export function MathScratchpad({ questionKey }: MathScratchpadProps) {
 
   const getCoords = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
-    if (!canvas) return { x: 0, y: 0 };
+    if (!canvas) return null;
     const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return null;
     return {
       x: ((e.clientX - rect.left) / rect.width) * canvas.width,
       y: ((e.clientY - rect.top) / rect.height) * canvas.height,
@@ -43,8 +44,14 @@ export function MathScratchpad({ questionKey }: MathScratchpadProps) {
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    canvas.setPointerCapture(e.pointerId);
-    const { x, y } = getCoords(e);
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore synthetic events without active pointer id
+    }
+    const coords = getCoords(e);
+    if (!coords) return;
+    const { x, y } = coords;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     isDrawingRef.current = true;
@@ -66,7 +73,9 @@ export function MathScratchpad({ questionKey }: MathScratchpadProps) {
     if (!isDrawingRef.current) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const { x, y } = getCoords(e);
+    const coords = getCoords(e);
+    if (!coords) return;
+    const { x, y } = coords;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     ctx.lineTo(x, y);

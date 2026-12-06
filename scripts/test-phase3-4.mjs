@@ -1,8 +1,18 @@
 import assert from 'node:assert/strict';
 import { isCardDue } from '../src/utils/fsrs.ts';
-import { parseImportedProgressJson } from '../src/utils/progressImport.ts';
+import {
+  normalizeProgress,
+  parseImportedProgressJson,
+} from '../src/utils/progressImport.ts';
 import { resolveSpeechRate } from '../src/utils/speech.ts';
-import { pickEliminatedOptionIndices } from '../src/utils/workedExample.ts';
+import {
+  decodeCustomStageFromHash,
+  encodeCustomStageToHash,
+} from '../src/utils/storage.ts';
+import {
+  buildHintLevels,
+  pickEliminatedOptionIndices,
+} from '../src/utils/workedExample.ts';
 
 // 1. 低年級 3 選 1 與中高年級 50/50 選項排除檢查（絕不排除正解）
 for (let ansIdx = 0; ansIdx < 4; ansIdx++) {
@@ -90,6 +100,107 @@ assert.equal(parseImportedProgressJson('').ok, false);
 assert.equal(parseImportedProgressJson('{bad-json').ok, false);
 assert.equal(parseImportedProgressJson('[]').ok, false);
 assert.equal(parseImportedProgressJson('{"foo": 123}').ok, false);
+
+// 4. normalizeProgress 安全過濾、自訂分享連結驗證、小數點遮罩防護
+const normalized = normalizeProgress({
+  nickname: '  小新  ',
+  totalCorrect: 10,
+  totalAnswered: 4,
+  stageStars: Object.assign(Object.create(null), {
+    __proto__: 99,
+    constructor: 2,
+    'stage-a': 8,
+  }),
+  wrongQuestionIds: ['__proto__', 'constructor', 'q-ok', 'q-ok'],
+  wrongMistakeCounts: Object.assign(Object.create(null), {
+    __proto__: 5,
+    'q-ok': 3,
+  }),
+  wrongReasonTags: Object.assign(Object.create(null), {
+    'q-ok': 'careless',
+    'q-bad': 'unknown-tag',
+  }),
+});
+assert.equal(normalized.nickname, '小新');
+assert.equal(normalized.totalAnswered, 10);
+assert.equal(normalized.stageStars['stage-a'], 3);
+assert.deepEqual(Object.keys(normalized.stageStars), ['stage-a']);
+assert.deepEqual(normalized.wrongQuestionIds, ['q-ok']);
+assert.deepEqual(normalized.wrongMistakeCounts, { 'q-ok': 3 });
+assert.deepEqual(normalized.wrongReasonTags, { 'q-ok': 'careless' });
+
+const validHash = encodeCustomStageToHash({
+  id: 'custom-1',
+  subjectId: 'custom',
+  title: '分享測試關卡',
+  description: '老師建立',
+  difficulty: 'easy',
+  monsterId: 'slime',
+  monsterName: '測驗怪',
+  monsterHp: 25,
+  questions: [
+    {
+      id: 'cq-1',
+      prompt: '2 + 3 = ?',
+      options: ['4', '5', '6', '7'],
+      answerIndex: 1,
+      explanation: '2 + 3 = 5。',
+    },
+  ],
+});
+const decodedStage = decodeCustomStageFromHash(`#${validHash}`);
+assert.ok(decodedStage);
+assert.equal(decodedStage.questions[0].options[1], '5');
+
+const toHash = (obj) => {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return `#quiz=${btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`;
+};
+assert.equal(
+  decodeCustomStageFromHash(
+    toHash({
+      title: '壞關卡',
+      questions: [
+        { prompt: 'Q?', options: ['A', 'A', 'B', 'C'], answerIndex: 0 },
+      ],
+    }),
+  ),
+  null,
+);
+assert.equal(
+  decodeCustomStageFromHash(
+    toHash({
+      title: '壞索引',
+      questions: [
+        { prompt: 'Q?', options: ['A', 'B', 'C', 'D'], answerIndex: 4 },
+      ],
+    }),
+  ),
+  null,
+);
+assert.equal(
+  decodeCustomStageFromHash(
+    toHash({
+      title: '空題目',
+      questions: [
+        { prompt: '   ', options: ['A', 'B', 'C', 'D'], answerIndex: 0 },
+      ],
+    }),
+  ),
+  null,
+);
+
+const [, , hintLevel3] = buildHintLevels({
+  id: 'q-dec-mask',
+  prompt: '3.5 減去 0.5 是多少？',
+  options: ['2', '3', '4', '5'],
+  answerIndex: 1,
+  explanation: '3.5 - 0.5 = 3。計算時對齊小數點即可。',
+});
+assert.ok(hintLevel3.includes('3.5 - 0.5 = （？）'));
+assert.equal(hintLevel3.includes('（？）.5'), false);
 
 console.log(
   'Phase 3 & 4 單元檢查通過（3選1與50/50安全排除 / 分齡語速 / JSON匯入還原與v2遷移）',

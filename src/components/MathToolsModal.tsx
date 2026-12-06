@@ -1,5 +1,5 @@
 import { Clock, Flame, RotateCcw, Sparkles, X, Zap } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { playCorrect, playTap, playVictory, playWrong } from '../utils/sound';
 
 interface MathToolsModalProps {
@@ -44,6 +44,10 @@ export function MathToolsModal({
   onClose,
 }: MathToolsModalProps) {
   const [tab, setTab] = useState<ToolTab>('blitz');
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const blitzAwardedRef = useRef(false);
 
   // 9x9 Blitz state
   const [blitzActive, setBlitzActive] = useState(false);
@@ -59,6 +63,22 @@ export function MathToolsModal({
   const [clockMinute, setClockMinute] = useState(15);
   const [clockQuizMode, setClockQuizMode] = useState(false);
   const [clockQuizAnswer, setClockQuizAnswer] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) {
+      blitzAwardedRef.current = false;
+      return;
+    }
+    dialogRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        playTap();
+        onCloseRef.current();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
 
   useEffect(() => {
     if (!open || !blitzActive) return;
@@ -77,7 +97,8 @@ export function MathToolsModal({
   }, [open, blitzActive]);
 
   useEffect(() => {
-    if (blitzDone && score > 0) {
+    if (blitzDone && score > 0 && !blitzAwardedRef.current) {
+      blitzAwardedRef.current = true;
       const coins = Math.min(30, Math.max(5, Math.floor(score * 2)));
       onAwardCoins(coins);
     }
@@ -87,6 +108,7 @@ export function MathToolsModal({
 
   const startBlitz = () => {
     playTap();
+    blitzAwardedRef.current = false;
     setScore(0);
     setCombo(0);
     setTimeLeft(60);
@@ -138,16 +160,31 @@ export function MathToolsModal({
   const hourAngle = ((clockHour % 12) + clockMinute / 60) * 30;
   const formattedTime = formatClock(clockHour, clockMinute);
 
-  const clockOptions = [
-    formattedTime,
+  const clockOptionSet = new Set<string>([formattedTime]);
+  for (const cand of [
     formatClock(clockHour, (clockMinute + 15) % 60),
     formatClock((clockHour % 12) + 1, clockMinute),
     formatClock(clockHour, (clockMinute + 30) % 60),
-  ].sort();
+    formatClock((clockHour + 2) % 12 || 12, (clockMinute + 45) % 60),
+    formatClock(clockHour, (clockMinute + 5) % 60),
+  ]) {
+    if (clockOptionSet.size >= 4) break;
+    clockOptionSet.add(cand);
+  }
+  const clockOptions = Array.from(clockOptionSet).sort();
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-xl rounded-3xl border-4 border-sky-300 bg-white p-5 shadow-2xl sm:p-6">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="數學小教具"
+    >
+      <div
+        ref={dialogRef}
+        tabIndex={-1}
+        className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border-4 border-sky-300 bg-white p-5 shadow-2xl focus:outline-none sm:p-6"
+      >
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <button

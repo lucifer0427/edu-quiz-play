@@ -465,9 +465,9 @@
           "visualSpec": {
             "templateId": "rect_geometry",
             "params": {
-              "width": 5,
               "height": 4,
-              "unitLabel": "1層20個"
+              "base": 5,
+              "unit": "1層20個"
             },
             "spatialLabels": [
               {
@@ -669,9 +669,9 @@
           "visualSpec": {
             "templateId": "rect_geometry",
             "params": {
-              "width": 15,
               "height": 8,
-              "unitLabel": "cm"
+              "base": 15,
+              "unit": "cm"
             },
             "spatialLabels": [
               {

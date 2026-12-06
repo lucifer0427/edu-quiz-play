@@ -49,7 +49,27 @@ export function clampSpatialLabel(text: string, fallback: string): string {
   const chars = [...cleaned];
   if (chars.length === 0) return fallback;
   if (chars.length <= 12) return cleaned;
-  return `${chars.slice(0, 11).join('')}…`;
+  let prefix = chars.slice(0, 11).join('');
+  const bracketPairs: Array<[string, string]> = [
+    ['「', '」'],
+    ['『', '』'],
+    ['（', '）'],
+    ['(', ')'],
+    ['【', '】'],
+  ];
+  for (const [open, close] of bracketPairs) {
+    while (prefix.split(open).length > prefix.split(close).length) {
+      const idx = prefix.lastIndexOf(open);
+      if (idx <= 0) {
+        prefix = prefix.replace(open, '');
+      } else {
+        prefix = prefix.slice(0, idx);
+      }
+    }
+  }
+  prefix = prefix.replace(/[「『（([【、，：:\s]+$/u, '');
+  if ([...prefix].length === 0) return fallback;
+  return `${prefix}…`;
 }
 
 export function mapLessonSubject(subjectId: SubjectId): LessonSubject {
@@ -548,10 +568,11 @@ function buildWorkedExampleVisualSpec(
       }
     }
 
-    const baseHeightMatch = /底[^\d]*(\d+)[^\d]+高[^\d]*(\d+)/.exec(stmt);
+    const baseHeightMatch =
+      /底[^\d]*(\d+(?:\.\d+)?)[^\d]+高[^\d]*(\d+(?:\.\d+)?)/.exec(stmt);
     if (baseHeightMatch) {
-      const base = Math.max(2, Math.min(12, Number(baseHeightMatch[1])));
-      const height = Math.max(2, Math.min(10, Number(baseHeightMatch[2])));
+      const base = Math.max(2, Math.min(20, Number(baseHeightMatch[1])));
+      const height = Math.max(2, Math.min(16, Number(baseHeightMatch[2])));
       const shape = /三角形/.test(stmt)
         ? 'triangle'
         : /平行四邊形/.test(stmt)

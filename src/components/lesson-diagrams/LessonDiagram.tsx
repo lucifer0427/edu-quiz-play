@@ -79,13 +79,14 @@ function resolveDefaultInteractiveParam(spec: LessonVisualSpec) {
     };
   }
   if (spec.templateId === 'rect_geometry') {
+    const unitText = strParam(p, 'unit', strParam(p, 'unitLabel', 'cm'));
     return {
       key: 'base',
       label: '調整底邊長度',
       min: 2,
-      max: 12,
+      max: 16,
       step: 1,
-      unit: strParam(p, 'unit', 'cm'),
+      unit: unitText,
     };
   }
   if (spec.templateId === 'number_line') {
@@ -94,7 +95,10 @@ function resolveDefaultInteractiveParam(spec: LessonVisualSpec) {
     const max = rawMax > min ? rawMax : min + 2;
     const span = max - min;
     const hasMarkers = Array.isArray(p.markers) && p.markers.length >= 2;
-    if (hasMarkers && span >= 50) return undefined;
+    const hasRange = p.highlightStart !== undefined && p.highlightEnd !== undefined;
+    if (hasRange || Array.isArray(p.highlight) || (hasMarkers && span >= 50)) {
+      return undefined;
+    }
     const step = numParam(p, 'step', span <= 2 ? 0.2 : 1);
     return {
       key: 'highlight',
@@ -115,6 +119,9 @@ function resolveDefaultInteractiveParam(spec: LessonVisualSpec) {
         unit: '°',
       };
     }
+    if (p.startHour !== undefined && p.endHour !== undefined && p.endHour !== p.startHour) {
+      return undefined;
+    }
     return {
       key: 'minute',
       label: '轉動分針',
@@ -125,12 +132,22 @@ function resolveDefaultInteractiveParam(spec: LessonVisualSpec) {
     };
   }
   if (spec.templateId === 'fraction_bar') {
-    const den = Math.max(1, Math.min(12, Math.round(numParam(p, 'denominator', 4))));
+    const rawDen = Math.max(1, Math.min(1000, Math.round(numParam(p, 'denominator', 4))));
+    if (rawDen > 12) {
+      return {
+        key: 'numerator',
+        label: '塗色分子數',
+        min: 0,
+        max: rawDen,
+        step: rawDen === 100 ? 5 : 1,
+      };
+    }
+    const initNum = Math.round(numParam(p, 'numerator', 1));
     return {
       key: 'numerator',
       label: '塗色分子數',
       min: 0,
-      max: den,
+      max: initNum > rawDen ? rawDen * 4 : rawDen,
       step: 1,
     };
   }
@@ -143,33 +160,32 @@ export function LessonDiagram({
   onNodeSpeak,
 }: LessonDiagramProps) {
   const activeInteractive = resolveDefaultInteractiveParam(spec);
-  const initialInteractiveVal = activeInteractive
-    ? numParam(
-        spec.params ?? {},
-        activeInteractive.key,
-        activeInteractive.min,
-      )
-    : 0;
+  const readInitialVal = () => {
+    if (!activeInteractive) return 0;
+    const p = spec.params ?? {};
+    if (activeInteractive.key === 'base') {
+      return numParam(p, 'base', numParam(p, 'width', activeInteractive.min));
+    }
+    if (activeInteractive.key === 'minute') {
+      return numParam(p, 'minute', numParam(p, 'minutes', activeInteractive.min));
+    }
+    if (activeInteractive.key === 'highlightSegment' && p.highlightSegment === undefined) {
+      return typeof activeStepIndex === 'number' ? activeStepIndex : activeInteractive.min;
+    }
+    return numParam(p, activeInteractive.key, activeInteractive.min);
+  };
 
-  const [interactiveVal, setInteractiveVal] = useState<number>(
-    initialInteractiveVal,
-  );
+  const [interactiveVal, setInteractiveVal] = useState<number>(readInitialVal);
   const [focusedNode, setFocusedNode] = useState<NodeFocusState | null>(null);
+  const [stepperOverride, setStepperOverride] = useState<number | null>(null);
+  const [hasInteracted, setHasInteracted] = useState<boolean>(false);
 
   useEffect(() => {
     setFocusedNode(null);
+    setStepperOverride(null);
+    setHasInteracted(false);
     if (activeInteractive) {
-      const hasExisting =
-        spec.params && spec.params[activeInteractive.key] !== undefined;
-      setInteractiveVal(
-        hasExisting
-          ? numParam(
-              spec.params ?? {},
-              activeInteractive.key,
-              activeInteractive.min,
-            )
-          : activeInteractive.min,
-      );
+      setInteractiveVal(readInitialVal());
     }
   }, [spec]);
 
@@ -179,23 +195,41 @@ export function LessonDiagram({
 
   const labels = spec.spatialLabels ?? [];
   const activeIndex =
-    focusedNode !== null
-      ? focusedNode.index
-      : typeof activeStepIndex === 'number'
-        ? activeStepIndex
-        : null;
+    spec.templateId === 'line_chart' && stepperOverride !== null
+      ? stepperOverride
+      : focusedNode !== null
+        ? focusedNode.index
+        : typeof activeStepIndex === 'number'
+          ? activeStepIndex
+          : null;
 
   const handleSelectNode: NodeSelectHandler = (index, label, detail) => {
     setFocusedNode({ index, label, detail });
+    setStepperOverride(null);
+    if (spec.templateId === 'line_chart') {
+      setInteractiveVal(index);
+    }
     onNodeSpeak?.(detail);
   };
 
   const renderTemplate = () => {
     switch (spec.templateId) {
       case 'fraction_bar':
-        return <FractionBarTemplate params={effectiveParams} labels={labels} />;
+        return (
+          <FractionBarTemplate
+            params={effectiveParams}
+            labels={labels}
+            useStaticLabels={!hasInteracted}
+          />
+        );
       case 'rect_geometry':
-        return <RectGeometryTemplate params={effectiveParams} labels={labels} />;
+        return (
+          <RectGeometryTemplate
+            params={effectiveParams}
+            labels={labels}
+            useStaticLabels={!hasInteracted}
+          />
+        );
       case 'number_line':
         return <NumberLineTemplate params={effectiveParams} labels={labels} />;
       case 'line_chart':
@@ -213,6 +247,7 @@ export function LessonDiagram({
             params={effectiveParams}
             labels={labels}
             activeIndex={activeIndex}
+            useStaticLabels={!hasInteracted}
             onSelectNode={handleSelectNode}
           />
         );
@@ -327,14 +362,20 @@ export function LessonDiagram({
           <button
             type="button"
             disabled={interactiveVal <= activeInteractive.min}
-            onClick={() =>
-              setInteractiveVal((prev) =>
+            onClick={() => {
+              const nextVal = Number(
                 Math.max(
                   activeInteractive.min,
-                  prev - activeInteractive.step,
-                ),
-              )
-            }
+                  interactiveVal - activeInteractive.step,
+                ).toFixed(4),
+              );
+              setHasInteracted(true);
+              setInteractiveVal(nextVal);
+              if (spec.templateId === 'line_chart' && activeInteractive.key === 'highlightSegment') {
+                setFocusedNode(null);
+                setStepperOverride(nextVal);
+              }
+            }}
             aria-label={`減少 ${activeInteractive.label}`}
             className="flex h-7 w-7 items-center justify-center rounded-lg border border-sky-300 bg-white text-sky-800 hover:bg-sky-100 disabled:opacity-40"
           >
@@ -347,14 +388,20 @@ export function LessonDiagram({
           <button
             type="button"
             disabled={interactiveVal >= activeInteractive.max}
-            onClick={() =>
-              setInteractiveVal((prev) =>
+            onClick={() => {
+              const nextVal = Number(
                 Math.min(
                   activeInteractive.max,
-                  prev + activeInteractive.step,
-                ),
-              )
-            }
+                  interactiveVal + activeInteractive.step,
+                ).toFixed(4),
+              );
+              setHasInteracted(true);
+              setInteractiveVal(nextVal);
+              if (spec.templateId === 'line_chart' && activeInteractive.key === 'highlightSegment') {
+                setFocusedNode(null);
+                setStepperOverride(nextVal);
+              }
+            }}
             aria-label={`增加 ${activeInteractive.label}`}
             className="flex h-7 w-7 items-center justify-center rounded-lg border border-sky-300 bg-white text-sky-800 hover:bg-sky-100 disabled:opacity-40"
           >

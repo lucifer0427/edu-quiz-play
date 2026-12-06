@@ -82,6 +82,13 @@ export function SiblingDuoArena({
 
   const roundFinishedRef = useRef(false);
   const timersRef = useRef<number[]>([]);
+  const bossHpRef = useRef(100);
+  const openRef = useRef(open);
+  openRef.current = open;
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const startSeqRef = useRef(0);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const clearTimers = useCallback(() => {
     for (const id of timersRef.current) {
@@ -94,29 +101,63 @@ export function SiblingDuoArena({
     if (!open) {
       clearTimers();
       roundFinishedRef.current = false;
+      bossHpRef.current = 100;
       setPhase('setup');
+      return () => clearTimers();
     }
-    return () => clearTimers();
+    dialogRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        playTap();
+        onCloseRef.current();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      clearTimers();
+    };
   }, [open, clearTimers]);
 
   const startDuoGame = useCallback(async () => {
     playTap();
     clearTimers();
+    const seq = ++startSeqRef.current;
     roundFinishedRef.current = false;
+    bossHpRef.current = 100;
     setLoading(true);
     try {
       if (duoMode === 'speed') {
         const sharedGrade = (Math.min(gradeA, gradeB) as Grade) || gradeA;
-        const sharedQs = await questionLoader(sharedGrade, subject);
+        let sharedQs: Question[];
+        try {
+          sharedQs = await questionLoader(sharedGrade, subject);
+        } catch {
+          sharedQs = [];
+        }
+        if (sharedQs.length === 0) {
+          const { buildFallbackMathQuestions } = await import('./duo/duoQuestionLoader');
+          sharedQs = buildFallbackMathQuestions(sharedGrade, 12);
+        }
+        if (!openRef.current || startSeqRef.current !== seq) return;
         setQuestionsA(sharedQs);
         setQuestionsB(sharedQs);
       } else {
         const [qA, qB] = await Promise.all([
-          questionLoader(gradeA, subject),
-          questionLoader(gradeB, subject),
+          questionLoader(gradeA, subject).catch(() => [] as Question[]),
+          questionLoader(gradeB, subject).catch(() => [] as Question[]),
         ]);
-        setQuestionsA(qA);
-        setQuestionsB(qB);
+        const needFallback = qA.length === 0 || qB.length === 0;
+        const { buildFallbackMathQuestions } = needFallback
+          ? await import('./duo/duoQuestionLoader')
+          : { buildFallbackMathQuestions: null };
+        if (!openRef.current || startSeqRef.current !== seq) return;
+        setQuestionsA(
+          qA.length > 0 ? qA : buildFallbackMathQuestions!(gradeA, 12),
+        );
+        setQuestionsB(
+          qB.length > 0 ? qB : buildFallbackMathQuestions!(gradeB, 12),
+        );
       }
       setPlayerA({ index: 0, score: 0, combo: 0, feedback: null });
       setPlayerB({ index: 0, score: 0, combo: 0, feedback: null });
@@ -132,7 +173,9 @@ export function SiblingDuoArena({
       });
       setPhase('playing');
     } finally {
-      setLoading(false);
+      if (openRef.current && startSeqRef.current === seq) {
+        setLoading(false);
+      }
     }
   }, [clearTimers, duoMode, gradeA, gradeB, questionLoader, subject]);
 
@@ -321,6 +364,16 @@ export function SiblingDuoArena({
   useEffect(() => {
     if (!open || phase !== 'playing' || duoMode !== 'speed') return;
     const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
       if (['1', '2', '3', '4'].includes(e.key)) {
         handleSpeedAnswer('A', Number(e.key) - 1);
       } else if (e.key === '7') {
@@ -368,7 +421,8 @@ export function SiblingDuoArena({
 
     if (duoMode === 'coop' && isCorrect) {
       const dmg = 15 + Math.min(10, nextCombo * 2);
-      const nextHp = Math.max(0, bossHp - dmg);
+      const nextHp = Math.max(0, bossHpRef.current - dmg);
+      bossHpRef.current = nextHp;
       setBossHp(nextHp);
       if (nextHp === 0 && !roundFinishedRef.current) {
         roundFinishedRef.current = true;
@@ -406,8 +460,17 @@ export function SiblingDuoArena({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-slate-900/75 p-3 backdrop-blur-sm sm:p-5">
-      <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col rounded-3xl border-4 border-amber-300 bg-amber-50 p-4 shadow-2xl sm:p-6">
+    <div
+      className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-slate-900/75 p-3 backdrop-blur-sm sm:p-5"
+      role="dialog"
+      aria-modal="true"
+      aria-label="雙人同機對戰大廳"
+    >
+      <div
+        ref={dialogRef}
+        tabIndex={-1}
+        className="mx-auto flex w-full max-w-4xl flex-1 flex-col rounded-3xl border-4 border-amber-300 bg-amber-50 p-4 shadow-2xl focus:outline-none sm:p-6"
+      >
         {/* Top bar */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">

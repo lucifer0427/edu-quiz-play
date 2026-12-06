@@ -27,7 +27,8 @@ function parseCsvRows(text: string): string[][] {
       } else {
         currentField += ch;
       }
-    } else if (ch === '"') {
+    } else if (ch === '"' && currentField.trim() === '') {
+      currentField = '';
       inQuotes = true;
     } else if (ch === ',') {
       currentRow.push(currentField.trim());
@@ -98,6 +99,10 @@ export function parseCsvQuestions(csvText: string): {
       errors.push(`第 ${lineNum} 列題目或選項有空白。`);
       continue;
     }
+    if (new Set([optA, optB, optC, optD]).size !== 4) {
+      errors.push(`第 ${lineNum} 列有重複選項，請確保四個選項皆不相同。`);
+      continue;
+    }
 
     const answerIndex = parseAnswerToken(answerRaw ?? '');
     if (answerIndex < 0 || answerIndex > 3) {
@@ -149,13 +154,14 @@ export function parseJsonQuestions(jsonText: string): {
     const seed = Date.now();
 
     rawList.forEach((item, idx) => {
-      if (typeof item !== 'object' || item === null) {
+      if (typeof item !== 'object' || item === null || Array.isArray(item)) {
         errors.push(`第 ${idx + 1} 筆資料不是物件。`);
         return;
       }
       const q = item as Partial<Question> & { answer?: string | number };
       if (
-        !q.prompt ||
+        typeof q.prompt !== 'string' ||
+        q.prompt.trim() === '' ||
         !Array.isArray(q.options) ||
         q.options.length !== 4 ||
         q.options.some((opt) => typeof opt !== 'string' || !opt.trim())
@@ -164,28 +170,61 @@ export function parseJsonQuestions(jsonText: string): {
         return;
       }
 
+      const trimmedOpts = q.options.map((o) => o.trim());
+      if (new Set(trimmedOpts).size !== 4) {
+        errors.push(`第 ${idx + 1} 題有重複選項。`);
+        return;
+      }
+
       let answerIndex =
-        typeof q.answerIndex === 'number' ? q.answerIndex : -1;
+        typeof q.answerIndex === 'number' && Number.isInteger(q.answerIndex)
+          ? q.answerIndex
+          : -1;
       if (answerIndex < 0 && q.answer !== undefined) {
         answerIndex = parseAnswerToken(String(q.answer));
       }
 
       if (answerIndex < 0 || answerIndex > 3) {
-        errors.push(`第 ${idx + 1} 題 answerIndex 必須是 0-3。`);
+        errors.push(`第 ${idx + 1} 題 answerIndex 必須是 0-3 的整數。`);
         return;
       }
 
-      const isEnglishPrompt = /^[A-Za-z0-9\s.,?!'"-]+$/.test(q.prompt);
+      const cleanPrompt = q.prompt.trim();
+      const isEnglishPrompt = /^[A-Za-z0-9\s.,?!'"-]+$/.test(cleanPrompt);
+      const explanation =
+        typeof q.explanation === 'string' && q.explanation.trim() !== ''
+          ? q.explanation.trim()
+          : `正確答案是「${trimmedOpts[answerIndex]}」。`;
+      const hint =
+        typeof q.hint === 'string' && q.hint.trim() !== '' ? q.hint.trim() : undefined;
+      const speechText =
+        typeof q.speechText === 'string' && q.speechText.trim() !== ''
+          ? q.speechText.trim()
+          : cleanPrompt;
+      const speechLang =
+        typeof q.speechLang === 'string' && q.speechLang.trim() !== ''
+          ? q.speechLang.trim()
+          : isEnglishPrompt
+            ? 'en-US'
+            : 'zh-TW';
+
       questions.push({
-        id: q.id || `custom-json-${seed}-${idx}`,
-        prompt: q.prompt,
-        options: [q.options[0], q.options[1], q.options[2], q.options[3]],
+        id:
+          typeof q.id === 'string' && q.id.trim() !== ''
+            ? q.id.trim()
+            : `custom-json-${seed}-${idx}`,
+        prompt: cleanPrompt,
+        options: [
+          trimmedOpts[0],
+          trimmedOpts[1],
+          trimmedOpts[2],
+          trimmedOpts[3],
+        ],
         answerIndex,
-        explanation:
-          q.explanation || `正確答案是「${q.options[answerIndex]}」。`,
-        hint: q.hint,
-        speechText: q.speechText || q.prompt,
-        speechLang: q.speechLang || (isEnglishPrompt ? 'en-US' : 'zh-TW'),
+        explanation,
+        hint,
+        speechText,
+        speechLang,
       });
     });
 
@@ -206,5 +245,5 @@ export function downloadCsvTemplate(): void {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

@@ -214,9 +214,11 @@
           "visualSpec": {
             "templateId": "flow_cause",
             "params": {
-              "step1": "想到安全方法",
-              "step2": "說 I have an idea!",
-              "step3": "大家回答 Good idea!"
+              "nodes": [
+                "想到安全方法",
+                "說 I have an idea!",
+                "大家回答 Good idea!"
+              ]
             },
             "spatialLabels": [
               {
@@ -300,9 +302,11 @@
           "visualSpec": {
             "templateId": "flow_cause",
             "params": {
-              "step1": "This is for you.（這是給你的）",
-              "step2": "Thank you.（謝謝你）",
-              "step3": "You're welcome.（不客氣）"
+              "nodes": [
+                "This is for you.（這是給你的）",
+                "Thank you.（謝謝你）",
+                "You're welcome.（不客氣）"
+              ]
             },
             "spatialLabels": [
               {

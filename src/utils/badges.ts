@@ -127,8 +127,14 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
       for (const [stageId, stars] of Object.entries(p.stageStars ?? {})) {
         if (stars <= 0) continue;
         const m = /^\d+-s[12]-g[1-6]-([a-z-]+)-u\d+/.exec(stageId);
-        if (m) subjects.add(m[1]);
-        else subjects.add('classic');
+        if (m) {
+          subjects.add(m[1]);
+        } else {
+          const classic = /^(math|mandarin|english|science|social|life|arts|health-pe|integrative|computer|minnan|hakka)-/.exec(
+            stageId,
+          );
+          subjects.add(classic ? classic[1] : 'custom');
+        }
       }
       return subjects.size;
     },

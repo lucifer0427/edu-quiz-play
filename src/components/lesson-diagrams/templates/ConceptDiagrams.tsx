@@ -24,7 +24,15 @@ export function FlowCauseTemplate({
 }) {
   const nodesParam = listParam(params, 'nodes');
   const stepsParam = listParam(params, 'steps');
-  const nodes = nodesParam.length > 0 ? nodesParam : stepsParam;
+  const stepKeyNodes = ['step1', 'step2', 'step3', 'step4']
+    .map((key) => strParam(params, key, ''))
+    .filter(Boolean);
+  const nodes =
+    nodesParam.length > 0
+      ? nodesParam
+      : stepsParam.length > 0
+        ? stepsParam
+        : stepKeyNodes;
   const displayNodes =
     nodes.length > 0 ? nodes.slice(0, 4) : labels.slice(0, 4).map((l) => l.text);
   const count = Math.max(2, displayNodes.length);
@@ -621,20 +629,31 @@ export function CycleLoopTemplate({
         const nextIdx = (idx + 1) % count;
         const from = coords[idx];
         const to = coords[nextIdx];
-        const x1 = from.x + boxW / 2;
-        const y1 = from.y + boxH / 2;
-        const x2 = to.x + boxW / 2;
-        const y2 = to.y + boxH / 2;
-        const mx = (x1 + x2) / 2;
-        const my = (y1 + y2) / 2;
+        const cx1 = from.x + boxW / 2;
+        const cy1 = from.y + boxH / 2;
+        const cx2 = to.x + boxW / 2;
+        const cy2 = to.y + boxH / 2;
+        const dx = cx2 - cx1;
+        const dy = cy2 - cy1;
+        const dist = Math.hypot(dx, dy) || 1;
+        const hw = boxW / 2;
+        const hh = boxH / 2;
+        const tEdge = 1 / Math.max(Math.abs(dx) / hw, Math.abs(dy) / hh, 1e-6);
+        const pad = 5;
+        const ux = dx / dist;
+        const uy = dy / dist;
+        const sx = cx1 + dx * tEdge + ux * pad;
+        const sy = cy1 + dy * tEdge + uy * pad;
+        const ex = cx2 - dx * tEdge - ux * (pad + 2);
+        const ey = cy2 - dy * tEdge - uy * (pad + 2);
         const isHighlighted = activeIndex === idx;
         return (
           <line
             key={`edge-${idx}`}
-            x1={x1}
-            y1={y1}
-            x2={(x1 + mx) / 2 + (x2 - x1) * 0.12}
-            y2={(y1 + my) / 2 + (y2 - y1) * 0.12}
+            x1={sx}
+            y1={sy}
+            x2={ex}
+            y2={ey}
             stroke={isHighlighted ? '#0284c7' : '#64748b'}
             strokeWidth={isHighlighted ? '3.5' : '2.2'}
             markerEnd={`url(#${arrowMarkerId})`}
@@ -1225,7 +1244,15 @@ export function WordPartsTemplate({
   activeIndex: number | null;
   onSelectNode: NodeSelectHandler;
 }) {
-  const rawItems = listParam(params, 'items');
+  const rawItemsVal = params.items;
+  const rawItems = Array.isArray(rawItemsVal)
+    ? rawItemsVal.map((item) => String(item).trim()).filter(Boolean)
+    : typeof rawItemsVal === 'string' && rawItemsVal.trim() !== ''
+      ? rawItemsVal
+          .split(/[;\n；]+/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : listParam(params, 'items');
   const parsedItems = rawItems
     .map((entry) => {
       const [word, part, tip] = entry.split('|');

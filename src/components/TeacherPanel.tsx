@@ -117,29 +117,36 @@ export function TeacherPanel({
     e.target.value = '';
     if (!file) return;
 
-    const text = await file.text();
-    const isJson = file.name.toLowerCase().endsWith('.json');
-    const result = isJson ? parseJsonQuestions(text) : parseCsvQuestions(text);
+    try {
+      const text = await file.text();
+      const isJson = file.name.toLowerCase().endsWith('.json');
+      const result = isJson ? parseJsonQuestions(text) : parseCsvQuestions(text);
 
-    if (result.questions.length === 0) {
+      if (result.questions.length === 0) {
+        setFeedback({
+          type: 'error',
+          messages:
+            result.errors.length > 0
+              ? result.errors
+              : ['沒有讀到有效的題目，請檢查檔案格式。'],
+        });
+        return;
+      }
+
+      createStageFromQuestions(result.questions, file.name);
+      setFeedback({
+        type: 'success',
+        messages: [
+          `成功匯入 ${result.questions.length} 題並建立新關卡！`,
+          ...result.errors.slice(0, 3),
+        ],
+      });
+    } catch {
       setFeedback({
         type: 'error',
-        messages:
-          result.errors.length > 0
-            ? result.errors
-            : ['沒有讀到有效的題目，請檢查檔案格式。'],
+        messages: ['讀取或解析檔案失敗，請確認檔案為有效的 CSV 或 JSON 格式。'],
       });
-      return;
     }
-
-    createStageFromQuestions(result.questions, file.name);
-    setFeedback({
-      type: 'success',
-      messages: [
-        `成功匯入 ${result.questions.length} 題並建立新關卡！`,
-        ...result.errors.slice(0, 3),
-      ],
-    });
   };
 
   const handleImportSheet = async (e: React.FormEvent) => {
@@ -237,6 +244,9 @@ export function TeacherPanel({
     const hash = encodeCustomStageToHash(stage);
     const shareUrl = `${window.location.origin}${window.location.pathname}#${hash}`;
     try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard unavailable');
+      }
       await navigator.clipboard.writeText(shareUrl);
       setCopiedId(stage.id);
       window.setTimeout(() => setCopiedId(null), 2200);

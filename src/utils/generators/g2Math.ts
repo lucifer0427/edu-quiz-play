@@ -2037,7 +2037,10 @@ export function generateG2S1U4AddSubRelation(count = 6): Question[] {
     } else {
       // 驗算觀念
       const a = randomInt(25, 65);
-      const b = randomInt(12, 34);
+      let b = randomInt(12, Math.min(34, a - 5));
+      if (a === 2 * b) {
+        b = b > 13 ? b - 1 : b + 1;
+      }
       const sum = a + b;
       const askSubCheck = randomInt(0, 1) === 0;
       if (askSubCheck) {

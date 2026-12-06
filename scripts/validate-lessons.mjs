@@ -108,7 +108,10 @@ export function collectStageQuestionCounts() {
     if (Array.isArray(pack.stages)) {
       for (const stage of pack.stages) {
         if (typeof stage.id === 'string' && Array.isArray(stage.questions)) {
-          counts.set(stage.id, stage.questions.length);
+          counts.set(stage.id, {
+            count: stage.questions.length,
+            isDynamic: Boolean(stage.isDynamicMath || stage.generatorId),
+          });
         }
       }
     }
@@ -152,6 +155,12 @@ function checkSeductiveTokens(text, where, errors) {
     if (text.includes(token)) {
       errors.push(`${where} 含誘惑細節禁用詞「${token}」`);
     }
+  }
+}
+
+function checkRawMarkdown(text, where, errors) {
+  if (typeof text === 'string' && text.includes('**')) {
+    errors.push(`${where} 含未解析 Markdown 粗體標記（**）`);
   }
 }
 
@@ -303,20 +312,55 @@ export function validateLessonPack(
       checkSeductiveTokens(scene.narrationText, sceneWhere, errors);
       checkSeductiveTokens(scene.analogyAnchor, sceneWhere, errors);
       checkSeductiveTokens(scene.topicSignalTitle, sceneWhere, errors);
+      checkRawMarkdown(lesson.title, lessonWhere, errors);
+      checkRawMarkdown(scene.title, `${sceneWhere} title`, errors);
+      checkRawMarkdown(scene.narrationText, `${sceneWhere} narrationText`, errors);
+      checkRawMarkdown(scene.analogyAnchor, `${sceneWhere} analogyAnchor`, errors);
+      checkRawMarkdown(scene.topicSignalTitle, `${sceneWhere} topicSignalTitle`, errors);
       checkHollowBoilerplate(scene.title, `${sceneWhere} title`, errors);
       checkHollowBoilerplate(scene.narrationText, `${sceneWhere} narrationText`, errors);
       checkHollowBoilerplate(scene.analogyAnchor, `${sceneWhere} analogyAnchor`, errors);
       if (Array.isArray(scene.cognitiveChunks)) {
-        scene.cognitiveChunks.forEach((c, idx) =>
-          checkHollowBoilerplate(c, `${sceneWhere} cognitiveChunks[${idx}]`, errors),
-        );
+        scene.cognitiveChunks.forEach((c, idx) => {
+          checkRawMarkdown(c, `${sceneWhere} cognitiveChunks[${idx}]`, errors);
+          checkHollowBoilerplate(c, `${sceneWhere} cognitiveChunks[${idx}]`, errors);
+        });
       }
       if (scene.workedExampleData) {
-        (scene.workedExampleData.steps || []).forEach((st, idx) =>
-          checkHollowBoilerplate(st, `${sceneWhere} steps[${idx}]`, errors),
+        checkRawMarkdown(
+          scene.workedExampleData.problemStatement,
+          `${sceneWhere} workedExampleData.problemStatement`,
+          errors,
         );
+        checkRawMarkdown(
+          scene.workedExampleData.commonErrorContrast,
+          `${sceneWhere} workedExampleData.commonErrorContrast`,
+          errors,
+        );
+        (scene.workedExampleData.steps || []).forEach((st, idx) => {
+          checkRawMarkdown(st, `${sceneWhere} steps[${idx}]`, errors);
+          checkHollowBoilerplate(st, `${sceneWhere} steps[${idx}]`, errors);
+        });
       }
       if (scene.warmupCheck) {
+        checkRawMarkdown(
+          scene.warmupCheck.prompt,
+          `${sceneWhere} warmupCheck.prompt`,
+          errors,
+        );
+        checkRawMarkdown(
+          scene.warmupCheck.feedbackCorrect,
+          `${sceneWhere} warmupCheck.feedbackCorrect`,
+          errors,
+        );
+        checkRawMarkdown(
+          scene.warmupCheck.feedbackRetry,
+          `${sceneWhere} warmupCheck.feedbackRetry`,
+          errors,
+        );
+        (scene.warmupCheck.options || []).forEach((opt, idx) =>
+          checkRawMarkdown(opt, `${sceneWhere} warmupCheck.options[${idx}]`, errors),
+        );
         checkHollowBoilerplate(
           scene.warmupCheck.prompt,
           `${sceneWhere} warmupCheck.prompt`,
@@ -330,8 +374,11 @@ export function validateLessonPack(
         }
         const qCountMatch = /(\d+)\s*題關卡/.exec(scene.narrationText);
         if (qCountMatch && stageQuestionCounts.has(lesson.stageId)) {
-          const actualCount = stageQuestionCounts.get(lesson.stageId);
-          if (Number(qCountMatch[1]) !== actualCount) {
+          const info = stageQuestionCounts.get(lesson.stageId);
+          const actualCount = typeof info === 'number' ? info : info.count;
+          const isDynamic = typeof info === 'object' && info !== null && info.isDynamic;
+          const mentioned = Number(qCountMatch[1]);
+          if (mentioned !== actualCount && !(isDynamic && mentioned === 6)) {
             errors.push(
               `${sceneWhere} narrationText 題數描述（${qCountMatch[1]} 題）與題庫實際題數（${actualCount} 題）不符`,
             );
@@ -404,7 +451,28 @@ export function validateLessonPack(
           checkHollowBoilerplate(text, `${sceneWhere} ${fieldName}`, errors);
         };
 
+        if (scene.visualSpec.templateId === 'clock_face') {
+          if ('hours' in params || 'minutes' in params) {
+            errors.push(
+              `${sceneWhere} clock_face 不可使用舊版 params.hours / params.minutes，請正規化為 hour / minute`,
+            );
+          }
+        }
+
+        if (scene.visualSpec.templateId === 'rect_geometry') {
+          if ('width' in params || 'unitLabel' in params) {
+            errors.push(
+              `${sceneWhere} rect_geometry 不可使用舊版 params.width / params.unitLabel，請正規化為 base / unit`,
+            );
+          }
+        }
+
         if (scene.visualSpec.templateId === 'flow_cause') {
+          if (['step1', 'step2', 'step3', 'step4'].some((k) => k in params)) {
+            errors.push(
+              `${sceneWhere} flow_cause 不可使用舊版 params.step1..step4，請正規化為 params.nodes`,
+            );
+          }
           if (!Array.isArray(params.nodes) || params.nodes.length === 0) {
             if (Array.isArray(params.steps)) {
               errors.push(

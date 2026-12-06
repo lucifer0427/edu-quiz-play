@@ -17,6 +17,12 @@ function shuffle<T>(items: readonly T[]): T[] {
   return arr;
 }
 
+let seedSeq = 0;
+function nextSeed(): number {
+  seedSeq = (seedSeq + 1) % 1_000_000;
+  return Date.now() * 1000 + seedSeq;
+}
+
 function gcd(a: number, b: number): number {
   let x = Math.abs(a);
   let y = Math.abs(b);
@@ -128,7 +134,7 @@ function getAllFactors(n: number): number[] {
 }
 
 export function generateG5S1U2FactorsMultiples(count = 6): Question[] {
-  const seed = Date.now();
+  const seed = nextSeed();
   const results: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -212,7 +218,7 @@ export function generateG5S1U2FactorsMultiples(count = 6): Question[] {
 }
 
 export function generateG5S1U4GcdLcm(count = 6): Question[] {
-  const seed = Date.now();
+  const seed = nextSeed();
   const results: Question[] = [];
   const coprimePairs: Array<[number, number]> = [
     [2, 3],
@@ -286,7 +292,7 @@ export function generateG5S1U4GcdLcm(count = 6): Question[] {
 }
 
 export function generateG5S1U6FourOps(count = 6): Question[] {
-  const seed = Date.now();
+  const seed = nextSeed();
   const results: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -377,7 +383,7 @@ export function generateG5S1U6FourOps(count = 6): Question[] {
 }
 
 export function generateG5S1U7Fractions(count = 6): Question[] {
-  const seed = Date.now();
+  const seed = nextSeed();
   const results: Question[] = [];
   const baseFracs: Array<[number, number]> = [
     [1, 2],
@@ -476,17 +482,21 @@ export function generateG5S1U7Fractions(count = 6): Question[] {
       const wrongNaive = isAdd
         ? formatFraction(n1 + n2, d1 + d2)
         : formatFraction(Math.max(1, Math.abs(n1 - n2)), Math.max(2, Math.abs(d1 - d2)));
+      const fallbackCandidates = [
+        wrongNaive,
+        formatFraction(resN + 1, common),
+        formatFraction(Math.max(1, resN - 1), common),
+        formatFraction(resN + 2, common),
+        formatFraction(resN + 3, common),
+      ];
+      const distractors = [...new Set(fallbackCandidates.filter((c) => c !== ans))].slice(0, 3);
       results.push(
         makeQuestion(
           'dyn-g5s1-u7',
           seed,
           i,
           `計算異分母分數：${n1}/${d1} ${op} ${n2}/${d2} = ?（請用最簡分數表示）`,
-          buildStringOptions(ans, [
-            wrongNaive,
-            formatFraction(resN + 1, common),
-            formatFraction(Math.max(1, resN - 1), common),
-          ]),
+          buildStringOptions(ans, distractors),
           `通分成 ${common} 為分母：${v1}/${common} ${op} ${v2}/${common} = ${resN}/${common}${ans !== `${resN}/${common}` ? ` = ${ans}` : ''}。`,
           `先通分成共同分母 ${common} 再把分子${isAdd ? '相加' : '相減'}！`,
         ),
@@ -497,7 +507,7 @@ export function generateG5S1U7Fractions(count = 6): Question[] {
 }
 
 export function generateG5S1U8Area(count = 6): Question[] {
-  const seed = Date.now();
+  const seed = nextSeed();
   const results: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -588,7 +598,7 @@ export function generateG5S1U8Area(count = 6): Question[] {
 }
 
 export function generateG5S1U9UnitFraction(count = 6): Question[] {
-  const seed = Date.now();
+  const seed = nextSeed();
   const results: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -597,7 +607,7 @@ export function generateG5S1U9UnitFraction(count = 6): Question[] {
       const b = randomInt(4, 11);
       let a = randomInt(2, b - 1);
       while (gcd(a, b) !== 1) {
-        a = randomInt(1, b - 1);
+        a = randomInt(2, b - 1);
       }
       const ans = `${a}/${b}`;
       results.push(
@@ -695,11 +705,17 @@ export function generateG5S1U1LineChart(count = 6): Question[] {
       );
     } else if (type === 1) {
       const base = randomInt(20, 26);
-      const d1 = randomInt(2, 5);
-      const d2 = randomInt(1, 3);
+      const d1 = randomInt(2, 6);
+      let d2 = randomInt(1, 4);
+      while (d2 === d1) {
+        d2 = randomInt(1, 4);
+      }
+      const steeperRise = Math.max(d1, d2);
+      const flatterRise = Math.min(d1, d2);
+      const steeperSpan = d1 > d2 ? '上午 8 時到 10 時' : '上午 10 時到中午 12 時';
       const t2 = base + d1;
       const t3 = t2 + d2;
-      const built = buildNumericOptions(d1, [d2, d1 + d2, t2], ' 度');
+      const built = buildNumericOptions(steeperRise, [flatterRise, d1 + d2, t2], ' 度');
       results.push(
         makeQuestion(
           'dyn-g5s1-u1',
@@ -707,7 +723,7 @@ export function generateG5S1U1LineChart(count = 6): Question[] {
           i,
           `氣溫折線圖顯示：上午 8 時 ${base} 度、上午 10 時 ${t2} 度、中午 12 時 ${t3} 度。哪一段時間的線段「比較陡峭（上升幅度較大）」，上升了幾度？`,
           built,
-          `8 時到 10 時上升 ${t2} - ${base} = ${d1} 度；10 時到 12 時上升 ${t3} - ${t2} = ${d2} 度，較陡峭的上升了 ${d1} 度。`,
+          `8 時到 10 時上升 ${t2} - ${base} = ${d1} 度；10 時到 12 時上升 ${t3} - ${t2} = ${d2} 度，較陡峭的是${steeperSpan}，上升了 ${steeperRise} 度。`,
           '分別算出兩段時間的溫度差，較大的那一段折線更陡峭！',
         ),
       );

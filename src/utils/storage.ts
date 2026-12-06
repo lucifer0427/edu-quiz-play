@@ -1,17 +1,22 @@
 import type {
   Grade,
   LocalProfileMeta,
+  MonsterId,
   PlayerProgress,
+  Question,
   Stage,
-} from '../types/quiz';
+} from '../types/quiz.ts';
+import { getLocalDateKey } from './dailyStudy.ts';
 import {
+  createDefaultProgress,
   DEFAULT_PROGRESS,
   normalizeProgress,
   parseImportedProgressJson,
   type ImportProgressResult,
-} from './progressImport';
+} from './progressImport.ts';
 
 export {
+  createDefaultProgress,
   DEFAULT_PROGRESS,
   normalizeProgress,
   parseImportedProgressJson,
@@ -46,25 +51,27 @@ function loadRawProgressByKey(storageKey: string): PlayerProgress | null {
 }
 
 function readProfileIndex(): StoredProfileIndex {
+  const defaults = createDefaultProgress();
   if (typeof window === 'undefined') {
     return {
       activeProfileId: DEFAULT_PROFILE_ID,
       profiles: [
         {
           id: DEFAULT_PROFILE_ID,
-          nickname: DEFAULT_PROGRESS.nickname,
-          selectedAvatarId: DEFAULT_PROGRESS.selectedAvatarId,
+          nickname: defaults.nickname,
+          selectedAvatarId: defaults.selectedAvatarId,
           createdAt: new Date(0).toISOString(),
         },
       ],
     };
   }
 
-  const defaultProgress = loadRawProgressByKey(STORAGE_KEY) ?? DEFAULT_PROGRESS;
+  const defaultProgress = loadRawProgressByKey(STORAGE_KEY) ?? defaults;
   const fallbackDefaultMeta: LocalProfileMeta = {
     id: DEFAULT_PROFILE_ID,
     nickname: defaultProgress.nickname,
     selectedAvatarId: defaultProgress.selectedAvatarId,
+    defaultGrade: defaultProgress.defaultGrade,
     createdAt: new Date(0).toISOString(),
   };
 
@@ -104,6 +111,7 @@ function readProfileIndex(): StoredProfileIndex {
               : 'hero-knight',
           defaultGrade:
             typeof item.defaultGrade === 'number' &&
+            Number.isInteger(item.defaultGrade) &&
             item.defaultGrade >= 1 &&
             item.defaultGrade <= 6
               ? (item.defaultGrade as Grade)
@@ -138,12 +146,13 @@ function readProfileIndex(): StoredProfileIndex {
   }
 }
 
-function writeProfileIndex(index: StoredProfileIndex): void {
-  if (typeof window === 'undefined') return;
+function writeProfileIndex(index: StoredProfileIndex): boolean {
+  if (typeof window === 'undefined') return true;
   try {
     window.localStorage.setItem(PROFILES_META_KEY, JSON.stringify(index));
+    return true;
   } catch {
-    // Ignore quota errors on restricted browsers
+    return false;
   }
 }
 
@@ -156,26 +165,44 @@ export function getActiveProfileId(): string {
 }
 
 export function loadProgress(profileId?: string): PlayerProgress {
-  if (typeof window === 'undefined') return DEFAULT_PROGRESS;
+  if (typeof window === 'undefined') return createDefaultProgress();
   const targetId = profileId ?? getActiveProfileId();
   return (
-    loadRawProgressByKey(getProfileStorageKey(targetId)) ?? DEFAULT_PROGRESS
+    loadRawProgressByKey(getProfileStorageKey(targetId)) ??
+    createDefaultProgress()
   );
 }
 
 export function saveProgress(
   progress: PlayerProgress,
   profileId?: string,
-): void {
-  if (typeof window === 'undefined') return;
+): boolean {
+  if (typeof window === 'undefined') return true;
   const targetId = profileId ?? getActiveProfileId();
+  const storageKey = getProfileStorageKey(targetId);
   try {
-    window.localStorage.setItem(
-      getProfileStorageKey(targetId),
-      JSON.stringify(progress),
-    );
+    window.localStorage.setItem(storageKey, JSON.stringify(progress));
+    return true;
   } catch {
-    // Ignore quota errors on restricted browsers
+    // Fallback: prune resolved wrongQuestionSnapshots and old mockExamHistory to fit quota
+    try {
+      const wrongSet = new Set(progress.wrongQuestionIds);
+      const compactSnapshots: Record<string, Question> = {};
+      for (const [id, snap] of Object.entries(
+        progress.wrongQuestionSnapshots ?? {},
+      )) {
+        if (wrongSet.has(id)) compactSnapshots[id] = snap;
+      }
+      const compact: PlayerProgress = {
+        ...progress,
+        wrongQuestionSnapshots: compactSnapshots,
+        mockExamHistory: progress.mockExamHistory?.slice(0, 10),
+      };
+      window.localStorage.setItem(storageKey, JSON.stringify(compact));
+      return true;
+    } catch {
+      return false;
+    }
   }
 }
 
@@ -191,7 +218,7 @@ export function syncActiveProfileMeta(
           ...profile,
           nickname: progress.nickname,
           selectedAvatarId: progress.selectedAvatarId,
-          defaultGrade: progress.defaultGrade ?? profile.defaultGrade,
+          defaultGrade: progress.defaultGrade,
         }
       : profile,
   );
@@ -217,16 +244,15 @@ export function switchProfile(profileId: string): {
   const loaded = loadProgress(nextId);
   const meta = index.profiles.find((p) => p.id === nextId);
   const effectiveGrade = loaded.defaultGrade ?? meta?.defaultGrade;
-  const adjusted: PlayerProgress =
-    effectiveGrade !== undefined
-      ? {
-          ...loaded,
-          defaultGrade: effectiveGrade,
-          selectedGrade: effectiveGrade,
-          autoReadQuestion:
-            loaded.autoReadQuestion ?? (effectiveGrade <= 2 ? true : false),
-        }
-      : loaded;
+  const adjusted: PlayerProgress = {
+    ...loaded,
+    defaultGrade: effectiveGrade,
+    selectedGrade: loaded.selectedGrade ?? effectiveGrade ?? 5,
+    autoReadQuestion:
+      loaded.autoReadQuestion !== undefined
+        ? loaded.autoReadQuestion
+        : effectiveGrade !== undefined && effectiveGrade <= 2,
+  };
   return {
     activeProfileId: nextId,
     progress: adjusted,
@@ -247,9 +273,9 @@ export function createProfile(
   const id = `p-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
   const grade = defaultGrade ?? 5;
   const newProgress: PlayerProgress = {
-    ...DEFAULT_PROGRESS,
+    ...createDefaultProgress(),
     nickname: cleanName,
-    defaultGrade: defaultGrade,
+    defaultGrade,
     selectedGrade: grade,
     autoReadQuestion: grade <= 2,
   };
@@ -378,14 +404,23 @@ export function exportProgressJson(progress: PlayerProgress): void {
   });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
-  const dateStr = new Date().toISOString().slice(0, 10);
+  const dateStr = getLocalDateKey();
   link.href = url;
   link.download = `edu-quiz-record-${dateStr}.json`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+const VALID_SHARED_MONSTERS = new Set<MonsterId>([
+  'slime',
+  'mathCube',
+  'bookSpirit',
+  'parrotKing',
+  'treeGuardian',
+  'flameDragon',
+]);
 
 function bytesToBase64Url(bytes: Uint8Array): string {
   let binary = '';
@@ -436,16 +471,15 @@ export function decodeCustomStageFromHash(hash: string): Stage | null {
       return null;
     }
 
-    const validQuestions = parsed.questions
+    const validQuestions: Question[] = parsed.questions
       .filter((q): q is Stage['questions'][number] => {
-        if (!q || typeof q !== 'object') return false;
+        if (!q || typeof q !== 'object' || Array.isArray(q)) return false;
         if (typeof q.prompt !== 'string' || q.prompt.trim() === '') return false;
         if (!Array.isArray(q.options) || q.options.length !== 4) return false;
-        if (
-          q.options.some(
-            (opt) => typeof opt !== 'string' || opt.trim() === '',
-          )
-        ) {
+        const trimmed = q.options.map((opt) =>
+          typeof opt === 'string' ? opt.trim() : '',
+        );
+        if (trimmed.some((opt) => opt === '') || new Set(trimmed).size !== 4) {
           return false;
         }
         if (
@@ -458,37 +492,57 @@ export function decodeCustomStageFromHash(hash: string): Stage | null {
         }
         return true;
       })
-      .map((q, qIdx) => ({
-        ...q,
-        id:
-          typeof q.id === 'string' && q.id.trim() !== ''
-            ? q.id
-            : `shared-q-${qIdx + 1}`,
-        prompt: q.prompt.trim(),
-        options: [
+      .map((q, qIdx) => {
+        const opts: [string, string, string, string] = [
           q.options[0].trim(),
           q.options[1].trim(),
           q.options[2].trim(),
           q.options[3].trim(),
-        ] as [string, string, string, string],
-        explanation:
-          typeof q.explanation === 'string' && q.explanation.trim() !== ''
-            ? q.explanation.trim()
-            : `正確答案是「${q.options[q.answerIndex].trim()}」。`,
-        speechText:
-          typeof q.speechText === 'string' && q.speechText.trim() !== ''
-            ? q.speechText.trim()
-            : q.prompt.trim(),
-        speechLang: q.speechLang === 'en-US' ? 'en-US' : 'zh-TW',
-      }));
+        ];
+        const safeQ: Question = {
+          id:
+            typeof q.id === 'string' && q.id.trim() !== ''
+              ? `shared-q-${q.id.trim().replace(/[^a-zA-Z0-9_-]/g, '') || qIdx + 1}`
+              : `shared-q-${qIdx + 1}`,
+          prompt: q.prompt.trim(),
+          options: opts,
+          answerIndex: q.answerIndex,
+          explanation:
+            typeof q.explanation === 'string' && q.explanation.trim() !== ''
+              ? q.explanation.trim()
+              : `正確答案是「${opts[q.answerIndex]}」。`,
+          speechText:
+            typeof q.speechText === 'string' && q.speechText.trim() !== ''
+              ? q.speechText.trim()
+              : q.prompt.trim(),
+          speechLang: q.speechLang === 'en-US' ? 'en-US' : 'zh-TW',
+        };
+        if (typeof q.hint === 'string' && q.hint.trim() !== '') {
+          safeQ.hint = q.hint.trim();
+        }
+        return safeQ;
+      });
 
     if (validQuestions.length === 0) return null;
 
+    const rawId =
+      typeof parsed.id === 'string' && parsed.id.trim() !== ''
+        ? parsed.id.trim().replace(/[^a-zA-Z0-9_-]/g, '')
+        : `${Date.now()}`;
+    const safeId = rawId.startsWith('shared-') ? rawId : `shared-${rawId}`;
+
+    const monsterId: MonsterId =
+      typeof parsed.monsterId === 'string' &&
+      VALID_SHARED_MONSTERS.has(parsed.monsterId as MonsterId)
+        ? (parsed.monsterId as MonsterId)
+        : 'slime';
+    const monsterName =
+      typeof parsed.monsterName === 'string' && parsed.monsterName.trim() !== ''
+        ? parsed.monsterName.trim().slice(0, 30)
+        : '自訂題庫史萊姆';
+
     return {
-      id:
-        typeof parsed.id === 'string' && parsed.id.trim() !== ''
-          ? parsed.id
-          : `shared-${Date.now()}`,
+      id: safeId,
       subjectId: 'custom',
       title: parsed.title.trim().slice(0, 60),
       description:
@@ -499,8 +553,8 @@ export function decodeCustomStageFromHash(hash: string): Stage | null {
         parsed.difficulty === 'medium' || parsed.difficulty === 'hard'
           ? parsed.difficulty
           : 'easy',
-      monsterId: parsed.monsterId || 'slime',
-      monsterName: parsed.monsterName || '自訂題庫史萊姆',
+      monsterId,
+      monsterName,
       monsterHp: validQuestions.length * 25,
       questions: validQuestions,
     };

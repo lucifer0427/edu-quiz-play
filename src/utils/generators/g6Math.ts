@@ -372,15 +372,23 @@ export function generateG6S1U2FractionDiv(count = 6): Question[] {
       const d1 = pickRandom([3, 4, 5, 6, 8]);
       const n1 = randomInt(1, d1 - 1);
       const d2 = pickRandom([2, 3, 4, 5]);
-      const n2 = randomInt(1, d2 - 1);
+      let n2 = randomInt(1, d2 - 1);
+      if (n1 * d2 === d1 * n2) {
+        n2 = n2 > 1 ? n2 - 1 : n2 + 1;
+      }
       const resN = n1 * d2;
       const resD = d1 * n2;
       const ans = formatFraction(resN, resD);
-      const wrongMul = formatFraction(n1 * n2, d1 * d2);
-      const wrongFlip = formatFraction(d1 * n2, n1 * d2);
-      const wrongAdd = formatFraction(resN + 1, resD + 1);
-      const distractors = [wrongMul, wrongFlip, wrongAdd].filter((x) => x !== ans);
-      const built = buildStringOptions(ans, distractors);
+      const candidates = [
+        formatFraction(n1 * n2, d1 * d2),
+        formatFraction(d1 * n2, n1 * d2),
+        formatFraction(resN + 1, resD + 1),
+        formatFraction(resN + 1, resD),
+        formatFraction(resN, resD + 1),
+        formatFraction(resN + 2, resD + 3),
+      ].filter((x) => x !== ans);
+      const uniqueDistractors = Array.from(new Set(candidates)).slice(0, 3);
+      const built = buildStringOptions(ans, uniqueDistractors);
       questions.push(
         makeQuestion(
           'g6s1-u2',
@@ -657,7 +665,11 @@ export function generateG6S1U4DecimalDiv(count = 6): Question[] {
       const wrongDivs = isSmallerThanOne
         ? ['1', '1.2', '2.5']
         : ['0.4', '0.8', '1'];
-      const built = buildStringOptions(correctDiv, wrongDivs);
+      const correctExpr = `${dividend} ÷ ${correctDiv}`;
+      const built = buildStringOptions(
+        correctExpr,
+        wrongDivs.map((d) => `${dividend} ÷ ${d}`),
+      );
       questions.push(
         makeQuestion(
           'g6s1-u4',
@@ -685,7 +697,7 @@ export function generateG6S1U4DecimalDiv(count = 6): Question[] {
       const built = buildStringOptions(q, [
         String(Number(q) * 10),
         formatTenths(Number(q)),
-        String(Number(q) / 10),
+        String(Number(q) / 100),
       ]);
       questions.push(
         makeQuestion(
@@ -962,7 +974,7 @@ export function generateG6S1U7CircleArea(count = 6): Question[] {
       const built = buildScaled100Options(
         ansScaled,
         [d * d * 314, d * 314, 2 * r * 314],
-        ' 平方公分',
+        ' 平方公尺',
       );
       questions.push(
         makeQuestion(

@@ -66,24 +66,30 @@ function maskAnswerInText(text: string, correctOption: string): string {
   const trimmedOpt = correctOption.trim();
   if (!trimmedOpt) return text;
 
+  const replaceNumericTarget = (source: string, token: string): string => {
+    const escaped = escapeRegExp(token);
+    const matches = [
+      ...source.matchAll(
+        new RegExp(`(?<![\\d.])${escaped}(?![\\d.])`, 'g'),
+      ),
+    ];
+    if (matches.length === 0) return source;
+    const target = matches[matches.length - 1];
+    const idx = target.index ?? 0;
+    return `${source.slice(0, idx)}（？）${source.slice(idx + token.length)}`;
+  };
+
   let masked = text;
   const fullEscaped = escapeRegExp(trimmedOpt);
-  if (/^\d+(\.\d+)?$/.test(trimmedOpt)) {
-    masked = masked.replace(
-      new RegExp(`(?<!\\d)${fullEscaped}(?!\\d)`, 'g'),
-      '（？）',
-    );
+  if (/^\d+(?:\.\d+)?$/.test(trimmedOpt)) {
+    masked = replaceNumericTarget(masked, trimmedOpt);
   } else {
     masked = masked.replace(new RegExp(fullEscaped, 'g'), '（？）');
   }
 
   const numericMatch = /^(\d+(?:\.\d+)?)\s*[^\d\s]+$/.exec(trimmedOpt);
-  if (numericMatch) {
-    const numEscaped = escapeRegExp(numericMatch[1]);
-    masked = masked.replace(
-      new RegExp(`(?<!\\d)${numEscaped}(?!\\d)`, 'g'),
-      '（？）',
-    );
+  if (masked === text && numericMatch) {
+    masked = replaceNumericTarget(masked, numericMatch[1]);
   }
 
   return masked;

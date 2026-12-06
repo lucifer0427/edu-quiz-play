@@ -89,4 +89,16 @@ if (imported.ok) {
   assert.equal(typeof imported.progress.streakGraceUsedWeek, 'string');
 }
 
+// Negative daysSinceLast (clock skew) preserves streak; streakDays === 0 never grants graceAvailable
+const clockSkewStats = getTodayStudyStats(
+  {
+    ...DEFAULT_PROGRESS,
+    studyStreakDays: 3,
+    lastStudyDate: '2026-11-25',
+  },
+  day1,
+);
+assert.equal(clockSkewStats.streakDays, 3);
+assert.equal(getTodayStudyStats(DEFAULT_PROGRESS, day1).graceAvailable, false);
+
 console.log('每日學習任務與連續打卡測試通過（日期切換 / 連續天數 / 單日保護與斷簽重置 / JSON 還原）');

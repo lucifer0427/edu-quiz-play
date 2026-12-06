@@ -604,8 +604,10 @@ export function generateG3S1U3Millimeters(count = 6): Question[] {
       // 數線加減或斷尺測量
       if (randomInt(0, 1) === 0) {
         const start = randomInt(25, 85);
-        const step = randomInt(14, 38);
         const moveRight = randomInt(0, 1) === 0;
+        const step = moveRight
+          ? randomInt(14, 38)
+          : randomInt(14, Math.min(38, start - 1));
         const ans = moveRight ? start + step : start - step;
         const wrongOpp = moveRight ? Math.max(1, start - step) : start + step;
         const built = buildNumericOptions(ans, [wrongOpp, ans + 1, ans + 10]);
@@ -1557,11 +1559,17 @@ export function generateG3S2U3FractionAddSub(count = 6): Question[] {
       const rem = den - eaten;
       const ans = `${rem}/${den} 盒`;
       const altNum = eaten !== rem ? eaten : Math.max(1, rem - 1);
-      const thirdNum = rem + 1 !== altNum && rem + 1 !== eaten ? rem + 1 : Math.max(1, rem - 1);
-      const finalThirdNum = thirdNum !== altNum && thirdNum !== rem ? thirdNum : rem + 2;
+      const thirdCandidates = [rem + 1, rem - 1, rem + 2, Math.max(1, rem - 2), 1].filter(
+        (n) => n >= 1 && n < den && n !== rem && n !== altNum,
+      );
+      const finalThirdNum = thirdCandidates[0] ?? rem + 2;
+      const doubleCandidates = [eaten, eaten + 1, Math.max(1, eaten - 1), eaten + 2].filter(
+        (n) => n !== 2 * rem && n !== 2 * altNum && n !== 2 * finalThirdNum && n < den * 2,
+      );
+      const doubleNum = doubleCandidates[0] ?? (eaten === 2 * rem ? eaten + 1 : eaten);
       const built = buildStringOptions(ans, [
         `${altNum}/${den} 盒`,
-        `${eaten}/${den * 2} 盒`,
+        `${doubleNum}/${den * 2} 盒`,
         `${finalThirdNum}/${den} 盒`,
       ]);
       questions.push(

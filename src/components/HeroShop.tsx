@@ -13,7 +13,7 @@ import {
   Unlock,
   Users,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { HERO_AVATARS } from '../data/avatars';
 import type { FamilyRewardItem, Grade, PlayerProgress } from '../types/quiz';
 import { DEFAULT_FAMILY_REWARDS, evaluateBadges } from '../utils/badges';
@@ -69,6 +69,24 @@ export function HeroShop({
   const [syncCodeInput, setSyncCodeInput] = useState('');
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
   const [reportCopied, setReportCopied] = useState(false);
+  const noticeTimersRef = useRef<number[]>([]);
+
+  const scheduleNoticeClear = (fn: () => void, ms: number) => {
+    const id = window.setTimeout(() => {
+      noticeTimersRef.current = noticeTimersRef.current.filter((t) => t !== id);
+      fn();
+    }, ms);
+    noticeTimersRef.current.push(id);
+  };
+
+  useEffect(() => {
+    return () => {
+      for (const id of noticeTimersRef.current) {
+        window.clearTimeout(id);
+      }
+      noticeTimersRef.current = [];
+    };
+  }, []);
 
   const badges = useMemo(() => evaluateBadges(progress), [progress]);
   const unlockedBadgeCount = badges.filter((b) => b.unlocked).length;
@@ -91,7 +109,7 @@ export function HeroShop({
     playTap();
     onUpdateNickname(trimmed.slice(0, 12));
     setSavedNotice(true);
-    window.setTimeout(() => setSavedNotice(false), 1800);
+    scheduleNoticeClear(() => setSavedNotice(false), 1800);
   };
 
   return (
@@ -462,7 +480,7 @@ export function HeroShop({
                     playTap();
                     onUpdateParentPin(cleaned === '' ? undefined : cleaned);
                     setPinSaved(true);
-                    window.setTimeout(() => setPinSaved(false), 1800);
+                    scheduleNoticeClear(() => setPinSaved(false), 1800);
                   }}
                   className="flex flex-wrap items-center gap-2 rounded-2xl bg-slate-50 p-3 text-xs"
                 >
@@ -512,10 +530,14 @@ export function HeroShop({
                   );
                   const report = `【知識大冒險 · 雙寶學習週報】\n${lines.join('\n')}`;
                   if (navigator.clipboard?.writeText) {
-                    navigator.clipboard.writeText(report).catch(() => {});
+                    navigator.clipboard
+                      .writeText(report)
+                      .then(() => {
+                        setReportCopied(true);
+                        scheduleNoticeClear(() => setReportCopied(false), 2000);
+                      })
+                      .catch(() => {});
                   }
-                  setReportCopied(true);
-                  window.setTimeout(() => setReportCopied(false), 2000);
                 };
 
                 return (
@@ -623,9 +645,17 @@ export function HeroShop({
                         const code = encodeProgressSyncCode(progress);
                         setSyncCodeInput(code);
                         if (navigator.clipboard?.writeText) {
-                          navigator.clipboard.writeText(code).catch(() => {});
+                          navigator.clipboard
+                            .writeText(code)
+                            .then(() => {
+                              setSyncNotice('已產生並複製同步碼！可貼到另一台裝置匯入。');
+                            })
+                            .catch(() => {
+                              setSyncNotice('已產生同步碼，請手動全選複製下方文字。');
+                            });
+                        } else {
+                          setSyncNotice('已產生同步碼，請手動全選複製下方文字。');
                         }
-                        setSyncNotice('已產生並複製同步碼！可貼到另一台裝置匯入。');
                       }}
                       className="inline-flex items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 font-black text-white hover:bg-indigo-500"
                     >

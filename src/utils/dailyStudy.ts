@@ -11,9 +11,11 @@ export function getLocalDateKey(date: Date = new Date()): string {
 
 function getPreviousDateKey(dateKey: string): string {
   const [y, m, d] = dateKey.split('-').map(Number);
-  const dt = new Date(y, (m ?? 1) - 1, d ?? 1);
-  dt.setDate(dt.getDate() - 1);
-  return getLocalDateKey(dt);
+  const dt = new Date(Date.UTC(y, (m ?? 1) - 1, (d ?? 1) - 1));
+  const year = dt.getUTCFullYear();
+  const month = String(dt.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(dt.getUTCDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
 
 export function getIsoWeekKey(dateKey: string): string {
@@ -81,7 +83,10 @@ export function getTodayStudyStats(
     progress.streakGraceUsedWeek !== currentWeekKey;
 
   const streakDays =
-    lastDate === todayKey || lastDate === yesterdayKey || canUseGrace
+    lastDate === todayKey ||
+    lastDate === yesterdayKey ||
+    daysSinceLast < 0 ||
+    canUseGrace
       ? rawStreak
       : 0;
 
@@ -96,7 +101,7 @@ export function getTodayStudyStats(
     streakDays,
     studiedToday: lastDate === todayKey,
     graceAvailable:
-      rawStreak > 0 && progress.streakGraceUsedWeek !== currentWeekKey,
+      streakDays > 0 && progress.streakGraceUsedWeek !== currentWeekKey,
   };
 }
 
@@ -158,7 +163,7 @@ export function recordDailyStudyActivity(
     ? getDaysBetweenDateKeys(progress.lastStudyDate, todayKey)
     : Number.POSITIVE_INFINITY;
 
-  if (progress.lastStudyDate === todayKey) {
+  if (progress.lastStudyDate === todayKey || daysSinceLast < 0) {
     nextStreak = Math.max(1, nextStreak);
   } else if (progress.lastStudyDate === yesterdayKey) {
     nextStreak = Math.max(1, nextStreak) + 1;
@@ -175,7 +180,10 @@ export function recordDailyStudyActivity(
 
   return {
     dailyActivity: nextActivity,
-    lastStudyDate: todayKey,
+    lastStudyDate:
+      progress.lastStudyDate && daysSinceLast < 0
+        ? progress.lastStudyDate
+        : todayKey,
     studyStreakDays: nextStreak,
     streakGraceUsedWeek: nextGraceWeek,
   };

@@ -530,8 +530,8 @@
           "visualSpec": {
             "templateId": "clock_face",
             "params": {
-              "hours": 1,
-              "minutes": 25
+              "hour": 1,
+              "minute": 25
             },
             "spatialLabels": [
               {
@@ -918,9 +918,9 @@
           "visualSpec": {
             "templateId": "rect_geometry",
             "params": {
-              "width": 6,
               "height": 4,
-              "showSymmetryAxes": true
+              "showSymmetryAxes": true,
+              "base": 6
             },
             "spatialLabels": [
               {

@@ -46,11 +46,24 @@ export function getDaysUntilExam(
   examDate: string,
   now: Date = new Date(),
 ): number {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(examDate.trim());
+  if (!m) return -1;
+  const y = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const targetUtc = new Date(Date.UTC(y, month - 1, day));
+  if (
+    targetUtc.getUTCFullYear() !== y ||
+    targetUtc.getUTCMonth() !== month - 1 ||
+    targetUtc.getUTCDate() !== day
+  ) {
+    return -1;
+  }
+
   const todayKey = getLocalDateKey(now);
-  const targetMs = new Date(`${examDate}T00:00:00`).getTime();
-  const todayMs = new Date(`${todayKey}T00:00:00`).getTime();
-  if (Number.isNaN(targetMs) || Number.isNaN(todayMs)) return 0;
-  return Math.round((targetMs - todayMs) / 86_400_000);
+  const [ty, tm, td] = todayKey.split('-').map(Number);
+  const todayMs = Date.UTC(ty, (tm ?? 1) - 1, td ?? 1);
+  return Math.round((targetUtc.getTime() - todayMs) / 86_400_000);
 }
 
 export function selectPresetStages(
@@ -63,6 +76,7 @@ export function selectPresetStages(
     const matched = stages.filter((s) => idSet.has(s.id));
     if (matched.length > 0) return matched;
   }
+  if (stages.length <= 1) return stages;
   const half = Math.ceil(stages.length / 2);
   if (preset === 'midterm') return stages.slice(0, half);
   if (preset === 'final') return stages.slice(half);
@@ -129,12 +143,23 @@ export function buildExamSprintSummary(
         if (wrongSet.has(q.id)) stageWrong += 1;
       }
       for (const snap of snapshots) {
-        if (
-          wrongSet.has(snap.id) &&
+        if (!wrongSet.has(snap.id) || stage.questions.some((q) => q.id === snap.id)) {
+          continue;
+        }
+        const matchedById = snap.sourceStageId
+          ? snap.sourceStageId === stage.id
+          : false;
+        const matchedLegacy =
+          !snap.sourceStageId &&
           snap.subjectId === stage.subjectId &&
           snap.stageTitle === stage.title &&
-          !stage.questions.some((q) => q.id === snap.id)
-        ) {
+          (snap.sourceGrade === undefined ||
+            stage.curriculum?.grade === undefined ||
+            snap.sourceGrade === stage.curriculum.grade) &&
+          (snap.sourceSemester === undefined ||
+            stage.curriculum?.semester === undefined ||
+            snap.sourceSemester === stage.curriculum.semester);
+        if (matchedById || matchedLegacy) {
           stageWrong += 1;
         }
       }

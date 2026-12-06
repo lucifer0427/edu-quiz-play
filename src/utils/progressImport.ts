@@ -1,9 +1,14 @@
 import type {
   Grade,
+  HanziPracticeRecord,
   MapViewMode,
+  MonsterId,
   PlayerProgress,
+  Question,
   Semester,
+  Stage,
   SubjectId,
+  VisualDiagramType,
 } from '../types/quiz.ts';
 import { migrateWrongIdsToFsrs } from './fsrs.ts';
 
@@ -23,47 +28,71 @@ const VALID_SUBJECT_IDS = new Set<string>([
   'custom',
 ]);
 
-export const DEFAULT_PROGRESS: PlayerProgress = {
-  schemaVersion: 3,
-  nickname: '小勇者',
-  selectedAvatarId: 'hero-knight',
-  unlockedAvatarIds: ['hero-knight'],
-  xp: 0,
-  coins: 50,
-  stageStars: {},
-  wrongQuestionIds: [],
-  wrongQuestionSnapshots: {},
-  totalCorrect: 0,
-  totalAnswered: 0,
-  soundEnabled: true,
-  focusMode: false,
-  speechRateMode: 'normal',
-  fsrsCards: {},
-  completedLessonIds: [],
-  customStages: [],
-  selectedView: 'curriculum',
-  selectedGrade: 5,
-  selectedSemester: 1,
-  selectedSubject: 'math',
-};
+const VALID_MONSTER_IDS = new Set<MonsterId>([
+  'slime',
+  'mathCube',
+  'bookSpirit',
+  'parrotKing',
+  'treeGuardian',
+  'flameDragon',
+]);
+
+const VALID_VISUAL_DIAGRAM_TYPES = new Set<VisualDiagramType>([
+  'fraction_bar',
+  'rect_geometry',
+  'clock_face',
+  'number_line',
+]);
+
+export function isSafeObjectKey(key: string): boolean {
+  return (
+    typeof key === 'string' &&
+    key.trim() !== '' &&
+    key !== '__proto__' &&
+    key !== 'constructor' &&
+    key !== 'prototype'
+  );
+}
+
+export function createDefaultProgress(): PlayerProgress {
+  return {
+    schemaVersion: 3,
+    nickname: '小勇者',
+    selectedAvatarId: 'hero-knight',
+    unlockedAvatarIds: ['hero-knight'],
+    xp: 0,
+    coins: 50,
+    stageStars: {},
+    wrongQuestionIds: [],
+    wrongQuestionSnapshots: {},
+    totalCorrect: 0,
+    totalAnswered: 0,
+    soundEnabled: true,
+    focusMode: false,
+    speechRateMode: 'normal',
+    fsrsCards: {},
+    completedLessonIds: [],
+    customStages: [],
+    selectedView: 'curriculum',
+    selectedGrade: 5,
+    selectedSemester: 1,
+    selectedSubject: 'math',
+  };
+}
+
+export const DEFAULT_PROGRESS: PlayerProgress = createDefaultProgress();
 
 function normalizeView(value: unknown): MapViewMode {
-  return value === 'curriculum' || value === 'classic'
-    ? value
-    : (DEFAULT_PROGRESS.selectedView ?? 'curriculum');
+  return value === 'curriculum' || value === 'classic' ? value : 'curriculum';
 }
 
 function normalizeGrade(value: unknown): Grade {
   const n = Number(value);
-  return n >= 1 && n <= 6 && Number.isInteger(n)
-    ? (n as Grade)
-    : (DEFAULT_PROGRESS.selectedGrade ?? 5);
+  return Number.isInteger(n) && n >= 1 && n <= 6 ? (n as Grade) : 5;
 }
 
 function normalizeSemester(value: unknown): Semester {
-  return value === 1 || value === 2
-    ? value
-    : (DEFAULT_PROGRESS.selectedSemester ?? 1);
+  return value === 1 || value === 2 ? value : 1;
 }
 
 function normalizeSubject(value: unknown): SubjectId | 'all' {
@@ -71,7 +100,7 @@ function normalizeSubject(value: unknown): SubjectId | 'all' {
   if (typeof value === 'string' && VALID_SUBJECT_IDS.has(value)) {
     return value as SubjectId;
   }
-  return DEFAULT_PROGRESS.selectedSubject ?? 'all';
+  return 'math';
 }
 
 function nonNegativeInt(value: unknown, fallback: number): number {
@@ -80,14 +109,180 @@ function nonNegativeInt(value: unknown, fallback: number): number {
     : fallback;
 }
 
+function validateVisualDiagram(raw: unknown): Question['visualDiagram'] {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+  const obj = raw as { type?: unknown; params?: unknown };
+  if (
+    typeof obj.type !== 'string' ||
+    !VALID_VISUAL_DIAGRAM_TYPES.has(obj.type as VisualDiagramType) ||
+    !obj.params ||
+    typeof obj.params !== 'object' ||
+    Array.isArray(obj.params)
+  ) {
+    return undefined;
+  }
+  const safeParams: Record<string, number | string> = {};
+  for (const [k, v] of Object.entries(obj.params)) {
+    if (!isSafeObjectKey(k)) continue;
+    if (typeof v === 'string' || (typeof v === 'number' && Number.isFinite(v))) {
+      safeParams[k] = v;
+    }
+  }
+  return {
+    type: obj.type as VisualDiagramType,
+    params: safeParams,
+  };
+}
+
+export function validateImportedQuestion(
+  raw: unknown,
+  fallbackId?: string,
+): Question | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const q = raw as Partial<Question>;
+  const id =
+    typeof q.id === 'string' && q.id.trim() !== '' ? q.id.trim() : fallbackId;
+  if (!id || !isSafeObjectKey(id)) return null;
+  if (typeof q.prompt !== 'string' || q.prompt.trim() === '') return null;
+  if (!Array.isArray(q.options) || q.options.length !== 4) return null;
+  const trimmedOpts = q.options.map((opt) =>
+    typeof opt === 'string' ? opt.trim() : '',
+  );
+  if (trimmedOpts.some((opt) => opt === '')) return null;
+  if (
+    typeof q.answerIndex !== 'number' ||
+    !Number.isInteger(q.answerIndex) ||
+    q.answerIndex < 0 ||
+    q.answerIndex > 3
+  ) {
+    return null;
+  }
+
+  const out: Question = {
+    id,
+    prompt: q.prompt.trim(),
+    options: [
+      trimmedOpts[0],
+      trimmedOpts[1],
+      trimmedOpts[2],
+      trimmedOpts[3],
+    ],
+    answerIndex: q.answerIndex,
+    explanation:
+      typeof q.explanation === 'string' && q.explanation.trim() !== ''
+        ? q.explanation.trim()
+        : `正確答案是「${trimmedOpts[q.answerIndex]}」。`,
+  };
+
+  if (typeof q.hint === 'string' && q.hint.trim() !== '') {
+    out.hint = q.hint.trim();
+  }
+  if (typeof q.speechText === 'string' && q.speechText.trim() !== '') {
+    out.speechText = q.speechText.trim();
+  }
+  if (typeof q.speechLang === 'string' && q.speechLang.trim() !== '') {
+    out.speechLang = q.speechLang.trim();
+  }
+  if (
+    typeof q.imageUrl === 'string' &&
+    /^(\.?\/|https:\/\/)/.test(q.imageUrl.trim())
+  ) {
+    out.imageUrl = q.imageUrl.trim();
+  }
+  const visualDiagram = validateVisualDiagram(q.visualDiagram);
+  if (visualDiagram) out.visualDiagram = visualDiagram;
+  if (Array.isArray(q.tags)) {
+    const validTags = q.tags.filter(
+      (t): t is string => typeof t === 'string' && t.trim() !== '',
+    );
+    if (validTags.length > 0) out.tags = validTags;
+  }
+  if (typeof q.subjectId === 'string' && VALID_SUBJECT_IDS.has(q.subjectId)) {
+    out.subjectId = q.subjectId as SubjectId;
+  }
+  if (typeof q.stageTitle === 'string' && q.stageTitle.trim() !== '') {
+    out.stageTitle = q.stageTitle.trim();
+  }
+  if (
+    typeof q.sourceGrade === 'number' &&
+    Number.isInteger(q.sourceGrade) &&
+    q.sourceGrade >= 1 &&
+    q.sourceGrade <= 6
+  ) {
+    out.sourceGrade = q.sourceGrade as Grade;
+  }
+  if (q.sourceSemester === 1 || q.sourceSemester === 2) {
+    out.sourceSemester = q.sourceSemester;
+  }
+  if (typeof q.sourceStageId === 'string' && q.sourceStageId.trim() !== '') {
+    out.sourceStageId = q.sourceStageId.trim();
+  }
+  return out;
+}
+
+function validateImportedCustomStage(raw: unknown): Stage | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const st = raw as Partial<Stage>;
+  if (typeof st.title !== 'string' || st.title.trim() === '') return null;
+  if (!Array.isArray(st.questions) || st.questions.length === 0) return null;
+
+  const validQuestions: Question[] = [];
+  st.questions.forEach((q, idx) => {
+    const validated = validateImportedQuestion(q, `custom-q-${idx + 1}`);
+    if (validated) validQuestions.push(validated);
+  });
+  if (validQuestions.length === 0) return null;
+
+  const id =
+    typeof st.id === 'string' &&
+    st.id.trim() !== '' &&
+    isSafeObjectKey(st.id.trim())
+      ? st.id.trim()
+      : `custom-stage-${Date.now()}`;
+  const monsterId: MonsterId =
+    typeof st.monsterId === 'string' &&
+    VALID_MONSTER_IDS.has(st.monsterId as MonsterId)
+      ? (st.monsterId as MonsterId)
+      : 'slime';
+
+  return {
+    id,
+    subjectId: 'custom',
+    title: st.title.trim().slice(0, 60),
+    description:
+      typeof st.description === 'string' && st.description.trim() !== ''
+        ? st.description.trim()
+        : '自訂測驗關卡',
+    difficulty:
+      st.difficulty === 'medium' || st.difficulty === 'hard'
+        ? st.difficulty
+        : 'easy',
+    monsterId,
+    monsterName:
+      typeof st.monsterName === 'string' && st.monsterName.trim() !== ''
+        ? st.monsterName.trim()
+        : '自訂題庫史萊姆',
+    monsterHp:
+      typeof st.monsterHp === 'number' &&
+      Number.isFinite(st.monsterHp) &&
+      st.monsterHp > 0
+        ? Math.floor(st.monsterHp)
+        : Math.max(100, validQuestions.length * 20),
+    questions: validQuestions,
+  };
+}
+
 export function normalizeProgress(
   parsed: Partial<PlayerProgress>,
 ): PlayerProgress {
+  const defaults = createDefaultProgress();
+
   const wrongQuestionIds = Array.isArray(parsed.wrongQuestionIds)
     ? Array.from(
         new Set(
           parsed.wrongQuestionIds.filter(
-            (id): id is string => typeof id === 'string' && id.trim() !== '',
+            (id): id is string =>
+              typeof id === 'string' && isSafeObjectKey(id),
           ),
         ),
       )
@@ -97,7 +292,8 @@ export function normalizeProgress(
     ? Array.from(
         new Set(
           parsed.completedLessonIds.filter(
-            (id): id is string => typeof id === 'string' && id.trim() !== '',
+            (id): id is string =>
+              typeof id === 'string' && isSafeObjectKey(id),
           ),
         ),
       )
@@ -107,7 +303,8 @@ export function normalizeProgress(
     ? Array.from(
         new Set(
           parsed.unlockedAvatarIds.filter(
-            (id): id is string => typeof id === 'string' && id.trim() !== '',
+            (id): id is string =>
+              typeof id === 'string' && isSafeObjectKey(id),
           ),
         ),
       )
@@ -115,43 +312,110 @@ export function normalizeProgress(
   const unlockedAvatarIds =
     unlockedAvatarIdsRaw.length > 0
       ? unlockedAvatarIdsRaw
-      : DEFAULT_PROGRESS.unlockedAvatarIds;
+      : defaults.unlockedAvatarIds;
+
+  const totalCorrect = nonNegativeInt(parsed.totalCorrect, defaults.totalCorrect);
+  const totalAnswered = Math.max(
+    totalCorrect,
+    nonNegativeInt(parsed.totalAnswered, defaults.totalAnswered),
+  );
+
+  const stageStars: Record<string, number> = {};
+  if (
+    parsed.stageStars &&
+    typeof parsed.stageStars === 'object' &&
+    !Array.isArray(parsed.stageStars)
+  ) {
+    for (const [k, v] of Object.entries(parsed.stageStars)) {
+      if (
+        isSafeObjectKey(k) &&
+        typeof v === 'number' &&
+        Number.isFinite(v) &&
+        v >= 0
+      ) {
+        stageStars[k] = Math.min(3, Math.floor(v));
+      }
+    }
+  }
+
+  const wrongQuestionSnapshots: Record<string, Question> = {};
+  if (
+    parsed.wrongQuestionSnapshots &&
+    typeof parsed.wrongQuestionSnapshots === 'object' &&
+    !Array.isArray(parsed.wrongQuestionSnapshots)
+  ) {
+    for (const [k, v] of Object.entries(parsed.wrongQuestionSnapshots)) {
+      if (!isSafeObjectKey(k)) continue;
+      const validQ = validateImportedQuestion(v, k);
+      if (validQ) wrongQuestionSnapshots[k] = validQ;
+    }
+  }
+
+  let practicedHanzi: Record<string, HanziPracticeRecord> | undefined;
+  if (
+    parsed.practicedHanzi &&
+    typeof parsed.practicedHanzi === 'object' &&
+    !Array.isArray(parsed.practicedHanzi)
+  ) {
+    const entries: Array<[string, HanziPracticeRecord]> = [];
+    for (const [k, v] of Object.entries(parsed.practicedHanzi)) {
+      if (
+        !isSafeObjectKey(k) ||
+        !v ||
+        typeof v !== 'object' ||
+        Array.isArray(v)
+      ) {
+        continue;
+      }
+      const rec = v as Partial<HanziPracticeRecord>;
+      if (
+        typeof rec.count === 'number' &&
+        Number.isFinite(rec.count) &&
+        rec.count >= 1
+      ) {
+        const clean: HanziPracticeRecord = { count: Math.floor(rec.count) };
+        if (typeof rec.masteredAt === 'string' && rec.masteredAt.trim() !== '') {
+          clean.masteredAt = rec.masteredAt;
+        }
+        entries.push([k, clean]);
+      }
+    }
+    if (entries.length > 0) practicedHanzi = Object.fromEntries(entries);
+  }
+
+  const customStages: Stage[] = Array.isArray(parsed.customStages)
+    ? parsed.customStages
+        .map(validateImportedCustomStage)
+        .filter((s): s is Stage => s !== null)
+    : [];
 
   return {
-    ...DEFAULT_PROGRESS,
-    ...parsed,
     schemaVersion: 3,
     nickname:
       typeof parsed.nickname === 'string' && parsed.nickname.trim() !== ''
         ? parsed.nickname.trim().slice(0, 20)
-        : DEFAULT_PROGRESS.nickname,
+        : defaults.nickname,
     selectedAvatarId:
       typeof parsed.selectedAvatarId === 'string' &&
       parsed.selectedAvatarId.trim() !== ''
         ? parsed.selectedAvatarId
-        : DEFAULT_PROGRESS.selectedAvatarId,
-    xp: nonNegativeInt(parsed.xp, DEFAULT_PROGRESS.xp),
-    coins: nonNegativeInt(parsed.coins, DEFAULT_PROGRESS.coins),
-    totalCorrect: nonNegativeInt(
-      parsed.totalCorrect,
-      DEFAULT_PROGRESS.totalCorrect,
-    ),
-    totalAnswered: nonNegativeInt(
-      parsed.totalAnswered,
-      DEFAULT_PROGRESS.totalAnswered,
-    ),
+        : defaults.selectedAvatarId,
+    xp: nonNegativeInt(parsed.xp, defaults.xp),
+    coins: nonNegativeInt(parsed.coins, defaults.coins),
+    totalCorrect,
+    totalAnswered,
     totalRepairedCount: nonNegativeInt(parsed.totalRepairedCount, 0),
     soundEnabled:
       typeof parsed.soundEnabled === 'boolean'
         ? parsed.soundEnabled
-        : DEFAULT_PROGRESS.soundEnabled,
+        : defaults.soundEnabled,
     focusMode:
       typeof parsed.focusMode === 'boolean' ? parsed.focusMode : false,
     speechRateMode: parsed.speechRateMode === 'slow' ? 'slow' : 'normal',
     autoReadQuestion:
       typeof parsed.autoReadQuestion === 'boolean'
         ? parsed.autoReadQuestion
-        : false,
+        : undefined,
     lowerGradeNudgeDismissed:
       typeof parsed.lowerGradeNudgeDismissed === 'boolean'
         ? parsed.lowerGradeNudgeDismissed
@@ -161,32 +425,23 @@ export function normalizeProgress(
         ? parsed.streakGraceUsedWeek
         : undefined,
     unlockedAvatarIds,
-    stageStars:
-      parsed.stageStars &&
-      typeof parsed.stageStars === 'object' &&
-      !Array.isArray(parsed.stageStars)
-        ? parsed.stageStars
-        : {},
+    stageStars,
     wrongQuestionIds,
-    wrongQuestionSnapshots:
-      parsed.wrongQuestionSnapshots &&
-      typeof parsed.wrongQuestionSnapshots === 'object' &&
-      !Array.isArray(parsed.wrongQuestionSnapshots)
-        ? parsed.wrongQuestionSnapshots
-        : {},
+    wrongQuestionSnapshots,
     wrongMistakeCounts:
       parsed.wrongMistakeCounts &&
       typeof parsed.wrongMistakeCounts === 'object' &&
       !Array.isArray(parsed.wrongMistakeCounts)
         ? Object.fromEntries(
-            Object.entries(parsed.wrongMistakeCounts).filter(
-              ([k, v]) =>
-                typeof k === 'string' &&
-                k.trim() !== '' &&
-                typeof v === 'number' &&
-                Number.isFinite(v) &&
-                v >= 1,
-            ).map(([k, v]) => [k, Math.floor(v)]),
+            Object.entries(parsed.wrongMistakeCounts)
+              .filter(
+                ([k, v]) =>
+                  isSafeObjectKey(k) &&
+                  typeof v === 'number' &&
+                  Number.isFinite(v) &&
+                  v >= 1,
+              )
+              .map(([k, v]) => [k, Math.floor(v)]),
           )
         : undefined,
     wrongReasonTags:
@@ -196,56 +451,83 @@ export function normalizeProgress(
         ? Object.fromEntries(
             Object.entries(parsed.wrongReasonTags).filter(
               ([k, v]) =>
-                typeof k === 'string' &&
-                k.trim() !== '' &&
+                isSafeObjectKey(k) &&
                 (v === 'careless' || v === 'misread' || v === 'concept'),
             ),
           )
         : undefined,
     fsrsCards,
     completedLessonIds,
-    practicedHanzi:
-      parsed.practicedHanzi &&
-      typeof parsed.practicedHanzi === 'object' &&
-      !Array.isArray(parsed.practicedHanzi)
-        ? parsed.practicedHanzi
-        : undefined,
+    practicedHanzi,
     unlockedBadgeIds: Array.isArray(parsed.unlockedBadgeIds)
       ? Array.from(
           new Set(
             parsed.unlockedBadgeIds.filter(
-              (id): id is string => typeof id === 'string' && id.trim() !== '',
+              (id): id is string =>
+                typeof id === 'string' && isSafeObjectKey(id),
             ),
           ),
         )
       : undefined,
     familyRewards: Array.isArray(parsed.familyRewards)
-      ? parsed.familyRewards.filter(
-          (item) =>
-            item &&
-            typeof item === 'object' &&
-            typeof item.id === 'string' &&
-            typeof item.title === 'string' &&
-            typeof item.costCoins === 'number' &&
-            item.costCoins > 0,
-        )
+      ? parsed.familyRewards
+          .filter(
+            (item) =>
+              item &&
+              typeof item === 'object' &&
+              !Array.isArray(item) &&
+              typeof item.id === 'string' &&
+              item.id.trim() !== '' &&
+              typeof item.title === 'string' &&
+              item.title.trim() !== '' &&
+              typeof item.costCoins === 'number' &&
+              Number.isFinite(item.costCoins) &&
+              item.costCoins > 0,
+          )
+          .map((item) => ({
+            id: item.id.trim(),
+            title: item.title.trim().slice(0, 40),
+            costCoins: Math.floor(item.costCoins),
+            emoji:
+              typeof item.emoji === 'string' && item.emoji.trim() !== ''
+                ? item.emoji.trim()
+                : '🎁',
+          }))
       : undefined,
     redeemedRewards: Array.isArray(parsed.redeemedRewards)
-      ? parsed.redeemedRewards.filter(
-          (item) =>
-            item &&
-            typeof item === 'object' &&
-            typeof item.id === 'string' &&
-            typeof item.title === 'string',
-        )
+      ? parsed.redeemedRewards
+          .filter(
+            (item) =>
+              item &&
+              typeof item === 'object' &&
+              !Array.isArray(item) &&
+              typeof item.id === 'string' &&
+              item.id.trim() !== '' &&
+              typeof item.title === 'string' &&
+              item.title.trim() !== '',
+          )
+          .map((item) => ({
+            id: item.id.trim(),
+            rewardId:
+              typeof item.rewardId === 'string' ? item.rewardId.trim() : item.id.trim(),
+            title: item.title.trim(),
+            emoji:
+              typeof item.emoji === 'string' && item.emoji.trim() !== ''
+                ? item.emoji.trim()
+                : '🎁',
+            costCoins: nonNegativeInt(item.costCoins, 0),
+            redeemedAt:
+              typeof item.redeemedAt === 'string'
+                ? item.redeemedAt
+                : new Date(0).toISOString(),
+            used: Boolean(item.used),
+          }))
       : undefined,
     parentPin:
       typeof parsed.parentPin === 'string' && /^\d{4}$/.test(parsed.parentPin)
         ? parsed.parentPin
         : undefined,
-    customStages: Array.isArray(parsed.customStages)
-      ? parsed.customStages
-      : [],
+    customStages,
     selectedView: normalizeView(parsed.selectedView),
     selectedGrade: normalizeGrade(parsed.selectedGrade),
     selectedSemester: normalizeSemester(parsed.selectedSemester),
@@ -274,19 +556,35 @@ export function normalizeProgress(
     eyeCareEnabled:
       typeof parsed.eyeCareEnabled === 'boolean' ? parsed.eyeCareEnabled : true,
     customHanziLists: Array.isArray(parsed.customHanziLists)
-      ? parsed.customHanziLists.filter(
-          (item) =>
-            item &&
-            typeof item === 'object' &&
-            typeof item.id === 'string' &&
-            typeof item.title === 'string' &&
-            Array.isArray(item.chars) &&
-            item.chars.length > 0,
-        )
+      ? parsed.customHanziLists
+          .filter(
+            (item) =>
+              item &&
+              typeof item === 'object' &&
+              !Array.isArray(item) &&
+              typeof item.id === 'string' &&
+              item.id.trim() !== '' &&
+              typeof item.title === 'string' &&
+              item.title.trim() !== '' &&
+              Array.isArray(item.chars),
+          )
+          .map((item) => ({
+            id: item.id.trim(),
+            title: item.title.trim().slice(0, 40),
+            chars: item.chars.filter(
+              (c): c is string => typeof c === 'string' && c.trim() !== '',
+            ),
+            createdAt:
+              typeof item.createdAt === 'string'
+                ? item.createdAt
+                : new Date(0).toISOString(),
+          }))
+          .filter((item) => item.chars.length > 0)
       : undefined,
     examPlan:
       parsed.examPlan &&
       typeof parsed.examPlan === 'object' &&
+      !Array.isArray(parsed.examPlan) &&
       typeof parsed.examPlan.title === 'string' &&
       typeof parsed.examPlan.examDate === 'string' &&
       /^\d{4}-\d{2}-\d{2}$/.test(parsed.examPlan.examDate) &&
@@ -321,13 +619,15 @@ export function normalizeProgress(
                     Object.entries(parsed.examPlan.stageIdsBySubject)
                       .filter(
                         ([k, v]) =>
-                          VALID_SUBJECT_IDS.has(k) && Array.isArray(v),
+                          isSafeObjectKey(k) &&
+                          VALID_SUBJECT_IDS.has(k) &&
+                          Array.isArray(v),
                       )
                       .map(([k, v]) => [
                         k,
                         v.filter(
                           (id): id is string =>
-                            typeof id === 'string' && id.trim() !== '',
+                            typeof id === 'string' && isSafeObjectKey(id),
                         ),
                       ]),
                   )
@@ -340,6 +640,7 @@ export function normalizeProgress(
             (r) =>
               r &&
               typeof r === 'object' &&
+              !Array.isArray(r) &&
               typeof r.id === 'string' &&
               typeof r.takenAt === 'string' &&
               typeof r.score === 'number' &&
@@ -350,24 +651,37 @@ export function normalizeProgress(
           )
           .slice(0, 30)
           .map((r) => ({
-            ...r,
+            id: r.id,
+            takenAt: r.takenAt,
             grade: normalizeGrade(r.grade),
             semester: normalizeSemester(r.semester),
             subjectId: VALID_SUBJECT_IDS.has(r.subjectId)
               ? r.subjectId
               : 'custom',
+            title:
+              typeof r.title === 'string' && r.title.trim() !== ''
+                ? r.title.trim()
+                : '模擬考',
             score: Math.max(0, Math.min(100, Math.round(r.score))),
             correctCount: nonNegativeInt(r.correctCount, 0),
             totalCount: Math.max(1, Math.floor(r.totalCount)),
             durationSec: nonNegativeInt(r.durationSec, 1),
+            timeLimitSec:
+              typeof r.timeLimitSec === 'number' &&
+              Number.isFinite(r.timeLimitSec) &&
+              r.timeLimitSec > 0
+                ? Math.floor(r.timeLimitSec)
+                : undefined,
             unitBreakdown: Array.isArray(r.unitBreakdown)
               ? r.unitBreakdown
                   .filter(
                     (u) =>
                       u &&
                       typeof u === 'object' &&
+                      !Array.isArray(u) &&
                       typeof u.stageTitle === 'string' &&
                       typeof u.total === 'number' &&
+                      Number.isFinite(u.total) &&
                       u.total > 0,
                   )
                   .map((u) => ({

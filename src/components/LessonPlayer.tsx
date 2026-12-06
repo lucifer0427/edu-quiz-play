@@ -121,7 +121,29 @@ export function LessonPlayer({
     speechSlowMode,
   ]);
 
-  if (!currentScene) return null;
+  if (!currentScene) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-12 text-center">
+        <div className="rounded-3xl border-2 border-amber-200 bg-white p-8 shadow-sm">
+          <p className="text-base font-black text-slate-700">
+            目前沒有可顯示的微課程段落，請先返回地圖。
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              playTap();
+              stopSpeech();
+              onExit();
+            }}
+            className="mt-4 inline-flex items-center gap-1.5 rounded-2xl bg-slate-800 px-5 py-2.5 text-sm font-black text-white hover:bg-slate-700"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>返回地圖</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const progressPercent = Math.round(((sceneIndex + 1) / scenes.length) * 100);
   const sceneStageLabel = getSceneStepLabel(currentScene, sceneIndex);

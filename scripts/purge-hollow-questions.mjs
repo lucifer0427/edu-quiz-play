@@ -139,7 +139,7 @@ function main() {
       stage.questions = after;
       keptQuestions += after.length;
 
-      if (!stage.generator && after.length < 8) {
+      if (!stage.generatorId && !stage.isDynamicMath && after.length < 8) {
         below8.push(`${rel} (${stage.id}): ${after.length}`);
       }
     }

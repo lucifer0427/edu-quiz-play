@@ -74,8 +74,8 @@ function createEasyQuestion(index: number, seed: number): Question {
     hint = `從 ${a} 往下扣掉 ${b}，不夠減記得跟十位借 10。`;
   } else {
     const apples = randomInt(10, 30);
-    const extra = randomInt(4, 15);
     const isAdd = randomInt(0, 1) === 0;
+    const extra = isAdd ? randomInt(4, 15) : randomInt(4, apples - 1);
     if (isAdd) {
       answer = apples + extra;
       prompt = `小勇者原本有 ${apples} 顆魔法果實，又撿到 ${extra} 顆，現在總共有幾顆？`;
@@ -195,11 +195,13 @@ function createHardQuestion(index: number, seed: number): Question {
   };
 }
 
+let mathSeedSeq = 0;
+
 export function generateMathQuestions(
   level: Difficulty,
   count: number,
 ): Question[] {
-  const seed = Date.now();
+  const seed = Date.now() * 1000 + (++mathSeedSeq % 1000);
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     if (level === 'easy') {

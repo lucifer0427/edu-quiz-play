@@ -3,8 +3,9 @@ import {
   loadAllGenerators,
 } from '../src/utils/generators/registry.ts';
 
-const SAMPLE_SIZE = 24;
+const SAMPLE_SIZE = 40;
 const FORBIDDEN_TOKENS = ['NaN', 'Infinity', 'undefined', 'null'];
+const PLACEHOLDER_OPTION_RE = /（選項\s*\d+）/;
 
 function checkText(field, value, where, errors) {
   if (typeof value !== 'string' || value.trim() === '') {
@@ -57,6 +58,9 @@ function validateQuestion(question, where, ids, errors) {
         errors.push(`${where} 的選項含非法字串「${token}」：${option}`);
       }
     }
+    if (PLACEHOLDER_OPTION_RE.test(option)) {
+      errors.push(`${where} 出現撞車補償選項「${option}」`);
+    }
     normalized.push(option.trim());
   }
   if (new Set(normalized).size !== 4) {
@@ -98,38 +102,43 @@ for (const generatorId of generatorIds) {
     continue;
   }
 
-  let questions;
+  let questionsA;
+  let questionsB;
   try {
-    questions = generate(SAMPLE_SIZE);
+    questionsA = generate(SAMPLE_SIZE);
+    questionsB = generate(6);
   } catch (err) {
     errors.push(`出題器 ${generatorId} 執行失敗：${err.message}`);
     continue;
   }
 
-  if (!Array.isArray(questions)) {
+  if (!Array.isArray(questionsA) || !Array.isArray(questionsB)) {
     errors.push(`出題器 ${generatorId} 未回傳陣列`);
     continue;
   }
-  if (questions.length !== SAMPLE_SIZE) {
+  if (questionsA.length !== SAMPLE_SIZE) {
     errors.push(
-      `出題器 ${generatorId} 要求 ${SAMPLE_SIZE} 題，實際回傳 ${questions.length} 題`,
+      `出題器 ${generatorId} 要求 ${SAMPLE_SIZE} 題，實際回傳 ${questionsA.length} 題`,
     );
   }
 
   const ids = new Set();
-  questions.forEach((question, index) => {
+  questionsA.forEach((question, index) => {
     validateQuestion(question, `${generatorId}[${index}]`, ids, errors);
+  });
+  questionsB.forEach((question, index) => {
+    validateQuestion(question, `${generatorId}#repeat[${index}]`, ids, errors);
   });
 }
 
 if (errors.length > 0) {
   console.error(`動態出題器抽測失敗（共 ${errors.length} 項，涵蓋 ${generatorIds.length} 個出題器）：`);
-  for (const error of errors) {
+  for (const error of errors.slice(0, 40)) {
     console.error(`  - ${error}`);
   }
   process.exit(1);
 }
 
 console.log(
-  `動態出題器抽測通過：${generatorIds.length} 個出題器 × ${SAMPLE_SIZE} 題（0 錯誤）`,
+  `動態出題器抽測通過：${generatorIds.length} 個出題器 × ${SAMPLE_SIZE} 題（0 錯誤，無撞車選項與重複 ID）`,
 );

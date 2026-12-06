@@ -1,4 +1,4 @@
-import type { FsrsCardState, Stage } from '../types/quiz.ts';
+import type { FsrsCardState, Question, Stage } from '../types/quiz.ts';
 import { getMasteryStage, isCardDue } from './fsrs.ts';
 
 export type DiagnosticTagStatus = 'mastered' | 'growing' | 'weak' | 'unseen';
@@ -48,8 +48,10 @@ export function buildSubjectDiagnostics(
   stageStars: Record<string, number>,
   wrongQuestionIds: string[],
   now: Date = new Date(),
+  wrongQuestionSnapshots?: Record<string, Question>,
 ): SubjectDiagnosticReport {
   const wrongSet = new Set(wrongQuestionIds);
+  const snapshots = Object.values(wrongQuestionSnapshots ?? {});
   let totalQuestions = 0;
   let masteredCount = 0;
   let growingCount = 0;
@@ -75,7 +77,13 @@ export function buildSubjectDiagnostics(
     let unitDue = 0;
     let unitMastered = 0;
 
-    for (const q of stage.questions) {
+    const staticIds = new Set(stage.questions.map((q) => q.id));
+    const dynamicSnapshotsForStage = snapshots.filter(
+      (snap) => !staticIds.has(snap.id) && snap.sourceStageId === stage.id,
+    );
+    const stageQuestions = [...stage.questions, ...dynamicSnapshotsForStage];
+
+    for (const q of stageQuestions) {
       totalQuestions += 1;
       const card = fsrsCards?.[q.id];
       const isWrong = wrongSet.has(q.id);
@@ -127,7 +135,7 @@ export function buildSubjectDiagnostics(
       stageId: stage.id,
       title: stage.title,
       stars,
-      questionCount: stage.questions.length,
+      questionCount: stageQuestions.length,
       wrongCount: unitWrong,
       dueCount: unitDue,
       masteredCount: unitMastered,
@@ -138,12 +146,12 @@ export function buildSubjectDiagnostics(
   const tagSummaries: TagDiagnosticSummary[] = Array.from(tagMap.entries())
     .map(([tag, stats]) => {
       let status: DiagnosticTagStatus = 'unseen';
-      if (stats.dueCount > 0 || stats.wrongCount > 0) {
-        status = 'weak';
-      } else if (
+      const mostlyMastered =
         stats.masteredCount > 0 &&
-        stats.masteredCount >= stats.totalQuestions * 0.5
-      ) {
+        stats.masteredCount >= stats.totalQuestions * 0.5;
+      if (stats.wrongCount > 0 || (stats.dueCount > 0 && !mostlyMastered)) {
+        status = 'weak';
+      } else if (mostlyMastered) {
         status = 'mastered';
       } else if (stats.masteredCount > 0 || stats.growingCount > 0) {
         status = 'growing';

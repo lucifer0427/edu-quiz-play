@@ -1,5 +1,5 @@
 import { Plus, Sparkles, UserCheck, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Grade, LocalProfileMeta } from '../types/quiz';
 import { playTap } from '../utils/sound';
 import { HeroSprite } from './GameSprites';
@@ -23,9 +23,25 @@ export function ProfileSelectorModal({
   onCreateProfile,
   onClose,
 }: ProfileSelectorModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const [showAddForm, setShowAddForm] = useState(false);
   const [nickname, setNickname] = useState('');
   const [grade, setGrade] = useState<Grade>(2);
+
+  useEffect(() => {
+    if (!open) return;
+    dialogRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        playTap();
+        onCloseRef.current();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
 
   if (!open) return null;
 
@@ -41,8 +57,17 @@ export function ProfileSelectorModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 p-4 backdrop-blur-sm">
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border-4 border-amber-300 bg-gradient-to-b from-amber-50 to-white p-6 shadow-2xl">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="選擇學習檔案"
+    >
+      <div
+        ref={dialogRef}
+        tabIndex={-1}
+        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border-4 border-amber-300 bg-gradient-to-b from-amber-50 to-white p-6 shadow-2xl focus:outline-none"
+      >
         <div className="mb-5 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-400 text-white shadow-sm">

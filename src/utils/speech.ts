@@ -6,8 +6,24 @@ export interface SpeakOptions {
 }
 
 let activeAudio: HTMLAudioElement | null = null;
+let activeUtterance: SpeechSynthesisUtterance | null = null;
+let speechSessionId = 0;
 let cachedVoices: SpeechSynthesisVoice[] = [];
 let voicesListenerRegistered = false;
+
+export function sanitizeForSpeech(text: string): string {
+  return text
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*\*/g, '')
+    .replace(/__([^_]+)__/g, '$1')
+    .replace(/~~([^~]+)~~/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/_{2,}/g, ' 空格 ')
+    .replace(/□+/g, ' 空格 ')
+    .replace(/→|->/g, ' 變成 ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 function getAvailableVoices(): SpeechSynthesisVoice[] {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
@@ -33,7 +49,8 @@ function getAvailableVoices(): SpeechSynthesisVoice[] {
 export function isSpeechSupported(): boolean {
   return (
     typeof window !== 'undefined' &&
-    ('speechSynthesis' in window || typeof Audio !== 'undefined')
+    'speechSynthesis' in window &&
+    typeof SpeechSynthesisUtterance !== 'undefined'
   );
 }
 
@@ -56,6 +73,8 @@ export function resolveSpeechRate(
 }
 
 export function stopSpeech(): void {
+  speechSessionId += 1;
+  activeUtterance = null;
   if (activeAudio) {
     activeAudio.pause();
     activeAudio.currentTime = 0;
@@ -69,30 +88,39 @@ export function stopSpeech(): void {
 function speakWithSynthesis(
   text: string,
   lang: string,
+  sessionId: number,
   options?: SpeakOptions,
 ): void {
+  const cleanText = sanitizeForSpeech(text);
   if (
+    sessionId !== speechSessionId ||
     typeof window === 'undefined' ||
     !('speechSynthesis' in window) ||
-    !text.trim()
+    typeof SpeechSynthesisUtterance === 'undefined' ||
+    !cleanText
   ) {
-    options?.onEnd?.();
+    if (sessionId === speechSessionId) {
+      options?.onEnd?.();
+    }
     return;
   }
 
   window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
+  const utterance = new SpeechSynthesisUtterance(cleanText);
+  activeUtterance = utterance;
   utterance.lang = lang;
   utterance.rate = resolveSpeechRate(lang, options?.grade, options?.slowMode);
   utterance.pitch = 1.05;
 
+  const targetLang = lang.replace('_', '-').toLowerCase();
+  const targetPrefix = targetLang.slice(0, 2);
   const voices = getAvailableVoices();
   if (voices.length > 0) {
     const exact = voices.find(
-      (v) => v.lang.toLowerCase() === lang.toLowerCase(),
+      (v) => v.lang.replace('_', '-').toLowerCase() === targetLang,
     );
     const prefix = voices.find((v) =>
-      v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()),
+      v.lang.replace('_', '-').toLowerCase().startsWith(targetPrefix),
     );
     if (exact) {
       utterance.voice = exact;
@@ -101,10 +129,15 @@ function speakWithSynthesis(
     }
   }
 
-  if (options?.onEnd) {
-    utterance.onend = options.onEnd;
-    utterance.onerror = options.onEnd;
-  }
+  const handleFinish = () => {
+    if (activeUtterance === utterance) {
+      activeUtterance = null;
+    }
+    if (sessionId !== speechSessionId) return;
+    options?.onEnd?.();
+  };
+  utterance.onend = handleFinish;
+  utterance.onerror = handleFinish;
 
   window.speechSynthesis.speak(utterance);
 }
@@ -115,6 +148,7 @@ export function speakText(
   options?: SpeakOptions,
 ): void {
   stopSpeech();
+  const sessionId = speechSessionId;
 
   const audioUrl = options?.audioUrl?.trim();
   if (audioUrl && typeof Audio !== 'undefined') {
@@ -122,34 +156,33 @@ export function speakText(
       const audio = new Audio(audioUrl);
       audio.playbackRate = options?.slowMode ? 0.85 : 1.0;
       activeAudio = audio;
+      let fellBack = false;
+
+      const fallbackToSynthesis = () => {
+        if (fellBack) return;
+        fellBack = true;
+        if (activeAudio === audio) {
+          activeAudio = null;
+        }
+        if (sessionId !== speechSessionId) return;
+        speakWithSynthesis(text, lang, sessionId, options);
+      };
+
       audio.addEventListener(
         'ended',
         () => {
           if (activeAudio === audio) {
             activeAudio = null;
           }
+          if (sessionId !== speechSessionId) return;
           options?.onEnd?.();
         },
         { once: true },
       );
-      audio.addEventListener(
-        'error',
-        () => {
-          if (activeAudio === audio) {
-            activeAudio = null;
-          }
-          speakWithSynthesis(text, lang, options);
-        },
-        { once: true },
-      );
+      audio.addEventListener('error', fallbackToSynthesis, { once: true });
       const playResult = audio.play();
       if (playResult && typeof playResult.catch === 'function') {
-        playResult.catch(() => {
-          if (activeAudio === audio) {
-            activeAudio = null;
-          }
-          speakWithSynthesis(text, lang, options);
-        });
+        playResult.catch(fallbackToSynthesis);
       }
       return;
     } catch {
@@ -157,5 +190,5 @@ export function speakText(
     }
   }
 
-  speakWithSynthesis(text, lang, options);
+  speakWithSynthesis(text, lang, sessionId, options);
 }

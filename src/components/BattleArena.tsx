@@ -62,6 +62,7 @@ interface BattleArenaProps {
   focusMode?: boolean;
   speechSlowMode?: boolean;
   autoReadQuestion?: boolean;
+  isOverlayOpen?: boolean;
   onToggleFocusMode?: () => void;
   onToggleSpeechSlow?: () => void;
   onToggleAutoRead?: () => void;
@@ -104,6 +105,7 @@ export function BattleArena({
   focusMode = false,
   speechSlowMode = false,
   autoReadQuestion = false,
+  isOverlayOpen = false,
   onToggleFocusMode,
   onToggleSpeechSlow,
   onToggleAutoRead,
@@ -178,6 +180,7 @@ export function BattleArena({
   const initialXpRef = useRef(currentXp);
   const latestCurrentXpRef = useRef(currentXp);
   latestCurrentXpRef.current = currentXp;
+  const initialPrevStarsRef = useRef(previousStars);
   const latestPrevStarsRef = useRef(previousStars);
   latestPrevStarsRef.current = previousStars;
   const isMountedRef = useRef(true);
@@ -188,6 +191,22 @@ export function BattleArena({
   const consecutiveWrongRef = useRef<number>(0);
   const pendingScaffoldRef = useRef<WorkedExampleData | null>(null);
   const readLockTimerRef = useRef<number | null>(null);
+  const animTimersRef = useRef<number[]>([]);
+
+  const clearAnimTimers = useCallback(() => {
+    for (const id of animTimersRef.current) {
+      window.clearTimeout(id);
+    }
+    animTimersRef.current = [];
+  }, []);
+
+  const scheduleAnimTimer = useCallback((fn: () => void, delayMs: number) => {
+    const id = window.setTimeout(() => {
+      animTimersRef.current = animTimersRef.current.filter((t) => t !== id);
+      if (isMountedRef.current) fn();
+    }, delayMs);
+    animTimersRef.current.push(id);
+  }, []);
 
   const currentItem = queue[currentIndex];
   const currentQuestion = currentItem?.question;
@@ -223,6 +242,8 @@ export function BattleArena({
     [queue],
   );
   const speechAvailable = isSpeechSupported();
+  const canPlayQuestionAudio =
+    speechAvailable || Boolean(currentQuestion?.audioUrl);
   const isNextLocked = readLockRemainingMs > 0;
 
   const clearReadLock = useCallback(() => {
@@ -250,15 +271,16 @@ export function BattleArena({
     isMountedRef.current = true;
     return () => {
       isMountedRef.current = false;
+      clearAnimTimers();
       clearReadLock();
       stopSpeech();
     };
-  }, [clearReadLock]);
+  }, [clearAnimTimers, clearReadLock]);
 
   useEffect(() => {
     if (
       (!autoReadQuestion && !listeningMode) ||
-      !speechAvailable ||
+      !canPlayQuestionAudio ||
       isLoadingQuestions ||
       finishedResult ||
       selectedOption !== null ||
@@ -266,9 +288,13 @@ export function BattleArena({
     ) {
       return;
     }
+    const fallbackLang =
+      stage.subjectId === 'english' || currentQuestion.subjectId === 'english'
+        ? 'en-US'
+        : 'zh-TW';
     speakText(
       currentQuestion.speechText || currentQuestion.prompt,
-      currentQuestion.speechLang || 'zh-TW',
+      currentQuestion.speechLang || fallbackLang,
       {
         grade: stageGrade,
         slowMode: speechSlowMode,
@@ -277,20 +303,23 @@ export function BattleArena({
     );
   }, [
     autoReadQuestion,
+    canPlayQuestionAudio,
     currentIndex,
     currentQuestion,
     finishedResult,
     isLoadingQuestions,
     listeningMode,
-    speechAvailable,
     speechSlowMode,
+    stage.subjectId,
     stageGrade,
   ]);
 
   useEffect(() => {
     const seq = ++requestSeqRef.current;
     initialXpRef.current = latestCurrentXpRef.current;
+    initialPrevStarsRef.current = latestPrevStarsRef.current;
     queuedRetryIdsRef.current.clear();
+    clearAnimTimers();
     clearReadLock();
     stopSpeech();
     setCurrentIndex(0);
@@ -309,6 +338,14 @@ export function BattleArena({
     setHintLevel(0);
     setManualEliminatedIndices([]);
     setActiveScaffold(null);
+    setConceptDrawerOpen(false);
+    setConceptDrawerLesson(null);
+    setDrawerActiveSteps({});
+    setNumericInput('');
+    setScratchpadOpen(false);
+    setHeroAttacking(false);
+    setHeroHurt(false);
+    setMonsterHit(false);
     consecutiveWrongRef.current = 0;
     pendingScaffoldRef.current = null;
     hintUsedRef.current = false;
@@ -327,20 +364,29 @@ export function BattleArena({
     void resolveStageQuestionsAsync(stage, 6, {
       enableInterleaving: true,
       prevStars: latestPrevStarsRef.current,
-      isReviewMode: isWrongReviewMode,
-    }).then((nextQuestions) => {
-      if (cancelled || requestSeqRef.current !== seq) return;
-      setQueue(toInitialQueue(nextQuestions));
-      setBaseQuestionCount(nextQuestions.length);
-      setMonsterHp(Math.max(stage.monsterHp, nextQuestions.length * 20));
-      setIsLoadingQuestions(false);
-      questionStartRef.current = Date.now();
-    });
+      isReviewMode: isWrongReview,
+    })
+      .then((nextQuestions) => {
+        if (cancelled || requestSeqRef.current !== seq) return;
+        setQueue(toInitialQueue(nextQuestions));
+        setBaseQuestionCount(nextQuestions.length);
+        setMonsterHp(Math.max(stage.monsterHp, nextQuestions.length * 20));
+        setIsLoadingQuestions(false);
+        questionStartRef.current = Date.now();
+      })
+      .catch(() => {
+        if (cancelled || requestSeqRef.current !== seq) return;
+        setQueue(toInitialQueue(stage.questions));
+        setBaseQuestionCount(stage.questions.length);
+        setMonsterHp(Math.max(stage.monsterHp, stage.questions.length * 20));
+        setIsLoadingQuestions(false);
+        questionStartRef.current = Date.now();
+      });
 
     return () => {
       cancelled = true;
     };
-  }, [clearReadLock, isWrongReviewMode, stage]);
+  }, [clearAnimTimers, clearReadLock, isWrongReview, stage]);
 
   const recordMathAnswerStreak = useCallback(
     (isCorrect: boolean, question: Question) => {
@@ -405,7 +451,7 @@ export function BattleArena({
               text: `修復 -${baseDmg}!`,
               isCrit: false,
             });
-            window.setTimeout(() => {
+            scheduleAnimTimer(() => {
               setHeroAttacking(false);
               setMonsterHit(false);
             }, 450);
@@ -414,7 +460,7 @@ export function BattleArena({
         } else {
           if (!focusMode) {
             setHeroHurt(true);
-            window.setTimeout(() => setHeroHurt(false), 450);
+            scheduleAnimTimer(() => setHeroHurt(false), 450);
           }
           playWrong();
           startReadLock();
@@ -453,13 +499,13 @@ export function BattleArena({
             text: isCrit ? `CRIT -${damage}!` : `-${damage}`,
             isCrit,
           });
-          window.setTimeout(() => {
+          scheduleAnimTimer(() => {
             setHeroAttacking(false);
             setMonsterHit(false);
           }, 450);
         }
 
-        if (isWrongReviewMode) {
+        if (isWrongReview) {
           setSolvedWrongIds((prev) =>
             prev.includes(question.id) ? prev : [...prev, question.id],
           );
@@ -481,7 +527,7 @@ export function BattleArena({
         setWrongQuestions((prev) => [...prev, question]);
         if (!focusMode) {
           setHeroHurt(true);
-          window.setTimeout(() => setHeroHurt(false), 450);
+          scheduleAnimTimer(() => setHeroHurt(false), 450);
         }
         playWrong();
         startReadLock();
@@ -514,9 +560,10 @@ export function BattleArena({
       finishedResult,
       focusMode,
       hearts,
-      isWrongReviewMode,
+      isWrongReview,
       maxMonsterHp,
       recordMathAnswerStreak,
+      scheduleAnimTimer,
       selectedOption,
       startReadLock,
     ],
@@ -545,7 +592,7 @@ export function BattleArena({
     const isRepeatMasteredStaticStage =
       effectiveBattleMode === 'stage' &&
       !isDynamic &&
-      latestPrevStarsRef.current >= 3;
+      initialPrevStarsRef.current >= 3;
     const coinsEarned = isRepeatMasteredStaticStage
       ? Math.max(5, Math.round(rawCoins * 0.3))
       : rawCoins;
@@ -577,6 +624,7 @@ export function BattleArena({
           particleCount: stars === 3 ? 110 : 65,
           spread: 75,
           origin: { y: 0.6 },
+          disableForReducedMotion: true,
         });
       }
     } else {
@@ -645,14 +693,18 @@ export function BattleArena({
   );
 
   const handleSubmitNumericInput = useCallback(() => {
-    if (!currentQuestion || numericInput.trim() === '' || numericInput === '-') {
+    const trimmed = numericInput.trim();
+    if (!currentQuestion || trimmed === '' || trimmed === '-') {
       return;
     }
     const target = Number(
       currentQuestion.options[currentQuestion.answerIndex]?.trim(),
     );
-    const userVal = Number(numericInput.trim());
-    if (Number.isFinite(userVal) && userVal === target) {
+    const userVal = Number(trimmed);
+    if (!Number.isFinite(userVal)) {
+      return;
+    }
+    if (userVal === target) {
       handleSelectOption(currentQuestion.answerIndex);
     } else {
       const wrongIdx = currentQuestion.options.findIndex(
@@ -664,7 +716,25 @@ export function BattleArena({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (finishedResult || isLoadingQuestions) return;
+      if (isOverlayOpen || finishedResult || isLoadingQuestions) return;
+      if (conceptDrawerOpen) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          playTap();
+          setConceptDrawerOpen(false);
+        }
+        return;
+      }
+      const eventTarget = e.target as HTMLElement | null;
+      if (
+        eventTarget &&
+        (eventTarget.tagName === 'INPUT' ||
+          eventTarget.tagName === 'TEXTAREA' ||
+          eventTarget.tagName === 'SELECT' ||
+          eventTarget.isContentEditable)
+      ) {
+        return;
+      }
       if (selectedOption === null) {
         if (isNumericFillActive) {
           if (/^[0-9]$/.test(e.key)) {
@@ -695,6 +765,7 @@ export function BattleArena({
           handleSelectOption(target.origIndex);
         }
       } else if ((e.key === 'Enter' || e.key === ' ') && !isNextLocked) {
+        if (eventTarget?.closest('button, a, [role="button"]')) return;
         e.preventDefault();
         handleNext();
       }
@@ -702,6 +773,7 @@ export function BattleArena({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [
+    conceptDrawerOpen,
     finishedResult,
     handleNext,
     handleSelectOption,
@@ -709,6 +781,7 @@ export function BattleArena({
     isLoadingQuestions,
     isNextLocked,
     isNumericFillActive,
+    isOverlayOpen,
     manualEliminatedSet,
     selectedOption,
     visibleOptionEntries,
@@ -716,9 +789,11 @@ export function BattleArena({
 
   const handleRetry = async () => {
     playTap();
+    clearAnimTimers();
     clearReadLock();
     stopSpeech();
     initialXpRef.current = latestCurrentXpRef.current;
+    initialPrevStarsRef.current = latestPrevStarsRef.current;
     const seq = ++requestSeqRef.current;
     const dynamic = isDynamicStage(stage);
     queuedRetryIdsRef.current.clear();
@@ -735,6 +810,14 @@ export function BattleArena({
     setHintLevel(0);
     setManualEliminatedIndices([]);
     setActiveScaffold(null);
+    setConceptDrawerOpen(false);
+    setConceptDrawerLesson(null);
+    setDrawerActiveSteps({});
+    setNumericInput('');
+    setScratchpadOpen(false);
+    setHeroAttacking(false);
+    setHeroHurt(false);
+    setMonsterHit(false);
     setCorrectCount(0);
     setWrongQuestions([]);
     setSolvedWrongIds([]);
@@ -753,17 +836,26 @@ export function BattleArena({
     }
 
     setIsLoadingQuestions(true);
-    const nextQuestions = await resolveStageQuestionsAsync(stage, 6, {
-      enableInterleaving: true,
-      prevStars: latestPrevStarsRef.current,
-      isReviewMode: isWrongReviewMode,
-    });
-    if (!isMountedRef.current || requestSeqRef.current !== seq) return;
-    setQueue(toInitialQueue(nextQuestions));
-    setBaseQuestionCount(nextQuestions.length);
-    setMonsterHp(Math.max(stage.monsterHp, nextQuestions.length * 20));
-    setIsLoadingQuestions(false);
-    questionStartRef.current = Date.now();
+    try {
+      const nextQuestions = await resolveStageQuestionsAsync(stage, 6, {
+        enableInterleaving: true,
+        prevStars: latestPrevStarsRef.current,
+        isReviewMode: isWrongReview,
+      });
+      if (!isMountedRef.current || requestSeqRef.current !== seq) return;
+      setQueue(toInitialQueue(nextQuestions));
+      setBaseQuestionCount(nextQuestions.length);
+      setMonsterHp(Math.max(stage.monsterHp, nextQuestions.length * 20));
+      setIsLoadingQuestions(false);
+      questionStartRef.current = Date.now();
+    } catch {
+      if (!isMountedRef.current || requestSeqRef.current !== seq) return;
+      setQueue(toInitialQueue(stage.questions));
+      setBaseQuestionCount(stage.questions.length);
+      setMonsterHp(Math.max(stage.monsterHp, stage.questions.length * 20));
+      setIsLoadingQuestions(false);
+      questionStartRef.current = Date.now();
+    }
   };
 
   const handleOpenConceptDrawer = useCallback(async () => {
@@ -798,7 +890,7 @@ export function BattleArena({
         stage={stage}
         selectedAvatarId={selectedAvatarId}
         initialXp={initialXpRef.current}
-        previousStars={latestPrevStarsRef.current}
+        previousStars={initialPrevStarsRef.current}
         maxCombo={maxCombo}
         focusMode={focusMode}
         speechSlowMode={speechSlowMode}
@@ -824,7 +916,29 @@ export function BattleArena({
     );
   }
 
-  if (!currentQuestion || !currentItem) return null;
+  if (!currentQuestion || !currentItem) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-12 text-center">
+        <div className="rounded-3xl border-2 border-amber-200 bg-white p-8 shadow-sm">
+          <p className="text-base font-black text-slate-700">
+            目前沒有可挑戰的題目，請返回地圖重新選擇關卡。
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              playTap();
+              stopSpeech();
+              onExit();
+            }}
+            className="mt-4 inline-flex items-center gap-1.5 rounded-2xl bg-slate-800 px-5 py-2.5 text-sm font-black text-white hover:bg-slate-700"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>返回地圖</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const hpPercent = Math.round((monsterHp / maxMonsterHp) * 100);
   const progressPercent = Math.round(
@@ -1128,7 +1242,7 @@ export function BattleArena({
               </>
             )}
 
-            {speechAvailable &&
+            {canPlayQuestionAudio &&
               (stage.subjectId === 'english' ||
                 currentQuestion.subjectId === 'english') && (
                 <button
@@ -1151,14 +1265,18 @@ export function BattleArena({
                 </button>
               )}
 
-            {speechAvailable && (
+            {canPlayQuestionAudio && (
               <>
                 <button
                   type="button"
                   onClick={() =>
                     speakText(
                       currentQuestion.speechText || currentQuestion.prompt,
-                      currentQuestion.speechLang || 'zh-TW',
+                      currentQuestion.speechLang ||
+                        (stage.subjectId === 'english' ||
+                        currentQuestion.subjectId === 'english'
+                          ? 'en-US'
+                          : 'zh-TW'),
                       {
                         grade: stageGrade,
                         slowMode: speechSlowMode,
@@ -1211,7 +1329,7 @@ export function BattleArena({
               </>
             )}
 
-            {!isAnswered && !isLowerGrade && (
+            {!isAnswered && !isLowerGrade && !isNumericFillActive && (
               <button
                 type="button"
                 disabled={manualEliminatedIndices.length > 0}
@@ -1342,21 +1460,12 @@ export function BattleArena({
               )}
               <button
                 type="button"
-                disabled={numericInput.trim() === '' || numericInput === '-'}
-                onClick={() => {
-                  const target = Number(
-                    currentQuestion.options[currentQuestion.answerIndex]?.trim(),
-                  );
-                  const userVal = Number(numericInput.trim());
-                  if (Number.isFinite(userVal) && userVal === target) {
-                    handleSelectOption(currentQuestion.answerIndex);
-                  } else {
-                    const wrongIdx = currentQuestion.options.findIndex(
-                      (_, i) => i !== currentQuestion.answerIndex,
-                    );
-                    handleSelectOption(wrongIdx >= 0 ? wrongIdx : 0);
-                  }
-                }}
+                disabled={
+                  numericInput.trim() === '' ||
+                  numericInput.trim() === '-' ||
+                  !Number.isFinite(Number(numericInput.trim()))
+                }
+                onClick={handleSubmitNumericInput}
                 className="col-span-1 rounded-xl bg-indigo-600 py-3 text-sm font-black text-white shadow-xs hover:bg-indigo-500 disabled:opacity-40"
               >
                 送出

@@ -75,24 +75,26 @@
   }
 }
 
-.animate-bob {
-  animation: bob 2.6s ease-in-out infinite;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-bob {
+    animation: bob 2.6s ease-in-out infinite;
+  }
 
-.animate-attack {
-  animation: attackLunge 0.42s ease-out;
-}
+  .animate-attack {
+    animation: attackLunge 0.42s ease-out;
+  }
 
-.animate-shake {
-  animation: shakeHit 0.45s ease-in-out;
-}
+  .animate-shake {
+    animation: shakeHit 0.45s ease-in-out;
+  }
 
-.animate-float-up {
-  animation: floatUp 0.95s ease-out forwards;
-}
+  .animate-float-up {
+    animation: floatUp 0.95s ease-out forwards;
+  }
 
-.animate-pop-in {
-  animation: popIn 0.25s ease-out;
+  .animate-pop-in {
+    animation: popIn 0.25s ease-out;
+  }
 }
 
 .btn-3d {

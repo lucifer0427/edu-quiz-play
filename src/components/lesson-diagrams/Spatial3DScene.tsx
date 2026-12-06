@@ -208,7 +208,7 @@ export function Spatial3DScene({ spec }: Spatial3DSceneProps) {
       );
       const mat = track(new MeshLambertMaterial({ color: 0xffffff }));
       const total = lengthVal * widthVal * heightVal;
-      const instanced = new InstancedMesh(geo, mat, total);
+      const instanced = track(new InstancedMesh(geo, mat, total));
 
       const dummy = new Object3D();
       const layerColors = [
@@ -465,7 +465,11 @@ export function Spatial3DScene({ spec }: Spatial3DSceneProps) {
       dragging = true;
       lastX = e.clientX;
       lastY = e.clientY;
-      dom.setPointerCapture(e.pointerId);
+      try {
+        dom.setPointerCapture(e.pointerId);
+      } catch {
+        // ignore synthetic events without active pointer id
+      }
     };
     const onPointerMove = (e: PointerEvent) => {
       if (!dragging) return;
@@ -490,19 +494,22 @@ export function Spatial3DScene({ spec }: Spatial3DSceneProps) {
     dom.addEventListener('pointerup', onPointerUp);
     dom.addEventListener('pointercancel', onPointerUp);
 
-    const resizeObserver = new ResizeObserver((entries) => {
-      const entry = entries[0];
-      if (!entry) return;
-      const nextW = Math.max(260, Math.round(entry.contentRect.width));
-      camera.aspect = nextW / initialH;
-      camera.updateProjectionMatrix();
-      renderer.setSize(nextW, initialH);
-      renderNow();
-    });
-    resizeObserver.observe(container);
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver((entries) => {
+            const entry = entries[0];
+            if (!entry) return;
+            const nextW = Math.max(260, Math.round(entry.contentRect.width));
+            camera.aspect = nextW / initialH;
+            camera.updateProjectionMatrix();
+            renderer.setSize(nextW, initialH);
+            renderNow();
+          })
+        : null;
+    resizeObserver?.observe(container);
 
     return () => {
-      resizeObserver.disconnect();
+      resizeObserver?.disconnect();
       dom.removeEventListener('pointerdown', onPointerDown);
       dom.removeEventListener('pointermove', onPointerMove);
       dom.removeEventListener('pointerup', onPointerUp);

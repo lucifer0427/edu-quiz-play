@@ -214,9 +214,11 @@
           "visualSpec": {
             "templateId": "flow_cause",
             "params": {
-              "step1": "對齊個十百位",
-              "step2": "從個位往左算",
-              "step3": "檢查進位與借位"
+              "nodes": [
+                "對齊個十百位",
+                "從個位往左算",
+                "檢查進位與借位"
+              ]
             },
             "spatialLabels": [
               {
@@ -300,9 +302,9 @@
           "visualSpec": {
             "templateId": "rect_geometry",
             "params": {
-              "width": 9,
               "height": 5,
-              "unit": "公分"
+              "unit": "公分",
+              "base": 9
             },
             "spatialLabels": [
               {

@@ -174,4 +174,48 @@ const dueTotal = countDueWrongQuestions(
 );
 assert.equal(dueTotal, 2);
 
+// 5. relearning 低穩定度復原上限、熟練度一致與原型汙染防護
+const unconsolidatedRelearning = {
+  ...createInitialFsrsCard('q-cap', t0),
+  state: 'relearning',
+  stability: 0.4,
+  difficulty: 7,
+  reps: 2,
+  lapses: 1,
+};
+const recovered = reviewFsrsCard(
+  unconsolidatedRelearning,
+  'q-cap',
+  { wasCorrect: true, usedHint: false, responseTimeMs: 4000 },
+  t0,
+);
+assert.equal(recovered.scheduledDays, 1);
+
+const highStabRelearning = {
+  ...createInitialFsrsCard('q-relearn-stage', t0),
+  stability: 25,
+  state: 'relearning',
+  reps: 4,
+};
+assert.equal(isCardMastered(highStabRelearning), false);
+const relearnStage = getMasteryStage(highStabRelearning);
+assert.equal(relearnStage.level, 'new');
+assert.equal(relearnStage.emoji, '🌱');
+assert.equal(relearnStage.label, '待重練複習');
+
+const poisonedExisting = Object.assign(Object.create(null), {
+  __proto__: existingValid,
+  constructor: existingValid,
+});
+const safeMigrated = migrateWrongIdsToFsrs(
+  ['__proto__', 'constructor', 'prototype', 'q-safe'],
+  poisonedExisting,
+  t0,
+);
+assert.deepEqual(Object.keys(safeMigrated), ['q-safe']);
+assert.equal(
+  Object.prototype.hasOwnProperty.call(Object.prototype, 'questionId'),
+  false,
+);
+
 console.log('FSRS 引擎單元檢查通過（遷移 / Rating / 排程推進 / lapses / 熟練階段全數驗證）');
