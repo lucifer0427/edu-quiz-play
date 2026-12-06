@@ -166,6 +166,9 @@ export function BattleArena({
   const [conceptDrawerLoading, setConceptDrawerLoading] = useState(false);
   const [conceptDrawerLesson, setConceptDrawerLesson] =
     useState<LessonScript | null>(null);
+  const [drawerActiveSteps, setDrawerActiveSteps] = useState<
+    Record<string, number>
+  >({});
   const [scratchpadOpen, setScratchpadOpen] = useState(false);
   const [numericFillMode, setNumericFillMode] = useState(false);
   const [numericInput, setNumericInput] = useState('');
@@ -1519,12 +1522,35 @@ export function BattleArena({
                         {scene.narrationText}
                       </p>
                       {scene.visualSpec && (
-                        <LessonDiagram spec={scene.visualSpec} />
+                        <LessonDiagram
+                          spec={scene.visualSpec}
+                          activeStepIndex={
+                            scene.workedExampleData
+                              ? (drawerActiveSteps[scene.sceneId] ?? 0)
+                              : undefined
+                          }
+                          onNodeSpeak={(text) => {
+                            playTap();
+                            if (!speechAvailable) return;
+                            speakText(text, 'zh-TW', {
+                              grade: stageGrade,
+                              slowMode: speechSlowMode,
+                            });
+                          }}
+                        />
                       )}
                       {scene.workedExampleData && (
                         <WorkedExampleSplit
                           compact
                           data={scene.workedExampleData}
+                          activeStepIndex={drawerActiveSteps[scene.sceneId] ?? 0}
+                          onActiveStepChange={(stepIdx) => {
+                            playTap();
+                            setDrawerActiveSteps((prev) => ({
+                              ...prev,
+                              [scene.sceneId]: stepIdx,
+                            }));
+                          }}
                         />
                       )}
                       {scene.cognitiveChunks.length > 0 && (

@@ -181,6 +181,21 @@ function buildAnchorVisualSpec(
       };
     }
 
+    if (/位值|萬以內|千以內|百以內|十位|百位|千位|進位|退位|錢幣|湊十/.test(contextText)) {
+      const sampleVal = /10000|萬/.test(contextText)
+        ? 2045
+        : /1000|千/.test(contextText)
+          ? 308
+          : 46;
+      return {
+        templateId: 'place_value',
+        params: { value: sampleVal },
+        spatialLabels: [
+          { id: 'l1', text: '點欄位看積木數量', anchorPointId: 'bottom' },
+        ],
+      };
+    }
+
     if (/因數|倍數|數線|小數|負數|整數|規律/.test(contextText)) {
       return {
         templateId: 'number_line',
@@ -242,6 +257,34 @@ function buildAnchorVisualSpec(
       ?.map((t) => clampSpatialLabel(t, '單元重點'))
       .filter(Boolean)
       .slice(0, 4) ?? [];
+
+  if (/循環|蒸發|凝結|降水|四季|晝夜|月相|生命週期|昆蟲|變態|食物鏈/.test(contextText)) {
+    const cycleNodes =
+      lessonNodes.length >= 3
+        ? lessonNodes
+        : ['初始階段', '受熱或變化', '形成結果', '回到起點循環'];
+    return {
+      templateId: 'cycle_loop',
+      params: { nodes: cycleNodes },
+      spatialLabels: [
+        { id: 'l1', text: '自然循環順序圖', anchorPointId: 'bottom' },
+      ],
+    };
+  }
+
+  if (/歷史|朝代|年代|先後|時代|演變|台灣史|臺灣史|日治|清領|荷西|史前/.test(contextText)) {
+    const timeNodes =
+      lessonNodes.length >= 2
+        ? lessonNodes
+        : ['早期背景', '關鍵轉折', '發展與影響'];
+    return {
+      templateId: 'timeline',
+      params: { nodes: timeNodes },
+      spatialLabels: [
+        { id: 'l1', text: '歷史演進時間軸', anchorPointId: 'bottom' },
+      ],
+    };
+  }
 
   if (lessonNodes.length >= 2) {
     return {
@@ -519,6 +562,21 @@ function buildWorkedExampleVisualSpec(
   const stmt = workedExampleData.problemStatement ?? '';
 
   if (subject === 'MATH') {
+    const pvNumMatch = /\b([1-9]\d{1,3})\b/.exec(stmt);
+    if (
+      /位值|千位|百位|十位|個位|寫成阿拉伯數字|幾張一千元|幾個百/.test(stmt) &&
+      pvNumMatch
+    ) {
+      const val = Math.max(10, Math.min(9999, Number(pvNumMatch[1])));
+      return {
+        templateId: 'place_value',
+        params: { value: val },
+        spatialLabels: [
+          { id: 'l1', text: `數值 ${val} 位值圖`, anchorPointId: 'bottom' },
+        ],
+      };
+    }
+
     const fracMatch = /(\d+)\s*\/\s*(\d+)/.exec(stmt);
     if (fracMatch) {
       const num = Math.max(1, Math.min(12, Number(fracMatch[1])));
@@ -623,7 +681,7 @@ export function synthesizeLessonForStage(
 
   const anchorNarration =
     sanitizeLessonText(
-      `歡迎來到「${cleanTitle}」觀念微課程！先看上方圖解掌握核心概念：${chunks.join('；')}。`,
+      `歡迎來到「${cleanTitle}」！先看上方圖解，再點讀下方 ${chunks.length} 張重點卡掌握核心觀念。`,
     ) || `一起透過圖解認識「${cleanTitle}」的核心概念！`;
 
   const stepFlowNarration =
@@ -639,7 +697,9 @@ export function synthesizeLessonForStage(
       : '接著透過一題真實例題，結合上方拆解圖對照正確思考脈絡與常見誤區，建立穩固的判斷標準。';
 
   const warmupNarration =
-    '最後來一題零懲罰暖身小試，答錯也能再試一次，準備好就能直接上場挑戰！';
+    questions.length > 0
+      ? `準備好挑戰「${cleanTitle}」的 ${questions.length} 題實戰關卡了嗎？先答對這題零懲罰暖身，就能解鎖 +10 XP！`
+      : '最後來一題零懲罰暖身小試，答對就能解鎖 +10 XP 並上場挑戰！';
 
   const scenes: LessonScene[] = [
     {

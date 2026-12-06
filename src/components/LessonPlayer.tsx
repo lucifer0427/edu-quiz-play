@@ -35,6 +35,7 @@ export interface LessonPlayerProps {
   onToggleAutoRead?: () => void;
   onCompleteAndStartQuiz: () => void;
   onCompleteAndExit: () => void;
+  onSkipToQuizWithoutReward?: () => void;
   onExit: () => void;
 }
 
@@ -48,14 +49,18 @@ export function LessonPlayer({
   onToggleAutoRead,
   onCompleteAndStartQuiz,
   onCompleteAndExit,
+  onSkipToQuizWithoutReward,
   onExit,
 }: LessonPlayerProps) {
   const [sceneIndex, setSceneIndex] = useState(0);
   const [warmupSelected, setWarmupSelected] = useState<number | null>(null);
+  const [warmupPassedOnce, setWarmupPassedOnce] = useState(false);
   const [checkedChunks, setCheckedChunks] = useState<Record<string, boolean>>(
     {},
   );
   const [tutorStatus, setTutorStatus] = useState<'idle' | 'understood' | 'reexplain'>('idle');
+  const [workedExampleActiveStep, setWorkedExampleActiveStep] = useState<number>(0);
+  const [showExtraNotes, setShowExtraNotes] = useState(false);
   const speechAvailable = isSpeechSupported();
 
   const scenes = lesson.scenes;
@@ -65,11 +70,33 @@ export function LessonPlayer({
   const isLowerGrade = lesson.ageBand === 'AGE_6_8_LOWER';
   const speechGrade = isLowerGrade ? 2 : 5;
 
+  const hasWarmupScene = scenes.some(
+    (scene) => scene.componentType === 'WARMUP_CHECK',
+  );
+  const warmupPassed =
+    !hasWarmupScene ||
+    warmupPassedOnce ||
+    (currentScene?.componentType === 'WARMUP_CHECK' &&
+      currentScene.warmupCheck !== undefined &&
+      warmupSelected === currentScene.warmupCheck.answerIndex);
+
+  const handleDiagramNodeSpeak = (text: string) => {
+    playTap();
+    if (!speechAvailable) return;
+    speakText(text, 'zh-TW', {
+      grade: speechGrade,
+      slowMode: speechSlowMode,
+    });
+  };
+
   useEffect(() => {
     setSceneIndex(0);
     setWarmupSelected(null);
+    setWarmupPassedOnce(false);
     setCheckedChunks({});
     setTutorStatus('idle');
+    setWorkedExampleActiveStep(0);
+    setShowExtraNotes(false);
     return () => {
       stopSpeech();
     };
@@ -94,49 +121,94 @@ export function LessonPlayer({
 
   const progressPercent = Math.round(((sceneIndex + 1) / scenes.length) * 100);
 
+  const sceneStageLabel = (() => {
+    if (currentScene.componentType === 'WORKED_EXAMPLE_SPLIT') {
+      return '示範對比';
+    }
+    if (currentScene.componentType === 'WARMUP_CHECK') {
+      return '暖身確認';
+    }
+    if (currentScene.componentType === 'TOPIC_SIGNAL_BOX') {
+      return '延伸補充';
+    }
+    if (currentScene.componentType === 'SPATIAL_3D_SCENE') {
+      return '空間觀察';
+    }
+    return sceneIndex === 0 ? '觀念圖解' : '思考流程';
+  })();
+
   const tutorIntro = (() => {
     if (sceneIndex === 0) {
       return isLowerGrade
-        ? '嗨！我是小智家教老師，今天我會陪你一起把這課慢慢看懂喔！'
-        : '嗨！我是小智老師，先花一分鐘跟我一起抓穩這課的核心觀念，等一下闖關會更順手！';
+        ? '我是小智老師，先看圖解，再點讀下方重點卡喔！'
+        : '我是小智老師，先抓穩這課的核心觀念，等一下闖關會更順手！';
     }
     if (currentScene.componentType === 'WORKED_EXAMPLE_SPLIT') {
       return isLowerGrade
-        ? '現在老師帶你一起看一題示範題，我們一步一步慢慢想，不急喔！'
-        : '接下來我們直接看一題實戰例題！跟著老師的三步驟拆解，看看最常考的陷阱在哪裡。';
+        ? '一起看示範題，左邊看步驟、右邊避開陷阱！'
+        : '看一題實戰拆解：左邊照步驟思考，右邊避開最常見的陷阱。';
     }
     if (currentScene.componentType === 'WARMUP_CHECK') {
-      return '進場前我們先做一題暖身小練習！答錯也沒關係，這題不會扣血，老師會陪你一起看提示。';
+      return '進場前零扣血暖身！答對就能解鎖 +10 XP 與實戰挑戰喔！';
+    }
+    if (currentScene.componentType === 'TOPIC_SIGNAL_BOX') {
+      return '這區是延伸補充，幫你把觀念連得更完整！';
     }
     return isLowerGrade
-      ? '我們把剛剛學到的重點整理成小地圖，這樣等一下就不會忘記囉！'
-      : '我們把本課重點連成一張知識架構圖，作答時就能快速找出線索！';
+      ? '把剛剛學到的重點連成小地圖，等一下就不會忘記！'
+      : '把本課重點連成知識架構，作答時能更快找出線索！';
   })();
 
-  const tutorReexplainText = (() => {
-    const parts: string[] = [];
-    if (currentScene.analogyAnchor) {
-      parts.push(`你可以這樣記：${currentScene.analogyAnchor}`);
-    }
-    if (currentScene.cognitiveChunks.length > 0) {
-      parts.push(
-        `只要記住這幾件事：${currentScene.cognitiveChunks
-          .map((c, i) => `第 ${i + 1} 點，${c}`)
-          .join('；')}。`,
-      );
-    }
+  const eliminatedWarmupOptionIndex = (() => {
     if (
-      currentScene.componentType === 'WORKED_EXAMPLE_SPLIT' &&
-      currentScene.workedExampleData?.commonErrorContrast
+      tutorStatus !== 'reexplain' ||
+      currentScene.componentType !== 'WARMUP_CHECK' ||
+      !currentScene.warmupCheck
     ) {
-      parts.push(currentScene.workedExampleData.commonErrorContrast);
+      return null;
+    }
+    const { options, answerIndex } = currentScene.warmupCheck;
+    const candidate = options.findIndex(
+      (_opt, idx) => idx !== answerIndex && idx !== warmupSelected,
+    );
+    if (candidate >= 0) return candidate;
+    const fallback = options.findIndex((_opt, idx) => idx !== answerIndex);
+    return fallback >= 0 ? fallback : null;
+  })();
+
+  const firstUncheckedChunkIdx = currentScene.cognitiveChunks.findIndex(
+    (_chunk, idx) => !checkedChunks[`${currentScene.sceneId}-${idx}`],
+  );
+
+  const tutorReexplainText = (() => {
+    if (currentScene.componentType === 'WORKED_EXAMPLE_SPLIT') {
+      const firstStep = currentScene.workedExampleData?.steps[0];
+      const trap = currentScene.workedExampleData?.commonErrorContrast;
+      return [
+        firstStep ? `先看第 1 步：「${firstStep}」` : '先看左欄第 1 步找線索。',
+        trap ? `再特別留意紅框陷阱：${trap}` : '',
+      ]
+        .filter(Boolean)
+        .join(' ');
     }
     if (
       currentScene.componentType === 'WARMUP_CHECK' &&
       currentScene.warmupCheck
     ) {
+      const eliminatedHint =
+        eliminatedWarmupOptionIndex !== null
+          ? `小智老師先幫你排除第 ${eliminatedWarmupOptionIndex + 1} 個選項「${currentScene.warmupCheck.options[eliminatedWarmupOptionIndex]}」，`
+          : '';
+      return `${eliminatedHint}試著從剩下的選項中，找出符合題幹條件的答案！提示：${currentScene.warmupCheck.feedbackRetry}`;
+    }
+    const parts: string[] = [];
+    if (currentScene.analogyAnchor) {
+      parts.push(`你可以這樣想：${currentScene.analogyAnchor}`);
+    }
+    if (currentScene.cognitiveChunks.length > 0) {
+      const targetIdx = firstUncheckedChunkIdx >= 0 ? firstUncheckedChunkIdx : 0;
       parts.push(
-        `這題暖身題你可以先想一想：「${currentScene.warmupCheck.prompt}」，記得先把四個選項都看一遍再選喔！`,
+        `建議先看上方圖解，再點讀第 ${targetIdx + 1} 張重點卡：「${currentScene.cognitiveChunks[targetIdx]}」。`,
       );
     }
     return parts.join(' ');
@@ -148,6 +220,8 @@ export function LessonPlayer({
     stopSpeech();
     setWarmupSelected(null);
     setTutorStatus('idle');
+    setWorkedExampleActiveStep(0);
+    setShowExtraNotes(false);
     setSceneIndex((prev) => prev - 1);
   };
 
@@ -157,6 +231,8 @@ export function LessonPlayer({
     stopSpeech();
     setWarmupSelected(null);
     setTutorStatus('idle');
+    setWorkedExampleActiveStep(0);
+    setShowExtraNotes(false);
     setSceneIndex((prev) => prev + 1);
   };
 
@@ -164,6 +240,7 @@ export function LessonPlayer({
     if (!currentScene.warmupCheck) return;
     setWarmupSelected(idx);
     if (idx === currentScene.warmupCheck.answerIndex) {
+      setWarmupPassedOnce(true);
       playCorrect(1);
     } else {
       playWrong();
@@ -187,10 +264,13 @@ export function LessonPlayer({
         </button>
 
         <div className="flex items-center gap-2.5">
+          <span className="rounded-lg bg-sky-50 px-2 py-0.5 text-[11px] font-black text-sky-700">
+            {sceneStageLabel}
+          </span>
           <span className="text-xs font-black text-slate-700 sm:text-sm">
             第 {sceneIndex + 1} / {scenes.length} 幕
           </span>
-          <div className="h-2.5 w-28 overflow-hidden rounded-full bg-slate-100 sm:w-40">
+          <div className="h-2.5 w-24 overflow-hidden rounded-full bg-slate-100 sm:w-36">
             <div
               className="h-full rounded-full bg-sky-500 transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
@@ -393,6 +473,7 @@ export function LessonPlayer({
               <LessonDiagram
                 key={currentScene.sceneId}
                 spec={currentScene.visualSpec}
+                onNodeSpeak={handleDiagramNodeSpeak}
               />
             )}
 
@@ -403,20 +484,54 @@ export function LessonPlayer({
             </div>
 
             {currentScene.analogyAnchor && (
-              <div className="flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-xs font-bold text-amber-900 sm:text-sm">
-                <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                <span>生活類比：{currentScene.analogyAnchor}</span>
+              <div className="rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-2.5 text-xs font-bold text-amber-900 sm:text-sm">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTap();
+                    setShowExtraNotes((prev) => !prev);
+                  }}
+                  aria-expanded={showExtraNotes || tutorStatus === 'reexplain'}
+                  className="flex w-full items-center justify-between gap-2 text-left font-black text-amber-900"
+                >
+                  <span className="flex items-center gap-2">
+                    <Lightbulb className="h-4 w-4 shrink-0 text-amber-600" />
+                    <span>生活類比小故事（點擊展開）</span>
+                  </span>
+                  <span className="text-[11px] text-amber-700">
+                    {showExtraNotes || tutorStatus === 'reexplain' ? '收起 ▲' : '看例子 ▼'}
+                  </span>
+                </button>
+                {(showExtraNotes || tutorStatus === 'reexplain') && (
+                  <p className="mt-2 border-t border-amber-200/70 pt-2 leading-relaxed">
+                    {currentScene.analogyAnchor}
+                  </p>
+                )}
               </div>
             )}
 
             <div className="space-y-1.5">
-              <div className="text-[11px] font-black text-slate-400">
-                點擊重點卡可單獨朗讀並標記「我看懂了」：
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-black text-slate-500">
+                <span>點擊重點卡可單獨朗讀並標記「我看懂了」：</span>
+                <span className="rounded-full bg-sky-100 px-2 py-0.5 text-sky-800">
+                  已掌握{' '}
+                  {
+                    currentScene.cognitiveChunks.filter(
+                      (_c, i) => checkedChunks[`${currentScene.sceneId}-${i}`],
+                    ).length
+                  }{' '}
+                  / {currentScene.cognitiveChunks.length} 個重點
+                </span>
               </div>
               <div className="grid gap-2 sm:grid-cols-2">
                 {currentScene.cognitiveChunks.map((chunk, idx) => {
                   const key = `${currentScene.sceneId}-${idx}`;
                   const checked = Boolean(checkedChunks[key]);
+                  const isTutorHighlighted =
+                    tutorStatus === 'reexplain' &&
+                    !checked &&
+                    idx ===
+                      (firstUncheckedChunkIdx >= 0 ? firstUncheckedChunkIdx : 0);
                   return (
                     <button
                       key={idx}
@@ -435,10 +550,14 @@ export function LessonPlayer({
                         }
                       }}
                       aria-pressed={checked}
-                      className={`flex items-start justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-xs font-black transition sm:text-sm ${
+                      className={`flex items-start justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left font-black transition ${
+                        isLowerGrade ? 'text-sm' : 'text-xs sm:text-sm'
+                      } ${
                         checked
                           ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
-                          : 'border-sky-200 bg-sky-50/70 text-sky-900 hover:bg-sky-100/70'
+                          : isTutorHighlighted
+                            ? 'border-amber-400 bg-amber-50/80 text-amber-950 ring-2 ring-amber-400'
+                            : 'border-sky-200 bg-sky-50/70 text-sky-900 hover:bg-sky-100/70'
                       }`}
                     >
                       <span className="flex items-start gap-2">
@@ -466,6 +585,8 @@ export function LessonPlayer({
               <LessonDiagram
                 key={currentScene.sceneId}
                 spec={currentScene.visualSpec}
+                activeStepIndex={workedExampleActiveStep}
+                onNodeSpeak={handleDiagramNodeSpeak}
               />
             )}
 
@@ -476,7 +597,12 @@ export function LessonPlayer({
             {currentScene.workedExampleData && (
               <WorkedExampleSplit
                 data={currentScene.workedExampleData}
-                title="正反示範對比（看懂步驟與常見陷阱）"
+                title="正反示範對比（點擊步驟可同步亮起上方圖解）"
+                activeStepIndex={workedExampleActiveStep}
+                onActiveStepChange={(stepIdx) => {
+                  playTap();
+                  setWorkedExampleActiveStep(stepIdx);
+                }}
               />
             )}
 
@@ -593,6 +719,7 @@ export function LessonPlayer({
               <LessonDiagram
                 key={currentScene.sceneId}
                 spec={currentScene.visualSpec}
+                onNodeSpeak={handleDiagramNodeSpeak}
               />
             )}
 
@@ -611,21 +738,32 @@ export function LessonPlayer({
                     const isPicked = warmupSelected === idx;
                     const isRight =
                       idx === currentScene.warmupCheck!.answerIndex;
+                    const isEliminated = eliminatedWarmupOptionIndex === idx;
                     let cls =
                       'border-slate-200 bg-white text-slate-800 hover:bg-amber-50';
                     if (isPicked) {
                       cls = isRight
                         ? 'border-emerald-500 bg-emerald-500 text-white'
                         : 'border-rose-400 bg-rose-500 text-white';
+                    } else if (isEliminated) {
+                      cls =
+                        'border-slate-200 bg-slate-100 text-slate-400 line-through';
                     }
                     return (
                       <button
                         key={idx}
                         type="button"
                         onClick={() => handleSelectWarmup(idx)}
-                        className={`rounded-xl border-2 px-4 py-3 text-left text-sm font-black transition ${cls}`}
+                        className={`flex items-center justify-between gap-2 rounded-xl border-2 px-4 py-3 text-left text-sm font-black transition ${cls}`}
                       >
-                        {idx + 1}. {opt}
+                        <span>
+                          {idx + 1}. {opt}
+                        </span>
+                        {isEliminated && !isPicked && (
+                          <span className="shrink-0 rounded-md bg-slate-200 px-1.5 py-0.5 text-[10px] font-black text-slate-600 no-underline">
+                            可先排除
+                          </span>
+                        )}
                       </button>
                     );
                   })}
@@ -642,7 +780,7 @@ export function LessonPlayer({
                     <span>
                       {warmupSelected === currentScene.warmupCheck.answerIndex
                         ? `✅ 小智老師：${currentScene.warmupCheck.feedbackCorrect}`
-                        : `💡 小智老師陪你再想想：${currentScene.warmupCheck.feedbackRetry}`}
+                        : `💡 小智老師陪你再想想（零扣血，可直接重選）：${currentScene.warmupCheck.feedbackRetry}`}
                     </span>
                     {speechAvailable && (
                       <button
@@ -691,7 +829,7 @@ export function LessonPlayer({
               <span>下一幕</span>
               <ArrowRight className="h-4 w-4" />
             </button>
-          ) : (
+          ) : warmupPassed ? (
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
@@ -714,7 +852,35 @@ export function LessonPlayer({
                 className="btn-3d inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 text-sm font-black text-slate-900 shadow-[0_4px_0_#d97706] hover:bg-amber-300 sm:text-base"
               >
                 <Swords className="h-5 w-5" />
-                <span>完成學習，進入實戰驗證！</span>
+                <span>
+                  完成學習，進入實戰驗證！
+                  {!alreadyCompleted ? ' (+10 XP)' : ''}
+                </span>
+              </button>
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                disabled
+                className="cursor-not-allowed rounded-2xl border-2 border-slate-200 bg-slate-100 px-4 py-2.5 text-xs font-black text-slate-500 sm:text-sm"
+              >
+                請先答對上方暖身小試（解鎖 +10 XP）
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  stopSpeech();
+                  if (onSkipToQuizWithoutReward) {
+                    onSkipToQuizWithoutReward();
+                  } else {
+                    onExit();
+                  }
+                }}
+                className="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-black text-slate-600 hover:bg-slate-50 sm:text-sm"
+              >
+                跳過暖身，直接挑戰測驗
               </button>
             </div>
           )}

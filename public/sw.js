@@ -1,4 +1,4 @@
-const CACHE_NAME = 'edu-quiz-play-v5';
+const CACHE_NAME = 'edu-quiz-play-v6';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('message', (event) => {

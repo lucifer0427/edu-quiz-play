@@ -29,6 +29,7 @@ import { DailyMissionCard } from '../DailyMissionCard';
 import { EyeCareModal } from '../EyeCareModal';
 import { HeroShop } from '../HeroShop';
 import { Navbar } from '../Navbar';
+import { LessonDiagram } from '../lesson-diagrams/LessonDiagram';
 import { LessonPlayer } from '../LessonPlayer';
 import { MathToolsModal } from '../MathToolsModal';
 import { ProfileSelectorModal } from '../ProfileSelectorModal';
@@ -411,6 +412,77 @@ describe('LessonPlayer & WrongBook', () => {
     expect(screen.getByText('第 1 / 1 幕')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /進入實戰驗證/ }));
+    expect(onCompleteAndStartQuiz).toHaveBeenCalledTimes(1);
+  });
+
+  it('LessonPlayer gates +10 XP completion until WARMUP_CHECK is answered correctly, supports tutor elimination hint and skip without reward', () => {
+    const onCompleteAndStartQuiz = vi.fn();
+    const onSkipToQuizWithoutReward = vi.fn();
+    const warmupLesson: typeof SAMPLE_LESSON = {
+      ...SAMPLE_LESSON,
+      lessonId: 'lesson-warmup-test',
+      scenes: [
+        {
+          sceneId: 's-warmup',
+          componentType: 'WARMUP_CHECK',
+          title: '暖身小試',
+          narrationText: '先答對這題暖身題再上場！',
+          cognitiveChunks: ['看清題幹條件'],
+          warmupCheck: {
+            prompt: '3 + 5 等於多少？',
+            options: ['7', '8', '9'],
+            answerIndex: 1,
+            feedbackCorrect: '答對了！3 + 5 = 8。',
+            feedbackRetry: '再數一次看看喔！',
+          },
+          factGroundingSourceId: '115-s1/g1/math#u1',
+        },
+      ],
+    };
+
+    render(
+      <LessonPlayer
+        lesson={warmupLesson}
+        stage={SAMPLE_STAGE}
+        alreadyCompleted={false}
+        onCompleteAndStartQuiz={onCompleteAndStartQuiz}
+        onCompleteAndExit={vi.fn()}
+        onSkipToQuizWithoutReward={onSkipToQuizWithoutReward}
+        onExit={vi.fn()}
+      />,
+    );
+
+    // Before answering correctly, completion button is disabled
+    expect(
+      screen.getByRole('button', { name: /請先答對上方暖身小試/ }),
+    ).toBeDisabled();
+
+    // Asking tutor for help highlights 1 wrong option to eliminate
+    fireEvent.click(
+      screen.getByRole('button', { name: /老師，這段我有點不懂/ }),
+    );
+    expect(screen.getByText('可先排除')).toBeInTheDocument();
+
+    // Wrong answer keeps completion locked and shows retry message
+    fireEvent.click(screen.getByRole('button', { name: /1\. 7/ }));
+    expect(screen.getByText(/小智老師陪你再想想/)).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /請先答對上方暖身小試/ }),
+    ).toBeDisabled();
+
+    // Skipping without reward invokes onSkipToQuizWithoutReward, NOT onCompleteAndStartQuiz
+    fireEvent.click(
+      screen.getByRole('button', { name: /跳過暖身，直接挑戰測驗/ }),
+    );
+    expect(onSkipToQuizWithoutReward).toHaveBeenCalledTimes(1);
+    expect(onCompleteAndStartQuiz).not.toHaveBeenCalled();
+
+    // Selecting the right answer unlocks +10 XP completion
+    fireEvent.click(screen.getByRole('button', { name: /2\. 8/ }));
+    expect(screen.getByText(/答對了！3 \+ 5 = 8/)).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole('button', { name: /完成學習，進入實戰驗證/ }),
+    );
     expect(onCompleteAndStartQuiz).toHaveBeenCalledTimes(1);
   });
 
@@ -949,7 +1021,10 @@ describe('Engagement, Hanzi & Deep Teaching Features', () => {
     expect(
       screen.getByRole('img', { name: '認識植物 知識心智圖' }),
     ).toBeInTheDocument();
-    expect(screen.getByText('根部功能：吸收水分養分')).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole('button', { name: /重點 1：根部功能/ }),
+    );
+    expect(screen.getByText(/根部功能：吸收水分養分/)).toBeInTheDocument();
 
     // Advance to Scene 3 (WORKED_EXAMPLE_SPLIT)
     fireEvent.click(screen.getByRole('button', { name: '下一幕' }));
@@ -960,5 +1035,58 @@ describe('Engagement, Hanzi & Deep Teaching Features', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('三步解題流程')).toBeInTheDocument();
     expect(screen.getByText(/1\/2 \+ 1\/2 = \?/)).toBeInTheDocument();
+  });
+
+  it('LessonDiagram renders place_value, cycle_loop, and timeline templates with click-to-speak focus', () => {
+    const onNodeSpeak = vi.fn();
+
+    const { rerender } = render(
+      <LessonDiagram
+        spec={{
+          templateId: 'place_value',
+          params: { value: 6045 },
+          spatialLabels: [{ id: 'l1', text: '位值積木圖', anchorPointId: 'bottom' }],
+        }}
+        onNodeSpeak={onNodeSpeak}
+      />,
+    );
+    expect(
+      screen.getByRole('img', { name: '位值積木定位板：6045' }),
+    ).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole('button', { name: /百位是 0/ }),
+    );
+    expect(onNodeSpeak).toHaveBeenCalledWith(
+      expect.stringContaining('百位是 0'),
+    );
+    expect(screen.getByText(/百位：0/)).toBeInTheDocument();
+
+    rerender(
+      <LessonDiagram
+        spec={{
+          templateId: 'cycle_loop',
+          params: { nodes: ['蒸發上升', '高空凝結', '降雨回流'] },
+          spatialLabels: [{ id: 'l1', text: '水循環', anchorPointId: 'bottom' }],
+        }}
+        onNodeSpeak={onNodeSpeak}
+      />,
+    );
+    expect(screen.getByRole('img', { name: '循環關係圖' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /循環階段 2/ }));
+    expect(onNodeSpeak).toHaveBeenCalledWith('高空凝結');
+
+    rerender(
+      <LessonDiagram
+        spec={{
+          templateId: 'timeline',
+          params: { nodes: ['荷西時期', '清領時期', '日治時期'] },
+          spatialLabels: [{ id: 'l1', text: '台灣歷史軸', anchorPointId: 'bottom' }],
+        }}
+        onNodeSpeak={onNodeSpeak}
+      />,
+    );
+    expect(screen.getByRole('img', { name: '時間演進軸' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /時期 1/ }));
+    expect(onNodeSpeak).toHaveBeenCalledWith('荷西時期');
   });
 });

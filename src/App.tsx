@@ -997,6 +997,11 @@ export function App() {
                 markLessonCompleted(activeLesson.lesson.lessonId);
                 setActiveLesson(null);
               }}
+              onSkipToQuizWithoutReward={() => {
+                const targetStage = activeLesson.stage;
+                setActiveLesson(null);
+                setActiveBattle({ stage: targetStage, mode: 'stage' });
+              }}
               onExit={() => setActiveLesson(null)}
             />
           </Suspense>

@@ -23,7 +23,10 @@ export type LessonDiagramTemplateId =
   | 'flow_cause'
   | 'concept_compare'
   | 'concept_map'
-  | 'clock_face';
+  | 'clock_face'
+  | 'place_value'
+  | 'cycle_loop'
+  | 'timeline';
 
 export interface SpatialLabel {
   id: string;

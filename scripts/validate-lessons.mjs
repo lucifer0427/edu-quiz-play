@@ -29,6 +29,9 @@ const ALLOWED_TEMPLATES = new Set([
   'concept_compare',
   'concept_map',
   'clock_face',
+  'place_value',
+  'cycle_loop',
+  'timeline',
 ]);
 const BANNED_SEDUCTIVE_TOKENS = [
   '吉祥物',
@@ -67,6 +70,21 @@ export function collectValidStageIds() {
     }
   }
   return stageIds;
+}
+
+export function collectStageQuestionCounts() {
+  const counts = new Map();
+  for (const filePath of walkJsonFiles(PACKS_DIR)) {
+    const pack = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    if (Array.isArray(pack.stages)) {
+      for (const stage of pack.stages) {
+        if (typeof stage.id === 'string' && Array.isArray(stage.questions)) {
+          counts.set(stage.id, stage.questions.length);
+        }
+      }
+    }
+  }
+  return counts;
 }
 
 export function collectSourceUnitIndex() {
@@ -114,6 +132,7 @@ export function validateLessonPack(
   validStageIds,
   sourceUnitIndex,
   seenLessonIds = new Set(),
+  stageQuestionCounts = new Map(),
 ) {
   const errors = [];
   if (!pack || typeof pack !== 'object') {
@@ -255,6 +274,37 @@ export function validateLessonPack(
       checkSeductiveTokens(scene.narrationText, sceneWhere, errors);
       checkSeductiveTokens(scene.analogyAnchor, sceneWhere, errors);
       checkSeductiveTokens(scene.topicSignalTitle, sceneWhere, errors);
+
+      if (typeof scene.narrationText === 'string') {
+        if (/「([^」]+)」的「\1」/.test(scene.narrationText)) {
+          errors.push(`${sceneWhere} narrationText 含重複標題語句「X」的「X」`);
+        }
+        const qCountMatch = /(\d+)\s*題關卡/.exec(scene.narrationText);
+        if (qCountMatch && stageQuestionCounts.has(lesson.stageId)) {
+          const actualCount = stageQuestionCounts.get(lesson.stageId);
+          if (Number(qCountMatch[1]) !== actualCount) {
+            errors.push(
+              `${sceneWhere} narrationText 題數描述（${qCountMatch[1]} 題）與題庫實際題數（${actualCount} 題）不符`,
+            );
+          }
+        }
+      }
+      if (
+        typeof scene.analogyAnchor === 'string' &&
+        /「[^」]*(?:的核|哪個運)」/.test(scene.analogyAnchor)
+      ) {
+        errors.push(`${sceneWhere} analogyAnchor 含截斷引號片段`);
+      }
+      if (Array.isArray(scene.cognitiveChunks)) {
+        scene.cognitiveChunks.forEach((chunk, idx) => {
+          if (
+            typeof chunk === 'string' &&
+            /「[^」]*(?:的核|哪個運)」/.test(chunk)
+          ) {
+            errors.push(`${sceneWhere} cognitiveChunks[${idx}] 含截斷引號片段`);
+          }
+        });
+      }
 
       if (scene.visualSpec) {
         if (!ALLOWED_TEMPLATES.has(scene.visualSpec.templateId)) {
@@ -505,6 +555,7 @@ function runGuardrailSelfTests(validStageIds, sourceUnitIndex) {
 function main() {
   const validStageIds = collectValidStageIds();
   const sourceUnitIndex = collectSourceUnitIndex();
+  const stageQuestionCounts = collectStageQuestionCounts();
   runGuardrailSelfTests(validStageIds, sourceUnitIndex);
 
   const files = walkJsonFiles(LESSONS_DIR);
@@ -529,6 +580,7 @@ function main() {
       validStageIds,
       sourceUnitIndex,
       seenLessonIds,
+      stageQuestionCounts,
     );
     allErrors.push(...errors);
 

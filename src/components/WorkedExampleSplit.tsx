@@ -6,6 +6,8 @@ interface WorkedExampleSplitProps {
   data: WorkedExampleData;
   compact?: boolean;
   title?: string;
+  activeStepIndex?: number;
+  onActiveStepChange?: (idx: number) => void;
   onDismiss?: () => void;
 }
 
@@ -13,6 +15,8 @@ export function WorkedExampleSplit({
   data,
   compact = false,
   title = '🧭 解題示範對比卡（先穩住觀念再繼續！）',
+  activeStepIndex,
+  onActiveStepChange,
   onDismiss,
 }: WorkedExampleSplitProps) {
   const [revealedCount, setRevealedCount] = useState<number>(() =>
@@ -64,22 +68,34 @@ export function WorkedExampleSplit({
           </div>
 
           <ol className="space-y-1.5">
-            {data.steps.slice(0, revealedCount).map((step, idx) => (
-              <li
-                key={idx}
-                className="rounded-lg bg-emerald-50/70 px-2.5 py-1.5 text-xs leading-relaxed font-bold text-slate-800 sm:text-sm"
-              >
-                {step}
-              </li>
-            ))}
+            {data.steps.slice(0, revealedCount).map((step, idx) => {
+              const isStepActive = activeStepIndex === idx;
+              return (
+                <li key={idx}>
+                  <button
+                    type="button"
+                    onClick={() => onActiveStepChange?.(idx)}
+                    className={`w-full rounded-lg px-2.5 py-1.5 text-left text-xs leading-relaxed font-bold transition sm:text-sm ${
+                      isStepActive
+                        ? 'bg-emerald-100 text-emerald-950 ring-2 ring-emerald-500'
+                        : 'bg-emerald-50/70 text-slate-800 hover:bg-emerald-100/70'
+                    }`}
+                  >
+                    {step}
+                  </button>
+                </li>
+              );
+            })}
           </ol>
 
           {!data.keepStepCardVisible && !allRevealed && (
             <button
               type="button"
-              onClick={() =>
-                setRevealedCount((prev) => Math.min(data.steps.length, prev + 1))
-              }
+              onClick={() => {
+                const nextCount = Math.min(data.steps.length, revealedCount + 1);
+                setRevealedCount(nextCount);
+                onActiveStepChange?.(nextCount - 1);
+              }}
               className="mt-2.5 inline-flex items-center gap-1 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-black text-emerald-800 hover:bg-emerald-100"
             >
               <span>
