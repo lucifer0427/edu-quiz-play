@@ -151,7 +151,7 @@ export function HanziPractice({
     clearFallbackCanvas();
 
     if (stageMode === 'demo') {
-      setStatusMessage('👀 看一看筆順怎麼寫，也可以點右上方聽發音喔！');
+      setStatusMessage('👀 看一看筆順怎麼寫，也可以點「聽字音與造詞」聽發音喔！');
     } else if (stageMode === 'trace') {
       setStatusMessage('✍️ 請沿著淡淡的字形描紅寫一次！');
     } else if (stageMode === 'dictation') {
@@ -575,6 +575,41 @@ export function HanziPractice({
                 <span>重播筆順動畫</span>
               </button>
             )}
+            {!fallbackCanvas && stageMode !== 'demo' && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTap();
+                    writerInstanceRef.current?.cancelQuiz();
+                    void writerInstanceRef.current?.quiz();
+                    setStatusMessage('✍️ 已重設畫布，請依筆順重新書寫！');
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-black text-slate-700 hover:bg-slate-100"
+                >
+                  <Eraser className="h-3.5 w-3.5" />
+                  <span>清除重寫</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (stageMode === 'dictation') {
+                      setDictationRevealed(true);
+                      setDictationPassed((prev) =>
+                        prev.includes(activeChar)
+                          ? prev
+                          : [...prev, activeChar],
+                      );
+                    }
+                    markCharacterCompleted(activeChar);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-1.5 text-xs font-black text-white shadow-2xs hover:bg-emerald-400"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  <span>我寫好了，完成本字 ✓</span>
+                </button>
+              </>
+            )}
             {fallbackCanvas && (
               <>
                 <button
@@ -728,7 +763,6 @@ export function HanziPractice({
               onClick={() => {
                 playTap();
                 setSelectedIndex((prev) => Math.max(0, prev - 1));
-                setStageMode('demo');
               }}
               className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-black text-slate-700 hover:bg-slate-50 disabled:opacity-40"
             >
@@ -742,7 +776,6 @@ export function HanziPractice({
                 setSelectedIndex((prev) =>
                   Math.min(wordList.length - 1, prev + 1),
                 );
-                setStageMode('demo');
               }}
               className="btn-3d rounded-xl bg-amber-400 px-5 py-2 text-xs font-black text-slate-900 shadow-[0_3px_0_#d97706] hover:bg-amber-300 disabled:opacity-40"
             >

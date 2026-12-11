@@ -152,7 +152,13 @@ export function TeacherPanel({
   const handleImportSheet = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = sheetUrl.trim();
-    if (!trimmed) return;
+    if (!trimmed) {
+      setFeedback({
+        type: 'error',
+        messages: ['請先貼上 Google 試算表「發布到網路（CSV）」的公開連結！'],
+      });
+      return;
+    }
 
     let parsedUrl: URL;
     try {

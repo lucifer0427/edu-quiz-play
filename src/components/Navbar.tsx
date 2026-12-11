@@ -122,7 +122,7 @@ export function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-amber-200 bg-white/95 backdrop-blur print:hidden">
+    <header className="sticky top-0 z-30 border-b-2 border-amber-200 bg-white shadow-xs print:hidden">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-sm">
@@ -138,7 +138,10 @@ export function Navbar({
           </div>
         </div>
 
-        <nav className="order-3 flex w-full items-center gap-1.5 overflow-x-auto pt-1 md:order-2 md:w-auto md:pt-0">
+        <nav
+          aria-label="主導覽"
+          className="order-3 flex w-full flex-wrap items-center gap-1.5 pt-1 xl:order-2 xl:w-auto xl:flex-nowrap xl:pt-0"
+        >
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -146,6 +149,7 @@ export function Navbar({
               <button
                 key={item.id}
                 type="button"
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => onChangeTab(item.id)}
                 className={`relative flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-bold transition ${
                   isActive
@@ -156,7 +160,10 @@ export function Navbar({
                 <Icon className="h-4 w-4" />
                 <span>{item.label}</span>
                 {item.badge !== undefined && item.badge > 0 && (
-                  <span className="ml-0.5 rounded-full bg-rose-500 px-1.5 py-0.5 text-[11px] leading-none font-black text-white">
+                  <span
+                    title={`今日到期複習 ${item.badge} 題`}
+                    className="ml-0.5 rounded-full bg-rose-500 px-1.5 py-0.5 text-[11px] leading-none font-black text-white"
+                  >
                     {item.badge}
                   </span>
                 )}
@@ -176,7 +183,7 @@ export function Navbar({
           )}
         </nav>
 
-        <div className="order-2 flex items-center gap-2.5 md:order-3">
+        <div className="order-2 flex items-center gap-2.5 xl:order-3">
           <div className="relative" ref={menuContainerRef}>
             <button
               type="button"

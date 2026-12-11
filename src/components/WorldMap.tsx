@@ -239,7 +239,7 @@ export function WorldMap({
   const loadedPack = packState.key === packKey ? packState.pack : null;
   const loadedLessonPack =
     packState.key === packKey ? packState.lessonPack : null;
-  const packLoading = packState.key === packKey && packState.loading;
+  const packLoading = packState.key !== packKey || packState.loading;
 
   const [examPlanPacks, setExamPlanPacks] = useState<
     Partial<Record<SubjectId, QuizPack | null>>
@@ -393,7 +393,11 @@ export function WorldMap({
           <div className="grid w-full grid-cols-3 gap-2.5 md:w-auto">
             <div className="rounded-2xl bg-white/90 px-4 py-3 text-center shadow-xs">
               <div className="text-xs font-bold text-slate-500">
-                {viewMode === 'classic' ? '蒐集星星' : '本科星星'}
+                {viewMode === 'classic'
+                  ? classicSubjectFilter === 'all'
+                    ? '綜合星星'
+                    : `${SUBJECT_META[classicSubjectFilter].shortName}星星`
+                  : `${curriculumMeta.shortName}星星`}
               </div>
               <div className="mt-0.5 flex items-center justify-center gap-1 text-xl font-black text-amber-500">
                 <Star className="h-5 w-5 fill-amber-400" />
@@ -426,6 +430,7 @@ export function WorldMap({
         dueWrongCount={dueWrongCount}
         totalWrongCount={progress.wrongQuestionIds.length}
         recommendedNext={recommendedNext}
+        isLoadingStages={packLoading}
         examSprint={examSprint}
         onStartStage={onStartStage}
         onStartLesson={onStartLesson}

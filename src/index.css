@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    scroll-padding-top: 7.5rem;
+  }
+
   body {
     font-family: 'Fredoka', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
     background-color: #fffbeb;

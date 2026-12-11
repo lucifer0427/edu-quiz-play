@@ -146,7 +146,9 @@ export function buildWorkedExampleFromQuestion(
     commonErrorContrast: detectCommonErrorContrast(question),
     selfExplanationPrompt: isLowerGrade
       ? undefined
-      : '想一想：這題在第一步是怎麼把題意轉換成算式或比較關係的？',
+      : question.subjectId === 'math'
+        ? '想一想：這題在第一步是怎麼把題意轉換成算式或比較關係的？'
+        : '想一想：這題是從哪個關鍵詞或線索判斷出正確答案的？',
     keepStepCardVisible: isLowerGrade,
   };
 }

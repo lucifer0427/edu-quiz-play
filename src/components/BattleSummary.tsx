@@ -100,7 +100,10 @@ export function BattleSummary({
               : '差一點點就成功了！'}
         </h2>
         <p className="mt-1 text-sm font-bold text-slate-500">
-          {stage.title} · 答對 {result.correctCount} / {result.totalCount} 題
+          {stage.title} ·{' '}
+          {result.repairedCount > 0
+            ? `首次答對 ${result.correctCount} / ${result.totalCount} 題（含重測共 ${result.correctCount + result.repairedCount} 題）`
+            : `答對 ${result.correctCount} / ${result.totalCount} 題`}
         </p>
 
         <div className="my-5 flex items-center justify-center gap-3">

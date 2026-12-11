@@ -619,9 +619,30 @@ export function ExamReview({
 
     const picked: Question[] = [];
     const usedPromptSet = new Set<string>();
-    const pushUnique = (q: Question): boolean => {
+    const normalizePrompt = (text: string) =>
+      text
+        .replace(/^(?:延伸|關於|在|配合)「[^」]+」[^：:，,]*[：:，,]\s*/g, '')
+        .replace(/請問|下列哪一個|下列何者|一共|總共|多少|幾個|幾條|「|」|？|\?|。|，|\s+/g, '')
+        .trim();
+    const isNearDuplicatePrompt = (prompt: string): boolean => {
+      const norm = normalizePrompt(prompt);
+      if (norm.length < 6) return false;
+      for (const existing of usedPromptSet) {
+        const existingNorm = normalizePrompt(existing);
+        if (existingNorm === norm) return true;
+        if (
+          existingNorm.length >= 6 &&
+          (existingNorm.includes(norm) || norm.includes(existingNorm))
+        ) {
+          return true;
+        }
+      }
+      return false;
+    };
+    const pushUnique = (q: Question, allowNearDupe = false): boolean => {
       const key = q.prompt.trim();
       if (usedPromptSet.has(key)) return false;
+      if (!allowNearDupe && isNearDuplicatePrompt(key)) return false;
       usedPromptSet.add(key);
       picked.push(q);
       return true;
@@ -1318,7 +1339,9 @@ export function ExamReview({
                   🌿 穩固中 {diagnostics.growingCount} 題
                 </span>
                 <span className="rounded-full bg-rose-100 px-2.5 py-1 text-rose-800">
-                  🔔 待複習／錯題 {diagnostics.dueCount} 題
+                  🔔 待複習錯題 {diagnostics.wrongCount} 題
+                  {diagnostics.dueCount !== diagnostics.wrongCount &&
+                    `（今日到期 ${diagnostics.dueCount} 題）`}
                 </span>
               </div>
             </div>

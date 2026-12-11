@@ -37,6 +37,7 @@ export interface DailyMissionCardProps {
     lessonCompleted: boolean;
     stars: number;
   } | null;
+  isLoadingStages?: boolean;
   examSprint?: ExamSprintSummary | null;
   onStartStage: (stage: Stage) => void;
   onStartLesson?: (lesson: LessonScript, stage: Stage) => void;
@@ -55,6 +56,7 @@ export function DailyMissionCard({
   dueWrongCount,
   totalWrongCount,
   recommendedNext,
+  isLoadingStages = false,
   examSprint,
   onStartStage,
   onStartLesson,
@@ -214,7 +216,11 @@ export function DailyMissionCard({
               1. 課業新進度（{activeGradeLabel}
               {activeSemester === 1 ? '上' : '下'} · {subjectShortName}）
             </div>
-            {recommendedNext ? (
+            {isLoadingStages ? (
+              <p className="mt-1 text-sm font-bold text-slate-500">
+                正在載入本科單元...
+              </p>
+            ) : recommendedNext ? (
               <p className="mt-1 text-sm font-black text-slate-800">
                 {recommendedNext.stage.title}
               </p>

@@ -113,7 +113,11 @@ function buildCognitiveChunks(
         exp.length >= 10 &&
         !/核心目標為|核心概念與現象|才是真正學以致用|能幫助我們真正理解/.test(exp)
       ) {
-        const shortExp = exp.length > 44 ? `${exp.slice(0, 42).replace(/[，、。；：]+$/, '')}。` : exp;
+        const firstSentence = exp.split(/(?<=[。！])/)[0]?.trim() || exp;
+        const shortExp =
+          firstSentence.length > 72
+            ? `${firstSentence.slice(0, 70).replace(/[，、。；：]+$/, '')}。`
+            : firstSentence;
         if (!chunks.includes(shortExp)) {
           chunks.push(shortExp);
         }
@@ -699,8 +703,8 @@ export function synthesizeLessonForStage(
 
   const exampleNarration =
     subject === 'MATH'
-      ? '實際帶算一題看看！先點上方圖解或左欄步驟對照運算，再留意右欄最常錯的地方。'
-      : '用真實例題練習判斷！先對照左欄思考線索，再檢查右欄容易混淆的陷阱。';
+      ? '實際帶算一題看看！先點上方圖解或「正確思考步驟」對照運算，再留意「易錯陷阱對比」最常錯的地方。'
+      : '用真實例題練習判斷！先對照「正確思考步驟」找出線索，再檢查「易錯陷阱對比」容易混淆的陷阱。';
 
   const warmupNarration =
     questions.length > 0
@@ -728,7 +732,7 @@ export function synthesizeLessonForStage(
       narrationText: exampleNarration,
       cognitiveChunks: [
         '先圈出已知條件再動手判斷',
-        '對照右欄避錯提醒避開常見陷阱',
+        '對照「易錯陷阱對比」避開常見陷阱',
       ],
       visualSpec: exampleVisualSpec,
       workedExampleData,

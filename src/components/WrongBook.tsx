@@ -265,7 +265,7 @@ export function WrongBook({
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-2xl font-black text-slate-800">
-              記憶樹錯題本（FSRS 排程）
+              記憶樹錯題本（共 {wrongItems.length} 題 · FSRS 排程）
             </h2>
             <p className="mt-1 text-sm font-medium text-slate-600">
               答對不會立刻消失，而是依記憶曲線跨日鞏固。平時建議每次 5 題，考前可切換集中掃雷！
@@ -553,7 +553,7 @@ export function WrongBook({
                   )}
                 </div>
 
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex items-start gap-2.5">
                     <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-xs font-black text-rose-700">
                       {idx + 1}
@@ -563,7 +563,7 @@ export function WrongBook({
                     </h3>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-1.5">
+                  <div className="flex shrink-0 flex-wrap items-center gap-1.5">
                     {onOpenLessonForQuestion && subjectId !== 'custom' && (
                       <button
                         type="button"

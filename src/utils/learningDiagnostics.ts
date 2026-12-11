@@ -172,6 +172,11 @@ export function buildSubjectDiagnostics(
       if (rank[a.status] !== rank[b.status]) {
         return rank[a.status] - rank[b.status];
       }
+      const chA = /^第\s*(\d+)\s*章/.exec(a.tag);
+      const chB = /^第\s*(\d+)\s*章/.exec(b.tag);
+      if (chA && chB) {
+        return Number(chA[1]) - Number(chB[1]);
+      }
       if (b.wrongCount !== a.wrongCount) return b.wrongCount - a.wrongCount;
       return b.totalQuestions - a.totalQuestions;
     });

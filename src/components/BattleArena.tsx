@@ -99,7 +99,7 @@ export function BattleArena({
   stage,
   selectedAvatarId,
   currentXp,
-  previousStars = 0,
+  previousStars,
   isWrongReviewMode = false,
   battleMode,
   focusMode = false,
@@ -455,6 +455,9 @@ export function BattleArena({
               setHeroAttacking(false);
               setMonsterHit(false);
             }, 450);
+            scheduleAnimTimer(() => {
+              setFloatingDmg(null);
+            }, 950);
           }
           playCorrect(1);
         } else {
@@ -503,6 +506,9 @@ export function BattleArena({
             setHeroAttacking(false);
             setMonsterHit(false);
           }, 450);
+          scheduleAnimTimer(() => {
+            setFloatingDmg(null);
+          }, 950);
         }
 
         if (isWrongReview) {
@@ -572,7 +578,10 @@ export function BattleArena({
   const finalizeBattle = useCallback(() => {
     clearReadLock();
     stopSpeech();
-    const totalCount = baseQuestionCount;
+    const totalCount =
+      monsterHp <= 0 && attemptOutcomes.length > 0
+        ? attemptOutcomes.length
+        : baseQuestionCount;
     const accuracy = totalCount > 0 ? correctCount / totalCount : 0;
     const survived = allowHeartElimination ? hearts > 0 : accuracy >= 0.4;
 
@@ -592,7 +601,7 @@ export function BattleArena({
     const isRepeatMasteredStaticStage =
       effectiveBattleMode === 'stage' &&
       !isDynamic &&
-      initialPrevStarsRef.current >= 3;
+      (initialPrevStarsRef.current ?? 0) >= 3;
     const coinsEarned = isRepeatMasteredStaticStage
       ? Math.max(5, Math.round(rawCoins * 0.3))
       : rawCoins;
@@ -642,6 +651,7 @@ export function BattleArena({
     isDynamic,
     isWrongReview,
     maxCombo,
+    monsterHp,
     onFinishBattle,
     repairedIds.length,
     solvedWrongIds,
@@ -657,7 +667,7 @@ export function BattleArena({
     stopSpeech();
     clearReadLock();
     const isLast = currentIndex >= queue.length - 1;
-    if ((allowHeartElimination && hearts <= 0) || isLast) {
+    if ((allowHeartElimination && hearts <= 0) || monsterHp <= 0 || isLast) {
       finalizeBattle();
       return;
     }
@@ -680,6 +690,7 @@ export function BattleArena({
     finalizeBattle,
     hearts,
     isNextLocked,
+    monsterHp,
     queue.length,
   ]);
 
@@ -1149,7 +1160,7 @@ export function BattleArena({
           )}
         </div>
 
-        <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex flex-col gap-3">
           {listeningMode &&
           (stage.subjectId === 'english' ||
             currentQuestion.subjectId === 'english') &&
@@ -1191,12 +1202,12 @@ export function BattleArena({
               </div>
             </div>
           ) : (
-            <h2 className="flex-1 text-xl leading-snug font-black text-slate-800 sm:text-2xl">
+            <h2 className="text-xl leading-snug font-black text-slate-800 sm:text-2xl">
               {currentQuestion.prompt}
             </h2>
           )}
 
-          <div className="flex flex-wrap shrink-0 items-center gap-2">
+          <div className="flex max-w-full flex-wrap items-center gap-2">
             {(stage.subjectId === 'math' ||
               currentQuestion.subjectId === 'math') && (
               <>
@@ -1371,11 +1382,11 @@ export function BattleArena({
                 <Lightbulb className="h-4 w-4" />
                 <span>
                   {hintLevel === 0
-                    ? '提示 (1/3)'
+                    ? '提示 (剩 3 次)'
                     : hintLevel === 1
-                      ? '再提示 (2/3)'
+                      ? '再提示 (剩 2 次)'
                       : hintLevel === 2
-                        ? '第一步 (3/3)'
+                        ? '第一步 (剩 1 次)'
                         : '已全開 (3/3)'}
                 </span>
               </button>

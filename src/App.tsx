@@ -77,6 +77,7 @@ export function App() {
     grade: Grade;
     semester: Semester;
     timeLimitSec?: number;
+    submitted?: boolean;
   } | null>(null);
   const [activeLesson, setActiveLesson] = useState<{
     lesson: LessonScript;
@@ -511,9 +512,6 @@ export function App() {
 
       for (const outcome of payload.attemptOutcomes) {
         const q = outcome.question;
-        const shouldTrack =
-          !outcome.wasCorrect || wrongSet.has(q.id) || q.id in nextFsrsCards;
-        if (!shouldTrack) continue;
 
         if (!outcome.wasCorrect) {
           wrongSet.add(q.id);
@@ -574,6 +572,7 @@ export function App() {
         ],
       };
     });
+    setActiveMockExam((prev) => (prev ? { ...prev, submitted: true } : prev));
   }, []);
 
   const handleSetWrongReasonTag = useCallback(
@@ -821,6 +820,7 @@ export function App() {
         onChangeTab={(tab) => {
           if (
             activeMockExam &&
+            !activeMockExam.submitted &&
             !window.confirm('段考模擬考作答中，確定要離開並放棄本次作答嗎？')
           ) {
             return;
@@ -971,6 +971,7 @@ export function App() {
                       questions: wrongQs,
                     },
                     timeLimitSec: undefined,
+                    submitted: false,
                   });
                 }}
                 onOpenUnitLesson={(stageTitle, sourceStageId) => {
@@ -998,7 +999,7 @@ export function App() {
                 stage={activeBattle.stage}
                 selectedAvatarId={progress.selectedAvatarId}
                 currentXp={progress.xp}
-                previousStars={progress.stageStars[activeBattle.stage.id] ?? 0}
+                previousStars={progress.stageStars[activeBattle.stage.id]}
                 battleMode={activeBattle.mode}
                 isWrongReviewMode={activeBattle.mode === 'wrong-review'}
                 focusMode={Boolean(progress.focusMode)}

@@ -174,7 +174,7 @@ export function LessonPlayer({
       const firstStep = currentScene.workedExampleData?.steps[0];
       const trap = currentScene.workedExampleData?.commonErrorContrast;
       return [
-        firstStep ? `先看第 1 步：「${firstStep}」` : '先看左欄第 1 步找線索。',
+        firstStep ? `先看第 1 步：「${firstStep}」` : '先看「正確思考步驟」第 1 步找線索。',
         trap ? `再特別留意紅框避錯提醒：${trap}` : '',
       ]
         .filter(Boolean)

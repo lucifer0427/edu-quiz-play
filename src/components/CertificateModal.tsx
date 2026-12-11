@@ -78,7 +78,9 @@ export function CertificateModal({
         </div>
 
         <h2 className="mt-4 text-3xl font-black text-slate-900">
-          {nickname} 小勇者
+          {nickname.trim().endsWith('勇者')
+            ? nickname.trim()
+            : `${nickname} 小勇者`}
         </h2>
 
         <p className="mt-3 text-sm font-bold text-slate-600">
