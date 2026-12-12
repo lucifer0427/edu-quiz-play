@@ -284,7 +284,7 @@ export function HeroShop({
                 <div className="flex items-center justify-between">
                   <span className="text-2xl">{badge.emoji}</span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-black ${
+                    className={`rounded-full px-2 py-0.5 text-xs font-black ${
                       badge.unlocked
                         ? 'bg-emerald-100 text-emerald-800'
                         : 'bg-slate-200 text-slate-600'
@@ -296,12 +296,12 @@ export function HeroShop({
                 <div className="mt-2 text-sm font-black text-slate-800">
                   {badge.title}
                 </div>
-                <p className="mt-0.5 text-[11px] leading-snug font-medium text-slate-500">
+                <p className="mt-0.5 text-xs leading-snug font-medium text-slate-500">
                   {badge.description}
                 </p>
               </div>
               <div className="mt-3">
-                <div className="mb-1 flex justify-between text-[10px] font-black text-slate-500">
+                <div className="mb-1 flex justify-between text-xs font-black text-slate-500">
                   <span>進度</span>
                   <span>
                     {badge.current} / {badge.target}
@@ -566,12 +566,12 @@ export function HeroShop({
                             <span className="text-sm font-black text-slate-800">
                               {p.nickname}
                             </span>
-                            <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-black text-sky-700">
+                            <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-black text-sky-700">
                               {p.defaultGrade ?? p.selectedGrade ?? 5} 年級 · Lv.
                               {lv.level}
                             </span>
                           </div>
-                          <div className="mt-2 grid grid-cols-2 gap-1.5 text-[11px] font-bold text-slate-600">
+                          <div className="mt-2 grid grid-cols-2 gap-1.5 text-xs font-bold text-slate-600">
                             <span>🔥 連勝：{p.studyStreakDays ?? 0} 天</span>
                             <span>🪙 金幣：{p.coins}</span>
                             <span>🎯 正確率：{acc}%</span>
@@ -669,7 +669,7 @@ export function HeroShop({
                       value={syncCodeInput}
                       onChange={(e) => setSyncCodeInput(e.target.value)}
                       placeholder="貼上 EQP1:... 同步碼"
-                      className="min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-mono text-[11px] text-slate-800"
+                      className="min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs text-slate-800"
                     />
                     <button
                       type="button"
@@ -714,7 +714,7 @@ export function HeroShop({
                   >
                     <div className="font-bold">
                       {item.emoji} {item.title}
-                      <span className="ml-1.5 text-[10px] opacity-75">
+                      <span className="ml-1.5 text-xs opacity-75">
                         ({new Date(item.redeemedAt).toLocaleDateString('zh-TW')})
                       </span>
                     </div>
@@ -729,13 +729,13 @@ export function HeroShop({
                           }
                           onMarkRewardUsed(item.id);
                         }}
-                        className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-[11px] font-black text-emerald-700 shadow-2xs hover:bg-emerald-50"
+                        className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-xs font-black text-emerald-700 shadow-2xs hover:bg-emerald-50"
                       >
                         {parentModeUnlocked ? '家長核銷 ✓' : '🔒 解鎖核銷'}
                       </button>
                     )}
                     {item.used && (
-                      <span className="shrink-0 text-[10px] font-black">
+                      <span className="shrink-0 text-xs font-black">
                         已核銷
                       </span>
                     )}

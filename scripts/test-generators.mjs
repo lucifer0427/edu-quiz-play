@@ -3,9 +3,16 @@ import {
   loadAllGenerators,
 } from '../src/utils/generators/registry.ts';
 
-const SAMPLE_SIZE = 40;
-const FORBIDDEN_TOKENS = ['NaN', 'Infinity', 'undefined', 'null'];
+const SAMPLE_SIZE = 100;
+const FORBIDDEN_TOKENS = ['NaN', 'Infinity', 'undefined', 'null', 'TODO', '\uFFFD'];
 const PLACEHOLDER_OPTION_RE = /（選項\s*\d+）/;
+const TEMP_CONTEXT_RE = /(?:零下|氣溫|溫度|攝氏|℃|°C)/;
+const NEGATIVE_OPTION_RE = /^\s*-\d+(?:\.\d+)?/;
+const NEGATIVE_RESULT_RE = /(?:=|＝)\s*-\d+(?:\.\d+)?/;
+const DIV_REMAINDER_RE =
+  /(\d+)\s*÷\s*(\d+)\s*(?:=|＝)\s*(\d+)\s*(?:⋯|\.{3}|…|餘)\s*(\d+)/g;
+const PERCENT_EQ_RE =
+  /(\d+(?:\.\d+)?)\s*÷\s*(\d+(?:\.\d+)?)(?:\s*[×*]\s*100%?)?\s*(?:=|＝)\s*(\d+(?:\.\d+)?)%/g;
 
 function checkText(field, value, where, errors) {
   if (typeof value !== 'string' || value.trim() === '') {
@@ -15,6 +22,64 @@ function checkText(field, value, where, errors) {
   for (const token of FORBIDDEN_TOKENS) {
     if (value.includes(token)) {
       errors.push(`${where} 的 ${field} 含非法字串「${token}」：${value}`);
+    }
+  }
+}
+
+function checkMathRedLines(question, where, errors) {
+  const prompt = String(question.prompt || '');
+  const explanation = String(question.explanation || '');
+  const combined = `${prompt}\n${explanation}\n${(question.options || []).join('\n')}`;
+  const isTemp = TEMP_CONTEXT_RE.test(combined);
+
+  // 1. 禁止國小超綱負數（零下氣溫情境除外）
+  if (!isTemp) {
+    for (const opt of question.options || []) {
+      if (NEGATIVE_OPTION_RE.test(String(opt))) {
+        errors.push(`${where} 選項出現國小超綱負數：「${opt}」`);
+      }
+    }
+    if (NEGATIVE_RESULT_RE.test(prompt) || NEGATIVE_RESULT_RE.test(explanation)) {
+      errors.push(`${where} 題幹或詳解出現負數等式：${prompt}`);
+    }
+  }
+
+  // 2. 有餘數除法必須滿足 0 ≤ 餘數 < 除數，且 商 × 除數 + 餘數 = 被除數
+  for (const text of [prompt, explanation]) {
+    DIV_REMAINDER_RE.lastIndex = 0;
+    let m;
+    while ((m = DIV_REMAINDER_RE.exec(text)) !== null) {
+      const dividend = Number(m[1]);
+      const divisor = Number(m[2]);
+      const quotient = Number(m[3]);
+      const remainder = Number(m[4]);
+      if (
+        divisor <= 0 ||
+        remainder < 0 ||
+        remainder >= divisor ||
+        quotient * divisor + remainder !== dividend
+      ) {
+        errors.push(`${where} 除法餘數算式錯誤：「${m[0]}」`);
+      }
+    }
+  }
+
+  // 3. 比率與百分率等式禁止隱性四捨五入寫成 '='
+  for (const text of [prompt, explanation]) {
+    PERCENT_EQ_RE.lastIndex = 0;
+    let m;
+    while ((m = PERCENT_EQ_RE.exec(text)) !== null) {
+      const numerator = Number(m[1]);
+      const denominator = Number(m[2]);
+      const shownPct = Number(m[3]);
+      if (denominator > 0) {
+        const exactPct = (numerator / denominator) * 100;
+        if (Math.abs(exactPct - shownPct) > 1e-4) {
+          errors.push(
+            `${where} 百分率等式含隱性四捨五入誤差：「${m[0]}」（精確值應為 ${exactPct}%）`,
+          );
+        }
+      }
     }
   }
 }
@@ -75,6 +140,8 @@ function validateQuestion(question, where, ids, errors) {
   ) {
     errors.push(`${where} 的 answerIndex 必須為 0..3（目前 ${question.answerIndex}）`);
   }
+
+  checkMathRedLines(question, where, errors);
 }
 
 const errors = [];

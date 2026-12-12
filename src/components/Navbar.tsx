@@ -166,7 +166,7 @@ export function Navbar({
                   setMobileNavOpen(false);
                   onChangeTab(item.id);
                 }}
-                className={`relative flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-bold transition ${
+                className={`relative flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-bold transition ${
                   isActive
                     ? 'bg-amber-400 text-slate-900 shadow-sm'
                     : 'bg-amber-50/70 text-slate-600 hover:bg-amber-100'
@@ -177,7 +177,7 @@ export function Navbar({
                 {item.badge !== undefined && item.badge > 0 && (
                   <span
                     title={`今日到期複習 ${item.badge} 題`}
-                    className="ml-0.5 rounded-full bg-rose-500 px-1.5 py-0.5 text-[11px] leading-none font-black text-white"
+                    className="ml-0.5 rounded-full bg-rose-500 px-1.5 py-0.5 text-xs leading-none font-black text-white"
                   >
                     {item.badge}
                   </span>
@@ -193,7 +193,7 @@ export function Navbar({
                 onOpenDuoMode();
               }}
               title="雙人合作打魔王 / 公平 PK / 同題即時搶答"
-              className="relative flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-3 py-2 text-sm font-black text-white shadow-sm transition hover:brightness-110"
+              className="relative flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-3 py-2 text-sm font-black text-white shadow-sm transition hover:brightness-110"
             >
               <Swords className="h-4 w-4" />
               <span>對戰模式</span>
@@ -217,7 +217,7 @@ export function Navbar({
             )}
             <span>選單</span>
             {!mobileNavOpen && dueWrongCount > 0 && (
-              <span className="ml-0.5 rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] leading-none font-black text-white">
+              <span className="ml-0.5 rounded-full bg-rose-500 px-1.5 py-0.5 text-xs leading-none font-black text-white">
                 {dueWrongCount}
               </span>
             )}

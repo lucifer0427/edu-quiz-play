@@ -161,13 +161,14 @@ export function WorldMap({
   const [gradeCatalog, setGradeCatalog] = useState<{
     grade: Grade;
     entries: CurriculumSubjectEntry[];
-  }>({ grade: activeGrade, entries: [] });
+    loaded: boolean;
+  }>({ grade: activeGrade, entries: [], loaded: false });
 
   useEffect(() => {
     let cancelled = false;
     void loadGradeEntries(activeGrade).then((entries) => {
       if (!cancelled) {
-        setGradeCatalog({ grade: activeGrade, entries });
+        setGradeCatalog({ grade: activeGrade, entries, loaded: true });
       }
     });
     return () => {
@@ -175,6 +176,7 @@ export function WorldMap({
     };
   }, [activeGrade]);
 
+  const catalogLoading = !gradeCatalog.loaded || gradeCatalog.grade !== activeGrade;
   const gradeEntries =
     gradeCatalog.grade === activeGrade ? gradeCatalog.entries : [];
 
@@ -367,7 +369,7 @@ export function WorldMap({
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-6">
       <section className="relative overflow-hidden rounded-3xl border-2 border-amber-200 bg-gradient-to-r from-amber-100 via-yellow-50 to-orange-100 p-6 shadow-sm">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
           <div className="flex items-center gap-4">
             <div
               className={`${progress.focusMode ? '' : 'animate-bob '}rounded-3xl bg-white/90 p-2 shadow-sm ring-2 ring-amber-300`}
@@ -538,7 +540,7 @@ export function WorldMap({
                       playTap();
                       onUpdateMapFilter({ selectedSemester: sem });
                     }}
-                    className={`rounded-lg px-3 py-1 text-xs font-black transition ${
+                    className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-black transition ${
                       activeSemester === sem
                         ? 'bg-sky-500 text-white shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
@@ -580,7 +582,7 @@ export function WorldMap({
                     setOfflineCaching(false);
                   }
                 }}
-                className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-black transition ${
+                className={`inline-flex min-h-[40px] items-center gap-1 rounded-full border px-3.5 py-2 text-xs font-black transition ${
                   offlineCacheKey ===
                   `${catalog.academicYear}-s${activeSemester}-g${activeGrade}`
                     ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
@@ -610,7 +612,7 @@ export function WorldMap({
                 playTap();
                 onUpdateMapFilter({ selectedSubject: 'all' });
               }}
-              className={`rounded-xl px-3.5 py-1.5 text-xs font-black transition ${
+              className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-black transition ${
                 classicSubjectFilter === 'all'
                   ? 'bg-slate-800 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -633,7 +635,7 @@ export function WorldMap({
                     playTap();
                     onUpdateMapFilter({ selectedSubject: subjectId });
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-black transition ${
+                  className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition ${
                     isSelected
                       ? `${meta.iconBgClass} text-white shadow-xs`
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -649,7 +651,7 @@ export function WorldMap({
           </div>
         ) : (
           <div className="space-y-3 border-t border-slate-100 pt-3">
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="mr-1 text-xs font-black text-slate-400">
                 年級：
               </span>
@@ -661,7 +663,7 @@ export function WorldMap({
                     playTap();
                     onUpdateMapFilter({ selectedGrade: grade });
                   }}
-                  className={`rounded-xl px-3.5 py-1.5 text-xs font-black transition ${
+                  className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-black transition ${
                     activeGrade === grade
                       ? 'bg-slate-800 text-white shadow-xs'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -694,7 +696,7 @@ export function WorldMap({
                           lowerGradeNudgeDismissed: true,
                         });
                       }}
-                      className="rounded-xl bg-indigo-600 px-3 py-1.5 font-black text-white shadow-2xs hover:bg-indigo-500"
+                      className="min-h-[40px] rounded-xl bg-indigo-600 px-3.5 py-2 font-black text-white shadow-2xs hover:bg-indigo-500"
                     >
                       一鍵開啟
                     </button>
@@ -706,7 +708,7 @@ export function WorldMap({
                           lowerGradeNudgeDismissed: true,
                         });
                       }}
-                      className="rounded-xl bg-white px-3 py-1.5 font-bold text-indigo-700 hover:bg-indigo-100"
+                      className="min-h-[40px] rounded-xl bg-white px-3.5 py-2 font-bold text-indigo-700 hover:bg-indigo-100"
                     >
                       先不用
                     </button>
@@ -715,7 +717,7 @@ export function WorldMap({
               )}
 
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="mr-1 text-xs font-black text-slate-400">
                   核心主科：
                 </span>
@@ -737,7 +739,7 @@ export function WorldMap({
                         playTap();
                         onUpdateMapFilter({ selectedSubject: subjectId });
                       }}
-                      className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-black transition ${
+                      className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition ${
                         isSelected
                           ? `${meta.iconBgClass} text-white shadow-xs`
                           : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -758,7 +760,7 @@ export function WorldMap({
                 })}
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="mr-1 text-xs font-black text-slate-400">
                   藝能與本土語：
                 </span>
@@ -780,7 +782,7 @@ export function WorldMap({
                         playTap();
                         onUpdateMapFilter({ selectedSubject: subjectId });
                       }}
-                      className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-black transition ${
+                      className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition ${
                         isSelected
                           ? `${meta.iconBgClass} text-white shadow-xs`
                           : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -972,7 +974,33 @@ export function WorldMap({
             </div>
           )}
 
-          {curriculumEntry ? (
+          {catalogLoading || (packLoading && !loadedPack) ? (
+            <div
+              className="grid min-h-[420px] gap-4 md:grid-cols-2"
+              role="status"
+              aria-label="載入課綱與關卡中"
+            >
+              {[0, 1, 2, 3].map((idx) => (
+                <div
+                  key={idx}
+                  className="flex min-h-[196px] animate-pulse flex-col justify-between rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-xs"
+                >
+                  <div className="space-y-3">
+                    <div className="flex gap-2">
+                      <div className="h-5 w-16 rounded-full bg-slate-200" />
+                      <div className="h-5 w-14 rounded-full bg-slate-100" />
+                    </div>
+                    <div className="h-6 w-2/3 rounded-xl bg-slate-200" />
+                    <div className="h-4 w-5/6 rounded-lg bg-slate-100" />
+                  </div>
+                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                    <div className="h-5 w-24 rounded-lg bg-slate-100" />
+                    <div className="h-11 w-28 rounded-2xl bg-slate-200" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : curriculumEntry ? (
             <div className="grid gap-4 md:grid-cols-2">
               {curriculumEntry.units.map((unit) => {
                 const unitStages = stagesByUnit.map.get(unit.unitNo) ?? [];
@@ -1030,7 +1058,7 @@ export function WorldMap({
                             </li>
                           ))}
                           {unit.lessonTitles.length > 4 && (
-                            <li className="pl-5 text-[11px] font-bold text-slate-400">
+                            <li className="pl-5 text-xs font-bold text-slate-400">
                               另有 {unit.lessonTitles.length - 4} 課次⋯
                             </li>
                           )}

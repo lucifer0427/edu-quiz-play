@@ -130,7 +130,7 @@ export function StageCard({
                 <button
                   type="button"
                   onClick={() => onStartStage(stage)}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-2xl border-2 border-amber-300 bg-white px-3 py-2 text-xs font-black text-slate-700 hover:bg-amber-50"
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-2xl border-2 border-amber-300 bg-white px-3.5 py-2 text-xs font-black text-slate-700 hover:bg-amber-50"
                 >
                   <Swords className="h-3.5 w-3.5" />
                   <span>直接測驗</span>
@@ -138,7 +138,7 @@ export function StageCard({
                 <button
                   type="button"
                   onClick={() => onStartLesson(lesson, stage)}
-                  className="btn-3d inline-flex shrink-0 items-center gap-1.5 rounded-2xl bg-sky-500 px-4 py-2.5 text-sm font-black text-white shadow-[0_3px_0_#0284c7] hover:bg-sky-400"
+                  className="btn-3d inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-2xl bg-sky-500 px-4 py-2.5 text-sm font-black text-white shadow-[0_3px_0_#0284c7] hover:bg-sky-400"
                 >
                   <BookOpen className="h-4 w-4" />
                   <span>先學觀念</span>
@@ -149,7 +149,7 @@ export function StageCard({
                 <button
                   type="button"
                   onClick={() => onStartLesson(lesson, stage)}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-2xl border-2 border-sky-300 bg-white px-3 py-2 text-xs font-black text-sky-800 hover:bg-sky-50"
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-2xl border-2 border-sky-300 bg-white px-3.5 py-2 text-xs font-black text-sky-800 hover:bg-sky-50"
                 >
                   <BookOpen className="h-3.5 w-3.5" />
                   <span>複習觀念</span>
@@ -157,7 +157,7 @@ export function StageCard({
                 <button
                   type="button"
                   onClick={() => onStartStage(stage)}
-                  className="btn-3d inline-flex shrink-0 items-center gap-1.5 rounded-2xl bg-amber-400 px-4 py-2.5 text-sm font-black text-slate-900 shadow-[0_3px_0_#d97706] hover:bg-amber-300"
+                  className="btn-3d inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-2xl bg-amber-400 px-4 py-2.5 text-sm font-black text-slate-900 shadow-[0_3px_0_#d97706] hover:bg-amber-300"
                 >
                   <Play className="h-4 w-4 fill-slate-900" />
                   <span>開始挑戰</span>
@@ -169,7 +169,7 @@ export function StageCard({
           <button
             type="button"
             onClick={() => onStartStage(stage)}
-            className="btn-3d inline-flex shrink-0 items-center gap-1.5 rounded-2xl bg-amber-400 px-4 py-2.5 text-sm font-black text-slate-900 shadow-[0_3px_0_#d97706] hover:bg-amber-300"
+            className="btn-3d inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-2xl bg-amber-400 px-4 py-2.5 text-sm font-black text-slate-900 shadow-[0_3px_0_#d97706] hover:bg-amber-300"
           >
             <Play className="h-4 w-4 fill-slate-900" />
             <span>開始挑戰</span>
@@ -182,7 +182,7 @@ export function StageCard({
           <button
             type="button"
             onClick={() => onPracticeHanzi(stage)}
-            className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-white/90 px-3 py-1.5 text-xs font-black text-rose-700 hover:bg-rose-50"
+            className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-rose-200 bg-white/90 px-3 py-2 text-xs font-black text-rose-700 hover:bg-rose-50"
           >
             <PenTool className="h-3.5 w-3.5" />
             <span>✍️ 練寫本單元國字</span>

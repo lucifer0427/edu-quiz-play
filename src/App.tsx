@@ -100,6 +100,7 @@ export function App() {
   } | null>(null);
   const [duoOpen, setDuoOpen] = useState(false);
   const [mathToolsOpen, setMathToolsOpen] = useState(false);
+  const [navToast, setNavToast] = useState<string | null>(null);
   const { eyeCareOpen, setEyeCareOpen } = useEyeCareTimer({
     enabled: progress.eyeCareEnabled !== false && !activeMockExam,
     resetKey: activeProfileId,
@@ -128,6 +129,14 @@ export function App() {
     }, 4500);
     return () => window.clearTimeout(timer);
   }, [recentBadges]);
+
+  useEffect(() => {
+    if (!navToast) return;
+    const timer = window.setTimeout(() => {
+      setNavToast(null);
+    }, 3500);
+    return () => window.clearTimeout(timer);
+  }, [navToast]);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -824,9 +833,11 @@ export function App() {
             !activeMockExam.submitted &&
             !window.confirm('段考模擬考作答中，確定要離開並放棄本次作答嗎？')
           ) {
+            setNavToast('段考模擬考作答中，請先交卷或點擊考場內「離開考場」按鈕喔！');
             return;
           }
           playTap();
+          setNavToast(null);
           setActiveBattle(null);
           setActiveMockExam(null);
           setActiveLesson(null);
@@ -841,6 +852,10 @@ export function App() {
         onCreateProfile={handleCreateProfile}
         onDeleteProfile={handleDeleteProfile}
         onOpenDuoMode={() => {
+          if (activeMockExam && !activeMockExam.submitted) {
+            setNavToast('段考模擬考作答中，請先交卷或離開考場再開啟對戰模式喔！');
+            return;
+          }
           playTap();
           setDuoOpen(true);
         }}
@@ -853,6 +868,26 @@ export function App() {
           setProfileSelectorOpen(true);
         }}
       />
+
+      {navToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-5 left-1/2 z-50 w-[min(92vw,28rem)] -translate-x-1/2 print:hidden"
+        >
+          <div className="flex items-center justify-between gap-3 rounded-2xl border-2 border-amber-300 bg-slate-900/95 px-4 py-3 text-xs font-bold text-amber-100 shadow-lg sm:text-sm">
+            <span>🔒 {navToast}</span>
+            <button
+              type="button"
+              onClick={() => setNavToast(null)}
+              aria-label="關閉提示"
+              className="rounded-lg p-1 text-amber-200 hover:bg-white/10"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {storageWarning && (
         <div className="mx-auto mt-3 max-w-4xl px-4 print:hidden">
@@ -1254,7 +1289,28 @@ export function App() {
         }
       />
 
-      <Suspense fallback={null}>
+      <Suspense
+        fallback={
+          duoOpen || mathToolsOpen || eyeCareOpen ? (
+            <div
+              role="status"
+              aria-live="polite"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-xs"
+            >
+              <div className="flex items-center gap-3 rounded-2xl border-2 border-violet-200 bg-white px-5 py-4 text-sm font-black text-slate-800 shadow-xl">
+                <span className="h-5 w-5 animate-spin rounded-full border-2 border-violet-500 border-t-transparent" />
+                <span>
+                  {duoOpen
+                    ? '載入雙人對戰模式中⋯'
+                    : mathToolsOpen
+                      ? '載入數學教具中⋯'
+                      : '載入護眼提醒中⋯'}
+                </span>
+              </div>
+            </div>
+          ) : null
+        }
+      >
         {duoOpen && (
           <SiblingDuoArena
             open={duoOpen}

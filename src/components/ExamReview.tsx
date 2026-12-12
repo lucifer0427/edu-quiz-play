@@ -895,7 +895,7 @@ export function ExamReview({
                     playTap();
                     onStartStage(examSprintSummary.priorityTask!.stage);
                   }}
-                  className="inline-flex items-center gap-1 rounded-xl bg-amber-400 px-3 py-1.5 text-xs font-black text-slate-900 shadow-xs hover:bg-amber-300"
+                  className="inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-amber-400 px-3 py-2 text-xs font-black text-slate-900 shadow-xs hover:bg-amber-300"
                 >
                   <Play className="h-3.5 w-3.5 fill-slate-900" />
                   <span>
@@ -909,7 +909,7 @@ export function ExamReview({
                   playTap();
                   setShowPlanEditor((v) => !v);
                 }}
-                className="rounded-xl bg-white px-3 py-1.5 text-xs font-black text-indigo-700 shadow-xs hover:bg-indigo-100"
+                className="min-h-[40px] rounded-xl bg-white px-3 py-2 text-xs font-black text-indigo-700 shadow-xs hover:bg-indigo-100"
               >
                 {progress.examPlan ? '調整計畫' : '設定段考計畫'}
               </button>
@@ -920,7 +920,7 @@ export function ExamReview({
                     playTap();
                     onUpdateExamPlan(undefined);
                   }}
-                  className="rounded-xl bg-white/70 px-2.5 py-1.5 text-xs font-bold text-slate-500 hover:text-rose-600"
+                  className="min-h-[40px] rounded-xl bg-white/70 px-3 py-2 text-xs font-bold text-slate-500 hover:text-rose-600"
                 >
                   清除
                 </button>

@@ -244,14 +244,14 @@ export function LessonPlayer({
             stopSpeech();
             onExit();
           }}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-200 sm:text-sm"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-200 sm:text-sm"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>返回地圖</span>
         </button>
 
         <div className="flex items-center gap-2.5">
-          <span className="rounded-lg bg-sky-50 px-2 py-0.5 text-[11px] font-black text-sky-700">
+          <span className="rounded-lg bg-sky-50 px-2 py-0.5 text-xs font-black text-sky-700">
             {sceneStageLabel}
           </span>
           <span className="text-xs font-black text-slate-700 sm:text-sm">
@@ -265,7 +265,7 @@ export function LessonPlayer({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {speechAvailable && (
             <>
               <button
@@ -281,7 +281,7 @@ export function LessonPlayer({
                     slowMode: speechSlowMode,
                   });
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-black text-violet-700 hover:bg-violet-100"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-black text-violet-700 hover:bg-violet-100"
               >
                 <Volume2 className="h-4 w-4" />
                 <span>朗讀本幕</span>
@@ -294,7 +294,7 @@ export function LessonPlayer({
                     onToggleSpeechSlow();
                   }}
                   aria-pressed={speechSlowMode}
-                  className={`rounded-xl border px-2.5 py-1.5 text-xs font-black transition ${
+                  className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs font-black transition ${
                     speechSlowMode
                       ? 'border-violet-300 bg-violet-100 text-violet-800'
                       : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
@@ -311,7 +311,7 @@ export function LessonPlayer({
                     onToggleAutoRead();
                   }}
                   aria-pressed={autoReadQuestion}
-                  className={`rounded-xl border px-2.5 py-1.5 text-xs font-black transition ${
+                  className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs font-black transition ${
                     autoReadQuestion
                       ? 'border-emerald-300 bg-emerald-100 text-emerald-800'
                       : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
@@ -362,7 +362,7 @@ export function LessonPlayer({
                     setWorkedExampleActiveStep(0);
                     setSceneIndex(idx);
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-black transition ${
+                  className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-black transition ${
                     isCurrent
                       ? 'border-sky-500 bg-sky-500 text-white shadow-xs'
                       : isDone

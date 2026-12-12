@@ -6,10 +6,48 @@ const ROOT = process.cwd();
 const PACKS_DIR = path.join(ROOT, 'src', 'data', 'curriculum', 'packs');
 const LESSONS_DIR = path.join(ROOT, 'src', 'data', 'curriculum', 'lessons');
 
-const FORBIDDEN_TOKENS = ['NaN', 'Infinity', 'undefined', 'null'];
+const FORBIDDEN_TOKENS = ['NaN', 'Infinity', 'undefined', 'null', 'TODO', '\uFFFD'];
 const NEG_PROMPT_RE =
   /(不正確|錯誤|不是|最應該避免|不恰當|違背|不符合|最容易造成理解錯誤|哪一個說法其實是錯誤|不應該|不可以|不可)/;
 const POS_PROMPT_RE = /(最正確|最值得|最符合|最能|最有效|最恰當|正確示範)/;
+const TEMP_CONTEXT_RE = /(?:零下|氣溫|溫度|攝氏|℃|°C)/;
+const DIV_REMAINDER_RE =
+  /(\d+)\s*÷\s*(\d+)\s*(?:=|＝)\s*(\d+)\s*(?:⋯|\.{3}|…|餘)\s*(\d+)/g;
+const PERCENT_EQ_RE =
+  /(\d+(?:\.\d+)?)\s*÷\s*(\d+(?:\.\d+)?)(?:\s*[×*]\s*100%?)?\s*(?:=|＝)\s*(\d+(?:\.\d+)?)%/g;
+const CHAINED_EQ_RE =
+  /(?:^|[，。、；：（）「」『』\n])(\d+(?:\.\d+)?)\s*([+\-×÷])\s*(\d+(?:\.\d+)?)\s*(?:=|＝)\s*(\d+(?:\.\d+)?)\s*([+\-×÷])\s*(\d+(?:\.\d+)?)\s*(?:=|＝)/g;
+const QUANTIFIER_RE = /下面([二三四五六七八九十兩\d]+)[種個項條張]/;
+const CIRCLED_NUMS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
+const CN_NUM_MAP = {
+  二: 2,
+  兩: 2,
+  三: 3,
+  四: 4,
+  五: 5,
+  六: 6,
+  七: 7,
+  八: 8,
+  九: 9,
+  十: 10,
+};
+const KNOWN_TYPOS = [
+  ['大復眼', '大複眼'],
+  ['一昧', '一味'],
+  ['帳蓬', '帳篷'],
+  ['渡假', '度假'],
+];
+// 常見專屬簡體字（嚴格排除繁體共用字）
+const SIMPLIFIED_CHAR_RE =
+  /[双学点东进隐为体国发实对关时这们经动过还样机现种当从头开问声车书电马鱼鸟龙鸡风飞饭饮馆岁气门间闻铁银铜钱锅钟乐习买亚产亲亿仅优会伟传伤伦侦侧侨俭债倾储儿兑党兰兴养兽写军农决况冻净减凑凭凯击凿刘则刚创删剂剑剧劝办务励劲劳势勋区医华协单卖卫厂厅历厉压厌厕厢厦厨县参变叙叠号叹吓吗吨听启呐呕员呛呜哑哗响唤啮啸喷]/;
+
+function evalBinaryOp(a, op, b) {
+  if (op === '+') return a + b;
+  if (op === '-') return a - b;
+  if (op === '×') return a * b;
+  if (op === '÷' && b !== 0) return a / b;
+  return NaN;
+}
 
 function walkJsonFiles(dir) {
   if (!fs.existsSync(dir)) return [];
@@ -43,6 +81,7 @@ function evalSimpleMath(prompt) {
 }
 
 const errors = [];
+const seenQuestionIds = new Set();
 let totalQuestions = 0;
 let totalWarmups = 0;
 let hollowQuestions = 0;
@@ -60,6 +99,15 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
     }
     for (const q of questions) {
       totalQuestions += 1;
+      const qid = typeof q.id === 'string' ? q.id.trim() : '';
+      if (!qid) {
+        errors.push(`題目缺少 id：${rel} (${stage.id})`);
+      } else if (seenQuestionIds.has(qid)) {
+        errors.push(`題目 id 重複：${qid}（${rel}）`);
+      } else {
+        seenQuestionIds.add(qid);
+      }
+
       const opts = Array.isArray(q.options)
         ? q.options.map((o) => String(o).trim())
         : [];
@@ -67,11 +115,13 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
 
       if (
         opts.length !== 4 ||
+        opts.some((o) => !o) ||
+        new Set(opts).size !== 4 ||
         !Number.isInteger(ansIdx) ||
         ansIdx < 0 ||
         ansIdx >= opts.length
       ) {
-        errors.push(`選項或 answerIndex 異常：${rel} (${q.id})`);
+        errors.push(`選項重複／缺漏或 answerIndex 異常：${rel} (${q.id})`);
         continue;
       }
 
@@ -79,6 +129,10 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
       const prompt = String(q.prompt || '').trim();
       const explanation = String(q.explanation || '').trim();
       const hint = String(q.hint || '').trim();
+
+      if (!prompt || !explanation || !hint) {
+        errors.push(`題目缺少必要欄位（prompt／explanation／hint）：${rel} (${q.id})`);
+      }
 
       if (
         prompt.includes('**') ||
@@ -148,10 +202,63 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
         }
       }
 
-      // 5. Elementary math (G1-G6) must not have negative numbers in equations
+      // 5. Elementary math (G1-G6) red-line checks
       if (pack.subjectId === 'math') {
-        if (/(?:＝|=)\s*-\d+/.test(prompt) || opts.some((o) => /(?:^|\s)-\d+\s*(?:＋|\+|－|-|＝|=)/.test(o))) {
-          errors.push(`國小數學題含超綱負數算式：${rel} (${q.id})`);
+        const mathCombined = `${prompt}\n${explanation}\n${opts.join('\n')}`;
+        const isTemp = TEMP_CONTEXT_RE.test(mathCombined);
+        if (!isTemp) {
+          if (
+            /(?:＝|=)\s*-\d+/.test(prompt) ||
+            /(?:＝|=)\s*-\d+/.test(explanation) ||
+            opts.some((o) => /(?:^|\s)-\d+\s*(?:＋|\+|－|-|＝|=)/.test(o))
+          ) {
+            errors.push(`國小數學題含超綱負數算式：${rel} (${q.id})`);
+          }
+        }
+
+        for (const text of [prompt, explanation]) {
+          DIV_REMAINDER_RE.lastIndex = 0;
+          let dm;
+          while ((dm = DIV_REMAINDER_RE.exec(text)) !== null) {
+            const dividend = Number(dm[1]);
+            const divisor = Number(dm[2]);
+            const quotient = Number(dm[3]);
+            const remainder = Number(dm[4]);
+            if (
+              divisor <= 0 ||
+              remainder < 0 ||
+              remainder >= divisor ||
+              quotient * divisor + remainder !== dividend
+            ) {
+              errors.push(`除法餘數算式錯誤（「${dm[0]}」）：${rel} (${q.id})`);
+            }
+          }
+
+          PERCENT_EQ_RE.lastIndex = 0;
+          let pm;
+          while ((pm = PERCENT_EQ_RE.exec(text)) !== null) {
+            const numerator = Number(pm[1]);
+            const denominator = Number(pm[2]);
+            const shownPct = Number(pm[3]);
+            if (denominator > 0) {
+              const exactPct = (numerator / denominator) * 100;
+              if (Math.abs(exactPct - shownPct) > 1e-4) {
+                errors.push(
+                  `百分率等式含隱性四捨五入誤差（「${pm[0]}」，精確值 ${exactPct}%）：${rel} (${q.id})`,
+                );
+              }
+            }
+          }
+
+          CHAINED_EQ_RE.lastIndex = 0;
+          let cm;
+          while ((cm = CHAINED_EQ_RE.exec(text)) !== null) {
+            const lhs = evalBinaryOp(Number(cm[1]), cm[2], Number(cm[3]));
+            const rhs = evalBinaryOp(Number(cm[4]), cm[5], Number(cm[6]));
+            if (!Number.isNaN(lhs) && !Number.isNaN(rhs) && Math.abs(lhs - rhs) > 1e-4) {
+              errors.push(`數學連等式不成立（「${cm[0]}」）：${rel} (${q.id})`);
+            }
+          }
         }
       }
 
@@ -168,13 +275,37 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
         }
       }
 
-      // 7. Known typo / polyphone regression guards
-      const fullText = `${prompt}\n${explanation}\n${hint}`;
-      if (fullText.includes('大復眼') || fullText.includes('一昧')) {
-        errors.push(`題目含已知錯別字（大復眼／一昧）：${rel} (${q.id})`);
+      // 7. Quantifier vs circled-number enumeration count
+      const qMatch = prompt.match(QUANTIFIER_RE);
+      if (qMatch) {
+        const rawCount = qMatch[1];
+        const expectedCount = CN_NUM_MAP[rawCount] ?? Number(rawCount);
+        const presentCircled = CIRCLED_NUMS.filter((sym) => prompt.includes(sym));
+        if (
+          Number.isInteger(expectedCount) &&
+          presentCircled.length >= 2 &&
+          presentCircled.length !== expectedCount
+        ) {
+          errors.push(
+            `題幹數量詞（${rawCount}）與列舉項目數（${presentCircled.length}）不符：${rel} (${q.id})`,
+          );
+        }
+      }
+
+      // 8. Known typo / polyphone / Simplified Chinese regression guards
+      const speechText = String(q.speechText || '');
+      const fullText = `${prompt}\n${explanation}\n${hint}\n${speechText}\n${opts.join('\n')}`;
+      for (const [wrong, right] of KNOWN_TYPOS) {
+        if (fullText.includes(wrong)) {
+          errors.push(`題目含已知錯別字「${wrong}」（應為「${right}」）：${rel} (${q.id})`);
+        }
       }
       if (fullText.includes('挑戰、挑選')) {
         errors.push(`題目含已知破音字誤植（挑戰讀作 ㄊㄧㄠ）：${rel} (${q.id})`);
+      }
+      const simpMatch = fullText.match(SIMPLIFIED_CHAR_RE);
+      if (simpMatch) {
+        errors.push(`題目夾雜簡體字「${simpMatch[0]}」：${rel} (${q.id})`);
       }
     }
   }
@@ -185,17 +316,45 @@ for (const file of walkJsonFiles(LESSONS_DIR)) {
   const pack = JSON.parse(fs.readFileSync(file, 'utf8'));
 
   for (const lesson of pack.lessons || []) {
+    const lessonText = JSON.stringify(lesson);
+    const lessonSimp = lessonText.match(SIMPLIFIED_CHAR_RE);
+    if (lessonSimp) {
+      errors.push(`微課程內容夾雜簡體字「${lessonSimp[0]}」：${rel} (${lesson.lessonId})`);
+    }
     for (const scene of lesson.scenes || []) {
       if (scene.componentType === 'WARMUP_CHECK' && scene.warmupCheck) {
         totalWarmups += 1;
         const wc = scene.warmupCheck;
+        const wcPrompt = String(wc.prompt || '').trim();
+        const wcCorrect = String(wc.feedbackCorrect || '').trim();
+        const wcRetry = String(wc.feedbackRetry || '').trim();
         const opts = Array.isArray(wc.options)
           ? wc.options.map((o) => String(o).trim())
           : [];
+        if (!wcPrompt || !wcCorrect || !wcRetry) {
+          errors.push(
+            `微課程暖身題缺少必要欄位：${rel} (${lesson.lessonId})`,
+          );
+        }
+        const wcCombined = `${wcPrompt}\n${wcCorrect}\n${wcRetry}\n${opts.join('\n')}`;
+        for (const tok of FORBIDDEN_TOKENS) {
+          if (wcCombined.includes(tok)) {
+            errors.push(
+              `微課程暖身題含非法字串「${tok}」：${rel} (${lesson.lessonId})`,
+            );
+          }
+        }
+        for (const [wrong, right] of KNOWN_TYPOS) {
+          if (wcCombined.includes(wrong)) {
+            errors.push(
+              `微課程暖身題含已知錯別字「${wrong}」（應為「${right}」）：${rel} (${lesson.lessonId})`,
+            );
+          }
+        }
         if (
-          String(wc.prompt || '').includes('**') ||
-          String(wc.feedbackCorrect || '').includes('**') ||
-          String(wc.feedbackRetry || '').includes('**') ||
+          wcPrompt.includes('**') ||
+          wcCorrect.includes('**') ||
+          wcRetry.includes('**') ||
           opts.some((o) => o.includes('**'))
         ) {
           errors.push(
@@ -205,6 +364,7 @@ for (const file of walkJsonFiles(LESSONS_DIR)) {
         if (
           opts.length < 3 ||
           opts.length > 4 ||
+          opts.some((o) => !o) ||
           new Set(opts).size !== opts.length ||
           !Number.isInteger(wc.answerIndex) ||
           wc.answerIndex < 0 ||
