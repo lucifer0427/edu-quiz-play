@@ -297,11 +297,11 @@
             "prompt": "從 10 開始倒著數：「10、9、8、□、6」，格子裡要填幾？",
             "options": [
               "5",
-              "7",
+              "4",
               "9",
-              "4"
+              "7"
             ],
-            "answerIndex": 1,
+            "answerIndex": 3,
             "feedbackCorrect": "好棒！10、9、8、7、6，倒數順序完全正確！",
             "feedbackRetry": "像火箭倒數一樣慢慢唸：10、9、8、下一個是幾呢？"
           },
@@ -392,12 +392,12 @@
           "warmupCheck": {
             "prompt": "10 顆小番茄分成兩盤，一盤放了 6 顆，另一盤要放幾顆？",
             "options": [
-              "3 顆",
               "4 顆",
+              "3 顆",
               "5 顆",
               "6 顆"
             ],
-            "answerIndex": 1,
+            "answerIndex": 0,
             "feedbackCorrect": "太棒了！6 和 4 是 10 的好朋友，合起來剛好 10 顆！",
             "feedbackRetry": "伸出 10 根手指頭，彎下 6 根，數數看還剩幾根喔！"
           },
@@ -498,12 +498,12 @@
           "warmupCheck": {
             "prompt": "下面哪一種東西放在地板上，輕輕推一下最容易往四面八方滾走？",
             "options": [
-              "皮球",
               "課本",
+              "皮球",
               "面紙盒",
               "積木方盒"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "答對了！皮球整個表面都是圓圓滑滑的，最容易四處滾動。",
             "feedbackRetry": "摸摸看哪一樣東西沒有平平的面，站不住呢？"
           },
@@ -603,11 +603,11 @@
             "prompt": "從 18 開始往後數：「18、19、□、21」，格子裡要填哪一個數字？",
             "options": [
               "17",
-              "20",
               "22",
+              "20",
               "23"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "答對了！19 再多 1 個就進到 20 囉！",
             "feedbackRetry": "想一想，數完十九之後就變成二十幾了喔！"
           },
@@ -794,11 +794,11 @@
             "prompt": "小強有 8 枝彩色筆，小安有 5 枝彩色筆，小強比小安多幾枝？",
             "options": [
               "2 枝",
-              "3 枝",
+              "13 枝",
               "4 枝",
-              "13 枝"
+              "3 枝"
             ],
-            "answerIndex": 1,
+            "answerIndex": 3,
             "feedbackCorrect": "好厲害！8 - 5 = 3，小強多 3 枝！",
             "feedbackRetry": "從 8 枝裡面減掉一樣多的 5 枝，剩下的就是多出來的喔！"
           },
@@ -891,12 +891,12 @@
           "warmupCheck": {
             "prompt": "到了整點（例如 3 點鐘）的時候，時鐘上的「長針」會指著數字幾？",
             "options": [
-              "6",
               "12",
+              "6",
               "3",
               "9"
             ],
-            "answerIndex": 1,
+            "answerIndex": 0,
             "feedbackCorrect": "完全正確！整點時長針會指在最上面的 12！",
             "feedbackRetry": "想一想，時鐘最頂端的那個數字是幾呢？"
           },

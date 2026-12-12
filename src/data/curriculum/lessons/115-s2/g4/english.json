@@ -100,12 +100,12 @@
           "warmupCheck": {
             "prompt": "英文數字「twenty-seven」代表哪一個阿拉伯數字？",
             "options": [
-              "17",
               "27",
+              "17",
               "72",
               "26"
             ],
-            "answerIndex": 1,
+            "answerIndex": 0,
             "feedbackCorrect": "完全正確！twenty 是 20，seven 是 7，合起來就是 27。",
             "feedbackRetry": "twenty 是「二十」，再看看後面的 seven 是幾喔！"
           },
@@ -415,10 +415,10 @@
             "options": [
               "What time is it? — I am singing.",
               "What are you doing? — It's ten o'clock.",
-              "What are you doing? — I am writing my homework.",
-              "What time is it? — Yes, I am."
+              "What time is it? — Yes, I am.",
+              "What are you doing? — I am writing my homework."
             ],
-            "answerIndex": 2,
+            "answerIndex": 3,
             "feedbackCorrect": "完全正確！問「正在做什麼」就回答「我正在寫功課」。",
             "feedbackRetry": "注意問句是問時間（time）還是問動作（doing），別答非所問喔！"
           },
@@ -520,12 +520,12 @@
           "warmupCheck": {
             "prompt": "晚上準備上床睡覺的「臥室」，英文單字是哪一個？",
             "options": [
-              "bathroom",
               "bedroom",
+              "bathroom",
               "kitchen",
               "living room"
             ],
-            "answerIndex": 1,
+            "answerIndex": 0,
             "feedbackCorrect": "完全正確！bed（床）加上 room（房間）就是 bedroom（臥室）。",
             "feedbackRetry": "臥室裡面有床（bed），把 bed 和 room 合起來看喔！"
           },
@@ -628,12 +628,12 @@
           "warmupCheck": {
             "prompt": "想表達「鉛筆在鉛筆盒裡面」，下列哪一個介系詞正確？\"The pencil is ___ the pencil case.\"",
             "options": [
-              "in",
               "on",
+              "in",
               "under",
               "between"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "完全正確！在容器或房間「裡面」用介系詞 in。",
             "feedbackRetry": "鉛筆被收進鉛筆盒「裡面」去了，要用兩個字母的 in 喔！"
           },

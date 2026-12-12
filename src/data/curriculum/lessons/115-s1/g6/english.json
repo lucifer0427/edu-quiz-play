@@ -100,11 +100,11 @@
             "prompt": "英文氣象預報說今天降雨機率是 60%，英文應該怎麼說？",
             "options": [
               "sixty meters",
-              "sixty percent",
+              "six o'clock",
               "sixteen dollars",
-              "six o'clock"
+              "sixty percent"
             ],
-            "answerIndex": 1,
+            "answerIndex": 3,
             "feedbackCorrect": "答對了！60% 唸作 sixty percent。",
             "feedbackRetry": "表示「百分比（%）」的英文單字是 percent 喔！"
           },
@@ -205,12 +205,12 @@
           "warmupCheck": {
             "prompt": "填空：\"Where ___ Tom from? — He is from Canada.\"",
             "options": [
-              "are",
-              "am",
               "is",
+              "am",
+              "are",
               "do"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "完全正確！Tom 是第三人稱單數（He），be 動詞要用 is。",
             "feedbackRetry": "主詞 Tom 只有一個人，和 he 一樣要搭配哪一個 be 動詞呢？"
           },
@@ -418,11 +418,11 @@
             "prompt": "下列哪一個英文句子「完全正確」？",
             "options": [
               "They is from Canada.",
-              "My brother goes to Taipei by train.",
               "She go to school by MRT.",
+              "My brother goes to Taipei by train.",
               "He goes to school on bus."
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "完全正確！My brother 是單數配 goes，語序「主詞 + goes + to 地點 + by train」完全標準。",
             "feedbackRetry": "檢查單複數搭配與介系詞：They 要配 are，She 要配 goes，搭公車是 by bus 喔！"
           },
@@ -524,11 +524,11 @@
             "prompt": "填空：\"What does Ken ___ on weekends? — He ___ hiking.\"",
             "options": [
               "does / go",
-              "do / goes",
+              "doing / going",
               "do / go",
-              "doing / going"
+              "do / goes"
             ],
-            "answerIndex": 1,
+            "answerIndex": 3,
             "feedbackCorrect": "完全正確！問句已有 does 後面用原形 do；答句主詞 He 是第三人稱單數，go 要改成 goes。",
             "feedbackRetry": "問句有 does 後面要放原形動詞 do；回答時沒有 does，He 後面的 go 記得加上 es 喔！"
           },
@@ -622,12 +622,12 @@
           "warmupCheck": {
             "prompt": "完成句子：\"What time do you go to bed? — I go to bed ___ 9:30.\"",
             "options": [
-              "in",
-              "on",
               "at",
+              "on",
+              "in",
               "by"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！具體的時刻 9:30 前面必須使用介系詞 at。",
             "feedbackRetry": "把動作釘在具體的幾點幾分上，要用兩個字母的介系詞 at 喔！"
           },
@@ -728,12 +728,12 @@
           "warmupCheck": {
             "prompt": "在跨年或新年慶祝活動中，許多城市會在夜空施放美麗的「煙火」，英文單字是哪一個？",
             "options": [
-              "fireworks",
               "weekdays",
+              "fireworks",
               "homework",
               "continents"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "答對了！fireworks 就是煙火的意思。",
             "feedbackRetry": "煙火在夜空中像「火（fire）」一樣燦爛綻放，找 fire 開頭的單字喔！"
           },

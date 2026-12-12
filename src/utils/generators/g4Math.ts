@@ -2551,8 +2551,8 @@ export function generateG4S2U10Patterns(count = 6): Question[] {
       );
     } else if (type === 1) {
       const n = randomInt(5, 10);
-      const ans = 2 * n + 2;
-      const built = buildNumericOptions(ans, [4 * n, 2 * n, ans + 2], ' 根');
+      const ans = 3 + (n - 1) * 2;
+      const built = buildNumericOptions(ans, [3 * n, 2 * n, ans + 2], ' 根');
       questions.push(
         makeQuestion(
           'g4s2-u10',

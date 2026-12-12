@@ -817,6 +817,7 @@ export function App() {
         activeTab={activeTab}
         profiles={profiles}
         activeProfileId={activeProfileId}
+        inSession={Boolean(activeBattle || activeLesson || activeMockExam)}
         onChangeTab={(tab) => {
           if (
             activeMockExam &&

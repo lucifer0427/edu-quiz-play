@@ -147,6 +147,35 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
           );
         }
       }
+
+      // 5. Elementary math (G1-G6) must not have negative numbers in equations
+      if (pack.subjectId === 'math') {
+        if (/(?:＝|=)\s*-\d+/.test(prompt) || opts.some((o) => /(?:^|\s)-\d+\s*(?:＋|\+|－|-|＝|=)/.test(o))) {
+          errors.push(`國小數學題含超綱負數算式：${rel} (${q.id})`);
+        }
+      }
+
+      // 6. Mandarin character-recognition prompt must not directly leak 1-char answer
+      if (
+        pack.subjectId === 'mandarin' &&
+        ans.length === 1 &&
+        /[\u4e00-\u9fff]/.test(ans) &&
+        prompt.includes('下列哪一個國字與「')
+      ) {
+        const mLeak = prompt.match(/下列哪一個國字與「([^」]+)」/);
+        if (mLeak && mLeak[1].includes(ans)) {
+          errors.push(`國語識字題題幹直接洩漏正解「${ans}」：${rel} (${q.id})`);
+        }
+      }
+
+      // 7. Known typo / polyphone regression guards
+      const fullText = `${prompt}\n${explanation}\n${hint}`;
+      if (fullText.includes('大復眼') || fullText.includes('一昧')) {
+        errors.push(`題目含已知錯別字（大復眼／一昧）：${rel} (${q.id})`);
+      }
+      if (fullText.includes('挑戰、挑選')) {
+        errors.push(`題目含已知破音字誤植（挑戰讀作 ㄊㄧㄠ）：${rel} (${q.id})`);
+      }
     }
   }
 }

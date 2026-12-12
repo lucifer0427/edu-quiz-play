@@ -93,11 +93,11 @@
             "prompt": "玩 5 個一數的遊戲：「20、25、30、□、40」，格子裡要填多少？",
             "options": [
               "31",
-              "35",
+              "32",
               "36",
-              "32"
+              "35"
             ],
-            "answerIndex": 1,
+            "answerIndex": 3,
             "feedbackCorrect": "答對了！20、25、30、35、40！",
             "feedbackRetry": "從 30 再往後多數 5 個數看看喔！"
           },
@@ -193,12 +193,12 @@
           "warmupCheck": {
             "prompt": "算一算：7 + 6 = ？先把 7 湊成 10，答案是多少？",
             "options": [
-              "12",
               "13",
+              "12",
               "14",
               "11"
             ],
-            "answerIndex": 1,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！7 + 3 = 10，10 + 3 = 13！",
             "feedbackRetry": "7 需要 3 湊成 10，把 6 分成 3 和 3 試試看喔！"
           },
@@ -604,12 +604,12 @@
           "warmupCheck": {
             "prompt": "6 個十和 9 個一合起來寫成哪一個數字？",
             "options": [
-              "69",
+              "15",
               "96",
               "60",
-              "15"
+              "69"
             ],
-            "answerIndex": 0,
+            "answerIndex": 3,
             "feedbackCorrect": "答對了！十位寫 6、個位寫 9，就是 69！",
             "feedbackRetry": "把代表十的 6 寫在左邊、代表一的 9 寫在右邊喔！"
           },
@@ -710,12 +710,12 @@
           "warmupCheck": {
             "prompt": "拿 1 個 50 元硬幣去換錢，剛好可以換成幾個 10 元硬幣？",
             "options": [
-              "2 個",
-              "4 個",
               "5 個",
+              "4 個",
+              "2 個",
               "10 個"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！10、20、30、40、50，一共可以換 5 個 10 元！",
             "feedbackRetry": "十個十個數到 50，看看一共伸出幾根手指頭喔！"
           },
@@ -811,12 +811,12 @@
           "warmupCheck": {
             "prompt": "算一算：24 + 13 = ？",
             "options": [
-              "37",
               "27",
+              "37",
               "36",
               "47"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "答對了！4 + 3 = 7，20 + 10 = 30，合起來是 37！",
             "feedbackRetry": "先把 1 元和 1 元加起來（4+3），再把 10 元和 10 元加起來（20+10）喔！"
           },
@@ -908,11 +908,11 @@
             "prompt": "今天是「星期三」，請問「明天」是星期幾？",
             "options": [
               "星期二",
-              "星期四",
               "星期五",
+              "星期四",
               "星期一"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "答對了！星期三的明天就是星期四！",
             "feedbackRetry": "明天是往後再過一天，想想星期三後面是星期幾呢？"
           },

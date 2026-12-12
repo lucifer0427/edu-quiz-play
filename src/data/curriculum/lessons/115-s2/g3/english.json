@@ -100,11 +100,11 @@
             "prompt": "在 26 個英文字母中，哪一組五個字母全部都是「母音字母（vowels）」？",
             "options": [
               "b, c, d, f, g",
-              "a, e, i, o, u",
+              "s, t, v, w, x",
               "m, n, p, q, r",
-              "s, t, v, w, x"
+              "a, e, i, o, u"
             ],
-            "answerIndex": 1,
+            "answerIndex": 3,
             "feedbackCorrect": "答對了！a, e, i, o, u 就是五個基本母音字母。",
             "feedbackRetry": "回想一下我們常唸的「a, e, i, o, u」五個母音喔！"
           },
@@ -205,12 +205,12 @@
           "warmupCheck": {
             "prompt": "用英文說「一隻大象」，下面哪一個寫法正確？",
             "options": [
-              "a elephant",
               "an elephant",
+              "a elephant",
               "two elephant",
               "an elephants"
             ],
-            "answerIndex": 1,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！elephant 字首 e 發母音，所以要用 an elephant。",
             "feedbackRetry": "elephant 的第一個字母是母音 e 喔，單數前面應該用 an！"
           },
@@ -418,11 +418,11 @@
             "prompt": "下面哪一組單字都含有和「pig（豬）」一樣的短母音 i？",
             "options": [
               "hat, mat",
-              "big, dig",
               "pen, ten",
+              "big, dig",
               "box, fox"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "答對了！pig, big, dig 都是短母音 i 的 -ig 音組。",
             "feedbackRetry": "找找看中間母音字母都是「i」而且跟 pig 押韻的兩個字喔！"
           },
@@ -524,11 +524,11 @@
             "prompt": "想誇獎一隻可愛小怪獸「牠有兩隻大眼睛」，下面哪一句英文完全正確？",
             "options": [
               "It have two big eye.",
-              "It has two big eyes.",
+              "It is two big eyes.",
               "It has two eye big.",
-              "It is two big eyes."
+              "It has two big eyes."
             ],
-            "answerIndex": 1,
+            "answerIndex": 3,
             "feedbackCorrect": "答對了！It 後面用 has，而且兩隻眼睛是 two big eyes。",
             "feedbackRetry": "記得「It」要配 has，而且「兩隻眼睛」字尾要加 s 喔！"
           },
@@ -629,12 +629,12 @@
           "warmupCheck": {
             "prompt": "下面哪一組英文單字「全部都是女性家庭成員」？",
             "options": [
-              "father, brother, grandfather",
               "mother, sister, grandmother",
+              "father, brother, grandfather",
               "father, mother, brother",
               "brother, uncle, grandfather"
             ],
-            "answerIndex": 1,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！mother（媽媽）、sister（姊妹）、grandmother（祖母／外婆）都是女性家人。",
             "feedbackRetry": "注意把含有 father、brother 或 grandfather 的選項排除掉喔！"
           },

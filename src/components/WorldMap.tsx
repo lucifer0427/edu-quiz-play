@@ -390,31 +390,35 @@ export function WorldMap({
             </div>
           </div>
 
-          <div className="grid w-full grid-cols-3 gap-2.5 md:w-auto">
-            <div className="rounded-2xl bg-white/90 px-4 py-3 text-center shadow-xs">
-              <div className="text-xs font-bold text-slate-500">
+          <div className="grid w-full shrink-0 grid-cols-3 gap-2.5 lg:w-auto">
+            <div className="rounded-2xl bg-white/90 px-3 py-3 text-center shadow-xs sm:px-4">
+              <div className="whitespace-nowrap text-xs font-bold text-slate-500">
                 {viewMode === 'classic'
                   ? classicSubjectFilter === 'all'
                     ? '綜合星星'
                     : `${SUBJECT_META[classicSubjectFilter].shortName}星星`
                   : `${curriculumMeta.shortName}星星`}
               </div>
-              <div className="mt-0.5 flex items-center justify-center gap-1 text-xl font-black text-amber-500">
-                <Star className="h-5 w-5 fill-amber-400" />
+              <div className="mt-0.5 flex items-center justify-center gap-1 whitespace-nowrap text-lg font-black text-amber-500 sm:text-xl">
+                <Star className="h-5 w-5 shrink-0 fill-amber-400" />
                 <span>
                   {maxScopedStars > 0 ? `${scopedStars}/${maxScopedStars}` : '—'}
                 </span>
               </div>
             </div>
-            <div className="rounded-2xl bg-white/90 px-4 py-3 text-center shadow-xs">
-              <div className="text-xs font-bold text-slate-500">答題正確率</div>
-              <div className="mt-0.5 text-xl font-black text-emerald-600">
+            <div className="rounded-2xl bg-white/90 px-3 py-3 text-center shadow-xs sm:px-4">
+              <div className="whitespace-nowrap text-xs font-bold text-slate-500">
+                答題正確率
+              </div>
+              <div className="mt-0.5 whitespace-nowrap text-lg font-black text-emerald-600 sm:text-xl">
                 {accuracy}%
               </div>
             </div>
-            <div className="rounded-2xl bg-white/90 px-4 py-3 text-center shadow-xs">
-              <div className="text-xs font-bold text-slate-500">累計答對</div>
-              <div className="mt-0.5 text-xl font-black text-sky-600">
+            <div className="rounded-2xl bg-white/90 px-3 py-3 text-center shadow-xs sm:px-4">
+              <div className="whitespace-nowrap text-xs font-bold text-slate-500">
+                累計答對
+              </div>
+              <div className="mt-0.5 whitespace-nowrap text-lg font-black text-sky-600 sm:text-xl">
                 {progress.totalCorrect} 題
               </div>
             </div>

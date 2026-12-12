@@ -182,8 +182,8 @@ export function DailyMissionCard({
           </div>
 
           {onUpdateDailyGoal && (
-            <div className="flex items-center gap-1">
-              <span className="text-[11px] font-bold text-slate-400">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-xs font-bold text-slate-500">
                 每日目標：
               </span>
               {DAILY_GOAL_OPTIONS.map((goalOpt) => (
@@ -195,7 +195,7 @@ export function DailyMissionCard({
                     onUpdateDailyGoal(goalOpt);
                   }}
                   aria-pressed={todayStats.goal === goalOpt}
-                  className={`rounded-lg px-2 py-0.5 text-[11px] font-black transition ${
+                  className={`min-h-[36px] min-w-[44px] rounded-xl px-2.5 py-1.5 text-xs font-black transition ${
                     todayStats.goal === goalOpt
                       ? 'bg-sky-500 text-white'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'

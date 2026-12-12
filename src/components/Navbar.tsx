@@ -7,6 +7,7 @@ import {
   Compass,
   Focus,
   GraduationCap,
+  Menu,
   PenTool,
   ShoppingBag,
   Sparkles,
@@ -16,6 +17,7 @@ import {
   Users,
   Volume2,
   VolumeX,
+  X,
   Zap,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -33,6 +35,7 @@ interface NavbarProps {
   activeTab: ActiveTab;
   profiles: LocalProfileMeta[];
   activeProfileId: string;
+  inSession?: boolean;
   onChangeTab: (tab: ActiveTab) => void;
   onToggleSound: () => void;
   onToggleFocusMode: () => void;
@@ -49,6 +52,7 @@ export function Navbar({
   activeTab,
   profiles,
   activeProfileId,
+  inSession = false,
   onChangeTab,
   onToggleSound,
   onToggleFocusMode,
@@ -64,6 +68,7 @@ export function Navbar({
   const isFocusMode = Boolean(progress.focusMode);
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [alignRight, setAlignRight] = useState(true);
   const [newProfileName, setNewProfileName] = useState('');
   const menuContainerRef = useRef<HTMLDivElement>(null);
@@ -122,25 +127,32 @@ export function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-amber-200 bg-white shadow-xs print:hidden">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-sm">
-            <Sparkles className="h-6 w-6" />
+    <header
+      className={`${
+        inSession ? 'md:sticky' : 'sticky'
+      } top-0 z-30 border-b-2 border-amber-200 bg-white shadow-xs print:hidden`}
+    >
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-sm sm:h-11 sm:w-11">
+            <Sparkles className="h-5 w-5 sm:h-6 sm:w-6" />
           </div>
           <div>
-            <h1 className="text-lg font-black tracking-tight text-slate-800 sm:text-xl">
+            <h1 className="text-base font-black tracking-tight text-slate-800 sm:text-xl">
               知識大冒險
             </h1>
-            <p className="text-xs font-medium text-slate-500">
+            <p className="hidden text-xs font-medium text-slate-500 sm:block">
               EduQuiz Play · 快樂闖關學知識
             </p>
           </div>
         </div>
 
         <nav
+          id="primary-nav"
           aria-label="主導覽"
-          className="order-3 flex w-full flex-wrap items-center gap-1.5 pt-1 xl:order-2 xl:w-auto xl:flex-nowrap xl:pt-0"
+          className={`${
+            mobileNavOpen ? 'flex' : 'hidden md:flex'
+          } order-3 w-full flex-wrap items-center gap-1.5 pt-1 xl:order-2 xl:w-auto xl:flex-nowrap xl:pt-0`}
         >
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -150,8 +162,11 @@ export function Navbar({
                 key={item.id}
                 type="button"
                 aria-current={isActive ? 'page' : undefined}
-                onClick={() => onChangeTab(item.id)}
-                className={`relative flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-bold transition ${
+                onClick={() => {
+                  setMobileNavOpen(false);
+                  onChangeTab(item.id);
+                }}
+                className={`relative flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-bold transition ${
                   isActive
                     ? 'bg-amber-400 text-slate-900 shadow-sm'
                     : 'bg-amber-50/70 text-slate-600 hover:bg-amber-100'
@@ -173,9 +188,12 @@ export function Navbar({
           {onOpenDuoMode && (
             <button
               type="button"
-              onClick={onOpenDuoMode}
+              onClick={() => {
+                setMobileNavOpen(false);
+                onOpenDuoMode();
+              }}
               title="雙人合作打魔王 / 公平 PK / 同題即時搶答"
-              className="relative flex shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-3 py-2 text-sm font-black text-white shadow-sm transition hover:brightness-110"
+              className="relative flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-3 py-2 text-sm font-black text-white shadow-sm transition hover:brightness-110"
             >
               <Swords className="h-4 w-4" />
               <span>對戰模式</span>
@@ -183,7 +201,27 @@ export function Navbar({
           )}
         </nav>
 
-        <div className="order-2 flex items-center gap-2.5 xl:order-3">
+        <div className="order-2 flex items-center gap-1.5 sm:gap-2.5 xl:order-3">
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen((prev) => !prev)}
+            aria-expanded={mobileNavOpen}
+            aria-controls="primary-nav"
+            aria-label={mobileNavOpen ? '收合主導覽選單' : '展開主導覽選單'}
+            className="relative flex h-10 items-center gap-1 rounded-xl border border-amber-200 bg-amber-50 px-2.5 text-xs font-black text-slate-700 hover:bg-amber-100 md:hidden"
+          >
+            {mobileNavOpen ? (
+              <X className="h-4 w-4" />
+            ) : (
+              <Menu className="h-4 w-4" />
+            )}
+            <span>選單</span>
+            {!mobileNavOpen && dueWrongCount > 0 && (
+              <span className="ml-0.5 rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] leading-none font-black text-white">
+                {dueWrongCount}
+              </span>
+            )}
+          </button>
           <div className="relative" ref={menuContainerRef}>
             <button
               type="button"
