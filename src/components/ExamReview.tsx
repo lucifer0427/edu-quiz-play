@@ -1080,7 +1080,7 @@ export function ExamReview({
       <section className="space-y-4 rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-sm print:hidden">
         {/* 年級與學期 */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="mr-1 text-xs font-black text-slate-500">年級</span>
             {GRADES.map((g) => (
               <button
@@ -1091,7 +1091,7 @@ export function ExamReview({
                   setGrade(g);
                   onUpdateMapFilter({ selectedGrade: g });
                 }}
-                className={`rounded-xl px-3 py-1.5 text-xs font-black transition ${
+                className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-black transition ${
                   grade === g
                     ? 'bg-amber-400 text-slate-900 shadow-sm'
                     : 'bg-slate-100 text-slate-600 hover:bg-amber-100'
@@ -1102,7 +1102,7 @@ export function ExamReview({
             ))}
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <span className="mr-1 text-xs font-black text-slate-500">學期</span>
             {([1, 2] as Semester[]).map((s) => (
               <button
@@ -1113,7 +1113,7 @@ export function ExamReview({
                   setSemester(s);
                   onUpdateMapFilter({ selectedSemester: s });
                 }}
-                className={`rounded-xl px-3 py-1.5 text-xs font-black transition ${
+                className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-black transition ${
                   semester === s
                     ? 'bg-sky-500 text-white shadow-sm'
                     : 'bg-slate-100 text-slate-600 hover:bg-sky-100'

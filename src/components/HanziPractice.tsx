@@ -312,7 +312,7 @@ export function HanziPractice({
 
         {/* 年級選擇與家長自訂生字簿 */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="mr-1 text-xs font-black text-slate-500">
               國語年級字庫：
             </span>
@@ -327,7 +327,7 @@ export function HanziPractice({
                   setSelectedIndex(0);
                   setStageMode('demo');
                 }}
-                className={`rounded-xl px-3 py-1.5 text-xs font-black transition ${
+                className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-black transition ${
                   customChars.length === 0 && grade === g
                     ? 'bg-amber-400 text-slate-900 shadow-2xs'
                     : 'bg-slate-100 text-slate-600 hover:bg-amber-100'
@@ -348,11 +348,11 @@ export function HanziPractice({
               onChange={(e) => setCustomInput(e.target.value)}
               placeholder="貼上聯絡簿生字（如：春風雨花）"
               aria-label="自訂聯絡簿生字"
-              className="w-56 rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 focus:border-sky-400 focus:bg-white focus:outline-none"
+              className="min-h-[40px] w-56 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:border-sky-400 focus:bg-white focus:outline-none"
             />
             <button
               type="submit"
-              className="rounded-xl bg-sky-500 px-3 py-1.5 text-xs font-black text-white hover:bg-sky-400"
+              className="min-h-[40px] rounded-xl bg-sky-500 px-3.5 py-2 text-xs font-black text-white hover:bg-sky-400"
             >
               自訂練字
             </button>

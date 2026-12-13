@@ -147,7 +147,7 @@ export function DailyMissionCard({
                         playTap();
                         onOpenCertificate();
                       }}
-                      className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-black text-slate-900 shadow-2xs hover:bg-amber-300"
+                      className="inline-flex min-h-[40px] items-center gap-1 rounded-full bg-amber-400 px-3 py-1.5 text-xs font-black text-slate-900 shadow-2xs hover:bg-amber-300"
                     >
                       <Award className="h-3.5 w-3.5" />
                       領取小獎狀
@@ -167,7 +167,7 @@ export function DailyMissionCard({
 
         <div className="flex w-full flex-col gap-2 sm:w-auto sm:items-end">
           <div className="w-full sm:w-52">
-            <div className="mb-1 flex justify-between text-[11px] font-black text-slate-500">
+            <div className="mb-1 flex justify-between text-xs font-black text-slate-500">
               <span>每日練習進度</span>
               <span>{todayStats.goalPercent}%</span>
             </div>
@@ -182,7 +182,7 @@ export function DailyMissionCard({
           </div>
 
           {onUpdateDailyGoal && (
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold text-slate-500">
                 每日目標：
               </span>
@@ -195,7 +195,7 @@ export function DailyMissionCard({
                     onUpdateDailyGoal(goalOpt);
                   }}
                   aria-pressed={todayStats.goal === goalOpt}
-                  className={`min-h-[36px] min-w-[44px] rounded-xl px-2.5 py-1.5 text-xs font-black transition ${
+                  className={`min-h-[40px] min-w-[44px] rounded-xl px-3 py-2 text-xs font-black transition ${
                     todayStats.goal === goalOpt
                       ? 'bg-sky-500 text-white'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -238,7 +238,7 @@ export function DailyMissionCard({
                   onClick={() =>
                     onStartLesson(recommendedNext.lesson, recommendedNext.stage)
                   }
-                  className="btn-3d inline-flex items-center gap-1 rounded-xl bg-sky-500 px-3 py-1.5 text-xs font-black text-white shadow-[0_2px_0_#0284c7] hover:bg-sky-400"
+                  className="btn-3d inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-sky-500 px-3.5 py-2 text-xs font-black text-white shadow-[0_2px_0_#0284c7] hover:bg-sky-400"
                 >
                   <BookOpen className="h-3.5 w-3.5" />
                   <span>先學觀念</span>
@@ -247,7 +247,7 @@ export function DailyMissionCard({
               <button
                 type="button"
                 onClick={() => onStartStage(recommendedNext.stage)}
-                className="inline-flex items-center gap-1 rounded-xl border border-amber-300 bg-amber-300/80 px-3 py-1.5 text-xs font-black text-slate-900 hover:bg-amber-300"
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-amber-300 bg-amber-300/80 px-3.5 py-2 text-xs font-black text-slate-900 hover:bg-amber-300"
               >
                 <Play className="h-3.5 w-3.5 fill-slate-900" />
                 <span>
@@ -260,7 +260,7 @@ export function DailyMissionCard({
               <button
                 type="button"
                 onClick={onGoExamReview}
-                className="inline-flex w-fit items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-black text-white hover:bg-emerald-500"
+                className="inline-flex min-h-[40px] w-fit items-center gap-1 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-black text-white hover:bg-emerald-500"
               >
                 <ClipboardCheck className="h-3.5 w-3.5" />
                 <span>挑戰模擬考檢核</span>
@@ -295,7 +295,7 @@ export function DailyMissionCard({
           <button
             type="button"
             onClick={onGoWrongBook}
-            className={`inline-flex w-fit items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-black ${
+            className={`inline-flex min-h-[40px] w-fit items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-black ${
               dueWrongCount > 0
                 ? 'btn-3d bg-rose-500 text-white shadow-[0_2px_0_#be123c] hover:bg-rose-400'
                 : 'border border-emerald-300 bg-white text-emerald-800 hover:bg-emerald-50'
@@ -322,7 +322,7 @@ export function DailyMissionCard({
               <button
                 type="button"
                 onClick={onGoHanzi}
-                className="inline-flex w-fit items-center gap-1 rounded-xl bg-amber-400 px-3 py-1.5 text-xs font-black text-slate-900 shadow-2xs hover:bg-amber-300"
+                className="inline-flex min-h-[40px] w-fit items-center gap-1 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-black text-slate-900 shadow-2xs hover:bg-amber-300"
               >
                 <PenTool className="h-3.5 w-3.5" />
                 <span>手寫國字練習</span>
@@ -332,7 +332,7 @@ export function DailyMissionCard({
               <button
                 type="button"
                 onClick={onGoExamReview}
-                className="inline-flex w-fit items-center gap-1 rounded-xl border border-violet-300 bg-white px-3 py-1.5 text-xs font-black text-violet-800 hover:bg-violet-100"
+                className="inline-flex min-h-[40px] w-fit items-center gap-1 rounded-xl border border-violet-300 bg-white px-3.5 py-2 text-xs font-black text-violet-800 hover:bg-violet-100"
               >
                 <ClipboardCheck className="h-3.5 w-3.5" />
                 <span>前往考前複習</span>
