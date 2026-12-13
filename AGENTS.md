@@ -59,3 +59,14 @@
 本專案採雙站台靜態部署，修改上線時須遵守：
 - **GitHub Pages（子路徑 `/edu-quiz-play/`）**：推送至 `main` 後由 `.github/workflows/deploy.yml` 自動帶入 `VITE_BASE_PATH=/edu-quiz-play/` 執行完整 `npm run build` 並部署至 `https://lucifer0427.github.io/edu-quiz-play/`。
 - **Cloudflare Workers（根路徑 `/`）**：透過 `wrangler.jsonc` 部署 `./dist` 至 `https://edu-quiz-play.terry-lee-0427.workers.dev`。執行 `npx wrangler deploy` 前，**務必確認最後一次 `npm run build` 未帶入 `VITE_BASE_PATH`**，避免將 `/edu-quiz-play/` 子路徑打包誤部署至 Workers 根路徑。
+
+## 5. 專案專屬 Skills（`.agents/skills/`）
+
+執行本專案相關任務時，AI 代理應依任務類型優先載入並遵循對應的專案 Skill：
+
+| Skill 名稱 | 路徑 | 適用情境 |
+| --- | --- | --- |
+| **`edu-quiz-dev`** | `.agents/skills/edu-quiz-dev/SKILL.md` | **開發**：功能實作、Bug 修復、動態數學出題器開發、題庫與微課程編修、響應式 UI 調整與雙站台部署 |
+| **`edu-quiz-review`** | `.agents/skills/edu-quiz-review/SKILL.md` | **審查**：程式碼／PR Review、題庫與微課程品質稽核、跨裝置與學童無障礙檢視（P1／P2／P3 分級） |
+| **`edu-quiz-test`** | `.agents/skills/edu-quiz-test/SKILL.md` | **測試**：完整 `npm run build` 驗證流程、動態數學 100 次壓測、題庫與簡體字稽核、Vitest UI 測試與五視口跨裝置複測 |
+| **`curriculum-content-collector`** | `.agents/skills/curriculum-content-collector/SKILL.md` | **課綱蒐集**：證據優先蒐集並結構化各年級、科目與出版社版本之課綱目次與教材素材 |
