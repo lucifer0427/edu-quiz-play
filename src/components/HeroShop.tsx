@@ -61,11 +61,14 @@ export function HeroShop({
   const [nameInput, setNameInput] = useState(progress.nickname);
   const [savedNotice, setSavedNotice] = useState(false);
   const [newRewardTitle, setNewRewardTitle] = useState('');
-  const [newRewardCost, setNewRewardCost] = useState(150);
+  const [newRewardCost, setNewRewardCost] = useState(300);
   const [parentModeUnlocked, setParentModeUnlocked] = useState(false);
   const [parentGateOpen, setParentGateOpen] = useState(false);
   const [pinInput, setPinInput] = useState(progress.parentPin ?? '');
-  const [pinSaved, setPinSaved] = useState(false);
+  const [pinNotice, setPinNotice] = useState<{
+    type: 'success' | 'error';
+    text: string;
+  } | null>(null);
   const [syncCodeInput, setSyncCodeInput] = useState('');
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
   const [reportCopied, setReportCopied] = useState(false);
@@ -490,11 +493,23 @@ export function HeroShop({
                   onSubmit={(e) => {
                     e.preventDefault();
                     const cleaned = pinInput.trim();
-                    if (cleaned !== '' && !/^\d{4}$/.test(cleaned)) return;
+                    if (cleaned !== '' && !/^\d{4}$/.test(cleaned)) {
+                      setPinNotice({
+                        type: 'error',
+                        text: '請輸入完整 4 位數字密碼（或留空清除）',
+                      });
+                      return;
+                    }
                     playTap();
                     onUpdateParentPin(cleaned === '' ? undefined : cleaned);
-                    setPinSaved(true);
-                    scheduleNoticeClear(() => setPinSaved(false), 1800);
+                    setPinNotice({
+                      type: 'success',
+                      text:
+                        cleaned === ''
+                          ? '✓ 已清除自訂密碼（恢復成人乘法驗證）'
+                          : '✓ 已儲存 4 碼家長密碼',
+                    });
+                    scheduleNoticeClear(() => setPinNotice(null), 2400);
                   }}
                   className="flex flex-wrap items-center gap-2 rounded-2xl bg-slate-50 p-3 text-xs"
                 >
@@ -504,20 +519,33 @@ export function HeroShop({
                   <input
                     type="password"
                     inputMode="numeric"
+                    autoComplete="new-password"
                     maxLength={4}
                     value={pinInput}
-                    onChange={(e) => setPinInput(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                    onChange={(e) => {
+                      setPinInput(e.target.value.replace(/\D/g, '').slice(0, 4));
+                      setPinNotice(null);
+                    }}
                     placeholder="4 碼數字"
                     className="w-28 rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-bold text-slate-800 focus:border-emerald-400 focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="rounded-xl bg-slate-700 px-3 py-1.5 font-black text-white hover:bg-slate-600"
+                    className="min-h-[40px] rounded-xl bg-slate-700 px-3 py-1.5 font-black text-white hover:bg-slate-600"
                   >
                     儲存密碼
                   </button>
-                  {pinSaved && (
-                    <span className="font-black text-emerald-600">✓ 已儲存</span>
+                  {pinNotice && (
+                    <span
+                      role="status"
+                      className={`font-black ${
+                        pinNotice.type === 'error'
+                          ? 'text-rose-600'
+                          : 'text-emerald-600'
+                      }`}
+                    >
+                      {pinNotice.text}
+                    </span>
                   )}
                 </form>
               )}

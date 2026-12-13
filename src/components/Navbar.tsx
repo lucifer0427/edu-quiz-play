@@ -115,7 +115,7 @@ export function Navbar({
     setMenuOpen(false);
   };
 
-  const navItems: Array<{
+  const allNavItems: Array<{
     id: ActiveTab;
     label: string;
     icon: typeof Compass;
@@ -128,6 +128,11 @@ export function Navbar({
     { id: 'shop', label: '英雄商店', icon: ShoppingBag },
     { id: 'teacher', label: '老師出題', icon: GraduationCap },
   ];
+
+  // 專注模式實質縮減入口：僅保留「冒險地圖」與「錯題本」核心學習路徑
+  const navItems = isFocusMode
+    ? allNavItems.filter((item) => item.id === 'map' || item.id === 'wrong')
+    : allNavItems;
 
   return (
     <header
@@ -145,7 +150,9 @@ export function Navbar({
               知識大冒險
             </h1>
             <p className="hidden text-xs font-medium text-slate-500 sm:block">
-              EduQuiz Play · 快樂闖關學知識
+              {isFocusMode
+                ? '專注模式中 · 僅顯示核心學習入口'
+                : 'EduQuiz Play · 快樂闖關學知識'}
             </p>
           </div>
         </div>
@@ -190,7 +197,7 @@ export function Navbar({
               </button>
             );
           })}
-          {onOpenDuoMode && (
+          {!isFocusMode && onOpenDuoMode && (
             <button
               type="button"
               onClick={() => {

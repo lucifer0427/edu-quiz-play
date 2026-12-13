@@ -6,7 +6,15 @@
   }
 
   body {
-    font-family: 'Fredoka', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    font-family:
+      'Noto Sans TC',
+      'PingFang TC',
+      'Microsoft JhengHei',
+      'Fredoka',
+      system-ui,
+      -apple-system,
+      sans-serif;
+    letter-spacing: 0.015em;
     background-color: #fffbeb;
     color: #1e293b;
     padding-bottom: env(safe-area-inset-bottom);

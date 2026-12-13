@@ -619,6 +619,23 @@ export function ExamReview({
 
     const picked: Question[] = [];
     const usedPromptSet = new Set<string>();
+    const usedShortAnswerSet = new Set<string>();
+    const categoryCountMap = new Map<string, number>();
+    const maxPerCategory = Math.max(2, Math.floor(targetCount * 0.25));
+
+    const inferCategoryKey = (q: Question): string => {
+      const p = q.prompt;
+      if (/量詞|一\s*[（(]\s*[）)]|哪一個量詞|單位詞/.test(p)) return 'cat:quantifier';
+      if (/正確注音|注音是/.test(p)) return 'cat:bopomofo';
+      if (/語詞配對練習|括號中應該填入/.test(p)) return 'cat:fill_char';
+      if (/修辭/.test(p)) return 'cat:rhetoric';
+      const firstTag = q.tags?.[0]?.trim();
+      if (firstTag && firstTag !== '核心素養' && firstTag.length <= 10) {
+        return `tag:${firstTag}`;
+      }
+      return '';
+    };
+
     const normalizePrompt = (text: string) =>
       text
         .replace(/^(?:延伸|關於|在|配合)「[^」]+」[^：:，,]*[：:，,]\s*/g, '')
@@ -639,11 +656,32 @@ export function ExamReview({
       }
       return false;
     };
-    const pushUnique = (q: Question, allowNearDupe = false): boolean => {
+    const pushUnique = (q: Question, allowRelax = false): boolean => {
       const key = q.prompt.trim();
       if (usedPromptSet.has(key)) return false;
-      if (!allowNearDupe && isNearDuplicatePrompt(key)) return false;
+      if (!allowRelax && isNearDuplicatePrompt(key)) return false;
+      const ansWord = (q.options?.[q.answerIndex] ?? '').trim().toLowerCase();
+      if (
+        !allowRelax &&
+        ansWord.length >= 2 &&
+        ansWord.length <= 16 &&
+        /^[a-z\s'-]+$/i.test(ansWord) &&
+        usedShortAnswerSet.has(ansWord)
+      ) {
+        return false;
+      }
+      const catKey = inferCategoryKey(q);
+      if (!allowRelax && catKey) {
+        const cur = categoryCountMap.get(catKey) ?? 0;
+        if (cur >= maxPerCategory) return false;
+      }
       usedPromptSet.add(key);
+      if (ansWord.length >= 2 && ansWord.length <= 16) {
+        usedShortAnswerSet.add(ansWord);
+      }
+      if (catKey) {
+        categoryCountMap.set(catKey, (categoryCountMap.get(catKey) ?? 0) + 1);
+      }
       picked.push(q);
       return true;
     };
@@ -1604,13 +1642,14 @@ export function ExamReview({
               <div className="grid gap-3 sm:grid-cols-2">
                 <button
                   type="button"
+                  aria-pressed={examStyle === 'real'}
                   onClick={() => {
                     playTap();
                     setExamStyle('real');
                   }}
                   className={`rounded-2xl border-2 p-3.5 text-left transition ${
                     examStyle === 'real'
-                      ? 'border-indigo-500 bg-indigo-50/70'
+                      ? 'border-indigo-500 bg-indigo-50/70 ring-2 ring-indigo-300'
                       : 'border-slate-200 bg-white hover:bg-slate-50'
                   }`}
                 >
@@ -1623,13 +1662,14 @@ export function ExamReview({
                 </button>
                 <button
                   type="button"
+                  aria-pressed={examStyle === 'practice'}
                   onClick={() => {
                     playTap();
                     setExamStyle('practice');
                   }}
                   className={`rounded-2xl border-2 p-3.5 text-left transition ${
                     examStyle === 'practice'
-                      ? 'border-amber-400 bg-amber-50/70'
+                      ? 'border-amber-400 bg-amber-50/70 ring-2 ring-amber-300'
                       : 'border-slate-200 bg-white hover:bg-slate-50'
                   }`}
                 >
@@ -1652,13 +1692,14 @@ export function ExamReview({
                       <button
                         key={cnt}
                         type="button"
+                        aria-pressed={mockCount === cnt}
                         onClick={() => {
                           playTap();
                           setMockCount(cnt);
                         }}
-                        className={`flex-1 rounded-xl py-2 text-sm font-black transition ${
+                        className={`min-h-[40px] flex-1 rounded-xl py-2 text-sm font-black transition ${
                           mockCount === cnt
-                            ? 'bg-indigo-500 text-white shadow-sm'
+                            ? 'bg-indigo-500 text-white shadow-sm ring-2 ring-indigo-300'
                             : 'border border-slate-200 bg-white text-slate-700 hover:bg-indigo-50'
                         }`}
                       >
@@ -1675,13 +1716,14 @@ export function ExamReview({
                   <div className="flex gap-2">
                     <button
                       type="button"
+                      aria-pressed={mockStrategy === 'weakness-first'}
                       onClick={() => {
                         playTap();
                         setMockStrategy('weakness-first');
                       }}
-                      className={`flex-1 rounded-xl px-2 py-2 text-xs font-black transition ${
+                      className={`min-h-[40px] flex-1 rounded-xl px-2 py-2 text-xs font-black transition ${
                         mockStrategy === 'weakness-first'
-                          ? 'bg-rose-500 text-white shadow-sm'
+                          ? 'bg-rose-500 text-white shadow-sm ring-2 ring-rose-300'
                           : 'border border-slate-200 bg-white text-slate-700 hover:bg-rose-50'
                       }`}
                     >
@@ -1689,13 +1731,14 @@ export function ExamReview({
                     </button>
                     <button
                       type="button"
+                      aria-pressed={mockStrategy === 'balanced'}
                       onClick={() => {
                         playTap();
                         setMockStrategy('balanced');
                       }}
-                      className={`flex-1 rounded-xl px-2 py-2 text-xs font-black transition ${
+                      className={`min-h-[40px] flex-1 rounded-xl px-2 py-2 text-xs font-black transition ${
                         mockStrategy === 'balanced'
-                          ? 'bg-emerald-500 text-white shadow-sm'
+                          ? 'bg-emerald-500 text-white shadow-sm ring-2 ring-emerald-300'
                           : 'border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50'
                       }`}
                     >
@@ -1716,13 +1759,14 @@ export function ExamReview({
                       <button
                         key={opt.minutes}
                         type="button"
+                        aria-pressed={timeLimitMin === opt.minutes}
                         onClick={() => {
                           playTap();
                           setTimeLimitMin(opt.minutes);
                         }}
-                        className={`flex-1 rounded-xl px-3 py-2 text-xs font-black transition ${
+                        className={`min-h-[40px] flex-1 rounded-xl px-3 py-2 text-xs font-black transition ${
                           timeLimitMin === opt.minutes
-                            ? 'bg-sky-500 text-white shadow-sm'
+                            ? 'bg-sky-500 text-white shadow-sm ring-2 ring-sky-300'
                             : 'border border-slate-200 bg-white text-slate-700 hover:bg-sky-50'
                         }`}
                       >

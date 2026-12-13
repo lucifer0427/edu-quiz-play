@@ -187,3 +187,70 @@ describe('shuffleQuestionOptions V6 unbiased distribution & order-sensitive guar
     }
   });
 });
+
+describe('V7 Quality & Trustworthiness Fixes', () => {
+  it('BattleArena shows visible non-native TTS warning banner for Hakka questions without audioUrl', () => {
+    const hakkaStage: Stage = {
+      ...createEnglishStage(),
+      id: 'v7-hakka-stage',
+      subjectId: 'hakka',
+      title: '客語測試關',
+      questions: [
+        {
+          id: 'v7-hakka-q1',
+          subjectId: 'hakka',
+          prompt: '客語「細妹仔」是指什麼？',
+          options: ['小女孩', '小男孩', '老爺爺', '大公雞'],
+          answerIndex: 0,
+          explanation: '「細妹仔」在客語中是指小女孩。',
+          speechText: '客語「細妹仔」是指什麼？',
+          speechLang: 'zh-TW',
+        },
+      ],
+    };
+
+    const isSupportedSpy = vi.spyOn(speechModule, 'isSpeechSupported').mockReturnValue(true);
+    try {
+      render(
+        <BattleArena
+          stage={hakkaStage}
+          selectedAvatarId="hero-knight"
+          currentXp={0}
+          onFinishBattle={vi.fn()}
+          onExit={vi.fn()}
+        />,
+      );
+      expect(screen.getByRole('note')).toHaveTextContent('目前瀏覽器無原生客語語音引擎');
+      expect(screen.getByRole('button', { name: /華語讀題（非母語原音）/ })).toBeInTheDocument();
+    } finally {
+      isSupportedSpy.mockRestore();
+    }
+  });
+
+  it('Navbar focus mode substantially reduces visible navigation entries to map and wrong book only', async () => {
+    const { Navbar } = await import('../Navbar');
+    const { DEFAULT_PROGRESS } = await import('../../utils/storage');
+
+    render(
+      <Navbar
+        activeTab="map"
+        onChangeTab={vi.fn()}
+        progress={{ ...DEFAULT_PROGRESS, nickname: '測試勇者', focusMode: true }}
+        profiles={[]}
+        activeProfileId="p1"
+        onSwitchProfile={vi.fn()}
+        onCreateProfile={vi.fn()}
+        onDeleteProfile={vi.fn()}
+        onToggleSound={vi.fn()}
+        onToggleFocusMode={vi.fn()}
+        onOpenDuoMode={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByRole('button', { name: '冒險地圖' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /錯題本/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '英雄商店' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '老師出題' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '對戰模式' })).not.toBeInTheDocument();
+  });
+});

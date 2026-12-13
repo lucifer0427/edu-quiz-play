@@ -421,6 +421,34 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
           errors.push(`選項 ${optIdx} 成對標點未閉合（${optPunctIssues.join('、')}）：${rel} (${q.id})`);
         }
       });
+      // P0-3 守門：speechLang 標為 en-US 但 speechText 含中文字元
+      if (q.speechLang === 'en-US' && /[\u4e00-\u9fff]/.test(String(q.speechText ?? ''))) {
+        errors.push(`英語題 speechText 含中文卻錯標 speechLang="en-US"：${rel} (${q.id})`);
+      }
+      // P0-1 守門：無讀音限定之「語詞配對練習」開放數字槽含 ≥2 個數字選項
+      if (
+        String(q.prompt ?? '').includes('語詞配對練習') &&
+        !String(q.prompt ?? '').includes('讀音') &&
+        /(?:（ ）月|十（ ）|星期（ ）|（ ）個)/.test(String(q.prompt ?? ''))
+      ) {
+        const numOptCount = (q.options || []).filter((o) =>
+          /^[一二三四五六七八九十]$/.test(String(o ?? '').trim()),
+        ).length;
+        if (numOptCount >= 2) {
+          errors.push(`疑似多解數字填字題（未限定讀音且含多個數字選項）：${rel} (${q.id})`);
+        }
+      }
+      // P0-2 守門：題幹問完整通順句子但正解過短（≤ 5 字）且解析存有更長原句（排除成語＋括號解釋）
+      if (
+        /(?:完整|通順|哪一句|造句|句子)/.test(String(q.prompt ?? '')) &&
+        /（(?:完整重點|原補充|完整語意)：/.test(String(q.explanation ?? ''))
+      ) {
+        const ansText = String(q.options?.[q.answerIndex] ?? '').trim();
+        const isIdiomWithParen = String(q.explanation ?? '').includes(`：${ansText}（`);
+        if (ansText.length > 0 && ansText.length <= 5 && !isIdiomWithParen) {
+          errors.push(`正解疑似被截短為殘缺碎句（${ansText}）：${rel} (${q.id})`);
+        }
+      }
     }
   }
 }

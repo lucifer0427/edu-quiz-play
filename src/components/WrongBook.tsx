@@ -94,11 +94,59 @@ export function WrongBook({
       stopSpeech();
     };
   }, []);
-  const [subjectFilter, setSubjectFilter] = useState<SubjectId | 'all'>('all');
+  const [subjectFilter, setSubjectFilter] = useState<SubjectId | 'all'>(() => {
+    try {
+      const raw = sessionStorage.getItem('edu_wrongbook_filter_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw) as { subjectFilter?: SubjectId | 'all' };
+        if (parsed.subjectFilter) return parsed.subjectFilter;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return 'all';
+  });
   const [focusFilter, setFocusFilter] = useState<'all' | 'stubborn' | 'exam'>(
-    'all',
+    () => {
+      try {
+        const raw = sessionStorage.getItem('edu_wrongbook_filter_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw) as {
+            focusFilter?: 'all' | 'stubborn' | 'exam';
+          };
+          if (parsed.focusFilter) return parsed.focusFilter;
+        }
+      } catch {
+        // ignore storage errors
+      }
+      return 'all';
+    },
   );
-  const [reviewCap, setReviewCap] = useState<number>(5);
+  const [reviewCap, setReviewCap] = useState<number>(() => {
+    try {
+      const raw = sessionStorage.getItem('edu_wrongbook_filter_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw) as { reviewCap?: number };
+        if (typeof parsed.reviewCap === 'number' && parsed.reviewCap > 0) {
+          return parsed.reviewCap;
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return 5;
+  });
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(
+        'edu_wrongbook_filter_v1',
+        JSON.stringify({ subjectFilter, focusFilter, reviewCap }),
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }, [subjectFilter, focusFilter, reviewCap]);
 
   const wrongItems = useMemo(() => {
     const now = new Date();

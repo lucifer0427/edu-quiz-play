@@ -732,7 +732,11 @@ export function App() {
     setProgress((prev) => {
       const existing = prev.practicedHanzi?.[char];
       const isFirstTime = !existing;
-      const dailyPatch = recordDailyStudyActivity(prev, { answered: 1 }, now);
+      const dailyPatch = recordDailyStudyActivity(
+        prev,
+        { lessonCompleted: isFirstTime },
+        now,
+      );
       const nextProgress: PlayerProgress = {
         ...prev,
         ...dailyPatch,

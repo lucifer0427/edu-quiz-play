@@ -519,21 +519,22 @@ export function BattleArena({
       if (isCorrect) {
         const nextCombo = combo + 1;
         const isCrit = nextCombo >= 3;
-        const baseDmg = Math.ceil(
-          maxMonsterHp / Math.max(1, baseQuestionCount),
-        );
-        const damage = isCrit ? baseDmg + 15 : baseDmg;
+        const remainingAfter = Math.max(0, queue.length - 1 - currentIndex);
+        const targetHpAfter =
+          remainingAfter === 0
+            ? 0
+            : Math.max(
+                1,
+                Math.round(
+                  (remainingAfter / Math.max(1, queue.length)) * maxMonsterHp,
+                ),
+              );
+        const damage = Math.max(1, monsterHp - targetHpAfter);
 
         setCombo(nextCombo);
         setMaxCombo((prev) => Math.max(prev, nextCombo));
         setCorrectCount((prev) => prev + 1);
-        const isLastBaseQuestion = currentIndex >= queue.length - 1;
-        setMonsterHp((prev) => {
-          if (isLastBaseQuestion) return 0;
-          const reduced = Math.max(0, prev - damage);
-          // 尚有未作答題目時保留至少 1 點血量，避免提早跳題結算造成題數不一致
-          return reduced === 0 ? 1 : reduced;
-        });
+        setMonsterHp(targetHpAfter);
 
         if (!focusMode) {
           setHeroAttacking(true);
@@ -633,18 +634,23 @@ export function BattleArena({
     }
 
     const xpEarned = survived
-      ? correctCount * 20 + maxCombo * 5 + (stars === 3 ? 30 : 0)
-      : Math.max(10, correctCount * 8);
+      ? correctCount * 15 + Math.min(20, maxCombo * 3) + (stars === 3 ? 25 : 0)
+      : Math.max(8, correctCount * 5);
     const rawCoins = survived
-      ? correctCount * (isWrongReview ? 15 : 10) + maxCombo * 3 + stars * 10
-      : Math.max(5, correctCount * 4);
+      ? correctCount * (isWrongReview ? 8 : 5) +
+        Math.min(15, maxCombo * 2) +
+        stars * 5
+      : 0;
     const isRepeatMasteredStaticStage =
       effectiveBattleMode === 'stage' &&
       !isDynamic &&
       (initialPrevStarsRef.current ?? 0) >= 3;
-    const coinsEarned = isRepeatMasteredStaticStage
-      ? Math.max(5, Math.round(rawCoins * 0.3))
-      : rawCoins;
+    const coinsEarned =
+      rawCoins === 0
+        ? 0
+        : isRepeatMasteredStaticStage
+          ? Math.max(5, Math.round(rawCoins * 0.3))
+          : rawCoins;
 
     const result: BattleResult = {
       stageId: stage.id,
@@ -1025,7 +1031,12 @@ export function BattleArena({
 
   const handleRequestRetreat = () => {
     playTap();
-    if (attemptOutcomes.length === 0 && wrongQuestions.length === 0) {
+    if (
+      !isWrongReview &&
+      !isAnswered &&
+      attemptOutcomes.length === 0 &&
+      wrongQuestions.length === 0
+    ) {
       clearReadLock();
       stopSpeech();
       onExit();
@@ -1373,10 +1384,27 @@ export function BattleArena({
                       currentQuestion.subjectId === 'minnan' ||
                       currentQuestion.subjectId === 'hakka') &&
                     !currentQuestion.audioUrl
-                      ? '華語讀題（母語讀音請參考課本）'
+                      ? '華語讀題（非母語原音）'
                       : '朗讀'}
                   </span>
                 </button>
+                {(stage.subjectId === 'minnan' ||
+                  stage.subjectId === 'hakka' ||
+                  currentQuestion.subjectId === 'minnan' ||
+                  currentQuestion.subjectId === 'hakka') &&
+                  !currentQuestion.audioUrl && (
+                    <div
+                      role="note"
+                      className="w-full rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900"
+                    >
+                      ⚠️ 目前瀏覽器無原生
+                      {stage.subjectId === 'hakka' ||
+                      currentQuestion.subjectId === 'hakka'
+                        ? '客語'
+                        : '閩南語'}
+                      語音引擎，朗讀鈕僅以「華語」念讀題幹輔助理解，非母語發音；請搭配課本標音與原生音檔練習。
+                    </div>
+                  )}
                 {onToggleSpeechSlow && (
                   <button
                     type="button"

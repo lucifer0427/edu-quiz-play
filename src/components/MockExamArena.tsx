@@ -325,8 +325,16 @@ export function MockExamArena({
       }),
     );
 
-    const xpEarned = Math.max(15, correctCount * 20 + (score >= 85 ? 30 : 0));
-    const coinsEarned = Math.max(10, correctCount * 10 + (score >= 85 ? 20 : 0));
+    const xpEarned =
+      score < 50
+        ? 10
+        : correctCount * 15 + (score >= 85 ? 25 : 0);
+    const coinsEarned =
+      score < 50
+        ? 0
+        : score >= 80
+          ? correctCount * 8 + (score >= 85 ? 15 : 0)
+          : correctCount * 5;
 
     const record: MockExamRecord = {
       id: `mock-${Date.now()}`,
@@ -858,7 +866,15 @@ export function MockExamArena({
                 className="inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-violet-50 px-3 py-1.5 text-xs font-black text-violet-700 hover:bg-violet-100"
               >
                 <Volume2 className="h-3.5 w-3.5" />
-                <span>朗讀題目</span>
+                <span>
+                  {(stage.subjectId === 'hakka' ||
+                    stage.subjectId === 'minnan' ||
+                    currentQuestion.subjectId === 'hakka' ||
+                    currentQuestion.subjectId === 'minnan') &&
+                  !currentQuestion.audioUrl
+                    ? '華語讀題（非母語原音）'
+                    : '朗讀題目'}
+                </span>
               </button>
             )}
             <button
