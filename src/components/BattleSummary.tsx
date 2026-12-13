@@ -102,7 +102,7 @@ export function BattleSummary({
         <p className="mt-1 text-sm font-bold text-slate-500">
           {stage.title} ·{' '}
           {result.repairedCount > 0
-            ? `首次答對 ${result.correctCount} / ${result.totalCount} 題（含重測共 ${result.correctCount + result.repairedCount} 題）`
+            ? `主線 ${result.totalCount} 題 · 首次答對 ${result.correctCount} 題（另有 ${result.repairedCount} 次錯題重測已修復）`
             : `答對 ${result.correctCount} / ${result.totalCount} 題`}
         </p>
 

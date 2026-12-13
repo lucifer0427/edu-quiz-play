@@ -30,6 +30,7 @@ jobs:
       - name: Build
         env:
           VITE_BASE_PATH: /edu-quiz-play/
+          VITE_SITE_URL: https://lucifer0427.github.io/edu-quiz-play/
         run: npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v6

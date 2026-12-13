@@ -607,7 +607,9 @@ describe('Engagement, Hanzi & Deep Teaching Features', () => {
     ).toBeInTheDocument();
     const redeemBtn = screen.getByRole('button', { name: '花費 150 金幣兌換' });
     fireEvent.click(redeemBtn);
-    expect(onRedeem).toHaveBeenCalledTimes(1);
+    // Must require parent gate verification before deducting coins for family rewards
+    expect(onRedeem).not.toHaveBeenCalled();
+    expect(screen.getByText('家長管理驗證')).toBeInTheDocument();
 
     // 200 coin reward should be disabled when coins = 180
     expect(

@@ -1454,6 +1454,9 @@ export function BattleArena({
 
         {hintLevel > 0 && hintLevels && !isAnswered && (
           <div className="mt-3 space-y-2">
+            <div className="text-xs font-bold text-slate-500">
+              💡 免費漸進提示（不扣金幣、不扣愛心，可依序開啟最多 3 層）
+            </div>
             {hintLevels.slice(0, hintLevel).map((hintText, levelIdx) => (
               <div
                 key={levelIdx}

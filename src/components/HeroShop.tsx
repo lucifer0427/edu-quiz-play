@@ -69,6 +69,13 @@ export function HeroShop({
   const [syncCodeInput, setSyncCodeInput] = useState('');
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
   const [reportCopied, setReportCopied] = useState(false);
+  const [pendingUnlockHero, setPendingUnlockHero] = useState<{
+    id: string;
+    name: string;
+    price: number;
+  } | null>(null);
+  const [pendingRedeemReward, setPendingRedeemReward] =
+    useState<FamilyRewardItem | null>(null);
   const noticeTimersRef = useRef<number[]>([]);
 
   const scheduleNoticeClear = (fn: () => void, ms: number) => {
@@ -224,10 +231,14 @@ export function HeroShop({
                     type="button"
                     disabled={!canAfford}
                     onClick={() => {
-                      playUnlock();
-                      onUnlockAvatar(hero.id, hero.price);
+                      playTap();
+                      setPendingUnlockHero({
+                        id: hero.id,
+                        name: hero.name,
+                        price: hero.price,
+                      });
                     }}
-                    className={`btn-3d flex w-full items-center justify-center gap-1.5 rounded-2xl py-2.5 text-sm font-black ${
+                    className={`btn-3d flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-2xl py-2.5 text-sm font-black ${
                       canAfford
                         ? 'bg-amber-400 text-slate-900 shadow-[0_3px_0_#d97706] hover:bg-amber-300'
                         : 'cursor-not-allowed bg-slate-100 text-slate-400'
@@ -403,10 +414,13 @@ export function HeroShop({
                     type="button"
                     disabled={!canRedeem}
                     onClick={() => {
-                      playUnlock();
-                      onRedeemFamilyReward(reward);
+                      playTap();
+                      setPendingRedeemReward(reward);
+                      if (!parentModeUnlocked) {
+                        setParentGateOpen(true);
+                      }
                     }}
-                    className={`btn-3d mt-3 w-full rounded-xl py-2 text-xs font-black ${
+                    className={`btn-3d mt-3 min-h-[40px] w-full rounded-xl py-2 text-xs font-black ${
                       canRedeem
                         ? 'bg-emerald-500 text-white shadow-[0_3px_0_#047857] hover:bg-emerald-400'
                         : 'cursor-not-allowed bg-slate-100 text-slate-400'
@@ -747,6 +761,107 @@ export function HeroShop({
         </section>
       )}
 
+      {pendingUnlockHero && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="hero-unlock-confirm-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setPendingUnlockHero(null);
+          }}
+        >
+          <div className="w-full max-w-sm rounded-3xl border-2 border-amber-200 bg-white p-6 shadow-xl">
+            <h3
+              id="hero-unlock-confirm-title"
+              className="text-lg font-black text-slate-900"
+            >
+              確定要兌換「{pendingUnlockHero.name}」嗎？
+            </h3>
+            <p className="mt-2 text-sm font-bold leading-relaxed text-slate-600">
+              將花費 <span className="text-amber-700">{pendingUnlockHero.price} 金幣</span>，兌換後餘額為{' '}
+              <span className="text-slate-900">
+                {Math.max(0, progress.coins - pendingUnlockHero.price)} 金幣
+              </span>
+              。
+            </p>
+            <div className="mt-5 flex justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  setPendingUnlockHero(null);
+                }}
+                className="min-h-[44px] rounded-2xl border-2 border-slate-200 bg-white px-4 py-2 text-sm font-black text-slate-700 hover:bg-slate-50"
+              >
+                先不要
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  playUnlock();
+                  onUnlockAvatar(pendingUnlockHero.id, pendingUnlockHero.price);
+                  setPendingUnlockHero(null);
+                }}
+                className="min-h-[44px] rounded-2xl bg-amber-400 px-4 py-2 text-sm font-black text-slate-900 shadow-xs hover:bg-amber-300"
+              >
+                確定兌換
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {pendingRedeemReward && parentModeUnlocked && onRedeemFamilyReward && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="family-reward-confirm-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setPendingRedeemReward(null);
+          }}
+        >
+          <div className="w-full max-w-sm rounded-3xl border-2 border-emerald-200 bg-white p-6 shadow-xl">
+            <h3
+              id="family-reward-confirm-title"
+              className="text-lg font-black text-slate-900"
+            >
+              家長確認兌換家庭獎勵
+            </h3>
+            <p className="mt-2 text-sm font-bold leading-relaxed text-slate-600">
+              項目：{pendingRedeemReward.emoji} {pendingRedeemReward.title}
+              <br />
+              花費：<span className="text-emerald-700">{pendingRedeemReward.costCoins} 金幣</span>（兌換後剩餘{' '}
+              {Math.max(0, progress.coins - pendingRedeemReward.costCoins)} 金幣）
+            </p>
+            <div className="mt-5 flex justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  setPendingRedeemReward(null);
+                }}
+                className="min-h-[44px] rounded-2xl border-2 border-slate-200 bg-white px-4 py-2 text-sm font-black text-slate-700 hover:bg-slate-50"
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  playUnlock();
+                  onRedeemFamilyReward(pendingRedeemReward);
+                  setPendingRedeemReward(null);
+                }}
+                className="min-h-[44px] rounded-2xl bg-emerald-500 px-4 py-2 text-sm font-black text-white shadow-xs hover:bg-emerald-400"
+              >
+                家長確認兌換
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <ParentGateModal
         open={parentGateOpen}
         savedPin={progress.parentPin}
@@ -754,7 +869,10 @@ export function HeroShop({
           setParentGateOpen(false);
           setParentModeUnlocked(true);
         }}
-        onClose={() => setParentGateOpen(false)}
+        onClose={() => {
+          setParentGateOpen(false);
+          setPendingRedeemReward(null);
+        }}
       />
     </div>
   );

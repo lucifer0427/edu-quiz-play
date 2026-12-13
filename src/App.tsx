@@ -498,6 +498,7 @@ export function App() {
         prev,
         {
           answered: result.totalCount,
+          correct: result.correctCount,
           reviewCompleted: result.isReviewMode,
         },
         now,
@@ -615,7 +616,10 @@ export function App() {
 
       const dailyPatch = recordDailyStudyActivity(
         prev,
-        { answered: payload.record.totalCount },
+        {
+          answered: payload.record.totalCount,
+          correct: payload.record.correctCount,
+        },
         now,
       );
 
@@ -1071,7 +1075,11 @@ export function App() {
       )}
 
       <ErrorBoundary>
-        <main className={certificateState.open ? 'print:hidden' : undefined}>
+        <main
+          className={
+            certificateState.open || weeklyReportOpen ? 'print:hidden' : undefined
+          }
+        >
           {activeMockExam ? (
             <Suspense
               fallback={
@@ -1417,6 +1425,12 @@ export function App() {
             progress={progress}
             onClose={() => setWeeklyReportOpen(false)}
             onGoToWrongBook={() => {
+              setActiveBattle(null);
+              setActiveLesson(null);
+              setActiveMockExam(null);
+              setActiveTab('wrong');
+            }}
+            onJumpToWeakUnit={() => {
               setActiveBattle(null);
               setActiveLesson(null);
               setActiveMockExam(null);

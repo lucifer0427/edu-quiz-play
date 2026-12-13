@@ -135,13 +135,13 @@ export function Navbar({
         inSession ? 'md:sticky' : 'sticky'
       } safe-area-top top-0 z-30 border-b-2 border-amber-200 bg-white shadow-xs print:hidden`}
     >
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-sm sm:h-11 sm:w-11">
-            <Sparkles className="h-5 w-5 sm:h-6 sm:w-6" />
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-1.5 px-3 py-1.5 sm:gap-3 sm:px-4 sm:py-2.5">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-sm sm:h-11 sm:w-11 sm:rounded-2xl">
+            <Sparkles className="h-4 w-4 sm:h-6 sm:w-6" />
           </div>
-          <div>
-            <h1 className="text-base font-black tracking-tight text-slate-800 sm:text-xl">
+          <div className="min-w-0">
+            <h1 className="truncate text-sm font-black tracking-tight text-slate-800 sm:text-xl">
               知識大冒險
             </h1>
             <p className="hidden text-xs font-medium text-slate-500 sm:block">
@@ -155,7 +155,7 @@ export function Navbar({
           aria-label="主導覽"
           className={`${
             mobileNavOpen
-              ? 'grid max-h-[38vh] grid-cols-2 overflow-y-auto md:flex md:max-h-none md:overflow-visible'
+              ? 'grid max-h-[42vh] grid-cols-2 overflow-y-auto md:flex md:max-h-none md:overflow-visible'
               : 'hidden md:flex'
           } order-3 w-full flex-wrap items-center gap-1.5 pt-1 xl:order-2 xl:w-auto xl:flex-nowrap xl:pt-0`}
         >
@@ -204,6 +204,43 @@ export function Navbar({
               <span>對戰模式</span>
             </button>
           )}
+          {onOpenWeeklyReport && (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileNavOpen(false);
+                onOpenWeeklyReport();
+              }}
+              className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-black text-amber-800 hover:bg-amber-100 md:hidden"
+            >
+              <BarChart3 className="h-4 w-4" />
+              <span>家長週報</span>
+            </button>
+          )}
+          {onOpenMathTools && (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileNavOpen(false);
+                onOpenMathTools();
+              }}
+              className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-sm font-black text-sky-700 hover:bg-sky-100 md:hidden"
+            >
+              <Zap className="h-4 w-4" />
+              <span>數學教具</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileNavOpen(false);
+              onToggleFocusMode();
+            }}
+            className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-black text-indigo-800 hover:bg-indigo-100 md:hidden"
+          >
+            <Focus className="h-4 w-4" />
+            <span>{isFocusMode ? '關閉專注' : '開啟專注'}</span>
+          </button>
         </nav>
 
         <div className="order-2 flex items-center gap-1.5 sm:gap-2.5 xl:order-3">
@@ -368,7 +405,7 @@ export function Navbar({
               type="button"
               onClick={onOpenWeeklyReport}
               title="查看家長學習週報與弱點分析"
-              className="flex h-10 items-center gap-1 rounded-xl border border-amber-200 bg-amber-50 px-2.5 text-xs font-black text-amber-800 transition hover:bg-amber-100"
+              className="hidden h-10 shrink-0 items-center gap-1 rounded-xl border border-amber-200 bg-amber-50 px-2.5 text-xs font-black text-amber-800 transition hover:bg-amber-100 md:flex"
             >
               <BarChart3 className="h-4 w-4" />
               <span className="hidden xl:inline">家長週報</span>
@@ -380,7 +417,7 @@ export function Navbar({
               type="button"
               onClick={onOpenMathTools}
               title="九九乘法閃電戰與互動時鐘教具"
-              className="flex h-10 items-center gap-1 rounded-xl border border-sky-200 bg-sky-50 px-2.5 text-xs font-black text-sky-700 transition hover:bg-sky-100"
+              className="hidden h-10 shrink-0 items-center gap-1 rounded-xl border border-sky-200 bg-sky-50 px-2.5 text-xs font-black text-sky-700 transition hover:bg-sky-100 md:flex"
             >
               <Zap className="h-4 w-4" />
               <span className="hidden lg:inline">數學教具</span>
@@ -388,10 +425,10 @@ export function Navbar({
           )}
 
           <div
-            className="flex items-center gap-1.5 rounded-xl border border-yellow-300 bg-yellow-50 px-3 py-1.5 text-sm font-black text-yellow-800"
+            className="flex shrink-0 items-center gap-1 rounded-xl border border-yellow-300 bg-yellow-50 px-2 py-1.5 text-xs font-black text-yellow-800 sm:gap-1.5 sm:px-3 sm:text-sm"
             title="冒險金幣"
           >
-            <Coins className="h-4 w-4 text-yellow-500" />
+            <Coins className="h-4 w-4 shrink-0 text-yellow-500" />
             <span>{progress.coins}</span>
           </div>
 
@@ -405,7 +442,7 @@ export function Navbar({
                 ? '專注模式已開啟（減少晃動與特效干擾）'
                 : '開啟專注模式（減少動畫干擾）'
             }
-            className={`flex h-10 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-black transition ${
+            className={`hidden h-10 shrink-0 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-black transition md:flex ${
               isFocusMode
                 ? 'border-indigo-300 bg-indigo-100 text-indigo-800 hover:bg-indigo-200/70'
                 : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
@@ -424,7 +461,7 @@ export function Navbar({
             onClick={onToggleSound}
             aria-label={progress.soundEnabled ? '關閉音效' : '開啟音效'}
             title={progress.soundEnabled ? '音效已開啟' : '音效已靜音'}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50"
           >
             {progress.soundEnabled ? (
               <Volume2 className="h-5 w-5 text-emerald-600" />

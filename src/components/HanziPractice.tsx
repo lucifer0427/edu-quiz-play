@@ -212,7 +212,6 @@ export function HanziPractice({
       } else {
         void writer.quiz({
           onMistake: () => {
-            setHasDrawnStroke(true);
             setStatusMessage('💡 筆畫順序差一點點，跟著藍色提示再試一次！');
           },
           onCorrectStroke: () => {
@@ -298,7 +297,7 @@ export function HanziPractice({
         x - lastDrawPointRef.current.x,
         y - lastDrawPointRef.current.y,
       );
-      if (drawnDistanceRef.current >= 24) {
+      if (drawnDistanceRef.current >= 60) {
         setHasDrawnStroke(true);
       }
     }
@@ -310,6 +309,27 @@ export function HanziPractice({
   const handlePointerUp = () => {
     isDrawingRef.current = false;
     lastDrawPointRef.current = null;
+  };
+
+  const hasVisibleFallbackInk = (): boolean => {
+    if (!hasDrawnStroke || drawnDistanceRef.current < 60) return false;
+    const canvas = canvasRef.current;
+    if (!canvas) return false;
+    try {
+      const ctx = canvas.getContext('2d');
+      if (!ctx || typeof ctx.getImageData !== 'function') return true;
+      const { data } = ctx.getImageData(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+      let inkPixels = 0;
+      for (let i = 3; i < data.length; i += 16) {
+        if (data[i] > 20) {
+          inkPixels += 1;
+          if (inkPixels >= 12) return true;
+        }
+      }
+      return false;
+    } catch {
+      return drawnDistanceRef.current >= 60;
+    }
   };
 
   const handleApplyCustomChars = (e: React.FormEvent) => {
@@ -625,33 +645,9 @@ export function HanziPractice({
                   <Eraser className="h-3.5 w-3.5" />
                   <span>清除重寫</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (!hasDrawnStroke) {
-                      playTap();
-                      setStatusMessage(
-                        '✏️ 畫布還是空白的喔！請先在田字格裡寫出筆畫，再按完成。',
-                      );
-                      return;
-                    }
-                    if (stageMode === 'dictation' || stageMode === 'blind') {
-                      setDictationRevealed(true);
-                      if (stageMode === 'dictation') {
-                        setDictationPassed((prev) =>
-                          prev.includes(activeChar)
-                            ? prev
-                            : [...prev, activeChar],
-                        );
-                      }
-                    }
-                    markCharacterCompleted(activeChar);
-                  }}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-1.5 text-xs font-black text-white shadow-2xs hover:bg-emerald-400"
-                >
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  <span>我寫好了，完成本字 ✓</span>
-                </button>
+                <span className="inline-flex min-h-[40px] items-center rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800">
+                  ✍️ 寫完所有正確筆畫會自動過關領幣
+                </span>
               </>
             )}
             {fallbackCanvas && (
@@ -670,10 +666,10 @@ export function HanziPractice({
                 <button
                   type="button"
                   onClick={() => {
-                    if (!hasDrawnStroke) {
+                    if (!hasVisibleFallbackInk()) {
                       playTap();
                       setStatusMessage(
-                        '✏️ 畫布還是空白的喔！請先在田字格裡寫完這個字，再按完成。',
+                        '✏️ 請先在田字格裡完整寫出這個字（不可留白或只畫一小點），再按完成喔！',
                       );
                       return;
                     }

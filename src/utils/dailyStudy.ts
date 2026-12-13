@@ -105,17 +105,123 @@ export function getTodayStudyStats(
   };
 }
 
+export const MAX_DAILY_HISTORY_DAYS = 14;
+
+export interface WeeklyDayPoint {
+  dateKey: string;
+  label: string;
+  answered: number;
+  correct: number;
+}
+
+export interface WeeklyHistorySummary {
+  days: WeeklyDayPoint[];
+  thisWeekAnswered: number;
+  thisWeekCorrect: number;
+  thisWeekAccuracy: number;
+  prevWeekAnswered: number;
+  prevWeekCorrect: number;
+  prevWeekAccuracy: number;
+  answeredDelta: number;
+}
+
+function pruneDailyHistory(
+  history: Record<string, { answered: number; correct: number }>,
+  todayKey: string,
+): Record<string, { answered: number; correct: number }> {
+  const pruned: Record<string, { answered: number; correct: number }> = {};
+  for (const [k, v] of Object.entries(history)) {
+    const age = getDaysBetweenDateKeys(k, todayKey);
+    if (age >= -1 && age < MAX_DAILY_HISTORY_DAYS && v && typeof v.answered === 'number') {
+      pruned[k] = {
+        answered: Math.max(0, Math.floor(v.answered)),
+        correct: Math.max(0, Math.floor(v.correct ?? 0)),
+      };
+    }
+  }
+  return pruned;
+}
+
+export function getWeeklyHistorySummary(
+  progress: PlayerProgress,
+  now: Date = new Date(),
+): WeeklyHistorySummary {
+  const todayKey = getLocalDateKey(now);
+  const history = progress.dailyHistory ?? {};
+  const todayActivity =
+    progress.dailyActivity?.date === todayKey ? progress.dailyActivity : null;
+
+  const days: WeeklyDayPoint[] = [];
+  let cursor = todayKey;
+  const recentKeys: string[] = [];
+  for (let i = 0; i < 14; i += 1) {
+    recentKeys.push(cursor);
+    cursor = getPreviousDateKey(cursor);
+  }
+
+  // recentKeys[0..6] = this week (today back 6 days), recentKeys[7..13] = prev week
+  let thisWeekAnswered = 0;
+  let thisWeekCorrect = 0;
+  let prevWeekAnswered = 0;
+  let prevWeekCorrect = 0;
+
+  for (let i = 6; i >= 0; i -= 1) {
+    const key = recentKeys[i];
+    const rec = history[key];
+    const answered =
+      rec?.answered ?? (key === todayKey ? todayActivity?.answeredCount ?? 0 : 0);
+    const correct = rec?.correct ?? 0;
+    thisWeekAnswered += answered;
+    thisWeekCorrect += correct;
+    const parts = key.split('-');
+    const label = `${Number(parts[1])}/${Number(parts[2])}`;
+    days.push({ dateKey: key, label, answered, correct });
+  }
+
+  for (let i = 13; i >= 7; i -= 1) {
+    const key = recentKeys[i];
+    const rec = history[key];
+    prevWeekAnswered += rec?.answered ?? 0;
+    prevWeekCorrect += rec?.correct ?? 0;
+  }
+
+  const thisWeekAccuracy =
+    thisWeekAnswered > 0
+      ? Math.round((thisWeekCorrect / thisWeekAnswered) * 100)
+      : 0;
+  const prevWeekAccuracy =
+    prevWeekAnswered > 0
+      ? Math.round((prevWeekCorrect / prevWeekAnswered) * 100)
+      : 0;
+
+  return {
+    days,
+    thisWeekAnswered,
+    thisWeekCorrect,
+    thisWeekAccuracy,
+    prevWeekAnswered,
+    prevWeekCorrect,
+    prevWeekAccuracy,
+    answeredDelta: thisWeekAnswered - prevWeekAnswered,
+  };
+}
+
 export function recordDailyStudyActivity(
   progress: PlayerProgress,
   delta: {
     answered?: number;
+    correct?: number;
     lessonCompleted?: boolean;
     reviewCompleted?: boolean;
   },
   now: Date = new Date(),
 ): Pick<
   PlayerProgress,
-  'dailyActivity' | 'lastStudyDate' | 'studyStreakDays' | 'streakGraceUsedWeek'
+  | 'dailyActivity'
+  | 'dailyHistory'
+  | 'lastStudyDate'
+  | 'studyStreakDays'
+  | 'streakGraceUsedWeek'
 > {
   const todayKey = getLocalDateKey(now);
   const yesterdayKey = getPreviousDateKey(todayKey);
@@ -135,6 +241,10 @@ export function recordDailyStudyActivity(
     typeof delta.answered === 'number' && delta.answered > 0
       ? Math.floor(delta.answered)
       : 0;
+  const addedCorrect =
+    typeof delta.correct === 'number' && delta.correct > 0
+      ? Math.min(addedAnswered, Math.floor(delta.correct))
+      : 0;
   const addedLessons = delta.lessonCompleted ? 1 : 0;
   const addedReviews = delta.reviewCompleted ? 1 : 0;
 
@@ -148,9 +258,23 @@ export function recordDailyStudyActivity(
     reviewsCompleted: prevActivity.reviewsCompleted + addedReviews,
   };
 
+  const prevHistory = pruneDailyHistory(progress.dailyHistory ?? {}, todayKey);
+  const prevDayRec = prevHistory[todayKey] ?? { answered: 0, correct: 0 };
+  const nextHistory =
+    addedAnswered > 0
+      ? {
+          ...prevHistory,
+          [todayKey]: {
+            answered: prevDayRec.answered + addedAnswered,
+            correct: prevDayRec.correct + addedCorrect,
+          },
+        }
+      : prevHistory;
+
   if (!didStudy) {
     return {
       dailyActivity: nextActivity,
+      dailyHistory: nextHistory,
       lastStudyDate: progress.lastStudyDate,
       studyStreakDays: progress.studyStreakDays ?? 0,
       streakGraceUsedWeek: progress.streakGraceUsedWeek,
@@ -180,6 +304,7 @@ export function recordDailyStudyActivity(
 
   return {
     dailyActivity: nextActivity,
+    dailyHistory: nextHistory,
     lastStudyDate:
       progress.lastStudyDate && daysSinceLast < 0
         ? progress.lastStudyDate

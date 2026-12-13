@@ -592,7 +592,7 @@ export function MockExamArena({
             </span>
             <span className="inline-flex items-center gap-1">
               <span className="h-2.5 w-2.5 rounded-sm border border-amber-400 bg-amber-100" />{' '}
-              待檢查
+              待檢查（角標）
             </span>
             <span className="inline-flex items-center gap-1">
               <span className="h-2.5 w-2.5 rounded-sm border border-slate-300 bg-white" />{' '}
@@ -613,16 +613,28 @@ export function MockExamArena({
                   playTap();
                   setCurrentIndex(idx);
                 }}
-                aria-label={`跳至第 ${idx + 1} 題`}
-                className={`relative flex h-8 w-8 items-center justify-center rounded-xl border text-xs font-black transition ${
+                aria-label={`跳至第 ${idx + 1} 題${isAnswered ? '（已作答）' : '（未作答）'}${isFlagged ? '（已標記待檢查）' : ''}`}
+                data-answered={isAnswered ? 'true' : 'false'}
+                data-flagged={isFlagged ? 'true' : 'false'}
+                className={`relative flex h-9 w-9 items-center justify-center rounded-xl border-2 text-xs font-black transition ${
+                  isAnswered
+                    ? 'bg-sky-500 text-white'
+                    : 'bg-white text-slate-600 hover:bg-slate-50'
+                } ${
                   isFlagged
-                    ? 'border-amber-400 bg-amber-100 text-amber-900'
+                    ? 'border-amber-400'
                     : isAnswered
-                      ? 'border-sky-500 bg-sky-500 text-white'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                      ? 'border-sky-500'
+                      : 'border-slate-200'
                 } ${isCurrent ? 'ring-2 ring-indigo-600 ring-offset-1' : ''}`}
               >
                 {idx + 1}
+                {isFlagged && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-1 -right-1 h-3 w-3 rounded-full border-2 border-white bg-amber-400 shadow-2xs"
+                  />
+                )}
               </button>
             );
           })}

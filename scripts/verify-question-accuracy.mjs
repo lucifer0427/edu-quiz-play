@@ -486,6 +486,31 @@ for (const file of walkJsonFiles(LESSONS_DIR)) {
   }
 }
 
+const distractorTailCounts = new Map();
+for (const file of walkJsonFiles(PACKS_DIR)) {
+  const pack = JSON.parse(fs.readFileSync(file, 'utf8'));
+  for (const stage of pack.stages || []) {
+    for (const q of stage.questions || []) {
+      const opts = Array.isArray(q.options) ? q.options : [];
+      opts.forEach((opt, idx) => {
+        if (idx === q.answerIndex) return;
+        const s = String(opt).trim();
+        if (s.length >= 14) {
+          const tail = s.slice(-14);
+          distractorTailCounts.set(tail, (distractorTailCounts.get(tail) ?? 0) + 1);
+        }
+      });
+    }
+  }
+}
+for (const [tail, count] of distractorTailCounts.entries()) {
+  if (count >= 25) {
+    errors.push(
+      `偵測到高頻制式誘答尾句「...${tail}」出現 ${count} 次，禁止機械式拉長錯誤選項`,
+    );
+  }
+}
+
 const HANZI_VOCAB_PATH = path.join(ROOT, 'src', 'data', 'hanziVocab.ts');
 if (fs.existsSync(HANZI_VOCAB_PATH)) {
   const hanziRaw = fs.readFileSync(HANZI_VOCAB_PATH, 'utf8');
