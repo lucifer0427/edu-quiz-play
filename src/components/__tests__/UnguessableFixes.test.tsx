@@ -114,3 +114,76 @@ describe('Unguessable Engine Fixes (Sprint 1)', () => {
     }
   });
 });
+
+describe('shuffleQuestionOptions V6 unbiased distribution & order-sensitive guard', () => {
+  const baseQuestion: Question = {
+    id: 'shuffle-stat-q1',
+    prompt: '下列哪一個是正確敘述？',
+    options: ['選項一（正解）', '選項二', '選項三', '選項四'],
+    answerIndex: 0,
+    explanation: '選項一正確。',
+  };
+
+  it('skips shuffling for order-sensitive options like 以上皆是 / 以上皆非', async () => {
+    const { shuffleQuestionOptions } = await import('../../utils/questionUtils');
+    const orderSensitiveQ: Question = {
+      ...baseQuestion,
+      id: 'shuffle-order-sensitive',
+      options: ['敘述甲', '敘述乙', '敘述丙', '以上皆是'],
+      answerIndex: 3,
+    };
+    const result = shuffleQuestionOptions(orderSensitiveQ, () => 0.1);
+    expect(result).toBe(orderSensitiveQ);
+    expect(result.options).toEqual(['敘述甲', '敘述乙', '敘述丙', '以上皆是']);
+    expect(result.answerIndex).toBe(3);
+  });
+
+  it('distributes answerIndex uniformly (~25% each) by default over 4,000 runs', async () => {
+    const { shuffleQuestionOptions } = await import('../../utils/questionUtils');
+    let seed = 123456789;
+    const prng = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+
+    const runs = 4000;
+    const counts = [0, 0, 0, 0];
+    for (let i = 0; i < runs; i++) {
+      const shuffled = shuffleQuestionOptions(baseQuestion, prng);
+      expect(shuffled.options[shuffled.answerIndex]).toBe('選項一（正解）');
+      counts[shuffled.answerIndex]++;
+    }
+
+    for (const c of counts) {
+      const rate = c / runs;
+      expect(rate).toBeGreaterThanOrEqual(0.22);
+      expect(rate).toBeLessThanOrEqual(0.28);
+    }
+  });
+
+  it('avoids original position uniformly (~33.3% each on other 3 slots) when avoidSamePosition is true', async () => {
+    const { shuffleQuestionOptions } = await import('../../utils/questionUtils');
+    let seed = 987654321;
+    const prng = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+
+    const runs = 4000;
+    const counts = [0, 0, 0, 0];
+    for (let i = 0; i < runs; i++) {
+      const shuffled = shuffleQuestionOptions(baseQuestion, prng, {
+        avoidSamePosition: true,
+      });
+      expect(shuffled.options[shuffled.answerIndex]).toBe('選項一（正解）');
+      counts[shuffled.answerIndex]++;
+    }
+
+    expect(counts[0]).toBe(0);
+    for (let idx = 1; idx <= 3; idx++) {
+      const rate = counts[idx] / runs;
+      expect(rate).toBeGreaterThanOrEqual(0.293);
+      expect(rate).toBeLessThanOrEqual(0.373);
+    }
+  });
+});

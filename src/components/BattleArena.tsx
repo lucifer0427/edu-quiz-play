@@ -584,7 +584,9 @@ export function BattleArena({
           !queuedRetryIdsRef.current.has(currentItem.originId)
         ) {
           queuedRetryIdsRef.current.add(currentItem.originId);
-          const retryQuestion = shuffleQuestionOptions(question);
+          const retryQuestion = shuffleQuestionOptions(question, Math.random, {
+            avoidSamePosition: true,
+          });
           setQueue((prev) => {
             const insertIndex = Math.min(prev.length, currentIndex + 3);
             const next = [...prev];

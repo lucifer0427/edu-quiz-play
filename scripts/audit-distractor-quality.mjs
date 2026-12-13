@@ -28,6 +28,20 @@ const NEGATIVE_EXTREME_RE =
 const ABSURD_RE =
   /(飛向月球|去月球|外星人|南極買冰塊|鋪設冰塊|360\s*度(?:轉身|翻滾|旋轉跳)|路邊野貓|跟貓咪|一萬年|一百萬年|一億年|恐龍一起|無人深海底|傾倒大型建築廢土|把國界海岸全部築起高牆|倒立寫|跳起來翻跟斗|變成超人|魔法棒|咒語變出|吃掉課本|把書燒掉|把電腦砸|把手機丟海裡|太陽從西邊出來|地球是方的|把老師鎖在門外)/;
 
+// 反機械替換語病黑名單（用於 F10 守門）
+const BROKEN_GRAMMAR_RE =
+  /(?:不必能|不必可|不必會|暫不考慮|根本較少|且較少認識|從此以後暫時不能|較少可能|較少一樣|較少能|較少會|較少需要|暫時不能|暫時不會)/;
+
+function hasBrokenGrammar(opt) {
+  const s = String(opt ?? '').trim();
+  if (BROKEN_GRAMMAR_RE.test(s)) return true;
+  // 排除電腦搜尋關鍵字題（如「日本 錢幣 圖片 風景」）後檢查中文字間異常空白
+  if (!/^「[^」]+」$/.test(s) && /[\u4e00-\u9fff] [\u4e00-\u9fff]/.test(s)) {
+    return true;
+  }
+  return false;
+}
+
 // 合理字面出現題型白名單（如大小寫字母轉換、注音／部首指稱原字）
 const PROMPT_LEAK_ALLOW_RE =
   /(把大寫字母|把小寫字母|換成小寫|換成大寫|國字「|字母「|部首|筆畫|共有幾畫|發什麼音|讀音是|注音是|拼讀|算式|等於多少|共有幾|剩下幾|現在有幾)/;
@@ -149,11 +163,16 @@ function auditQuestion(q, subjectId) {
     flags.push('F9_TRUNCATED_TITLE');
   }
 
+  // F10: 機械替換語病或異常中文空白
+  if (options.some((o) => hasBrokenGrammar(o))) {
+    flags.push('F10_BROKEN_GRAMMAR');
+  }
+
   return flags;
 }
 
 /**
- * 不看題幹盲猜評分器：僅憑四個選項的表面特徵給分，挑選最高分選項（平手取第一個）
+ * 不看題幹盲猜評分器（正向模型）：僅憑四個選項的表面特徵給分，挑選最高分選項
  */
 function blindGuessIndex(options, subjectId) {
   const lens = options.map((o) => o.trim().length);
@@ -189,12 +208,27 @@ function blindGuessIndex(options, subjectId) {
     return score;
   });
 
-  // 若四個選項同分，代表無法靠特徵猜測，計為均勻期望 0.25 命中（用確定性 index 0 模擬隨機）
   const maxScore = Math.max(...scores);
   const topIndices = scores
     .map((sc, i) => (sc === maxScore ? i : -1))
     .filter((i) => i >= 0);
 
+  return {
+    predicted: topIndices[0],
+    tieCount: topIndices.length,
+    topIndices,
+  };
+}
+
+/**
+ * 反向猜最短盲猜模型：挑選字數最短的選項（平手均分期望），防範鐘擺過衝
+ */
+function blindGuessShortestIndex(options) {
+  const lens = options.map((o) => o.trim().length);
+  const minLen = Math.min(...lens);
+  const topIndices = lens
+    .map((l, i) => (l === minLen ? i : -1))
+    .filter((i) => i >= 0);
   return {
     predicted: topIndices[0],
     tieCount: topIndices.length,
@@ -213,7 +247,8 @@ function walkPacks(dir, list = []) {
 
 const files = walkPacks(PACKS_DIR);
 let totalQuestions = 0;
-let blindHitsExpected = 0;
+let blindHitsForward = 0;
+let blindHitsShortest = 0;
 const ruleCounts = {};
 const bySubject = {};
 const p0List = [];
@@ -221,13 +256,36 @@ const p0List = [];
 for (const file of files) {
   const subjectId = path.basename(file, '.json');
   if (!bySubject[subjectId]) {
-    bySubject[subjectId] = { total: 0, blindHits: 0, p0: 0, p1: 0, flagged: 0 };
+    bySubject[subjectId] = {
+      total: 0,
+      blindHitsFwd: 0,
+      blindHitsShort: 0,
+      longestIsAns: 0,
+      shortestIsAns: 0,
+      p0: 0,
+      p1: 0,
+      flagged: 0,
+    };
   }
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
   for (const stage of data.stages || []) {
     for (const q of stage.questions || []) {
       totalQuestions++;
       bySubject[subjectId].total++;
+
+      const opts = Array.isArray(q.options) ? q.options : [];
+      if (opts.length === 4 && q.answerIndex >= 0 && q.answerIndex <= 3) {
+        const lens = opts.map((o) => String(o ?? '').trim().length);
+        const ansLen = lens[q.answerIndex];
+        const maxL = Math.max(...lens);
+        const minL = Math.min(...lens);
+        if (ansLen === maxL && lens.filter((l) => l === maxL).length === 1) {
+          bySubject[subjectId].longestIsAns++;
+        }
+        if (ansLen === minL && lens.filter((l) => l === minL).length === 1) {
+          bySubject[subjectId].shortestIsAns++;
+        }
+      }
 
       const flags = auditQuestion(q, subjectId);
       for (const f of flags) {
@@ -239,6 +297,7 @@ for (const file of files) {
         flags.includes('F7_HINT_LEAK') ||
         flags.includes('F8_PROMPT_LEAK') ||
         flags.includes('F9_TRUNCATED_TITLE') ||
+        flags.includes('F10_BROKEN_GRAMMAR') ||
         flags.length >= 2;
 
       if (flags.length > 0) {
@@ -251,30 +310,43 @@ for (const file of files) {
         }
       }
 
-      const bg = blindGuessIndex(q.options || [], subjectId);
-      const hitProb = bg.topIndices.includes(q.answerIndex) ? 1 / bg.tieCount : 0;
-      blindHitsExpected += hitProb;
-      bySubject[subjectId].blindHits += hitProb;
+      const bgFwd = blindGuessIndex(opts, subjectId);
+      const hitFwd = bgFwd.topIndices.includes(q.answerIndex) ? 1 / bgFwd.tieCount : 0;
+      blindHitsForward += hitFwd;
+      bySubject[subjectId].blindHitsFwd += hitFwd;
+
+      const bgShort = blindGuessShortestIndex(opts);
+      const hitShort = bgShort.topIndices.includes(q.answerIndex) ? 1 / bgShort.tieCount : 0;
+      blindHitsShortest += hitShort;
+      bySubject[subjectId].blindHitsShort += hitShort;
     }
   }
 }
 
-const overallBlindRate = (blindHitsExpected / Math.max(1, totalQuestions)) * 100;
+const overallFwdRate = (blindHitsForward / Math.max(1, totalQuestions)) * 100;
+const overallShortRate = (blindHitsShortest / Math.max(1, totalQuestions)) * 100;
+const overallBlindRate = Math.max(overallFwdRate, overallShortRate);
 const p0SystemCount =
   (ruleCounts.F6_SPEECH_LEAK || 0) +
   (ruleCounts.F7_HINT_LEAK || 0) +
   (ruleCounts.F8_PROMPT_LEAK || 0) +
-  (ruleCounts.F9_TRUNCATED_TITLE || 0);
+  (ruleCounts.F9_TRUNCATED_TITLE || 0) +
+  (ruleCounts.F10_BROKEN_GRAMMAR || 0);
+
+const LENGTH_ASYMMETRY_LIMIT = 35.0;
 
 if (FLAG_REPORT || FLAG_BLIND) {
   console.log(`\n=== EduQuiz Play 防猜題品質稽核報表（共 ${files.length} 份題庫包 / ${totalQuestions} 題） ===`);
-  console.log(`全題庫不看題幹盲猜期望正確率：${overallBlindRate.toFixed(1)}%（目標 ≤ 28.0%，隨機基準 25.0%）`);
+  console.log(
+    `全題庫雙向盲猜期望正確率：${overallBlindRate.toFixed(1)}%（正向 ${overallFwdRate.toFixed(1)}% / 猜最短 ${overallShortRate.toFixed(1)}%，目標 ≤ 28.0%，隨機基準 25.0%）`,
+  );
   console.log('\n--- 規則違規統計 ---');
   for (const key of [
     'F6_SPEECH_LEAK',
     'F7_HINT_LEAK',
     'F8_PROMPT_LEAK',
     'F9_TRUNCATED_TITLE',
+    'F10_BROKEN_GRAMMAR',
     'F1_LENGTH_RATIO',
     'F2_TONE_ASYMMETRY',
     'F3_STRUCTURAL_UNIQUE',
@@ -283,33 +355,54 @@ if (FLAG_REPORT || FLAG_BLIND) {
   ]) {
     console.log(`  ${key.padEnd(24)}: ${ruleCounts[key] || 0}`);
   }
-  console.log('\n--- 12 科分科盲猜正確率與違規摘要 ---');
-  const sortedSubjs = Object.entries(bySubject).sort(
-    (a, b) => b[1].blindHits / b[1].total - a[1].blindHits / a[1].total,
-  );
+  console.log('\n--- 12 科分科雙向盲猜、長度對稱與違規摘要 ---');
+  const sortedSubjs = Object.entries(bySubject).sort((a, b) => {
+    const ra = Math.max(a[1].blindHitsFwd, a[1].blindHitsShort) / a[1].total;
+    const rb = Math.max(b[1].blindHitsFwd, b[1].blindHitsShort) / b[1].total;
+    return rb - ra;
+  });
   for (const [subj, st] of sortedSubjs) {
-    const rate = (st.blindHits / Math.max(1, st.total)) * 100;
-    const mark = rate <= 30.0 ? '✓' : '✗';
+    const fwd = (st.blindHitsFwd / Math.max(1, st.total)) * 100;
+    const rev = (st.blindHitsShort / Math.max(1, st.total)) * 100;
+    const rate = Math.max(fwd, rev);
+    const longRate = (st.longestIsAns / Math.max(1, st.total)) * 100;
+    const shortRate = (st.shortestIsAns / Math.max(1, st.total)) * 100;
+    const pass =
+      rate <= 30.0 && longRate <= LENGTH_ASYMMETRY_LIMIT && shortRate <= LENGTH_ASYMMETRY_LIMIT;
+    const mark = pass ? '✓' : '✗';
     console.log(
-      `  ${mark} ${subj.padEnd(13)} | 盲猜 ${rate.toFixed(1).padStart(5)}% | 總題數 ${String(st.total).padStart(4)} | P0 ${String(st.p0).padStart(3)} | P1 ${String(st.p1).padStart(3)}`,
+      `  ${mark} ${subj.padEnd(12)} | 盲猜 ${rate.toFixed(1).padStart(5)}% (正${fwd.toFixed(1).padStart(4)}/短${rev.toFixed(1).padStart(4)}) | 最長 ${longRate.toFixed(1).padStart(4)}% | 最短 ${shortRate.toFixed(1).padStart(4)}% | 題數 ${String(st.total).padStart(4)} | P0 ${String(st.p0).padStart(3)}`,
     );
   }
 }
 
 if (FLAG_STRICT_P0 && p0SystemCount > 0) {
   console.error(
-    `\n❌ 防猜守門（--strict-p0）未通過：尚有 ${p0SystemCount} 筆 P0 系統洩題／截斷標題違規！`,
+    `\n❌ 防猜守門（--strict-p0）未通過：尚有 ${p0SystemCount} 筆 P0 系統洩題／截斷標題／語病違規！`,
   );
   process.exit(1);
 }
 
 if (FLAG_STRICT) {
-  const overSubjs = Object.entries(bySubject).filter(
-    ([, st]) => (st.blindHits / Math.max(1, st.total)) * 100 > 30.0,
-  );
-  if (p0SystemCount > 0 || overallBlindRate > 28.0 || overSubjs.length > 0) {
+  const overBlindSubjs = Object.entries(bySubject).filter(([, st]) => {
+    const fwd = (st.blindHitsFwd / Math.max(1, st.total)) * 100;
+    const rev = (st.blindHitsShort / Math.max(1, st.total)) * 100;
+    return Math.max(fwd, rev) > 30.0;
+  });
+  const overLenSubjs = Object.entries(bySubject).filter(([, st]) => {
+    const longRate = (st.longestIsAns / Math.max(1, st.total)) * 100;
+    const shortRate = (st.shortestIsAns / Math.max(1, st.total)) * 100;
+    return longRate > LENGTH_ASYMMETRY_LIMIT || shortRate > LENGTH_ASYMMETRY_LIMIT;
+  });
+
+  if (
+    p0SystemCount > 0 ||
+    overallBlindRate > 28.0 ||
+    overBlindSubjs.length > 0 ||
+    overLenSubjs.length > 0
+  ) {
     console.error(
-      `\n❌ 防猜守門（--strict）未通過：P0=${p0SystemCount}，全站盲猜=${overallBlindRate.toFixed(1)}%（門檻 ≤28%），超標科目=${overSubjs.map(([s]) => s).join(', ') || '無'}`,
+      `\n❌ 防猜守門（--strict）未通過：P0=${p0SystemCount}，全站雙向盲猜=${overallBlindRate.toFixed(1)}%（門檻 ≤28%），盲猜超標=${overBlindSubjs.map(([s]) => s).join(', ') || '無'}，長度不對稱超標(>35%)=${overLenSubjs.map(([s]) => s).join(', ') || '無'}`,
     );
     process.exit(1);
   }

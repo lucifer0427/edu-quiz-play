@@ -341,9 +341,11 @@ describe('BattleArena', () => {
 });
 
 describe('Pedagogical Refinements Utilities', () => {
-  it('shuffleQuestionOptions preserves options, updates answerIndex, and avoids same position', () => {
+  it('shuffleQuestionOptions preserves options, updates answerIndex, and avoids same position when enabled', () => {
     const q = SAMPLE_STAGE.questions[0];
-    const shuffled = shuffleQuestionOptions(q, () => 0.42);
+    const shuffled = shuffleQuestionOptions(q, () => 0.42, {
+      avoidSamePosition: true,
+    });
     expect(shuffled.options).toHaveLength(4);
     expect(new Set(shuffled.options)).toEqual(new Set(q.options));
     expect(shuffled.options[shuffled.answerIndex]).toBe(q.options[q.answerIndex]);

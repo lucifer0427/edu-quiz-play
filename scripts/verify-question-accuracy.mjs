@@ -42,12 +42,37 @@ const KNOWN_TYPOS = [
   ['全力心挺', '全心力挺'],
   ['團結和作樂無', '團結合作樂無窮'],
 ];
-const EDITORIAL_LEAK_RE = /(?:架構表|進度表作|進度表誤植|課程架構表|未擷取文字)/;
+const EDITORIAL_LEAK_RE = /(?:架構表|進度表作|進度表誤植|進度總表|課程架構表|未擷取文字)/;
 const OUTDATED_AGENCY_RE = /農委會/;
 const NON_TW_TERM_RE = /(?:水里(?!鄉)|網絡|小學生守則)/;
 // 常見專屬簡體字（嚴格排除繁體共用字）
 const SIMPLIFIED_CHAR_RE =
   /[双学点东进隐为体国发实对关时这们经动过还样机现种当从头开问声车书电马鱼鸟龙鸡风飞饭饮馆岁气门间闻铁银铜钱锅钟乐习买亚产亲亿仅优会伟传伤伦侦侧侨俭债倾储儿兑党兰兴养兽写军农决况冻净减凑凭凯击凿刘则刚创删剂剑剧劝办务励劲劳势勋区医华协单卖卫厂厅历厉压厌厕厢厦厨县参变叙叠号叹吓吗吨听启呐呕员呛呜哑哗响唤啮啸喷]/;
+
+function findUnbalancedPunctuation(str) {
+  const pairs = [
+    ['「', '」'],
+    ['『', '』'],
+    ['（', '）'],
+    ['(', ')'],
+  ];
+  const issues = [];
+  for (const [open, close] of pairs) {
+    let bal = 0;
+    for (const ch of String(str ?? '')) {
+      if (ch === open) bal += 1;
+      else if (ch === close) {
+        bal -= 1;
+        if (bal < 0) {
+          issues.push(`${open}${close}`);
+          bal = 0;
+        }
+      }
+    }
+    if (bal > 0) issues.push(`${open}${close}`);
+  }
+  return [...new Set(issues)];
+}
 
 function findJsonDuplicateKeys(raw) {
   const dups = [];
@@ -386,6 +411,16 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
       if (OUTDATED_AGENCY_RE.test(fullText)) {
         errors.push(`題目使用過時機關名稱「農委會」（應為「農業部」）：${rel} (${q.id})`);
       }
+      const promptPunctIssues = findUnbalancedPunctuation(q.prompt);
+      if (promptPunctIssues.length > 0) {
+        errors.push(`題幹成對標點未閉合（${promptPunctIssues.join('、')}）：${rel} (${q.id})`);
+      }
+      (q.options || []).forEach((opt, optIdx) => {
+        const optPunctIssues = findUnbalancedPunctuation(opt);
+        if (optPunctIssues.length > 0) {
+          errors.push(`選項 ${optIdx} 成對標點未閉合（${optPunctIssues.join('、')}）：${rel} (${q.id})`);
+        }
+      });
     }
   }
 }

@@ -29,6 +29,7 @@ import {
   isCardMastered,
   type MasteryStageInfo,
 } from '../utils/fsrs';
+import { shuffleQuestionOptions } from '../utils/questionUtils';
 import { playTap } from '../utils/sound';
 import { isSpeechSupported, speakText, stopSpeech } from '../utils/speech';
 import { QuestionVisual } from './QuestionVisual';
@@ -206,6 +207,16 @@ export function WrongBook({
 
   const dueFilteredItems = useMemo(
     () => filteredItems.filter((item) => item.isDue),
+    [filteredItems],
+  );
+
+  // 紙本複習卷自動洗牌選項順序並同步更新解答索引，避免學童依固定位置作答
+  const printableItems = useMemo(
+    () =>
+      filteredItems.map((item) => ({
+        ...item,
+        question: shuffleQuestionOptions(item.question),
+      })),
     [filteredItems],
   );
 
@@ -709,7 +720,7 @@ export function WrongBook({
         </div>
 
         <ol className="space-y-5">
-          {filteredItems.map((item, idx) => (
+          {printableItems.map((item, idx) => (
             <li
               key={`print-${item.question.id}`}
               className="break-inside-avoid border-b border-slate-200 pb-3"
@@ -734,7 +745,7 @@ export function WrongBook({
         <div className="mt-8 break-before-page border-t-2 border-slate-800 pt-4">
           <h2 className="mb-3 text-base font-black">解答與解析</h2>
           <ol className="space-y-2 text-xs">
-            {filteredItems.map((item, idx) => (
+            {printableItems.map((item, idx) => (
               <li key={`ans-${item.question.id}`}>
                 <span className="font-bold">
                   {idx + 1}. 答案：({['A', 'B', 'C', 'D'][item.question.answerIndex]}){' '}
