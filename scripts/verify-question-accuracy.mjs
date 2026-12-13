@@ -15,6 +15,8 @@ const DIV_REMAINDER_RE =
   /(\d+)\s*÷\s*(\d+)\s*(?:=|＝)\s*(\d+)\s*(?:⋯|\.{3}|…|餘)\s*(\d+)/g;
 const PERCENT_EQ_RE =
   /(\d+(?:\.\d+)?)\s*÷\s*(\d+(?:\.\d+)?)(?:\s*[×*]\s*100%?)?\s*(?:=|＝)\s*(\d+(?:\.\d+)?)%/g;
+const FRAC100_RE =
+  /(\d+(?:\.\d+)?)\s*÷\s*(\d+(?:\.\d+)?)\s*(?:=|＝)\s*(\d+(?:\.\d+)?)\s*\/\s*100/g;
 const CHAINED_EQ_RE =
   /(?:^|[，。、；：（）「」『』\n])(\d+(?:\.\d+)?)\s*([+\-×÷])\s*(\d+(?:\.\d+)?)\s*(?:=|＝)\s*(\d+(?:\.\d+)?)\s*([+\-×÷])\s*(\d+(?:\.\d+)?)\s*(?:=|＝)/g;
 const QUANTIFIER_RE = /下面([二三四五六七八九十兩\d]+)[種個項條張]/;
@@ -42,6 +44,7 @@ const KNOWN_TYPOS = [
 ];
 const EDITORIAL_LEAK_RE = /(?:架構表|進度表作|進度表誤植|課程架構表|未擷取文字)/;
 const OUTDATED_AGENCY_RE = /農委會/;
+const NON_TW_TERM_RE = /(?:水里(?!鄉)|網絡|小學生守則)/;
 // 常見專屬簡體字（嚴格排除繁體共用字）
 const SIMPLIFIED_CHAR_RE =
   /[双学点东进隐为体国发实对关时这们经动过还样机现种当从头开问声车书电马鱼鸟龙鸡风飞饭饮馆岁气门间闻铁银铜钱锅钟乐习买亚产亲亿仅优会伟传伤伦侦侧侨俭债倾储儿兑党兰兴养兽写军农决况冻净减凑凭凯击凿刘则刚创删剂剑剧劝办务励劲劳势勋区医华协单卖卫厂厅历厉压厌厕厢厦厨县参变叙叠号叹吓吗吨听启呐呕员呛呜哑哗响唤啮啸喷]/;
@@ -300,6 +303,22 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
             }
           }
 
+          FRAC100_RE.lastIndex = 0;
+          let fm;
+          while ((fm = FRAC100_RE.exec(text)) !== null) {
+            const numerator = Number(fm[1]);
+            const denominator = Number(fm[2]);
+            const shownNum100 = Number(fm[3]);
+            if (denominator > 0) {
+              const exactNum100 = (numerator / denominator) * 100;
+              if (Math.abs(exactNum100 - shownNum100) > 1e-4) {
+                errors.push(
+                  `百分率分數等式不成立（「${fm[0]}」，精確值 ${exactNum100}/100）：${rel} (${q.id})`,
+                );
+              }
+            }
+          }
+
           CHAINED_EQ_RE.lastIndex = 0;
           let cm;
           while ((cm = CHAINED_EQ_RE.exec(text)) !== null) {
@@ -357,6 +376,10 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
       if (simpMatch) {
         errors.push(`題目夾雜簡體字「${simpMatch[0]}」：${rel} (${q.id})`);
       }
+      const nonTwMatch = fullText.match(NON_TW_TERM_RE);
+      if (nonTwMatch) {
+        errors.push(`題目含非臺灣慣用語或簡體詞「${nonTwMatch[0]}」：${rel} (${q.id})`);
+      }
       if (EDITORIAL_LEAK_RE.test(fullText)) {
         errors.push(`題目外洩內部編輯備註：${rel} (${q.id})`);
       }
@@ -381,6 +404,10 @@ for (const file of walkJsonFiles(LESSONS_DIR)) {
     if (lessonSimp) {
       errors.push(`微課程內容夾雜簡體字「${lessonSimp[0]}」：${rel} (${lesson.lessonId})`);
     }
+    const lessonNonTw = lessonText.match(NON_TW_TERM_RE);
+    if (lessonNonTw) {
+      errors.push(`微課程內容含非臺灣慣用語或簡體詞「${lessonNonTw[0]}」：${rel} (${lesson.lessonId})`);
+    }
     if (EDITORIAL_LEAK_RE.test(lessonText)) {
       errors.push(`微課程內容外洩內部編輯備註：${rel} (${lesson.lessonId})`);
     }
@@ -393,6 +420,15 @@ for (const file of walkJsonFiles(LESSONS_DIR)) {
       }
     }
     for (const scene of lesson.scenes || []) {
+      if (
+        scene.visualSpec?.templateId === 'fraction_bar' &&
+        scene.visualSpec?.params &&
+        'splitFactor' in scene.visualSpec.params
+      ) {
+        errors.push(
+          `微課程 fraction_bar 圖解誤用參數 splitFactor（應為 scaleFactor）：${rel} (${lesson.lessonId}/${scene.sceneId})`,
+        );
+      }
       if (scene.componentType === 'WARMUP_CHECK' && scene.warmupCheck) {
         totalWarmups += 1;
         const wc = scene.warmupCheck;

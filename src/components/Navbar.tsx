@@ -1,4 +1,5 @@
 import {
+  BarChart3,
   BookX,
   Check,
   ChevronDown,
@@ -44,6 +45,7 @@ interface NavbarProps {
   onDeleteProfile: (profileId: string) => void;
   onOpenDuoMode?: () => void;
   onOpenMathTools?: () => void;
+  onOpenWeeklyReport?: () => void;
   onOpenProfileSelector?: () => void;
 }
 
@@ -61,6 +63,7 @@ export function Navbar({
   onDeleteProfile,
   onOpenDuoMode,
   onOpenMathTools,
+  onOpenWeeklyReport,
   onOpenProfileSelector,
 }: NavbarProps) {
   const levelInfo = getLevelFromXp(progress.xp);
@@ -130,7 +133,7 @@ export function Navbar({
     <header
       className={`${
         inSession ? 'md:sticky' : 'sticky'
-      } top-0 z-30 border-b-2 border-amber-200 bg-white shadow-xs print:hidden`}
+      } safe-area-top top-0 z-30 border-b-2 border-amber-200 bg-white shadow-xs print:hidden`}
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
         <div className="flex items-center gap-2.5 sm:gap-3">
@@ -151,7 +154,9 @@ export function Navbar({
           id="primary-nav"
           aria-label="主導覽"
           className={`${
-            mobileNavOpen ? 'flex' : 'hidden md:flex'
+            mobileNavOpen
+              ? 'grid max-h-[38vh] grid-cols-2 overflow-y-auto md:flex md:max-h-none md:overflow-visible'
+              : 'hidden md:flex'
           } order-3 w-full flex-wrap items-center gap-1.5 pt-1 xl:order-2 xl:w-auto xl:flex-nowrap xl:pt-0`}
         >
           {navItems.map((item) => {
@@ -235,7 +240,7 @@ export function Navbar({
               <div className="hidden sm:block">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
                   <span>{progress.nickname}</span>
-                  <span className="rounded-md bg-amber-200 px-1.5 py-0.5 text-[10px] font-black text-amber-900">
+                  <span className="rounded-md bg-amber-200 px-1.5 py-0.5 text-xs font-black text-amber-900">
                     Lv.{levelInfo.level}
                   </span>
                 </div>
@@ -357,6 +362,18 @@ export function Navbar({
               </div>
             )}
           </div>
+
+          {onOpenWeeklyReport && (
+            <button
+              type="button"
+              onClick={onOpenWeeklyReport}
+              title="查看家長學習週報與弱點分析"
+              className="flex h-10 items-center gap-1 rounded-xl border border-amber-200 bg-amber-50 px-2.5 text-xs font-black text-amber-800 transition hover:bg-amber-100"
+            >
+              <BarChart3 className="h-4 w-4" />
+              <span className="hidden xl:inline">家長週報</span>
+            </button>
+          )}
 
           {onOpenMathTools && (
             <button

@@ -402,6 +402,7 @@ export function TeacherPanel({
           </label>
 
           <form
+            noValidate
             onSubmit={handleImportSheet}
             className="flex flex-col justify-between rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 p-5"
           >
@@ -415,17 +416,16 @@ export function TeacherPanel({
               </p>
               <input
                 type="url"
-                required
                 value={sheetUrl}
                 onChange={(e) => setSheetUrl(e.target.value)}
                 placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv"
-                className="mt-3 w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-xs font-bold text-slate-700"
+                className="mt-3 min-h-[40px] w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-xs font-bold text-slate-700"
               />
             </div>
             <button
               type="submit"
               disabled={loadingSheet}
-              className="btn-3d mt-3 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-black text-white shadow-[0_3px_0_#047857] hover:bg-emerald-400 disabled:opacity-60"
+              className="btn-3d mt-3 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-black text-white shadow-[0_3px_0_#047857] hover:bg-emerald-400 disabled:opacity-60"
             >
               <Link2 className="h-4 w-4" />
               <span>{loadingSheet ? '讀取試算表中...' : '即時匯入題庫'}</span>
@@ -435,6 +435,7 @@ export function TeacherPanel({
 
         {feedback && (
           <div
+            role={feedback.type === 'error' ? 'alert' : 'status'}
             className={`mt-4 rounded-2xl border px-4 py-3 text-sm font-bold ${
               feedback.type === 'success'
                 ? 'border-emerald-300 bg-emerald-50 text-emerald-800'

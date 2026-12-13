@@ -300,12 +300,43 @@ describe('BattleArena', () => {
     }
 
     // Should not terminate at 3 wrong answers; instead proceeds to 4th item (retry of Q1)
-    expect(screen.getByText('第 4 / 7 題')).toBeInTheDocument();
+    expect(screen.getByText('錯題再挑戰（主線 3 / 4 題）')).toBeInTheDocument();
     expect(
       screen.getByText(/即時修復重測（不扣愛心，再想一次就能記牢！）/),
     ).toBeInTheDocument();
     expect(screen.getByText('12 + 8 = ?')).toBeInTheDocument();
     vi.useRealTimers();
+  });
+
+  it('requires retreat confirmation after answering and persists wrong questions on confirm', () => {
+    const onRetreatWithWrongs = vi.fn();
+    const onExit = vi.fn();
+
+    render(
+      <BattleArena
+        stage={SAMPLE_STAGE}
+        selectedAvatarId="hero-knight"
+        currentXp={0}
+        focusMode={true}
+        onFinishBattle={vi.fn()}
+        onRetreatWithWrongs={onRetreatWithWrongs}
+        onExit={onExit}
+      />,
+    );
+
+    // Answer Q1 incorrectly (correct is 20)
+    fireEvent.click(screen.getByRole('button', { name: /18/ }));
+    fireEvent.click(screen.getByRole('button', { name: /撤退/ }));
+
+    // Retreat dialog should appear instead of exiting immediately
+    expect(onExit).not.toHaveBeenCalled();
+    expect(screen.getByText('確定要先離開這場冒險嗎？')).toBeInTheDocument();
+    expect(screen.getByText(/已答錯的 1 題會自動收進「錯題本」/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '確定撤退' }));
+    expect(onRetreatWithWrongs).toHaveBeenCalledTimes(1);
+    expect(onRetreatWithWrongs.mock.calls[0][0]).toHaveLength(1);
+    expect(onExit).toHaveBeenCalledTimes(1);
   });
 });
 

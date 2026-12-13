@@ -9,7 +9,7 @@ import {
   Swords,
   Volume2,
 } from 'lucide-react';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { LessonScene, LessonScript } from '../types/lesson';
 import type { Stage } from '../types/quiz';
 import { playCorrect, playTap, playWrong } from '../utils/sound';
@@ -44,6 +44,32 @@ function getSceneStepLabel(scene: LessonScene, idx: number): string {
   return idx === 0 ? '看懂原理' : '重點整理';
 }
 
+function shuffleWarmupDeterministically(
+  seedKey: string,
+  options: string[],
+  answerIndex: number,
+): { options: string[]; answerIndex: number } {
+  if (options.length <= 1) return { options, answerIndex };
+  let hash = 2166136261;
+  for (let i = 0; i < seedKey.length; i += 1) {
+    hash ^= seedKey.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  const indices = options.map((_, i) => i);
+  let state = hash >>> 0;
+  for (let i = indices.length - 1; i > 0; i -= 1) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    const j = state % (i + 1);
+    const tmp = indices[i];
+    indices[i] = indices[j];
+    indices[j] = tmp;
+  }
+  return {
+    options: indices.map((origIdx) => options[origIdx]),
+    answerIndex: indices.indexOf(answerIndex),
+  };
+}
+
 export function LessonPlayer({
   lesson,
   stage,
@@ -75,6 +101,21 @@ export function LessonPlayer({
   const isLowerGrade = lesson.ageBand === 'AGE_6_8_LOWER';
   const speechGrade = isLowerGrade ? 2 : 5;
 
+  const activeWarmup = useMemo(() => {
+    const wc = currentScene?.warmupCheck;
+    if (!wc) return null;
+    const shuffled = shuffleWarmupDeterministically(
+      `${lesson.lessonId}:${currentScene.sceneId}`,
+      wc.options,
+      wc.answerIndex,
+    );
+    return {
+      ...wc,
+      options: shuffled.options,
+      answerIndex: shuffled.answerIndex,
+    };
+  }, [currentScene, lesson.lessonId]);
+
   const hasWarmupScene = scenes.some(
     (scene) => scene.componentType === 'WARMUP_CHECK',
   );
@@ -82,8 +123,8 @@ export function LessonPlayer({
     !hasWarmupScene ||
     warmupPassedOnce ||
     (currentScene?.componentType === 'WARMUP_CHECK' &&
-      currentScene.warmupCheck !== undefined &&
-      warmupSelected === currentScene.warmupCheck.answerIndex);
+      activeWarmup !== null &&
+      warmupSelected === activeWarmup.answerIndex);
 
   const handleDiagramNodeSpeak = (text: string) => {
     playTap();
@@ -152,11 +193,11 @@ export function LessonPlayer({
     if (
       !tutorHelpOpen ||
       currentScene.componentType !== 'WARMUP_CHECK' ||
-      !currentScene.warmupCheck
+      !activeWarmup
     ) {
       return null;
     }
-    const { options, answerIndex } = currentScene.warmupCheck;
+    const { options, answerIndex } = activeWarmup;
     const candidate = options.findIndex(
       (_opt, idx) => idx !== answerIndex && idx !== warmupSelected,
     );
@@ -182,13 +223,13 @@ export function LessonPlayer({
     }
     if (
       currentScene.componentType === 'WARMUP_CHECK' &&
-      currentScene.warmupCheck
+      activeWarmup
     ) {
       const eliminatedHint =
         eliminatedWarmupOptionIndex !== null
-          ? `小智老師先幫你排除第 ${eliminatedWarmupOptionIndex + 1} 個選項「${currentScene.warmupCheck.options[eliminatedWarmupOptionIndex]}」，`
+          ? `小智老師先幫你排除第 ${eliminatedWarmupOptionIndex + 1} 個選項「${activeWarmup.options[eliminatedWarmupOptionIndex]}」，`
           : '';
-      return `${eliminatedHint}試著從剩下的選項中，找出符合本課規則的答案！提示：${currentScene.warmupCheck.feedbackRetry}`;
+      return `${eliminatedHint}試著從剩下的選項中，找出符合本課規則的答案！提示：${activeWarmup.feedbackRetry}`;
     }
     const parts: string[] = [];
     if (currentScene.analogyAnchor) {
@@ -224,9 +265,9 @@ export function LessonPlayer({
   };
 
   const handleSelectWarmup = (idx: number) => {
-    if (!currentScene.warmupCheck) return;
+    if (!activeWarmup) return;
     setWarmupSelected(idx);
-    if (idx === currentScene.warmupCheck.answerIndex) {
+    if (idx === activeWarmup.answerIndex) {
       setWarmupPassedOnce(true);
       playCorrect(1);
     } else {
@@ -641,17 +682,16 @@ export function LessonPlayer({
               🎯 進場前零扣血暖身確認：{currentScene.narrationText}
             </div>
 
-            {currentScene.warmupCheck && (
+            {activeWarmup && (
               <div className="space-y-3 rounded-2xl border-2 border-amber-200 bg-amber-50/40 p-4">
                 <div className="text-base font-black text-slate-800 sm:text-lg">
-                  {currentScene.warmupCheck.prompt}
+                  {activeWarmup.prompt}
                 </div>
 
                 <div className="grid gap-2.5 sm:grid-cols-2">
-                  {currentScene.warmupCheck.options.map((opt, idx) => {
+                  {activeWarmup.options.map((opt, idx) => {
                     const isPicked = warmupSelected === idx;
-                    const isRight =
-                      idx === currentScene.warmupCheck!.answerIndex;
+                    const isRight = idx === activeWarmup.answerIndex;
                     const isEliminated = eliminatedWarmupOptionIndex === idx;
                     let cls =
                       'border-slate-200 bg-white text-slate-800 hover:bg-amber-50';
@@ -668,13 +708,13 @@ export function LessonPlayer({
                         key={idx}
                         type="button"
                         onClick={() => handleSelectWarmup(idx)}
-                        className={`flex items-center justify-between gap-2 rounded-xl border-2 px-4 py-3 text-left text-sm font-black transition ${cls}`}
+                        className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border-2 px-4 py-3 text-left text-sm font-black transition ${cls}`}
                       >
                         <span>
                           {idx + 1}. {opt}
                         </span>
                         {isEliminated && !isPicked && (
-                          <span className="shrink-0 rounded-md bg-slate-200 px-1.5 py-0.5 text-[10px] font-black text-slate-600 no-underline">
+                          <span className="shrink-0 rounded-md bg-slate-200 px-1.5 py-0.5 text-xs font-black text-slate-600 no-underline">
                             可先排除
                           </span>
                         )}
@@ -686,15 +726,15 @@ export function LessonPlayer({
                 {warmupSelected !== null && (
                   <div
                     className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold sm:text-sm ${
-                      warmupSelected === currentScene.warmupCheck.answerIndex
+                      warmupSelected === activeWarmup.answerIndex
                         ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
                         : 'border-rose-300 bg-rose-50 text-rose-900'
                     }`}
                   >
                     <span>
-                      {warmupSelected === currentScene.warmupCheck.answerIndex
-                        ? `✅ 小智老師：${currentScene.warmupCheck.feedbackCorrect}`
-                        : `💡 小智老師陪你再想想（零扣血，可直接重選）：${currentScene.warmupCheck.feedbackRetry}`}
+                      {warmupSelected === activeWarmup.answerIndex
+                        ? `✅ 小智老師：${activeWarmup.feedbackCorrect}`
+                        : `💡 小智老師陪你再想想（零扣血，可直接重選）：${activeWarmup.feedbackRetry}`}
                     </span>
                     {speechAvailable && (
                       <button
@@ -702,17 +742,17 @@ export function LessonPlayer({
                         onClick={() => {
                           playTap();
                           const msg =
-                            warmupSelected === currentScene.warmupCheck!.answerIndex
-                              ? currentScene.warmupCheck!.feedbackCorrect
-                              : currentScene.warmupCheck!.feedbackRetry;
+                            warmupSelected === activeWarmup.answerIndex
+                              ? activeWarmup.feedbackCorrect
+                              : activeWarmup.feedbackRetry;
                           speakText(msg, 'zh-TW', {
                             grade: speechGrade,
                             slowMode: speechSlowMode,
                           });
                         }}
-                        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-current/20 bg-white/80 px-2.5 py-1 text-[11px] font-black hover:bg-white"
+                        className="inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-lg border border-current/20 bg-white/80 px-2.5 py-1 text-xs font-black hover:bg-white"
                       >
-                        <Volume2 className="h-3 w-3" />
+                        <Volume2 className="h-3.5 w-3.5" />
                         <span>聽老師說明</span>
                       </button>
                     )}

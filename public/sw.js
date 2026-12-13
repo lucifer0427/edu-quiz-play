@@ -1,5 +1,13 @@
-const CACHE_NAME = 'edu-quiz-play-v8';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+const CACHE_NAME = 'edu-quiz-play-v9';
+const APP_SHELL = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
+];
 
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
@@ -32,6 +40,50 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+
+  // Cache Google Fonts stylesheets (stale-while-revalidate) and font binaries (cache-first)
+  if (url.hostname === 'fonts.googleapis.com') {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        const networkPromise = fetch(request)
+          .then((response) => {
+            if (response.ok) {
+              const copy = response.clone();
+              caches
+                .open(CACHE_NAME)
+                .then((cache) => cache.put(request, copy))
+                .catch(() => undefined);
+            }
+            return response;
+          })
+          .catch(() => cached);
+        return cached || networkPromise;
+      }),
+    );
+    return;
+  }
+
+  if (url.hostname === 'fonts.gstatic.com') {
+    event.respondWith(
+      caches.match(request).then(
+        (cached) =>
+          cached ||
+          fetch(request)
+            .then((response) => {
+              if (response.ok) {
+                const copy = response.clone();
+                caches
+                  .open(CACHE_NAME)
+                  .then((cache) => cache.put(request, copy))
+                  .catch(() => undefined);
+              }
+              return response;
+            })
+            .catch(() => caches.match(request)),
+      ),
+    );
+    return;
+  }
 
   // Cache HanziWriter stroke JSON data from CDN for offline handwriting practice
   if (

@@ -69,6 +69,7 @@ interface BattleArenaProps {
   onReviewLesson?: () => void;
   onOpenCertificate?: () => void;
   onFinishBattle: (result: BattleResult) => void;
+  onRetreatWithWrongs?: (wrongQuestions: Question[], stage: Stage) => void;
   onExit: () => void;
 }
 
@@ -82,7 +83,7 @@ const READ_LOCK_MS = 1500;
 const OPTION_LABELS = ['1', '2', '3', '4'];
 const OPTION_COLORS = [
   'bg-sky-50 border-sky-300 hover:bg-sky-100 text-sky-900 shadow-[0_4px_0_#7dd3fc]',
-  'bg-emerald-50 border-emerald-300 hover:bg-emerald-100 text-emerald-900 shadow-[0_4px_0_#6ee7b7]',
+  'bg-indigo-50 border-indigo-300 hover:bg-indigo-100 text-indigo-900 shadow-[0_4px_0_#a5b4fc]',
   'bg-amber-50 border-amber-300 hover:bg-amber-100 text-amber-900 shadow-[0_4px_0_#fcd34d]',
   'bg-violet-50 border-violet-300 hover:bg-violet-100 text-violet-900 shadow-[0_4px_0_#c4b5fd]',
 ];
@@ -112,6 +113,7 @@ export function BattleArena({
   onReviewLesson,
   onOpenCertificate,
   onFinishBattle,
+  onRetreatWithWrongs,
   onExit,
 }: BattleArenaProps) {
   const effectiveBattleMode: BattleMode =
@@ -164,6 +166,7 @@ export function BattleArena({
   const [finishedResult, setFinishedResult] = useState<BattleResult | null>(
     null,
   );
+  const [retreatConfirmOpen, setRetreatConfirmOpen] = useState(false);
   const [conceptDrawerOpen, setConceptDrawerOpen] = useState(false);
   const [conceptDrawerLoading, setConceptDrawerLoading] = useState(false);
   const [conceptDrawerLesson, setConceptDrawerLesson] =
@@ -492,7 +495,12 @@ export function BattleArena({
         setCombo(nextCombo);
         setMaxCombo((prev) => Math.max(prev, nextCombo));
         setCorrectCount((prev) => prev + 1);
-        setMonsterHp((prev) => Math.max(0, prev - damage));
+        const isLastBaseQuestion = currentIndex >= queue.length - 1;
+        setMonsterHp((prev) => {
+          const reduced = Math.max(0, prev - damage);
+          // 尚有未作答題目時保留至少 1 點血量，避免提早跳題結算造成題數不一致
+          return !isLastBaseQuestion && reduced === 0 ? 1 : reduced;
+        });
 
         if (!focusMode) {
           setHeroAttacking(true);
@@ -578,10 +586,7 @@ export function BattleArena({
   const finalizeBattle = useCallback(() => {
     clearReadLock();
     stopSpeech();
-    const totalCount =
-      monsterHp <= 0 && attemptOutcomes.length > 0
-        ? attemptOutcomes.length
-        : baseQuestionCount;
+    const totalCount = Math.max(1, baseQuestionCount);
     const accuracy = totalCount > 0 ? correctCount / totalCount : 0;
     const survived = allowHeartElimination ? hearts > 0 : accuracy >= 0.4;
 
@@ -667,7 +672,7 @@ export function BattleArena({
     stopSpeech();
     clearReadLock();
     const isLast = currentIndex >= queue.length - 1;
-    if ((allowHeartElimination && hearts <= 0) || monsterHp <= 0 || isLast) {
+    if ((allowHeartElimination && hearts <= 0) || isLast) {
       finalizeBattle();
       return;
     }
@@ -683,6 +688,9 @@ export function BattleArena({
     setListeningRevealed(false);
     hintUsedRef.current = false;
     questionStartRef.current = Date.now();
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }, [
     allowHeartElimination,
     clearReadLock,
@@ -690,7 +698,6 @@ export function BattleArena({
     finalizeBattle,
     hearts,
     isNextLocked,
-    monsterHp,
     queue.length,
   ]);
 
@@ -952,9 +959,17 @@ export function BattleArena({
   }
 
   const hpPercent = Math.round((monsterHp / maxMonsterHp) * 100);
+  const baseAnsweredSoFar = queue
+    .slice(0, currentIndex)
+    .filter((item) => !item.isRetry).length;
+  const currentBaseNumber = Math.min(
+    baseQuestionCount,
+    baseAnsweredSoFar + (currentItem.isRetry ? 0 : 1),
+  );
   const progressPercent = Math.round(
-    ((currentIndex + (selectedOption !== null ? 1 : 0)) /
-      Math.max(1, queue.length)) *
+    ((baseAnsweredSoFar +
+      (!currentItem.isRetry && selectedOption !== null ? 1 : 0)) /
+      Math.max(1, baseQuestionCount)) *
       100,
   );
   const isAnswered = selectedOption !== null;
@@ -972,26 +987,45 @@ export function BattleArena({
       ? 'animate-shake'
       : 'animate-bob';
 
+  const handleRequestRetreat = () => {
+    playTap();
+    if (attemptOutcomes.length === 0 && wrongQuestions.length === 0) {
+      clearReadLock();
+      stopSpeech();
+      onExit();
+      return;
+    }
+    setRetreatConfirmOpen(true);
+  };
+
+  const handleConfirmRetreat = () => {
+    playTap();
+    clearReadLock();
+    stopSpeech();
+    if (wrongQuestions.length > 0) {
+      onRetreatWithWrongs?.(wrongQuestions, stage);
+    }
+    setRetreatConfirmOpen(false);
+    onExit();
+  };
+
   return (
     <div className="mx-auto max-w-4xl space-y-5 px-4 py-5">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-white px-4 py-3 shadow-xs">
         <button
           type="button"
-          onClick={() => {
-            playTap();
-            clearReadLock();
-            stopSpeech();
-            onExit();
-          }}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-200"
+          onClick={handleRequestRetreat}
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-200"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>撤退</span>
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm font-black text-slate-700">
-            第 {currentIndex + 1} / {queue.length} 題
+            {currentItem.isRetry
+              ? `錯題再挑戰（主線 ${currentBaseNumber} / ${baseQuestionCount} 題）`
+              : `第 ${currentBaseNumber} / ${baseQuestionCount} 題`}
           </span>
           <div className="h-3 w-28 overflow-hidden rounded-full bg-slate-100 sm:w-40">
             <div
@@ -1095,10 +1129,10 @@ export function BattleArena({
               />
             </div>
 
-            <div className="mt-1 w-full max-w-[180px] rounded-xl bg-white/90 p-2 shadow-2xs">
-              <div className="flex items-center justify-between text-[11px] font-black text-slate-700">
-                <span className="truncate">{stage.monsterName}</span>
-                <span>
+            <div className="mt-1 w-full max-w-[200px] rounded-xl bg-white/90 p-2 shadow-2xs">
+              <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-black text-slate-700">
+                <span className="leading-tight break-words">{stage.monsterName}</span>
+                <span className="shrink-0">
                   {monsterHp}/{maxMonsterHp}
                 </span>
               </div>
@@ -1387,7 +1421,7 @@ export function BattleArena({
                     prev < 3 ? ((prev + 1) as 0 | 1 | 2 | 3) : 3,
                   );
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-black transition ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-black transition ${
                   hintLevel >= 3
                     ? 'cursor-default border-amber-200 bg-amber-100/60 text-amber-700'
                     : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
@@ -1396,7 +1430,7 @@ export function BattleArena({
                 <Lightbulb className="h-4 w-4" />
                 <span>
                   {hintLevel === 0
-                    ? '提示 (剩 3 次)'
+                    ? '免費提示 (剩 3 次)'
                     : hintLevel === 1
                       ? '再提示 (剩 2 次)'
                       : hintLevel === 2
@@ -1718,6 +1752,49 @@ export function BattleArena({
                 className="btn-3d rounded-2xl bg-sky-500 px-5 py-2.5 text-sm font-black text-white shadow-[0_3px_0_#0284c7] hover:bg-sky-400"
               >
                 看懂了，繼續戰鬥！
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {retreatConfirmOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="retreat-confirm-title"
+        >
+          <div className="w-full max-w-md rounded-3xl border-2 border-amber-200 bg-white p-6 shadow-xl">
+            <h3
+              id="retreat-confirm-title"
+              className="text-lg font-black text-slate-900"
+            >
+              確定要先離開這場冒險嗎？
+            </h3>
+            <p className="mt-2 text-sm font-bold leading-relaxed text-slate-600">
+              目前已經作答了 {attemptOutcomes.length} 題，離開後本場不會結算星等與金幣。
+              {wrongQuestions.length > 0
+                ? ` 已答錯的 ${wrongQuestions.length} 題會自動收進「錯題本」，方便你之後複習喔！`
+                : ''}
+            </p>
+            <div className="mt-5 flex flex-wrap justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  setRetreatConfirmOpen(false);
+                }}
+                className="min-h-[44px] rounded-2xl border-2 border-slate-200 bg-white px-4 py-2 text-sm font-black text-slate-700 hover:bg-slate-50"
+              >
+                繼續挑戰
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmRetreat}
+                className="min-h-[44px] rounded-2xl bg-rose-500 px-4 py-2 text-sm font-black text-white shadow-xs hover:bg-rose-400"
+              >
+                確定撤退
               </button>
             </div>
           </div>

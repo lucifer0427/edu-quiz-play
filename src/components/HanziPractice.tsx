@@ -53,6 +53,7 @@ export function HanziPractice({
   const [completedInSession, setCompletedInSession] = useState<string[]>([]);
   const [dictationPassed, setDictationPassed] = useState<string[]>([]);
   const [dictationRevealed, setDictationRevealed] = useState(false);
+  const [hasDrawnStroke, setHasDrawnStroke] = useState(false);
 
   useEffect(() => {
     return () => {
@@ -72,6 +73,9 @@ export function HanziPractice({
   const writerInstanceRef = useRef<HanziWriter | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const isDrawingRef = useRef(false);
+  const lastDrawPointRef = useRef<{ x: number; y: number } | null>(null);
+  const drawnDistanceRef = useRef(0);
+  const rewardedCharsRef = useRef<Set<string>>(new Set());
   const speechAvailable = isSpeechSupported();
 
   const zhuyinLookup = useMemo(() => {
@@ -118,6 +122,9 @@ export function HanziPractice({
 
   const clearFallbackCanvas = useCallback(() => {
     const canvas = canvasRef.current;
+    drawnDistanceRef.current = 0;
+    lastDrawPointRef.current = null;
+    setHasDrawnStroke(false);
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -127,12 +134,18 @@ export function HanziPractice({
   const markCharacterCompleted = useCallback(
     (char: string) => {
       playVictory();
-      onCompleteHanzi(char);
+      const alreadyRewarded = rewardedCharsRef.current.has(char);
+      if (!alreadyRewarded) {
+        rewardedCharsRef.current.add(char);
+        onCompleteHanzi(char);
+      }
       setCompletedInSession((prev) =>
         prev.includes(char) ? prev : [...prev, char],
       );
       setStatusMessage(
-        `🎉 太棒了！你成功手寫完成「${char}」，獲得經驗值與金幣！`,
+        alreadyRewarded
+          ? `✅ 「${char}」這次已經完成並領過金幣囉！可以繼續練習或換下一個字！`
+          : `🎉 太棒了！你成功手寫完成「${char}」，獲得經驗值與金幣！`,
       );
     },
     [onCompleteHanzi],
@@ -148,6 +161,9 @@ export function HanziPractice({
     }
     setFallbackCanvas(false);
     setDictationRevealed(false);
+    setHasDrawnStroke(false);
+    drawnDistanceRef.current = 0;
+    lastDrawPointRef.current = null;
     clearFallbackCanvas();
 
     if (stageMode === 'demo') {
@@ -160,7 +176,7 @@ export function HanziPractice({
         speakCurrentChar();
       }
     } else {
-      setStatusMessage('🧠 挑戰空白田字格盲寫！憑記憶把字寫出來吧！');
+      setStatusMessage('🧠 挑戰空白田字格盲寫！看注音與造詞填空，憑記憶寫出國字！');
     }
 
     if (!host) return;
@@ -196,13 +212,16 @@ export function HanziPractice({
       } else {
         void writer.quiz({
           onMistake: () => {
+            setHasDrawnStroke(true);
             setStatusMessage('💡 筆畫順序差一點點，跟著藍色提示再試一次！');
           },
           onCorrectStroke: () => {
+            setHasDrawnStroke(true);
             playCorrect(1);
           },
           onComplete: () => {
             if (cancelled) return;
+            setHasDrawnStroke(true);
             if (stageMode === 'trace') {
               playCorrect(2);
               setStatusMessage(
@@ -215,6 +234,7 @@ export function HanziPractice({
               );
               markCharacterCompleted(activeChar);
             } else {
+              setDictationRevealed(true);
               markCharacterCompleted(activeChar);
             }
           },
@@ -254,6 +274,7 @@ export function HanziPractice({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     isDrawingRef.current = true;
+    lastDrawPointRef.current = { x, y };
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineCap = 'round';
@@ -272,12 +293,23 @@ export function HanziPractice({
     const y = ((e.clientY - rect.top) / rect.height) * CANVAS_SIZE;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    if (lastDrawPointRef.current) {
+      drawnDistanceRef.current += Math.hypot(
+        x - lastDrawPointRef.current.x,
+        y - lastDrawPointRef.current.y,
+      );
+      if (drawnDistanceRef.current >= 24) {
+        setHasDrawnStroke(true);
+      }
+    }
+    lastDrawPointRef.current = { x, y };
     ctx.lineTo(x, y);
     ctx.stroke();
   };
 
   const handlePointerUp = () => {
     isDrawingRef.current = false;
+    lastDrawPointRef.current = null;
   };
 
   const handleApplyCustomChars = (e: React.FormEvent) => {
@@ -435,8 +467,8 @@ export function HanziPractice({
             const practiced =
               (progress.practicedHanzi?.[item.char]?.count ?? 0) > 0 ||
               completedInSession.includes(item.char);
-            const hideInDictation =
-              stageMode === 'dictation' &&
+            const hideCharInQuiz =
+              (stageMode === 'dictation' || stageMode === 'blind') &&
               !dictationPassed.includes(item.char) &&
               !(isSelected && dictationRevealed);
             return (
@@ -446,12 +478,12 @@ export function HanziPractice({
                 onClick={() => {
                   playTap();
                   setSelectedIndex(idx);
-                  if (stageMode !== 'dictation') {
+                  if (stageMode !== 'dictation' && stageMode !== 'blind') {
                     setStageMode('demo');
                   }
                 }}
                 className={`relative flex h-11 min-w-[2.75rem] items-center justify-center rounded-2xl border-2 px-1.5 font-black transition ${
-                  hideInDictation ? 'text-xs' : 'text-xl'
+                  hideCharInQuiz ? 'text-xs' : 'text-xl'
                 } ${
                   isSelected
                     ? 'border-sky-500 bg-sky-50 text-sky-900 shadow-xs'
@@ -460,7 +492,7 @@ export function HanziPractice({
                       : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
                 }`}
               >
-                {hideInDictation ? `#${idx + 1}` : item.char}
+                {hideCharInQuiz ? `#${idx + 1}` : item.char}
                 {practiced && (
                   <CheckCircle2 className="absolute -top-1.5 -right-1.5 h-4 w-4 rounded-full bg-white text-emerald-500" />
                 )}
@@ -531,14 +563,16 @@ export function HanziPractice({
               />
             </svg>
 
-            {fallbackCanvas && stageMode !== 'blind' && (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 flex items-center justify-center font-serif text-[190px] leading-none text-slate-300/70 select-none"
-              >
-                {activeChar}
-              </span>
-            )}
+            {fallbackCanvas &&
+              stageMode !== 'blind' &&
+              stageMode !== 'dictation' && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 flex items-center justify-center font-serif text-[190px] leading-none text-slate-300/70 select-none"
+                >
+                  {activeChar}
+                </span>
+              )}
 
             <div
               ref={writerHostRef}
@@ -569,7 +603,7 @@ export function HanziPractice({
                   playTap();
                   void writerInstanceRef.current?.animateCharacter();
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-black text-sky-800 hover:bg-sky-100"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-black text-sky-800 hover:bg-sky-100"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>重播筆順動畫</span>
@@ -581,11 +615,12 @@ export function HanziPractice({
                   type="button"
                   onClick={() => {
                     playTap();
+                    setHasDrawnStroke(false);
                     writerInstanceRef.current?.cancelQuiz();
                     void writerInstanceRef.current?.quiz();
                     setStatusMessage('✍️ 已重設畫布，請依筆順重新書寫！');
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-black text-slate-700 hover:bg-slate-100"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-black text-slate-700 hover:bg-slate-100"
                 >
                   <Eraser className="h-3.5 w-3.5" />
                   <span>清除重寫</span>
@@ -593,17 +628,26 @@ export function HanziPractice({
                 <button
                   type="button"
                   onClick={() => {
-                    if (stageMode === 'dictation') {
-                      setDictationRevealed(true);
-                      setDictationPassed((prev) =>
-                        prev.includes(activeChar)
-                          ? prev
-                          : [...prev, activeChar],
+                    if (!hasDrawnStroke) {
+                      playTap();
+                      setStatusMessage(
+                        '✏️ 畫布還是空白的喔！請先在田字格裡寫出筆畫，再按完成。',
                       );
+                      return;
+                    }
+                    if (stageMode === 'dictation' || stageMode === 'blind') {
+                      setDictationRevealed(true);
+                      if (stageMode === 'dictation') {
+                        setDictationPassed((prev) =>
+                          prev.includes(activeChar)
+                            ? prev
+                            : [...prev, activeChar],
+                        );
+                      }
                     }
                     markCharacterCompleted(activeChar);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-1.5 text-xs font-black text-white shadow-2xs hover:bg-emerald-400"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-1.5 text-xs font-black text-white shadow-2xs hover:bg-emerald-400"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   <span>我寫好了，完成本字 ✓</span>
@@ -618,7 +662,7 @@ export function HanziPractice({
                     playTap();
                     clearFallbackCanvas();
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-black text-slate-700 hover:bg-slate-100"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-black text-slate-700 hover:bg-slate-100"
                 >
                   <Eraser className="h-3.5 w-3.5" />
                   <span>清除重寫</span>
@@ -626,17 +670,26 @@ export function HanziPractice({
                 <button
                   type="button"
                   onClick={() => {
-                    if (stageMode === 'dictation') {
-                      setDictationRevealed(true);
-                      setDictationPassed((prev) =>
-                        prev.includes(activeChar)
-                          ? prev
-                          : [...prev, activeChar],
+                    if (!hasDrawnStroke) {
+                      playTap();
+                      setStatusMessage(
+                        '✏️ 畫布還是空白的喔！請先在田字格裡寫完這個字，再按完成。',
                       );
+                      return;
+                    }
+                    if (stageMode === 'dictation' || stageMode === 'blind') {
+                      setDictationRevealed(true);
+                      if (stageMode === 'dictation') {
+                        setDictationPassed((prev) =>
+                          prev.includes(activeChar)
+                            ? prev
+                            : [...prev, activeChar],
+                        );
+                      }
                     }
                     markCharacterCompleted(activeChar);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-1.5 text-xs font-black text-white shadow-2xs hover:bg-emerald-400"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-1.5 text-xs font-black text-white shadow-2xs hover:bg-emerald-400"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   <span>我寫好了，完成本字 ✓</span>
@@ -652,18 +705,21 @@ export function HanziPractice({
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-4xl font-black text-slate-900">
-                    {stageMode === 'dictation' && !dictationRevealed
+                    {(stageMode === 'dictation' || stageMode === 'blind') &&
+                    !dictationRevealed
                       ? '？'
                       : activeChar}
                   </span>
                   {activeEntry.zhuyin && (
-                    <span className="rounded-xl border border-sky-200 bg-sky-50 px-2.5 py-1 text-sm font-black text-sky-900">
-                      {activeEntry.zhuyin}
+                    <span className="inline-flex items-center gap-1 rounded-xl border border-sky-200 bg-sky-50 px-2.5 py-1 text-sm font-black text-sky-900">
+                      <span className="text-xs font-bold text-sky-600">注音</span>
+                      <span className="tracking-wider">{activeEntry.zhuyin}</span>
                     </span>
                   )}
                   <span className="rounded-xl bg-amber-100 px-3 py-1 text-xs font-black text-amber-900">
                     造詞：
-                    {stageMode === 'dictation' && !dictationRevealed
+                    {(stageMode === 'dictation' || stageMode === 'blind') &&
+                    !dictationRevealed
                       ? activeEntry.word.replaceAll(activeChar, '（　）')
                       : activeEntry.word}
                   </span>

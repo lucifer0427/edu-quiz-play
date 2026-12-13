@@ -19,6 +19,7 @@ import type {
   FamilyRewardItem,
   Grade,
   PlayerProgress,
+  Question,
   Semester,
   Stage,
   SubjectId,
@@ -35,6 +36,9 @@ const HanziPractice = lazy(() => import('./components/HanziPractice'));
 const HeroShop = lazy(() => import('./components/HeroShop'));
 const LessonPlayer = lazy(() => import('./components/LessonPlayer'));
 const MathToolsModal = lazy(() => import('./components/MathToolsModal'));
+const ParentWeeklyReportModal = lazy(
+  () => import('./components/ParentWeeklyReportModal'),
+);
 const ProfileSelectorModal = lazy(
   () => import('./components/ProfileSelectorModal'),
 );
@@ -100,7 +104,24 @@ export function App() {
   } | null>(null);
   const [duoOpen, setDuoOpen] = useState(false);
   const [mathToolsOpen, setMathToolsOpen] = useState(false);
+  const [weeklyReportOpen, setWeeklyReportOpen] = useState(false);
+  const [iosBackupNudgeDismissed, setIosBackupNudgeDismissed] = useState(() => {
+    try {
+      return window.localStorage.getItem('edu-quiz-ios-backup-nudge-dismissed') === '1';
+    } catch {
+      return false;
+    }
+  });
   const [navToast, setNavToast] = useState<string | null>(null);
+  const showIosBackupNudge = (() => {
+    if (iosBackupNudgeDismissed || (progress.totalAnswered ?? 0) < 30) return false;
+    if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+    const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const isStandalone =
+      window.matchMedia?.('(display-mode: standalone)').matches ||
+      Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
+    return isIos && !isStandalone;
+  })();
   const { eyeCareOpen, setEyeCareOpen } = useEyeCareTimer({
     enabled: progress.eyeCareEnabled !== false && !activeMockExam,
     resetKey: activeProfileId,
@@ -511,6 +532,53 @@ export function App() {
     });
   }, []);
 
+  const handleRetreatWithWrongs = useCallback(
+    (retreatWrongs: Question[], stage: Stage) => {
+      if (retreatWrongs.length === 0) return;
+      const now = new Date();
+      setProgress((prev) => {
+        const wrongSet = new Set(prev.wrongQuestionIds);
+        const nextSnapshots = { ...(prev.wrongQuestionSnapshots ?? {}) };
+        const nextMistakeCounts = { ...(prev.wrongMistakeCounts ?? {}) };
+        const nextFsrsCards = { ...(prev.fsrsCards ?? {}) };
+        const fallbackGrade = prev.selectedGrade ?? 5;
+        const fallbackSemester = prev.selectedSemester ?? 1;
+
+        for (const q of retreatWrongs) {
+          wrongSet.add(q.id);
+          nextMistakeCounts[q.id] = (nextMistakeCounts[q.id] ?? 0) + 1;
+          nextSnapshots[q.id] = {
+            ...q,
+            subjectId: q.subjectId ?? stage.subjectId,
+            stageTitle: q.stageTitle ?? stage.title,
+            sourceGrade: q.sourceGrade ?? fallbackGrade,
+            sourceSemester: q.sourceSemester ?? fallbackSemester,
+            sourceStageId: q.sourceStageId ?? stage.id,
+          };
+          nextFsrsCards[q.id] = reviewFsrsCard(
+            nextFsrsCards[q.id],
+            q.id,
+            {
+              wasCorrect: false,
+              usedHint: false,
+              responseTimeMs: 0,
+            },
+            now,
+          );
+        }
+
+        return {
+          ...prev,
+          wrongQuestionIds: Array.from(wrongSet),
+          wrongQuestionSnapshots: nextSnapshots,
+          wrongMistakeCounts: nextMistakeCounts,
+          fsrsCards: nextFsrsCards,
+        };
+      });
+    },
+    [],
+  );
+
   const handleFinishMockExam = useCallback((payload: MockExamFinishPayload) => {
     const now = new Date();
     setProgress((prev) => {
@@ -801,6 +869,7 @@ export function App() {
   const isOverlayOpen = Boolean(
     duoOpen ||
       mathToolsOpen ||
+      weeklyReportOpen ||
       eyeCareOpen ||
       profileSelectorOpen ||
       certificateState.open,
@@ -863,11 +932,39 @@ export function App() {
           playTap();
           setMathToolsOpen(true);
         }}
+        onOpenWeeklyReport={() => {
+          playTap();
+          setWeeklyReportOpen(true);
+        }}
         onOpenProfileSelector={() => {
           playTap();
           setProfileSelectorOpen(true);
         }}
       />
+
+      {showIosBackupNudge && (
+        <div className="mx-auto mt-3 max-w-6xl px-4 print:hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-xs font-bold text-sky-900">
+            <span>
+              📱 iOS Safari 提醒：已累積 {progress.totalAnswered} 題學習紀錄！建議點選瀏覽器「分享 → 加入主畫面」或使用「家長週報／同步碼」備份，避免 7 天未開啟被系統清除本機資料。
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setIosBackupNudgeDismissed(true);
+                try {
+                  window.localStorage.setItem('edu-quiz-ios-backup-nudge-dismissed', '1');
+                } catch {
+                  // ignore storage errors
+                }
+              }}
+              className="min-h-[40px] shrink-0 rounded-xl border border-sky-300 bg-white px-3 py-1.5 text-xs font-black text-sky-800 hover:bg-sky-100"
+            >
+              知道了
+            </button>
+          </div>
+        </div>
+      )}
 
       {navToast && (
         <div
@@ -1060,6 +1157,7 @@ export function App() {
                   })
                 }
                 onFinishBattle={handleFinishBattle}
+                onRetreatWithWrongs={handleRetreatWithWrongs}
                 onExit={() => setActiveBattle(null)}
               />
             </Suspense>
@@ -1291,7 +1389,7 @@ export function App() {
 
       <Suspense
         fallback={
-          duoOpen || mathToolsOpen || eyeCareOpen ? (
+          duoOpen || mathToolsOpen || weeklyReportOpen || eyeCareOpen ? (
             <div
               role="status"
               aria-live="polite"
@@ -1304,13 +1402,28 @@ export function App() {
                     ? '載入雙人對戰模式中⋯'
                     : mathToolsOpen
                       ? '載入數學教具中⋯'
-                      : '載入護眼提醒中⋯'}
+                      : weeklyReportOpen
+                        ? '載入家長學習週報中⋯'
+                        : '載入護眼提醒中⋯'}
                 </span>
               </div>
             </div>
           ) : null
         }
       >
+        {weeklyReportOpen && (
+          <ParentWeeklyReportModal
+            open={weeklyReportOpen}
+            progress={progress}
+            onClose={() => setWeeklyReportOpen(false)}
+            onGoToWrongBook={() => {
+              setActiveBattle(null);
+              setActiveLesson(null);
+              setActiveMockExam(null);
+              setActiveTab('wrong');
+            }}
+          />
+        )}
         {duoOpen && (
           <SiblingDuoArena
             open={duoOpen}

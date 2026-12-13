@@ -551,31 +551,34 @@ export function WorldMap({
                 ))}
               </div>
               <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
-                {catalog.school} · 共 {gradeSubjects.length} 科
+                108 課綱 · {catalog.school} · 共 {gradeSubjects.length} 科
               </span>
               <button
                 type="button"
                 disabled={offlineCaching}
                 onClick={async () => {
                   playTap();
-                  const key = `${catalog.academicYear}-s${activeSemester}-g${activeGrade}`;
+                  const key = `${catalog.academicYear}-g${activeGrade}`;
                   setOfflineCaching(true);
                   try {
+                    const semesters: Array<1 | 2> = [1, 2];
                     await Promise.allSettled(
-                      gradeSubjects.flatMap((subj) => [
-                        loadQuizPack(
-                          catalog.academicYear,
-                          activeSemester,
-                          activeGrade,
-                          subj,
-                        ),
-                        loadLessonPack(
-                          catalog.academicYear,
-                          activeSemester,
-                          activeGrade,
-                          subj,
-                        ),
-                      ]),
+                      semesters.flatMap((sem) =>
+                        gradeSubjects.flatMap((subj) => [
+                          loadQuizPack(
+                            catalog.academicYear,
+                            sem,
+                            activeGrade,
+                            subj,
+                          ),
+                          loadLessonPack(
+                            catalog.academicYear,
+                            sem,
+                            activeGrade,
+                            subj,
+                          ),
+                        ]),
+                      ),
                     );
                     setOfflineCacheKey(key);
                   } finally {
@@ -583,21 +586,20 @@ export function WorldMap({
                   }
                 }}
                 className={`inline-flex min-h-[40px] items-center gap-1 rounded-full border px-3.5 py-2 text-xs font-black transition ${
-                  offlineCacheKey ===
-                  `${catalog.academicYear}-s${activeSemester}-g${activeGrade}`
+                  offlineCacheKey === `${catalog.academicYear}-g${activeGrade}`
                     ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
                     : 'border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100'
                 }`}
-                title="預先下載本學期題庫與微課程至瀏覽器離線快取"
+                title="預先下載本年級上下學期全部題庫與微課程至瀏覽器離線快取"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>
                   {offlineCaching
-                    ? '快取中...'
+                    ? '下載離線教材中...'
                     : offlineCacheKey ===
-                        `${catalog.academicYear}-s${activeSemester}-g${activeGrade}`
-                      ? '✓ 本學期已離線快取'
-                      : '離線快取本學期'}
+                        `${catalog.academicYear}-g${activeGrade}`
+                      ? `✓ ${activeGrade} 年級教材已離線快取`
+                      : `下載 ${activeGrade} 年級離線教材`}
                 </span>
               </button>
             </div>

@@ -158,14 +158,19 @@ export function buildWorkedExampleFromQuestion(
  */
 export function buildHintLevels(question: Question): [string, string, string] {
   const keyTerms = extractKeyTerms(question.prompt);
-  const level1 =
+  const specificHint = question.hint?.trim();
+  const keyTermHint =
     keyTerms.length > 0
-      ? `🔍 先圈出題目關鍵字：${keyTerms.map((t) => `「${t}」`).join('、')}，看清楚題目最後要問什麼。`
-      : '🔍 先把題目從頭到尾讀一遍，圈出已知條件與最後要問的目標。';
+      ? `🔍 關鍵線索：留意題目裡的 ${keyTerms.map((t) => `「${t}」`).join('、')}，確認題目最後要問的目標。`
+      : '🔍 關鍵線索：再核對一次題目中的已知條件，排除明顯不符合題意的選項。';
 
-  const level2 = question.hint?.trim()
-    ? `💡 思考方向：${question.hint.trim()}`
-    : '💡 思考方向：想想看這兩個條件之間是「合起來、拿走、分給幾份，還是倍數／面積關係」？';
+  const level1 = specificHint
+    ? `💡 思考方向：${specificHint}`
+    : keyTermHint;
+
+  const level2 = specificHint
+    ? keyTermHint
+    : '💡 思考方向：想想看題目條件之間是「合起來、拿走、分給幾份，還是倍數／因果關係」？';
 
   const clauses = splitExplanationClauses(question.explanation);
   const correctOption = question.options[question.answerIndex] ?? '';
@@ -174,7 +179,7 @@ export function buildHintLevels(question: Question): [string, string, string] {
   const level3 =
     maskedFirstStep && maskedFirstStep !== '（？）'
       ? `🪜 第一步示範：先從「${maskedFirstStep}」出發，推算出空格的值！`
-      : '🪜 第一步示範：先把題目的兩個條件寫成算式，再比對四個選項中哪一個符合結果！';
+      : '🪜 第一步示範：先把題目的兩個條件寫成算式或關聯，再比對四個選項中哪一個符合結果！';
 
   return [level1, level2, level3];
 }

@@ -9,7 +9,27 @@
     font-family: 'Fredoka', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
     background-color: #fffbeb;
     color: #1e293b;
+    padding-bottom: env(safe-area-inset-bottom);
   }
+
+  button,
+  a,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+  }
+}
+
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 @keyframes bob {

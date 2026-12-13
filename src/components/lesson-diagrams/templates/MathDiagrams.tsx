@@ -21,10 +21,11 @@ export function FractionBarTemplate({
     1,
     Math.min(1000, Math.round(numParam(params, 'denominator', 4))),
   );
-  const scaleFactor = Math.max(
-    1,
-    Math.min(4, Math.round(numParam(params, 'scaleFactor', 1))),
-  );
+  const rawScale =
+    params.scaleFactor !== undefined
+      ? numParam(params, 'scaleFactor', 1)
+      : numParam(params, 'splitFactor', 1);
+  const scaleFactor = Math.max(1, Math.min(4, Math.round(rawScale)));
   const width = 360;
   const barX = 28;
   const barW = width - 56;
