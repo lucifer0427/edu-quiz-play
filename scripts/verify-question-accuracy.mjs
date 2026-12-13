@@ -36,10 +36,47 @@ const KNOWN_TYPOS = [
   ['一昧', '一味'],
   ['帳蓬', '帳篷'],
   ['渡假', '度假'],
+  ['値日生', '值日生'],
+  ['全力心挺', '全心力挺'],
+  ['團結和作樂無', '團結合作樂無窮'],
 ];
+const EDITORIAL_LEAK_RE = /(?:架構表|進度表作|進度表誤植|課程架構表|未擷取文字)/;
+const OUTDATED_AGENCY_RE = /農委會/;
 // 常見專屬簡體字（嚴格排除繁體共用字）
 const SIMPLIFIED_CHAR_RE =
   /[双学点东进隐为体国发实对关时这们经动过还样机现种当从头开问声车书电马鱼鸟龙鸡风飞饭饮馆岁气门间闻铁银铜钱锅钟乐习买亚产亲亿仅优会伟传伤伦侦侧侨俭债倾储儿兑党兰兴养兽写军农决况冻净减凑凭凯击凿刘则刚创删剂剑剧劝办务励劲劳势勋区医华协单卖卫厂厅历厉压厌厕厢厦厨县参变叙叠号叹吓吗吨听启呐呕员呛呜哑哗响唤啮啸喷]/;
+
+function findJsonDuplicateKeys(raw) {
+  const dups = [];
+  const stack = [];
+  let i = 0;
+  const n = raw.length;
+  while (i < n) {
+    const c = raw[i];
+    if (c === '"') {
+      let j = i + 1;
+      while (j < n && raw[j] !== '"') {
+        if (raw[j] === '\\') j += 1;
+        j += 1;
+      }
+      const str = raw.slice(i + 1, j);
+      let k = j + 1;
+      while (k < n && /\s/.test(raw[k])) k += 1;
+      if (raw[k] === ':' && stack.length > 0 && stack[stack.length - 1].type === 'obj') {
+        const keys = stack[stack.length - 1].keys;
+        if (keys.has(str)) dups.push(str);
+        keys.add(str);
+      }
+      i = j + 1;
+      continue;
+    }
+    if (c === '{') stack.push({ type: 'obj', keys: new Set() });
+    else if (c === '[') stack.push({ type: 'arr' });
+    else if (c === '}' || c === ']') stack.pop();
+    i += 1;
+  }
+  return dups;
+}
 
 function evalBinaryOp(a, op, b) {
   if (op === '+') return a + b;
@@ -88,9 +125,22 @@ let hollowQuestions = 0;
 
 for (const file of walkJsonFiles(PACKS_DIR)) {
   const rel = path.relative(ROOT, file).replace(/\\/g, '/');
-  const pack = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const raw = fs.readFileSync(file, 'utf8');
+  for (const dupKey of findJsonDuplicateKeys(raw)) {
+    errors.push(`JSON 物件含重複鍵「${dupKey}」：${rel}`);
+  }
+  const pack = JSON.parse(raw);
 
   for (const stage of pack.stages || []) {
+    const stageHeader = `${stage.title || ''}\n${stage.description || ''}`;
+    if (EDITORIAL_LEAK_RE.test(stageHeader)) {
+      errors.push(`關卡標題或簡介外洩內部編輯備註：${rel} (${stage.id})`);
+    }
+    for (const [wrong, right] of KNOWN_TYPOS) {
+      if (stageHeader.includes(wrong)) {
+        errors.push(`關卡標題或簡介含已知錯別字「${wrong}」（應為「${right}」）：${rel} (${stage.id})`);
+      }
+    }
     const questions = stage.questions || [];
     if (!stage.generatorId && !stage.isDynamicMath && questions.length < 8) {
       errors.push(
@@ -307,19 +357,40 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
       if (simpMatch) {
         errors.push(`題目夾雜簡體字「${simpMatch[0]}」：${rel} (${q.id})`);
       }
+      if (EDITORIAL_LEAK_RE.test(fullText)) {
+        errors.push(`題目外洩內部編輯備註：${rel} (${q.id})`);
+      }
+      if (OUTDATED_AGENCY_RE.test(fullText)) {
+        errors.push(`題目使用過時機關名稱「農委會」（應為「農業部」）：${rel} (${q.id})`);
+      }
     }
   }
 }
 
 for (const file of walkJsonFiles(LESSONS_DIR)) {
   const rel = path.relative(ROOT, file).replace(/\\/g, '/');
-  const pack = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const raw = fs.readFileSync(file, 'utf8');
+  for (const dupKey of findJsonDuplicateKeys(raw)) {
+    errors.push(`微課程 JSON 物件含重複鍵「${dupKey}」：${rel}`);
+  }
+  const pack = JSON.parse(raw);
 
   for (const lesson of pack.lessons || []) {
     const lessonText = JSON.stringify(lesson);
     const lessonSimp = lessonText.match(SIMPLIFIED_CHAR_RE);
     if (lessonSimp) {
       errors.push(`微課程內容夾雜簡體字「${lessonSimp[0]}」：${rel} (${lesson.lessonId})`);
+    }
+    if (EDITORIAL_LEAK_RE.test(lessonText)) {
+      errors.push(`微課程內容外洩內部編輯備註：${rel} (${lesson.lessonId})`);
+    }
+    if (OUTDATED_AGENCY_RE.test(lessonText)) {
+      errors.push(`微課程內容使用過時機關名稱「農委會」（應為「農業部」）：${rel} (${lesson.lessonId})`);
+    }
+    for (const [wrong, right] of KNOWN_TYPOS) {
+      if (lessonText.includes(wrong)) {
+        errors.push(`微課程內容含已知錯別字「${wrong}」（應為「${right}」）：${rel} (${lesson.lessonId})`);
+      }
     }
     for (const scene of lesson.scenes || []) {
       if (scene.componentType === 'WARMUP_CHECK' && scene.warmupCheck) {
@@ -375,6 +446,28 @@ for (const file of walkJsonFiles(LESSONS_DIR)) {
           );
         }
       }
+    }
+  }
+}
+
+const HANZI_VOCAB_PATH = path.join(ROOT, 'src', 'data', 'hanziVocab.ts');
+if (fs.existsSync(HANZI_VOCAB_PATH)) {
+  const hanziRaw = fs.readFileSync(HANZI_VOCAB_PATH, 'utf8');
+  const hanziEntryRe = /\{\s*char:\s*'([^']+)',\s*zhuyin:\s*'([^']+)',\s*word:\s*'([^']+)'\s*\}/g;
+  let hm;
+  while ((hm = hanziEntryRe.exec(hanziRaw)) !== null) {
+    const [, ch, zhuyin, wordStr] = hm;
+    const words = wordStr.split('、').map((w) => w.trim()).filter(Boolean);
+    for (const w of words) {
+      if (!w.includes(ch)) {
+        errors.push(`hanziVocab 例詞「${w}」未包含目標國字「${ch}」`);
+      }
+    }
+    if (ch === '縫' && zhuyin === 'ㄈㄥˊ' && words.includes('裂縫')) {
+      errors.push(`hanziVocab 破音字誤植：「縫（ㄈㄥˊ）」不可配「裂縫（ㄈㄥˋ）」`);
+    }
+    if (ch === '挑' && zhuyin === 'ㄊㄧㄠ' && words.includes('挑戰')) {
+      errors.push(`hanziVocab 破音字誤植：「挑（ㄊㄧㄠ）」不可配「挑戰（ㄊㄧㄠˇ）」`);
     }
   }
 }

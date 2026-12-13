@@ -1295,11 +1295,25 @@ export function BattleArena({
                       },
                     )
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-black text-violet-700 hover:bg-violet-100"
-                  title="念出題目"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-black text-violet-700 hover:bg-violet-100"
+                  title={
+                    stage.subjectId === 'minnan' ||
+                    stage.subjectId === 'hakka' ||
+                    currentQuestion.subjectId === 'minnan' ||
+                    currentQuestion.subjectId === 'hakka'
+                      ? '目前為華語朗讀題意，本土語發音請搭配課本或音檔練習'
+                      : '念出題目'
+                  }
                 >
                   <Volume2 className="h-4 w-4" />
-                  <span>朗讀</span>
+                  <span>
+                    {stage.subjectId === 'minnan' ||
+                    stage.subjectId === 'hakka' ||
+                    currentQuestion.subjectId === 'minnan' ||
+                    currentQuestion.subjectId === 'hakka'
+                      ? '華語朗讀'
+                      : '朗讀'}
+                  </span>
                 </button>
                 {onToggleSpeechSlow && (
                   <button

@@ -359,7 +359,7 @@ export function generateG5S1U6FourOps(count = 6): Question[] {
         ),
       );
     } else {
-      const avg = randomInt(82, 95);
+      const avg = randomInt(82, 93);
       const d1 = randomInt(-6, -2);
       const d2 = randomInt(2, 6);
       const d3 = -(d1 + d2);
@@ -850,13 +850,14 @@ export function generateG5S1U5SolidFigures(count = 6): Question[] {
       ]);
       const ask = pickRandom(['面的個數', '頂點數', '邊數']);
       const ans = ask === '面的個數' ? item.faces : ask === '頂點數' ? item.vertices : item.edges;
-      const built = buildNumericOptions(ans, [item.faces + 2, item.edges - 2, ans + 3], ' 個');
+      const unit = ask === '邊數' ? ' 條' : ' 個';
+      const built = buildNumericOptions(ans, [item.faces + 2, item.edges - 2, ans + 3], unit);
       results.push(
         makeQuestion(
           'dyn-g5s1-u5',
           seed,
           i,
-          `請問一個「${item.name}」一共有幾個${ask === '面的個數' ? '面' : ask === '頂點數' ? '頂點' : '邊'}？`,
+          `請問一個「${item.name}」一共有幾${ask === '面的個數' ? '個面' : ask === '頂點數' ? '個頂點' : '條邊'}？`,
           built,
           `${item.name}共有 ${item.faces} 個面、${item.vertices} 個頂點、${item.edges} 條邊。`,
           '想一想角柱有上下兩個底面，角錐只有 1 個底面和 1 個尖頂點！',
