@@ -168,9 +168,12 @@ export function buildHintLevels(question: Question): [string, string, string] {
     ? `💡 思考方向：${specificHint}`
     : keyTermHint;
 
+  const isMathQuestion = question.subjectId === 'math';
   const level2 = specificHint
     ? keyTermHint
-    : '💡 思考方向：想想看題目條件之間是「合起來、拿走、分給幾份，還是倍數／因果關係」？';
+    : isMathQuestion
+      ? '💡 思考方向：想想看題目條件之間是「合起來、拿走、平分成幾份，還是倍數／幾何關係」？'
+      : '💡 思考方向：回想課文或單元重點，先找出題目最核心的人物、現象或概念！';
 
   const clauses = splitExplanationClauses(question.explanation);
   const correctOption = question.options[question.answerIndex] ?? '';
@@ -178,8 +181,10 @@ export function buildHintLevels(question: Question): [string, string, string] {
   const maskedFirstStep = maskAnswerInText(firstStepRaw, correctOption).trim();
   const level3 =
     maskedFirstStep && maskedFirstStep !== '（？）'
-      ? `🪜 第一步示範：先從「${maskedFirstStep}」出發，推算出空格的值！`
-      : '🪜 第一步示範：先把題目的兩個條件寫成算式或關聯，再比對四個選項中哪一個符合結果！';
+      ? `🪜 第一步示範：先從「${maskedFirstStep}」出發，推敲出正確答案！`
+      : isMathQuestion
+        ? '🪜 第一步示範：先把題目的已知數字與條件寫成算式，再比對四個選項中哪一個符合計算結果！'
+        : '🪜 第一步示範：先對照題目敘述與單元觀念，把明顯不符合事實的選項逐一排除！';
 
   return [level1, level2, level3];
 }

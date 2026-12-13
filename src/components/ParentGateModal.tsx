@@ -10,11 +10,11 @@ interface ParentGateModalProps {
 }
 
 const CHALLENGES = [
-  { a: 17, b: 6 },
-  { a: 18, b: 7 },
-  { a: 23, b: 4 },
-  { a: 19, b: 8 },
-  { a: 16, b: 9 },
+  { a: 37, b: 14 },
+  { a: 43, b: 18 },
+  { a: 29, b: 16 },
+  { a: 34, b: 17 },
+  { a: 46, b: 13 },
 ];
 
 export function ParentGateModal({

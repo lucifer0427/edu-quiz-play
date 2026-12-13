@@ -69,7 +69,7 @@ assert.equal(
   deriveFsrsRating({
     wasCorrect: true,
     usedHint: false,
-    responseTimeMs: 15001,
+    responseTimeMs: 25001,
     prevReps: 3,
   }),
   'hard',
@@ -78,7 +78,37 @@ assert.equal(
   deriveFsrsRating({
     wasCorrect: true,
     usedHint: false,
-    responseTimeMs: 15000,
+    responseTimeMs: 25000,
+    prevReps: 1,
+  }),
+  'good',
+);
+assert.equal(
+  deriveFsrsRating({
+    wasCorrect: true,
+    usedHint: false,
+    responseTimeMs: 40000,
+    subjectId: 'math',
+    prevReps: 1,
+  }),
+  'good',
+);
+assert.equal(
+  deriveFsrsRating({
+    wasCorrect: true,
+    usedHint: false,
+    responseTimeMs: 28000,
+    grade: 1,
+    prevReps: 1,
+  }),
+  'good',
+);
+assert.equal(
+  deriveFsrsRating({
+    wasCorrect: true,
+    usedHint: false,
+    responseTimeMs: 55000,
+    usedScratchpad: true,
     prevReps: 1,
   }),
   'good',

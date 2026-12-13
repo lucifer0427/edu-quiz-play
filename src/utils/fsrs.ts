@@ -121,14 +121,33 @@ export function createInitialFsrsCard(
   };
 }
 
+export function getFsrsHardThresholdMs(options?: {
+  subjectId?: string;
+  grade?: number;
+}): number {
+  if (options?.subjectId === 'math') return 45_000;
+  if (typeof options?.grade === 'number' && options.grade <= 2) return 30_000;
+  return 25_000;
+}
+
 export function deriveFsrsRating(input: {
   wasCorrect: boolean;
   usedHint: boolean;
   responseTimeMs: number;
   prevReps?: number;
+  subjectId?: string;
+  grade?: number;
+  usedScratchpad?: boolean;
 }): DerivedFsrsRating {
   if (!input.wasCorrect) return 'again';
-  if (input.usedHint || input.responseTimeMs > 15_000) return 'hard';
+  if (input.usedHint) return 'hard';
+  const hardThresholdMs = getFsrsHardThresholdMs({
+    subjectId: input.subjectId,
+    grade: input.grade,
+  });
+  if (!input.usedScratchpad && input.responseTimeMs > hardThresholdMs) {
+    return 'hard';
+  }
   if ((input.prevReps ?? 0) >= 2 && input.responseTimeMs <= 8_000) {
     return 'easy';
   }
@@ -142,6 +161,9 @@ export function reviewFsrsCard(
     wasCorrect: boolean;
     usedHint: boolean;
     responseTimeMs: number;
+    subjectId?: string;
+    grade?: number;
+    usedScratchpad?: boolean;
   },
   now: Date = new Date(),
 ): FsrsCardState {

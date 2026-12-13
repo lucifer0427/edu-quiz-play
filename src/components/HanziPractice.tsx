@@ -31,6 +31,12 @@ type PracticeStage = 'demo' | 'trace' | 'blind' | 'dictation';
 const GRADES: Grade[] = [1, 2, 3, 4, 5, 6];
 const CANVAS_SIZE = 280;
 
+/** 臺灣教育部標準筆順與開源字庫（Make Me a Hanzi）較常有筆順差異的常用國字 */
+export const TW_STROKE_DIFF_CHARS = new Set([
+  '火', '田', '羊', '重', '門', '高', '鳥', '方', '必', '萬',
+  '成', '為', '骨', '乃', '及', '裡', '過', '進', '遠',
+]);
+
 export function HanziPractice({
   progress,
   initialChars,
@@ -649,6 +655,29 @@ export function HanziPractice({
                   ✍️ 寫完所有正確筆畫會自動過關領幣
                 </span>
               </>
+            )}
+            {TW_STROKE_DIFF_CHARS.has(activeChar) && !fallbackCanvas && (
+              <div
+                role="note"
+                className="flex w-full flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50/90 px-3.5 py-2.5 text-left text-xs font-bold text-amber-900"
+              >
+                <span className="min-w-0 flex-1 leading-relaxed">
+                  💡 提醒：「{activeChar}」的開源描紅字庫筆順與臺灣教育部國字標準筆順略有差異，建議參考課本筆順，或切換為自由手寫畫布練習！
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTap();
+                    setFallbackCanvas(true);
+                    setStatusMessage(
+                      `✏️ 已為「${activeChar}」切換為自由手寫畫布，請依臺灣教育部標準筆順在田字格裡書寫！`,
+                    );
+                  }}
+                  className="min-h-[40px] shrink-0 rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-xs font-black text-amber-900 hover:bg-amber-100"
+                >
+                  改用自由手寫畫布
+                </button>
+              </div>
             )}
             {fallbackCanvas && (
               <>

@@ -105,6 +105,7 @@ export function App() {
   const [duoOpen, setDuoOpen] = useState(false);
   const [mathToolsOpen, setMathToolsOpen] = useState(false);
   const [weeklyReportOpen, setWeeklyReportOpen] = useState(false);
+  const [fsrsClockTick, setFsrsClockTick] = useState(0);
   const [iosBackupNudgeDismissed, setIosBackupNudgeDismissed] = useState(() => {
     try {
       return window.localStorage.getItem('edu-quiz-ios-backup-nudge-dismissed') === '1';
@@ -113,6 +114,19 @@ export function App() {
     }
   });
   const [navToast, setNavToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    const tick = () => setFsrsClockTick((prev) => prev + 1);
+    const intervalId = window.setInterval(tick, 60_000);
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') tick();
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, []);
   const showIosBackupNudge = (() => {
     if (iosBackupNudgeDismissed || (progress.totalAnswered ?? 0) < 30) return false;
     if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
@@ -489,6 +503,8 @@ export function App() {
             wasCorrect: outcome.wasCorrect,
             usedHint: outcome.usedHint,
             responseTimeMs: outcome.responseTimeMs,
+            subjectId: q.subjectId ?? result.subjectId,
+            grade: q.sourceGrade ?? fallbackGrade,
           },
           now,
         );
@@ -563,6 +579,8 @@ export function App() {
               wasCorrect: false,
               usedHint: false,
               responseTimeMs: 0,
+              subjectId: q.subjectId ?? stage.subjectId,
+              grade: q.sourceGrade ?? fallbackGrade,
             },
             now,
           );
@@ -609,6 +627,8 @@ export function App() {
             wasCorrect: outcome.wasCorrect,
             usedHint: outcome.usedHint,
             responseTimeMs: outcome.responseTimeMs,
+            subjectId: q.subjectId ?? payload.record.subjectId,
+            grade: q.sourceGrade ?? payload.record.grade,
           },
           now,
         );
@@ -890,6 +910,7 @@ export function App() {
 
   return (
     <div
+      data-fsrs-tick={fsrsClockTick}
       className={`min-h-screen bg-amber-50 pb-12 ${
         (progress.selectedGrade ?? 5) <= 2 ? 'text-[17px]' : ''
       }`}

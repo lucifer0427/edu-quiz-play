@@ -58,7 +58,9 @@ export default function ParentWeeklyReportModal({
   onGoToWrongBook,
   onJumpToWeakUnit,
 }: ParentWeeklyReportModalProps) {
-  const [lineCopied, setLineCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>(
+    'idle',
+  );
 
   // Escape 鍵關閉 + 開啟時鎖定底層背景捲動
   useEffect(() => {
@@ -228,20 +230,37 @@ export default function ParentWeeklyReportModal({
       `💡 陪讀建議：${stats.coachingTip}`,
     ].join('\n');
 
+    const tryLegacyCopy = (): boolean => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = summary;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok =
+          typeof document.execCommand === 'function' &&
+          document.execCommand('copy');
+        document.body.removeChild(ta);
+        return Boolean(ok);
+      } catch {
+        return false;
+      }
+    };
+
+    const showStatus = (status: 'copied' | 'failed') => {
+      setCopyStatus(status);
+      window.setTimeout(() => setCopyStatus('idle'), 2500);
+    };
+
     if (navigator.clipboard?.writeText) {
       navigator.clipboard
         .writeText(summary)
-        .then(() => {
-          setLineCopied(true);
-          window.setTimeout(() => setLineCopied(false), 2500);
-        })
-        .catch(() => {
-          setLineCopied(true);
-          window.setTimeout(() => setLineCopied(false), 2500);
-        });
+        .then(() => showStatus('copied'))
+        .catch(() => showStatus(tryLegacyCopy() ? 'copied' : 'failed'));
     } else {
-      setLineCopied(true);
-      window.setTimeout(() => setLineCopied(false), 2500);
+      showStatus(tryLegacyCopy() ? 'copied' : 'failed');
     }
   };
 
@@ -289,14 +308,24 @@ export default function ParentWeeklyReportModal({
             <button
               type="button"
               onClick={handleCopyLineSummary}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-black text-emerald-800 hover:bg-emerald-100"
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-black ${
+                copyStatus === 'failed'
+                  ? 'border-rose-200 bg-rose-50 text-rose-800 hover:bg-rose-100'
+                  : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+              }`}
             >
-              {lineCopied ? (
+              {copyStatus === 'copied' ? (
                 <Check className="h-4 w-4" />
               ) : (
                 <Copy className="h-4 w-4" />
               )}
-              <span>{lineCopied ? '已複製 LINE 摘要！' : '複製 LINE 摘要'}</span>
+              <span>
+                {copyStatus === 'copied'
+                  ? '已複製 LINE 摘要！'
+                  : copyStatus === 'failed'
+                    ? '複製失敗，請手動截圖'
+                    : '複製 LINE 摘要'}
+              </span>
             </button>
             <button
               type="button"

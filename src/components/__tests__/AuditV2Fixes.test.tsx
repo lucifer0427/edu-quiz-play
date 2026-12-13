@@ -58,8 +58,13 @@ describe('Audit V2 Fixes', () => {
     expect(onUnlockAvatar).toHaveBeenCalledTimes(1);
   });
 
-  it('ParentWeeklyReportModal validates today date, infers missing snapshot subjects without defaulting to mandarin, and closes on backdrop click', () => {
+  it('ParentWeeklyReportModal validates today date, infers missing snapshot subjects without defaulting to mandarin, and closes on backdrop click', async () => {
     const onClose = vi.fn();
+    const origClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: vi.fn().mockResolvedValue(undefined) },
+    });
     const progress = createBaseProgress({
       dailyActivity: {
         date: '2020-01-01', // stale date should display 0 answered today
@@ -71,29 +76,36 @@ describe('Audit V2 Fixes', () => {
       wrongQuestionSnapshots: {}, // simulate trimmed snapshots
     });
 
-    render(
-      <ParentWeeklyReportModal
-        open={true}
-        progress={progress}
-        onClose={onClose}
-      />,
-    );
+    try {
+      render(
+        <ParentWeeklyReportModal
+          open={true}
+          progress={progress}
+          onClose={onClose}
+        />,
+      );
 
-    // Stale dailyActivity must show 0 today
-    expect(screen.getByText('今日已答 0 題')).toBeInTheDocument();
-    // Missing snapshot with parseable ID infers science, unknown falls back to 未分類 (never 國語)
-    expect(screen.getAllByText(/自然/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/未分類/).length).toBeGreaterThan(0);
-    expect(screen.queryByText('國語')).not.toBeInTheDocument();
+      // Stale dailyActivity must show 0 today
+      expect(screen.getByText('今日已答 0 題')).toBeInTheDocument();
+      // Missing snapshot with parseable ID infers science, unknown falls back to 未分類 (never 國語)
+      expect(screen.getAllByText(/自然/).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/未分類/).length).toBeGreaterThan(0);
+      expect(screen.queryByText('國語')).not.toBeInTheDocument();
 
-    // Copy LINE summary button works
-    fireEvent.click(screen.getByRole('button', { name: /複製 LINE 摘要/ }));
-    expect(screen.getByText('已複製 LINE 摘要！')).toBeInTheDocument();
+      // Copy LINE summary button works when clipboard succeeds
+      fireEvent.click(screen.getByRole('button', { name: /複製 LINE 摘要/ }));
+      expect(await screen.findByText('已複製 LINE 摘要！')).toBeInTheDocument();
 
-    // Backdrop click closes modal
-    const dialog = screen.getByRole('dialog');
-    fireEvent.click(dialog);
-    expect(onClose).toHaveBeenCalledTimes(1);
+      // Backdrop click closes modal
+      const dialog = screen.getByRole('dialog');
+      fireEvent.click(dialog);
+      expect(onClose).toHaveBeenCalledTimes(1);
+    } finally {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: origClipboard,
+      });
+    }
   });
 
   it('recordDailyStudyActivity maintains 14-day dailyHistory sliding window and computes weekly delta', () => {

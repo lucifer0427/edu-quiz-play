@@ -433,7 +433,12 @@ export function BattleArena({
           const baseDmg = Math.ceil(
             maxMonsterHp / Math.max(1, baseQuestionCount),
           );
-          setMonsterHp((prev) => Math.max(0, prev - baseDmg));
+          const isLastQuestion = currentIndex >= queue.length - 1;
+          setMonsterHp((prev) => {
+            if (isLastQuestion) return 0;
+            const reduced = Math.max(0, prev - baseDmg);
+            return reduced === 0 ? 1 : reduced;
+          });
           setRepairedIds((prev) =>
             prev.includes(currentItem.originId)
               ? prev
@@ -497,9 +502,10 @@ export function BattleArena({
         setCorrectCount((prev) => prev + 1);
         const isLastBaseQuestion = currentIndex >= queue.length - 1;
         setMonsterHp((prev) => {
+          if (isLastBaseQuestion) return 0;
           const reduced = Math.max(0, prev - damage);
           // 尚有未作答題目時保留至少 1 點血量，避免提早跳題結算造成題數不一致
-          return !isLastBaseQuestion && reduced === 0 ? 1 : reduced;
+          return reduced === 0 ? 1 : reduced;
         });
 
         if (!focusMode) {
@@ -632,6 +638,7 @@ export function BattleArena({
     onFinishBattle(result);
 
     if (survived) {
+      setMonsterHp(0);
       playVictory();
       if (!focusMode) {
         void confetti({
@@ -1341,11 +1348,12 @@ export function BattleArena({
                 >
                   <Volume2 className="h-4 w-4" />
                   <span>
-                    {stage.subjectId === 'minnan' ||
-                    stage.subjectId === 'hakka' ||
-                    currentQuestion.subjectId === 'minnan' ||
-                    currentQuestion.subjectId === 'hakka'
-                      ? '華語朗讀'
+                    {(stage.subjectId === 'minnan' ||
+                      stage.subjectId === 'hakka' ||
+                      currentQuestion.subjectId === 'minnan' ||
+                      currentQuestion.subjectId === 'hakka') &&
+                    !currentQuestion.audioUrl
+                      ? '華語讀題（母語讀音請參考課本）'
                       : '朗讀'}
                   </span>
                 </button>
@@ -1585,7 +1593,7 @@ export function BattleArena({
             }`}
           >
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-              <div className="space-y-1">
+              <div className="min-w-0 flex-1 space-y-1">
                 <div
                   className={`text-base font-black ${
                     isAnswerCorrect ? 'text-emerald-800' : 'text-rose-800'
@@ -1610,7 +1618,7 @@ export function BattleArena({
                   <button
                     type="button"
                     onClick={handleOpenConceptDrawer}
-                    className="mt-2 inline-flex items-center gap-1.5 rounded-xl border border-sky-300 bg-white px-3 py-1.5 text-xs font-black text-sky-800 shadow-2xs hover:bg-sky-50"
+                    className="mt-2 inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-sky-300 bg-white px-3 py-1.5 text-xs font-black text-sky-800 shadow-2xs hover:bg-sky-50"
                   >
                     <BookOpen className="h-3.5 w-3.5" />
                     <span>📖 回看本單元觀念圖解</span>
@@ -1622,7 +1630,7 @@ export function BattleArena({
                 type="button"
                 disabled={isNextLocked}
                 onClick={handleNext}
-                className={`btn-3d shrink-0 rounded-2xl px-6 py-3 text-base font-black transition ${
+                className={`btn-3d min-h-[44px] w-full shrink-0 rounded-2xl px-6 py-3 text-base font-black transition sm:w-auto ${
                   isNextLocked
                     ? 'cursor-not-allowed bg-slate-200 text-slate-500 shadow-none'
                     : 'bg-amber-400 text-slate-900 shadow-[0_4px_0_#d97706] hover:bg-amber-300'

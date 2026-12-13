@@ -58,7 +58,7 @@ export const SUBJECT_META: Record<SubjectId, SubjectMeta> = {
     id: 'english',
     name: '英語島嶼',
     shortName: '英語',
-    subtitle: '單字記憶、生活對話與真人語音發音',
+    subtitle: '單字記憶、生活對話與英語語音朗讀',
     group: 'core',
     icon: Languages,
     badgeClass: 'bg-violet-100 text-violet-700',

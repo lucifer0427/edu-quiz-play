@@ -17,12 +17,22 @@ let duoFallbackSeq = 0;
 export function buildFallbackMathQuestions(grade: Grade, count = 12): Question[] {
   const maxBase = grade <= 2 ? 9 : grade <= 4 ? 25 : 50;
   const list: Question[] = [];
+  const seenPrompts = new Set<string>();
   for (let i = 0; i < count; i++) {
-    const a = Math.floor(Math.random() * maxBase) + 2;
-    const b = Math.floor(Math.random() * (grade <= 2 ? 9 : 12)) + 2;
-    const useMul = grade >= 2 && i % 2 === 0;
-    const ans = useMul ? a * b : a + b;
-    const prompt = useMul ? `${a} × ${b} = ?` : `${a} + ${b} = ?`;
+    let a = 2;
+    let b = 2;
+    let useMul = false;
+    let ans = 4;
+    let prompt = '';
+    for (let attempt = 0; attempt < 12; attempt++) {
+      a = Math.floor(Math.random() * maxBase) + 2;
+      b = Math.floor(Math.random() * (grade <= 2 ? 9 : 12)) + 2;
+      useMul = grade >= 2 && (i + attempt) % 2 === 0;
+      ans = useMul ? a * b : a + b;
+      prompt = useMul ? `${a} × ${b} = ?` : `${a} + ${b} = ?`;
+      if (!seenPrompts.has(prompt)) break;
+    }
+    seenPrompts.add(prompt);
     const optSet = new Set<number>([ans]);
     for (const cand of [ans + 2, ans - 3, ans + 10, ans + 1, ans + 4, ans - 1]) {
       if (optSet.size >= 4) break;
@@ -73,6 +83,18 @@ async function sampleQuestionsFromStage(stage: Stage): Promise<Question[]> {
   return stage.questions;
 }
 
+function deduplicateByPrompt(questions: Question[]): Question[] {
+  const seen = new Set<string>();
+  const unique: Question[] = [];
+  for (const q of questions) {
+    const key = q.prompt.trim();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    unique.push(q);
+  }
+  return unique;
+}
+
 export async function loadQuestionsForGrade(
   grade: Grade,
   subject: DuoSubject,
@@ -80,6 +102,16 @@ export async function loadQuestionsForGrade(
   const { academicYear } = getCurriculumCatalog();
   const candidates = resolveSubjectsForGrade(grade, subject);
   const collected: Question[] = [];
+  const seenPrompts = new Set<string>();
+
+  const pushUnique = (batch: Question[]) => {
+    for (const q of batch) {
+      const key = q.prompt.trim();
+      if (!key || seenPrompts.has(key)) continue;
+      seenPrompts.add(key);
+      collected.push(q);
+    }
+  };
 
   for (const subj of candidates) {
     const [pack1, pack2] = await Promise.all([
@@ -94,15 +126,15 @@ export async function loadQuestionsForGrade(
       pickedStages.map((s) => sampleQuestionsFromStage(s)),
     );
     for (const batch of stageBatches) {
-      collected.push(...batch);
+      pushUnique(batch);
     }
     if (subject !== 'mixed' && collected.length >= 12) {
-      return shufflePick(collected, 12);
+      return shufflePick(deduplicateByPrompt(collected), 12);
     }
   }
 
   if (collected.length >= 5) {
-    return shufflePick(collected, 12);
+    return shufflePick(deduplicateByPrompt(collected), 12);
   }
   return buildFallbackMathQuestions(grade, 12);
 }

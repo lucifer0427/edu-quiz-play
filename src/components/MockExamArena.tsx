@@ -72,17 +72,29 @@ export function MockExamArena({
   const totalCount = questions.length;
   const speechAvailable = isSpeechSupported();
 
+  const draftStorageKey = `edu-quiz-mock-draft-${stage.id}`;
+  const clearDraft = useCallback((key: string) => {
+    try {
+      window.sessionStorage.removeItem(key);
+    } catch {
+      // ignore storage errors in restricted environments
+    }
+  }, []);
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [flagged, setFlagged] = useState<Record<number, boolean>>({});
   const [scratchpadOpen, setScratchpadOpen] = useState(false);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
+  const [confirmExitOpen, setConfirmExitOpen] = useState(false);
+  const [restoredFromDraft, setRestoredFromDraft] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
   const [submittedPayload, setSubmittedPayload] =
     useState<MockExamFinishPayload | null>(null);
 
   const submittedRef = useRef(false);
   const startedAtRef = useRef(Date.now());
+  const draftHydratedRef = useRef(false);
   const confirmDialogRef = useRef<HTMLDivElement>(null);
   const baselinePrevRecordRef = useRef<MockExamRecord | undefined>(
     previousRecord,
@@ -94,38 +106,114 @@ export function MockExamArena({
   }
 
   useEffect(() => {
-    setCurrentIndex(0);
-    setAnswers({});
-    setFlagged({});
+    draftHydratedRef.current = false;
     setScratchpadOpen(false);
     setConfirmSubmitOpen(false);
-    setElapsedSec(0);
+    setConfirmExitOpen(false);
     setSubmittedPayload(null);
     submittedRef.current = false;
-    startedAtRef.current = Date.now();
+
+    let restored = false;
+    try {
+      const raw = window.sessionStorage.getItem(draftStorageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw) as {
+          answers?: Record<number, number>;
+          flagged?: Record<number, boolean>;
+          elapsedSec?: number;
+          currentIndex?: number;
+        };
+        const restoredAnswers =
+          parsed && typeof parsed.answers === 'object' && parsed.answers
+            ? parsed.answers
+            : {};
+        const restoredFlagged =
+          parsed && typeof parsed.flagged === 'object' && parsed.flagged
+            ? parsed.flagged
+            : {};
+        const hasProgress =
+          Object.keys(restoredAnswers).length > 0 ||
+          Object.values(restoredFlagged).some(Boolean);
+        if (hasProgress) {
+          const safeElapsed =
+            typeof parsed.elapsedSec === 'number' &&
+            Number.isFinite(parsed.elapsedSec) &&
+            parsed.elapsedSec >= 0
+              ? Math.floor(parsed.elapsedSec)
+              : 0;
+          const safeIdx =
+            typeof parsed.currentIndex === 'number' &&
+            Number.isInteger(parsed.currentIndex)
+              ? Math.max(0, Math.min(totalCount - 1, parsed.currentIndex))
+              : 0;
+          setAnswers(restoredAnswers);
+          setFlagged(restoredFlagged);
+          setElapsedSec(safeElapsed);
+          setCurrentIndex(safeIdx);
+          startedAtRef.current = Date.now() - safeElapsed * 1000;
+          restored = true;
+        }
+      }
+    } catch {
+      // ignore corrupted draft
+    }
+
+    if (!restored) {
+      setCurrentIndex(0);
+      setAnswers({});
+      setFlagged({});
+      setElapsedSec(0);
+      startedAtRef.current = Date.now();
+    }
+    setRestoredFromDraft(restored);
+    draftHydratedRef.current = true;
+
     return () => {
       stopSpeech();
     };
-  }, [stage.id]);
+  }, [draftStorageKey, stage.id, totalCount]);
 
   useEffect(() => {
-    if (!confirmSubmitOpen) return;
+    if (!draftHydratedRef.current || submittedPayload) return;
+    const hasProgress =
+      Object.keys(answers).length > 0 || Object.values(flagged).some(Boolean);
+    if (!hasProgress) return;
+    try {
+      window.sessionStorage.setItem(
+        draftStorageKey,
+        JSON.stringify({
+          answers,
+          flagged,
+          elapsedSec,
+          currentIndex,
+        }),
+      );
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [answers, currentIndex, draftStorageKey, elapsedSec, flagged, submittedPayload]);
+
+  useEffect(() => {
+    if (!confirmSubmitOpen && !confirmExitOpen) return;
     confirmDialogRef.current?.focus();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         playTap();
         setConfirmSubmitOpen(false);
+        setConfirmExitOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [confirmSubmitOpen]);
+  }, [confirmExitOpen, confirmSubmitOpen]);
 
   const submitExam = useCallback(() => {
     if (submittedRef.current) return;
     submittedRef.current = true;
     stopSpeech();
     setConfirmSubmitOpen(false);
+    setConfirmExitOpen(false);
+    clearDraft(draftStorageKey);
 
     const durationSec = Math.max(
       1,
@@ -514,6 +602,22 @@ export function MockExamArena({
 
   return (
     <div className="mx-auto max-w-4xl space-y-4 px-4 py-5">
+      {restoredFromDraft && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-xs font-bold text-sky-800"
+        >
+          <span>已為你恢復上次未完成的模擬考進度！</span>
+          <button
+            type="button"
+            onClick={() => setRestoredFromDraft(false)}
+            className="min-h-[32px] rounded-lg border border-sky-200 bg-white px-2.5 py-1 text-xs font-black text-sky-700 hover:bg-sky-100"
+          >
+            知道了
+          </button>
+        </div>
+      )}
+
       {/* 考場頂部列 */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-indigo-200 bg-white px-4 py-3 shadow-xs">
         <div className="flex items-center gap-2">
@@ -521,10 +625,15 @@ export function MockExamArena({
             type="button"
             onClick={() => {
               playTap();
+              if (answeredCount > 0 && !submittedPayload) {
+                setConfirmExitOpen(true);
+                return;
+              }
               stopSpeech();
+              clearDraft(draftStorageKey);
               onExit();
             }}
-            className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-black text-slate-700 hover:bg-slate-200"
+            className="inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-black text-slate-700 hover:bg-slate-200"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>離開考場</span>
@@ -850,16 +959,66 @@ export function MockExamArena({
               <button
                 type="button"
                 onClick={() => setConfirmSubmitOpen(false)}
-                className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-black text-slate-700 hover:bg-slate-50"
+                className="min-h-[44px] rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-black text-slate-700 hover:bg-slate-50"
               >
                 回去檢查
               </button>
               <button
                 type="button"
                 onClick={submitExam}
-                className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-black text-white hover:bg-indigo-500"
+                className="min-h-[44px] rounded-xl bg-indigo-600 px-4 py-2 text-xs font-black text-white hover:bg-indigo-500"
               >
                 確定交卷
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 離開考場二次確認對話框 */}
+      {confirmExitOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="離開考場確認"
+        >
+          <div
+            ref={confirmDialogRef}
+            tabIndex={-1}
+            className="w-full max-w-md space-y-4 rounded-3xl border-2 border-amber-200 bg-white p-6 shadow-xl focus:outline-none"
+          >
+            <div className="flex items-center gap-2.5 text-amber-800">
+              <AlertCircle className="h-6 w-6 shrink-0 text-amber-500" />
+              <h3 className="text-lg font-black">確定要離開模擬考嗎？</h3>
+            </div>
+            <p className="text-sm font-medium leading-relaxed text-slate-600">
+              你目前已經作答了 <strong className="text-indigo-700">{answeredCount}/{totalCount}</strong> 題。
+              離開考場將會清除本次作答進度，且不會計入成績。
+            </p>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  setConfirmExitOpen(false);
+                }}
+                className="min-h-[44px] rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-black text-slate-700 hover:bg-slate-50"
+              >
+                繼續作答
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  stopSpeech();
+                  clearDraft(draftStorageKey);
+                  setConfirmExitOpen(false);
+                  onExit();
+                }}
+                className="min-h-[44px] rounded-xl bg-rose-600 px-4 py-2 text-xs font-black text-white hover:bg-rose-500"
+              >
+                確定離開
               </button>
             </div>
           </div>
