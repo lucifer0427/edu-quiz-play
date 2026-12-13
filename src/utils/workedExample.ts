@@ -158,7 +158,11 @@ export function buildWorkedExampleFromQuestion(
  */
 export function buildHintLevels(question: Question): [string, string, string] {
   const keyTerms = extractKeyTerms(question.prompt);
-  const specificHint = question.hint?.trim();
+  const correctOption = question.options[question.answerIndex] ?? '';
+  const specificHintRaw = question.hint?.trim();
+  const specificHint = specificHintRaw
+    ? maskAnswerInText(specificHintRaw, correctOption).trim()
+    : '';
   const keyTermHint =
     keyTerms.length > 0
       ? `🔍 關鍵線索：留意題目裡的 ${keyTerms.map((t) => `「${t}」`).join('、')}，確認題目最後要問的目標。`
@@ -176,7 +180,6 @@ export function buildHintLevels(question: Question): [string, string, string] {
       : '💡 思考方向：回想課文或單元重點，先找出題目最核心的人物、現象或概念！';
 
   const clauses = splitExplanationClauses(question.explanation);
-  const correctOption = question.options[question.answerIndex] ?? '';
   const firstStepRaw = clauses[0] ?? question.explanation;
   const maskedFirstStep = maskAnswerInText(firstStepRaw, correctOption).trim();
   const level3 =

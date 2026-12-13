@@ -90,10 +90,51 @@ const OPTION_COLORS = [
 
 function toInitialQueue(questions: Question[]): BattleQueueItem[] {
   return questions.map((question) => ({
-    question,
+    question: shuffleQuestionOptions(question),
     isRetry: false,
     originId: question.id,
   }));
+}
+
+function getPreAnswerSpeech(
+  question: Question,
+  stageSubjectId: Stage['subjectId'],
+): { text: string; lang: string } {
+  const isEnglish =
+    stageSubjectId === 'english' || question.subjectId === 'english';
+  if (question.isListeningQuestion && question.speechText?.trim()) {
+    return {
+      text: question.speechText,
+      lang: question.speechLang || (isEnglish ? 'en-US' : 'zh-TW'),
+    };
+  }
+  const text = question.prompt;
+  const hasCjk = /[\u4e00-\u9fff]/.test(text);
+  return {
+    text,
+    lang: hasCjk ? 'zh-TW' : question.speechLang || (isEnglish ? 'en-US' : 'zh-TW'),
+  };
+}
+
+function getPostAnswerSpeech(
+  question: Question,
+  stageSubjectId: Stage['subjectId'],
+): { text: string; lang: string } | null {
+  const demoText =
+    question.answerSpeechText?.trim() ||
+    (!question.isListeningQuestion &&
+    question.speechText?.trim() &&
+    question.speechText.trim() !== question.prompt.trim()
+      ? question.speechText.trim()
+      : '');
+  if (!demoText) return null;
+  const isEnglish =
+    stageSubjectId === 'english' || question.subjectId === 'english';
+  const hasCjk = /[\u4e00-\u9fff]/.test(demoText);
+  return {
+    text: demoText,
+    lang: hasCjk ? 'zh-TW' : question.speechLang || (isEnglish ? 'en-US' : 'zh-TW'),
+  };
 }
 
 export function BattleArena({
@@ -215,20 +256,13 @@ export function BattleArena({
   const currentQuestion = currentItem?.question;
   const stageGrade = stage.curriculum?.grade;
   const isLowerGrade = stageGrade !== undefined && stageGrade <= 2;
-  const autoLowerEliminated = useMemo(
-    () =>
-      currentQuestion && isLowerGrade
-        ? pickEliminatedOptionIndices(currentQuestion, 1)
-        : [],
-    [currentQuestion, isLowerGrade],
-  );
   const visibleOptionEntries = useMemo(() => {
     if (!currentQuestion) return [];
-    const autoSet = new Set(autoLowerEliminated);
-    return currentQuestion.options
-      .map((option, origIndex) => ({ option, origIndex }))
-      .filter((entry) => !autoSet.has(entry.origIndex));
-  }, [autoLowerEliminated, currentQuestion]);
+    return currentQuestion.options.map((option, origIndex) => ({
+      option,
+      origIndex,
+    }));
+  }, [currentQuestion]);
   const manualEliminatedSet = useMemo(
     () => new Set(manualEliminatedIndices),
     [manualEliminatedIndices],
@@ -291,19 +325,12 @@ export function BattleArena({
     ) {
       return;
     }
-    const fallbackLang =
-      stage.subjectId === 'english' || currentQuestion.subjectId === 'english'
-        ? 'en-US'
-        : 'zh-TW';
-    speakText(
-      currentQuestion.speechText || currentQuestion.prompt,
-      currentQuestion.speechLang || fallbackLang,
-      {
-        grade: stageGrade,
-        slowMode: speechSlowMode,
-        audioUrl: currentQuestion.audioUrl,
-      },
-    );
+    const preSpeech = getPreAnswerSpeech(currentQuestion, stage.subjectId);
+    speakText(preSpeech.text, preSpeech.lang, {
+      grade: stageGrade,
+      slowMode: speechSlowMode,
+      audioUrl: currentQuestion.audioUrl,
+    });
   }, [
     autoReadQuestion,
     canPlayQuestionAudio,
@@ -1194,11 +1221,6 @@ export function BattleArena({
               </div>
             )}
 
-          {isLowerGrade && (
-            <div className="mb-3 inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-black text-amber-800">
-              <span>✨ 低年級 3 選 1 減壓模式</span>
-            </div>
-          )}
         </div>
 
         <div className="flex flex-col gap-3">
@@ -1215,17 +1237,17 @@ export function BattleArena({
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
-                  onClick={() =>
-                    speakText(
-                      currentQuestion.speechText || currentQuestion.prompt,
-                      currentQuestion.speechLang || 'en-US',
-                      {
-                        grade: stageGrade,
-                        slowMode: speechSlowMode,
-                        audioUrl: currentQuestion.audioUrl,
-                      },
-                    )
-                  }
+                  onClick={() => {
+                    const preSpeech = getPreAnswerSpeech(
+                      currentQuestion,
+                      stage.subjectId,
+                    );
+                    speakText(preSpeech.text, preSpeech.lang, {
+                      grade: stageGrade,
+                      slowMode: speechSlowMode,
+                      audioUrl: currentQuestion.audioUrl,
+                    });
+                  }}
                   className="rounded-xl bg-violet-600 px-3.5 py-1.5 text-xs font-black text-white hover:bg-violet-500"
                 >
                   🔊 再聽一次
@@ -1321,21 +1343,17 @@ export function BattleArena({
               <>
                 <button
                   type="button"
-                  onClick={() =>
-                    speakText(
-                      currentQuestion.speechText || currentQuestion.prompt,
-                      currentQuestion.speechLang ||
-                        (stage.subjectId === 'english' ||
-                        currentQuestion.subjectId === 'english'
-                          ? 'en-US'
-                          : 'zh-TW'),
-                      {
-                        grade: stageGrade,
-                        slowMode: speechSlowMode,
-                        audioUrl: currentQuestion.audioUrl,
-                      },
-                    )
-                  }
+                  onClick={() => {
+                    const preSpeech = getPreAnswerSpeech(
+                      currentQuestion,
+                      stage.subjectId,
+                    );
+                    speakText(preSpeech.text, preSpeech.lang, {
+                      grade: stageGrade,
+                      slowMode: speechSlowMode,
+                      audioUrl: currentQuestion.audioUrl,
+                    });
+                  }}
                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-black text-violet-700 hover:bg-violet-100"
                   title={
                     stage.subjectId === 'minnan' ||
@@ -1396,7 +1414,7 @@ export function BattleArena({
               </>
             )}
 
-            {!isAnswered && !isLowerGrade && !isNumericFillActive && (
+            {!isAnswered && !isNumericFillActive && (
               <button
                 type="button"
                 disabled={manualEliminatedIndices.length > 0}
@@ -1404,17 +1422,26 @@ export function BattleArena({
                   playTap();
                   hintUsedRef.current = true;
                   setManualEliminatedIndices(
-                    pickEliminatedOptionIndices(currentQuestion, 2),
+                    pickEliminatedOptionIndices(
+                      currentQuestion,
+                      isLowerGrade ? 1 : 2,
+                    ),
                   );
                 }}
-                className={`rounded-xl border px-2.5 py-2 text-xs font-black transition ${
+                className={`min-h-[40px] rounded-xl border px-2.5 py-2 text-xs font-black transition ${
                   manualEliminatedIndices.length > 0
                     ? 'cursor-default border-slate-200 bg-slate-100 text-slate-400'
                     : 'border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100'
                 }`}
-                title="排除 2 個錯誤選項"
+                title={isLowerGrade ? '排除 1 個錯誤選項' : '排除 2 個錯誤選項'}
               >
-                {manualEliminatedIndices.length > 0 ? '已 50/50' : '50/50 減壓'}
+                {manualEliminatedIndices.length > 0
+                  ? isLowerGrade
+                    ? '已刪去 1 項'
+                    : '已 50/50'
+                  : isLowerGrade
+                    ? '刪去 1 個干擾項'
+                    : '50/50 減壓'}
               </button>
             )}
 
@@ -1614,16 +1641,42 @@ export function BattleArena({
                 <p className="text-sm leading-relaxed font-medium text-slate-700">
                   {currentQuestion.explanation}
                 </p>
-                {!isAnswerCorrect && stage.subjectId !== 'custom' && (
-                  <button
-                    type="button"
-                    onClick={handleOpenConceptDrawer}
-                    className="mt-2 inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-sky-300 bg-white px-3 py-1.5 text-xs font-black text-sky-800 shadow-2xs hover:bg-sky-50"
-                  >
-                    <BookOpen className="h-3.5 w-3.5" />
-                    <span>📖 回看本單元觀念圖解</span>
-                  </button>
-                )}
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  {canPlayQuestionAudio &&
+                    (() => {
+                      const postSpeech = getPostAnswerSpeech(
+                        currentQuestion,
+                        stage.subjectId,
+                      );
+                      if (!postSpeech) return null;
+                      return (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            speakText(postSpeech.text, postSpeech.lang, {
+                              grade: stageGrade,
+                              slowMode: speechSlowMode,
+                              audioUrl: currentQuestion.audioUrl,
+                            })
+                          }
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-violet-300 bg-white px-3 py-1.5 text-xs font-black text-violet-800 shadow-2xs hover:bg-violet-50"
+                        >
+                          <Volume2 className="h-3.5 w-3.5" />
+                          <span>🔊 聽示範發音</span>
+                        </button>
+                      );
+                    })()}
+                  {!isAnswerCorrect && stage.subjectId !== 'custom' && (
+                    <button
+                      type="button"
+                      onClick={handleOpenConceptDrawer}
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-sky-300 bg-white px-3 py-1.5 text-xs font-black text-sky-800 shadow-2xs hover:bg-sky-50"
+                    >
+                      <BookOpen className="h-3.5 w-3.5" />
+                      <span>📖 回看本單元觀念圖解</span>
+                    </button>
+                  )}
+                </div>
               </div>
 
               <button

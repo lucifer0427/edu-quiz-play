@@ -55,12 +55,13 @@
           "answerIndex": 1,
           "explanation": "26 個字母中段順序為「... K, L, M, N, O, P, Q, R ...」，所以緊接在 N 後面的是 O, P, Q。",
           "hint": "在心裡唱一段英語字母歌：A B C D E F G, H I J K L M N ...",
-          "speechText": "L, M, N, O, P, Q",
+          "speechText": "按照 26 個英文字母從 A 到 Z 的排列順序，接在「L, M, N」後面的三個大寫字母依序是哪一組？",
           "speechLang": "en-US",
           "tags": [
             "Get Ready",
             "Alphabet Order"
-          ]
+          ],
+          "answerSpeechText": "L, M, N, O, P, Q"
         },
         {
           "id": "115-s1-g3-english-u0-q3",
@@ -93,12 +94,13 @@
           "answerIndex": 3,
           "explanation": "字母順序是 a, b, c, d, e, f, g, h, i, j ...，只有「d, e, f, g」順序完全連續且正確。",
           "hint": "點喇叭或自己從 a 開始往下唸，檢查哪一組沒有跳號或排反！",
-          "speechText": "d, e, f, g",
+          "speechText": "按照字母順序排列，下面哪一組「小寫字母」的順序完全正確，沒有跳號或顛倒？",
           "speechLang": "en-US",
           "tags": [
             "Get Ready",
             "Lowercase Order"
-          ]
+          ],
+          "answerSpeechText": "d, e, f, g"
         },
         {
           "id": "115-s1-g3-english-u0-q5",
@@ -150,12 +152,13 @@
           "answerIndex": 1,
           "explanation": "26 個英文字母最開頭的五個字母依序是 A, B, C, D, E。",
           "hint": "點喇叭聽聽看字母歌最前面五個字母的順序！",
-          "speechText": "A, B, C, D, E",
+          "speechText": "在「Get Ready」認識 26 個英文字母時，按照 A 到 Z 的順序，排在最開頭的五個大寫字母依序是哪一組？",
           "speechLang": "en-US",
           "tags": [
             "Get Ready",
             "Alphabet Order"
-          ]
+          ],
+          "answerSpeechText": "A, B, C, D, E"
         },
         {
           "id": "115-s1-g3-english-u0-q8",
@@ -167,7 +170,7 @@
             "大寫與小寫形狀相同，只是大小尺寸不同"
           ],
           "answerIndex": 3,
-          "explanation": "「O / o」、「S / s」、「C / c」等字母的大寫與小寫形狀幾乎相同，只是寫在四線三格的大小與位置不同。",
+          "explanation": "「O / o」、「S / s」、「C / c」等字母的大寫與小寫形狀幾乎相同，只是寫在四線三格的大小與位置不同。（完整重點：大寫與小寫形狀相同，只是大小尺寸不同）",
           "hint": "把大寫 O 和小寫 o、大寫 S 和小寫 s 放在一起比比看！",
           "speechText": "O, o, S, s",
           "speechLang": "en-US",
@@ -317,8 +320,8 @@
           "options": [
             "I am nine years old.",
             "I'm fine, thank you.",
-            "It is a blue pen.",
-            "Yes, I can swim."
+            "Good night, everyone.",
+            "Where are you from?"
           ],
           "answerIndex": 1,
           "explanation": "回應 How are you? 最自然的是 I'm fine, thank you. 或 I'm great!。",
@@ -354,20 +357,21 @@
           "id": "115-s1-g3-english-u1-q1",
           "prompt": "單元標題「The Birthday Party」是「生日派對」。參加好朋友的生日派對時，最常用哪一句英文獻上生日祝福？",
           "options": [
-            "Good morning!",
+            "Open your workbook.",
             "Happy birthday!",
             "See you later!",
-            "Excuse me!"
+            "Please sit down now."
           ],
           "answerIndex": 1,
           "explanation": "「Happy birthday!」就是「生日快樂！」的意思，是生日派對上必備的祝福語。",
           "hint": "點喇叭聽聽看，哪一句裡面有單元標題出現的 birthday？",
-          "speechText": "Happy birthday!",
+          "speechText": "單元標題「The Birthday Party」是「生日派對」。參加好朋友的生日派對時，最常用哪一句英文獻上生日祝福？",
           "speechLang": "en-US",
           "tags": [
             "The Birthday Party",
             "Greetings"
-          ]
+          ],
+          "answerSpeechText": "Happy birthday!"
         },
         {
           "id": "115-s1-g3-english-u1-q2",
@@ -381,12 +385,13 @@
           "answerIndex": 3,
           "explanation": "詢問對方幾歲要用「How old are you?」（old 是年齡多大的意思）。",
           "hint": "點喇叭聽聽看問「年齡幾歲」的句子，裡面有 old 這個字喔！",
-          "speechText": "How old are you?",
+          "speechText": "三上學習目標包含詢問與回答「年齡」。在生日派對上認識新朋友時，如果想用英文問他「你幾歲？」，該用哪一句問句？",
           "speechLang": "en-US",
           "tags": [
             "Age",
             "Sentence Pattern"
-          ]
+          ],
+          "answerSpeechText": "How old are you?"
         },
         {
           "id": "115-s1-g3-english-u1-q3",
@@ -394,18 +399,19 @@
           "options": [
             "I am eight years old.",
             "I am fine, thank you.",
-            "My name is Tom.",
+            "Close the front door.",
             "It is a birthday cake."
           ],
           "answerIndex": 0,
           "explanation": "回答年齡的句型是「I am + 數字 + years old.」（或簡答 I'm eight.），8 的英文是 eight。",
           "hint": "找找看哪一句回答裡有「歲（years old）」和數字「8（eight）」！",
-          "speechText": "I am eight years old.",
+          "speechText": "如果朋友用英文問你「How old are you?」，今年滿 8 歲的你應該怎麼回答最適合？",
           "speechLang": "en-US",
           "tags": [
             "Age",
             "Numbers 1-10"
-          ]
+          ],
+          "answerSpeechText": "I am eight years old."
         },
         {
           "id": "115-s1-g3-english-u1-q4",
@@ -419,31 +425,33 @@
           "answerIndex": 2,
           "explanation": "five 是 5、six 是 6、nine 是 9、ten 是 10。",
           "hint": "從 one, two, three 依序往下數，第 9 個英文數字是哪一個呢？",
-          "speechText": "nine",
+          "speechText": "壽星的生日蛋糕上插了「9」根蠟燭，下面哪一個英文單字代表數字「9」？",
           "speechLang": "en-US",
           "tags": [
             "Numbers 1-10",
             "Vocabulary"
-          ]
+          ],
+          "answerSpeechText": "nine"
         },
         {
           "id": "115-s1-g3-english-u1-q5",
           "prompt": "在生日派對上，你把親手做的生日卡片遞給壽星時，想用英文說「這是給你的」，哪一句最適合？",
           "options": [
-            "Wait a minute.",
+            "Let us play outside.",
             "This is for you.",
             "Stand up, please.",
-            "I am hungry."
+            "Come back tomorrow."
           ],
           "answerIndex": 1,
           "explanation": "遞交禮物或物品給別人時，親切的說法是「This is for you.（這是給你的。）」。",
           "hint": "點喇叭聽聽看「給你的（for you）」那一句！",
-          "speechText": "This is for you.",
+          "speechText": "在生日派對上，你把親手做的生日卡片遞給壽星時，想用英文說「這是給你的」，哪一句最適合？",
           "speechLang": "en-US",
           "tags": [
             "The Birthday Party",
             "Daily English"
-          ]
+          ],
+          "answerSpeechText": "This is for you."
         },
         {
           "id": "115-s1-g3-english-u1-q6",
@@ -457,12 +465,13 @@
           "answerIndex": 3,
           "explanation": "收到他人贈禮或祝福時，要微笑說「Thank you!（謝謝你！）」。",
           "hint": "這是最常用來表達「謝謝」的英語禮貌用語喔！",
-          "speechText": "Thank you!",
+          "speechText": "當你收到朋友送來的生日卡片和滿滿祝福時，想要用英文禮貌地道謝，最常用哪一句？",
           "speechLang": "en-US",
           "tags": [
             "Polite Expressions",
             "The Birthday Party"
-          ]
+          ],
+          "answerSpeechText": "Thank you!"
         },
         {
           "id": "115-s1-g3-english-u1-q7",
@@ -476,12 +485,13 @@
           "answerIndex": 0,
           "explanation": "「ten」是 10；two 是 2、six 是 6、seven 是 7。",
           "hint": "從 one, two, three 數到最後，7、8、9 之後的下一個數字是哪個字？",
-          "speechText": "ten",
+          "speechText": "在生日派對上數一數桌上的杯子蛋糕，一共有 10 個！下面哪一個英文單字代表數字「10」？",
           "speechLang": "en-US",
           "tags": [
             "Numbers 1-10",
             "The Birthday Party"
-          ]
+          ],
+          "answerSpeechText": "ten"
         },
         {
           "id": "115-s1-g3-english-u1-q8",
@@ -514,13 +524,14 @@
           "answerIndex": 2,
           "explanation": "six（6）、seven（7）、eight（8）是依照 6、7、8 由小到大的正確數字順序排列。",
           "hint": "用英文從 1 數到 10，哪一組數字是順著數下去的？",
-          "speechText": "six, seven, eight",
+          "speechText": "在「Unit 1 The Birthday Party」練習數字 1 到 10 時，下面哪一組英文數字的順序是「從小到大」依序排列？",
           "speechLang": "en-US",
           "tags": [
             "Unit 1",
             "數字單字",
             "順序排列"
-          ]
+          ],
+          "answerSpeechText": "six, seven, eight"
         },
         {
           "id": "115-s1-g3-english-u1-q10",
@@ -534,13 +545,14 @@
           "answerIndex": 3,
           "explanation": "數字 6 的英文是 six，所以「我六歲」要說 I am six years old.",
           "hint": "先想一想數字 6 的英文單字是哪一個？",
-          "speechText": "I am six years old.",
+          "speechText": "如果在生日派對上想要用英文「許一個願望」或表示自己「6 歲」，下面哪一句話正確表達了「我六歲」？",
           "speechLang": "en-US",
           "tags": [
             "Unit 1",
             "年齡句型",
             "數字表達"
-          ]
+          ],
+          "answerSpeechText": "I am six years old."
         },
         {
           "id": "115-s1-g3-english-u1-q11",
@@ -605,8 +617,8 @@
           "options": [
             "Write all letters in lowercase",
             "Always capitalize the first letter",
-            "Only capitalize Sunday",
-            "Capitalize the last letter"
+            "The bookstore is next to the park.",
+            "There are three apples on the desk."
           ],
           "answerIndex": 1,
           "explanation": "英文星期名稱屬於專有名詞，首字母一定要大寫。",
@@ -686,7 +698,7 @@
             "問他現在手上有幾支鉛筆"
           ],
           "answerIndex": 2,
-          "explanation": "「Poor + 人名」在口語中常表達「真可憐、真替他難過」的同情與關懷，例如看到朋友跌倒或生病時。",
+          "explanation": "「Poor + 人名」在口語中常表達「真可憐、真替他難過」的同情與關懷，例如看到朋友跌倒或生病時。（完整重點：覺得他遇到倒楣或難過的事，對他表達關心與同情）",
           "hint": "想一想這個單元對應的三上主題是「情緒與感覺」以及「品德／家庭教育」喔！",
           "speechText": "Poor Kevin!",
           "speechLang": "en-US",
@@ -708,12 +720,13 @@
           "answerIndex": 0,
           "explanation": "「How are you?」是用來關心對方近況、身體或心情好不好的經典問候句。",
           "hint": "點喇叭仔細聽，問候別人「你好嗎？」最經典的三個字英文問句是哪一句？",
-          "speechText": "How are you?",
+          "speechText": "早上到學校看見同學臉色不太對勁，想用英文親切地關心「你好嗎？／你還好嗎？」，應該用哪一句問候？",
           "speechLang": "en-US",
           "tags": [
             "Feelings",
             "Greetings"
-          ]
+          ],
+          "answerSpeechText": "How are you?"
         },
         {
           "id": "115-s1-g3-english-u2-q3",
@@ -746,12 +759,13 @@
           "answerIndex": 1,
           "explanation": "「sad」是指難過的、傷心的；tall 是高的、red 是紅色的、big 是大的。",
           "hint": "這個單字只有三個字母，跟 happy 的意思剛好相反喔！",
-          "speechText": "I am sad.",
+          "speechText": "如果在單元「情緒與感覺」中，想用英文描述一個人因為弄丟心愛的玩具而覺得「難過、傷心」，應該用哪一個單字？",
           "speechLang": "en-US",
           "tags": [
             "Feelings",
             "Vocabulary"
-          ]
+          ],
+          "answerSpeechText": "I am sad."
         },
         {
           "id": "115-s1-g3-english-u2-q5",
@@ -765,31 +779,33 @@
           "answerIndex": 2,
           "explanation": "「tired」是「疲倦的、累的」，「I am tired.」即「我累了。」；blue 和 yellow 是顏色、seven 是數字 7。",
           "hint": "挑出四個字當中唯一用來形容身體感受的單字！",
-          "speechText": "I am tired.",
+          "speechText": "上完體育課跑了兩圈操場，全身流汗又想休息，想用英文說「我好累喔」，空格裡最適合填入哪一個感覺形容詞：「I am ______ .」？",
           "speechLang": "en-US",
           "tags": [
             "Feelings",
             "Daily English"
-          ]
+          ],
+          "answerSpeechText": "I am tired."
         },
         {
           "id": "115-s1-g3-english-u2-q6",
           "prompt": "快到中午吃飯時間，肚子咕嚕咕嚕叫，下面哪一個形容感覺的英文單字意思是「飢餓的、肚子餓」？",
           "options": [
             "hungry",
-            "cute",
-            "new",
+            "scissors",
+            "envelope",
             "green"
           ],
           "answerIndex": 0,
           "explanation": "「hungry」的意思是飢餓的，「I am hungry.」就是「我肚子餓了。」",
           "hint": "肚子咕嚕咕嚕叫、想吃東西的感覺，點喇叭聽聽看是哪一個單字！",
-          "speechText": "I am hungry.",
+          "speechText": "快到中午吃飯時間，肚子咕嚕咕嚕叫，下面哪一個形容感覺的英文單字意思是「飢餓的、肚子餓」？",
           "speechLang": "en-US",
           "tags": [
             "Feelings",
             "Vocabulary"
-          ]
+          ],
+          "answerSpeechText": "I am hungry."
         },
         {
           "id": "115-s1-g3-english-u2-q7",
@@ -841,13 +857,14 @@
           "answerIndex": 0,
           "explanation": "sick 的中文意思是「生病的」，happy 是開心的，tall 是高的，ten 是數字十。",
           "hint": "同學感冒不舒服時，可以用哪一個形容詞來描述？",
-          "speechText": "sick",
+          "speechText": "在「Unit 2 Poor Kevin」學習情緒與感覺單字時，下面哪一個英文單字的意思是「生病的」？",
           "speechLang": "en-US",
           "tags": [
             "Unit 2",
             "感覺單字",
             "情緒與感覺"
-          ]
+          ],
+          "answerSpeechText": "sick"
         },
         {
           "id": "115-s1-g3-english-u2-q10",
@@ -855,19 +872,20 @@
           "options": [
             "hungry",
             "thirsty",
-            "angry",
-            "happy"
+            "markers",
+            "textbook"
           ],
           "answerIndex": 1,
           "explanation": "thirsty 的意思是「口渴的」，hungry 是肚子餓的，angry 是生氣的，happy 是開心的。",
           "hint": "區分一下「口渴想喝水」和「肚子餓想吃東西」這兩個不同感受的英文形容詞！",
-          "speechText": "I am thirsty.",
+          "speechText": "在太陽底下跑跳流了好多汗，覺得好口渴想喝水，下面哪一個英文單字意思是「口渴的」？",
           "speechLang": "en-US",
           "tags": [
             "Unit 2",
             "感覺單字",
             "生活英語"
-          ]
+          ],
+          "answerSpeechText": "I am thirsty."
         },
         {
           "id": "115-s1-g3-english-u2-q11",
@@ -912,9 +930,9 @@
           "prompt": "配合「Unit 2 Poor Ke」英語練習：How do you ask about the weather today?",
           "options": [
             "What time is the weather?",
-            "Where is the weather?",
+            "I take the MRT to the zoo.",
             "How's the weather today?",
-            "Who is the weather?"
+            "We wear warm coats in winter."
           ],
           "answerIndex": 2,
           "explanation": "詢問天氣用 How's the weather? 或 What's the weather like?。",
@@ -1026,20 +1044,21 @@
           "id": "115-s1-g3-english-u3-q2",
           "prompt": "對話配對複習：當好朋友用英文關心地問你「How are you?」，而你今天精神飽滿、心情很好，哪一個回答最自然？",
           "options": [
-            "I am ten.",
+            "Please sit down now.",
             "Happy birthday!",
             "I am fine, thank you.",
-            "Goodbye!"
+            "Good night, everyone."
           ],
           "answerIndex": 2,
           "explanation": "別人問候「How are you?（你好嗎？）」時，標準又有禮貌的回答是「I am fine, thank you.（我很好，謝謝你。）」",
           "hint": "別人問你「好不好」，記得要先說自己很好，再向對方道謝喔！",
-          "speechText": "I am fine, thank you.",
+          "speechText": "對話配對複習：當好朋友用英文關心地問你「How are you?」，而你今天精神飽滿、心情很好，哪一個回答最自然？",
           "speechLang": "en-US",
           "tags": [
             "Review 1",
             "Dialogue"
-          ]
+          ],
+          "answerSpeechText": "I am fine, thank you."
         },
         {
           "id": "115-s1-g3-english-u3-q3",
@@ -1053,13 +1072,14 @@
           "answerIndex": 1,
           "explanation": "10 - 3 = 7，數字 7 的英文單字是 seven。",
           "hint": "先用減法算出弟弟幾歲，再找出對應的英語數字單字！",
-          "speechText": "seven",
+          "speechText": "數字與年齡跨科複習：小晴今年 10 歲，她的弟弟比她小 3 歲，弟弟今年幾歲？這個年齡的英文單字是哪一個？",
           "speechLang": "en-US",
           "tags": [
             "Review 1",
             "Numbers 1-10",
             "Age"
-          ]
+          ],
+          "answerSpeechText": "seven"
         },
         {
           "id": "115-s1-g3-english-u3-q4",
@@ -1090,7 +1110,7 @@
             "先預測故事主題與角色心情，幫助更容易理解故事內容"
           ],
           "answerIndex": 3,
-          "explanation": "「看圖預測」是重要的英語閱讀策略，能先建立情境背景與人物情緒概念，降低閱讀陌生單字的壓力。",
+          "explanation": "「看圖預測」是重要的英語閱讀策略，能先建立情境背景與人物情緒概念，降低閱讀陌生單字的壓力。（完整重點：先預測故事主題與角色心情，幫助更容易理解故事內容）",
           "hint": "圖片和標題就像電影預告片一樣，能先告訴我們什麼呢？",
           "speechText": "Look at the picture and guess the story.",
           "speechLang": "en-US",
@@ -1149,12 +1169,13 @@
           "answerIndex": 2,
           "explanation": "「How old are you?」是在問年齡（你幾歲？），回答「I am nine.（我九歲。）」最正確。",
           "hint": "問「幾歲」要回答數字喔！",
-          "speechText": "I am nine.",
+          "speechText": "在「Review 1」複習情緒與年齡句型時，如果朋友問你「How old are you?」，下列哪一個回答最適合？",
           "speechLang": "en-US",
           "tags": [
             "Review 1",
             "Age"
-          ]
+          ],
+          "answerSpeechText": "I am nine."
         },
         {
           "id": "115-s1-g3-english-u3-q9",
@@ -1182,19 +1203,20 @@
           "options": [
             "Happy birthday!",
             "How old are you?",
-            "I am sad.",
+            "Open your workbook.",
             "You're welcome!"
           ],
           "answerIndex": 3,
           "explanation": "聽到 Thank you! 時，回答 You're welcome!（不客氣）是最自然有禮貌的英語對話。",
           "hint": "哪一句話的意思是「不客氣」？",
-          "speechText": "You're welcome!",
+          "speechText": "「Review 1」問答配對複習：當別人對你說「Thank you!（謝謝你！）」，用哪一句英文禮貌回應「不客氣」最自然？",
           "speechLang": "en-US",
           "tags": [
             "Review 1",
             "禮貌對話",
             "句型複習"
-          ]
+          ],
+          "answerSpeechText": "You're welcome!"
         },
         {
           "id": "115-s1-g3-english-u3-q11",
@@ -1362,12 +1384,13 @@
           "answerIndex": 2,
           "explanation": "「ball」是球；kite 是風箏、car 是汽車、doll 是洋娃娃。",
           "hint": "點喇叭聽聽看「一顆球」的發音，字首是 b- 的單字是哪一個？",
-          "speechText": "a ball",
+          "speechText": "走進玩具店看到球類區擺著籃球和足球。請問下面哪一個英文單字是指「球」？",
           "speechLang": "en-US",
           "tags": [
             "Toys",
             "Vocabulary"
-          ]
+          ],
+          "answerSpeechText": "a ball"
         },
         {
           "id": "115-s1-g3-english-u4-q3",
@@ -1400,12 +1423,13 @@
           "answerIndex": 3,
           "explanation": "詢問近處不認識的單數物品是什麼，要用「What is this?（這是什麼？）」。",
           "hint": "點喇叭聽聽看問「這是什麼」的英語問句！",
-          "speechText": "What is this?",
+          "speechText": "在玩具店裡指著桌上一件從沒看過的新奇玩具，想用英文問店員「這是什麼？」，最道地的問句是哪一句？",
           "speechLang": "en-US",
           "tags": [
             "Toys",
             "Sentence Pattern"
-          ]
+          ],
+          "answerSpeechText": "What is this?"
         },
         {
           "id": "115-s1-g3-english-u4-q5",
@@ -1436,7 +1460,7 @@
             "擦拭清潔後整理好，送給需要的弟弟妹妹或公益單位分享"
           ],
           "answerIndex": 3,
-          "explanation": "愛物惜物、清潔後捐贈分享玩具，既能減少資源浪費與垃圾，還能讓玩具繼續帶給別人快樂。",
+          "explanation": "愛物惜物、清潔後捐贈分享玩具，既能減少資源浪費與垃圾，還能讓玩具繼續帶給別人快樂。（完整重點：擦拭清潔後整理好，送給需要的弟弟妹妹或公益單位分享）",
           "hint": "配合「環境教育」與「品德教育」，想一想怎樣讓舊玩具發揮第二次價值！",
           "speechText": "Share your toys.",
           "speechLang": "en-US",
@@ -1457,12 +1481,13 @@
           "answerIndex": 1,
           "explanation": "「kite」是風箏；doll 是洋娃娃、ball 是球、robot 是機器人。",
           "hint": "這個字以字母 k 開頭，念起來像「凱特」，是可以在天上飛的玩具喔！",
-          "speechText": "a kite",
+          "speechText": "天氣晴朗微風吹拂時，最適合到公園放風箏！下面哪一個英文單字是指「風箏」？",
           "speechLang": "en-US",
           "tags": [
             "Toys",
             "Vocabulary"
-          ]
+          ],
+          "answerSpeechText": "a kite"
         },
         {
           "id": "115-s1-g3-english-u4-q8",
@@ -1476,12 +1501,13 @@
           "answerIndex": 2,
           "explanation": "對「Is it ...?」的問句做肯定簡答，要用「Yes, it is.（是的，它是。）」",
           "hint": "用「Is it ...?」提問時，肯定回答要先說 Yes，再用相同的主詞和 be 動詞接下去喔！",
-          "speechText": "Yes, it is.",
+          "speechText": "當朋友問你「Is it a ball?（它是一顆球嗎？）」，而盒子裡裝的剛好就是一顆球時，怎麼回答最正確？",
           "speechLang": "en-US",
           "tags": [
             "Toys",
             "Sentence Pattern"
-          ]
+          ],
+          "answerSpeechText": "Yes, it is."
         },
         {
           "id": "115-s1-g3-english-u4-q9",
@@ -1495,21 +1521,22 @@
           "answerIndex": 0,
           "explanation": "doll 是「洋娃娃」，ball 是球，car 是玩具車，kite 是風箏。",
           "hint": "跟 ball（球）只差第一個字母喔！",
-          "speechText": "It is a doll.",
+          "speechText": "在「Unit 3 At B&J’s Toys」認識常見玩具單字時，下面哪一個英文單字代表「洋娃娃」？",
           "speechLang": "en-US",
           "tags": [
             "Unit 3",
             "玩具單字",
             "常見玩具"
-          ]
+          ],
+          "answerSpeechText": "It is a doll."
         },
         {
           "id": "115-s1-g3-english-u4-q10",
           "prompt": "當朋友問你「Is it a kite?（它是一個風箏嗎？）」，但盒子裡其實是一隻玩具機器人（robot），應該怎麼否定回答？",
           "options": [
-            "Yes, it is.",
+            "Yes, I go to school by bus.",
             "No, it isn't. It is a robot.",
-            "Happy birthday!",
+            "No, she does not like milk.",
             "I am nine years old."
           ],
           "answerIndex": 1,
@@ -1623,9 +1650,9 @@
           "prompt": "配合「Unit 3 At B&J’」英語練習：Classroom Check: Your classmate asks \"How are you?\". Which answer sounds the most natural?",
           "options": [
             "I am nine years old.",
-            "It is a blue pen.",
+            "Good night, everyone.",
             "I'm fine, thank you.",
-            "Yes, I can swim."
+            "Where are you from?"
           ],
           "answerIndex": 2,
           "explanation": "回應 How are you? 最自然的是 I'm fine, thank you. 或 I'm great!。",
@@ -1669,12 +1696,13 @@
           "answerIndex": 1,
           "explanation": "「red」是紅色，「green」是綠色；blue 是藍色、yellow 是黃色、black 是黑色、white 是白色。",
           "hint": "紅色的聖誕帽是 red，綠色的聖誕樹是 green！",
-          "speechText": "red and green",
+          "speechText": "三上學習目標包含認識「常見顏色」。在聖誕節布置中常看見經典的「紅色」與「綠色」，這兩種顏色的英文分別是哪一組？",
           "speechLang": "en-US",
           "tags": [
             "Colors",
             "Christmas"
-          ]
+          ],
+          "answerSpeechText": "red and green"
         },
         {
           "id": "115-s1-g3-english-u5-q2",
@@ -1743,7 +1771,7 @@
             "全國小朋友都在端午連假一起去賞月烤肉"
           ],
           "answerIndex": 1,
-          "explanation": "聖誕節（12 月 25 日）的重要傳統包含布置聖誕樹（Christmas tree）、交換禮物、寄送祝福卡片與唱聖誕歌曲。",
+          "explanation": "聖誕節（12 月 25 日）的重要傳統包含布置聖誕樹（Christmas tree）、交換禮物、寄送祝福卡片與唱聖誕歌曲。（完整重點：人們在 12 月常裝飾聖誕樹、唱聖誕歌，並互送卡片或禮物表達祝福）",
           "hint": "挑出專屬於「Christmas」這個冬天節慶的文化習俗！",
           "speechText": "Christmas tree",
           "speechLang": "en-US",
@@ -1783,20 +1811,21 @@
           "answerIndex": 0,
           "explanation": "「What color is it?」問顏色，回答「It is blue.（它是藍色的。）」最正確。",
           "hint": "「藍色」的英文是 blue，用完整的肯定句「It is ...」來回答吧！",
-          "speechText": "It is blue.",
+          "speechText": "指著天上一顆藍色的氣球或玩具問「What color is it?（它是什麼顏色？）」，如果是藍色的，該怎麼回答？",
           "speechLang": "en-US",
           "tags": [
             "Colors",
             "Sentence Pattern"
-          ]
+          ],
+          "answerSpeechText": "It is blue."
         },
         {
           "id": "115-s1-g3-english-u5-q8",
           "prompt": "在聖誕節慶課堂上，小朋友們做完聖誕卡片後，最常用哪一句英文祝福語寫在卡片封面上送給同學？",
           "options": [
             "How old are you?",
-            "I am tired.",
-            "What is this?",
+            "Please sit down now.",
+            "Open your workbook.",
             "Merry Christmas!"
           ],
           "answerIndex": 3,
@@ -1813,21 +1842,22 @@
           "id": "115-s1-g3-english-u5-q9",
           "prompt": "在「Unit 4 Baby Dragon’s Toys」學習顏色與玩具搭配時，如果想表達「一顆黃色的球」，下面哪一句英文最正確？",
           "options": [
-            "a blue kite",
-            "a red car",
+            "He goes to school.",
+            "My name is Kevin.",
             "a yellow ball",
             "a green doll"
           ],
           "answerIndex": 2,
           "explanation": "yellow 是「黃色的」，ball 是「球」，所以「一顆黃色的球」是 a yellow ball。",
           "hint": "先找出「黃色」和「球」的英文單字組合。",
-          "speechText": "a yellow ball",
+          "speechText": "在「Unit 4 Baby Dragon’s Toys」學習顏色與玩具搭配時，如果想表達「一顆黃色的球」，下面哪一句英文最正確？",
           "speechLang": "en-US",
           "tags": [
             "Unit 4",
             "顏色單字",
             "名詞片語"
-          ]
+          ],
+          "answerSpeechText": "a yellow ball"
         },
         {
           "id": "115-s1-g3-english-u5-q10",
@@ -1841,13 +1871,14 @@
           "answerIndex": 3,
           "explanation": "Santa Claus 就是聖誕節傳說中會在平安夜送給小朋友禮物的「聖誕老公公」。",
           "hint": "聖誕節最受小朋友歡迎、穿紅衣服的白鬍子爺爺是誰？",
-          "speechText": "Santa Claus",
+          "speechText": "在「Merry Christmas!」節慶課程中，大家常會看到在屋頂或雪橇上送禮物的「聖誕老公公」，他的英文稱呼是哪一個？",
           "speechLang": "en-US",
           "tags": [
             "Merry Christmas",
             "節慶文化",
             "單字認讀"
-          ]
+          ],
+          "answerSpeechText": "Santa Claus"
         },
         {
           "id": "115-s1-g3-english-u5-q11",
@@ -1911,9 +1942,9 @@
           "prompt": "配合「Unit 4 Baby Dr」英語練習：Classroom Check: What is the capitalization rule for days of the week (Monday, Sunday) in English?",
           "options": [
             "Write all letters in lowercase",
-            "Only capitalize Sunday",
+            "The bookstore is next to the park.",
             "Always capitalize the first letter",
-            "Capitalize the last letter"
+            "There are three apples on the desk."
           ],
           "answerIndex": 2,
           "explanation": "英文星期名稱屬於專有名詞，首字母一定要大寫。",
@@ -1987,21 +2018,22 @@
           "id": "115-s1-g3-english-u6-q1",
           "prompt": "三上單字主題總複習！如果要把單字按照「同一類別」整理進單字本，下面哪一組四個字全部都屬於「常見顏色（Colors）」？",
           "options": [
-            "ball, doll, kite, car",
+            "We wear warm coats in winter.",
             "happy, sad, tired, hungry",
             "red, blue, yellow, green",
-            "one, five, eight, ten"
+            "I take the MRT to the zoo."
           ],
           "answerIndex": 2,
           "explanation": "red（紅）、blue（藍）、yellow（黃）、green（綠）全部都是顏色單字；其餘三組分別是玩具、情緒感覺與數字。",
           "hint": "點喇叭聽聽看四種顏色的念法！",
-          "speechText": "red, blue, yellow, green",
+          "speechText": "三上單字主題總複習！如果要把單字按照「同一類別」整理進單字本，下面哪一組四個字全部都屬於「常見顏色（Colors）」？",
           "speechLang": "en-US",
           "tags": [
             "Review 2",
             "Colors",
             "Word Classification"
-          ]
+          ],
+          "answerSpeechText": "red, blue, yellow, green"
         },
         {
           "id": "115-s1-g3-english-u6-q2",
@@ -2015,24 +2047,25 @@
           "answerIndex": 3,
           "explanation": "問物品「What is that?」時，要用「It is a/an + 物品名稱.」回答，「It is a yo-yo.（它是一個溜溜球。）」最正確。",
           "hint": "問「那是什麼東西」，記得要用「It is ...」開頭回答物品喔！",
-          "speechText": "It is a yo-yo.",
+          "speechText": "問答配對總複習：當同學指著桌上的玩具用英文問你「What is that?（那是什麼？）」時，下面哪一個回答文法與語意最正確？",
           "speechLang": "en-US",
           "tags": [
             "Review 2",
             "Sentence Pattern"
-          ]
+          ],
+          "answerSpeechText": "It is a yo-yo."
         },
         {
           "id": "115-s1-g3-english-u6-q3",
           "prompt": "請檢查下面四組「英文詞彙與中文意思」的配對，哪一組「全部正確」沒有寫反或寫錯？",
           "options": [
-            "happy 開心／sad 難過",
+            "happy 開心",
             "ball 風箏／kite 球",
             "red 藍色／blue 紅色",
             "eight 十／ten 八"
           ],
           "answerIndex": 0,
-          "explanation": "happy 是開心、sad 是難過，完全正確！其他三組都把兩個單字的意思顛倒了。",
+          "explanation": "happy 是開心、sad 是難過，完全正確！其他三組都把兩個單字的意思顛倒了。（完整語意：happy 開心／sad 難過）",
           "hint": "仔細檢查看看其他三組是不是剛好把兩個字的意思對調放反了！",
           "speechText": "happy, sad",
           "speechLang": "en-US",
@@ -2053,12 +2086,13 @@
           "answerIndex": 1,
           "explanation": "英語字母最後六個依序是 U, V, W, X, Y, Z，所以最後四個是 W, X, Y, Z。",
           "hint": "回想字母歌最後一句，最後唱到哪四個字母結束呢？",
-          "speechText": "W, X, Y, Z",
+          "speechText": "26 個英文字母總複習！在英語字母順序的最後面，結尾的四個大寫字母依序是哪一組？",
           "speechLang": "en-US",
           "tags": [
             "Review 2",
             "26 Letters"
-          ]
+          ],
+          "answerSpeechText": "W, X, Y, Z"
         },
         {
           "id": "115-s1-g3-english-u6-q5",
@@ -2084,19 +2118,20 @@
           "prompt": "經過一學期練習「打招呼與介紹年齡」後，如果在校園裡遇到外國新同學，想熱情打招呼並告訴他自己今年 9 歲，下面哪一句最正確？",
           "options": [
             "Hello! I am nine years old.",
-            "Hello! It is a green car.",
+            "They watch cartoons on Saturday.",
             "How are you? I am a doll.",
-            "Thank you! What is this?"
+            "She speaks English very clearly."
           ],
           "answerIndex": 0,
           "explanation": "「Hello! I am nine years old.」清楚地先打招呼「你好！」再說出年齡「我九歲。」（nine = 9）。",
           "hint": "找到有說「Hello!」又有提到年齡數字「9（nine）」的那一句！",
-          "speechText": "Hello! I am nine years old.",
+          "speechText": "經過一學期練習「打招呼與介紹年齡」後，如果在校園裡遇到外國新同學，想熱情打招呼並告訴他自己今年 9 歲，下面哪一句最正確？",
           "speechLang": "en-US",
           "tags": [
             "Review 2",
             "Age & Greetings"
-          ]
+          ],
+          "answerSpeechText": "Hello! I am nine years old."
         },
         {
           "id": "115-s1-g3-english-u6-q7",
@@ -2110,12 +2145,13 @@
           "answerIndex": 1,
           "explanation": "ball（球）、doll（洋娃娃）、kite（風箏）全部都是玩具；其餘三組分別是顏色、情緒與數字。",
           "hint": "點喇叭聽聽看三個玩具單字的發音！",
-          "speechText": "ball, doll, kite",
+          "speechText": "請把「常見玩具（Toys）」單字挑出來！下面哪一組三個英文單字全部都是玩具名稱？",
           "speechLang": "en-US",
           "tags": [
             "Review 2",
             "Toys"
-          ]
+          ],
+          "answerSpeechText": "ball, doll, kite"
         },
         {
           "id": "115-s1-g3-english-u6-q8",
@@ -2141,20 +2177,21 @@
           "prompt": "在「Review 2」總複習數字與顏色時，下面哪一個選項裡「兩個字都是顏色」？",
           "options": [
             "blue, yellow",
-            "seven, kite",
+            "Have a fun day!",
             "robot, happy",
-            "sad, ten"
+            "See you tomorrow."
           ],
           "answerIndex": 0,
           "explanation": "blue（藍色）和 yellow（黃色）都是顏色單字；其他選項混合了數字、玩具或情緒單字。",
           "hint": "找找看哪一組全部都是用來畫畫塗色的詞彙？",
-          "speechText": "blue, yellow",
+          "speechText": "在「Review 2」總複習數字與顏色時，下面哪一個選項裡「兩個字都是顏色」？",
           "speechLang": "en-US",
           "tags": [
             "Review 2",
             "詞彙分類",
             "顏色複習"
-          ]
+          ],
+          "answerSpeechText": "blue, yellow"
         },
         {
           "id": "115-s1-g3-english-u6-q10",
@@ -2219,8 +2256,8 @@
           "prompt": "配合「Review 2」英語練習：Classroom Check: How do you ask about the weather today?",
           "options": [
             "What time is the weather?",
-            "Where is the weather?",
-            "Who is the weather?",
+            "Eat your breakfast now.",
+            "Look at the blackboard.",
             "How's the weather today?"
           ],
           "answerIndex": 3,

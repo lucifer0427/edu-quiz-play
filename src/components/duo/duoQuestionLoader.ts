@@ -1,6 +1,7 @@
 import { getCurriculumCatalog, loadQuizPack } from '../../data/curriculum/loader';
 import type { Grade, Question, Stage, SubjectId } from '../../types/quiz';
 import { resolveStageQuestionsAsync } from '../../utils/generators/registry';
+import { shuffleQuestionOptions } from '../../utils/questionUtils';
 import type { DuoSubject } from './duoTypes';
 
 export function shufflePick<T>(items: T[], count: number): T[] {
@@ -129,12 +130,16 @@ export async function loadQuestionsForGrade(
       pushUnique(batch);
     }
     if (subject !== 'mixed' && collected.length >= 12) {
-      return shufflePick(deduplicateByPrompt(collected), 12);
+      return shufflePick(deduplicateByPrompt(collected), 12).map((q) =>
+        shuffleQuestionOptions(q),
+      );
     }
   }
 
   if (collected.length >= 5) {
-    return shufflePick(deduplicateByPrompt(collected), 12);
+    return shufflePick(deduplicateByPrompt(collected), 12).map((q) =>
+      shuffleQuestionOptions(q),
+    );
   }
   return buildFallbackMathQuestions(grade, 12);
 }

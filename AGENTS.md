@@ -70,3 +70,4 @@
 | **`edu-quiz-review`** | `.agents/skills/edu-quiz-review/SKILL.md` | **審查**：程式碼／PR Review、題庫與微課程品質稽核、跨裝置與學童無障礙檢視（P1／P2／P3 分級） |
 | **`edu-quiz-test`** | `.agents/skills/edu-quiz-test/SKILL.md` | **測試**：完整 `npm run build` 驗證流程、動態數學 100 次壓測、題庫與簡體字稽核、Vitest UI 測試與五視口跨裝置複測 |
 | **`curriculum-content-collector`** | `.agents/skills/curriculum-content-collector/SKILL.md` | **課綱蒐集**：證據優先蒐集並結構化各年級、科目與出版社版本之課綱目次與教材素材 |
+| **`edu-quiz-unguessable`** | `.agents/skills/edu-quiz-unguessable/SKILL.md` | **防猜題重塑**：偵測與重寫可猜破綻（字數／語氣／荒謬干擾項／語音與提示洩題）、執行盲猜基準驗證（全站 ≤28%、單科 ≤30%） |

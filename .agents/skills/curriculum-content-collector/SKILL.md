@@ -90,3 +90,7 @@ description: >-
 - [ ] **雙向可追溯**：`source_ref` 皆能在 `sources[]` 找到對應的具體 `url` 或 `local_file` 與 `retrieved_at`。
 - [ ] **路徑脫敏**：`local_file` 僅為檔名或專案內相對路徑，不含任何作業系統絕對路徑。
 - [ ] **誠實狀態標記**：`status`（`verified` | `partial` | `unverified`）與實際覆蓋率完全相符，不在回覆中誇大已驗證範圍。
+
+### 銜接命題與防猜題規範
+- 當本 skill 產出的課程素材進入題庫命題或改寫階段時，**必須同步載入並遵循 [`edu-quiz-unguessable`](../edu-quiz-unguessable/SKILL.md)** 之「防猜題 10 大鐵律」（干擾項須來自真實學生迷思、嚴禁反派／荒謬選項、詳解與選項分離、四選項字數差 ±30% 內、非聽力題示範發音改放 `answerSpeechText`）。
+

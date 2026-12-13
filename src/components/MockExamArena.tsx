@@ -21,6 +21,7 @@ import type {
   Semester,
   Stage,
 } from '../types/quiz';
+import { shuffleQuestionOptions } from '../utils/questionUtils';
 import { playCorrect, playTap, playVictory } from '../utils/sound';
 import { isSpeechSupported, speakText, stopSpeech } from '../utils/speech';
 import { MathScratchpad } from './MathScratchpad';
@@ -56,6 +57,55 @@ function formatDuration(seconds: number): string {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
+function isValidOptionOrder(order: unknown): order is [number, number, number, number] {
+  if (!Array.isArray(order) || order.length !== 4) return false;
+  const sorted = [...order].sort((a, b) => a - b);
+  return sorted[0] === 0 && sorted[1] === 1 && sorted[2] === 2 && sorted[3] === 3;
+}
+
+function buildExamQuestions(
+  rawQuestions: Question[],
+  savedOrders?: unknown,
+): { questions: Question[]; optionOrders: number[][] } {
+  const canUseSaved =
+    Array.isArray(savedOrders) &&
+    savedOrders.length === rawQuestions.length &&
+    savedOrders.every(isValidOptionOrder);
+
+  const questions: Question[] = [];
+  const optionOrders: number[][] = [];
+
+  rawQuestions.forEach((q, idx) => {
+    if (canUseSaved) {
+      const order = savedOrders[idx] as [number, number, number, number];
+      questions.push({
+        ...q,
+        options: [
+          q.options[order[0]],
+          q.options[order[1]],
+          q.options[order[2]],
+          q.options[order[3]],
+        ],
+        answerIndex: order.indexOf(q.answerIndex),
+      });
+      optionOrders.push(order);
+    } else {
+      const shuffled = shuffleQuestionOptions(q);
+      const used = new Set<number>();
+      const order = shuffled.options.map((opt) => {
+        const found = q.options.findIndex((o, i) => o === opt && !used.has(i));
+        const safeIdx = found >= 0 ? found : 0;
+        used.add(safeIdx);
+        return safeIdx;
+      });
+      questions.push(shuffled);
+      optionOrders.push(order);
+    }
+  });
+
+  return { questions, optionOrders };
+}
+
 export function MockExamArena({
   stage,
   grade,
@@ -68,8 +118,6 @@ export function MockExamArena({
   onOpenUnitLesson,
   onExit,
 }: MockExamArenaProps) {
-  const questions = stage.questions;
-  const totalCount = questions.length;
   const speechAvailable = isSpeechSupported();
 
   const draftStorageKey = `edu-quiz-mock-draft-${stage.id}`;
@@ -80,6 +128,13 @@ export function MockExamArena({
       // ignore storage errors in restricted environments
     }
   }, []);
+
+  const [examState, setExamState] = useState<{
+    questions: Question[];
+    optionOrders: number[][];
+  }>(() => buildExamQuestions(stage.questions));
+  const questions = examState.questions;
+  const totalCount = questions.length;
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -122,6 +177,7 @@ export function MockExamArena({
           flagged?: Record<number, boolean>;
           elapsedSec?: number;
           currentIndex?: number;
+          optionOrders?: number[][];
         };
         const restoredAnswers =
           parsed && typeof parsed.answers === 'object' && parsed.answers
@@ -144,8 +200,9 @@ export function MockExamArena({
           const safeIdx =
             typeof parsed.currentIndex === 'number' &&
             Number.isInteger(parsed.currentIndex)
-              ? Math.max(0, Math.min(totalCount - 1, parsed.currentIndex))
+              ? Math.max(0, Math.min(stage.questions.length - 1, parsed.currentIndex))
               : 0;
+          setExamState(buildExamQuestions(stage.questions, parsed.optionOrders));
           setAnswers(restoredAnswers);
           setFlagged(restoredFlagged);
           setElapsedSec(safeElapsed);
@@ -159,6 +216,7 @@ export function MockExamArena({
     }
 
     if (!restored) {
+      setExamState(buildExamQuestions(stage.questions));
       setCurrentIndex(0);
       setAnswers({});
       setFlagged({});
@@ -171,7 +229,7 @@ export function MockExamArena({
     return () => {
       stopSpeech();
     };
-  }, [draftStorageKey, stage.id, totalCount]);
+  }, [draftStorageKey, stage.id, stage.questions]);
 
   useEffect(() => {
     if (!draftHydratedRef.current || submittedPayload) return;
@@ -186,12 +244,21 @@ export function MockExamArena({
           flagged,
           elapsedSec,
           currentIndex,
+          optionOrders: examState.optionOrders,
         }),
       );
     } catch {
       // ignore storage quota errors
     }
-  }, [answers, currentIndex, draftStorageKey, elapsedSec, flagged, submittedPayload]);
+  }, [
+    answers,
+    currentIndex,
+    draftStorageKey,
+    elapsedSec,
+    examState.optionOrders,
+    flagged,
+    submittedPayload,
+  ]);
 
   useEffect(() => {
     if (!confirmSubmitOpen && !confirmExitOpen) return;
@@ -768,18 +835,27 @@ export function MockExamArena({
             {speechAvailable && (
               <button
                 type="button"
-                onClick={() =>
-                  speakText(
-                    currentQuestion.speechText || currentQuestion.prompt,
-                    currentQuestion.speechLang || 'zh-TW',
-                    {
-                      grade,
-                      slowMode: speechSlowMode,
-                      audioUrl: currentQuestion.audioUrl,
-                    },
-                  )
-                }
-                className="inline-flex items-center gap-1 rounded-xl bg-violet-50 px-3 py-1.5 text-xs font-black text-violet-700 hover:bg-violet-100"
+                onClick={() => {
+                  const text =
+                    currentQuestion.isListeningQuestion &&
+                    currentQuestion.speechText?.trim()
+                      ? currentQuestion.speechText
+                      : currentQuestion.prompt;
+                  const hasCjk = /[\u4e00-\u9fff]/.test(text);
+                  const lang = hasCjk
+                    ? 'zh-TW'
+                    : currentQuestion.speechLang ||
+                      (stage.subjectId === 'english' ||
+                      currentQuestion.subjectId === 'english'
+                        ? 'en-US'
+                        : 'zh-TW');
+                  speakText(text, lang, {
+                    grade,
+                    slowMode: speechSlowMode,
+                    audioUrl: currentQuestion.audioUrl,
+                  });
+                }}
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-violet-50 px-3 py-1.5 text-xs font-black text-violet-700 hover:bg-violet-100"
               >
                 <Volume2 className="h-3.5 w-3.5" />
                 <span>朗讀題目</span>

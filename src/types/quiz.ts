@@ -101,6 +101,10 @@ export interface Question {
   explanation: string;
   hint?: string;
   speechText?: string;
+  /** 作答完成後於解析區播放的示範發音（避免作答前朗讀直接洩漏正解） */
+  answerSpeechText?: string;
+  /** 明確標記為聽力題時，作答前才允許朗讀 speechText */
+  isListeningQuestion?: boolean;
   speechLang?: string;
   imageUrl?: string;
   audioUrl?: string;

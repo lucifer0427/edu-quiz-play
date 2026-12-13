@@ -81,10 +81,16 @@ describe('Audit V3 Fixes', () => {
     // Answer Q1
     fireEvent.click(screen.getByRole('button', { name: /吸收水分與養分/ }));
 
-    // Draft should be saved in sessionStorage
+    // Draft should be saved in sessionStorage with shuffled optionOrders mapping back to original index 0
     const savedRaw = window.sessionStorage.getItem('edu-quiz-mock-draft-mock-v3-draft-stage');
     expect(savedRaw).not.toBeNull();
-    expect(JSON.parse(savedRaw as string).answers).toEqual({ 0: 0 });
+    const savedDraft = JSON.parse(savedRaw as string) as {
+      answers: Record<number, number>;
+      optionOrders: number[][];
+    };
+    const chosenShuffledIdx = savedDraft.answers[0];
+    expect(typeof chosenShuffledIdx).toBe('number');
+    expect(savedDraft.optionOrders[0][chosenShuffledIdx]).toBe(0);
 
     // Clicking 離開考場 should open confirmation dialog instead of exiting immediately
     fireEvent.click(screen.getByRole('button', { name: /離開考場/ }));
