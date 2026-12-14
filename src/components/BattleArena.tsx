@@ -37,7 +37,10 @@ import {
   playWrong,
 } from '../utils/sound';
 import { isSpeechSupported, speakText, stopSpeech } from '../utils/speech';
-import { shuffleQuestionOptions } from '../utils/questionUtils';
+import {
+  resolvePreAnswerSpeech,
+  shuffleQuestionOptions,
+} from '../utils/questionUtils';
 import {
   buildHintLevels,
   buildWorkedExampleFromQuestion,
@@ -100,20 +103,7 @@ function getPreAnswerSpeech(
   question: Question,
   stageSubjectId: Stage['subjectId'],
 ): { text: string; lang: string } {
-  const isEnglish =
-    stageSubjectId === 'english' || question.subjectId === 'english';
-  if (question.isListeningQuestion && question.speechText?.trim()) {
-    return {
-      text: question.speechText,
-      lang: question.speechLang || (isEnglish ? 'en-US' : 'zh-TW'),
-    };
-  }
-  const text = question.prompt;
-  const hasCjk = /[\u4e00-\u9fff]/.test(text);
-  return {
-    text,
-    lang: hasCjk ? 'zh-TW' : question.speechLang || (isEnglish ? 'en-US' : 'zh-TW'),
-  };
+  return resolvePreAnswerSpeech(question, stageSubjectId);
 }
 
 function getPostAnswerSpeech(
@@ -1057,7 +1047,7 @@ export function BattleArena({
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-5 px-4 py-5">
+    <div className="mx-auto max-w-4xl space-y-5 px-4 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-white px-4 py-3 shadow-xs">
         <button
           type="button"

@@ -29,7 +29,10 @@ import {
   isCardMastered,
   type MasteryStageInfo,
 } from '../utils/fsrs';
-import { shuffleQuestionOptions } from '../utils/questionUtils';
+import {
+  resolvePreAnswerSpeech,
+  shuffleQuestionOptions,
+} from '../utils/questionUtils';
 import { playTap } from '../utils/sound';
 import { isSpeechSupported, speakText, stopSpeech } from '../utils/speech';
 import { QuestionVisual } from './QuestionVisual';
@@ -650,15 +653,21 @@ export function WrongBook({
                     {speechAvailable && (
                       <button
                         type="button"
-                        onClick={() =>
-                          speakText(
-                            q.speechText || q.prompt,
-                            q.speechLang || 'zh-TW',
-                            { audioUrl: q.audioUrl },
-                          )
-                        }
-                        className="rounded-xl bg-violet-50 p-2 text-violet-600 hover:bg-violet-100"
+                        onClick={() => {
+                          const preSpeech = resolvePreAnswerSpeech(q, subjectId);
+                          const itemGrade =
+                            item.sourceGrade ?? progress.selectedGrade ?? 5;
+                          const slowMode =
+                            progress.speechRateMode === 'slow' || itemGrade <= 2;
+                          speakText(preSpeech.text, preSpeech.lang, {
+                            grade: itemGrade,
+                            slowMode,
+                            audioUrl: q.audioUrl,
+                          });
+                        }}
+                        className="min-h-[40px] min-w-[40px] rounded-xl bg-violet-50 p-2 text-violet-600 hover:bg-violet-100"
                         title="朗讀題目"
+                        aria-label="朗讀題目"
                       >
                         <Volume2 className="h-4 w-4" />
                       </button>

@@ -253,4 +253,76 @@ describe('V7 Quality & Trustworthiness Fixes', () => {
     expect(screen.queryByRole('button', { name: '老師出題' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '對戰模式' })).not.toBeInTheDocument();
   });
+
+  it('WrongBook pre-answer TTS reads prompt without leaking speechText answer and honors grade/slowMode', async () => {
+    const { WrongBook } = await import('../WrongBook');
+    const { DEFAULT_PROGRESS } = await import('../../utils/storage');
+    const isSupportedSpy = vi.spyOn(speechModule, 'isSpeechSupported').mockReturnValue(true);
+    const speakSpy = vi.spyOn(speechModule, 'speakText').mockImplementation(() => {});
+
+    try {
+      const qId = '115-s2-g1-english-u5-q1';
+      render(
+        <WrongBook
+          progress={{
+            ...DEFAULT_PROGRESS,
+            selectedGrade: 1,
+            speechRateMode: 'normal',
+            wrongQuestionIds: [qId],
+            wrongQuestionSnapshots: {
+              [qId]: {
+                id: qId,
+                subjectId: 'english',
+                sourceGrade: 1,
+                prompt: '選出小寫 t 對應的大寫字母？',
+                options: ['T', 'F', 'L', 'I'],
+                answerIndex: 0,
+                explanation: 't 的大寫是 T。',
+                speechText: 'T',
+                speechLang: 'en-US',
+              },
+            },
+          }}
+          onRemoveWrongId={vi.fn()}
+          onStartWrongReview={vi.fn()}
+        />,
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: '朗讀題目' }));
+      expect(speakSpy).toHaveBeenCalledWith(
+        '選出小寫 t 對應的大寫字母？',
+        'zh-TW',
+        expect.objectContaining({ grade: 1, slowMode: true }),
+      );
+      expect(speakSpy).not.toHaveBeenCalledWith('T', expect.any(String), expect.any(Object));
+    } finally {
+      isSupportedSpy.mockRestore();
+      speakSpy.mockRestore();
+    }
+  });
+
+  it('shuffleOptionsWithIndex handles non-4 options and protects extended order-sensitive keywords', async () => {
+    const { shuffleOptionsWithIndex, resolvePreAnswerSpeech } = await import('../../utils/questionUtils');
+
+    const threeOpts = shuffleOptionsWithIndex(['甲', '乙', '丙'], 1, () => 0.1);
+    expect(threeOpts.options).toHaveLength(3);
+    expect(threeOpts.options[threeOpts.answerIndex]).toBe('乙');
+
+    const fiveOpts = shuffleOptionsWithIndex(['A', 'B', 'C', 'D', 'E'], 4, () => 0.2);
+    expect(fiveOpts.options).toHaveLength(5);
+    expect(fiveOpts.options[fiveOpts.answerIndex]).toBe('E');
+
+    const guarded = shuffleOptionsWithIndex(['甲', '乙', '（A）與（B）'], 2, () => 0.1);
+    expect(guarded.options).toEqual(['甲', '乙', '（A）與（B）']);
+    expect(guarded.answerIndex).toBe(2);
+
+    const listening = resolvePreAnswerSpeech({
+      prompt: '請聽英文句子',
+      speechText: 'Good morning!',
+      speechLang: 'en-US',
+      isListeningQuestion: true,
+      subjectId: 'english',
+    });
+    expect(listening).toEqual({ text: 'Good morning!', lang: 'en-US' });
+  });
 });

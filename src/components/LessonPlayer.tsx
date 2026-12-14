@@ -14,6 +14,7 @@ import type { LessonScene, LessonScript } from '../types/lesson';
 import type { Stage } from '../types/quiz';
 import { playCorrect, playTap, playWrong } from '../utils/sound';
 import { isSpeechSupported, speakText, stopSpeech } from '../utils/speech';
+import { shuffleOptionsWithIndex } from '../utils/questionUtils';
 import { LessonDiagram } from './lesson-diagrams/LessonDiagram';
 import { WorkedExampleSplit } from './WorkedExampleSplit';
 
@@ -42,32 +43,6 @@ function getSceneStepLabel(scene: LessonScene, idx: number): string {
   if (scene.componentType === 'TOPIC_SIGNAL_BOX') return '延伸補充';
   if (scene.componentType === 'SPATIAL_3D_SCENE') return '立體觀察';
   return idx === 0 ? '看懂原理' : '重點整理';
-}
-
-function shuffleWarmupDeterministically(
-  seedKey: string,
-  options: string[],
-  answerIndex: number,
-): { options: string[]; answerIndex: number } {
-  if (options.length <= 1) return { options, answerIndex };
-  let hash = 2166136261;
-  for (let i = 0; i < seedKey.length; i += 1) {
-    hash ^= seedKey.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  const indices = options.map((_, i) => i);
-  let state = hash >>> 0;
-  for (let i = indices.length - 1; i > 0; i -= 1) {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-    const j = state % (i + 1);
-    const tmp = indices[i];
-    indices[i] = indices[j];
-    indices[j] = tmp;
-  }
-  return {
-    options: indices.map((origIdx) => options[origIdx]),
-    answerIndex: indices.indexOf(answerIndex),
-  };
 }
 
 export function LessonPlayer({
@@ -104,11 +79,7 @@ export function LessonPlayer({
   const activeWarmup = useMemo(() => {
     const wc = currentScene?.warmupCheck;
     if (!wc) return null;
-    const shuffled = shuffleWarmupDeterministically(
-      `${lesson.lessonId}:${currentScene.sceneId}`,
-      wc.options,
-      wc.answerIndex,
-    );
+    const shuffled = shuffleOptionsWithIndex(wc.options, wc.answerIndex);
     return {
       ...wc,
       options: shuffled.options,

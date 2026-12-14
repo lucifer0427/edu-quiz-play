@@ -21,7 +21,10 @@ import type {
   Semester,
   Stage,
 } from '../types/quiz';
-import { shuffleQuestionOptions } from '../utils/questionUtils';
+import {
+  resolvePreAnswerSpeech,
+  shuffleQuestionOptions,
+} from '../utils/questionUtils';
 import { playCorrect, playTap, playVictory } from '../utils/sound';
 import { isSpeechSupported, speakText, stopSpeech } from '../utils/speech';
 import { MathScratchpad } from './MathScratchpad';
@@ -676,7 +679,7 @@ export function MockExamArena({
   const answeredCount = Object.keys(answers).length;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-4 px-4 py-5">
+    <div className="mx-auto max-w-4xl space-y-4 px-4 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
       {restoredFromDraft && (
         <div
           role="status"
@@ -844,20 +847,11 @@ export function MockExamArena({
               <button
                 type="button"
                 onClick={() => {
-                  const text =
-                    currentQuestion.isListeningQuestion &&
-                    currentQuestion.speechText?.trim()
-                      ? currentQuestion.speechText
-                      : currentQuestion.prompt;
-                  const hasCjk = /[\u4e00-\u9fff]/.test(text);
-                  const lang = hasCjk
-                    ? 'zh-TW'
-                    : currentQuestion.speechLang ||
-                      (stage.subjectId === 'english' ||
-                      currentQuestion.subjectId === 'english'
-                        ? 'en-US'
-                        : 'zh-TW');
-                  speakText(text, lang, {
+                  const preSpeech = resolvePreAnswerSpeech(
+                    currentQuestion,
+                    stage.subjectId,
+                  );
+                  speakText(preSpeech.text, preSpeech.lang, {
                     grade,
                     slowMode: speechSlowMode,
                     audioUrl: currentQuestion.audioUrl,

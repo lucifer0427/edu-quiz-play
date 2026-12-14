@@ -243,7 +243,7 @@ export function DuoSetupPanel({
           ))}
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-bold text-slate-600">
+        <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-xs font-bold text-slate-600">
           <input
             type="checkbox"
             checked={flipTop}
@@ -252,6 +252,9 @@ export function DuoSetupPanel({
           />
           平板放桌面面對面玩（旋轉上方畫面）
         </label>
+        <p className="hidden rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-slate-600 md:block">
+          💻 桌面雙人鍵盤快捷鍵：玩家 A 按 <kbd className="rounded bg-white px-1.5 py-0.5 text-slate-800 shadow-xs">1–4</kbd>，玩家 B 按 <kbd className="rounded bg-white px-1.5 py-0.5 text-slate-800 shadow-xs">7–0</kbd>
+        </p>
       </div>
 
       <button

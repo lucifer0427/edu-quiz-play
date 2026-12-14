@@ -205,8 +205,12 @@ export function HanziPractice({
         onLoadCharDataError: () => {
           if (cancelled) return;
           setFallbackCanvas(true);
+          const isOffline =
+            typeof navigator !== 'undefined' && navigator.onLine === false;
           setStatusMessage(
-            '✍️ 已切換為自由描紅田字格（支援 Apple Pencil 與手指書寫）',
+            isOffline
+              ? '📶 目前為離線狀態且此字筆順尚未快取，已切換為自由描紅田字格（支援 Apple Pencil 與手指書寫）'
+              : '✍️ 已切換為自由描紅田字格（支援 Apple Pencil 與手指書寫）',
           );
         },
       });

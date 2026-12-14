@@ -30,7 +30,13 @@ const ABSURD_RE =
 
 // 反機械替換語病黑名單（用於 F10 守門）
 const BROKEN_GRAMMAR_RE =
-  /(?:不必能|不必可|不必會|暫不考慮|根本較少|且較少認識|從此以後暫時不能|較少可能|較少一樣|較少能|較少會|較少需要|暫時不能|暫時不會)/;
+  /(?:不必能|不必可|不必會|暫不考慮|根本較少|且較少認識|從此以後暫時不能|較少可能|較少一樣|較少能|較少會|較少需要|暫時不能|暫時不會|較少(?:必|用|管|要|可|洗|吸|吃|看|理|出|發|聽|喝|把|讓|給|拿|帶|做|寫|讀|問|說|想|查|開|關|玩|去|來|丟|倒|穿|戴|碰|不)|^較少(?:攪|該|觀|配|標|放|需|移|檢|須|抬|安|怕|核|告|受|演|照|測|使|與|改|先))/;
+
+// P0 阻斷新規則正則：注音題幹洩題、解析硬編碼選項位置、臺灣在地化用詞黑名單
+const ZHUYIN_ONLY_RE = /^[\u3105-\u3129ˊˇˋ˙]+$/;
+const HARDCODED_POSITION_RE = /(選項\s*[A-D1-4]|第\s*[1-4一二三四]\s*個選項)/;
+const TAIWAN_LOCALIZATION_RE =
+  /(平版電腦|抛|却|冰激凌|酸奶|軟件|視頻|(?<!影)音頻(?!道))/;
 
 function hasBrokenGrammar(opt) {
   const s = String(opt ?? '').trim();
@@ -122,14 +128,15 @@ function auditQuestion(q, subjectId) {
     flags.push('F5_FORMAT_MISMATCH');
   }
 
-  // F6: 非聽力題之 speechText 獨佔包含正解原字且不等於 prompt
+  // F6: 非聽力題之 speechText 等於正解，或獨佔包含正解原字且不等於 prompt
   const sp = String(q.speechText ?? '').trim();
   if (
     !q.isListeningQuestion &&
     sp &&
-    norm(sp) !== norm(q.prompt) &&
-    containsWholeToken(sp, ans) &&
-    !others.some((o) => containsWholeToken(sp, o))
+    (norm(sp) === norm(ans) ||
+      (norm(sp) !== norm(q.prompt) &&
+        containsWholeToken(sp, ans) &&
+        !others.some((o) => containsWholeToken(sp, o))))
   ) {
     flags.push('F6_SPEECH_LEAK');
   }
@@ -166,6 +173,23 @@ function auditQuestion(q, subjectId) {
   // F10: 機械替換語病或異常中文空白
   if (options.some((o) => hasBrokenGrammar(o))) {
     flags.push('F10_BROKEN_GRAMMAR');
+  }
+
+  // F11: 注音題幹洩題（正解為純注音且出現在題幹中）
+  if (ZHUYIN_ONLY_RE.test(ans) && prompt.includes(ans)) {
+    flags.push('F11_ZHUYIN_STEM_LEAK');
+  }
+
+  // F12: 解析硬編碼選項順序
+  const explanation = String(q.explanation ?? '');
+  if (HARDCODED_POSITION_RE.test(explanation)) {
+    flags.push('F12_HARDCODED_POSITION');
+  }
+
+  // F13: 錯別字／大陸用語黑名單
+  const fullText = [prompt, ...options, explanation, hint, sp].join(' ');
+  if (TAIWAN_LOCALIZATION_RE.test(fullText)) {
+    flags.push('F13_TAIWAN_LOCALIZATION');
   }
 
   return flags;
@@ -298,6 +322,9 @@ for (const file of files) {
         flags.includes('F8_PROMPT_LEAK') ||
         flags.includes('F9_TRUNCATED_TITLE') ||
         flags.includes('F10_BROKEN_GRAMMAR') ||
+        flags.includes('F11_ZHUYIN_STEM_LEAK') ||
+        flags.includes('F12_HARDCODED_POSITION') ||
+        flags.includes('F13_TAIWAN_LOCALIZATION') ||
         flags.length >= 2;
 
       if (flags.length > 0) {
@@ -331,7 +358,10 @@ const p0SystemCount =
   (ruleCounts.F7_HINT_LEAK || 0) +
   (ruleCounts.F8_PROMPT_LEAK || 0) +
   (ruleCounts.F9_TRUNCATED_TITLE || 0) +
-  (ruleCounts.F10_BROKEN_GRAMMAR || 0);
+  (ruleCounts.F10_BROKEN_GRAMMAR || 0) +
+  (ruleCounts.F11_ZHUYIN_STEM_LEAK || 0) +
+  (ruleCounts.F12_HARDCODED_POSITION || 0) +
+  (ruleCounts.F13_TAIWAN_LOCALIZATION || 0);
 
 const LENGTH_ASYMMETRY_LIMIT = 35.0;
 
@@ -347,6 +377,9 @@ if (FLAG_REPORT || FLAG_BLIND) {
     'F8_PROMPT_LEAK',
     'F9_TRUNCATED_TITLE',
     'F10_BROKEN_GRAMMAR',
+    'F11_ZHUYIN_STEM_LEAK',
+    'F12_HARDCODED_POSITION',
+    'F13_TAIWAN_LOCALIZATION',
     'F1_LENGTH_RATIO',
     'F2_TONE_ASYMMETRY',
     'F3_STRUCTURAL_UNIQUE',

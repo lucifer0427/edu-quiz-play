@@ -499,7 +499,7 @@ describe('LessonPlayer & WrongBook', () => {
     expect(screen.getByText('可先排除')).toBeInTheDocument();
 
     // Wrong answer keeps completion locked and shows retry message
-    fireEvent.click(screen.getByRole('button', { name: /1\. 7/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^\d+\s*\.\s*7(?:\s|可先排除|$)/ }));
     expect(screen.getByText(/小智老師陪你再想想/)).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: /請先答對上方暖身小試/ }),
@@ -513,7 +513,7 @@ describe('LessonPlayer & WrongBook', () => {
     expect(onCompleteAndStartQuiz).not.toHaveBeenCalled();
 
     // Selecting the right answer unlocks +10 XP completion
-    fireEvent.click(screen.getByRole('button', { name: /2\. 8/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^\d+\s*\.\s*8(?:\s|可先排除|$)/ }));
     expect(screen.getByText(/答對了！3 \+ 5 = 8/)).toBeInTheDocument();
     fireEvent.click(
       screen.getByRole('button', { name: /完成學習，進入實戰驗證/ }),

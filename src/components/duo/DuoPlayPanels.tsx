@@ -84,7 +84,7 @@ export function DuoSplitPanel({
                   type="button"
                   disabled={state.feedback !== null}
                   onClick={() => onAnswer(who, idx)}
-                  className={`rounded-2xl border-2 px-3 py-3 text-left text-sm font-extrabold transition active:scale-[0.98] sm:text-base ${btnCls}`}
+                  className={`min-h-[44px] touch-manipulation rounded-2xl border-2 px-3 py-3 text-left text-sm font-extrabold transition active:scale-[0.98] sm:text-base ${btnCls}`}
                 >
                   <span className="mr-1.5 inline-block font-black text-slate-400">
                     {['A', 'B', 'C', 'D'][idx]}.
@@ -188,7 +188,7 @@ export function DuoSpeedBuzzPanel({
                   type="button"
                   disabled={isLocked || isRoundDone}
                   onClick={() => onBuzzAnswer(who, idx)}
-                  className={`rounded-2xl border-2 px-3 py-2.5 text-left text-sm font-extrabold transition active:scale-[0.97] ${btnCls}`}
+                  className={`min-h-[44px] touch-manipulation rounded-2xl border-2 px-3 py-2.5 text-left text-sm font-extrabold transition active:scale-[0.97] ${btnCls}`}
                 >
                   <span className="mr-1.5 inline-flex items-center gap-1 font-black text-slate-400">
                     {['A', 'B', 'C', 'D'][idx]}.

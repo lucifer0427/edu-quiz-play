@@ -659,7 +659,7 @@ export function HeroShop({
                               progress.defaultGrade === g ? undefined : g,
                             );
                           }}
-                          className={`h-7 w-7 rounded-lg font-black ${
+                          className={`min-h-[40px] min-w-[40px] rounded-lg px-2 font-black ${
                             progress.defaultGrade === g
                               ? 'bg-sky-600 text-white'
                               : 'bg-white text-slate-600 hover:bg-slate-200'

@@ -915,7 +915,7 @@ export function App() {
   return (
     <div
       data-fsrs-tick={fsrsClockTick}
-      className={`min-h-screen bg-amber-50 pb-12 ${
+      className={`min-h-[100dvh] bg-amber-50 pb-12 ${
         (progress.selectedGrade ?? 5) <= 2 ? 'text-[17px]' : ''
       }`}
     >

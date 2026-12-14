@@ -461,7 +461,7 @@ export function SiblingDuoArena({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-slate-900/75 p-3 backdrop-blur-sm sm:p-5"
+      className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-slate-900/75 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-sm sm:p-5 sm:pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
       role="dialog"
       aria-modal="true"
       aria-label="雙人同機對戰大廳"
