@@ -315,11 +315,20 @@ export function BattleArena({
     ) {
       return;
     }
+    const isLocalLang =
+      stage.subjectId === 'minnan' ||
+      stage.subjectId === 'hakka' ||
+      currentQuestion.subjectId === 'minnan' ||
+      currentQuestion.subjectId === 'hakka';
+    if (isLocalLang && !currentQuestion.audioUrl) {
+      return;
+    }
     const preSpeech = getPreAnswerSpeech(currentQuestion, stage.subjectId);
     speakText(preSpeech.text, preSpeech.lang, {
       grade: stageGrade,
       slowMode: speechSlowMode,
       audioUrl: currentQuestion.audioUrl,
+      bilingual: !isLocalLang,
     });
   }, [
     autoReadQuestion,
@@ -1351,10 +1360,16 @@ export function BattleArena({
                       currentQuestion,
                       stage.subjectId,
                     );
+                    const isLocalLang =
+                      stage.subjectId === 'minnan' ||
+                      stage.subjectId === 'hakka' ||
+                      currentQuestion.subjectId === 'minnan' ||
+                      currentQuestion.subjectId === 'hakka';
                     speakText(preSpeech.text, preSpeech.lang, {
                       grade: stageGrade,
                       slowMode: speechSlowMode,
                       audioUrl: currentQuestion.audioUrl,
+                      bilingual: !isLocalLang,
                     });
                   }}
                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-black text-violet-700 hover:bg-violet-100"
@@ -1392,7 +1407,12 @@ export function BattleArena({
                       currentQuestion.subjectId === 'hakka'
                         ? '客語'
                         : '閩南語'}
-                      語音引擎，朗讀鈕僅以「華語」念讀題幹輔助理解，非母語發音；請搭配課本標音與原生音檔練習。
+                      語音引擎，已關閉自動朗讀以免干擾母語記憶；朗讀鈕僅以「華語」念讀題幹輔助理解，可搭配課本標音或教育部臺灣
+                      {stage.subjectId === 'hakka' ||
+                      currentQuestion.subjectId === 'hakka'
+                        ? '客語'
+                        : '台語'}
+                      常用詞辭典發音練習。
                     </div>
                   )}
                 {onToggleSpeechSlow && (

@@ -131,29 +131,16 @@
           ],
           "analogyAnchor": "就像換錢一樣，10 個一元換成 1 個十元；不夠付一元時，就把 1 個十元換成 10 個一元。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "place_value",
             "params": {
-              "leftTitle": "四位數加法",
-              "leftPoints": [
-                "從個位加起",
-                "滿 10 向前一位進 1"
-              ],
-              "rightTitle": "四位數減法",
-              "rightPoints": [
-                "從個位減起",
-                "遇到 0 要連續向左借位"
-              ]
+              "value": 2768,
+              "places": 4
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "滿十進一",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "借一當十",
-                "anchorPointId": "right"
+                "text": "千百十個四位對齊進位",
+                "anchorPointId": "bottom"
               }
             ]
           },

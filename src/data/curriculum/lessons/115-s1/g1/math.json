@@ -696,15 +696,16 @@
             "合起來共有多少用加法"
           ],
           "warmupCheck": {
-            "prompt": "草地上有 4 隻白兔和 5 隻灰兔，草地上一共有幾隻兔子？",
+            "prompt": "停車場原來有 3 輛紅色汽車，又開進 6 輛藍色汽車，現在共有幾輛車？",
             "options": [
-              "8 隻",
-              "9 隻",
-              "10 隻"
+              "8 輛",
+              "10 輛",
+              "9 輛",
+              "3 輛"
             ],
-            "answerIndex": 1,
-            "feedbackCorrect": "答對了！4 + 5 = 9，一共 9 隻兔子！",
-            "feedbackRetry": "先記住 5，再伸出 4 根手指頭往下數：6、7、8、9！"
+            "answerIndex": 2,
+            "feedbackCorrect": "答對了！把原本的 3 輛和新增的 6 輛合起來：3 ＋ 6 ＝ 9（輛）。",
+            "feedbackRetry": "先記住較大的 6 輛，再往上多數 3 個：7、8，接著是多少？"
           },
           "factGroundingSourceId": "115-s1/g1/math#u7"
         }
@@ -730,19 +731,23 @@
           ],
           "analogyAnchor": "桌上有 9 塊餅乾，吃掉 4 塊就會變少，伸出 9 根手指收起 4 根，還剩 5 塊。",
           "visualSpec": {
-            "templateId": "flow_cause",
+            "templateId": "number_line",
             "params": {
-              "nodes": [
-                "原本有 9 塊",
-                "吃掉 4 塊 (- 4)",
-                "還剩下 5 塊 (= 5)"
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "highlightStart": 5,
+              "highlightEnd": 9,
+              "highlight": [
+                5,
+                9
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "算式 9 - 4 = 5",
-                "anchorPointId": "step2"
+                "text": "從9倒退4格到5",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -791,16 +796,16 @@
             "比多幾個用大數減小數"
           ],
           "warmupCheck": {
-            "prompt": "小強有 8 枝彩色筆，小安有 5 枝彩色筆，小強比小安多幾枝？",
+            "prompt": "筆筒裡有 9 枝鉛筆與 4 塊橡皮擦，鉛筆比橡皮擦多幾枝？",
             "options": [
-              "2 枝",
               "13 枝",
               "4 枝",
-              "3 枝"
+              "6 枝",
+              "5 枝"
             ],
             "answerIndex": 3,
-            "feedbackCorrect": "好厲害！8 - 5 = 3，小強多 3 枝！",
-            "feedbackRetry": "從 8 枝裡面減掉一樣多的 5 枝，剩下的就是多出來的喔！"
+            "feedbackCorrect": "答對了！比較兩者相差多少要用減法：9 － 4 ＝ 5（枝）。",
+            "feedbackRetry": "問誰比誰多幾個時要用減法，算算看 9 拿掉 4 還剩下幾呢？"
           },
           "factGroundingSourceId": "115-s1/g1/math#u8"
         }

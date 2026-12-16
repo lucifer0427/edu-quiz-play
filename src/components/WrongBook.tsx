@@ -659,10 +659,13 @@ export function WrongBook({
                             item.sourceGrade ?? progress.selectedGrade ?? 5;
                           const slowMode =
                             progress.speechRateMode === 'slow' || itemGrade <= 2;
+                          const isLocalLang =
+                            subjectId === 'hakka' || subjectId === 'minnan';
                           speakText(preSpeech.text, preSpeech.lang, {
                             grade: itemGrade,
                             slowMode,
                             audioUrl: q.audioUrl,
+                            bilingual: !isLocalLang,
                           });
                         }}
                         className="min-h-[40px] min-w-[40px] rounded-xl bg-violet-50 p-2 text-violet-600 hover:bg-violet-100"

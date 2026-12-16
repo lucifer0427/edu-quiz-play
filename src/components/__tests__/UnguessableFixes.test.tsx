@@ -326,3 +326,222 @@ describe('V7 Quality & Trustworthiness Fixes', () => {
     expect(listening).toEqual({ text: 'Good morning!', lang: 'en-US' });
   });
 });
+
+describe('Bilingual TTS & Local Language Auto-Read Guards', () => {
+  it('resolveTextSpeechLang detects pure English vs mixed text and splitBilingualSegments queues segments canceled cleanly by stopSpeech', () => {
+    expect(speechModule.resolveTextSpeechLang('Good morning everyone!', 'english')).toBe('en-US');
+    expect(speechModule.resolveTextSpeechLang('打招呼說 Good morning', 'english')).toBe('zh-TW');
+
+    const segments = speechModule.splitBilingualSegments(
+      '打招呼說 "Good morning!" 很有禮貌',
+      'zh-TW',
+    );
+    expect(segments.length).toBeGreaterThanOrEqual(3);
+    expect(segments.some((s) => s.lang === 'en-US' && s.text.includes('Good morning'))).toBe(true);
+    expect(segments.some((s) => s.lang === 'zh-TW' && s.text.includes('打招呼說'))).toBe(true);
+
+    const spoken: Array<{ text: string; lang: string; onend?: () => void }> = [];
+    const hadSynth = 'speechSynthesis' in window;
+    const origSynth = window.speechSynthesis;
+    const origUtter = globalThis.SpeechSynthesisUtterance;
+    try {
+      class MockUtterance {
+        text: string;
+        lang = '';
+        rate = 1;
+        pitch = 1;
+        onend?: () => void;
+        onerror?: () => void;
+        constructor(t: string) {
+          this.text = t;
+        }
+      }
+      globalThis.SpeechSynthesisUtterance =
+        MockUtterance as unknown as typeof SpeechSynthesisUtterance;
+      Object.defineProperty(window, 'speechSynthesis', {
+        configurable: true,
+        value: {
+          cancel: vi.fn(),
+          getVoices: vi.fn(() => []),
+          speak: vi.fn((u: MockUtterance) => {
+            spoken.push(u);
+          }),
+          paused: false,
+          speaking: false,
+          pending: false,
+        },
+      });
+
+      speechModule.speakText('Hello world! 你好嗎', 'zh-TW', { bilingual: true });
+      expect(spoken).toHaveLength(1);
+      expect(spoken[0].lang).toBe('en-US');
+
+      // Stopping speech clears the queued remaining segment
+      speechModule.stopSpeech();
+      spoken[0].onend?.();
+      expect(spoken).toHaveLength(1);
+    } finally {
+      if (hadSynth) {
+        Object.defineProperty(window, 'speechSynthesis', {
+          configurable: true,
+          value: origSynth,
+        });
+      } else {
+        delete (window as { speechSynthesis?: unknown }).speechSynthesis;
+      }
+      globalThis.SpeechSynthesisUtterance = origUtter;
+    }
+  });
+
+  it('LessonPlayer speaks pure English scene narration with dynamic en-US lang rather than hardcoded zh-TW', async () => {
+    const { LessonPlayer } = await import('../LessonPlayer');
+    const isSupportedSpy = vi.spyOn(speechModule, 'isSpeechSupported').mockReturnValue(true);
+    const speakSpy = vi.spyOn(speechModule, 'speakText').mockImplementation(() => {});
+
+    const enStage: Stage = {
+      ...createEnglishStage(),
+      id: 'stage-en-tts',
+      subjectId: 'english',
+      title: 'English Unit 1',
+    };
+    const enLesson: import('../../types/lesson').LessonScript = {
+      schemaVersion: '2026.1',
+      lessonId: 'lesson-en-tts',
+      stageId: 'stage-en-tts',
+      subject: 'LANGUAGE',
+      ageBand: 'AGE_6_8_LOWER',
+      title: 'Greetings',
+      scenes: [
+        {
+          sceneId: 's1',
+          componentType: 'ANCHOR_SCENE',
+          title: 'Hello Song',
+          narrationText: 'Hello my friend! Good morning to you!',
+          cognitiveChunks: ['Hello!'],
+          factGroundingSourceId: '115-s1/g1/english#u1',
+        },
+      ],
+    };
+
+    try {
+      render(
+        <LessonPlayer
+          lesson={enLesson}
+          stage={enStage}
+          alreadyCompleted={false}
+          autoReadQuestion={true}
+          onCompleteAndStartQuiz={vi.fn()}
+          onCompleteAndExit={vi.fn()}
+          onExit={vi.fn()}
+        />,
+      );
+
+      expect(speakSpy).toHaveBeenCalled();
+      const firstCall = speakSpy.mock.calls[0];
+      expect(firstCall[0]).toContain('Hello my friend!');
+      expect(firstCall[1]).toBe('en-US');
+    } finally {
+      isSupportedSpy.mockRestore();
+      speakSpy.mockRestore();
+    }
+  });
+
+  it('BattleArena and LessonPlayer skip auto-read on minnan/hakka without audioUrl while keeping manual read button', async () => {
+    const { LessonPlayer } = await import('../LessonPlayer');
+    const isSupportedSpy = vi.spyOn(speechModule, 'isSpeechSupported').mockReturnValue(true);
+    const speakSpy = vi.spyOn(speechModule, 'speakText').mockImplementation(() => {});
+
+    const minnanStage: Stage = {
+      ...createEnglishStage(),
+      id: 'stage-minnan-guard',
+      subjectId: 'minnan',
+      title: '閩南語測試',
+      questions: [
+        {
+          id: 'minnan-q1',
+          subjectId: 'minnan',
+          prompt: '「冊包」是指什麼？',
+          options: ['書包', '水壺', '橡皮擦', '黑板'],
+          answerIndex: 0,
+          explanation: '閩南語的「冊包」就是書包。',
+          speechText: '「冊包」是指什麼？',
+          speechLang: 'zh-TW',
+        },
+      ],
+    };
+
+    const minnanLesson: import('../../types/lesson').LessonScript = {
+      schemaVersion: '2026.1',
+      lessonId: 'lesson-minnan-guard',
+      stageId: 'stage-minnan-guard',
+      subject: 'LANGUAGE',
+      ageBand: 'AGE_6_8_LOWER',
+      title: '來去讀冊',
+      scenes: [
+        {
+          sceneId: 's1',
+          componentType: 'ANCHOR_SCENE',
+          title: '認識冊包',
+          narrationText: '一起來學「冊包」這句生活用語！',
+          cognitiveChunks: ['冊包就是書包'],
+          factGroundingSourceId: '115-s1/g1/minnan#u2',
+        },
+      ],
+    };
+
+    try {
+      const { unmount } = render(
+        <BattleArena
+          stage={minnanStage}
+          selectedAvatarId="hero-knight"
+          currentXp={0}
+          autoReadQuestion={true}
+          focusMode={true}
+          onFinishBattle={vi.fn()}
+          onExit={vi.fn()}
+        />,
+      );
+
+      // Should NOT auto-read for minnan without audioUrl
+      expect(speakSpy).not.toHaveBeenCalled();
+
+      const battleReadBtn = screen.getByRole('button', { name: /華語讀題/ });
+      fireEvent.click(battleReadBtn);
+      expect(speakSpy).toHaveBeenCalledTimes(1);
+
+      unmount();
+      speakSpy.mockClear();
+
+      render(
+        <LessonPlayer
+          lesson={minnanLesson}
+          stage={minnanStage}
+          alreadyCompleted={false}
+          autoReadQuestion={true}
+          onCompleteAndStartQuiz={vi.fn()}
+          onCompleteAndExit={vi.fn()}
+          onExit={vi.fn()}
+        />,
+      );
+
+      // LessonPlayer should NOT auto-read for minnan either
+      expect(speakSpy).not.toHaveBeenCalled();
+
+      const lessonBtns = screen
+        .getAllByRole('button')
+        .map((b) => b.textContent?.trim() || '');
+      const lessonReadBtn = screen
+        .getAllByRole('button')
+        .find((b) => /(?:朗讀|念|唸|語音)/.test(b.textContent || '') && !/自動|慢速|標準/.test(b.textContent || ''));
+      if (!lessonReadBtn) {
+        throw new Error(`No lesson read button found in: ${JSON.stringify(lessonBtns)}`);
+      }
+      fireEvent.click(lessonReadBtn);
+      expect(speakSpy).toHaveBeenCalledTimes(1);
+    } finally {
+      isSupportedSpy.mockRestore();
+      speakSpy.mockRestore();
+    }
+  });
+});
+

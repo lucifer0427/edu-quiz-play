@@ -41,7 +41,16 @@ const KNOWN_TYPOS = [
   ['値日生', '值日生'],
   ['全力心挺', '全心力挺'],
   ['團結和作樂無', '團結合作樂無窮'],
+  ['却', '卻'],
 ];
+
+const stagePromptSeen = new Map();
+function normAccuracyPrompt(s) {
+  return String(s ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/[\s，。？！、；：「」『』（）()《》〈〉,.?!;:'"~～—─…]/g, '');
+}
 const EDITORIAL_LEAK_RE = /(?:架構表|進度表作|進度表誤植|進度總表|課程架構表|未擷取文字)/;
 const OUTDATED_AGENCY_RE = /農委會/;
 const NON_TW_TERM_RE = /(?:水里(?!鄉)|網絡|小學生守則)/;
@@ -449,6 +458,41 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
           errors.push(`正解疑似被截短為殘缺碎句（${ansText}）：${rel} (${q.id})`);
         }
       }
+      // 防倒退守門：選項殘留 (選項 N)、同關重複題目、殘缺機械標點/假名/破句、英語前綴與純英 speechLang
+      if (Array.isArray(q.options) && q.options.some((o) => /[（(]\s*選項\s*\d+\s*[）)]/.test(String(o ?? '')))) {
+        errors.push(`選項含系統殘留「(選項 N)」：${rel} (${q.id})`);
+      }
+      const stKey = `${rel}::${String(q.id || '').replace(/-q\d+$/, '')}`;
+      if (!stagePromptSeen.has(stKey)) stagePromptSeen.set(stKey, new Set());
+      const normP = normAccuracyPrompt(q.prompt);
+      if (normP) {
+        if (stagePromptSeen.get(stKey).has(normP)) {
+          errors.push(`同關卡出現重複題幹：${rel} (${q.id})`);
+        }
+        stagePromptSeen.get(stKey).add(normP);
+      }
+      const combinedQText = [q.prompt, ...(q.options || []), q.explanation, q.hint, q.speechText]
+        .map((x) => String(x ?? ''))
+        .join(' ');
+      if (/！。|。。|！！|？？|乖乖乖/.test(combinedQText)) {
+        errors.push(`題目含異常重複標點或錯別字（！。/！！/？？/乖乖乖）：${rel} (${q.id})`);
+      }
+      if (/[\u3040-\u309f\u30a0-\u30fa\u30fc-\u30ff]/.test(combinedQText)) {
+        errors.push(`題目夾雜日文假名：${rel} (${q.id})`);
+      }
+      if (/較少(?:同|動|算|配|像|受|再|講話)/.test(combinedQText)) {
+        errors.push(`題目含機械替換語病（較少同/動/算）：${rel} (${q.id})`);
+      }
+      if (path.basename(file) === 'english.json') {
+        const pStr = String(q.prompt ?? '').trim();
+        const spStr = String(q.speechText ?? '').trim();
+        if (/^(?:配合「[^」]+」英語練習：|Let's practice:)/i.test(pStr) || /^(?:配合「[^」]+」英語練習：|Let's practice:)/i.test(spStr)) {
+          errors.push(`英語題殘留冗長練習前綴：${rel} (${q.id})`);
+        }
+        if ((spStr.match(/[A-Za-z]/g) || []).length >= 10 && !/[\u4e00-\u9fff]/.test(spStr) && q.speechLang !== 'en-US') {
+          errors.push(`純英語 speechText 未標註 speechLang="en-US"：${rel} (${q.id})`);
+        }
+      }
     }
   }
 }
@@ -481,6 +525,15 @@ for (const file of walkJsonFiles(LESSONS_DIR)) {
       if (lessonText.includes(wrong)) {
         errors.push(`微課程內容含已知錯別字「${wrong}」（應為「${right}」）：${rel} (${lesson.lessonId})`);
       }
+    }
+    if (/！。|。。|！！|？？|乖乖乖/.test(lessonText)) {
+      errors.push(`微課程含異常重複標點或錯別字（！。/！！/？？/乖乖乖）：${rel} (${lesson.lessonId})`);
+    }
+    if (/[\u3040-\u309f\u30a0-\u30fa\u30fc-\u30ff]/.test(lessonText)) {
+      errors.push(`微課程夾雜日文假名：${rel} (${lesson.lessonId})`);
+    }
+    if (/較少(?:同|動|算|配|像|受|再)/.test(lessonText)) {
+      errors.push(`微課程含機械替換語病（較少同/動/算）：${rel} (${lesson.lessonId})`);
     }
     for (const scene of lesson.scenes || []) {
       if (

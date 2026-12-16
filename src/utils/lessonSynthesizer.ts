@@ -72,6 +72,53 @@ export function clampSpatialLabel(text: string, fallback: string): string {
   return `${prefix}…`;
 }
 
+export function clampNarrationText(text: string, maxChars: number): string {
+  const cleaned = sanitizeLessonText(text);
+  const chars = [...cleaned];
+  if (chars.length <= maxChars) return cleaned;
+
+  let prefix = chars.slice(0, Math.max(1, maxChars - 1)).join('');
+  const minCutIdx = Math.floor(maxChars * 0.55);
+  let bestBoundary = -1;
+  for (const sep of ['。', '！', '？', '；', '，']) {
+    const idx = prefix.lastIndexOf(sep);
+    if (idx > bestBoundary) bestBoundary = idx;
+  }
+  if (bestBoundary >= minCutIdx) {
+    prefix = prefix.slice(0, bestBoundary + 1);
+  }
+
+  const bracketPairs: Array<[string, string]> = [
+    ['「', '」'],
+    ['『', '』'],
+    ['（', '）'],
+    ['(', ')'],
+    ['【', '】'],
+  ];
+  for (const [open, close] of bracketPairs) {
+    while (prefix.split(open).length > prefix.split(close).length) {
+      const idx = prefix.lastIndexOf(open);
+      if (idx <= 0) {
+        prefix = prefix.replace(open, '');
+      } else {
+        prefix = prefix.slice(0, idx);
+      }
+    }
+  }
+
+  prefix = prefix.replace(/[，、；：:\s「『（([【]+$/u, '').trim();
+  if (!prefix) {
+    prefix = chars
+      .slice(0, Math.max(1, maxChars - 1))
+      .join('')
+      .replace(/[「『（([【]/gu, '');
+  }
+  if (/[。！？?!.]$/.test(prefix)) {
+    return prefix;
+  }
+  return `${prefix}。`;
+}
+
 export function mapLessonSubject(subjectId: SubjectId): LessonSubject {
   if (LANGUAGE_SUBJECTS.has(subjectId)) return 'LANGUAGE';
   if (subjectId === 'math') return 'MATH';
@@ -427,10 +474,11 @@ function buildWorkedExampleSceneData(
       commonErrorContrast:
         commonErrorContrast ||
         '常見錯誤：未看清題幹關鍵條件就憑直覺選擇。',
-      selfExplanationPrompt: isLowerGrade
-        ? undefined
-        : sanitizeLessonText(built.selfExplanationPrompt ?? '') ||
-          '想一想：這題最重要的判斷線索是什麼？',
+      selfExplanationPrompt:
+        sanitizeLessonText(built.selfExplanationPrompt ?? '') ||
+        (isLowerGrade
+          ? '想一想：剛剛這一題，你是從哪個小線索找出答案的？'
+          : '想一想：這題最重要的判斷線索是什麼？'),
       keepStepCardVisible: isLowerGrade ? true : built.keepStepCardVisible,
     };
   }
@@ -445,7 +493,7 @@ function buildWorkedExampleSceneData(
     commonErrorContrast:
       '常見錯誤：未看清題意與條件限制就急著下決定。',
     selfExplanationPrompt: isLowerGrade
-      ? undefined
+      ? '想一想：剛剛學的重點中，哪一個提示最能幫你選對？'
       : '想一想：哪一個條件是這類題型的關鍵判斷依據？',
     keepStepCardVisible: isLowerGrade,
   };
@@ -526,8 +574,17 @@ function buildWarmupCheckData(
     sanitizeLessonText(pickedQuestion.hint ?? '') ||
     '再看一次題幹的關鍵條件，想一想剛剛示範的步驟喔！';
 
+  const basePrompt = sanitizeLessonText(pickedQuestion.prompt) || stage.title;
+  const prompt = !/[\u4e00-\u9fff]/.test(basePrompt)
+    ? basePrompt.startsWith('Warm-up: ')
+      ? basePrompt
+      : `Warm-up: ${basePrompt}`
+    : basePrompt.startsWith('暖身小試：')
+      ? basePrompt
+      : `暖身小試：${basePrompt}`;
+
   return {
-    prompt: sanitizeLessonText(pickedQuestion.prompt) || stage.title,
+    prompt,
     options,
     answerIndex,
     feedbackCorrect,
@@ -695,21 +752,28 @@ export function synthesizeLessonForStage(
 
   const warmupCheck = buildWarmupCheckData(stage, ageBand, questions);
 
+  const maxNarrationLen = ageBand === 'AGE_6_8_LOWER' ? 80 : 150;
   const rawDesc = sanitizeLessonText(stage.description);
-  const anchorNarration =
+  const anchorNarration = clampNarrationText(
     rawDesc && rawDesc.length >= 12
       ? rawDesc
-      : `透過上方圖解看懂「${cleanTitle}」的核心規則：${chunks[0]}`;
+      : `透過上方圖解看懂「${cleanTitle}」的核心規則：${chunks[0]}`,
+    maxNarrationLen,
+  );
 
-  const exampleNarration =
+  const exampleNarration = clampNarrationText(
     subject === 'MATH'
       ? '實際帶算一題看看！先點上方圖解或「正確思考步驟」對照運算，再留意「易錯陷阱對比」最常錯的地方。'
-      : '用真實例題練習判斷！先對照「正確思考步驟」找出線索，再檢查「易錯陷阱對比」容易混淆的陷阱。';
+      : '用真實例題練習判斷！先對照「正確思考步驟」找出線索，再檢查「易錯陷阱對比」容易混淆的陷阱。',
+    maxNarrationLen,
+  );
 
-  const warmupNarration =
+  const warmupNarration = clampNarrationText(
     questions.length > 0
       ? `進入 ${questions.length} 題實戰關卡前，先答對這題暖身小試解鎖 +10 XP！`
-      : '進入實戰前先答對這題零扣血暖身小試！';
+      : '進入實戰前先答對這題零扣血暖身小試！',
+    maxNarrationLen,
+  );
 
   const scenes: LessonScene[] = [
     {

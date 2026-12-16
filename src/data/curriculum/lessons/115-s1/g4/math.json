@@ -26,29 +26,16 @@
           ],
           "analogyAnchor": "把八位數想成兩間四房公寓：右邊住個級四位數，左邊住萬級四位數，中間用「萬」字當門牌分隔。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "place_value",
             "params": {
-              "leftTitle": "萬級（左四位）",
-              "leftPoints": [
-                "千萬、百萬、十萬、萬",
-                "讀完這四位加上「萬」字"
-              ],
-              "rightTitle": "個級（右四位）",
-              "rightPoints": [
-                "千、百、十、個",
-                "不足四位前面要補 0"
-              ]
+              "value": 5409,
+              "places": 4
             },
             "spatialLabels": [
               {
                 "id": "u1-l1",
-                "text": "四位一級好分區",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "u1-l2",
-                "text": "空位記得補上0",
-                "anchorPointId": "right"
+                "text": "四位一級對位讀寫",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -973,29 +960,21 @@
           ],
           "analogyAnchor": "想知道班上同學最喜歡哪種運動用長條圖比長短；想知道 1 到 6 月氣溫怎麼變化則用折線圖看起伏。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "line_chart",
             "params": {
-              "leftTitle": "長條圖",
-              "leftPoints": [
-                "橫軸放不同類別項目",
-                "比較誰多、誰少、相差多少"
-              ],
-              "rightTitle": "折線圖",
-              "rightPoints": [
-                "橫軸放時間順序",
-                "看上升、下降或平穩不變"
+              "unit": "本",
+              "points": [
+                "週一:28",
+                "週二:35",
+                "週三:19",
+                "週四:42"
               ]
             },
             "spatialLabels": [
               {
                 "id": "u10-l1",
-                "text": "長條圖比類別",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "u10-l2",
-                "text": "折線圖看趨勢",
-                "anchorPointId": "right"
+                "text": "折線圖看借閱趨勢高低",
+                "anchorPointId": "bottom"
               }
             ]
           },

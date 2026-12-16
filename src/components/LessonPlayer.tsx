@@ -13,7 +13,12 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { LessonScene, LessonScript } from '../types/lesson';
 import type { Stage } from '../types/quiz';
 import { playCorrect, playTap, playWrong } from '../utils/sound';
-import { isSpeechSupported, speakText, stopSpeech } from '../utils/speech';
+import {
+  isSpeechSupported,
+  resolveTextSpeechLang,
+  speakText,
+  stopSpeech,
+} from '../utils/speech';
 import { shuffleOptionsWithIndex } from '../utils/questionUtils';
 import { LessonDiagram } from './lesson-diagrams/LessonDiagram';
 import { WorkedExampleSplit } from './WorkedExampleSplit';
@@ -75,6 +80,8 @@ export function LessonPlayer({
   const isLast = sceneIndex >= scenes.length - 1;
   const isLowerGrade = lesson.ageBand === 'AGE_6_8_LOWER';
   const speechGrade = isLowerGrade ? 2 : 5;
+  const isLocalLanguage =
+    stage.subjectId === 'minnan' || stage.subjectId === 'hakka';
 
   const activeWarmup = useMemo(() => {
     const wc = currentScene?.warmupCheck;
@@ -97,13 +104,21 @@ export function LessonPlayer({
       activeWarmup !== null &&
       warmupSelected === activeWarmup.answerIndex);
 
+  const speakLessonText = (text: string, forceSlow?: boolean) => {
+    const lang = isLocalLanguage
+      ? 'zh-TW'
+      : resolveTextSpeechLang(text, stage.subjectId);
+    speakText(text, lang, {
+      grade: speechGrade,
+      slowMode: forceSlow ?? speechSlowMode,
+      bilingual: !isLocalLanguage,
+    });
+  };
+
   const handleDiagramNodeSpeak = (text: string) => {
     playTap();
     if (!speechAvailable) return;
-    speakText(text, 'zh-TW', {
-      grade: speechGrade,
-      slowMode: speechSlowMode,
-    });
+    speakLessonText(text);
   };
 
   useEffect(() => {
@@ -119,18 +134,32 @@ export function LessonPlayer({
   }, [lesson.lessonId]);
 
   useEffect(() => {
-    if (!autoReadQuestion || !speechAvailable || !currentScene) return;
-    speakText(currentScene.narrationText, 'zh-TW', {
+    if (
+      !autoReadQuestion ||
+      !speechAvailable ||
+      !currentScene ||
+      isLocalLanguage
+    ) {
+      return;
+    }
+    const lang = resolveTextSpeechLang(
+      currentScene.narrationText,
+      stage.subjectId,
+    );
+    speakText(currentScene.narrationText, lang, {
       grade: speechGrade,
       slowMode: speechSlowMode,
+      bilingual: true,
     });
   }, [
     autoReadQuestion,
     currentScene,
+    isLocalLanguage,
     sceneIndex,
     speechAvailable,
     speechGrade,
     speechSlowMode,
+    stage.subjectId,
   ]);
 
   if (!currentScene) {
@@ -288,10 +317,7 @@ export function LessonPlayer({
                     currentScene.workedExampleData?.problemStatement
                       ? `${currentScene.narrationText}。例題：${currentScene.workedExampleData.problemStatement}`
                       : currentScene.narrationText;
-                  speakText(speechContent, 'zh-TW', {
-                    grade: speechGrade,
-                    slowMode: speechSlowMode,
-                  });
+                  speakLessonText(speechContent);
                 }}
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-black text-violet-700 hover:bg-violet-100"
                 title={
@@ -462,10 +488,7 @@ export function LessonPlayer({
                           [key]: !prev[key],
                         }));
                         if (speechAvailable) {
-                          speakText(chunk, 'zh-TW', {
-                            grade: speechGrade,
-                            slowMode: speechSlowMode,
-                          });
+                          speakLessonText(chunk);
                         }
                       }}
                       aria-pressed={checked}
@@ -524,10 +547,7 @@ export function LessonPlayer({
                 }}
                 onSpeakStep={(stepText) => {
                   if (!speechAvailable) return;
-                  speakText(stepText, 'zh-TW', {
-                    grade: speechGrade,
-                    slowMode: speechSlowMode,
-                  });
+                  speakLessonText(stepText);
                 }}
               />
             )}
@@ -547,10 +567,7 @@ export function LessonPlayer({
                         [key]: !prev[key],
                       }));
                       if (speechAvailable) {
-                        speakText(chunk, 'zh-TW', {
-                          grade: speechGrade,
-                          slowMode: speechSlowMode,
-                        });
+                        speakLessonText(chunk);
                       }
                     }}
                     aria-pressed={checked}
@@ -716,10 +733,7 @@ export function LessonPlayer({
                             warmupSelected === activeWarmup.answerIndex
                               ? activeWarmup.feedbackCorrect
                               : activeWarmup.feedbackRetry;
-                          speakText(msg, 'zh-TW', {
-                            grade: speechGrade,
-                            slowMode: speechSlowMode,
-                          });
+                          speakLessonText(msg);
                         }}
                         className="inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-lg border border-current/20 bg-white/80 px-2.5 py-1 text-xs font-black hover:bg-white"
                       >
@@ -758,10 +772,7 @@ export function LessonPlayer({
                 type="button"
                 onClick={() => {
                   playTap();
-                  speakText(tutorReexplainText, 'zh-TW', {
-                    grade: speechGrade,
-                    slowMode: true,
-                  });
+                  speakLessonText(tutorReexplainText, true);
                 }}
                 className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-white px-2.5 py-1 text-[11px] font-black text-sky-800 hover:bg-sky-100"
               >

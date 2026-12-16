@@ -532,6 +532,14 @@ export function validateLessonPack(
         }
       }
 
+      const maxNarrationLen = lesson.ageBand === 'AGE_6_8_LOWER' ? 80 : 150;
+      const narrationLen = [...String(scene.narrationText ?? '').trim()].length;
+      if (narrationLen > maxNarrationLen) {
+        errors.push(
+          `${sceneWhere} narrationText 過長（${narrationLen} 字 > 上限 ${maxNarrationLen} 字，需拆幕或精簡）`,
+        );
+      }
+
       if (scene.componentType === 'WORKED_EXAMPLE_SPLIT') {
         const we = scene.workedExampleData;
         if (!we || typeof we !== 'object') {
@@ -549,6 +557,12 @@ export function validateLessonPack(
             we.commonErrorContrast.trim() === ''
           ) {
             errors.push(`${sceneWhere} workedExampleData 缺少 commonErrorContrast`);
+          }
+          if (
+            typeof we.selfExplanationPrompt !== 'string' ||
+            we.selfExplanationPrompt.trim() === ''
+          ) {
+            errors.push(`${sceneWhere} workedExampleData 缺少 selfExplanationPrompt`);
           }
           if (lesson.ageBand === 'AGE_6_8_LOWER' && we.keepStepCardVisible !== true) {
             errors.push(
@@ -572,6 +586,13 @@ export function validateLessonPack(
         if (!wc || typeof wc !== 'object') {
           errors.push(`${sceneWhere} WARMUP_CHECK 缺少 warmupCheck`);
         } else {
+          const normP = String(wc.prompt ?? '')
+            .trim()
+            .toLowerCase()
+            .replace(/[\s，。？！、；：「」『』（）()《》〈〉,.?!;:'"~～—─…]/g, '');
+          if (normP && getStagePromptIndex().get(lesson.stageId)?.has(normP)) {
+            errors.push(`${sceneWhere} warmupCheck 題目與所屬關卡靜態題重複`);
+          }
           if (
             !Array.isArray(wc.options) ||
             wc.options.length < 3 ||
@@ -701,6 +722,117 @@ function runGuardrailSelfTests(validStageIds, sourceUnitIndex) {
   assert.ok(errs.some((e) => e.includes('語文科嚴禁使用 SPATIAL_3D_SCENE')));
   assert.ok(errs.some((e) => e.includes('含空洞套話')));
   assert.ok(errs.some((e) => e.includes('不可放「第X步…」長段文字')));
+
+  const [dupTestStageId, dupTestPromptNorms] = [...getStagePromptIndex().entries()].find(
+    ([, set]) => set.size > 0,
+  ) || [];
+  let dupTestRawPrompt = '3 + 5 等於多少？';
+  if (dupTestStageId) {
+    const dupTestParts = dupTestStageId.split('-');
+    const dupTestCandidate = path.resolve(
+      path.dirname(new URL(import.meta.url).pathname),
+      `../src/data/curriculum/packs/${dupTestParts[0]}-${dupTestParts[1]}/${dupTestParts[2]}/${dupTestParts.slice(3, -1).join('-')}.json`,
+    );
+    if (fs.existsSync(dupTestCandidate)) {
+      const pJson = JSON.parse(fs.readFileSync(dupTestCandidate, 'utf8'));
+      const stObj = (pJson.stages || []).find((s) => s.id === dupTestStageId);
+      if (stObj?.questions?.[0]?.prompt) dupTestRawPrompt = stObj.questions[0].prompt;
+    }
+  }
+  const extraPack = {
+    lessons: [
+      {
+        lessonId: 'self-test-guardrail-2',
+        stageId: dupTestStageId || validStageIds.values().next().value,
+        subject: 'MATH',
+        ageBand: 'AGE_6_8_LOWER',
+        title: '自測新護欄',
+        scenes: [
+          {
+            sceneId: 's1',
+            componentType: 'ANCHOR_SCENE',
+            title: '超長測試',
+            narrationText: '一'.repeat(85),
+            cognitiveChunks: ['測試重音超字數'],
+            factGroundingSourceId: '115-s1/g1/math#u1',
+          },
+          {
+            sceneId: 's2',
+            componentType: 'WORKED_EXAMPLE_SPLIT',
+            title: '缺自我解釋提示',
+            narrationText: '看清楚步驟！',
+            cognitiveChunks: ['步驟拆解'],
+            workedExampleData: {
+              problemStatement: '1 + 1 = ?',
+              steps: ['第 1 步：合起來數一數'],
+              commonErrorContrast: '常見錯誤：漏算一個',
+              keepStepCardVisible: true,
+            },
+            factGroundingSourceId: '115-s1/g1/math#u1',
+          },
+          {
+            sceneId: 's3',
+            componentType: 'WARMUP_CHECK',
+            title: '重複暖身題',
+            narrationText: '試著做做看這題！',
+            cognitiveChunks: ['檢驗想法'],
+            warmupCheck: {
+              prompt: dupTestRawPrompt,
+              options: ['甲', '乙', '丙'],
+              answerIndex: 0,
+              feedbackCorrect: '答對了！',
+              feedbackRetry: '再試一次！',
+            },
+            factGroundingSourceId: '115-s1/g1/math#u1',
+          },
+        ],
+      },
+    ],
+  };
+  const extraErrs = validateLessonPack(
+    extraPack,
+    'src/data/curriculum/lessons/115-s1/g1/math.json',
+    validStageIds,
+    sourceUnitIndex,
+  );
+  assert.ok(extraErrs.some((e) => e.includes('narrationText 過長')));
+  assert.ok(extraErrs.some((e) => e.includes('缺少 selfExplanationPrompt')));
+  if (dupTestPromptNorms?.size) {
+    assert.ok(extraErrs.some((e) => e.includes('warmupCheck 題目與所屬關卡靜態題重複')));
+  }
+}
+
+let _stagePromptIndex = null;
+function getStagePromptIndex() {
+  if (_stagePromptIndex) return _stagePromptIndex;
+  _stagePromptIndex = new Map();
+  const packsRoot = path.resolve(
+    path.dirname(new URL(import.meta.url).pathname),
+    '../src/data/curriculum/packs',
+  );
+  const stack = [packsRoot];
+  while (stack.length > 0) {
+    const dir = stack.pop();
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) stack.push(full);
+      else if (ent.name.endsWith('.json')) {
+        const data = JSON.parse(fs.readFileSync(full, 'utf8'));
+        for (const st of data.stages || []) {
+          const set = new Set();
+          for (const q of st.questions || []) {
+            const np = String(q.prompt ?? '')
+              .trim()
+              .toLowerCase()
+              .replace(/[\s，。？！、；：「」『』（）()《》〈〉,.?!;:'"~～—─…]/g, '');
+            if (np) set.add(np);
+          }
+          _stagePromptIndex.set(st.id, set);
+        }
+      }
+    }
+  }
+  return _stagePromptIndex;
 }
 
 function main() {

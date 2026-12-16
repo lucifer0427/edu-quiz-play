@@ -121,24 +121,23 @@
           ],
           "analogyAnchor": "就像排隊一樣，個位的小朋友站一排，十位的小朋友站一排，整齊排好再開始算！",
           "visualSpec": {
-            "templateId": "flow_cause",
+            "templateId": "number_line",
             "params": {
-              "nodes": [
-                "位值對齊",
-                "先算個位",
-                "進位或借位後算十位"
+              "min": 20,
+              "max": 50,
+              "step": 5,
+              "highlightStart": 28,
+              "highlightEnd": 45,
+              "highlight": [
+                28,
+                45
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "個位先算",
-                "anchorPointId": "step2"
-              },
-              {
-                "id": "l2",
-                "text": "滿十進一",
-                "anchorPointId": "step3"
+                "text": "28加17前進到45",
+                "anchorPointId": "bottom"
               }
             ]
           },

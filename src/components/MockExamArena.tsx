@@ -851,10 +851,16 @@ export function MockExamArena({
                     currentQuestion,
                     stage.subjectId,
                   );
+                  const isLocalLang =
+                    stage.subjectId === 'hakka' ||
+                    stage.subjectId === 'minnan' ||
+                    currentQuestion.subjectId === 'hakka' ||
+                    currentQuestion.subjectId === 'minnan';
                   speakText(preSpeech.text, preSpeech.lang, {
                     grade,
                     slowMode: speechSlowMode,
                     audioUrl: currentQuestion.audioUrl,
+                    bilingual: !isLocalLang,
                   });
                 }}
                 className="inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-violet-50 px-3 py-1.5 text-xs font-black text-violet-700 hover:bg-violet-100"
