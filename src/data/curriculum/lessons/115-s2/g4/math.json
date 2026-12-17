@@ -191,8 +191,7 @@
           "topicSignalTitle": "遇到連乘算式怎麼算最快？",
           "narrationText": "連乘算式可以交換與結合順序：記住 25 × 4 = 100、125 × 8 = 1000，先把它們配對相乘就能秒殺！",
           "cognitiveChunks": [
-            "25 × 4 ＝ 100",
-            "125 × 8 ＝ 1000"
+            "25 × 4 ＝ 100"
           ],
           "factGroundingSourceId": "115-s2/g4/math#u2"
         },
@@ -240,30 +239,24 @@
           ],
           "analogyAnchor": "火車兩條鐵軌就像平行線，枕木與鐵軌相交成直角就像垂直線；把正方形輕輕壓斜就變成四邊仍等長但角不一定是直角的菱形。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "rect_geometry",
             "params": {
-              "leftTitle": "兩雙對邊平行",
-              "leftPoints": [
-                "正方形：四邊等長、四角直角",
-                "長方形：對邊等長、四角直角",
-                "菱形：四邊等長；平行四邊形：對邊等長"
-              ],
-              "rightTitle": "只有一雙對邊平行",
-              "rightPoints": [
-                "梯形：只有一雙對邊互相平行",
-                "另一雙對邊不平行"
-              ]
+              "shape": "trapezoid",
+              "topBase": 4,
+              "base": 8,
+              "height": 4,
+              "unit": "cm"
             },
             "spatialLabels": [
               {
-                "id": "u3-l1",
-                "text": "兩雙平行家族",
-                "anchorPointId": "left"
+                "id": "l1",
+                "text": "上底 4 下底 8",
+                "anchorPointId": "bottom"
               },
               {
-                "id": "u3-l2",
-                "text": "梯形僅一雙平行",
-                "anchorPointId": "right"
+                "id": "l2",
+                "text": "垂直高 4 cm",
+                "anchorPointId": "height"
               }
             ]
           },
@@ -564,25 +557,17 @@
           ],
           "analogyAnchor": "算 2.45 × 4 就像把 245 個 1 分錢硬幣乘以 4 得到 980 個 1 分錢，換算回元就是從右邊數兩位點小數點，變成 9.80 元（9.8 元）。",
           "visualSpec": {
-            "templateId": "flow_cause",
+            "templateId": "number_line",
             "params": {
-              "nodes": [
-                "1. 直式靠右對齊寫好",
-                "2. 先當作整數乘法計算",
-                "3. 數被乘數有幾位小數",
-                "4. 從積右邊左移幾位點小數點"
-              ]
+              "min": 0,
+              "max": 10,
+              "highlight": 6
             },
             "spatialLabels": [
               {
-                "id": "u6-l1",
-                "text": "先當整數算乘積",
-                "anchorPointId": "step2"
-              },
-              {
-                "id": "u6-l2",
-                "text": "右起數幾位點點",
-                "anchorPointId": "step4"
+                "id": "l1",
+                "text": "小數倍數在數線累積",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -750,7 +735,7 @@
           "title": "進場前暖身確認",
           "narrationText": "先做一題平方公尺與平方公分換算，確認四個 0 沒數錯！",
           "cognitiveChunks": [
-            "1 平方公尺 ＝ 10000 平方公分"
+            "先核對題目數字、運算符號與單位，再套用剛才學到的步驟驗證"
           ],
           "warmupCheck": {
             "prompt": "把「5 平方公尺」換算成「平方公分」，結果是多少平方公分？",
@@ -1016,25 +1001,19 @@
           ],
           "analogyAnchor": "找重複氣球第 27 顆的顏色，就像把氣球每 4 顆裝成一袋：裝滿 6 袋後剩下 3 顆，第 27 顆就是下一袋的第 3 顆。",
           "visualSpec": {
-            "templateId": "flow_cause",
+            "templateId": "number_line",
             "params": {
-              "nodes": [
-                "1. 找出重複的一組有幾個",
-                "2. 用目標編號 ÷ 每組個數",
-                "3. 觀察算出來的餘數",
-                "4. 餘 1 對第 1 個、整除對最後"
-              ]
+              "min": 0,
+              "max": 12,
+              "step": 1,
+              "stepA": 2,
+              "stepB": 3
             },
             "spatialLabels": [
               {
-                "id": "u10-l1",
-                "text": "總數除以每組個數",
-                "anchorPointId": "step2"
-              },
-              {
-                "id": "u10-l2",
-                "text": "看餘數找對應項",
-                "anchorPointId": "step3"
+                "id": "l1",
+                "text": "相鄰間隔觀察數字規律",
+                "anchorPointId": "bottom"
               }
             ]
           },

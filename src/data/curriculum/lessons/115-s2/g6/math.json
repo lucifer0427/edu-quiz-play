@@ -26,25 +26,22 @@
           ],
           "analogyAnchor": "小數和分數就像台幣和外幣，算錢之前先換成同一種幣別，才不會算錯！",
           "visualSpec": {
-            "templateId": "flow_cause",
+            "templateId": "fraction_bar",
             "params": {
-              "nodes": [
-                "先算括號內算式",
-                "統一化成小數或分數",
-                "先乘除、後加減",
-                "檢查能否用分配律簡化"
-              ]
+              "denominator": 5,
+              "numerator": 3,
+              "scaleFactor": 2
             },
             "spatialLabels": [
               {
-                "id": "g6s2-u1-l1",
-                "text": "先括號再乘除",
-                "anchorPointId": "step1"
+                "id": "l1",
+                "text": "通分與倍數對照切分",
+                "anchorPointId": "top"
               },
               {
-                "id": "g6s2-u1-l2",
-                "text": "善用分配律簡化",
-                "anchorPointId": "step4"
+                "id": "l2",
+                "text": "先化成同分母再運算",
+                "anchorPointId": "bottom"
               }
             ]
           },

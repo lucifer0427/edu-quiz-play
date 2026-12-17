@@ -250,6 +250,7 @@ export function validateLessonPack(
     }
 
     const sceneIds = new Set();
+    const seenLessonChunks = new Set();
     for (const scene of lesson.scenes) {
       const sceneWhere = `${lessonWhere} -> ${scene?.sceneId || 'scene'}`;
       if (typeof scene.sceneId !== 'string' || scene.sceneId.trim() === '') {
@@ -283,6 +284,15 @@ export function validateLessonPack(
         scene.cognitiveChunks.forEach((chunk, idx) => {
           if (typeof chunk !== 'string' || chunk.trim() === '') {
             errors.push(`${sceneWhere} cognitiveChunks[${idx}] 不可為空`);
+          } else {
+            const normChunk = chunk.trim();
+            if (seenLessonChunks.has(normChunk)) {
+              errors.push(
+                `${sceneWhere} cognitiveChunks[${idx}] 與同微課程其他幕次重複（請保留首次出現或改寫專屬提醒）`,
+              );
+            } else {
+              seenLessonChunks.add(normChunk);
+            }
           }
           checkSeductiveTokens(chunk, `${sceneWhere} chunk`, errors);
         });
@@ -722,6 +732,7 @@ function runGuardrailSelfTests(validStageIds, sourceUnitIndex) {
   assert.ok(errs.some((e) => e.includes('語文科嚴禁使用 SPATIAL_3D_SCENE')));
   assert.ok(errs.some((e) => e.includes('含空洞套話')));
   assert.ok(errs.some((e) => e.includes('不可放「第X步…」長段文字')));
+  assert.ok(errs.some((e) => e.includes('與同微課程其他幕次重複')));
 
   const [dupTestStageId, dupTestPromptNorms] = [...getStagePromptIndex().entries()].find(
     ([, set]) => set.size > 0,

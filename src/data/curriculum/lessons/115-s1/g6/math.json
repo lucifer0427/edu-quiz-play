@@ -26,29 +26,24 @@
           ],
           "analogyAnchor": "質數就像拼出所有整數的最小樂高積木，任何合數都能拆成這些質數積木相乘。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "number_line",
             "params": {
-              "leftTitle": "最大公因數",
-              "leftPoints": [
-                "短除法只乘左邊共同除數",
-                "常用於平分物品、分數約分"
-              ],
-              "rightTitle": "最小公倍數",
-              "rightPoints": [
-                "短除法把 L 形外圍全乘起來",
-                "常用於同時出發、分數通分"
-              ]
+              "min": 0,
+              "max": 12,
+              "step": 1,
+              "stepA": 3,
+              "stepB": 4
             },
             "spatialLabels": [
               {
-                "id": "g6-u1-l1",
-                "text": "最大公因數：分東西",
-                "anchorPointId": "left"
+                "id": "l1",
+                "text": "每 3 或 4 格跳",
+                "anchorPointId": "top"
               },
               {
-                "id": "g6-u1-l2",
-                "text": "最小公倍數：找重合",
-                "anchorPointId": "right"
+                "id": "l2",
+                "text": "重合處即最小公倍數",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -558,25 +553,20 @@
           ],
           "analogyAnchor": "拿線繞飲料罐一圈拉直量長度，會發現它剛好比罐口直徑的 3 倍多一點點。",
           "visualSpec": {
-            "templateId": "flow_cause",
+            "templateId": "clock_face",
             "params": {
-              "nodes": [
-                "量出直徑（或半徑 × 2）",
-                "乘以圓周率 3.14 得圓周長",
-                "乘以圓心角 / 360° 得弧長",
-                "弧長 ＋ 2 條半徑 ＝ 扇形周長"
-              ]
+              "angle": 90
             },
             "spatialLabels": [
               {
-                "id": "g6-u6-l1",
-                "text": "直徑 × 3.14",
-                "anchorPointId": "step2"
+                "id": "l1",
+                "text": "圓心與兩條半徑",
+                "anchorPointId": "center"
               },
               {
-                "id": "g6-u6-l2",
-                "text": "加兩條半徑",
-                "anchorPointId": "step4"
+                "id": "l2",
+                "text": "直角 90° 四分之一圓",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -844,7 +834,7 @@
           "title": "進場前暖身確認",
           "narrationText": "先練習一題距離計算，確認公式熟練度！",
           "cognitiveChunks": [
-            "距離 ＝ 速率 × 時間"
+            "先核對題目數字、運算符號與單位，再套用剛才學到的步驟驗證"
           ],
           "warmupCheck": {
             "prompt": "火車以每小時 120 公里的時速行駛 3 小時，一共前進了多少公里？",

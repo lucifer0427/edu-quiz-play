@@ -193,7 +193,7 @@
           "title": "小手熱身題",
           "narrationText": "試試看這題比長短小問題吧！",
           "cognitiveChunks": [
-            "兩點之間直線最短"
+            "先核對題目數字、運算符號與單位，再套用剛才學到的步驟驗證"
           ],
           "warmupCheck": {
             "prompt": "想在白紙上畫出一條直直的線，用哪一種工具幫忙最好？",
@@ -635,19 +635,22 @@
           ],
           "analogyAnchor": "左邊盤子 3 顆水餃，媽媽又夾進 4 顆，合起來變 7 顆，寫成 3 + 4 = 7。",
           "visualSpec": {
-            "templateId": "flow_cause",
+            "templateId": "number_line",
             "params": {
-              "nodes": [
-                "原本有 3 顆",
-                "又夾入 4 顆 (+ 4)",
-                "一共有 7 顆 (= 7)"
-              ]
+              "min": 0,
+              "max": 10,
+              "highlight": 7
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "算式 3 + 4 = 7",
-                "anchorPointId": "step2"
+                "text": "從 0 開始數起",
+                "anchorPointId": "start"
+              },
+              {
+                "id": "l2",
+                "text": "向右跳代表越加越多",
+                "anchorPointId": "end"
               }
             ]
           },

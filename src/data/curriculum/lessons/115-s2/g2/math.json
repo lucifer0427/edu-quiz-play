@@ -26,29 +26,16 @@
           ],
           "analogyAnchor": "就像撲滿裡的 10 張 100 元鈔票，剛好可以去換成 1 張 1000 元大鈔票！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "place_value",
             "params": {
-              "leftTitle": "進位換算",
-              "leftPoints": [
-                "10 個十 ＝ 1 個百",
-                "10 張 100 元 ＝ 1000 元"
-              ],
-              "rightTitle": "比較大小",
-              "rightPoints": [
-                "先比百位誰大",
-                "百位一樣再比十位"
-              ]
+              "value": 635,
+              "places": 3
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "10個百是1000",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "先比百位大小",
-                "anchorPointId": "right"
+                "text": "百位十位個位積木數",
+                "anchorPointId": "bottom"
               }
             ]
           },

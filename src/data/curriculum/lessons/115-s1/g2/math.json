@@ -26,29 +26,16 @@
           ],
           "analogyAnchor": "就像存錢筒裡的 100 元鈔票、10 元硬幣和 1 元硬幣，各放一格才不會數錯！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "place_value",
             "params": {
-              "leftTitle": "100 元和 10 元",
-              "leftPoints": [
-                "1 張 100 元＝1 個百",
-                "10 個 10 元＝100 元"
-              ],
-              "rightTitle": "讀寫三位數",
-              "rightPoints": [
-                "百位放左邊、個位放右邊",
-                "十位沒有就寫 0"
-              ]
+              "value": 148,
+              "places": 3
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "百位在最左邊",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "沒有十位要補0",
-                "anchorPointId": "right"
+                "text": "點積木看百十個位",
+                "anchorPointId": "bottom"
               }
             ]
           },

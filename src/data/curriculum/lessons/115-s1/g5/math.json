@@ -26,29 +26,21 @@
           ],
           "analogyAnchor": "每天記錄體溫或零用錢存了多少，連成一條線就像記錄成長的路線圖。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "line_chart",
             "params": {
-              "leftTitle": "長條圖",
-              "leftPoints": [
-                "比較不同項目的數量",
-                "例如：最愛水果人數統計"
-              ],
-              "rightTitle": "折線圖",
-              "rightPoints": [
-                "觀察同一項目隨時間的變化",
-                "例如：七天中午氣溫變化"
+              "unit": "℃",
+              "points": [
+                "1月:16",
+                "2月:18",
+                "3月:21",
+                "4月:25"
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "長條圖比大小",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "折線圖看趨勢",
-                "anchorPointId": "right"
+                "text": "看斜線陡緩比較變化",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -251,29 +243,23 @@
           ],
           "analogyAnchor": "把兩根短吸管接在一起還比長吸管短或一樣長，就永遠沒辦法在上方碰頭變成三角形。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "rect_geometry",
             "params": {
-              "leftTitle": "三角形性質",
-              "leftPoints": [
-                "任兩邊和 ＞ 第三邊",
-                "內角和固定為 180°"
-              ],
-              "rightTitle": "四邊形與多邊形",
-              "rightPoints": [
-                "四邊形內角和＝360°",
-                "正多邊形每邊等長且每角相等"
-              ]
+              "shape": "parallelogram",
+              "base": 6,
+              "height": 4,
+              "unit": "cm"
             },
             "spatialLabels": [
               {
-                "id": "u3-l1",
-                "text": "內角和 180°",
-                "anchorPointId": "left"
+                "id": "l1",
+                "text": "底 6 cm",
+                "anchorPointId": "bottom"
               },
               {
-                "id": "u3-l2",
-                "text": "四邊形 360°",
-                "anchorPointId": "right"
+                "id": "l2",
+                "text": "垂直高 4 cm",
+                "anchorPointId": "height"
               }
             ]
           },
@@ -469,6 +455,30 @@
                 "text": "角錐側面三角形",
                 "anchorPointId": "right"
               }
+            ]
+          },
+          "factGroundingSourceId": "115-s1/g5/math#u5"
+        },
+        {
+          "sceneId": "s3d-prism-net",
+          "componentType": "SPATIAL_3D_SCENE",
+          "title": "立體形體與展開圖 3D 觀察",
+          "narrationText": "拖曳展開拉桿看看長方體展開後有幾組大小相同的相對面，再轉動觀察各面與邊長的對應關係！",
+          "cognitiveChunks": [
+            "長方體共有 6 個面，相對的兩面形狀與面積完全相同",
+            "利用 3D 展開與摺合檢查相鄰邊長是否能密合接在一起"
+          ],
+          "spatial3dSpec": {
+            "modelType": "NET_UNFOLD",
+            "params": {
+              "length": 4,
+              "width": 3,
+              "height": 2,
+              "unit": "cm"
+            },
+            "allowedControls": [
+              "UNFOLD_SLIDER",
+              "ORBIT_RESET"
             ]
           },
           "factGroundingSourceId": "115-s1/g5/math#u5"
@@ -864,18 +874,21 @@
           ],
           "analogyAnchor": "拿一半的零用錢（× 1/2）跟把零用錢平分成兩份（÷ 2），拿到手的金額完全一樣。",
           "visualSpec": {
-            "templateId": "flow_cause",
+            "templateId": "fraction_bar",
             "params": {
-              "nodes": [
-                "被除數 ÷ 除數",
-                "寫成分數 a/b",
-                "× 1/n 等於 ÷ n"
-              ]
+              "denominator": 4,
+              "numerator": 1,
+              "scaleFactor": 2
             },
             "spatialLabels": [
               {
-                "id": "u9-l1",
-                "text": "前數放上面 後數放下面",
+                "id": "l1",
+                "text": "乘以幾分之一看等分",
+                "anchorPointId": "top"
+              },
+              {
+                "id": "l2",
+                "text": "色塊佔全部幾份",
                 "anchorPointId": "bottom"
               }
             ]

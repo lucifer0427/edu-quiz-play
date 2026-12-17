@@ -504,7 +504,7 @@
           "title": "進場前暖身確認",
           "narrationText": "練習一題公里與公尺換算，確認百位補 0 沒有漏掉！",
           "cognitiveChunks": [
-            "1 公里 ＝ 1000 公尺"
+            "先核對題目數字、運算符號與單位，再套用剛才學到的步驟驗證"
           ],
           "warmupCheck": {
             "prompt": "把「6 公里 80 公尺」換算成公尺，結果是多少公尺？",
@@ -646,30 +646,23 @@
           ],
           "analogyAnchor": "全等三角形就像用同一片餅乾模具壓出來的兩塊餅乾，就算其中一塊轉了方向或翻面，大小和形狀依然完全一樣。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "rect_geometry",
             "params": {
-              "leftTitle": "依角度分類",
-              "leftPoints": [
-                "銳角：三個角都小於 90 度",
-                "直角：有一個 90 度角",
-                "鈍角：有一個大於 90 度角"
-              ],
-              "rightTitle": "依邊長分類",
-              "rightPoints": [
-                "正三角形：三邊等長、三角 60 度",
-                "等腰：兩腰等長、兩底角相等"
-              ]
+              "shape": "triangle",
+              "base": 6,
+              "height": 4,
+              "unit": "cm"
             },
             "spatialLabels": [
               {
-                "id": "u7-l1",
-                "text": "銳角須三個全小於90",
-                "anchorPointId": "left"
+                "id": "l1",
+                "text": "底邊與對應高垂直",
+                "anchorPointId": "bottom"
               },
               {
-                "id": "u7-l2",
-                "text": "等腰兩腰與兩底角相等",
-                "anchorPointId": "right"
+                "id": "l2",
+                "text": "高 4 cm",
+                "anchorPointId": "height"
               }
             ]
           },
@@ -922,7 +915,7 @@
           "title": "進場前暖身確認",
           "narrationText": "練習一題長度與二位小數換算，確認十分位補 0 的觀念！",
           "cognitiveChunks": [
-            "1 公分 ＝ 0.01 公尺"
+            "先核對題目數字、運算符號與單位，再套用剛才學到的步驟驗證"
           ],
           "warmupCheck": {
             "prompt": "一條跳繩長「2 公尺 8 公分」，用公尺作單位的二位小數記法是多少公尺？",

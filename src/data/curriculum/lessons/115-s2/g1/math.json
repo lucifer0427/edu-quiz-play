@@ -125,24 +125,17 @@
           ],
           "analogyAnchor": "8 需要 2 才能湊成 10，就像 10 格雞蛋盒已經放了 8 顆，再從旁邊拿 2 顆放滿一盒，剩下 3 顆在外面，合起來就是 13。",
           "visualSpec": {
-            "templateId": "flow_cause",
+            "templateId": "number_line",
             "params": {
-              "nodes": [
-                "算 8 + 5",
-                "8 + 2 湊成 10",
-                "10 + 3 = 13"
-              ]
+              "min": 0,
+              "max": 18,
+              "highlight": 13
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "5 分成 2 和 3",
-                "anchorPointId": "step2"
-              },
-              {
-                "id": "l2",
-                "text": "合起來 13",
-                "anchorPointId": "step3"
+                "text": "先湊滿 10 再往後數",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -332,24 +325,17 @@
           ],
           "analogyAnchor": "盒外有 4 顆蛋、盒內有 10 顆蛋，要拿走 8 顆時，直接從滿盒的 10 顆裡拿走 8 顆剩 2 顆，加上盒外 4 顆就是 6 顆。",
           "visualSpec": {
-            "templateId": "flow_cause",
+            "templateId": "number_line",
             "params": {
-              "nodes": [
-                "算 14 - 8",
-                "先算 10 - 8 = 2",
-                "再算 2 + 4 = 6"
-              ]
+              "min": 0,
+              "max": 18,
+              "highlight": 8
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "14 分成 10 和 4",
-                "anchorPointId": "step2"
-              },
-              {
-                "id": "l2",
-                "text": "最後加回 4",
-                "anchorPointId": "step3"
+                "text": "往回倒數找剩餘數量",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -637,29 +623,16 @@
           ],
           "analogyAnchor": "把 1 個 50 元硬幣拿去換成 10 元硬幣，就像 50 裡面有 5 個十，可以換到 5 個 10 元。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "place_value",
             "params": {
-              "leftTitle": "常用換算",
-              "leftPoints": [
-                "10 元 ＝ 2 個 5 元 ＝ 10 個 1 元",
-                "50 元 ＝ 5 個 10 元"
-              ],
-              "rightTitle": "100 元與數錢",
-              "rightPoints": [
-                "100 元 ＝ 2 個 50 元 ＝ 10 個 10 元",
-                "從大面額往小面額數"
-              ]
+              "value": 68,
+              "places": 2
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "50元＝5個10元",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "100元＝2個50元",
-                "anchorPointId": "right"
+                "text": "1 個十換 10 個一",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -743,24 +716,16 @@
           ],
           "analogyAnchor": "買東西拿 10 元和 1 元算錢：1 元湊滿 10 個就能換成 1 個 10 元硬幣；1 元不夠付就把 1 個 10 元換成 10 個 1 元。",
           "visualSpec": {
-            "templateId": "flow_cause",
+            "templateId": "place_value",
             "params": {
-              "nodes": [
-                "算 36 + 15",
-                "個位 6+5=11 (換1個十)",
-                "十位 3+1+1=5，共 51"
-              ]
+              "value": 54,
+              "places": 2
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "滿10進1個十",
-                "anchorPointId": "step2"
-              },
-              {
-                "id": "l2",
-                "text": "答案是 51",
-                "anchorPointId": "step3"
+                "text": "十位與個位分開對齊",
+                "anchorPointId": "bottom"
               }
             ]
           },
