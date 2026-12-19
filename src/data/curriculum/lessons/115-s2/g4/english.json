@@ -100,12 +100,12 @@
           "warmupCheck": {
             "prompt": "英文數字「twenty-seven」代表哪一個阿拉伯數字？",
             "options": [
-              "27",
               "17",
+              "27",
               "72",
               "26"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "完全正確！twenty 是 20，seven 是 7，合起來就是 27。",
             "feedbackRetry": "twenty 是「二十」，再看看後面的 seven 是幾喔！"
           },
@@ -200,11 +200,11 @@
             "prompt": "晚上十點了，想提醒妹妹「該去睡覺了」，哪一句英文文法完全正確？",
             "options": [
               "It's time to going to bed.",
-              "It's time to go to bed.",
               "It's time go to bed.",
+              "It's time to go to bed.",
               "What time is bed?"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "完全正確！to 後面要接原形動詞 go，不能加 -ing。",
             "feedbackRetry": "記得 \"It's time to\" 後面必須接不加 -ing 的原形動詞喔！"
           },
@@ -308,10 +308,10 @@
             "options": [
               "I am read.",
               "I reading.",
-              "I am reading.",
-              "It's reading."
+              "It's reading.",
+              "I am reading."
             ],
-            "answerIndex": 2,
+            "answerIndex": 3,
             "feedbackCorrect": "完全正確！be 動詞 am 和字尾 -ing 都有寫出來，就是標準的現在進行式。",
             "feedbackRetry": "記得回答「我正在……」時，am 和 -ing 兩個好朋友缺一不可喔！"
           },
@@ -413,12 +413,12 @@
           "warmupCheck": {
             "prompt": "下列哪一組「問句與回答」配對完全正確？",
             "options": [
-              "What time is it? — I am singing.",
+              "What are you doing? — I am writing my homework.",
               "What are you doing? — It's ten o'clock.",
               "What time is it? — Yes, I am.",
-              "What are you doing? — I am writing my homework."
+              "What time is it? — I am singing."
             ],
-            "answerIndex": 3,
+            "answerIndex": 0,
             "feedbackCorrect": "完全正確！問「正在做什麼」就回答「我正在寫功課」。",
             "feedbackRetry": "注意問句是問時間（time）還是問動作（doing），別答非所問喔！"
           },
@@ -520,12 +520,12 @@
           "warmupCheck": {
             "prompt": "晚上準備上床睡覺的「臥室」，英文單字是哪一個？",
             "options": [
-              "bedroom",
               "bathroom",
+              "bedroom",
               "kitchen",
               "living room"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "完全正確！bed（床）加上 room（房間）就是 bedroom（臥室）。",
             "feedbackRetry": "臥室裡面有床（bed），把 bed 和 room 合起來看喔！"
           },
@@ -629,11 +629,11 @@
             "prompt": "想表達「鉛筆在鉛筆盒裡面」，下列哪一個介系詞正確？\"The pencil is ___ the pencil case.\"",
             "options": [
               "on",
-              "in",
               "under",
+              "in",
               "between"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "完全正確！在容器或房間「裡面」用介系詞 in。",
             "feedbackRetry": "鉛筆被收進鉛筆盒「裡面」去了，要用兩個字母的 in 喔！"
           },
@@ -738,10 +738,10 @@
             "options": [
               "Where are you? — It's under the chair.",
               "Where's my bag? — I'm in the bedroom.",
-              "Where's my bag? — It's on the sofa in the living room.",
-              "Where are you? — It's nine o'clock."
+              "Where are you? — It's nine o'clock.",
+              "Where's my bag? — It's on the sofa in the living room."
             ],
-            "answerIndex": 2,
+            "answerIndex": 3,
             "feedbackCorrect": "完全正確！問「我的包包在哪裡」，用單數物品代名詞 It's 回答在客廳沙發上。",
             "feedbackRetry": "記得問「你（you）」要答 I'm，問「包包（bag）」要答 It's 喔！"
           },

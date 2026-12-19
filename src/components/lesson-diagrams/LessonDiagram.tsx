@@ -26,6 +26,12 @@ import {
   PlaceValueTemplate,
   RectGeometryTemplate,
 } from './templates/MathDiagrams';
+import {
+  LightOpticsTemplate,
+  MagnetForceTemplate,
+  PlantAnatomyTemplate,
+  WaterStatesTemplate,
+} from './templates/ScienceDiagrams';
 
 interface LessonDiagramProps {
   spec: LessonVisualSpec;
@@ -151,6 +157,34 @@ function resolveDefaultInteractiveParam(spec: LessonVisualSpec) {
       step: 1,
     };
   }
+  if (spec.templateId === 'magnet_force') {
+    return {
+      key: 'state',
+      label: '切換實驗情境 (0 / 1)',
+      min: 0,
+      max: 1,
+      step: 1,
+    };
+  }
+  if (spec.templateId === 'light_optics') {
+    return {
+      key: 'angle',
+      label: '調整角度／力度',
+      min: 15,
+      max: 75,
+      step: 15,
+      unit: '°',
+    };
+  }
+  if (spec.templateId === 'water_states') {
+    return {
+      key: 'level',
+      label: '切換現象焦點',
+      min: 0,
+      max: 2,
+      step: 1,
+    };
+  }
   return undefined;
 }
 
@@ -168,6 +202,9 @@ export function LessonDiagram({
     }
     if (activeInteractive.key === 'minute') {
       return numParam(p, 'minute', numParam(p, 'minutes', activeInteractive.min));
+    }
+    if (activeInteractive.key === 'angle') {
+      return numParam(p, 'angle', 45);
     }
     if (activeInteractive.key === 'highlightSegment' && p.highlightSegment === undefined) {
       return typeof activeStepIndex === 'number' ? activeStepIndex : activeInteractive.min;
@@ -325,6 +362,42 @@ export function LessonDiagram({
         );
       case 'clock_face':
         return <ClockFaceTemplate params={effectiveParams} labels={labels} />;
+      case 'plant_anatomy':
+        return (
+          <PlantAnatomyTemplate
+            params={effectiveParams}
+            labels={labels}
+            activeIndex={activeIndex}
+            onSelectNode={handleSelectNode}
+          />
+        );
+      case 'magnet_force':
+        return (
+          <MagnetForceTemplate
+            params={effectiveParams}
+            labels={labels}
+            activeIndex={activeIndex}
+            onSelectNode={handleSelectNode}
+          />
+        );
+      case 'light_optics':
+        return (
+          <LightOpticsTemplate
+            params={effectiveParams}
+            labels={labels}
+            activeIndex={activeIndex}
+            onSelectNode={handleSelectNode}
+          />
+        );
+      case 'water_states':
+        return (
+          <WaterStatesTemplate
+            params={effectiveParams}
+            labels={labels}
+            activeIndex={activeIndex}
+            onSelectNode={handleSelectNode}
+          />
+        );
       default:
         return null;
     }
@@ -345,7 +418,7 @@ export function LessonDiagram({
               type="button"
               onClick={() => onNodeSpeak(focusedNode.detail)}
               aria-label="再聽一次節點說明"
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-amber-300 bg-white px-2 py-1 text-[11px] font-black text-amber-900 hover:bg-amber-100"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-xs font-black text-amber-900 hover:bg-amber-100"
             >
               <Volume2 className="h-3 w-3" />
               <span>朗讀</span>

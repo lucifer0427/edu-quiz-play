@@ -5,6 +5,7 @@ import type { Question, Stage } from '../../types/quiz';
 import * as speechModule from '../../utils/speech';
 import { buildHintLevels } from '../../utils/workedExample';
 import { BattleArena } from '../BattleArena';
+import { LessonDiagram } from '../lesson-diagrams/LessonDiagram';
 
 function createEnglishStage(): Stage {
   return {
@@ -543,5 +544,170 @@ describe('Bilingual TTS & Local Language Auto-Read Guards', () => {
       speakSpy.mockRestore();
     }
   });
+
+  it('LessonDiagram renders Science templates, updates interactive state on + button, and triggers onNodeSpeak', () => {
+    const speakSpy = vi.fn();
+
+    const { rerender, unmount } = render(
+      <LessonDiagram
+        spec={{
+          templateId: 'plant_anatomy',
+          params: { mode: 'plant' },
+          spatialLabels: [{ id: 'l1', text: '點構造認識植物', anchorPointId: 'p1' }],
+        }}
+        onNodeSpeak={speakSpy}
+      />,
+    );
+    expect(screen.getByRole('img', { name: '生物構造與棲地特徵互動圖解' })).toBeInTheDocument();
+    const plantZones = screen.getAllByRole('button');
+    fireEvent.click(plantZones[0]);
+    expect(speakSpy).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <LessonDiagram
+        spec={{
+          templateId: 'magnet_force',
+          params: { mode: 'poles', state: 0 },
+          spatialLabels: [{ id: 'l1', text: '切換磁極狀態', anchorPointId: 'p1' }],
+        }}
+        onNodeSpeak={speakSpy}
+      />,
+    );
+    expect(screen.getByRole('img', { name: /異極相吸/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '增加 切換實驗情境 (0 / 1)' }));
+    expect(screen.getByRole('img', { name: /同極相斥/ })).toBeInTheDocument();
+
+    rerender(
+      <LessonDiagram
+        spec={{
+          templateId: 'light_optics',
+          params: { mode: 'reflection', angle: 45 },
+          spatialLabels: [{ id: 'l1', text: '調整入射角', anchorPointId: 'p1' }],
+        }}
+        onNodeSpeak={speakSpy}
+      />,
+    );
+    expect(screen.getByText('45 °')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '增加 調整角度／力度' }));
+    expect(screen.getByText('60 °')).toBeInTheDocument();
+
+    rerender(
+      <LessonDiagram
+        spec={{
+          templateId: 'water_states',
+          params: { mode: 'states', level: 0 },
+          spatialLabels: [{ id: 'l1', text: '切換水的三態', anchorPointId: 'p1' }],
+        }}
+        onNodeSpeak={speakSpy}
+      />,
+    );
+    expect(screen.getByRole('img', { name: '物質與水現象科學圖解' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '增加 切換現象焦點' }));
+    expect(screen.getByText('1')).toBeInTheDocument();
+
+    unmount();
+  });
+
+  it('BattleArena renders prominent 朗讀給我聽 CTA with min-h-[48px] for Grade 1-2 non-local-language stages', () => {
+    const isSupportedSpy = vi.spyOn(speechModule, 'isSpeechSupported').mockReturnValue(true);
+    const speakSpy = vi.spyOn(speechModule, 'speakText').mockImplementation(() => {});
+
+    const g1LifeStage: Stage = {
+      ...createEnglishStage(),
+      id: 'stage-g1-life-read',
+      subjectId: 'life',
+      title: '一年級生活課',
+      questions: [
+        {
+          id: 'g1-life-read-q1',
+          prompt: '早上進校門見到師長時應該怎麼做？',
+          options: ['微笑問好', '低頭走過', '大聲尖叫', '吐舌頭'],
+          answerIndex: 0,
+          explanation: '見到師長要親切微笑問好，做個有禮貌的好寶寶。',
+          hint: '想想早上見面最溫暖有禮貌的互動！',
+          speechText: '早上進校門見到師長時應該怎麼做？',
+        },
+      ],
+    };
+
+    try {
+      render(
+        <BattleArena
+          stage={g1LifeStage}
+          selectedAvatarId="hero-knight"
+          currentXp={0}
+          focusMode={true}
+          onFinishBattle={vi.fn()}
+          onExit={vi.fn()}
+        />,
+      );
+
+      const readBtn = screen.getByRole('button', { name: /朗讀給我聽/ });
+      expect(readBtn).toBeInTheDocument();
+      expect(readBtn.className).toContain('min-h-[48px]');
+    } finally {
+      isSupportedSpy.mockRestore();
+      speakSpy.mockRestore();
+    }
+  });
+
+  it('LessonPlayer renders shuffled WARMUP_CHECK options, gives retry feedback on wrong choice, and unlocks on correct choice', async () => {
+    const { LessonPlayer } = await import('../LessonPlayer');
+    const sciStage: Stage = {
+      ...createEnglishStage(),
+      id: 'stage-warmup-check',
+      subjectId: 'science',
+      curriculum: { academicYear: 115, semester: 1, grade: 3 },
+      title: '植物的部位',
+    };
+    const sciLesson: import('../../types/lesson').LessonScript = {
+      schemaVersion: '2026.1',
+      lessonId: 'lesson-warmup-check',
+      stageId: 'stage-warmup-check',
+      subject: 'SCIENCE_SOCIAL',
+      ageBand: 'AGE_9_12_UPPER',
+      title: '植物身體的分工',
+      scenes: [
+        {
+          sceneId: 's1',
+          componentType: 'WARMUP_CHECK',
+          title: '暖身小試',
+          narrationText: '植物的各個部位分工合作讓植株健康成長。',
+          cognitiveChunks: ['根能抓土吸水', '葉能進行光合作用'],
+          factGroundingSourceId: '115-s1/g3/science#u1',
+          warmupCheck: {
+            prompt: '植物的哪一個部位主要深入泥土吸收水分並固定植物？',
+            options: ['根部', '花瓣', '種子', '葉緣'],
+            answerIndex: 0,
+            feedbackCorrect: '答對了！根部抓緊土壤並吸收水分與礦物質。',
+            feedbackRetry: '再想想喔！長在地底下負責抓土與吸水的是哪個部位？',
+          },
+        },
+      ],
+    };
+
+    render(
+      <LessonPlayer
+        lesson={sciLesson}
+        stage={sciStage}
+        alreadyCompleted={false}
+        onCompleteAndStartQuiz={vi.fn()}
+        onCompleteAndExit={vi.fn()}
+        onExit={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText(/請先答對上方暖身小試/)).toBeDisabled();
+
+    // Pick a wrong option first
+    fireEvent.click(screen.getByRole('button', { name: /花瓣/ }));
+    expect(screen.getByText(/再想想喔！/)).toBeInTheDocument();
+
+    // Pick the correct option by text (handles shuffled option order)
+    fireEvent.click(screen.getByRole('button', { name: /根部/ }));
+    expect(screen.getByText(/答對了！根部抓緊土壤/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /完成學習，進入實戰驗證/ })).toBeEnabled();
+  });
 });
+
 

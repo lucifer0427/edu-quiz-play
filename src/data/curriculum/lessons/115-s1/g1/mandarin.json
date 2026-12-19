@@ -49,7 +49,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「聆聽故事一、第一課手拉手」例題，依序核對思考步驟，別誤踩「還沒看清兩個括號要填同一個字，就隨手亂選」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：一本；一隻；一枝",
             "成語與表達歸納：一張；一棵；一輛"
@@ -71,18 +71,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「聆聽故事一、第一課手拉手」的「字數「一」念作 ㄧ，「二」用在二月、十二」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「聆聽故事一、第一課手拉手」細節：別落入「還沒看清兩個括號要填同一個字，就隨手亂選」"
           ],
           "warmupCheck": {
             "prompt": "下課時，想用完整又清楚的句子告訴同學自己喜歡跑步，哪一句說得最完整？",
             "options": [
               "操場跑步。",
-              "下課時，我喜歡和同學一起在操場跑步。",
-              "喜歡操場玩"
+              "喜歡操場玩",
+              "下課時，我喜歡和同學一起在操場跑步。"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "太棒了！有時間「下課時」、主角「我和同學」、動作「跑步」，句子既清楚又完整！",
             "feedbackRetry": "想一想：完整的句子要有「誰」和「做什麼事」才聽得懂喔！"
           },
@@ -133,7 +133,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「排一排」例題，依序核對思考步驟，別誤踩「不管這句話是不是在問問題」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：一顆；一條；一座",
             "成語與表達歸納：一朵；一雙"
@@ -155,18 +155,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「排一排」的「問別人問題時，句尾一定要寫問號」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「排一排」細節：別落入「不管這句話是不是在問問題」"
           ],
           "warmupCheck": {
             "prompt": "「（ ）家一起排隊去洗手」，括號裡最適合填入哪一個國字？",
             "options": [
-              "小",
+              "大",
               "人",
-              "大"
+              "小"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！「大家」是指全體同學或很多人在一起，寫作「大」！",
             "feedbackRetry": "念念看「大家」和「大人」常用哪個字表示全體呢？"
           },
@@ -217,7 +217,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「聆聽故事二、第三課來數數」例題，依序核對思考步驟，別誤踩「只檢查第一個空格，沒把字放進第二個詞」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：一雙；一把；一張",
             "成語與表達歸納：一條"
@@ -239,18 +239,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「聆聽故事二、第三課來數數」的「「水」常見詞有喝水、水果」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「聆聽故事二、第三課來數數」細節：別落入「只檢查第一個空格，沒把字放進第二個詞」"
           ],
           "warmupCheck": {
             "prompt": "形容草地上有一頭羊和一盆花，哪一組量詞說法最正確？",
             "options": [
-              "一隻小羊、一朵花朵",
               "一張小羊、一本花朵",
+              "一隻小羊、一朵花朵",
               "一枝小羊、一條花朵"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "完全正確！小動物用「隻」，植物開出的花用「朵」！",
             "feedbackRetry": "大聲念念看：「一隻小羊」和「一顆／一朵花」，哪一個聽起來最順耳？"
           },
@@ -301,7 +301,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「找一找、統整活動一」例題，依序核對思考步驟，別誤踩「把「日（太陽、日子）」和「目（眼睛）」多一橫」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：一隻；一顆"
           ],
@@ -322,18 +322,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「找一找、統整活動一」的「「日出、生日」都和太陽或日子有關，要填「日」」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「找一找、統整活動一」細節：別落入「把「日（太陽、日子）」和「目（眼睛）」多一橫」"
           ],
           "warmupCheck": {
             "prompt": "下面哪一個詞語用的「日」字完全正確？",
             "options": [
               "目出東方",
-              "生日快樂",
-              "星白"
+              "星白",
+              "生日快樂"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "太棒了！「生日」就是出生的日子，用「日」才正確！",
             "feedbackRetry": "找一找哪個詞跟時間、日子有關係喔！"
           },
@@ -384,7 +384,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「聆聽故事三、第五課雨來了」例題，依序核對思考步驟，別誤踩「把「口」和「日」混用，沒注意「口」中間是空的」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：一輪；一張"
           ],
@@ -405,18 +405,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「聆聽故事三、第五課雨來了」的「「手」讀 ㄕㄡˇ，「口」讀 ㄎㄡˇ」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「聆聽故事三、第五課雨來了」細節：別落入「把「口」和「日」混用，沒注意「口」中間是空的」"
           ],
           "warmupCheck": {
             "prompt": "下雨天想拿雨傘時，主要會用到身體的哪個部位？配對正確注音是哪一組？",
             "options": [
-              "口（ㄎㄡˇ）",
+              "手（ㄕㄡˇ）",
               "耳（ㄦˇ）",
-              "手（ㄕㄡˇ）"
+              "口（ㄎㄡˇ）"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！用手（ㄕㄡˇ）撐傘把傘打開，不會淋濕！",
             "feedbackRetry": "想想看哪個字代表拿東西的身體部位，念念它的注音！"
           },
@@ -467,7 +467,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「山坡上的學校」例題，依序核對思考步驟，別誤踩「寫「花」或「草」時忘記寫上面的「艹」」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：一架"
           ],
@@ -488,18 +488,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「山坡上的學校」的「「艹」在字的最上面，表示多半跟植物有關」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「山坡上的學校」細節：別落入「寫「花」或「草」時忘記寫上面的「艹」」"
           ],
           "warmupCheck": {
             "prompt": "看到字的最上方有「艹」這個部件，下面哪一組兩個字都最有可能是植物？",
             "options": [
-              "花、草",
               "水、冰",
+              "花、草",
               "打、拍"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "太聰明了！「花」和「草」都有草字頭「艹」，都是大自然裡的植物！",
             "feedbackRetry": "找找看哪兩個字頭上長著兩根小芽「艹」吧！"
           },
@@ -550,7 +550,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「聆聽故事四、第七課值日生」例題，依序核對思考步驟，別誤踩「念「吃」時忘了捲舌」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：一列；一艘；一杯",
             "成語與表達歸納：一碗"
@@ -572,18 +572,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「聆聽故事四、第七課值日生」的「「羊」是 animal 動物讀作 ㄧㄤˊ」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「聆聽故事四、第七課值日生」細節：別落入「念「吃」時忘了捲舌」"
           ],
           "warmupCheck": {
             "prompt": "班上輪流整理教室、幫老師擦黑板的小幫手叫做什麼呢？",
             "options": [
               "公車司機",
-              "值日生",
-              "運動員"
+              "運動員",
+              "值日生"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "答對了！大家輪流當值日生，就能把教室照顧得乾乾淨淨！",
             "feedbackRetry": "這課的題目就提到了這個每天在教室輪流服務的名稱喔！"
           },
@@ -634,7 +634,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「運動會」例題，依序核對思考步驟，別誤踩「把平舌音「走（ㄗㄡˇ）」誤選為其他捲舌注音」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：一顆；一根"
           ],
@@ -655,18 +655,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「運動會」的「「門」讀作 ㄇㄣˊ，像左右兩扇門板」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「運動會」細節：別落入「把平舌音「走（ㄗㄡˇ）」誤選為其他捲舌注音」"
           ],
           "warmupCheck": {
             "prompt": "哪一個字看起來就像左右兩扇合起來的大門呢？",
             "options": [
-              "山",
+              "門",
               "羊",
-              "門"
+              "山"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "完全正確！「門」左右兩邊就像打開進出的大門！",
             "feedbackRetry": "看看哪個字的形狀方方正正，像教室前後的進出口吧！"
           },
@@ -717,7 +717,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「做卡片、統整活動二」例題，依序核對思考步驟，別誤踩「寫「看」時把下面的「目（兩橫）」少寫一橫變成」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：一副；一扇；一件",
             "成語與表達歸納：一條"
@@ -739,18 +739,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「做卡片、統整活動二」的「「看」上面是手「龵」，下面是眼睛「目」」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「做卡片、統整活動二」細節：別落入「寫「看」時把下面的「目（兩橫）」少寫一橫變成」"
           ],
           "warmupCheck": {
             "prompt": "把「手」放在「目」上方往遠處望去，組起來是哪一個字？",
             "options": [
-              "看",
               "聽",
+              "看",
               "說"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "太強了！手在眼睛上方就是「看」，眼睛的「目」裡面有兩橫喔！",
             "feedbackRetry": "想想看和用眼睛「觀察」有關的是哪個動作字！"
           },
@@ -801,7 +801,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「紙飛機」例題，依序核對思考步驟，別誤踩「寫「太陽」的「太」時少寫下面那一點變成「大」」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：一道；一陣"
           ],
@@ -822,18 +822,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「紙飛機」的「「陽」讀作 ㄧㄤˊ，「太陽」照亮大地」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「紙飛機」細節：別落入「寫「太陽」的「太」時少寫下面那一點變成「大」」"
           ],
           "warmupCheck": {
             "prompt": "下面哪一個詞語裡的「太」字寫法與意思都正確？",
             "options": [
               "犬陽公公",
-              "太陽公公（太字有一點）",
-              "大陽公公（沒加點）"
+              "大陽公公（沒加點）",
+              "太陽公公（太字有一點）"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "完全正確！「大」下面多一點才是「太」，太陽的太一定要記得這一點！",
             "feedbackRetry": "找一找字形為「大」下面有一小點的字喔！"
           },
@@ -884,7 +884,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「一起走」例題，依序核對思考步驟，別誤踩「把言字旁「訁」寫成豎心旁「忄」或忘了寫右半邊」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：一個；一部"
           ],
@@ -905,18 +905,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「一起走」的「「訁（言字旁）」在字左邊，代表和說話」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「一起走」細節：別落入「把言字旁「訁」寫成豎心旁「忄」或忘了寫右半邊」"
           ],
           "warmupCheck": {
             "prompt": "觀察部首小祕密：哪一個字的左邊有「言字旁（訁）」，代表和說話有關？",
             "options": [
-              "雲",
+              "說",
               "走",
-              "說"
+              "雲"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！「說」字左邊是言字旁「訁」，說話、講故事都離不開它！",
             "feedbackRetry": "看看三個字裡哪一個左邊帶着小小的「言」字旁呢？"
           },
@@ -967,7 +967,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「大風吹」例題，依序核對思考步驟，別誤踩「念「大風吹」的「吹（ㄔㄨㄟ）」時少了捲舌」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：一支；一枝"
           ],
@@ -988,18 +988,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「大風吹」的「「陪」念 ㄆㄟˊ，「陪伴」表示在身邊一起作伴」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「大風吹」細節：別落入「念「大風吹」的「吹（ㄔㄨㄟ）」時少了捲舌」"
           ],
           "warmupCheck": {
             "prompt": "讀讀詞語「陪伴」，字首「陪」的正確注音是哪一個？",
             "options": [
-              "ㄆㄟˊ",
               "ㄅㄟˋ",
+              "ㄆㄟˊ",
               "ㄇㄟˊ"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "念得很準！「陪」念作 ㄆㄟˊ（第二聲），代表在身旁一起玩！",
             "feedbackRetry": "大聲念出「陪我玩」的「陪」，聽聽聲母是 ㄅ、ㄆ 還是 ㄇ？"
           },
@@ -1050,7 +1050,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「火車過山洞」例題，依序核對思考步驟，別誤踩「把「綠（ㄌㄩˋ）」的注音和「路（ㄌㄨˋ）」混」陷阱！",
           "cognitiveChunks": [
             "避錯重點：把「綠（ㄌㄩˋ）」的注音和「路（ㄌㄨˋ）」混淆，忘記拼寫成 ㄌㄩˋ"
           ],
@@ -1071,18 +1071,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「火車過山洞」的「「綠」念作 ㄌㄩˋ（撮口音 ㄩ）」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「火車過山洞」細節：別落入「把「綠（ㄌㄩˋ）」的注音和「路（ㄌㄨˋ）」混」"
           ],
           "warmupCheck": {
             "prompt": "草地和樹葉常常是什麼顏色？哪一組字音配對最正確？",
             "options": [
               "香（ㄒㄧㄤ）色",
-              "綠（ㄌㄩˋ）",
-              "綠（ㄌㄨˋ）"
+              "綠（ㄌㄨˋ）",
+              "綠（ㄌㄩˋ）"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "完全正確！綠色念作 ㄌㄩˋ，發音時嘴唇要圓圓嘟起來念「ㄩ」！",
             "feedbackRetry": "念念看「綠茶、綠色」的第一個字，嘴唇要扁扁的「ㄨ」還是圓圓的「ㄩ」？"
           },
@@ -1133,7 +1133,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「統整活動一」例題，依序核對思考步驟，別誤踩「寫「書」時忘記中間直豎要貫穿到下面「曰」上」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：小；矮；短",
             "成語與表達歸納：少"
@@ -1155,18 +1155,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「統整活動一」的「「書」念作 ㄕㄨ，書本、書包都用它」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「統整活動一」細節：別落入「寫「書」時忘記中間直豎要貫穿到下面「曰」上」"
           ],
           "warmupCheck": {
             "prompt": "每天上學裝課本和聯絡簿背在背上的是哪一樣物品？",
             "options": [
-              "花盆",
+              "書包",
               "水壺",
-              "書包"
+              "花盆"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！自己整理好書包（ㄕㄨ ㄅㄠ），上學就不會忘東忘西！",
             "feedbackRetry": "看看選項裡哪一個可以裝下課本和鉛筆盒！"
           },
@@ -1217,7 +1217,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「請問」例題，依序核對思考步驟，別誤踩「發「請問」的「請（ㄑㄧㄥˇ）」與」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：熱；白；下",
             "成語與表達歸納：右"
@@ -1239,18 +1239,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「請問」的「「樹」左邊有「木」，和樹木有關，讀 ㄕㄨˋ」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「請問」細節：別落入「發「請問」的「請（ㄑㄧㄥˇ）」與」"
           ],
           "warmupCheck": {
             "prompt": "想有禮貌地向老師請教問題，句子開頭加上哪兩個字最合適？",
             "options": [
-              "請問老師，",
               "隨便問一下",
+              "請問老師，",
               "喂，告訴我"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "非常有禮貌！說出「請問……」，老師和同學都會很開心幫忙解答！",
             "feedbackRetry": "想一想這一課的課名就是哪兩個有禮貌的字呢？"
           },
@@ -1313,7 +1313,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「七彩的滑梯」例題，依序核對思考步驟，別誤踩「把「游泳」的「游」寫成沒有三點水的字」陷阱！",
           "cognitiveChunks": [
             "避錯重點：把「游泳」的「游」寫成沒有三點水的字，或念錯「游（ㄧㄡˊ）」"
           ],
@@ -1334,18 +1334,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「七彩的滑梯」的「「游」左邊有三點水「氵」」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「七彩的滑梯」細節：別落入「把「游泳」的「游」寫成沒有三點水的字」"
           ],
           "warmupCheck": {
             "prompt": "看到「小魚在水裡快活地□□」時，最適合填哪一個帶有三點水的字？",
             "options": [
               "飛（飛翔）",
-              "游（游泳）",
-              "跑（跑步）"
+              "跑（跑步）",
+              "游（游泳）"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "完全正確！小魚在「水」裡移動，當然要用三點水「氵」的「游」！",
             "feedbackRetry": "找找看哪一個字左邊藏著跟水有關的三點水「氵」喔！"
           },
@@ -1396,7 +1396,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「秋千」例題，依序核對思考步驟，別誤踩「口語數兩個東西時說「兩個」」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：舊；重；近",
             "成語與表達歸納：淺；細"
@@ -1418,18 +1418,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「秋千」的「「二」兩橫，讀 ㄦˋ」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「秋千」細節：別落入「口語數兩個東西時說「兩個」」"
           ],
           "warmupCheck": {
             "prompt": "「秋千越盪越高，好像快碰到雲朵！」這句話最適合用什麼語氣讀出來？",
             "options": [
-              "小聲害怕的語氣",
+              "驚奇又開心的語氣",
               "生氣難過的語氣",
-              "驚奇又開心的語氣"
+              "小聲害怕的語氣"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "太棒了！溜滑梯和盪秋千都是好玩的遊戲，讀起來要開朗有精神！",
             "feedbackRetry": "盪高高看到天空和雲朵時，心裡通常是開心還是生氣呢？"
           },
@@ -1485,7 +1485,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「回音」例題，依序核對思考步驟，別誤踩「念「小（ㄒㄧㄠˇ）」和「少（ㄕㄠˇ）」混淆」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：濕；暗；苦",
             "成語與表達歸納：甜"
@@ -1507,18 +1507,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「回音」的「大聲音碰到大山壁反射回來就是「回音」」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「回音」細節：別落入「念「小（ㄒㄧㄠˇ）」和「少（ㄕㄠˇ）」混淆」"
           ],
           "warmupCheck": {
             "prompt": "為什麼對著空曠的山谷大喊「哈囉」，過一下子會聽到自己的聲音再傳回來？",
             "options": [
-              "因為聲音傳出去撞到山壁反彈回來（回音）",
               "因為風太大把字吹散了",
+              "因為聲音傳出去撞到山壁反彈回來（回音）",
               "因為山裡有隱形的朋友在學我說話"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "答對了！聲音遇到山壁反彈回來，就是自然界好玩的回音現象！",
             "feedbackRetry": "課文題目《回音》的「回」就是彈回來的意思喔！"
           },
@@ -1587,7 +1587,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「統整活動二」例題，依序核對思考步驟，別誤踩「寫「火」字筆順錯，忘記先點外邊兩點再寫人」陷阱！",
           "cognitiveChunks": [
             "避錯重點：寫「火」字筆順錯，忘記先點外邊兩點再寫人，導致字型散開"
           ],
@@ -1608,18 +1608,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「統整活動二」的「「水」是 ㄕㄨㄟˇ，「火」用來組成火車」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「統整活動二」細節：別落入「寫「火」字筆順錯，忘記先點外邊兩點再寫人」"
           ],
           "warmupCheck": {
             "prompt": "下面哪一個字最可能跟「水」有關係？",
             "options": [
               "樹",
-              "游",
-              "燒"
+              "燒",
+              "游"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "猜得太準了！「游」字左邊有三點水「氵」，一看就知道跟水有關！",
             "feedbackRetry": "找字左邊有三個點點「氵」的字就對囉！"
           },
@@ -1670,7 +1670,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「第一冊來閱讀：妹妹寫的字」例題，依序核對思考步驟，別誤踩「把「日（方太陽）」和「月（彎月）」混淆」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：還；拉；降",
             "成語與表達歸納：落"
@@ -1692,18 +1692,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「第一冊來閱讀：妹妹寫的字」的「閱讀故事先看圖猜大意」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「第一冊來閱讀：妹妹寫的字」細節：別落入「把「日（方太陽）」和「月（彎月）」混淆」"
           ],
           "warmupCheck": {
             "prompt": "把「日」和「月」拼在左右兩邊，變成「明亮、明天」的哪一個字？",
             "options": [
-              "朋",
+              "明",
               "晴",
-              "明"
+              "朋"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "好棒！「日」和「月」一起發光，就是「明」亮！",
             "feedbackRetry": "左邊是「日」、右邊是「月」，把它們靠在一起看看是哪個字！"
           },
@@ -1754,7 +1754,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「課程統整：總複習」例題，依序核對思考步驟，別誤踩「寫「天」時上面寫成「大」下面再隨便加一橫」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：醜；臭；瘦",
             "成語與表達歸納：閒"
@@ -1776,18 +1776,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「課程統整：總複習」的「「天空、今天」都用到代表頭頂大穹蒼的「天」」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「課程統整：總複習」細節：別落入「寫「天」時上面寫成「大」下面再隨便加一橫」"
           ],
           "warmupCheck": {
             "prompt": "讀到同學的筆記「我愛看書」，怎樣檢查這句話已經完整準備好了？",
             "options": [
-              "確認句子裡有誰做什麼",
               "不用管標點符號直接交卷",
+              "確認句子裡有誰做什麼",
               "把字全部連在一起不用空格或標點"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "完全通關！句意完整加上正確標點，別人一看就懂你的想法！（完整重點：確認句子裡有誰做什麼，最後加上句號「。」）",
             "feedbackRetry": "想一想完整的一句話結束時，應該補上什麼？"
           },

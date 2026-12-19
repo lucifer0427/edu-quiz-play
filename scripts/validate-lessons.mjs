@@ -36,6 +36,10 @@ const ALLOWED_TEMPLATES = new Set([
   'lever_balance',
   'circuit_switch',
   'word_parts',
+  'plant_anatomy',
+  'magnet_force',
+  'light_optics',
+  'water_states',
 ]);
 const BANNED_SEDUCTIVE_TOKENS = [
   '吉祥物',

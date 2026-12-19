@@ -483,9 +483,26 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
       if (/較少(?:同|動|算|配|像|受|再|講話)/.test(combinedQText)) {
         errors.push(`題目含機械替換語病（較少同/動/算）：${rel} (${q.id})`);
       }
+      const promptStr = String(q.prompt ?? '').trim();
+      if (
+        /^(?:形近字與用字辨析|句型與表達練習|語文應用與閱讀策略|閱讀與表達策略|修辭與寫作技巧|文法挑戰|運用文本習得的知識解決生活問題|配合安全教育|搭配家庭教育|配合環境教育|配合戶外教育|節慶教學)[（(]/.test(
+          promptStr,
+        )
+      ) {
+        errors.push(`題幹殘留教師版／課綱機械前綴：${rel} (${q.id})`);
+      }
+      if (promptStr.includes('））')) {
+        errors.push(`題幹殘留雙右括號（）：${rel} (${q.id})`);
+      }
       if (path.basename(file) === 'english.json') {
-        const pStr = String(q.prompt ?? '').trim();
+        const pStr = promptStr;
         const spStr = String(q.speechText ?? '').trim();
+        if (
+          (pack.grade === 1 || pack.grade === 2) &&
+          !/[\u4e00-\u9fff]/.test(pStr)
+        ) {
+          errors.push(`低年級英語題幹不得為純英文：${rel} (${q.id})`);
+        }
         if (/^(?:配合「[^」]+」英語練習：|Let's practice:)/i.test(pStr) || /^(?:配合「[^」]+」英語練習：|Let's practice:)/i.test(spStr)) {
           errors.push(`英語題殘留冗長練習前綴：${rel} (${q.id})`);
         }

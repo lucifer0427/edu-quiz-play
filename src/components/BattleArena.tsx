@@ -1351,108 +1351,111 @@ export function BattleArena({
                 </button>
               )}
 
-            {canPlayQuestionAudio && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const preSpeech = getPreAnswerSpeech(
-                      currentQuestion,
-                      stage.subjectId,
-                    );
-                    const isLocalLang =
-                      stage.subjectId === 'minnan' ||
-                      stage.subjectId === 'hakka' ||
-                      currentQuestion.subjectId === 'minnan' ||
-                      currentQuestion.subjectId === 'hakka';
-                    speakText(preSpeech.text, preSpeech.lang, {
-                      grade: stageGrade,
-                      slowMode: speechSlowMode,
-                      audioUrl: currentQuestion.audioUrl,
-                      bilingual: !isLocalLang,
-                    });
-                  }}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-black text-violet-700 hover:bg-violet-100"
-                  title={
-                    stage.subjectId === 'minnan' ||
-                    stage.subjectId === 'hakka' ||
-                    currentQuestion.subjectId === 'minnan' ||
-                    currentQuestion.subjectId === 'hakka'
-                      ? '目前為華語朗讀題意，本土語發音請搭配課本或音檔練習'
-                      : '念出題目'
-                  }
-                >
-                  <Volume2 className="h-4 w-4" />
-                  <span>
-                    {(stage.subjectId === 'minnan' ||
-                      stage.subjectId === 'hakka' ||
-                      currentQuestion.subjectId === 'minnan' ||
-                      currentQuestion.subjectId === 'hakka') &&
-                    !currentQuestion.audioUrl
-                      ? '華語讀題（非母語原音）'
-                      : '朗讀'}
-                  </span>
-                </button>
-                {(stage.subjectId === 'minnan' ||
+            {canPlayQuestionAudio &&
+              (() => {
+                const isLocalLang =
+                  stage.subjectId === 'minnan' ||
                   stage.subjectId === 'hakka' ||
                   currentQuestion.subjectId === 'minnan' ||
-                  currentQuestion.subjectId === 'hakka') &&
-                  !currentQuestion.audioUrl && (
-                    <div
-                      role="note"
-                      className="w-full rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900"
+                  currentQuestion.subjectId === 'hakka';
+                const isLowerGradeReadBtn =
+                  typeof stageGrade === 'number' &&
+                  stageGrade <= 2 &&
+                  !(isLocalLang && !currentQuestion.audioUrl);
+                return (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const preSpeech = getPreAnswerSpeech(
+                          currentQuestion,
+                          stage.subjectId,
+                        );
+                        speakText(preSpeech.text, preSpeech.lang, {
+                          grade: stageGrade,
+                          slowMode: speechSlowMode,
+                          audioUrl: currentQuestion.audioUrl,
+                          bilingual: !isLocalLang,
+                        });
+                      }}
+                      className={
+                        isLowerGradeReadBtn
+                          ? 'inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-violet-500 bg-violet-600 px-4 py-2.5 text-sm font-black text-white shadow-sm hover:bg-violet-700'
+                          : 'inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-black text-violet-700 hover:bg-violet-100'
+                      }
+                      title={
+                        isLocalLang
+                          ? '目前為華語朗讀題意，本土語發音請搭配課本或音檔練習'
+                          : '念出題目'
+                      }
                     >
-                      ⚠️ 目前瀏覽器無原生
-                      {stage.subjectId === 'hakka' ||
-                      currentQuestion.subjectId === 'hakka'
-                        ? '客語'
-                        : '閩南語'}
-                      語音引擎，已關閉自動朗讀以免干擾母語記憶；朗讀鈕僅以「華語」念讀題幹輔助理解，可搭配課本標音或教育部臺灣
-                      {stage.subjectId === 'hakka' ||
-                      currentQuestion.subjectId === 'hakka'
-                        ? '客語'
-                        : '台語'}
-                      常用詞辭典發音練習。
-                    </div>
-                  )}
-                {onToggleSpeechSlow && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playTap();
-                      onToggleSpeechSlow();
-                    }}
-                    aria-pressed={speechSlowMode}
-                    className={`rounded-xl border px-2.5 py-2 text-xs font-black transition ${
-                      speechSlowMode
-                        ? 'border-violet-300 bg-violet-100 text-violet-800'
-                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
-                    }`}
-                    title="切換朗讀語速"
-                  >
-                    {speechSlowMode ? '慢速' : '標準語速'}
-                  </button>
-                )}
-                {onToggleAutoRead && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playTap();
-                      onToggleAutoRead();
-                    }}
-                    aria-pressed={autoReadQuestion}
-                    className={`rounded-xl border px-2.5 py-2 text-xs font-black transition ${
-                      autoReadQuestion
-                        ? 'border-emerald-300 bg-emerald-100 text-emerald-800'
-                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
-                    }`}
-                    title="切換進題自動朗讀"
-                  >
-                    {autoReadQuestion ? '自動朗讀中' : '自動朗讀'}
-                  </button>
-                )}
-              </>
-            )}
+                      <Volume2 className="h-4 w-4" />
+                      <span>
+                        {isLocalLang && !currentQuestion.audioUrl
+                          ? '華語讀題（非母語原音）'
+                          : isLowerGradeReadBtn
+                            ? '朗讀給我聽'
+                            : '朗讀'}
+                      </span>
+                    </button>
+                    {isLocalLang &&
+                      !currentQuestion.audioUrl && (
+                        <div
+                          role="note"
+                          className="w-full rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900"
+                        >
+                          ⚠️ 目前瀏覽器無原生
+                          {stage.subjectId === 'hakka' ||
+                          currentQuestion.subjectId === 'hakka'
+                            ? '客語'
+                            : '閩南語'}
+                          語音引擎，已關閉自動朗讀以免干擾母語記憶；朗讀鈕僅以「華語」念讀題幹輔助理解，可搭配課本標音或教育部臺灣
+                          {stage.subjectId === 'hakka' ||
+                          currentQuestion.subjectId === 'hakka'
+                            ? '客語'
+                            : '台語'}
+                          常用詞辭典發音練習。
+                        </div>
+                      )}
+                    {onToggleSpeechSlow && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playTap();
+                          onToggleSpeechSlow();
+                        }}
+                        aria-pressed={speechSlowMode}
+                        className={`rounded-xl border px-2.5 py-2 text-xs font-black transition ${
+                          speechSlowMode
+                            ? 'border-violet-300 bg-violet-100 text-violet-800'
+                            : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                        }`}
+                        title="切換朗讀語速"
+                      >
+                        {speechSlowMode ? '慢速' : '標準語速'}
+                      </button>
+                    )}
+                    {onToggleAutoRead && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playTap();
+                          onToggleAutoRead();
+                        }}
+                        aria-pressed={autoReadQuestion}
+                        className={`rounded-xl border px-2.5 py-2 text-xs font-black transition ${
+                          autoReadQuestion
+                            ? 'border-emerald-300 bg-emerald-100 text-emerald-800'
+                            : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                        }`}
+                        title="切換進題自動朗讀"
+                      >
+                        {autoReadQuestion ? '自動朗讀中' : '自動朗讀'}
+                      </button>
+                    )}
+                  </>
+                );
+              })()}
 
             {!isAnswered && !isNumericFillActive && (
               <button

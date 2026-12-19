@@ -100,10 +100,10 @@
             "prompt": "照英文字母順序唸過去，緊接在「M」後面的三個大寫字母是哪一組？",
             "options": [
               "J, K, L",
-              "N, O, P",
-              "Q, R, S"
+              "Q, R, S",
+              "N, O, P"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "答對了！M 後面就是 N, O, P！",
             "feedbackRetry": "從 J, K, L, M 接著往下唸，後面三個字母是誰呢？"
           },
@@ -205,11 +205,11 @@
             "prompt": "大寫字母「R」的小寫字母是哪一個？",
             "options": [
               "n",
-              "r",
               "v",
+              "r",
               "k"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "答對了！R 的小寫就是像小嫩芽一樣的 r！",
             "feedbackRetry": "找找看小寫裡面像小樹苗往右邊伸出小小彎芽的那一個！"
           },
@@ -310,11 +310,11 @@
           "warmupCheck": {
             "prompt": "早上到學校遇見老師或同學，想用英文說「早安！」，要說哪一句？",
             "options": [
-              "Good night!",
               "Good morning!",
+              "Good night!",
               "Goodbye!"
             ],
-            "answerIndex": 1,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！Good morning! 就是早安！",
             "feedbackRetry": "morning 是早上的意思，找找看有 morning 的那一句喔！"
           },
@@ -417,10 +417,10 @@
             "options": [
               "Good night.",
               "I'm sorry.",
-              "Let's play!",
-              "Sit down."
+              "Sit down.",
+              "Let's play!"
             ],
-            "answerIndex": 2,
+            "answerIndex": 3,
             "feedbackCorrect": "太棒了！Let's play! 我們一起去玩吧！",
             "feedbackRetry": "找找看裡面有 play（玩耍）這個字的句子喔！"
           },
@@ -504,16 +504,16 @@
           "title": "進場前暖身確認",
           "narrationText": "先練習這題字母順序，再進場挑戰 26 個字母關卡！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「26 個字母拼圖：T, U, V」細節：別落入「把 U 和 V 順序顛倒」"
           ],
           "warmupCheck": {
             "prompt": "在字母歌裡，排在 S 後面、U 前面的是哪一個字母？",
             "options": [
-              "T",
               "V",
+              "T",
               "R"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "答對了！Q, R, S, T, U, V，S 後面就是 T！",
             "feedbackRetry": "再唱一次 Q, R, S, ___ , U！"
           },

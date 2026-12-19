@@ -774,7 +774,7 @@ export function LessonPlayer({
                   playTap();
                   speakLessonText(tutorReexplainText, true);
                 }}
-                className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-white px-2.5 py-1 text-[11px] font-black text-sky-800 hover:bg-sky-100"
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-sky-200 bg-white px-3 py-1.5 text-xs font-black text-sky-800 hover:bg-sky-100"
               >
                 <Volume2 className="h-3 w-3" />
                 <span>慢速聽提示</span>

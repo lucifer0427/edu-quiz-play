@@ -193,16 +193,16 @@
           "title": "小手熱身題",
           "narrationText": "試試看這題比長短小問題吧！",
           "cognitiveChunks": [
-            "先核對題目數字、運算符號與單位，再套用剛才學到的步驟驗證"
+            "確認「元 比長短」細節：別落入「沒有把一端對齊就看另一端」"
           ],
           "warmupCheck": {
             "prompt": "想在白紙上畫出一條直直的線，用哪一種工具幫忙最好？",
             "options": [
-              "直尺",
+              "橡皮擦",
               "彈珠",
-              "橡皮擦"
+              "直尺"
             ],
-            "answerIndex": 0,
+            "answerIndex": 2,
             "feedbackCorrect": "沒錯！直尺的邊邊平又直，畫直線最方便。",
             "feedbackRetry": "想一想，鉛筆盒裡哪一個工具的邊緣最直呢？"
           },
@@ -703,10 +703,10 @@
             "options": [
               "8 輛",
               "10 輛",
-              "9 輛",
-              "3 輛"
+              "3 輛",
+              "9 輛"
             ],
-            "answerIndex": 2,
+            "answerIndex": 3,
             "feedbackCorrect": "答對了！把原本的 3 輛和新增的 6 輛合起來：3 ＋ 6 ＝ 9（輛）。",
             "feedbackRetry": "先記住較大的 6 輛，再往上多數 3 個：7、8，接著是多少？"
           },
@@ -801,12 +801,12 @@
           "warmupCheck": {
             "prompt": "筆筒裡有 9 枝鉛筆與 4 塊橡皮擦，鉛筆比橡皮擦多幾枝？",
             "options": [
-              "13 枝",
+              "5 枝",
               "4 枝",
               "6 枝",
-              "5 枝"
+              "13 枝"
             ],
-            "answerIndex": 3,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！比較兩者相差多少要用減法：9 － 4 ＝ 5（枝）。",
             "feedbackRetry": "問誰比誰多幾個時要用減法，算算看 9 拿掉 4 還剩下幾呢？"
           },
@@ -899,12 +899,12 @@
           "warmupCheck": {
             "prompt": "到了整點（例如 3 點鐘）的時候，時鐘上的「長針」會指著數字幾？",
             "options": [
-              "12",
               "6",
+              "12",
               "3",
               "9"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "完全正確！整點時長針會指在最上面的 12！",
             "feedbackRetry": "想一想，時鐘最頂端的那個數字是幾呢？"
           },

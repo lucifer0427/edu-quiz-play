@@ -49,7 +49,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「春天來了」例題，依序核對思考步驟，別誤踩「書寫「一、二、三」時忘記最後一橫要穩穩收尾」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：西；北；雨天",
             "成語與表達歸納：難過"
@@ -71,18 +71,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「春天來了」的「春天常見線索：花開、草綠、下雨滋潤大地」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「春天來了」細節：別落入「書寫「一、二、三」時忘記最後一橫要穩穩收尾」"
           ],
           "warmupCheck": {
             "prompt": "讀到「春天來了，花兒對著小鳥笑哈哈！」這句話時，用哪一種語氣朗讀最適合？",
             "options": [
               "懶洋洋想睡覺的語氣",
-              "開心、有精神的語氣",
-              "生氣大吼的語氣"
+              "生氣大吼的語氣",
+              "開心、有精神的語氣"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "念得超好聽！開心的語氣能讓春天的熱鬧畫面活起來！",
             "feedbackRetry": "花兒在笑哈哈，心情是開心還是生氣呢？"
           },
@@ -138,7 +138,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「小雨」例題，依序核對思考步驟，別誤踩「念「大人」時誤把「人（ㄖㄣˊ）」的捲舌音念成」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：凌亂；膽小；說謊",
             "成語與表達歸納：小氣"
@@ -160,18 +160,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「小雨」的「「人」像雙腳站立的人形，「大」像人張開雙臂」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「小雨」細節：別落入「念「大人」時誤把「人（ㄖㄣˊ）」的捲舌音念成」"
           ],
           "warmupCheck": {
             "prompt": "想告訴朋友小雨落在樹葉上的聲音，下面哪個詞語最像細雨的聲音？",
             "options": [
-              "轟隆轟隆打雷",
+              "滴答滴答",
               "汪汪叫",
-              "滴答滴答"
+              "轟隆轟隆打雷"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "真有畫面感！「滴答滴答」就像小小水珠輕輕打在葉片上的聲音！",
             "feedbackRetry": "想想看細細小小一滴一滴水落下來是什麼聲音？"
           },
@@ -222,7 +222,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「美好的一天」例題，依序核對思考步驟，別誤踩「忘記「水果」和「喝水」用同一個「水」字」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：麻煩；寒冷；悶熱"
           ],
@@ -243,18 +243,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「美好的一天」的「時間＋地點＋事物＋感受＝好聽的生活句子」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「美好的一天」細節：別落入「忘記「水果」和「喝水」用同一個「水」字」"
           ],
           "warmupCheck": {
             "prompt": "把下面詞語接成通順的「美好的一天」句子，哪一句最清楚？",
             "options": [
-              "早上，我看見公園草地上有小花",
               "公園漂亮非常草地",
+              "早上，我看見公園草地上有小花",
               "太陽草地跑。"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "太棒了！時間、地點、看到的景物和心情全都有！（完整重點：早上，我看見公園草地上有小花，覺得真美好。）",
             "feedbackRetry": "選一個讀起來順口、有說出「看到什麼」的完整句子！"
           },
@@ -310,7 +310,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「統整活動一」例題，依序核對思考步驟，別誤踩「一直說話都不寫逗號和句號」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：結束；失敗；破壞",
             "成語與表達歸納：浪費；批評"
@@ -332,18 +332,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「統整活動一」的「一句話裡需要喘口氣停頓用逗號「，」」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「統整活動一」細節：別落入「一直說話都不寫逗號和句號」"
           ],
           "warmupCheck": {
             "prompt": "讀讀這段話：「春風輕輕吹過（ ）花兒慢慢張開笑臉。」括號處還沒結束句子，應該補哪個標點？",
             "options": [
               "句號（。）",
-              "逗號（，）",
-              "問號（？）"
+              "問號（？）",
+              "逗號（，）"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "完全答對！前後兩半都在說春天的樣子，中間用逗號「，」停一下剛剛好！",
             "feedbackRetry": "前一半還沒說完整件事，應該用逗號還是句號呢？"
           },
@@ -394,7 +394,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「送什麼呢」例題，依序核對思考步驟，別誤踩「挑禮物只選自己喜歡但對方不能用的東西」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：糊塗；分裂；驕傲",
             "成語與表達歸納：懶惰"
@@ -416,18 +416,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「送什麼呢」的「遇到問題先想「對象喜歡什麼／需要什麼」」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「送什麼呢」細節：別落入「挑禮物只選自己喜歡但對方不能用的東西」"
           ],
           "warmupCheck": {
             "prompt": "媽媽每天工作很辛苦，想用雙手送她一份禮物，哪一種最貼心又適合一年級小朋友？",
             "options": [
-              "吵鬧著跟媽媽要昂貴的玩具",
+              "親手畫一張感謝卡片並幫忙捶背",
               "把房間弄得更亂讓媽媽整理",
-              "親手畫一張感謝卡片並幫忙捶背"
+              "吵鬧著跟媽媽要昂貴的玩具"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "真貼心！「親手」畫的卡片最有誠意，也減輕媽媽的辛苦！",
             "feedbackRetry": "想想看什麼禮物不用花很多錢，卻能讓媽媽心裡暖暖的？"
           },
@@ -483,7 +483,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「窗外的小麻雀」例題，依序核對思考步驟，別誤踩「看到可愛小鳥太興奮跑過去抓」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：退步；水部；木部"
           ],
@@ -504,18 +504,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「窗外的小麻雀」的「靜靜觀察不敲玻璃，才是愛護窗邊小鳥的好辦法」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「窗外的小麻雀」細節：別落入「看到可愛小鳥太興奮跑過去抓」"
           ],
           "warmupCheck": {
             "prompt": "小麻雀受傷或迷路停在教室窗台時，小朋友怎麼做最恰當？",
             "options": [
-              "請老師來一起安靜查看並給予適當幫助",
               "丟石頭試試看牠飛不飛得起來",
+              "請老師來一起安靜查看並給予適當幫助",
               "趕緊找大聲鼓掌把牠趕跑"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "非常有愛心又聰明！請老師一起查看、保持安靜，才不會讓小麻雀更緊張！",
             "feedbackRetry": "面對需要幫忙的小動物，找大人協助還是驚嚇牠比較好呢？"
           },
@@ -566,7 +566,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「毛毛蟲過河」例題，依序核對思考步驟，別誤踩「讀完故事只記得「很好玩」」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：足部；目部；日部"
           ],
@@ -587,18 +587,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「毛毛蟲過河」的「故事推展三元素：遇到什麼難題、想到什麼點子」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「毛毛蟲過河」細節：別落入「讀完故事只記得「很好玩」」"
           ],
           "warmupCheck": {
             "prompt": "《毛毛蟲過河》故事想告訴小朋友遇到不會解決的難題時應該怎麼做？",
             "options": [
               "遇到困難就立刻哭著放棄",
-              "多動腦想點子",
-              "站在原地生氣大喊"
+              "站在原地生氣大喊",
+              "多動腦想點子"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "真棒的態度！肯動腦想方法或和好朋友合作，困難常能變簡單！（完整重點：多動腦想點子，也可以和朋友互助合作）",
             "feedbackRetry": "想想毛毛蟲是用放棄還是動腦合作的方式過河的呢？"
           },
@@ -618,7 +618,7 @@
           "sceneId": "s1-anchor",
           "componentType": "ANCHOR_SCENE",
           "title": "一下統整活動二：句子接力與「為什麼／怎麼辦」",
-          "narrationText": "統整第貳單元的閱讀和寫作策略！當我們要替角色想辦法，可以用「因為……所以……」說出理由，還可以把學過的「門（ㄇㄣˊ）、走（ㄗㄡˇ）」用對在短句中。",
+          "narrationText": "統整第貳單元的閱讀和寫作方法！當我們要替角色想辦法，可以用「因為……所以……」說出理由，還可以把學過的「門（ㄇㄣˊ）、走（ㄗㄡˇ）」用對在短句中。",
           "cognitiveChunks": [
             "用「因為……所以……」能把事情的原因和結果連得清清楚楚",
             "寫字看筆順：走字旁與門字框都要寫端正",
@@ -649,7 +649,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「統整活動二」例題，依序核對思考步驟，別誤踩「只說結果不講「為什麼」」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：土部；親屬常用字中「媽」是女部；女部",
             "成語與表達歸納：人部（亻）；心部"
@@ -671,18 +671,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「統整活動二」的「用「因為……所以……」能把事情的原因和結果連」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「統整活動二」細節：別落入「只說結果不講「為什麼」」"
           ],
           "warmupCheck": {
             "prompt": "把兩句話接起來：「下雨了。」＋「我拿雨傘。」哪一句用連接詞接得最順？",
             "options": [
-              "因為雨傘，所以停雨了。",
+              "因為下雨了，所以我打開雨傘。",
               "所以我不帶雨傘因為下雨。",
-              "因為下雨了，所以我打開雨傘。"
+              "因為雨傘，所以停雨了。"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！「因為下雨（原因），所以開傘（結果）」邏輯非常清楚！",
             "feedbackRetry": "哪個原因在前面、哪個動作是結果呢？再讀讀「因為……所以……」的順序！"
           },
@@ -733,7 +733,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「來閱讀魯班造傘」例題，依序核對思考步驟，別誤踩「只看到魯班做了傘，沒發現他的靈感來自」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：竹部；食部；糸部"
           ],
@@ -754,18 +754,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「來閱讀魯班造傘」的「向大自然學習（仿生觀察）常能想出解決生活問題」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「來閱讀魯班造傘」細節：別落入「只看到魯班做了傘，沒發現他的靈感來自」"
           ],
           "warmupCheck": {
             "prompt": "讀完《魯班造傘》，魯班主要是觀察哪種現象才想出做傘的好辦法？",
             "options": [
-              "觀察亭子和大片荷葉能遮陽擋雨",
               "在夢裡遇到外星人",
+              "觀察亭子和大片荷葉能遮陽擋雨",
               "看到小鳥在水裡游泳"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "沒錯！從生活中的亭子與荷葉仔細「觀察」，就能找到發明靈感！",
             "feedbackRetry": "想想文章中是什麼大葉子在太陽和雨下保護人呢？"
           },
@@ -818,7 +818,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「課程統整：總複習（期中）」例題，依序核對思考步驟，別誤踩「複習時只用眼睛「瞄過去」」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：衣部（衤）；示部（礻）；金部",
             "成語與表達歸納：石部；山部；雨部"
@@ -840,18 +840,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「課程統整：總複習（期中）」的「期中複習兩重點：基本國字注音準確 + 閱讀句」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「課程統整：總複習（期中）」細節：別落入「複習時只用眼睛「瞄過去」」"
           ],
           "warmupCheck": {
             "prompt": "做閱讀複習想很快確認「這一段主要在講什麼」，哪個做法最幫得上忙？",
             "options": [
               "只看每段的第一個字就猜答案",
-              "念一遍確認「誰在這裡做了什麼事」",
-              "把課文從頭跳過"
+              "把課文從頭跳過",
+              "念一遍確認「誰在這裡做了什麼事」"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "超棒的閱讀方法！找出「誰做了什麼」，整段意思立刻清清楚楚！",
             "feedbackRetry": "讀故事時找出主要人物和他的行為，就能抓到重點囉！"
           },
@@ -902,7 +902,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「借筆」例題，依序核對思考步驟，別誤踩「跟別人借東西時不先問過就自己拿」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：辵部；車部"
           ],
@@ -923,18 +923,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「借筆」的「向同學借東西四步驟：請問 → 說明原因 →」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「借筆」細節：別落入「跟別人借東西時不先問過就自己拿」"
           ],
           "warmupCheck": {
             "prompt": "發現自己忘記帶橡皮擦，想借用隔壁同學的，哪一句話最有禮貌？",
             "options": [
-              "我直接拿走了喔。",
+              "請問可以借我用一下橡皮擦嗎？我寫完馬上還你，謝謝。",
               "快點把你的借給我用！",
-              "請問可以借我用一下橡皮擦嗎？我寫完馬上還你，謝謝。"
+              "我直接拿走了喔。"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "真有風度！加上「請問」、「馬上還你」和「謝謝」，同學一定放心借給你！",
             "feedbackRetry": "找一句讓聽的人感覺受尊重又有歸還承諾的請求！"
           },
@@ -985,7 +985,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「兩張卡片」例題，依序核對思考步驟，別誤踩「以為交好朋友一定永遠不會生氣」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：广部；疒部；玉部",
             "成語與表達歸納：冫部"
@@ -1007,18 +1007,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「兩張卡片」的「卡片的魔力：把不好意思當面說的關心寫下來」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「兩張卡片」細節：別落入「以為交好朋友一定永遠不會生氣」"
           ],
           "warmupCheck": {
             "prompt": "不小心讓好朋友難過了，想寫一張小卡片送給他，寫哪一句最能幫助兩人和好？",
             "options": [
-              "對不起，我不應該那麼大聲",
               "我的卡片寫好看了很多，你沒有。",
+              "對不起，我不應該那麼大聲",
               "都是你的錯，以後別理我。"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "說得太溫暖了！勇於說對不起並表達想繼續當朋友的心意，最能把友誼修好！（完整重點：對不起，我不應該那麼大聲，我們還是一起玩好嗎？）",
             "feedbackRetry": "挑一句寫了對對方友善、願意和解的真心話！"
           },
@@ -1069,7 +1069,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「友情的枴杖」例題，依序核對思考步驟，別誤踩「朗讀「綠色」時誤讀成「ㄌㄨˋ ㄙㄜˋ」」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：耳部；鼻部；香部",
             "成語與表達歸納：禾部"
@@ -1091,18 +1091,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「友情的枴杖」的「朋友彼此幫忙，就像給對方一支穩穩撐住的枴杖」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「友情的枴杖」細節：別落入「朗讀「綠色」時誤讀成「ㄌㄨˋ ㄙㄜˋ」」"
           ],
           "warmupCheck": {
             "prompt": "班上有位同學腳扭傷走得很慢，下面哪一個行為能真正成為他的「友情的枴杖」？",
             "options": [
               "跑在前面催他快一點，還笑他走太慢",
-              "放慢腳步陪在他旁邊",
-              "叫他不要來參加活動"
+              "叫他不要來參加活動",
+              "放慢腳步陪在他旁邊"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "你真是最溫暖的小幫手！放慢速度陪伴並幫他分擔物品，就是真正的友情！（完整重點：放慢腳步陪在他旁邊，主動幫他提水壺或課本）",
             "feedbackRetry": "哪一種做法能讓腳受傷的同學感到安心又方便呢？"
           },
@@ -1158,7 +1158,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「統整活動三」例題，依序核對思考步驟，別誤踩「造句只寫出單一動作」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：馬部；牛部；羊部",
             "成語與表達歸納：羽部"
@@ -1180,18 +1180,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「統整活動三」的「表達友誼句子公式」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「統整活動三」細節：別落入「造句只寫出單一動作」"
           ],
           "warmupCheck": {
             "prompt": "想把「小華去圖書館」改成更有友情溫度的句子，哪一句改得最棒？",
             "options": [
-              "去圖書館。",
+              "下課時，我陪著小華一起去圖書館借他想找的恐龍繪本！",
               "小華去圖書館。",
-              "下課時，我陪著小華一起去圖書館借他想找的恐龍繪本！"
+              "去圖書館。"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "寫得太精采了！有時間「下課時」、有人物「陪著小華」、有具體事情，超生動！",
             "feedbackRetry": "選一句能看出你和朋友一起做事情、感情很好的句子喔！"
           },
@@ -1242,7 +1242,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「一棵小樹」例題，依序核對思考步驟，別誤踩「計算一棵樹時誤用「一隻樹」或「一條樹」」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：肉部（月字旁）；骨部；齒部",
             "成語與表達歸納：口部"
@@ -1264,18 +1264,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「一棵小樹」的「只要每天一點點練習」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「一棵小樹」細節：別落入「計算一棵樹時誤用「一隻樹」或「一條樹」」"
           ],
           "warmupCheck": {
             "prompt": "形容公園裡的一排樹木，下面哪一個量詞說法完全正確？",
             "options": [
-              "一棵小樹",
               "一朵小樹",
+              "一棵小樹",
               "一隻小樹"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "對了！量詞「棵」左邊也有木字旁「木」，專門用來數一棵一棵的樹！",
             "feedbackRetry": "找找看哪一個量詞左邊藏著跟「樹」一樣的「木」字旁！"
           },
@@ -1331,7 +1331,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「鉛筆和橡皮擦」例題，依序核對思考步驟，別誤踩「只稱讚自己很會的項目」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：身部；木部；「碗是石部」",
             "成語與表達歸納：皿部"
@@ -1353,18 +1353,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「鉛筆和橡皮擦」的「每個人和工具都有長處，合作才能完成得更好」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「鉛筆和橡皮擦」細節：別落入「只稱讚自己很會的項目」"
           ],
           "warmupCheck": {
             "prompt": "為什麼《鉛筆和橡皮擦》最後覺得對方和自己都很重要？",
             "options": [
               "因為橡皮擦可以代替鉛筆寫字",
-              "因為鉛筆能寫畫、橡皮擦能幫忙改錯",
-              "因為兩樣都可以直接丟掉"
+              "因為兩樣都可以直接丟掉",
+              "因為鉛筆能寫畫、橡皮擦能幫忙改錯"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "真棒的理解！學會欣賞別人的優點並彼此合作，大家一起進步最快樂！（完整重點：因為鉛筆能寫畫、橡皮擦能幫忙改錯，合作就能寫出整齊的作業）",
             "feedbackRetry": "想一想：沒有橡皮擦改錯，或沒有鉛筆寫字，本子還能像現在一樣棒嗎？"
           },
@@ -1415,7 +1415,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「上臺說故事」例題，依序核對思考步驟，別誤踩「上臺時一直低頭看地板或說話太小聲」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：勹部；匚部；囗部（大口框）",
             "成語與表達歸納：甘部"
@@ -1437,18 +1437,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「上臺說故事」的「上臺說故事三步驟：站穩看大家 → 聲音響亮有」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「上臺說故事」細節：別落入「上臺時一直低頭看地板或說話太小聲」"
           ],
           "warmupCheck": {
             "prompt": "輪到你上臺分享故事時，下面哪一個做法能讓全班同學聽得最清楚又喜歡？",
             "options": [
-              "站在台上都不發聲",
+              "抬頭看同學、放慢速度",
               "把頭埋在課本後面小聲唸得超快",
-              "抬頭看同學、放慢速度"
+              "站在台上都不發聲"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "超棒的表現！看著大家、聲音響亮加上適當停頓，就是最優秀的小說書人！（完整重點：抬頭看同學、放慢速度，依照故事高低變化聲音）",
             "feedbackRetry": "如果是你坐在台下聽故事，喜歡講者看著大家清楚講，還是小聲背課本呢？"
           },
@@ -1504,7 +1504,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「統整活動四」例題，依序核對思考步驟，別誤踩「仿寫時完全不照句子原本結構」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：舌部；立部；网部",
             "成語與表達歸納：老部；頁部；風部"
@@ -1526,18 +1526,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「統整活動四」的「仿寫句型：保留「誰＋怎麼樣＋做什麼」骨架」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「統整活動四」細節：別落入「仿寫時完全不照句子原本結構」"
           ],
           "warmupCheck": {
             "prompt": "想仿寫「小雨靜靜地親吻綠葉」這個擬人短句，哪一句仿寫最貼切又完整？",
             "options": [
-              "微風溫柔地摸著小花的頭。",
               "下雨了不要淋濕。",
+              "微風溫柔地摸著小花的頭。",
               "樹葉綠色的好漂亮。"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "寫得太有詩意了！「誰＋溫柔地＋做人的動作（摸著頭）」完全掌握仿寫精髓！",
             "feedbackRetry": "找找看哪一句也像原本句子一樣，把大自然寫得好像有人一樣在動作！"
           },
@@ -1588,7 +1588,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「來閱讀山頂」例題，依序核對思考步驟，別誤踩「讀長文章時跳行急著翻頁」陷阱！",
           "cognitiveChunks": [
             "成語與表達歸納：羽部；亠部；黑部",
             "成語與表達歸納：鼓部（鼓）；都是身體五官相關國字；都是季節名稱國字"
@@ -1610,18 +1610,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「來閱讀山頂」的「讀長故事抓住」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「來閱讀山頂」細節：別落入「讀長文章時跳行急著翻頁」"
           ],
           "warmupCheck": {
             "prompt": "《山頂》裡主角努力走到最高點時，最難忘的收穫通常是什麼？",
             "options": [
               "發現在山頂什麼都沒有",
-              "終於可以看到寬廣美麗的風景",
-              "覺得爬山太累，再也不要出門看風景"
+              "覺得爬山太累，再也不要出門看風景",
+              "終於可以看到寬廣美麗的風景"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "答對了！辛苦堅持爬到山頂後看見遼闊風景，心情超級滿足！",
             "feedbackRetry": "想一想：辛苦走上高高的山頂看遠方，心情是開闊快樂還是想放棄？"
           },
@@ -1687,7 +1687,7 @@
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
-          "narrationText": "先看題目給的注音、字形或句子線索，一步一步拼讀核對再作答。",
+          "narrationText": "看看「課程統整：總複習（期末）」例題，依序核對思考步驟，別誤踩「寫期末總複習試題時」陷阱！",
           "cognitiveChunks": [
             "避錯重點：寫期末總複習試題時，沒先讀完題目就著急選出看順眼的第一個詞"
           ],
@@ -1708,18 +1708,18 @@
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
-          "narrationText": "用剛剛學到的字音與句子方法，答對這題就能獲得 +10 XP！",
+          "narrationText": "試著用「課程統整：總複習（期末）」的「一下必備能力：注音轉讀國字流利＋標點符號用對」解開暖身題，答對 +10 XP！",
           "cognitiveChunks": [
-            "先讀清題幹問法與上下文線索，再排除讀音或語意不合的選項"
+            "確認「課程統整：總複習（期末）」細節：別落入「寫期末總複習試題時」"
           ],
           "warmupCheck": {
             "prompt": "升上二年級前，怎樣檢視自己一年級的國語已經學得很扎實了？",
             "options": [
-              "只要會寫自己的名字就足夠了",
+              "看到課文裡的常見字能自己念出字音",
               "全部不用看書，隨便猜就好",
-              "看到課文裡的常見字能自己念出字音"
+              "只要會寫自己的名字就足夠了"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "超級棒！能自己念讀故事又能寫出完整通順的句子，你已經準備好迎接二年級囉！（完整重點：看到課文裡的常見字能自己念出字音，並寫出通順、標點正確的完整句子）",
             "feedbackRetry": "想想能代表「真學會讀寫」的表現是什麼呢？"
           },

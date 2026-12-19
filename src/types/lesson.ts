@@ -30,7 +30,11 @@ export type LessonDiagramTemplateId =
   | 'line_chart'
   | 'lever_balance'
   | 'circuit_switch'
-  | 'word_parts';
+  | 'word_parts'
+  | 'plant_anatomy'
+  | 'magnet_force'
+  | 'light_optics'
+  | 'water_states';
 
 export interface SpatialLabel {
   id: string;

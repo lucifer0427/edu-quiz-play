@@ -99,12 +99,12 @@
           "warmupCheck": {
             "prompt": "在 26 個英文字母中，哪一組五個字母全部都是「母音字母（vowels）」？",
             "options": [
-              "b, c, d, f, g",
+              "a, e, i, o, u",
               "s, t, v, w, x",
               "m, n, p, q, r",
-              "a, e, i, o, u"
+              "b, c, d, f, g"
             ],
-            "answerIndex": 3,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！a, e, i, o, u 就是五個基本母音字母。",
             "feedbackRetry": "回想一下我們常唸的「a, e, i, o, u」五個母音喔！"
           },
@@ -205,12 +205,12 @@
           "warmupCheck": {
             "prompt": "用英文說「一隻大象」，下面哪一個寫法正確？",
             "options": [
-              "an elephant",
               "a elephant",
+              "an elephant",
               "two elephant",
               "an elephants"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "答對了！elephant 字首 e 發母音，所以要用 an elephant。",
             "feedbackRetry": "elephant 的第一個字母是母音 e 喔，單數前面應該用 an！"
           },
@@ -312,11 +312,11 @@
             "prompt": "朋友問你「Can you swim?」，如果你還不會游泳，該怎麼回答？",
             "options": [
               "No, I am not.",
-              "No, I can't.",
               "Yes, I can.",
+              "No, I can't.",
               "No, it isn't."
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "答對了！用 Can 問就用 can 回答，否定是 No, I can't.。",
             "feedbackRetry": "問句開頭是 Can 喔，所以否定回答要用 can't 才對！"
           },
@@ -419,10 +419,10 @@
             "options": [
               "hat, mat",
               "pen, ten",
-              "big, dig",
-              "box, fox"
+              "box, fox",
+              "big, dig"
             ],
-            "answerIndex": 2,
+            "answerIndex": 3,
             "feedbackCorrect": "答對了！pig, big, dig 都是短母音 i 的 -ig 音組。",
             "feedbackRetry": "找找看中間母音字母都是「i」而且跟 pig 押韻的兩個字喔！"
           },
@@ -523,12 +523,12 @@
           "warmupCheck": {
             "prompt": "想誇獎一隻可愛小怪獸「牠有兩隻大眼睛」，下面哪一句英文完全正確？",
             "options": [
-              "It have two big eye.",
+              "It has two big eyes.",
               "It is two big eyes.",
               "It has two eye big.",
-              "It has two big eyes."
+              "It have two big eye."
             ],
-            "answerIndex": 3,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！It 後面用 has，而且兩隻眼睛是 two big eyes。",
             "feedbackRetry": "記得「It」要配 has，而且「兩隻眼睛」字尾要加 s 喔！"
           },
@@ -629,12 +629,12 @@
           "warmupCheck": {
             "prompt": "下面哪一組英文單字「全部都是女性家庭成員」？",
             "options": [
-              "mother, sister, grandmother",
               "father, brother, grandfather",
+              "mother, sister, grandmother",
               "father, mother, brother",
               "brother, uncle, grandfather"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "答對了！mother（媽媽）、sister（姊妹）、grandmother（祖母／外婆）都是女性家人。",
             "feedbackRetry": "注意把含有 father、brother 或 grandfather 的選項排除掉喔！"
           },
@@ -736,11 +736,11 @@
             "prompt": "用代名詞分別代替「my brother（哥哥）」、「my sister（姊姊）」與「an elephant（大象）」，依序是哪一組？",
             "options": [
               "she, he, it",
-              "he, she, it",
               "it, he, she",
+              "he, she, it",
               "he, it, she"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "完全正確！男生用 he、女生用 she、動物用 it，準備好挑戰 Review 2 了！",
             "feedbackRetry": "再確認一次順序：哥哥（男）→ 姊姊（女）→ 大象（動物）喔！"
           },
