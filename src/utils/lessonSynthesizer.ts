@@ -36,12 +36,30 @@ const LANGUAGE_SUBJECTS = new Set<SubjectId>([
   'hakka',
 ]);
 
+export function normalizeNestedQuotes(text: string): string {
+  if (!text.includes('「')) return text;
+  let depth = 0;
+  let out = '';
+  for (const ch of text) {
+    if (ch === '「') {
+      out += depth === 0 ? '「' : '『';
+      depth++;
+    } else if (ch === '」') {
+      depth = Math.max(0, depth - 1);
+      out += depth === 0 ? '」' : '』';
+    } else {
+      out += ch;
+    }
+  }
+  return out;
+}
+
 export function sanitizeLessonText(text: string): string {
   let cleaned = text;
   for (const token of BANNED_SEDUCTIVE_TOKENS) {
     cleaned = cleaned.split(token).join('');
   }
-  return cleaned.replace(/\s+/g, ' ').trim();
+  return normalizeNestedQuotes(cleaned.replace(/\s+/g, ' ').trim());
 }
 
 export function clampSpatialLabel(text: string, fallback: string): string {

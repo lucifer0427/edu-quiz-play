@@ -162,6 +162,28 @@ function checkSeductiveTokens(text, where, errors) {
   }
 }
 
+function checkNestedQuotes(text, where, errors) {
+  if (typeof text !== 'string' || !text) return;
+  if (/「[^」]*「/.test(text)) {
+    errors.push(`${where} 含巢狀雙層單引號「...「...」」（內層請改用『』）`);
+  }
+}
+
+function checkQuoteAndTruncation(text, where, errors) {
+  if (typeof text !== 'string' || !text) return;
+  checkNestedQuotes(text, where, errors);
+  if (/「元[：:\s]/.test(text)) {
+    errors.push(`${where} 含單元標題過度裁切殘字「元…」`);
+  }
+  if (
+    /(?:運用|把握|避開|別落入|別誤踩)「[^」]{6,}(?:(?<!是[空對錯好壞大小長短真假])[的有是與在會將或把被從對、：，→]|誤以為|以為|覺得)」/.test(
+      text,
+    )
+  ) {
+    errors.push(`${where} 含硬截斷不完整引號片段`);
+  }
+}
+
 function checkRawMarkdown(text, where, errors) {
   if (typeof text === 'string' && text.includes('**')) {
     errors.push(`${where} 含未解析 Markdown 粗體標記（**）`);
@@ -333,15 +355,22 @@ export function validateLessonPack(
       checkRawMarkdown(scene.topicSignalTitle, `${sceneWhere} topicSignalTitle`, errors);
       checkHollowBoilerplate(scene.title, `${sceneWhere} title`, errors);
       checkHollowBoilerplate(scene.narrationText, `${sceneWhere} narrationText`, errors);
+      checkQuoteAndTruncation(scene.narrationText, `${sceneWhere} narrationText`, errors);
       checkHollowBoilerplate(scene.analogyAnchor, `${sceneWhere} analogyAnchor`, errors);
       if (Array.isArray(scene.cognitiveChunks)) {
         scene.cognitiveChunks.forEach((c, idx) => {
           checkRawMarkdown(c, `${sceneWhere} cognitiveChunks[${idx}]`, errors);
           checkHollowBoilerplate(c, `${sceneWhere} cognitiveChunks[${idx}]`, errors);
+          checkQuoteAndTruncation(c, `${sceneWhere} cognitiveChunks[${idx}]`, errors);
         });
       }
       if (scene.workedExampleData) {
         checkRawMarkdown(
+          scene.workedExampleData.problemStatement,
+          `${sceneWhere} workedExampleData.problemStatement`,
+          errors,
+        );
+        checkNestedQuotes(
           scene.workedExampleData.problemStatement,
           `${sceneWhere} workedExampleData.problemStatement`,
           errors,
@@ -351,13 +380,24 @@ export function validateLessonPack(
           `${sceneWhere} workedExampleData.commonErrorContrast`,
           errors,
         );
+        checkNestedQuotes(
+          scene.workedExampleData.commonErrorContrast,
+          `${sceneWhere} workedExampleData.commonErrorContrast`,
+          errors,
+        );
         (scene.workedExampleData.steps || []).forEach((st, idx) => {
           checkRawMarkdown(st, `${sceneWhere} steps[${idx}]`, errors);
           checkHollowBoilerplate(st, `${sceneWhere} steps[${idx}]`, errors);
+          checkNestedQuotes(st, `${sceneWhere} steps[${idx}]`, errors);
         });
       }
       if (scene.warmupCheck) {
         checkRawMarkdown(
+          scene.warmupCheck.prompt,
+          `${sceneWhere} warmupCheck.prompt`,
+          errors,
+        );
+        checkNestedQuotes(
           scene.warmupCheck.prompt,
           `${sceneWhere} warmupCheck.prompt`,
           errors,
@@ -367,14 +407,25 @@ export function validateLessonPack(
           `${sceneWhere} warmupCheck.feedbackCorrect`,
           errors,
         );
+        checkNestedQuotes(
+          scene.warmupCheck.feedbackCorrect,
+          `${sceneWhere} warmupCheck.feedbackCorrect`,
+          errors,
+        );
         checkRawMarkdown(
           scene.warmupCheck.feedbackRetry,
           `${sceneWhere} warmupCheck.feedbackRetry`,
           errors,
         );
-        (scene.warmupCheck.options || []).forEach((opt, idx) =>
-          checkRawMarkdown(opt, `${sceneWhere} warmupCheck.options[${idx}]`, errors),
+        checkNestedQuotes(
+          scene.warmupCheck.feedbackRetry,
+          `${sceneWhere} warmupCheck.feedbackRetry`,
+          errors,
         );
+        (scene.warmupCheck.options || []).forEach((opt, idx) => {
+          checkRawMarkdown(opt, `${sceneWhere} warmupCheck.options[${idx}]`, errors);
+          checkNestedQuotes(opt, `${sceneWhere} warmupCheck.options[${idx}]`, errors);
+        });
         checkHollowBoilerplate(
           scene.warmupCheck.prompt,
           `${sceneWhere} warmupCheck.prompt`,
@@ -815,6 +866,60 @@ function runGuardrailSelfTests(validStageIds, sourceUnitIndex) {
   if (dupTestPromptNorms?.size) {
     assert.ok(extraErrs.some((e) => e.includes('warmupCheck 題目與所屬關卡靜態題重複')));
   }
+
+  const quoteTestPack = {
+    schemaVersion: '2026.1',
+    packId: '115-s1-g1-math',
+    academicYear: 115,
+    semester: 1,
+    grade: 1,
+    subjectId: 'math',
+    lessons: [
+      {
+        schemaVersion: '2026.1',
+        lessonId: 'self-test-quote-trunc',
+        stageId: dupTestStageId || validStageIds.values().next().value,
+        subject: 'MATH',
+        ageBand: 'AGE_6_8_LOWER',
+        title: '自測引號與截斷護欄',
+        scenes: [
+          {
+            sceneId: 's1',
+            componentType: 'ANCHOR_SCENE',
+            title: '巢狀引號測試',
+            narrationText: '注意「外層「內層」」不要寫成雙層單引號！',
+            cognitiveChunks: ['確認「元：標題殘字」修正'],
+            factGroundingSourceId: '115-s1/g1/math#u1',
+          },
+          {
+            sceneId: 's2',
+            componentType: 'WORKED_EXAMPLE_SPLIT',
+            title: '截斷引號測試',
+            narrationText: '別誤踩「把全部東西都混在一起的」陷阱！',
+            cognitiveChunks: ['檢核完整子句'],
+            workedExampleData: {
+              problemStatement: '檢查「這裡「也有」巢狀」引號',
+              steps: ['第 1 步：確認標點符號'],
+              commonErrorContrast: '常見錯誤：引號未成對',
+              selfExplanationPrompt: '為什麼要改成雙引號『』？',
+              keepStepCardVisible: true,
+            },
+            factGroundingSourceId: '115-s1/g1/math#u1',
+          },
+        ],
+      },
+    ],
+  };
+  const quoteErrs = validateLessonPack(
+    quoteTestPack,
+    'src/data/curriculum/lessons/115-s1/g1/math.json',
+    validStageIds,
+    sourceUnitIndex,
+  );
+  assert.ok(quoteErrs.some((e) => e.includes('s1 narrationText') && e.includes('巢狀雙層單引號')));
+  assert.ok(quoteErrs.some((e) => e.includes('s1 cognitiveChunks[0]') && e.includes('過度裁切殘字')));
+  assert.ok(quoteErrs.some((e) => e.includes('s2 narrationText') && e.includes('硬截斷不完整引號片段')));
+  assert.ok(quoteErrs.some((e) => e.includes('workedExampleData.problemStatement') && e.includes('巢狀雙層單引號')));
 }
 
 let _stagePromptIndex = null;
