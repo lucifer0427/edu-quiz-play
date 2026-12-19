@@ -37,16 +37,41 @@ const LANGUAGE_SUBJECTS = new Set<SubjectId>([
 ]);
 
 export function normalizeNestedQuotes(text: string): string {
-  if (!text.includes('「')) return text;
-  let depth = 0;
+  if (!text.includes('「') && !text.includes('『')) return text;
+  let singleDepth = 0;
+  let doubleDepth = 0;
   let out = '';
   for (const ch of text) {
     if (ch === '「') {
-      out += depth === 0 ? '「' : '『';
-      depth++;
+      if (singleDepth === 0) {
+        out += '「';
+      } else if (doubleDepth === 0) {
+        out += '『';
+        doubleDepth++;
+      }
+      singleDepth++;
     } else if (ch === '」') {
-      depth = Math.max(0, depth - 1);
-      out += depth === 0 ? '」' : '』';
+      if (singleDepth > 0) {
+        singleDepth--;
+        if (singleDepth === 0) {
+          out += '」';
+        } else if (doubleDepth > 0) {
+          doubleDepth--;
+          out += '』';
+        }
+      } else {
+        out += '」';
+      }
+    } else if (ch === '『') {
+      if (doubleDepth === 0) out += '『';
+      doubleDepth++;
+    } else if (ch === '』') {
+      if (doubleDepth > 0) {
+        doubleDepth--;
+        if (doubleDepth === 0) out += '』';
+      } else {
+        out += '』';
+      }
     } else {
       out += ch;
     }
@@ -178,11 +203,36 @@ function buildCognitiveChunks(
         exp.length >= 10 &&
         !/核心目標為|核心概念與現象|才是真正學以致用|能幫助我們真正理解/.test(exp)
       ) {
-        const firstSentence = exp.split(/(?<=[。！])/)[0]?.trim() || exp;
-        const shortExp =
-          firstSentence.length > 72
-            ? `${firstSentence.slice(0, 70).replace(/[，、。；：]+$/, '')}。`
-            : firstSentence;
+        const firstSentence = (() => {
+          let dSingle = 0;
+          let dDouble = 0;
+          for (let i = 0; i < exp.length; i++) {
+            const ch = exp[i];
+            if (ch === '「') dSingle++;
+            else if (ch === '」') dSingle = Math.max(0, dSingle - 1);
+            else if (ch === '『') dDouble++;
+            else if (ch === '』') dDouble = Math.max(0, dDouble - 1);
+            else if (dSingle === 0 && dDouble === 0 && (ch === '。' || ch === '！')) {
+              return exp.slice(0, i + 1).trim();
+            }
+          }
+          return exp;
+        })();
+        let shortExp = firstSentence;
+        if (firstSentence.length > 72) {
+          let prefix = firstSentence.slice(0, 70);
+          for (const [open, close] of [
+            ['「', '」'],
+            ['『', '』'],
+            ['（', '）'],
+          ] as const) {
+            while (prefix.split(open).length > prefix.split(close).length) {
+              const idx = prefix.lastIndexOf(open);
+              prefix = idx > 0 ? prefix.slice(0, idx) : prefix.replace(open, '');
+            }
+          }
+          shortExp = `${prefix.replace(/[，、。；：]+$/, '')}。`;
+        }
         if (!chunks.includes(shortExp)) {
           chunks.push(shortExp);
         }

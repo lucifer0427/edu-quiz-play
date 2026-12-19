@@ -1,22 +1,43 @@
 import type { Grade, Question, WorkedExampleData } from '../types/quiz.ts';
 
+function splitOutsideQuotes(text: string, sepRe: RegExp): string[] {
+  const parts: string[] = [];
+  let buf = '';
+  let dSingle = 0;
+  let dDouble = 0;
+  let dParen = 0;
+  for (const ch of text) {
+    if (ch === '「') dSingle++;
+    else if (ch === '」') dSingle = Math.max(0, dSingle - 1);
+    else if (ch === '『') dDouble++;
+    else if (ch === '』') dDouble = Math.max(0, dDouble - 1);
+    else if (ch === '（') dParen++;
+    else if (ch === '）') dParen = Math.max(0, dParen - 1);
+
+    if (dSingle === 0 && dDouble === 0 && dParen === 0 && sepRe.test(ch)) {
+      const trimmed = buf.trim();
+      if (trimmed) parts.push(trimmed);
+      buf = '';
+    } else {
+      buf += ch;
+    }
+  }
+  const tail = buf.trim();
+  if (tail) parts.push(tail);
+  return parts;
+}
+
 function splitExplanationClauses(explanation: string): string[] {
   const cleaned = explanation.trim();
   if (!cleaned) return [];
 
-  const primary = cleaned
-    .split(/[。；！\n]+/)
-    .map((s) => s.trim())
-    .filter((s) => s.length > 0);
+  const primary = splitOutsideQuotes(cleaned, /[。；！\n]/);
 
   if (primary.length >= 2) {
     return primary.slice(0, 4);
   }
 
-  const secondary = cleaned
-    .split(/[，,、]+/)
-    .map((s) => s.trim())
-    .filter((s) => s.length > 0);
+  const secondary = splitOutsideQuotes(cleaned, /[，,、]/);
 
   if (secondary.length >= 2) {
     return secondary.slice(0, 4);

@@ -167,6 +167,15 @@ function checkNestedQuotes(text, where, errors) {
   if (/「[^」]*「/.test(text)) {
     errors.push(`${where} 含巢狀雙層單引號「...「...」」（內層請改用『』）`);
   }
+  if (/『[^』]*『/.test(text)) {
+    errors.push(`${where} 含巢狀雙層雙引號『...『...』』`);
+  }
+  if (text.split('「').length !== text.split('」').length) {
+    errors.push(`${where} 含未閉合單引號「」`);
+  }
+  if (text.split('『').length !== text.split('』').length) {
+    errors.push(`${where} 含未閉合雙引號『』`);
+  }
 }
 
 function checkQuoteAndTruncation(text, where, errors) {
@@ -906,6 +915,14 @@ function runGuardrailSelfTests(validStageIds, sourceUnitIndex) {
             },
             factGroundingSourceId: '115-s1/g1/math#u1',
           },
+          {
+            sceneId: 's3',
+            componentType: 'ANCHOR_SCENE',
+            title: '成對與雙層雙引號測試',
+            narrationText: '別誤踩「把『未閉合雙引號」陷阱！',
+            cognitiveChunks: ['確認「外層『內層『重疊』』」細節'],
+            factGroundingSourceId: '115-s1/g1/math#u1',
+          },
         ],
       },
     ],
@@ -920,6 +937,8 @@ function runGuardrailSelfTests(validStageIds, sourceUnitIndex) {
   assert.ok(quoteErrs.some((e) => e.includes('s1 cognitiveChunks[0]') && e.includes('過度裁切殘字')));
   assert.ok(quoteErrs.some((e) => e.includes('s2 narrationText') && e.includes('硬截斷不完整引號片段')));
   assert.ok(quoteErrs.some((e) => e.includes('workedExampleData.problemStatement') && e.includes('巢狀雙層單引號')));
+  assert.ok(quoteErrs.some((e) => e.includes('s3 narrationText') && e.includes('未閉合雙引號')));
+  assert.ok(quoteErrs.some((e) => e.includes('s3 cognitiveChunks[0]') && e.includes('巢狀雙層雙引號')));
 }
 
 let _stagePromptIndex = null;
