@@ -55,6 +55,19 @@
           "factGroundingSourceId": "115-s2/g4/arts#u1"
         },
         {
+          "sceneId": "u1-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "漫畫分鏡、手翻動畫與思考樹",
+          "topicSignalTitle": "怎麼運用簡單的線條與結構，把想法變成生動的故事卡片？",
+          "narrationText": "觀察五官線條變化能畫出喜怒哀樂表情，簡化造型後依「起、承、轉、合」編排四格漫畫會更好懂。手翻動畫利用相鄰頁的微小動作變化產生動態感；做立體卡片前畫思考樹，能先發散整理點子。",
+          "cognitiveChunks": [
+            "保留人物最顯眼特徵，搭配起承轉合安排漫畫情節",
+            "手翻動畫書每頁動作只微調一點，翻動時便會連貫",
+            "思考樹心智圖可幫助發散感謝對象、回憶與結構創意"
+          ],
+          "factGroundingSourceId": "115-s2/g4/arts#u1"
+        },
+        {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "四格漫畫與手翻動畫書設計訣竅",
@@ -89,7 +102,8 @@
             "options": [
               "發散思考感謝對象、難忘回憶與立體結構點子",
               "規定全班做出一模一樣的卡片",
-              "把心智圖直接取代卡片寄出去"
+              "把心智圖直接取代卡片寄出去",
+              "自動計算並列出卡片需要購買的材料總價"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！思考樹能幫我們先整理靈感與祝福心意，讓卡片更有創意！",
@@ -148,6 +162,19 @@
           "factGroundingSourceId": "115-s2/g4/arts#u2"
         },
         {
+          "sceneId": "u2-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "定格戲劇與影子大小變化原理",
+          "topicSignalTitle": "在光影表演裡，要怎麼調整距離才能讓影子變大或變小？",
+          "narrationText": "旁述默劇強調說與演的節奏配合，把童話拆成四個定格畫面再搭配角色步態轉場，就能串成流動的戲劇。光影戲中，只要讓物品或雙手更靠近光源、同時遠離投影牆面，就能投射出巨大的奇幻影子。",
+          "cognitiveChunks": [
+            "定格畫面透過姿勢、表情與視線互動交代關鍵情節",
+            "物品越靠近光源、越遠離牆面，投射出的影子越大",
+            "搭配符合角色個性的步態與走位，讓轉場自然流暢"
+          ],
+          "factGroundingSourceId": "115-s2/g4/arts#u2"
+        },
+        {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "把四個定格畫面變成流動戲劇",
@@ -182,7 +209,8 @@
             "options": [
               "把物品緊貼牆面、光源拿很遠",
               "讓物品或雙手更靠近光源、並離投影牆面遠一點",
-              "把燈泡直接關掉"
+              "把燈泡直接關掉",
+              "把物品移到光源正後方，不要照到任何光線"
             ],
             "answerIndex": 1,
             "feedbackCorrect": "答對了！物體越靠近光源、離布幕越遠，擋住的光錐越寬，影子就會放得越大！",
@@ -241,6 +269,19 @@
           "factGroundingSourceId": "115-s2/g4/arts#u3"
         },
         {
+          "sceneId": "u3-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "G 大調音階與無固定音高擊樂器",
+          "topicSignalTitle": "敲擊樂器怎麼區分有沒有固定音高？吹高音 E 有何訣竅？",
+          "narrationText": "G 大調音階需要把 F 音升高為升 F，樂曲常見兩段體與「主體—對比—再現」的三段體 ABA。敲擊樂器中，木琴、鐵琴與定音鼓有固定音高可彈旋律，響棒、三角鐵與木魚則屬於無固定音高。",
+          "cognitiveChunks": [
+            "G 大調含一個升 F 記號；三段體 ABA 結構為再現形式",
+            "高音直笛吹高音 E 時，左手拇指半開背孔且氣息集中",
+            "響棒、三角鐵與木魚為無固定音高，適合打節奏伴奏"
+          ],
+          "factGroundingSourceId": "115-s2/g4/arts#u3"
+        },
+        {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "分辨擊樂器音高與吹好直笛高音 E",
@@ -275,7 +316,8 @@
             "options": [
               "三角鐵、中音木琴、定音鼓",
               "高音鐵琴、低音木琴、響棒",
-              "響棒、三角鐵、木魚"
+              "響棒、三角鐵、木魚",
+              "木魚、高音木琴、三角鐵"
             ],
             "answerIndex": 2,
             "feedbackCorrect": "答對了！響棒、三角鐵與木魚主要敲奏節奏與音色，無法演奏完整音階！",
@@ -334,6 +376,19 @@
           "factGroundingSourceId": "115-s2/g4/arts#u4"
         },
         {
+          "sceneId": "u4-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "用多元藝術自由表達真實情緒",
+          "topicSignalTitle": "為什麼每個人都應該有權利透過藝術表達喜怒哀樂？",
+          "narrationText": "強烈的色彩對比與折線能表達憤怒，輕快節奏與上揚旋律則能表現快樂。藝術創作沒有性別限制，不論男生或女生都有權利自由感受並展現喜怒哀樂，也要以同理心尊重同學的情緒作品。",
+          "cognitiveChunks": [
+            "對齊色彩、音樂速度與肢體動作，強化戲劇情緒張力",
+            "男女都有權利透過藝術表達各種真實情緒，無刻板限制",
+            "欣賞他人作品時給予同理、尊重與正向鼓勵"
+          ],
+          "factGroundingSourceId": "115-s2/g4/arts#u4"
+        },
+        {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "設計跨科「喜怒哀樂」情緒短劇",
@@ -368,7 +423,8 @@
             "options": [
               "不論男生或女生都有權利自由感受並用藝術展現喜怒哀樂各種情緒",
               "男生只能演生氣，不能表現悲傷",
-              "女生只能安靜微笑，不能參加擊樂合奏"
+              "女生只能安靜微笑，不能參加擊樂合奏",
+              "畫畫時只能選用單一顏色以免作品太複雜"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！每個人都有平等的情感表達權與創作自由，不受性別框架限制！",

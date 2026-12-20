@@ -50,6 +50,19 @@
           "factGroundingSourceId": "115-s2/g3/minnan#u1"
         },
         {
+          "sceneId": "u1-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "做伙𨑨迌與無痕山林露營",
+          "topicSignalTitle": "規劃旅遊與露營時，會用到哪些實用的閩南語詞？",
+          "narrationText": "「做伙」是一起，「𨑨迌」是遊玩，「歇睏日」是假日。出遊常到「peh 山、海邊、火車頭」，露營搭「布帆」帳篷，記得「共垃圾帶轉去」守護自然。",
+          "cognitiveChunks": [
+            "「做伙」是一起，「𨑨迌」表示遊玩玩樂",
+            "場所詞：peh 山、火車頭、布帆（帳篷）",
+            "露營結束記得把垃圾帶走，守護環境"
+          ],
+          "factGroundingSourceId": "115-s2/g3/minnan#u1"
+        },
+        {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "讀懂露營短文與環境保護對話",
@@ -85,7 +98,8 @@
             "options": [
               "「做伙」是一個人躲起來；「𨑨迌」是打掃廚房",
               "「做伙」是點燃火把；「𨑨迌」是寫考試卷",
-              "「做伙」是一起、共同；「𨑨迌」是遊玩、玩樂"
+              "「做伙」是一起、共同；「𨑨迌」是遊玩、玩樂",
+              "「做伙」是買便當；「𨑨迌」是整理書包"
             ],
             "answerIndex": 2,
             "explanation": "「做伙」表示一起作伴、「𨑨迌」是遊玩散心，所以〈做伙來𨑨迌〉就是邀請大家一起出去玩！",
@@ -157,6 +171,19 @@
           "factGroundingSourceId": "115-s2/g3/minnan#u2"
         },
         {
+          "sceneId": "u2-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "意外傷害詞彙與「無著」慶幸句",
+          "topicSignalTitle": "怎麼提醒別人小心安全，並表達幸好沒受傷？",
+          "narrationText": "叮嚀「愛細膩」是要小心，常見意外有「跋倒、挵著、燙著、割著」。沒受傷說「好佳哉無挵著」。俗諺「人有失錯，馬有失蹄」提醒我們隨時保持警覺。",
+          "cognitiveChunks": [
+            "「愛細膩」是要小心，「好佳哉」是幸好",
+            "意外詞：跋倒、挵著、燙著、割著",
+            "「無（動詞）著」表示幸好沒受到該傷害"
+          ],
+          "factGroundingSourceId": "115-s2/g3/minnan#u2"
+        },
+        {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "運用「無（動詞）著」與安全提醒對話",
@@ -192,7 +219,8 @@
             "options": [
               "「愛細膩」是要小心留意；「好佳哉」是幸好、好在",
               "「愛細膩」是趕快跑起來；「好佳哉」是非常生氣",
-              "「愛細膩」是喜歡吃甜點；「好佳哉」是祝你生日快樂"
+              "「愛細膩」是喜歡吃甜點；「好佳哉」是祝你生日快樂",
+              "「愛細膩」是安靜睡覺；「好佳哉」是不好意思"
             ],
             "answerIndex": 0,
             "explanation": "出門前叮嚀「行路愛細膩（走路要小心）」，差點跌倒沒受傷時會慶幸地說「好佳哉（幸好）」！",
@@ -264,6 +292,19 @@
           "factGroundingSourceId": "115-s2/g3/minnan#u3"
         },
         {
+          "sceneId": "u3-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "時刻與時長分辨及時間規劃",
+          "topicSignalTitle": "閩南語「三點」和「三點鐘」有什麼不一樣？",
+          "narrationText": "「時間走傷緊」表示過得太快。要分清「三點」是指時刻，「三點鐘」是指經過三小時。功課要「寫煞」寫完再去玩，絕不「拖沙」拖延才能善用光陰。",
+          "cognitiveChunks": [
+            "「傷緊」表示太快，「傷」是太、過於",
+            "區分「幾點（時刻）」與「幾點鐘（時長）」",
+            "「寫煞」是寫完，「拖沙」是拖延浪費時間"
+          ],
+          "factGroundingSourceId": "115-s2/g3/minnan#u3"
+        },
+        {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "用閩南語發表與檢核時間計畫",
@@ -299,7 +340,8 @@
             "options": [
               "「三點」是指三天；「三點鐘」是指三個星期",
               "「三點」指三點的時刻",
-              "「三點」是指三分鐘；「三點鐘」是指三十秒"
+              "「三點」是指三分鐘；「三點鐘」是指三十秒",
+              "「三點」是指三十分鐘；「三點鐘」是指整整三天"
             ],
             "answerIndex": 1,
             "explanation": "說時間點用「幾點」，說時間長度（幾小時）才會在後面加個「鐘」字變成「幾點鐘」！",
@@ -371,6 +413,19 @@
           "factGroundingSourceId": "115-s2/g3/minnan#u4"
         },
         {
+          "sceneId": "u4-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "肉粽節多元習俗與氣象俗諺",
+          "topicSignalTitle": "端午節在閩南語叫什麼？「未食五月粽」在提醒什麼？",
+          "narrationText": "農曆五月五日叫「肉粽節」，全家一起「縛肉粽」、看「扒龍船」、戴「香芳」香包。俗諺「未食五月粽，破裘毋甘放」提醒端午前氣溫仍可能轉涼。",
+          "cognitiveChunks": [
+            "從日常習俗詞彙感受農曆五月端午的熱鬧氛圍",
+            "欣賞北部、南部、客家粄粽與異國粽多樣文化",
+            "「未食五月粽，破裘毋甘放」傳達換季氣象智慧"
+          ],
+          "factGroundingSourceId": "115-s2/g3/minnan#u4"
+        },
+        {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "讀懂端午俗諺與過節安全健康",
@@ -406,7 +461,8 @@
             "options": [
               "「立卵」＝吃湯圓；「香芳」＝掃把",
               "「縛肉粽」＝放鞭炮；「扒龍船」＝放天燈",
-              "「縛肉粽」＝包粽子"
+              "「縛肉粽」＝包粽子",
+              "「香芳」＝紅包袋；「肉粽節」＝中秋節"
             ],
             "answerIndex": 2,
             "explanation": "「縛（pa̍k）」是綁、「扒（pê）」是划船、「香芳（hiunn-phang）」就是芳香避邪的小香包！",

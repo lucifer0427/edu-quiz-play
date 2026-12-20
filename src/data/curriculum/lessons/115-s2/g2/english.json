@@ -67,6 +67,19 @@
           "factGroundingSourceId": "115-s2/g2/english#u1"
         },
         {
+          "sceneId": "u1-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "刷牙好習慣與 Nn–Zz 易混淆字母",
+          "topicSignalTitle": "怎麼用英文說刷牙，又不錯認 p/q 和 n/u？",
+          "narrationText": "繪本提醒我們每天都要刷牙 Brush teeth。寫 Nn 到 Zz 小寫時注意方向：p 朝右、q 朝左，n 開口朝下、u 開口朝上喔！",
+          "cognitiveChunks": [
+            "Brush teeth ＝ 刷牙",
+            "分清小寫 p 和 q 的方向",
+            "分清小寫 n 和 u 的開口"
+          ],
+          "factGroundingSourceId": "115-s2/g2/english#u1"
+        },
+        {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "分清楚 Nn 到 Zz 的大小寫字母",
@@ -101,7 +114,8 @@
             "options": [
               "Brush teeth",
               "Please sit down",
-              "Bad habit"
+              "Bad habit",
+              "Thank you"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！Brush teeth 就是「刷牙」。",
@@ -155,6 +169,19 @@
           "factGroundingSourceId": "115-s2/g2/english#u2"
         },
         {
+          "sceneId": "u2-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "愛護地球單字與禮貌借用對話",
+          "topicSignalTitle": "怎麼用英文表達借東西和遇見新朋友？",
+          "narrationText": "愛護地球要記住 Earth、Tree、Water。向同學借東西用 borrow，答應說 Sure.，遇見新朋友記得說 Nice to meet you.！",
+          "cognitiveChunks": [
+            "Earth 地球、Tree 樹、Water 水",
+            "borrow ＝ 借用、Sure. ＝ 當然可以",
+            "Nice to meet you. ＝ 很高興認識你"
+          ],
+          "factGroundingSourceId": "115-s2/g2/english#u2"
+        },
+        {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "有禮貌地向同學借東西",
@@ -189,7 +216,8 @@
             "options": [
               "Bad habit!",
               "Nice to meet you.",
-              "Brush teeth."
+              "Brush teeth.",
+              "Hurry up!"
             ],
             "answerIndex": 1,
             "feedbackCorrect": "答對了！Nice to meet you. 就是「很高興認識你。」。",
@@ -260,13 +288,26 @@
           "factGroundingSourceId": "115-s2/g2/english#u3"
         },
         {
+          "sceneId": "u3-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "勇敢善良的好品質與 Nn–Zz 順序",
+          "topicSignalTitle": "形容樂於助人的英雄要用到哪個單字？",
+          "narrationText": "每個人都能成為小英雄：Brave 勇敢、Kind 善良、Helpful 樂於助人。字母歌後半段先唱 N 到 R，再接 S 到 Z！",
+          "cognitiveChunks": [
+            "Brave 勇敢、Kind 善良、Helpful 樂於助人",
+            "先唱 N O P Q R",
+            "再接 S T U V W X Y Z"
+          ],
+          "factGroundingSourceId": "115-s2/g2/english#u3"
+        },
+        {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "排排看 Nn 到 Zz 的後半段順序",
           "narrationText": "字母表後半段從 N 到 Z，可以用分段唱字母歌的方式記住：N O P Q R、S T U V W、X Y Z。",
           "cognitiveChunks": [
-            "先唱 N O P Q R",
-            "再接 S T U V W X Y Z"
+            "熟記 P 前後相鄰的字母 O 與 Q",
+            "最後三個結尾字母依序為 X, Y, Z"
           ],
           "workedExampleData": {
             "problemStatement": "從 N 往後唸字母順序時，緊接在「S, T, U」後面的兩個大寫字母是哪一組？",
@@ -294,7 +335,8 @@
             "options": [
               "Dentist",
               "Summer",
-              "Helpful"
+              "Helpful",
+              "Window"
             ],
             "answerIndex": 2,
             "feedbackCorrect": "答對了！Helpful 就是「樂於助人的」。",
@@ -365,6 +407,19 @@
           "factGroundingSourceId": "115-s2/g2/english#u4"
         },
         {
+          "sceneId": "u4-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "夏日戶外探險用語與字母總結",
+          "topicSignalTitle": "請前面的同學等一下要說哪一句英文？",
+          "narrationText": "夏天 Summer 戶外玩要注意安全！催快點說 Hurry up!，請等等我說 Wait for me!，道別祝大家 Have a nice day.！",
+          "cognitiveChunks": [
+            "Wait for me! ＝ 等等我",
+            "Hurry up! ＝ 快一點",
+            "完成 26 個字母 Aa 到 Zz"
+          ],
+          "factGroundingSourceId": "115-s2/g2/english#u4"
+        },
+        {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "完成 Nn 到 Zz 字母總複習",
@@ -399,7 +454,8 @@
             "options": [
               "Wait for me!",
               "Please sit down.",
-              "Here you are."
+              "Here you are.",
+              "Nice to meet you."
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！Wait for me! 就是「等等我！」。",
@@ -471,6 +527,19 @@
           "factGroundingSourceId": "115-s2/g2/english#u5"
         },
         {
+          "sceneId": "u5-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "Nn、Oo、Pp 單字與字形辨識",
+          "topicSignalTitle": "nose、octopus、pencil 各從哪個字母開始？",
+          "narrationText": "Unit 1 學三個新單字：Nn 配對鼻子 nose，Oo 配對章魚 octopus，Pp 配對鉛筆 pencil。注意小寫 p 的直線會往下垂！",
+          "cognitiveChunks": [
+            "Nn → nose（鼻子）",
+            "Oo → octopus（章魚）",
+            "Pp → pencil（鉛筆）"
+          ],
+          "factGroundingSourceId": "115-s2/g2/english#u5"
+        },
+        {
           "sceneId": "u5-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "分辨 n 和 p 與問候句型",
@@ -506,7 +575,8 @@
             "options": [
               "nose",
               "pencil",
-              "octopus"
+              "octopus",
+              "queen"
             ],
             "answerIndex": 1,
             "feedbackCorrect": "答對了！Pp — pencil 就是鉛筆。",
@@ -623,7 +693,8 @@
             "options": [
               "queen",
               "snake",
-              "rabbit"
+              "rabbit",
+              "turtle"
             ],
             "answerIndex": 2,
             "feedbackCorrect": "答對了！Rr — rabbit 就是兔子。",
@@ -695,6 +766,19 @@
           "factGroundingSourceId": "115-s2/g2/english#u7"
         },
         {
+          "sceneId": "u7-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "Review 1：Nn–Ss 複習與禮貌問候",
+          "topicSignalTitle": "初次見面和道別離開分別怎麼用英文說？",
+          "narrationText": "Review 1 複習 Nn–Ss，如 Qq 配 queen。初次見面說 Nice to meet you.，道別說 Have a nice day.！",
+          "cognitiveChunks": [
+            "Qq → queen（女王）",
+            "見面問候：Nice to meet you.",
+            "道別祝福：Have a nice day."
+          ],
+          "factGroundingSourceId": "115-s2/g2/english#u7"
+        },
+        {
           "sceneId": "u7-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "區分「見面」與「道別」用語",
@@ -729,7 +813,8 @@
             "options": [
               "Qq",
               "Pp",
-              "Rr"
+              "Rr",
+              "Ss"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！Qq — queen 就是皇后！",
@@ -801,6 +886,19 @@
           "factGroundingSourceId": "115-s2/g2/english#u8"
         },
         {
+          "sceneId": "u8-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "Tt、Uu、Vv 單字與 Vv 咬唇音",
+          "topicSignalTitle": "唸 van 的開頭 Vv 時嘴巴怎麼擺？",
+          "narrationText": "Unit 3 認識 Tt 配烏龜 turtle，Uu 配向上 up，Vv 配箱型車 van。唸 Vv 上牙輕碰下唇，想一起玩就說 Let's play.！",
+          "cognitiveChunks": [
+            "Tt /t/ → turtle（烏龜）",
+            "Uu /ʌ/ → up（向上）",
+            "Vv /v/ → van（箱型車）"
+          ],
+          "factGroundingSourceId": "115-s2/g2/english#u8"
+        },
+        {
           "sceneId": "u8-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "發好 Vv 與 Uu 的發音",
@@ -836,7 +934,8 @@
             "options": [
               "turtle",
               "van",
-              "up"
+              "up",
+              "window"
             ],
             "answerIndex": 1,
             "feedbackCorrect": "答對了！Vv — van 就是箱型車。",
@@ -908,6 +1007,19 @@
           "factGroundingSourceId": "115-s2/g2/english#u9"
         },
         {
+          "sceneId": "u9-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "Ww、Xx、Yy、Zz 最後四個字母",
+          "topicSignalTitle": "window、fox、yellow、zebra 各怎麼唸？",
+          "narrationText": "Unit 4 學最後四個字母：Ww 配 window，Xx 配 fox（常在字尾），Yy 配 yellow，Zz 配斑馬 zebra！",
+          "cognitiveChunks": [
+            "Ww → window、Xx → fox",
+            "Yy → yellow、Zz → zebra",
+            "Xx /ks/ 常常出現在字尾"
+          ],
+          "factGroundingSourceId": "115-s2/g2/english#u9"
+        },
+        {
           "sceneId": "u9-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "認清 Xx 在字尾與 Ww 發音",
@@ -944,7 +1056,8 @@
             "options": [
               "fox",
               "yellow",
-              "zebra"
+              "zebra",
+              "window"
             ],
             "answerIndex": 2,
             "feedbackCorrect": "答對了！Zz — zebra 就是斑馬。",
@@ -1016,6 +1129,19 @@
           "factGroundingSourceId": "115-s2/g2/english#u10"
         },
         {
+          "sceneId": "u10-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "26 個字母菜園：四線格書寫定位",
+          "topicSignalTitle": "小寫字母在四線格裡各住在哪一層？",
+          "narrationText": "學完 26 個字母囉！四線格中 n、o、r、s、u、v、w、x、z 住中間格，t 往上伸出，p、q、y 往下長尾巴！",
+          "cognitiveChunks": [
+            "住中間格：n, o, r, s, u, v, w, x, z",
+            "往上伸出格：t",
+            "往下長尾巴：p, q, y"
+          ],
+          "factGroundingSourceId": "115-s2/g2/english#u10"
+        },
+        {
           "sceneId": "u10-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "四線格「字母菜園」書寫定位",
@@ -1023,7 +1149,7 @@
           "cognitiveChunks": [
             "住在中間格：n, o, r, s, u, v, w, x, z",
             "往上伸出格：t（偏高）",
-            "往下長尾巴：p, q, y"
+            "下延尾巴字母書寫時要貼齊第四線"
           ],
           "workedExampleData": {
             "problemStatement": "在「p, q, r, s, y」五個小寫字母中，哪幾個會往下延伸到最底線？",
@@ -1051,7 +1177,8 @@
             "options": [
               "u",
               "n",
-              "v"
+              "v",
+              "w"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！u 開口朝上，Uu — up 就是向上！",

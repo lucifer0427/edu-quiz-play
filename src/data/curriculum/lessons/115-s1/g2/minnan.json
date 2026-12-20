@@ -67,6 +67,19 @@
           "factGroundingSourceId": "115-s1/g2/minnan#u1"
         },
         {
+          "sceneId": "u1-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "用閩南語表達心情與相借問",
+          "topicSignalTitle": "怎麼用閩南語說出喜怒哀樂，並和師長打招呼？",
+          "narrationText": "開心是「歡喜」，生氣是「受氣」，害怕是「驚」，低落是「鬱卒」。「代誌」是事情，遇見師長同學主動「相借問」，分享心情更靠近。",
+          "cognitiveChunks": [
+            "心情詞彙：歡喜、受氣、驚、鬱卒",
+            "「代誌」是事情，適合造句分享日常",
+            "「相借問」代表主動打招呼問候"
+          ],
+          "factGroundingSourceId": "115-s1/g2/minnan#u1"
+        },
+        {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "打招呼與回應道歉練習",
@@ -102,7 +115,8 @@
             "options": [
               "歡喜＝開心快樂；代誌＝事情",
               "歡喜＝生氣；代誌＝書包",
-              "歡喜＝想睡覺；代誌＝鞋子"
+              "歡喜＝想睡覺；代誌＝鞋子",
+              "歡喜＝肚子餓；代誌＝雨傘"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！歡喜就是開心，代誌就是事情，合起來就是開心的事！",
@@ -173,6 +187,19 @@
           "factGroundingSourceId": "115-s1/g2/minnan#u2"
         },
         {
+          "sceneId": "u2-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "阮兜空間與常見庭院小動物",
+          "topicSignalTitle": "介紹自己家裡隔間和小生物時，會用到哪些台語？",
+          "narrationText": "「阮兜」是我家，「in 兜」是他們家。家裡空間有客廳、便所、眠床間和「灶跤」廚房。雨後庭院常有「狗蟻」螞蟻與「露螺」蝸牛。",
+          "cognitiveChunks": [
+            "「阮兜」是我家，「in 兜」是指他們家",
+            "「灶跤」是廚房，「便所」是廁所",
+            "「狗蟻」是螞蟻，「露螺」是指蝸牛"
+          ],
+          "factGroundingSourceId": "115-s1/g2/minnan#u2"
+        },
+        {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "用家中隔間語詞來造句",
@@ -208,7 +235,8 @@
             "options": [
               "在水裡游泳的金魚",
               "背著殼慢慢爬的蝸牛",
-              "在天上飛的麻雀"
+              "在天上飛的麻雀",
+              "在草地上跳高的青蛙"
             ],
             "answerIndex": 1,
             "feedbackCorrect": "答對了！露螺就是蝸牛，常在有露水或雨天過後出現喔！",
@@ -279,6 +307,19 @@
           "factGroundingSourceId": "115-s1/g2/minnan#u3"
         },
         {
+          "sceneId": "u3-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "植物香氣、昆蟲名稱與天氣變化",
+          "topicSignalTitle": "怎麼用閩南語形容玉蘭花香、小昆蟲和當天天氣？",
+          "narrationText": "「玉蘭花」芳貢貢，香味很濃郁。花叢裡有「尾蝶仔」和愛跳的「草蜢仔」。「好天」晴天、「落雨」下雨，「起風矣」要記得加外套。",
+          "cognitiveChunks": [
+            "「芳貢貢」形容香味非常濃郁好聞",
+            "「尾蝶仔」是蝴蝶，「草蜢仔」是蚱蜢",
+            "天氣說法：好天、落雨、起風矣"
+          ],
+          "factGroundingSourceId": "115-s1/g2/minnan#u3"
+        },
+        {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "看見天氣變化關心長輩",
@@ -314,7 +355,8 @@
             "options": [
               "已經下大雨了",
               "太陽出來好熱喔",
-              "開始吹風了"
+              "開始吹風了",
+              "地上結成厚厚的冰了"
             ],
             "answerIndex": 2,
             "feedbackCorrect": "答對了！「矣」放在句尾代表變化發生，「起風矣」就是開始吹風了！",
@@ -368,6 +410,19 @@
           "factGroundingSourceId": "115-s1/g2/minnan#u4"
         },
         {
+          "sceneId": "u4-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "囡仔歌〈蠓仔〉與囡仔古品德",
+          "topicSignalTitle": "從〈蠓仔〉和〈水仙花的由來〉學到什麼生活提醒？",
+          "narrationText": "「囡仔歌」是童謠，「囡仔古」是故事。〈蠓仔〉唱蚊子，提醒大家倒掉容器積水不讓牠繁殖。聽〈水仙花的由來〉還能學好品德。",
+          "cognitiveChunks": [
+            "「囡仔歌」是童謠，「囡仔古」是故事",
+            "「蠓仔」是指蚊子，要隨時清理積水",
+            "從民間故事裡體會誠實與善良的品德"
+          ],
+          "factGroundingSourceId": "115-s1/g2/minnan#u4"
+        },
+        {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "借還物品與聽故事的禮貌",
@@ -403,7 +458,8 @@
             "options": [
               "會在耳邊嗡嗡叫、叮人的蚊子",
               "在花上飛舞的蝴蝶",
-              "背著硬殼的蝸牛"
+              "背著硬殼的蝸牛",
+              "在草叢裡鳴叫的蟋蟀"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！蠓仔就是蚊子，記得把積水倒掉才不會養出很多蚊子喔！",

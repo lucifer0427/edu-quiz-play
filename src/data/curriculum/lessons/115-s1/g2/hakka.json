@@ -67,6 +67,19 @@
           "factGroundingSourceId": "115-s1/g2/hakka#u1"
         },
         {
+          "sceneId": "u1-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "四季穿衣表達與客家藍衫精神",
+          "topicSignalTitle": "不同季節要怎麼用客語談穿搭？藍衫有什麼特色？",
+          "narrationText": "客語「著」是穿，「衫」是衣服，問穿什麼說「愛著麼个衫？」。冷天加外套、熱天穿短袖。「客家藍衫」耐髒寬大，展現勤儉智慧。",
+          "cognitiveChunks": [
+            "動詞「著」是穿，名詞「衫」是衣服",
+            "依春夏秋冬氣溫變化選擇合適衣物",
+            "客家藍衫耐髒實用，體現勤儉精神"
+          ],
+          "factGroundingSourceId": "115-s1/g2/hakka#u1"
+        },
+        {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "用客語回答「愛著麼个衫」",
@@ -102,7 +115,8 @@
             "options": [
               "著＝吃飯；衫＝鉛筆",
               "著＝睡覺；衫＝餅乾",
-              "著＝穿；衫＝衣服"
+              "著＝穿；衫＝衣服",
+              "著＝走路；衫＝書包"
             ],
             "answerIndex": 2,
             "feedbackCorrect": "答對了！著就是穿、衫就是衣服，合起來就是「要穿什麼衣服」！",
@@ -173,6 +187,19 @@
           "factGroundingSourceId": "115-s1/g2/hakka#u2"
         },
         {
+          "sceneId": "u2-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "五官客語、洗身習慣與內灣名產",
+          "topicSignalTitle": "客語怎麼介紹五官？每天的清潔習慣怎麼說？",
+          "narrationText": "「自家」指自己。照鏡子認讀「目珠、耳公、鼻公、嘴」，流汗回家要「洗身」保持清爽。也能順道認識新竹內灣的名產「野薑花粽」。",
+          "cognitiveChunks": [
+            "「目珠、耳公、鼻公、嘴」對應眼耳鼻口",
+            "「洗身」是洗澡，保持清潔並尊重彼此異同",
+            "認識新竹內灣清香的在地名產野薑花粽"
+          ],
+          "factGroundingSourceId": "115-s1/g2/hakka#u2"
+        },
+        {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "愛護身體與五官三件事",
@@ -208,7 +235,8 @@
             "options": [
               "洗澡，讓身體乾淨清爽",
               "洗衣服",
-              "洗書包"
+              "洗書包",
+              "洗碗筷"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！洗身就是洗澡，流汗玩耍後洗個澡最舒服健康了！",
@@ -262,6 +290,19 @@
           "factGroundingSourceId": "115-s1/g2/hakka#u3"
         },
         {
+          "sceneId": "u3-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "歡喜過新年的習俗與拜年禮儀",
+          "topicSignalTitle": "客家人過年有哪些活動？拜年道謝要怎麼說？",
+          "narrationText": "年前全家「拚掃」大掃除、貼春聯，還炊香甜的「甜粄」象徵步步高升。初一向長輩說吉祥話，接過紅包或祝福要笑著說「承蒙你」。",
+          "cognitiveChunks": [
+            "過年習俗：拚掃、貼春聯、圍爐吃團圓飯",
+            "「甜粄」就是甜年糕，寓意步步高升",
+            "拜年說吉祥話，道謝使用「承蒙你」"
+          ],
+          "factGroundingSourceId": "115-s1/g2/hakka#u3"
+        },
+        {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "過年拜年與收紅包禮儀",
@@ -297,7 +338,8 @@
             "options": [
               "一句話都不說拿了就跑",
               "雙手接過並笑著說「承蒙你」",
-              "馬上拆開看有多少錢"
+              "馬上拆開看有多少錢",
+              "嫌紅包袋太舊要求換一個"
             ],
             "answerIndex": 1,
             "feedbackCorrect": "答對了！雙手接過並說「承蒙你」，是最有教養的小客人！",
@@ -351,6 +393,19 @@
           "factGroundingSourceId": "115-s1/g2/hakka#u4"
         },
         {
+          "sceneId": "u4-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "童謠〈嘴嘟嘟〉與日常互動句",
+          "topicSignalTitle": "唱完〈嘴嘟嘟╱水打一雙鞋〉，學會哪些生活客語？",
+          "narrationText": "童謠「嘴嘟嘟」形容嘟嘴，「一雙鞋」是一雙鞋。雨天濕鞋回家要擦乾晾好。看到朋友在忙可問「你在搞麼个？」，快樂練習客語對話。",
+          "cognitiveChunks": [
+            "「嘴嘟嘟」指嘟嘴，「一雙鞋」指一雙鞋",
+            "雨天濕鞋要擦乾晾好，保持整潔乾爽",
+            "用「你在搞麼个？」親切開啟日常對話"
+          ],
+          "factGroundingSourceId": "115-s1/g2/hakka#u4"
+        },
+        {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "解讀「搞麼个？」與任務指令",
@@ -386,7 +441,8 @@
             "options": [
               "牙齒好痛",
               "肚子好餓",
-              "嘴巴嘟起來的樣子"
+              "嘴巴嘟起來的樣子",
+              "腳好痠走不動"
             ],
             "answerIndex": 2,
             "feedbackCorrect": "答對了！「嘴嘟嘟」形容小朋友嘴巴嘟起來的可愛模樣喔！",

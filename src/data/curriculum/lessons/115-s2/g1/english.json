@@ -113,7 +113,8 @@
             "options": [
               "J, K, L",
               "Q, R, S",
-              "N, O, P"
+              "N, O, P",
+              "T, U, V"
             ],
             "answerIndex": 2,
             "feedbackCorrect": "答對了！M 後面就是 N, O, P！",
@@ -348,7 +349,8 @@
             "options": [
               "Good morning!",
               "Good night!",
-              "Goodbye!"
+              "Goodbye!",
+              "Good afternoon!"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！Good morning! 就是早安！",
@@ -537,6 +539,19 @@
           "factGroundingSourceId": "115-s2/g1/english#u5"
         },
         {
+          "sceneId": "u5-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "認識 T、U、V，完成 26 個字母拼圖",
+          "topicSignalTitle": "怎麼分辨 T、U、V 的順序和小寫形狀？",
+          "narrationText": "在 S 和 W 中間住著 T、U、V，一起唸 S、T、U、V、W！寫小寫時注意：u 底部圓圓的，v 底部尖尖的，這樣就不會混淆囉！",
+          "cognitiveChunks": [
+            "字母順序：S, T, U, V, W",
+            "小寫 u 底部圓圓的",
+            "小寫 v 底部尖尖的"
+          ],
+          "factGroundingSourceId": "115-s2/g1/english#u5"
+        },
+        {
           "sceneId": "u5-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "分清楚小寫 u 和 v",
@@ -571,7 +586,8 @@
             "options": [
               "V",
               "T",
-              "R"
+              "R",
+              "W"
             ],
             "answerIndex": 1,
             "feedbackCorrect": "答對了！Q, R, S, T, U, V，S 後面就是 T！",

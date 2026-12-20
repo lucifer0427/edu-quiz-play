@@ -55,6 +55,19 @@
           "factGroundingSourceId": "115-s1/g5/arts#u1"
         },
         {
+          "sceneId": "u1-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "藝術歌曲與 F 大調樂理核心",
+          "topicSignalTitle": "什麼是藝術歌曲？吹奏 F 大調直笛時又該注意什麼？",
+          "narrationText": "舒伯特被譽為「歌曲之王」，擅長創作人聲獨唱配鋼琴伴奏的藝術歌曲，以及著名的《鱒魚》鋼琴五重奏。樂理上 F 大調含有一個降 Si（B♭），吹奏直笛則要區分斷奏、圓滑奏與持續奏。",
+          "cognitiveChunks": [
+            "藝術歌曲以人聲獨唱搭配鋼琴伴奏，細膩講述故事",
+            "F 大調調號為降 Si（B♭），降記號使音高降低半音",
+            "直笛圓滑奏只在第一個音運舌，後續音連貫吹出"
+          ],
+          "factGroundingSourceId": "115-s1/g5/arts#u1"
+        },
+        {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "F 大調樂理與直笛運舌辨析",
@@ -90,7 +103,8 @@
             "options": [
               "無聲默劇",
               "大型軍樂隊進行曲",
-              "藝術歌曲（Lied）"
+              "藝術歌曲（Lied）",
+              "沒有歌詞的純鋼琴獨奏圓舞曲"
             ],
             "answerIndex": 2,
             "explanation": "浪漫樂派的藝術歌曲結合抒情詩詞與鋼琴描繪情境，是舒伯特最擅長的音樂體裁。",
@@ -150,6 +164,19 @@
           "factGroundingSourceId": "115-s1/g5/arts#u2"
         },
         {
+          "sceneId": "u2-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "拍號強弱、附點與傳統彈撥樂器",
+          "topicSignalTitle": "怎麼抓準四四拍的律動，並分辨琵琶與古箏的不同？",
+          "narrationText": "四四拍每一小節四拍的強弱規律為「強、弱、次強、弱」，附點則會增加原音符一半的時值。欣賞國樂時可從外形辨認：琵琶呈梨形直抱彈撥，古箏呈長方形有雁柱並平放彈奏。",
+          "cognitiveChunks": [
+            "4/4 拍強弱規律為強、弱、次強、弱，帶動樂句前進",
+            "附點四分音符時值為一拍半（1 + 0.5 = 1.5 拍）",
+            "直笛合奏須遵守共同速度、換氣與反覆記號並互聽"
+          ],
+          "factGroundingSourceId": "115-s1/g5/arts#u2"
+        },
+        {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "計算附點音符與分辨彈撥樂器",
@@ -185,7 +212,8 @@
             "options": [
               "強、弱、次強、弱",
               "強、強、強、強",
-              "弱、弱、強、弱"
+              "弱、弱、強、弱",
+              "強、弱、弱、弱"
             ],
             "answerIndex": 0,
             "explanation": "四四拍第一拍最重（強）、第二拍輕（弱）、第三拍中等（次強）、第四拍輕（弱）！",
@@ -245,6 +273,19 @@
           "factGroundingSourceId": "115-s1/g5/arts#u3"
         },
         {
+          "sceneId": "u3-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "三原色混色與以人為本設計",
+          "topicSignalTitle": "怎麼用三原色調出新色彩，並讓小空間看起來更寬敞？",
+          "narrationText": "顏料三原色是紅、黃、藍，兩兩相加能調出橘、綠、紫等二次色；國旗設計講求簡潔幾何與鮮明對比色。運用設計思考改造房間時，要先同理使用者需求，挑選高明度淺色讓空間更開闊。",
+          "cognitiveChunks": [
+            "顏料混色：紅＋黃＝橘、黃＋藍＝綠、紅＋藍＝紫",
+            "暖色系含紅橙黃，旗幟配色重對比與遠距辨識度",
+            "室內設計先同理需求，淺色與低彩度可顯寬敞專心"
+          ],
+          "factGroundingSourceId": "115-s1/g5/arts#u3"
+        },
+        {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "設計思考改造小書房步驟",
@@ -280,7 +321,8 @@
             "options": [
               "黃色加上藍色",
               "紅色加上藍色",
-              "紅色加上黃色"
+              "紅色加上黃色",
+              "紅色加上白色"
             ],
             "answerIndex": 1,
             "explanation": "顏料減法混色中：紅＋黃＝橘、黃＋藍＝綠、紅＋藍＝紫。",
@@ -335,6 +377,19 @@
           "factGroundingSourceId": "115-s1/g5/arts#u4"
         },
         {
+          "sceneId": "u4-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "視角透視與鏡頭景別的敘事力",
+          "topicSignalTitle": "切換仰角、俯角和景別大小，會怎麼改變畫面想說的故事？",
+          "narrationText": "仰角由下往上看能顯得高大雄偉，俯角由上往下看可交代整體格局。隧道書運用「近大遠小、近實遠虛」的透視法創造景深；遠景交代地點、中景拍互動，特寫則能放大主角細微的情緒。",
+          "cognitiveChunks": [
+            "仰角凸顯氣勢高大，俯角適合展現環境整體布局",
+            "隧道書前景框大、後景框小，呈現近大遠小透視感",
+            "遠景交代環境、中景拍動作互動、特寫捕捉細節情緒"
+          ],
+          "factGroundingSourceId": "115-s1/g5/arts#u4"
+        },
+        {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "運用景別與透視法編排立體故事",
@@ -370,7 +425,8 @@
             "options": [
               "俯瞰全景",
               "大遠景",
-              "特寫"
+              "特寫",
+              "平視中景"
             ],
             "answerIndex": 2,
             "explanation": "特寫會把鏡頭拉近只框住臉部或局部細節，最適合放大人物的細微表情與情緒張力！",
@@ -430,6 +486,19 @@
           "factGroundingSourceId": "115-s1/g5/arts#u5"
         },
         {
+          "sceneId": "u5-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "手偶口手同步與布袋戲行當",
+          "topicSignalTitle": "不會皺眉頭的戲偶要怎麼演活角色與傳統布袋戲故事？",
+          "narrationText": "操演現代手偶講究「偶動口才動」口手同步，沒說話的角色也要表現傾聽。臺灣傳統布袋戲又稱掌中戲，角色分為「生、旦、淨、末、丑」行當，其中「旦」為女性，「後場」鑼鼓則負責襯托氣氛。",
+          "cognitiveChunks": [
+            "運用低頭、靠臉與節奏快慢，補足偶臉無法表情的限制",
+            "布袋戲行當：生（男）、旦（女）、淨（大花臉）等",
+            "主演變換聲線區分角色，並搭配後場鑼鼓北管音樂"
+          ],
+          "factGroundingSourceId": "115-s1/g5/arts#u5"
+        },
+        {
           "sceneId": "u5-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "偶戲情緒表達與口白區分",
@@ -465,7 +534,8 @@
             "options": [
               "旦",
               "生",
-              "淨"
+              "淨",
+              "丑"
             ],
             "answerIndex": 0,
             "explanation": "傳統戲曲行當中，「旦」代表女性角色（如花旦、小旦），「生」代表男性角色！",
@@ -525,6 +595,19 @@
           "factGroundingSourceId": "115-s1/g5/arts#u6"
         },
         {
+          "sceneId": "u6-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "紋樣排列、相聲四功與戲劇配樂",
+          "topicSignalTitle": "把生活物件變成紋樣與故事配樂時，有哪些重要基本功？",
+          "narrationText": "簡化日常物件輪廓並重複或對稱排列就能設計出特色紋樣。傳統語言藝術相聲的基本功為「說、學、逗、唱」，逗哏與捧哏要互相傾聽；為故事配樂時，則可依情節改變樂器音色、速度與音量。",
+          "cognitiveChunks": [
+            "簡化物件造型並重複或對稱排列，形成規則紋樣",
+            "相聲四門基本功為「說、學、逗、唱」，重視搭檔默契",
+            "故事大綱含人事時地與起因經過結果，配樂須貼合情緒"
+          ],
+          "factGroundingSourceId": "115-s1/g5/arts#u6"
+        },
+        {
           "sceneId": "u6-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "撰寫故事大綱與設計戲劇配樂",
@@ -560,7 +643,8 @@
             "options": [
               "唱、念、做、打",
               "說、學、逗、唱",
-              "琴、棋、書、畫"
+              "琴、棋、書、畫",
+              "望、聞、問、切"
             ],
             "answerIndex": 1,
             "explanation": "相聲的四門基本功是「說（講述繞口令）、學（模仿）、逗（幽默）、唱（唱曲）」！",

@@ -55,6 +55,19 @@
           "factGroundingSourceId": "115-s1/g1/health-pe#u1"
         },
         {
+          "sceneId": "u1-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "變身乾淨健康小寶寶的秘訣",
+          "topicSignalTitle": "每天要怎麼照顧自己的身體才乾淨？",
+          "narrationText": "長大上一年級囉！我們要學會自己用肥皂搓洗掌心、手背和指縫，打噴嚏時記得用手肘或衛生紙遮住，還要每天刷牙換乾淨衣服，才能遠離病菌、天天健康有精神。",
+          "cognitiveChunks": [
+            "肥皂洗手：掌心、手背與指縫",
+            "咳嗽打噴嚏用衛生紙或手肘遮住",
+            "每天刷牙並換穿乾淨衣物"
+          ],
+          "factGroundingSourceId": "115-s1/g1/health-pe#u1"
+        },
+        {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "正確洗手與咳嗽禮儀",
@@ -90,7 +103,8 @@
             "options": [
               "每天洗手、刷牙並換穿乾淨衣服",
               "好幾天不洗澡直接睡覺",
-              "把泥巴塗在臉上"
+              "把泥巴塗在臉上",
+              "只在生病時才用清水沖一下手指"
             ],
             "answerIndex": 0,
             "explanation": "每天用肥皂洗手、睡前刷牙並洗澡換穿乾淨衣服，就能保持乾淨（clean）又健康！",
@@ -145,6 +159,19 @@
           "factGroundingSourceId": "115-s1/g1/health-pe#u2"
         },
         {
+          "sceneId": "u2-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "上下學平安守則大集合",
+          "topicSignalTitle": "怎麼安全過馬路和照顧自己？",
+          "narrationText": "快樂上下學的第一步就是注意安全！過馬路要看清楚紅綠燈、不邊走邊玩，遇到大卡車轉彎記得退後保持距離；如果在學校不小心受傷或不舒服，就到健康中心找護理師幫忙。",
+          "cognitiveChunks": [
+            "紅綠燈前停看聽，不邊走邊玩",
+            "遠離轉彎的大型車輛",
+            "受傷或不適時找健康中心護理師"
+          ],
+          "factGroundingSourceId": "115-s1/g1/health-pe#u2"
+        },
+        {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "安全過馬路三步驟",
@@ -180,7 +207,8 @@
             "options": [
               "賣珍珠奶茶和漢堡",
               "定期幫小朋友量身高、體重與檢查視力",
-              "借漫畫書回家看"
+              "借漫畫書回家看",
+              "專門幫全校同學保管運動器材"
             ],
             "answerIndex": 1,
             "explanation": "學校健康中心負責照顧全校師生健康，除了傷病處理，還會量身高體重和檢查視力！",
@@ -240,6 +268,19 @@
           "factGroundingSourceId": "115-s1/g1/health-pe#u3"
         },
         {
+          "sceneId": "u3-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "認識繽紛的健康飲食習慣",
+          "topicSignalTitle": "什麼樣的吃飯習慣對身體最好？",
+          "narrationText": "每天吃不同顏色的天然食物，能給身體滿滿的營養和力氣。吃飯時要專心坐好、細嚼慢嚥，吃多少盛多少不浪費，口渴時多喝白開水，少喝含糖飲料更健康喔！",
+          "cognitiveChunks": [
+            "均衡吃不同顏色的天然食物",
+            "專心坐好細嚼慢嚥、珍惜食物",
+            "口渴多喝白開水，少喝含糖飲料"
+          ],
+          "factGroundingSourceId": "115-s1/g1/health-pe#u3"
+        },
+        {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "養成飲食好習慣",
@@ -275,7 +316,8 @@
             "options": [
               "含糖調味奶茶",
               "甜甜的氣泡汽水",
-              "乾淨的白開水"
+              "乾淨的白開水",
+              "味道濃郁的運動能量飲料"
             ],
             "answerIndex": 2,
             "explanation": "白開水最解渴、不含糖也不會蛀牙，每天都要記得多喝白開水！",
@@ -330,6 +372,19 @@
           "factGroundingSourceId": "115-s1/g1/health-pe#u4"
         },
         {
+          "sceneId": "u4-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "體育課安全開機指南",
+          "topicSignalTitle": "上體育課和玩遊樂器材要注意什麼？",
+          "narrationText": "上體育課前穿上合腳的運動鞋和運動服，先跟著老師做暖身操，讓身體和關節準備好。玩溜滑梯要排隊、腳朝前坐好溜下，盪鞦韆時則要在安全線外安靜等待。",
+          "cognitiveChunks": [
+            "運動前先做暖身操打開身體開關",
+            "溜滑梯排隊、腳朝前坐好溜",
+            "盪鞦韆在安全線外排隊等候"
+          ],
+          "factGroundingSourceId": "115-s1/g1/health-pe#u4"
+        },
+        {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "安全玩校園遊樂器材",
@@ -365,7 +420,8 @@
             "options": [
               "讓身體熱起來、關節變柔軟",
               "做完暖身操就不用上體育課",
-              "為了故意浪費下課時間"
+              "為了故意浪費下課時間",
+              "為了先決定誰要當體育股長"
             ],
             "answerIndex": 0,
             "explanation": "暖身操能提高體溫、增加關節活動度，大幅減少跑步跳躍時扭傷或抽筋的機會！",
@@ -425,6 +481,19 @@
           "factGroundingSourceId": "115-s1/g1/health-pe#u5"
         },
         {
+          "sceneId": "u5-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "探索身體支撐點與安全滾動",
+          "topicSignalTitle": "怎麼用身體擺出穩固又好玩的造型？",
+          "narrationText": "我們的手和腳就像神奇的小柱子，能撐起高、低不同的身體造型。在教室或操場練習圓木滾動時，一定要鋪好止滑體操軟墊，排隊輪流做，雙手雙腳伸直併攏才穩當。",
+          "cognitiveChunks": [
+            "用手和腳變換不同的支撐點數",
+            "墊上活動必須使用止滑體操軟墊",
+            "圓木滾動要伸直併攏手腳"
+          ],
+          "factGroundingSourceId": "115-s1/g1/health-pe#u5"
+        },
+        {
           "sceneId": "u5-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "墊上模仿秀與圓木滾動",
@@ -460,7 +529,8 @@
             "options": [
               "1 個支撐點",
               "3 個支撐點",
-              "5 個支撐點"
+              "5 個支撐點",
+              "2 個支撐點"
             ],
             "answerIndex": 1,
             "explanation": "2 隻手加上 1 隻腳一共 3 個部位接觸地面撐住身體，所以是 3 個支撐點！",
@@ -515,13 +585,26 @@
           "factGroundingSourceId": "115-s1/g1/health-pe#u6"
         },
         {
+          "sceneId": "u6-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "走走跑跑的平衡與安全重點",
+          "topicSignalTitle": "跑步時怎麼擺動身體才穩又安全？",
+          "narrationText": "每天多走路能讓雙腳更有力氣！開始跑步時，手肘要自然彎曲前後擺動，眼睛注視前方跑道，隨時注意身邊的同學。玩追逐遊戲前先畫定安全界線，就能放心玩不互撞。",
+          "cognitiveChunks": [
+            "手肘彎曲前後擺動幫助平衡",
+            "眼睛看前方跑道閃避碰撞",
+            "追逐遊戲前先畫清楚安全界線"
+          ],
+          "factGroundingSourceId": "115-s1/g1/health-pe#u6"
+        },
+        {
           "sceneId": "u6-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跑得穩又安全的秘訣",
           "narrationText": "掌握跑步姿勢與場地選擇，就能當個安全的小飛毛腿。",
           "cognitiveChunks": [
             "手肘彎曲前後擺動維持平衡",
-            "眼睛看前方跑道閃避碰撞"
+            "起跑前先環顧跑道確認無人擋路"
           ],
           "workedExampleData": {
             "problemStatement": "在操場練習跑步遊戲時，怎樣跑才穩又不會撞到同學？",
@@ -550,7 +633,8 @@
             "options": [
               "請一半同學閉著眼睛在原地轉圈",
               "把所有桌椅都搬到草地中央當障礙物",
-              "畫定清楚的安全界線並張開雙臂確認間距"
+              "畫定清楚的安全界線並張開雙臂確認間距",
+              "請大家全部擠在走廊轉角處追跑"
             ],
             "answerIndex": 2,
             "explanation": "先確認活動範圍邊界與夥伴距離，奔跑閃躲時才有足夠反應空間。",
@@ -605,6 +689,19 @@
           "factGroundingSourceId": "115-s1/g1/health-pe#u7"
         },
         {
+          "sceneId": "u7-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "滾球與傳接球的合作小技巧",
+          "topicSignalTitle": "怎麼傳接球才穩當又讓大家開心？",
+          "narrationText": "推滾球時蹲低身體，沿著地面穩穩推出；近距離傳球力道要溫和剛好，接球時雙手張開順勢往懷裡收。玩團體遊戲最重要的是互相配合，隊友掉球時別忘了一起安慰加油喔！",
+          "cognitiveChunks": [
+            "蹲低推出滾球，力道溫和剛好",
+            "接球時順勢往懷裡收緩衝力道",
+            "隊友掉球時互相鼓勵不責怪"
+          ],
+          "factGroundingSourceId": "115-s1/g1/health-pe#u7"
+        },
+        {
           "sceneId": "u7-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "滾球與團體傳球秘訣",
@@ -640,7 +737,8 @@
             "options": [
               "張開雙手迎向來球，碰球瞬間順勢往懷裡收一點",
               "雙手伸得僵直緊繃向前用力一推",
-              "只用兩根手指去勾住球邊緣"
+              "只用兩根手指去勾住球邊緣",
+              "閉上眼睛等球自己停在腳邊"
             ],
             "answerIndex": 0,
             "explanation": "伸手迎球並向懷裡順勢收手緩衝，能穩穩卸掉球速又不震痛手指。",

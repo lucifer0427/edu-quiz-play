@@ -67,6 +67,19 @@
           "factGroundingSourceId": "115-s1/g3/minnan#u1"
         },
         {
+          "sceneId": "u1-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "三餐說法、逛夜市與 ABB 疊字",
+          "topicSignalTitle": "怎麼用閩南語介紹三餐，並形容夜市美食的滋味？",
+          "narrationText": "閩南語三餐叫「食早頓、食晝、食暗頓」。去「踅夜市」時，常以「燒燙燙、芳貢貢、鹹篤篤」等 ABB 疊字形容美味，買完東西記得對老闆說「多謝、勞力」。",
+          "cognitiveChunks": [
+            "三餐：食早頓、食晝、食暗頓",
+            "「踅夜市」是逛夜市，道謝可說「多謝、勞力」",
+            "善用三字形容詞讓夜市美食介紹更生動"
+          ],
+          "factGroundingSourceId": "115-s1/g3/minnan#u1"
+        },
+        {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "分辨 ABB 結構與團隊領餐對話",
@@ -102,7 +115,8 @@
             "options": [
               "食早頓＝吃早餐；食晝＝吃午餐；食暗頓＝吃晚餐",
               "食早頓＝吃宵夜；食晝＝吃下午茶；食暗頓＝吃早餐",
-              "食早頓＝吃午餐；食晝＝吃晚餐；食暗頓＝吃點心"
+              "食早頓＝吃午餐；食晝＝吃晚餐；食暗頓＝吃點心",
+              "食早頓＝吃點心；食晝＝吃早餐；食暗頓＝吃午餐"
             ],
             "answerIndex": 0,
             "explanation": "「早」對應早晨、「晝」指正午、「暗」指天黑傍晚，所以食早頓、食晝、食暗頓分別是吃早、午、晚餐！",
@@ -157,6 +171,19 @@
           "factGroundingSourceId": "115-s1/g3/minnan#u2"
         },
         {
+          "sceneId": "u2-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "運動會項目、程度副詞與運動禮儀",
+          "topicSignalTitle": "幫同學加油時，怎麼用「上」和「gâu」表達讚美？",
+          "narrationText": "運動會常見「拍球、跳索、搝大索、走標」等項目。讚美同學可用「上」代表最、「gâu」代表擅長。賽前熱身、賽後「啉水佮拭汗」，展現勝不驕敗不餒的風度。",
+          "cognitiveChunks": [
+            "項目：拍球、跳索、搝大索、走標",
+            "「上」表示最，「gâu」表示很擅長",
+            "運動後記得「啉水佮拭汗」並讚美對手"
+          ],
+          "factGroundingSourceId": "115-s1/g3/minnan#u2"
+        },
+        {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "讀懂「上」與「gâu」的句型應用",
@@ -192,7 +219,8 @@
             "options": [
               "拍球＝寫書法；跳索＝畫水彩",
               "拍球＝打球，跳索＝跳繩",
-              "搝大索＝彈鋼琴；走標＝看電影"
+              "搝大索＝彈鋼琴；走標＝看電影",
+              "走標＝摺紙飛機；搝大索＝唱兒歌"
             ],
             "answerIndex": 1,
             "explanation": "「拍」是打、「索」是繩子，所以拍球是打球、跳索是跳繩、搝大索是拔河！",
@@ -264,6 +292,19 @@
           "factGroundingSourceId": "115-s1/g3/minnan#u3"
         },
         {
+          "sceneId": "u3-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "社區攤位商店與「一枝草一點露」",
+          "topicSignalTitle": "社區裡有哪些常見場所？各行各業有什麼值得尊敬？",
+          "narrationText": "社區常見「擔仔位、菜市仔、柑仔店、冊店」等場所。郵差、醫生、警察都守護生活；俗諺「一枝草，一點露」提醒我們尊重每一種職業，相信認真付出都能發光。",
+          "cognitiveChunks": [
+            "場所：擔仔位、菜市仔、柑仔店、冊店",
+            "感謝並尊重郵差、醫生、警察等社區工作者",
+            "「一枝草，一點露」勉勵每個人都有發展機會"
+          ],
+          "factGroundingSourceId": "115-s1/g3/minnan#u3"
+        },
+        {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "社區對話與俗諺意涵解析",
@@ -299,7 +340,8 @@
             "options": [
               "冊店＝水果攤；柑仔店＝消防局",
               "菜市仔＝游泳池；柑仔店＝汽車修理廠",
-              "菜市仔＝菜市場，柑仔店＝傳統雜貨店"
+              "菜市仔＝菜市場，柑仔店＝傳統雜貨店",
+              "擔仔位＝火車站；冊店＝五金行"
             ],
             "answerIndex": 2,
             "explanation": "「菜市仔」是菜市場、「柑仔店」是傳統雜貨店、「冊店」是賣書的書店！",

@@ -55,13 +55,26 @@
           "factGroundingSourceId": "115-s2/g1/health-pe#u1"
         },
         {
+          "sceneId": "u1-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "啟動情緒處理機，照顧好心情",
+          "topicSignalTitle": "生氣、難過或害怕時可以怎麼做？",
+          "narrationText": "開心、生氣、難過或害怕都很正常喔！情緒快滿出來時，先停下來深呼吸，用溫和的話說出感受，或找大人聊聊、畫畫、聽音樂放鬆一下。",
+          "cognitiveChunks": [
+            "先停下來深呼吸讓自己冷靜",
+            "用溫和清楚的話說出感受",
+            "可找大人聊聊、畫畫或聽音樂"
+          ],
+          "factGroundingSourceId": "115-s2/g1/health-pe#u1"
+        },
+        {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "啟動情緒處理機三步驟",
           "narrationText": "當覺得生氣或傷心快爆發時，跟著情緒處理機三步驟做就對了。",
           "cognitiveChunks": [
             "停下來深呼吸克制衝動",
-            "用溫和清楚的話說出感受"
+            "慢慢吐氣後再開口表達需求"
           ],
           "workedExampleData": {
             "problemStatement": "同學不小心弄壞你的蠟筆讓你覺得很難過或生氣時，怎麼處理最好？",
@@ -90,7 +103,8 @@
             "options": [
               "找大人聊聊、畫畫或聽音樂",
               "對著同學大吼大叫",
-              "賭氣一整天不吃飯"
+              "賭氣一整天不吃飯",
+              "把所有玩具丟進垃圾桶出氣"
             ],
             "answerIndex": 0,
             "explanation": "找家人老師說說話、畫畫或聽音樂，能讓心情慢慢變輕鬆又不會傷到身體和朋友！",
@@ -150,13 +164,26 @@
           "factGroundingSourceId": "115-s2/g1/health-pe#u2"
         },
         {
+          "sceneId": "u2-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "保護身體隱私部位與身體界線",
+          "topicSignalTitle": "遇到不舒服的碰觸時要怎麼保護自己？",
+          "narrationText": "泳衣和內衣褲遮住的地方是身體的隱私部位，每個人都有自己的身體界線。如果有人未經同意碰觸讓你不舒服，要勇敢大聲說不要、趕快離開現場，並告訴爸媽或老師求助。",
+          "cognitiveChunks": [
+            "他人未經允許不得隨意碰觸隱私處",
+            "不舒服要大聲說不要並離開",
+            "告訴爸媽、老師或警察求助"
+          ],
+          "factGroundingSourceId": "115-s2/g1/health-pe#u2"
+        },
+        {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "遇到不舒服碰觸的應變三步",
           "narrationText": "當有人碰觸你的身體讓你覺得怪怪的、不舒服時，記住保護自己的三個步驟。",
           "cognitiveChunks": [
             "大聲說不要、趕快離開現場",
-            "告訴爸媽、老師或警察求助"
+            "立刻向信任的大人說明發生的事"
           ],
           "workedExampleData": {
             "problemStatement": "如果有人碰觸你的身體讓你覺得「不舒服、怪怪的」，應該怎麼辦？",
@@ -185,7 +212,8 @@
             "options": [
               "害羞低頭不說話忍耐過去",
               "堅定說出「我不喜歡，請停下來」並告訴信任的大人",
-              "笑著點頭讓對方繼續這樣做"
+              "笑著點頭讓對方繼續這樣做",
+              "先自己試著忍耐，等下次再看看"
             ],
             "answerIndex": 1,
             "explanation": "遇到不舒服的碰觸要勇敢說「不」，立刻離開並向師長或家人求助。",
@@ -240,6 +268,19 @@
           "factGroundingSourceId": "115-s2/g1/health-pe#u3"
         },
         {
+          "sceneId": "u3-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "生病看醫生與安全吃藥小守則",
+          "topicSignalTitle": "怎麼看懂藥袋並保護自己和同學？",
+          "narrationText": "生病要告訴大人看醫生！吃藥前請大人核對藥袋姓名、時間和份量，再配溫開水服用。流鼻水或咳嗽時要戴口罩並勤洗手，保護大家。",
+          "cognitiveChunks": [
+            "核對藥袋姓名、時間與份量",
+            "配溫開水吃藥，不亂吃別人藥",
+            "生病外出戴口罩並勤洗手"
+          ],
+          "factGroundingSourceId": "115-s2/g1/health-pe#u3"
+        },
+        {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "看懂藥袋安全吃藥",
@@ -275,7 +316,8 @@
             "options": [
               "把用完沒摺好的鼻涕衛生紙留在桌面",
               "故意摘掉口罩對同學大聲哈氣",
-              "全程戴好口罩且洗手後再碰桌椅文具"
+              "全程戴好口罩且洗手後再碰桌椅文具",
+              "只戴上口罩但不用洗手就摸公用文具"
             ],
             "answerIndex": 2,
             "explanation": "生病戴口罩並做好手部清潔與衛生紙妥善丟棄，可阻擋飛沫和接觸傳染。",
@@ -330,13 +372,26 @@
           "factGroundingSourceId": "115-s2/g1/health-pe#u4"
         },
         {
+          "sceneId": "u4-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "安全伸展與跳躍落地緩衝秘訣",
+          "topicSignalTitle": "跳躍落地時怎麼保護腳跟和膝蓋？",
+          "narrationText": "運動前後都要慢慢伸展肌肉，讓身體不拉傷。練習單腳跳或雙腳跳躍前，先確認場地乾爽沒有障礙物；從低處跳下落地時，雙腳張開與肩同寬、膝蓋微彎緩衝，才不會震傷關節喔！",
+          "cognitiveChunks": [
+            "場地保持乾爽並清空障礙物",
+            "落地時膝蓋微彎緩衝衝擊力",
+            "運動前後都要慢慢伸展肌肉"
+          ],
+          "factGroundingSourceId": "115-s2/g1/health-pe#u4"
+        },
+        {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "安全伸展與跳躍落地",
           "narrationText": "學會保護關節與維持平衡，跳一跳、動一動就會更輕鬆！",
           "cognitiveChunks": [
             "雙腳硬直落地容易震傷腳跟膝蓋",
-            "場地保持乾爽並清空障礙物"
+            "伸展動作放慢並保持自然呼吸"
           ],
           "workedExampleData": {
             "problemStatement": "練習單雙腳跳躍並安全落地時，手腳要怎麼配合？",
@@ -365,7 +420,8 @@
             "options": [
               "雙腳張開約與肩同寬，前腳掌帶動全腳掌輕落",
               "單腳腳跟硬生生先撞擊地板",
-              "把雙腳交叉綁在一起同時跳下"
+              "把雙腳交叉綁在一起同時跳下",
+              "單腳先落地再把另一隻腳慢慢放下"
             ],
             "answerIndex": 0,
             "explanation": "雙腳與肩同寬並由前腳掌帶動微蹲吸收震動，重心最穩且最護膝蓋。",
@@ -425,6 +481,19 @@
           "factGroundingSourceId": "115-s2/g1/health-pe#u5"
         },
         {
+          "sceneId": "u5-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "功夫小子與童玩合作的樂趣",
+          "topicSignalTitle": "小組練習功夫動作要注意哪些重點？",
+          "narrationText": "練習功夫的拳與掌時，站穩馬步、挺直背部就能穩固不晃動。和小組同學一起編排動作時，手裡不可以拿尖銳物品、也不能打同學，大家商量好動作順序並數節拍，合作表演最帥氣！",
+          "cognitiveChunks": [
+            "馬步：雙腳略寬於肩、膝微蹲",
+            "不拿尖銳物品、不揮打同學",
+            "小組商量順序並跟著節拍做"
+          ],
+          "factGroundingSourceId": "115-s2/g1/health-pe#u5"
+        },
+        {
           "sceneId": "u5-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "小組合作創作功夫動作",
@@ -460,7 +529,8 @@
             "options": [
               "雙腳併緊墊起腳尖搖晃",
               "雙腳張開比肩略寬、膝微蹲且挺直背部",
-              "身體向前彎腰貼著大腿"
+              "身體向前彎腰貼著大腿",
+              "閉上眼睛把雙手舉過頭頂站立"
             ],
             "answerIndex": 1,
             "explanation": "加寬雙腳支撐面、重心下降且背脊打直，馬步才能站得穩又正氣。",
@@ -515,12 +585,25 @@
           "factGroundingSourceId": "115-s2/g1/health-pe#u6"
         },
         {
+          "sceneId": "u6-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "滾翻、支撐與平衡的身體技巧",
+          "topicSignalTitle": "怎麼安全做前滾翻和走過平衡木？",
+          "narrationText": "常運動能讓我們精神更好、身體更強壯！做前滾翻時要低頭縮下巴，用背部圓圓地滾過去；雙手支撐時五指張開推穩墊子；走平衡木則張開雙臂幫助平衡，眼睛看準前方終點慢慢走。",
+          "cognitiveChunks": [
+            "前滾翻低頭縮下巴用背部滾",
+            "支撐時五指張開推穩軟墊",
+            "走平衡木目視前方並張臂平衡"
+          ],
+          "factGroundingSourceId": "115-s2/g1/health-pe#u6"
+        },
+        {
           "sceneId": "u6-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "滾翻與支撐的安全要領",
           "narrationText": "在軟墊上做滾翻和支撐遊戲時，保護頭頸和收緊肚子最關鍵。",
           "cognitiveChunks": [
-            "前滾翻低頭縮下巴用背部滾",
+            "收緊肚子讓背部呈圓弧滾得更順",
             "支撐時五指張開推穩墊子"
           ],
           "workedExampleData": {
@@ -550,7 +633,8 @@
             "options": [
               "急著低頭用雙手摸自己的膝蓋",
               "趕緊抬高雙腳往前大跳一步",
-              "兩隻手臂稍微左右調整擺動並看準前方終點"
+              "兩隻手臂稍微左右調整擺動並看準前方終點",
+              "把雙手抱在胸前低頭快速小跑過去"
             ],
             "answerIndex": 2,
             "explanation": "利用張開的手臂微調身體重心並穩定盯看前方目標，最快恢復平衡。",
@@ -610,6 +694,19 @@
           "factGroundingSourceId": "115-s2/g1/health-pe#u7"
         },
         {
+          "sceneId": "u7-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "拋球、拍球與腳停球的控球秘訣",
+          "topicSignalTitle": "怎麼拍球和停球才能讓球乖乖聽話？",
+          "narrationText": "拋球眼睛看準目標；拍球張開五指用掌心輕壓，別握拳捶球；接滾來的球時，用腳底板或腳內側輕踩微收，就能穩穩停住不彈飛。",
+          "cognitiveChunks": [
+            "拋球看準目標、控制好力氣",
+            "拍球張開五指掌心不用拳捶",
+            "用腳底板或腳內側輕收停球"
+          ],
+          "factGroundingSourceId": "115-s2/g1/health-pe#u7"
+        },
+        {
           "sceneId": "u7-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "百發百中拋球與拍球控球",
@@ -645,7 +742,8 @@
             "options": [
               "用腳底板輕踩或腳內側迎球微微往後收緩衝",
               "用腳尖對球猛力向上抽踢",
-              "站著不動讓球直接撞到腳踝"
+              "站著不動讓球直接撞到腳踝",
+              "用腳後跟用力往後方踢出去"
             ],
             "answerIndex": 0,
             "explanation": "用腳底輕按或腳內側順勢後收卸力，就能輕鬆把球停在腳邊控球。",
@@ -700,6 +798,19 @@
           "factGroundingSourceId": "115-s2/g1/health-pe#u8"
         },
         {
+          "sceneId": "u8-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "泳池玩水安全與衛生三守則",
+          "topicSignalTitle": "去游泳池前要準備和注意哪些事？",
+          "narrationText": "夏天玩水好清涼，但一定要有大人或救生員陪伴！發燒或有傷口時不可以下水，換好泳衣、泳帽和蛙鏡後，先沖洗身體再做暖身操，拍濕手腳適應水溫，就能安心享受水中樂趣！",
+          "cognitiveChunks": [
+            "一定要有大人或救生員陪伴",
+            "發燒或有未癒合傷口不下水",
+            "下水前先沖洗身體並做暖身"
+          ],
+          "factGroundingSourceId": "115-s2/g1/health-pe#u8"
+        },
+        {
           "sceneId": "u8-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "泳池安全與衛生三守則",
@@ -735,7 +846,8 @@
             "options": [
               "用來當作救生圈浮在水面",
               "固定頭髮不阻礙視線，也避免落髮堵塞過濾水口",
-              "方便大家在水底互相認出鞋子大小"
+              "方便大家在水底互相認出鞋子大小",
+              "讓自己在水底能看清楚泳池磁磚顏色"
             ],
             "answerIndex": 1,
             "explanation": "戴泳帽能避免長髮遮擋口鼻視線，也能共同守護水質潔淨不堵塞排水口。",

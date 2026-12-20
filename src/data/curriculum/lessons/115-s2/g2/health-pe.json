@@ -55,6 +55,19 @@
           "factGroundingSourceId": "115-s2/g2/health-pe#u1"
         },
         {
+          "sceneId": "u1-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "刷牙保養與端正坐姿好習慣",
+          "topicSignalTitle": "怎麼正確刷牙和保持書桌前的好坐姿？",
+          "narrationText": "飯後和睡前都要一顆一顆輕輕把牙齒外面、裡面和咬合面刷乾淨，用完把牙刷沖淨、刷頭朝上晾乾。寫字看書時記得背部挺直、雙腳平踩地面，再加上勤洗手洗澡，就能健康有精神！",
+          "cognitiveChunks": [
+            "牙齒外面、裡面、咬合面都要刷",
+            "牙刷沖淨刷頭朝上通風晾乾",
+            "寫字背部挺直、雙腳平踩地面"
+          ],
+          "factGroundingSourceId": "115-s2/g2/health-pe#u1"
+        },
+        {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "正確刷牙與牙刷保養",
@@ -90,7 +103,8 @@
             "options": [
               "下巴趴在桌上歪頭寫字",
               "把雙腳翹到桌子上寫功課",
-              "背部挺直、雙腳平踩地面"
+              "背部挺直、雙腳平踩地面",
+              "側著身體靠在椅背上滑下坐姿"
             ],
             "answerIndex": 2,
             "feedbackCorrect": "答對了！坐端正才不會彎腰駝背或近視喔！（完整重點：背部挺直、雙腳平踩地面，眼睛與書本保持距離）",
@@ -149,6 +163,19 @@
           "factGroundingSourceId": "115-s2/g2/health-pe#u2"
         },
         {
+          "sceneId": "u2-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "和家人好好溝通與增進感情",
+          "topicSignalTitle": "和家人意見不同時可以怎麼溝通？",
+          "narrationText": "常說謝謝和我愛你，家裡更溫暖！意見不同時先深呼吸，平心靜氣說想法，一起商量輪流或合作。假日去公園散步玩桌遊，感情會更好。",
+          "cognitiveChunks": [
+            "先深呼吸再平心靜氣說想法",
+            "商量輪流玩或一起合作",
+            "假日散步野餐或玩桌遊增感情"
+          ],
+          "factGroundingSourceId": "115-s2/g2/health-pe#u2"
+        },
+        {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "和家人意見不同怎麼溝通",
@@ -156,7 +183,7 @@
           "cognitiveChunks": [
             "先深呼吸不急著生氣尖叫",
             "平心靜氣說出自己的想法",
-            "商量輪流玩或一起合作"
+            "討論雙方都能接受的公平方法"
           ],
           "workedExampleData": {
             "problemStatement": "和兄弟姊妹同時想玩同一套積木時，怎麼溝通才不會吵架？",
@@ -184,7 +211,8 @@
             "options": [
               "一起去公園散步野餐或在家玩桌遊",
               "各自躲進房間滑手機不說話",
-              "半夜一點比賽看電視"
+              "半夜一點比賽看電視",
+              "全家各自決定自己想做的事，分開度過假日"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！大家一起散步野餐或玩桌遊，邊玩邊聊天最能拉近距離！",
@@ -238,6 +266,19 @@
           "factGroundingSourceId": "115-s2/g2/health-pe#u3"
         },
         {
+          "sceneId": "u3-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "愛護社區整潔與預防登革熱",
+          "topicSignalTitle": "怎麼預防蚊子叮咬和登革熱傳染？",
+          "narrationText": "公園、圖書館和衛生所都是好鄰居！登革熱由帶病毒的蚊子叮咬傳染，要定期倒積水刷容器，戶外穿淺色長袖長褲，垃圾也隨手帶走喔。",
+          "cognitiveChunks": [
+            "定期巡視倒掉積水並刷洗",
+            "登革熱由帶病毒的蚊子叮咬傳染",
+            "垃圾與寵物便便隨手帶走"
+          ],
+          "factGroundingSourceId": "115-s2/g2/health-pe#u3"
+        },
+        {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "預防登革熱與愛護社區做法",
@@ -245,7 +286,7 @@
           "cognitiveChunks": [
             "定期巡視並倒掉積水刷洗",
             "戶外穿淺色長袖長褲防蚊",
-            "垃圾與寵物便便隨手帶走"
+            "維持社區清潔不留孳生蚊蟲環境"
           ],
           "workedExampleData": {
             "problemStatement": "為了不讓登革熱病媒蚊在社區繁殖，陽台花盆底盤和空瓶該怎麼處理？",
@@ -273,7 +314,8 @@
             "options": [
               "和鄰居微笑點頭打招呼",
               "由帶有病毒的蚊子叮咬而傳染",
-              "夏天太陽太大曬太久"
+              "夏天太陽太大曬太久",
+              "和家人共用同一條乾毛巾擦汗"
             ],
             "answerIndex": 1,
             "feedbackCorrect": "答對了！登革熱是透過病媒蚊叮咬傳播，所以清除積水不養蚊子最重要！",
@@ -327,6 +369,19 @@
           "factGroundingSourceId": "115-s2/g2/health-pe#u4"
         },
         {
+          "sceneId": "u4-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "平衡木與跳箱的安全操作步驟",
+          "topicSignalTitle": "走平衡木和玩跳箱前一定要先檢查什麼？",
+          "narrationText": "玩平衡木或跳箱前要先鋪好厚實軟墊。走平衡木張臂看前方；跳箱要等前一位離開軟墊再起跑，落地時雙腳微蹲緩衝，保護關節不扭傷。",
+          "cognitiveChunks": [
+            "活動前先鋪好平整厚實的軟墊",
+            "平衡木目視前方定點張臂平衡",
+            "等前一人離開軟墊再起跑"
+          ],
+          "factGroundingSourceId": "115-s2/g2/health-pe#u4"
+        },
+        {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "平衡木與跳箱安全步驟",
@@ -362,7 +417,8 @@
             "options": [
               "在地上灑水比賽誰跑得快",
               "把教室椅子堆在跳箱旁邊",
-              "鋪好平整厚實的軟墊"
+              "鋪好平整厚實的軟墊",
+              "確認跳箱旁邊有沒有足夠的同學幫忙拍照"
             ],
             "answerIndex": 2,
             "feedbackCorrect": "答對了！軟墊和排隊安全間距能好好保護每位同學的安全。（完整重點：鋪好平整厚實的軟墊並保持安全距離）",
@@ -416,6 +472,19 @@
           "factGroundingSourceId": "115-s2/g2/health-pe#u5"
         },
         {
+          "sceneId": "u5-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "運動暖身、受傷處理與合作跳繩",
+          "topicSignalTitle": "運動前為什麼要暖身？受傷了怎麼辦？",
+          "narrationText": "運動前穿好運動服並做暖身操，讓身體準備好！若跌倒擦傷、扭傷或不舒服，立刻停下通知老師並到健康中心。合作跳繩一起數拍子最整齊！",
+          "cognitiveChunks": [
+            "暖身讓肌肉關節和心跳準備好",
+            "受傷或不適立刻停下通知老師",
+            "合作跳繩數拍子維持同節奏"
+          ],
+          "factGroundingSourceId": "115-s2/g2/health-pe#u5"
+        },
+        {
           "sceneId": "u5-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "運動傷害處理與合作跳繩",
@@ -451,7 +520,8 @@
             "options": [
               "讓肌肉、關節和心跳準備好",
               "故意拖延時間不讓大家玩球",
-              "做完就永遠不會流汗"
+              "做完就永遠不會流汗",
+              "用來決定這一節體育課要分幾組比賽"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！暖身能讓身體熱起來、關節變靈活，大幅減少運動傷害！（完整重點：讓肌肉、關節和心跳準備好，不容易拉傷扭傷）",
@@ -510,6 +580,19 @@
           "factGroundingSourceId": "115-s2/g2/health-pe#u6"
         },
         {
+          "sceneId": "u6-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "踢球與運球前進的控制要領",
+          "topicSignalTitle": "用腳的哪個部位踢球最容易控制方向？",
+          "narrationText": "踢球用腳內側踢在球中央最容易控方向。運球前進時小步輕撥，讓球留在腳邊不亂飛；聽到停止口令就用腳底輕踩球頂，控球安全又好玩。",
+          "cognitiveChunks": [
+            "用腳內側踢球中央最容易控向",
+            "運球小步輕撥讓球留在腳邊",
+            "聽到停就用腳底輕踩球頂"
+          ],
+          "factGroundingSourceId": "115-s2/g2/health-pe#u6"
+        },
+        {
           "sceneId": "u6-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "踢球與運球前進要領",
@@ -517,7 +600,7 @@
           "cognitiveChunks": [
             "用腳內側踢球中央控方向",
             "運球小步輕撥讓球在腳邊",
-            "聽到停就用腳底輕踩球頂"
+            "急停時重心微降穩穩踩住球面"
           ],
           "workedExampleData": {
             "problemStatement": "練習用腳「運球前進」帶球繞過角錐時，怎樣才不會把球踢太遠？",
@@ -545,7 +628,8 @@
             "options": [
               "腳後跟往後亂踩",
               "腳內側踢在球的中央",
-              "用屁股坐在球上"
+              "用屁股坐在球上",
+              "腳背最前端用力向上勾球"
             ],
             "answerIndex": 1,
             "feedbackCorrect": "答對了！腳內側平整寬大，踢球的中央最容易控制方向！",
@@ -604,6 +688,19 @@
           "factGroundingSourceId": "115-s2/g2/health-pe#u7"
         },
         {
+          "sceneId": "u7-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "晴雨運動安排與攀岩武術安全",
+          "topicSignalTitle": "下雨天適合運動嗎？攀岩要注意什麼？",
+          "narrationText": "晴天雨天都能運動！下雨就在室內寬敞空間做健康操或伸展。體驗攀岩確認下方有軟墊與大人看顧，依序攀爬；雙人武術保持距離不真打。",
+          "cognitiveChunks": [
+            "雨天在室內安全空間做健康操",
+            "攀岩下方須有軟墊與大人看顧",
+            "武術模仿保持距離不真打人"
+          ],
+          "factGroundingSourceId": "115-s2/g2/health-pe#u7"
+        },
+        {
           "sceneId": "u7-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "攀岩與雙人武術安全檢查",
@@ -611,7 +708,7 @@
           "cognitiveChunks": [
             "攀岩下方有軟墊與大人看顧",
             "一次一人依序攀爬不推擠",
-            "武術模仿保持距離不真打人"
+            "對練時點到為止並遵守老師口令"
           ],
           "workedExampleData": {
             "problemStatement": "體驗低矮攀岩牆「蜘蛛人考驗」時，怎樣玩才安全又順利？",
@@ -639,7 +736,8 @@
             "options": [
               "在客廳沙發間騎腳踏車",
               "在溼答答的大門口積水處賽跑",
-              "在安全寬敞的空間做伸展體操或健康操"
+              "在安全寬敞的空間做伸展體操或健康操",
+              "站在樓梯轉角處來回快步衝刺"
             ],
             "answerIndex": 2,
             "feedbackCorrect": "答對了！在安全寬敞的室內做伸展操或健康操，下雨天也能開心動一動！",
@@ -693,13 +791,26 @@
           "factGroundingSourceId": "115-s2/g2/health-pe#u8"
         },
         {
+          "sceneId": "u8-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "水域安全守則與水中韻律呼吸",
+          "topicSignalTitle": "在泳池裡怎麼呼吸，抽筋了又該怎麼辦？",
+          "narrationText": "選有救生員的場地並由大人陪同，下水前先淋浴並戴好泳帽，防止落髮卡住排水孔。水中練吸氣吐泡泡；若抽筋或發冷立刻上岸保暖求助。",
+          "cognitiveChunks": [
+            "水上吸氣、水下吐氣吹泡泡",
+            "泳帽防止落髮並維持池水衛生",
+            "抽筋或發冷立刻上岸保暖求助"
+          ],
+          "factGroundingSourceId": "115-s2/g2/health-pe#u8"
+        },
+        {
           "sceneId": "u8-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "水中韻律呼吸與抽筋應變",
           "narrationText": "記住游泳池的衛生與應變步驟，玩水就會安全又愉快。",
           "cognitiveChunks": [
-            "水上吸氣、水下吐氣吹泡泡",
-            "抽筋或發冷立刻上岸保暖求助",
+            "起身換氣節奏穩定不慌張嗆水",
+            "感覺腿部發硬就舉手示意救生員",
             "想上廁所先報告老師上岸如廁"
           ],
           "workedExampleData": {
@@ -728,7 +839,8 @@
             "options": [
               "防止頭髮掉進池水或卡住排水孔",
               "戴了泳帽就能在水裡不換氣待一小時",
-              "可以讓池水變成彩色"
+              "可以讓池水變成彩色",
+              "方便教練從岸邊記住每位同學的名字"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！戴泳帽加上先淋浴，能一起守護乾淨衛生的游泳池！（完整重點：防止頭髮掉進池水或卡住排水孔，維護水質衛生）",

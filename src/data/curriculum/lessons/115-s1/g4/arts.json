@@ -55,6 +55,19 @@
           "factGroundingSourceId": "115-s1/g4/arts#u1"
         },
         {
+          "sceneId": "u1-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "從點到面理解視覺造型元素",
+          "topicSignalTitle": "小小的點怎麼變出豐富多樣的構圖與空間感？",
+          "narrationText": "點是視覺造型最基本的單位，點密集時能凝聚焦點並產生厚重感，分散時顯得輕盈活潑。點移動會形成不同性格的線條，線條圍合則成為面；三者組合就能打造出層次分明的畫面。",
+          "cognitiveChunks": [
+            "圓點密集排列可聚攏焦點、產生面積與厚重感",
+            "點移動的軌跡構成線條，能表現動感與方向",
+            "面的拆解與重組能創造畫面層次與空間深度"
+          ],
+          "factGroundingSourceId": "115-s1/g4/arts#u1"
+        },
+        {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "用點線面分析生活中的造型",
@@ -89,7 +102,8 @@
             "options": [
               "視覺焦點集中、面積感變大且有厚重感",
               "圓點會全部消失看不見",
-              "畫面一定會變成純白色"
+              "畫面一定會變成純白色",
+              "畫面會自然分裂成四條互相平行的直線"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！點密集聚集時會產生凝聚焦點與厚重的視覺效果！",
@@ -148,6 +162,19 @@
           "factGroundingSourceId": "115-s1/g4/arts#u2"
         },
         {
+          "sceneId": "u2-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "暖身安全與默劇表達關鍵",
+          "topicSignalTitle": "沒有台詞和豪華道具時，表演者怎麼讓觀眾看懂故事？",
+          "narrationText": "肢體活動前先伸展頭頸、肩膀、腰部與腳踝，能拉開關節活動度並預防運動傷害。表演默劇時透過招牌動作、物品重量感與空間設定演活角色，搭配生活物品擬真音效更能打動觀眾。",
+          "cognitiveChunks": [
+            "活動前確實伸展關節與肌肉，讓肢體靈活又安全",
+            "用生活物品材質模擬音效，並以語調起伏傳達情緒",
+            "默劇靠誇張招牌動作與空間重量感讓觀眾理解"
+          ],
+          "factGroundingSourceId": "115-s1/g4/arts#u2"
+        },
+        {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "讓台下觀眾秒懂你的默劇與朗讀",
@@ -182,7 +209,8 @@
             "options": [
               "把上課時間耗完就不用上台",
               "拉開關節與肌肉活動度",
-              "讓身體保持僵硬不動"
+              "讓身體保持僵硬不動",
+              "提前背誦完整的長篇台詞並大聲喊出來"
             ],
             "answerIndex": 1,
             "feedbackCorrect": "答對了！暖身伸展能喚醒肌肉與關節，表演大動作才安全又靈活！",
@@ -241,6 +269,19 @@
           "factGroundingSourceId": "115-s1/g4/arts#u3"
         },
         {
+          "sceneId": "u3-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "掌握臨時記號與直笛吹奏",
+          "topicSignalTitle": "升記號與本位記號怎麼影響音高，高低音又該怎麼看？",
+          "narrationText": "升記號（♯）會把原音升高半音，同小節若出現本位記號（♮）則會取消升降效果並還原音高。五線譜位置越低音就越低，吹奏高音直笛低音域按孔較多時，送氣須保持輕柔且穩定。",
+          "cognitiveChunks": [
+            "升記號升半音，本位記號取消同小節升降效果",
+            "附點八分音符加上十六分音符合計為一拍",
+            "齊唱為同時唱同旋律，輪唱為先後錯開接力唱"
+          ],
+          "factGroundingSourceId": "115-s1/g4/arts#u3"
+        },
+        {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "分辨樂譜記號與高音直笛吹奏訣竅",
@@ -275,7 +316,8 @@
             "options": [
               "讓音量突然變得非常大聲",
               "把音符拉長兩倍",
-              "取消前面的升降效果"
+              "取消前面的升降效果",
+              "把這個音符再往高處移動一個完整八度"
             ],
             "answerIndex": 2,
             "feedbackCorrect": "答對了！本位記號（♮）就像還原鍵，讓音高回到原本的位置！（完整重點：取消前面的升降效果，恢復原本的音高）",
@@ -329,6 +371,19 @@
           "factGroundingSourceId": "115-s1/g4/arts#u4"
         },
         {
+          "sceneId": "u4-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "用點線面串聯音樂舞蹈與繪畫",
+          "topicSignalTitle": "聽音樂與看芭蕾舞時，要怎麼把它們轉譯成視覺筆記？",
+          "narrationText": "藝術家常跨感官連結不同表現形式：短促跳躍的斷奏音符就像「點」，連貫流暢的長樂句則像「線」。欣賞俄羅斯作曲家柴科夫斯基的芭蕾舞劇《胡桃鉗》時，也能用點線面記錄舞者軌跡。",
+          "cognitiveChunks": [
+            "音樂短促斷奏對應「點」，長樂句對應流暢的「線」",
+            "《胡桃鉗》為俄羅斯作曲家柴科夫斯基經典芭蕾舞劇",
+            "透過視覺筆記將聽覺節奏與舞蹈軌跡轉化為圖形"
+          ],
+          "factGroundingSourceId": "115-s1/g4/arts#u4"
+        },
+        {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "把音樂與舞蹈轉譯成點線面",
@@ -363,7 +418,8 @@
             "options": [
               "柴科夫斯基",
               "巴赫",
-              "老約翰．史特勞斯"
+              "老約翰．史特勞斯",
+              "韋瓦第"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！柴科夫斯基創作了《胡桃鉗》、《天鵝湖》等知名芭蕾舞劇！",

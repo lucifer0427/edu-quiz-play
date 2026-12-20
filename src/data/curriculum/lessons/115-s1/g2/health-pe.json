@@ -55,6 +55,19 @@
           "factGroundingSourceId": "115-s1/g2/health-pe#u1"
         },
         {
+          "sceneId": "u1-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "健康加油站：六大類與食安",
+          "topicSignalTitle": "買食物和吃東西前要先檢查什麼？",
+          "narrationText": "六大類食物就像身體的不同燃料，每天均衡吃才會長高長壯。挑選食物時記得先看包裝是否完整和有效期限，再聞一聞有沒有變質怪味，吃東西前一定先用肥皂把雙手洗乾淨！",
+          "cognitiveChunks": [
+            "六大類各司其職幫助長高長壯",
+            "先看包裝完整與有效期限",
+            "吃東西前先用肥皂洗手"
+          ],
+          "factGroundingSourceId": "115-s1/g2/health-pe#u1"
+        },
+        {
           "sceneId": "u1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "挑選安全食物三步驟",
@@ -90,7 +103,8 @@
             "options": [
               "牙齒和骨骼",
               "頭髮和指甲",
-              "衣服和書包"
+              "衣服和書包",
+              "皮膚的顏色"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！牛奶和乳製品有豐富的鈣質，能幫助骨骼和牙齒更強壯。",
@@ -149,6 +163,19 @@
           "factGroundingSourceId": "115-s1/g2/health-pe#u2"
         },
         {
+          "sceneId": "u2-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "自信小主人與五官急救法",
+          "topicSignalTitle": "流鼻血或沙子進眼睛時該怎麼處理？",
+          "narrationText": "每個人都有值得讚美的優點，我們也要學會保護眼睛、耳朵、鼻子和嘴巴。流鼻血時坐好頭微前傾；如果沙子飛進眼睛，千萬別用手搓揉，趕快請老師或健康中心護理師幫忙。",
+          "cognitiveChunks": [
+            "大方接受讚美建立自信心",
+            "流鼻血坐好、頭微微前傾",
+            "沙子進眼不搓揉，請大人協助"
+          ],
+          "factGroundingSourceId": "115-s1/g2/health-pe#u2"
+        },
+        {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "流鼻血與異物進眼怎麼辦",
@@ -184,7 +211,8 @@
             "options": [
               "趕快用髒手用力搓揉眼睛",
               "不揉眼睛，請老師或校護阿姨幫忙處理",
-              "叫同學對著眼睛用力吹氣"
+              "叫同學對著眼睛用力吹氣",
+              "多眨幾次眼後先繼續低頭玩玩具"
             ],
             "answerIndex": 1,
             "feedbackCorrect": "答對了！揉眼睛會讓沙子刮傷眼球，找老師或保健室阿姨幫忙最安全。",
@@ -238,6 +266,19 @@
           "factGroundingSourceId": "115-s1/g2/health-pe#u3"
         },
         {
+          "sceneId": "u3-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "遠離菸酒保護正在長大的身體",
+          "topicSignalTitle": "聞到二手菸或遇到勸酒時怎麼辦？",
+          "narrationText": "酒精會傷害正在發育的大腦，香菸和二手菸則會傷害肺部健康。遇到有人勸酒要微笑而堅定地拒絕；走在路上聞到二手菸味時，記得快步走開或繞道避開，保護自己的呼吸道。",
+          "cognitiveChunks": [
+            "菸酒會傷害大腦與肺部發育",
+            "對勸酒微笑並堅定拒絕",
+            "聞到二手菸快步遠離或繞道"
+          ],
+          "factGroundingSourceId": "115-s1/g2/health-pe#u3"
+        },
+        {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "拒絕勸酒與二手菸技巧",
@@ -273,7 +314,8 @@
             "options": [
               "深吸幾口氣習慣味道",
               "站在原地看著吸菸的人",
-              "快步遠離或繞道走開"
+              "快步遠離或繞道走開",
+              "用手揮一揮把煙吹向旁邊"
             ],
             "answerIndex": 2,
             "feedbackCorrect": "答對了！趕快遠離有菸味的地方，才不會把有害的二手菸吸進肺部。",
@@ -327,12 +369,25 @@
           "factGroundingSourceId": "115-s1/g2/health-pe#u4"
         },
         {
+          "sceneId": "u4-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "創意玩繩與跳繩安全秘訣",
+          "topicSignalTitle": "怎麼調整跳繩長度和避免甩到別人？",
+          "narrationText": "一條繩子能走平衡線、拉筋暖身，也能跳繩和玩長繩！開始單人跳繩前，先把繩柄高度調到胸口到腋下之間，用手腕輕輕轉動甩繩，並確認前後左右都有足夠空間不甩到同學。",
+          "cognitiveChunks": [
+            "繩柄高度約在胸口到腋下",
+            "用手腕輕轉甩繩、雙腳輕跳",
+            "甩繩前確認周圍安全距離"
+          ],
+          "factGroundingSourceId": "115-s1/g2/health-pe#u4"
+        },
+        {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "單人跳繩不絆倒秘訣",
           "narrationText": "剛學跳繩常常被絆到嗎？跟著這三個動作就能越跳越順。",
           "cognitiveChunks": [
-            "繩柄高度約在胸口到腋下",
+            "調好合適繩長再開始練習",
             "手腕輕轉甩繩不甩整隻手",
             "繩子快到腳前雙腳輕跳起"
           ],
@@ -362,7 +417,8 @@
             "options": [
               "確認前後左右有足夠空間不會甩到同學",
               "把繩子用力往天空丟高",
-              "靠在牆壁柱子旁邊甩大繩"
+              "靠在牆壁柱子旁邊甩大繩",
+              "確認跳繩是不是同學喜歡的顏色"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！拉開安全距離才不會在甩繩時不小心打到旁邊的同學。",
@@ -421,12 +477,25 @@
           "factGroundingSourceId": "115-s1/g2/health-pe#u5"
         },
         {
+          "sceneId": "u5-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "選對運動鞋保護雙腳更安全",
+          "topicSignalTitle": "試穿運動鞋和綁鞋帶有哪些正確步驟？",
+          "narrationText": "善用學校的操場、球場和器材室能讓運動更有趣。挑鞋時要穿襪子試穿雙腳並走動看看，穿鞋前先放鬆鞋帶不硬踩鞋跟，最後頓好腳跟、把鞋帶綁緊，跑跳時就能防滑又穩固。",
+          "cognitiveChunks": [
+            "穿襪試穿雙腳並起身走動",
+            "放鬆鞋帶再穿，不硬踩鞋跟",
+            "腳跟頓好後把鞋帶綁緊"
+          ],
+          "factGroundingSourceId": "115-s1/g2/health-pe#u5"
+        },
+        {
           "sceneId": "u5-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "正確穿鞋與試鞋步驟",
           "narrationText": "每天穿鞋出門和買新鞋時，記住這三個簡單動作。",
           "cognitiveChunks": [
-            "穿襪試穿雙腳並起身走動",
+            "確認腳尖留有舒適活動空間",
             "先放鬆鞋帶不硬塞踩鞋跟",
             "頓好腳跟再把鞋帶綁緊"
           ],
@@ -456,7 +525,8 @@
             "options": [
               "夾腳拖鞋",
               "合腳透氣且鞋底防滑的運動鞋",
-              "比腳大三號的寬鬆皮鞋"
+              "比腳大三號的寬鬆皮鞋",
+              "鞋底完全光滑沒有紋路的雨鞋"
             ],
             "answerIndex": 1,
             "feedbackCorrect": "答對了！運動鞋能包覆雙腳又止滑，跑跳最安全。",
@@ -510,6 +580,19 @@
           "factGroundingSourceId": "115-s1/g2/health-pe#u6"
         },
         {
+          "sceneId": "u6-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "滾翻、呼拉圈與有氧安全法則",
+          "topicSignalTitle": "在軟墊上滾動和做有氧要注意什麼？",
+          "narrationText": "練習不倒翁前後滾動時，要收下巴、背部彎圓才能保護頭頸；玩呼拉圈記得雙腳微開站穩水平甩動；打拳擊有氧則只對空氣出拳不碰同學，運動結束後記得慢慢散步緩和伸展。",
+          "cognitiveChunks": [
+            "滾動時收下巴、背部彎成圓弧",
+            "呼拉圈站穩甩動、拳擊不對人",
+            "運動後慢慢散步緩和伸展"
+          ],
+          "factGroundingSourceId": "115-s1/g2/health-pe#u6"
+        },
+        {
           "sceneId": "u6-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "呼拉圈與拳擊有氧安全法則",
@@ -517,7 +600,7 @@
           "cognitiveChunks": [
             "雙腳微開站穩水平甩呼拉圈",
             "小拳王只對前方空氣出拳",
-            "運動後慢慢散步緩和伸展"
+            "結束時收妥呼拉圈並調整呼吸"
           ],
           "workedExampleData": {
             "problemStatement": "練習用腰部搖呼拉圈一直掉下來，怎麼調整動作？",
@@ -545,7 +628,8 @@
             "options": [
               "把頭往後仰用後腦勺撞墊子",
               "把身體拉得像木頭一樣直直往後倒",
-              "下巴收進胸口、背部彎成圓弧形慢慢滾"
+              "下巴收進胸口、背部彎成圓弧形慢慢滾",
+              "把頭歪向一邊閉眼快速用力滾動"
             ],
             "answerIndex": 2,
             "feedbackCorrect": "答對了！收緊下巴、背部圓圓的像球一樣，滾起來最安全！",
@@ -604,14 +688,27 @@
           "factGroundingSourceId": "115-s1/g2/health-pe#u7"
         },
         {
+          "sceneId": "u7-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "陸上跑擲與水域安全換氣課",
+          "topicSignalTitle": "到游泳池玩水要注意哪些安全規則？",
+          "narrationText": "操場運動與泳池戲水都首重安全！選有救生員的合法水域，下水前暖身淋浴，練水面吸氣、水中吐氣。遇人溺水大聲呼救，別貿然下水。",
+          "cognitiveChunks": [
+            "下水前先暖身並淋浴沖洗",
+            "水面吸氣、水中吐氣吹泡泡",
+            "見人溺水大聲呼救不下水"
+          ],
+          "factGroundingSourceId": "115-s1/g2/health-pe#u7"
+        },
+        {
           "sceneId": "u7-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "水中尋寶換氣與溺水應變",
           "narrationText": "戲水安全最重要，學會正確換氣與遇到危險時大聲呼救。",
           "cognitiveChunks": [
-            "水面吸氣、水中吐氣吹泡泡",
+            "臉埋水中穩穩吐氣不要急著吸氣",
             "選有救生員的合法水域",
-            "見人溺水大聲呼救不下水"
+            "發現危險立刻呼叫救生員或大人"
           ],
           "workedExampleData": {
             "problemStatement": "戲水時萬一看到同學在水中掙扎好像溺水了，應該先怎麼辦？",
@@ -639,7 +736,8 @@
             "options": [
               "先做暖身操，再去淋浴間沖洗身體",
               "直接穿救生衣跳水",
-              "大吃一頓並在池邊跑步"
+              "大吃一頓並在池邊跑步",
+              "先在泳池邊練習閉氣五分鐘"
             ],
             "answerIndex": 0,
             "feedbackCorrect": "答對了！暖身可以預防抽筋，淋浴能維持游泳池乾淨衛生。",
@@ -698,6 +796,19 @@
           "factGroundingSourceId": "115-s1/g2/health-pe#u8"
         },
         {
+          "sceneId": "u8-s1b",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "多種球類遊戲與運動家精神",
+          "topicSignalTitle": "玩球類遊戲和跑壘要遵守哪些好品格？",
+          "narrationText": "從桌球顛球、擲球傳接到滾地躲避球和跑壘，每一種球類都需要控制力道和注意安全。踩穩壘包時別碰撞守備同學，比賽結束不管輸贏都要勝不驕、敗不餒，互相道謝才是好運動員。",
+          "cognitiveChunks": [
+            "控制傳球力道、避免砸傷臉部",
+            "跑壘依序踩穩壘包不碰撞",
+            "勝不驕敗不餒，互相尊重道謝"
+          ],
+          "factGroundingSourceId": "115-s1/g2/health-pe#u8"
+        },
+        {
           "sceneId": "u8-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跑壘順序與運動家精神",
@@ -733,7 +844,8 @@
             "options": [
               "怕球飛太高漏氣破掉",
               "保護同學的頭和臉不被砸傷",
-              "因為球太重大家舉不起來"
+              "因為球太重大家舉不起來",
+              "因為貼著地面滾動比較不容易滾出界外"
             ],
             "answerIndex": 1,
             "feedbackCorrect": "答對了！球貼著地面滾動可以保護大家的頭和臉，玩起來最安全！",
