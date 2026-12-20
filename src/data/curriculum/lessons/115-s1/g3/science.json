@@ -271,7 +271,17 @@
             ],
             "commonErrorContrast": "將日常廚房概念「菜或果」硬套進自然科學──誤認只有「蘋果芭樂芒果那種甜水果」才是果實，把絲瓜、南瓜、番茄、豆莢甚至米粒通通說成不是果實，其實切開找看看裡頭「包著種子」的結構就一清二楚囉！",
             "selfExplanationPrompt": "想一想：很多公園裡的榕樹、鳥榕或是山上櫻花樹──為什麼總看到牠們把甜果子做成鮮豔漂亮的「紅紅紫紫小顆粒（一咬剛好一口大小）」掛在最顯眼高樹梢上，這樣對植物傳播後代有什麼神級巧妙好處？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "原來種子上的刺或羽毛一點都不是隨便長出來好玩，全是用來幫孩子找新家園的生存智慧！",
+                "不核對條件，直接「將日常廚房概念「菜或果」硬套進自然科學──誤認只有「蘋果芭樂芒果」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "原來種子上的刺或羽毛一點都不是隨便長出來好玩，全是用來幫孩子找新家園的生存智慧！"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/science#u1"
         },
@@ -339,7 +349,15 @@
                 "text": "磁力可穿透紙張玻璃等物",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "distance",
+              "label": "調整磁鐵距離",
+              "min": 1,
+              "max": 5,
+              "step": 1,
+              "unit": "格"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/science#u2"
         },
@@ -440,7 +458,15 @@
                 "text": "折斷磁鐵仍各有完整NS極",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "distance",
+              "label": "調整磁鐵距離",
+              "min": 1,
+              "max": 5,
+              "step": 1,
+              "unit": "格"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/science#u2"
         },
@@ -551,7 +577,15 @@
                 "text": "磁浮玩具利用同極相斥懸浮",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "distance",
+              "label": "調整磁鐵距離",
+              "min": 1,
+              "max": 5,
+              "step": 1,
+              "unit": "格"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/science#u2"
         },
@@ -1048,7 +1082,15 @@
                 "text": "水溫越高攪拌越快越容易溶",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "tempC",
+              "label": "調整溫度看三態",
+              "min": -10,
+              "max": 110,
+              "step": 10,
+              "unit": "°C"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/science#u4"
         },

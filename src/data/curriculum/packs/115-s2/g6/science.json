@@ -10,7 +10,7 @@
       "subjectId": "science",
       "title": "1.認識槓桿",
       "description": "認識「槓桿」的三個關鍵位置（支點、施力點、抗力點）以及兩段力臂（施力臂、抗力臂），實驗驗證槓桿平衡定律（施力×施力臂＝抗力×抗力臂），並能正確分辨生活中的省力槓桿（施力臂較長）、費力卻省時／靈巧槓桿（抗力臂較長）與不省力不費力之等臂槓桿。",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "monsterId": "slime",
       "monsterName": "1.認識槓桿守護獸",
       "monsterHp": 150,
@@ -40,7 +40,17 @@
           "tags": [
             "核心素養",
             "1.認識槓桿"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "lever",
+              "leftArm": 3,
+              "rightArm": 2,
+              "leftWeight": 2,
+              "rightWeight": 3
+            }
+          }
         },
         {
           "id": "115-s2-g6-science-u1-l1-q2",
@@ -59,7 +69,17 @@
           "tags": [
             "核心素養",
             "1.認識槓桿"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "lever",
+              "leftArm": 3,
+              "rightArm": 2,
+              "leftWeight": 2,
+              "rightWeight": 3
+            }
+          }
         },
         {
           "id": "115-s2-g6-science-u1-l1-q3",
@@ -78,7 +98,17 @@
           "tags": [
             "核心素養",
             "1.認識槓桿"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "lever",
+              "leftArm": 3,
+              "rightArm": 2,
+              "leftWeight": 2,
+              "rightWeight": 3
+            }
+          }
         },
         {
           "id": "115-s2-g6-science-u1-l1-q4",
@@ -97,7 +127,17 @@
           "tags": [
             "核心素養",
             "1.認識槓桿"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "lever",
+              "leftArm": 3,
+              "rightArm": 2,
+              "leftWeight": 2,
+              "rightWeight": 3
+            }
+          }
         },
         {
           "id": "115-s2-g6-science-u1-l1-q5",
@@ -116,7 +156,17 @@
           "tags": [
             "核心素養",
             "1.認識槓桿"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "lever",
+              "leftArm": 3,
+              "rightArm": 2,
+              "leftWeight": 2,
+              "rightWeight": 3
+            }
+          }
         },
         {
           "id": "115-s2-g6-science-u1-l1-q6",
@@ -135,7 +185,17 @@
           "tags": [
             "核心素養",
             "1.認識槓桿"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "lever",
+              "leftArm": 3,
+              "rightArm": 2,
+              "leftWeight": 2,
+              "rightWeight": 3
+            }
+          }
         },
         {
           "id": "115-s2-g6-science-u1-l1-q7",
@@ -154,7 +214,17 @@
           "tags": [
             "核心素養",
             "1.認識槓桿"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "lever",
+              "leftArm": 3,
+              "rightArm": 2,
+              "leftWeight": 2,
+              "rightWeight": 3
+            }
+          }
         },
         {
           "id": "115-s2-g6-science-u1-l1-q8",
@@ -173,7 +243,17 @@
           "tags": [
             "核心素養",
             "1.認識槓桿"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "lever",
+              "leftArm": 3,
+              "rightArm": 2,
+              "leftWeight": 2,
+              "rightWeight": 3
+            }
+          }
         }
       ]
     },
@@ -182,7 +262,7 @@
       "subjectId": "science",
       "title": "2.滑輪與輪軸",
       "description": "實際組裝並測量「定滑輪」（不省力但可改變施力方向，等臂槓桿變形）、「動滑輪」（省一半力但費兩倍距離不可改方向，抗中省力槓桿變形）及「滑輪組」的施力與移動距離關係；並理解「輪軸」（輪半徑＞軸半徑；手施力於大輪省力如方向盤起子門把，施力於小軸費力省時如竹蜻蜓電風扇擀麵棍）也是槓桿的巧妙變形運用。",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "monsterId": "goblin",
       "monsterName": "2.滑輪與輪軸守護獸",
       "monsterHp": 150,
@@ -345,7 +425,14 @@
           "tags": [
             "核心素養",
             "2.滑輪與輪軸"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "circuit",
+              "closed": 1
+            }
+          }
         }
       ]
     },
@@ -354,7 +441,7 @@
       "subjectId": "science",
       "title": "3.傳送動力",
       "description": "觀察並歸納「齒輪」（兩相嚙合齒輪轉向相反，大齒帶小齒快、小齒帶大齒省力，齒數比與轉速圈數呈反比！）、「鏈條」（相連兩齒輪轉向相同，如腳踏車傳動）與「流體（水或空氣連通針筒／千斤頂）傳送動力」原理及環保動力車創意實踐。",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "monsterId": "wolf",
       "monsterName": "3.傳送動力守護獸",
       "monsterHp": 150,
@@ -517,7 +604,17 @@
           "tags": [
             "核心素養",
             "3.傳送動力"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "lever",
+              "leftArm": 3,
+              "rightArm": 2,
+              "leftWeight": 2,
+              "rightWeight": 3
+            }
+          }
         }
       ]
     },

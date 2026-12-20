@@ -26,29 +26,41 @@
           ],
           "analogyAnchor": "街頭巷尾就像一張充滿人情味的生活地圖：公園裡花開鳥鳴「風景媠」，巷口有親切的「厝邊頭尾」，便利商店結帳說聲「多謝」更有禮貌。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "草地風景與鄰里",
-              "leftPoints": [
-                "樹仔青翠、花蕊當開、涼風爽快",
-                "千金買厝，萬金買厝邊（重鄰誼）"
-              ],
-              "rightTitle": "便利商店應對",
-              "rightPoints": [
-                "請問愛偌濟錢（幾箍）？多謝你！",
-                "自備環保袋（免拿袋仔）、帶回發票"
+              "lang": "minnan",
+              "cards": [
+                {
+                  "phrase": "草地風景與鄰里",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "樹仔青翠、花蕊當開、涼風爽快",
+                  "lang": "minnan"
+                },
+                {
+                  "phrase": "草地風景與鄰里",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "千金買厝，萬金買厝邊（重鄰誼）",
+                  "lang": "minnan"
+                },
+                {
+                  "phrase": "便利商店應對",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "請問愛偌濟錢（幾箍）？多謝你！",
+                  "lang": "minnan"
+                },
+                {
+                  "phrase": "便利商店應對",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "自備環保袋（免拿袋仔）、帶回發票",
+                  "lang": "minnan"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "風景媠與厝邊頭尾",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "問價道謝與袋仔",
-                "anchorPointId": "right"
+                "text": "點字卡翻面查辭典",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -132,29 +144,41 @@
           ],
           "analogyAnchor": "「食果子，拜樹頭；食米飯，敬田頭」就像喝水要感謝水龍頭背後的乾淨水源，對待大自然與生物棲地要「愛寶惜」，不能「烏白」破壞。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "核心詞彙語意",
-              "leftPoints": [
-                "寶惜（珍惜）、烏白（胡亂）、抌（丟）",
-                "這馬欲按怎（現在該怎麼辦）、毋通（不要）"
-              ],
-              "rightTitle": "生態反思與俗諺",
-              "rightPoints": [
-                "溪邊不驚擾捕捉生物，改用環保袋減塑",
-                "食果子拜樹頭（飲水思源）、愛惜物命"
+              "lang": "minnan",
+              "cards": [
+                {
+                  "phrase": "核心詞彙語意",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "寶惜（珍惜）、烏白（胡亂）、抌（丟）",
+                  "lang": "minnan"
+                },
+                {
+                  "phrase": "核心詞彙語意",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "這馬欲按怎（現在該怎麼辦）、毋通（不要）",
+                  "lang": "minnan"
+                },
+                {
+                  "phrase": "生態反思與俗諺",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "溪邊不驚擾捕捉生物，改用環保袋減塑",
+                  "lang": "minnan"
+                },
+                {
+                  "phrase": "生態反思與俗諺",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "食果子拜樹頭（飲水思源）、愛惜物命",
+                  "lang": "minnan"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "寶惜烏白抌欲按怎",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "飲水思源減塑護生",
-                "anchorPointId": "right"
+                "text": "點字卡翻面查辭典",
+                "anchorPointId": "bottom"
               }
             ]
           },

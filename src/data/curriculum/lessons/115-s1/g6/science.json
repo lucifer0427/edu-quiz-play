@@ -40,7 +40,14 @@
                 "text": "掌握三態變身與水循環步驟",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "activeStage",
+              "label": "切換循環階段",
+              "min": 0,
+              "max": 3,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g6/science#u1"
         },
@@ -146,7 +153,14 @@
                 "text": "氣壓隨鋒面變化曲線",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlightSegment",
+              "label": "觀察區間變化",
+              "min": 0,
+              "max": 2,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g6/science#u1"
         },
@@ -191,6 +205,30 @@
             "commonErrorContrast": "把地面天氣圖的「H 中心氣流『下沉』（晴朗）」跟「L 中心氣流『上升』（陰雨）」完全背反；或把「三角尖端指著推進方向的『冷鋒』」與「三角跟半圓交錯並肩的『滯留鋒』」認混──更別忘了看等壓線時絕對不是「數字寫 1020 就一定全部下大雨、寫 990 一定大晴天」（風強不強要看『等壓線靠得密不密』，陰晴則看你在高壓 H 下沉區還是在低壓 L 或鋒面上升區）！",
             "selfExplanationPrompt": "注意看過每年一月強烈大陸冷氣團（寒流！）南下侵襲台灣前的氣象報導嗎？當一大塊標著超大數字「H 1044 hPa」的大陸冷高壓從蒙古西伯利亞一路南下推送藍色「冷鋒」掃過台灣──這時先是鋒面經過刮強北風降大雨，等這條藍色冷鋒徹底過境往南走遠、後面的大陸「冷高壓中心」乾冷下沉氣流控制台灣之後，天氣反而會變成「天上有太陽公公好晴朗、氣溫卻冷到爆（俗稱『乾冷』甚至夜晚輻射冷卻結霜！）」！你能想像這條天氣接力順序嗎？",
             "keepStepCardVisible": false
+          },
+          "factGroundingSourceId": "115-s1/g6/science#u1"
+        },
+        {
+          "sceneId": "s-spatial-3d",
+          "componentType": "SPATIAL_3D_SCENE",
+          "title": "太空視角：2.天氣圖與天氣變化（地球公轉與四季日照）",
+          "narrationText": "旋轉視角觀察地球繞太陽公轉時的傾斜角度，理解「2.天氣圖與天氣變化」背後的晝夜與四季變化！",
+          "cognitiveChunks": [
+            "拖動觀察「2.天氣圖與天氣變化」的空間結構",
+            "對照圖解中的面、邊或相對位置變化"
+          ],
+          "spatial3dSpec": {
+            "modelType": "EARTH_MOON_SUN",
+            "params": {
+              "mode": "seasons",
+              "length": 4,
+              "width": 4,
+              "height": 4,
+              "unit": "cm"
+            },
+            "allowedControls": [
+              "ORBIT_RESET"
+            ]
           },
           "factGroundingSourceId": "115-s1/g6/science#u1"
         },
@@ -377,7 +415,15 @@
                 "text": "受熱變質燃燒烤焦不可還原",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "tempC",
+              "label": "調整溫度看三態",
+              "min": -10,
+              "max": 110,
+              "step": 10,
+              "unit": "°C"
+            }
           },
           "factGroundingSourceId": "115-s1/g6/science#u2"
         },
@@ -502,7 +548,15 @@
                 "text": "水氣熱升冷降太陽靠熱輻射",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "tempC",
+              "label": "調整溫度看三態",
+              "min": -10,
+              "max": 110,
+              "step": 10,
+              "unit": "°C"
+            }
           },
           "factGroundingSourceId": "115-s1/g6/science#u2"
         },
@@ -586,7 +640,14 @@
                 "text": "觀察水溫隨時間降幅",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlightSegment",
+              "label": "觀察區間變化",
+              "min": 0,
+              "max": 2,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g6/science#u2"
         },
@@ -1013,7 +1074,15 @@
                 "text": "地磁偏轉與電磁鐵相似",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "distance",
+              "label": "調整磁鐵距離",
+              "min": 1,
+              "max": 5,
+              "step": 1,
+              "unit": "格"
+            }
           },
           "factGroundingSourceId": "115-s1/g6/science#u4"
         },
@@ -1126,7 +1195,14 @@
                 "text": "開關電流操縱電磁鐵磁力",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "closed",
+              "label": "切換開關通斷",
+              "min": 0,
+              "max": 1,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g6/science#u4"
         },
@@ -1203,7 +1279,14 @@
                 "text": "電磁鐵通電斷電控制",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "closed",
+              "label": "切換開關通斷",
+              "min": 0,
+              "max": 1,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g6/science#u4"
         },

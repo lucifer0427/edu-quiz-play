@@ -26,29 +26,41 @@
           ],
           "analogyAnchor": "ABB 疊字詞就像美食的魔法形容詞：第 1 個字點出溫度或香味，後面 2 個疊字把美味感覺放大兩倍！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "三餐與夜市對話",
-              "leftPoints": [
-                "早頓（早餐）、食晝（午餐）、暗頓（晚餐）",
-                "頭家請問愛偌濟錢？勞力！"
-              ],
-              "rightTitle": "ABB 食物滋味疊字詞",
-              "rightPoints": [
-                "燒燙燙（熱騰騰）、芳貢貢（香氣四溢）",
-                "鹹篤篤（很鹹），生動描寫口感溫度"
+              "lang": "minnan",
+              "cards": [
+                {
+                  "phrase": "三餐與夜市對話",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "早頓（早餐）、食晝（午餐）、暗頓（晚餐）",
+                  "lang": "minnan"
+                },
+                {
+                  "phrase": "三餐與夜市對話",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "頭家請問愛偌濟錢？勞力！",
+                  "lang": "minnan"
+                },
+                {
+                  "phrase": "ABB 食物滋味疊字詞",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "燒燙燙（熱騰騰）、芳貢貢（香氣四溢）",
+                  "lang": "minnan"
+                },
+                {
+                  "phrase": "ABB 食物滋味疊字詞",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "鹹篤篤（很鹹），生動描寫口感溫度",
+                  "lang": "minnan"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "食晝就是吃午餐",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "ABB詞形容食物滋味",
-                "anchorPointId": "right"
+                "text": "點字卡翻面查辭典",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -211,29 +223,41 @@
           ],
           "analogyAnchor": "「一枝草，一點露」就像老天爺會給每株小草一滴露水，每個人都有自己的天分，只要努力打拚就會發光！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "社區商店與攤位",
-              "leftPoints": [
-                "擔仔位（攤位）、菜市仔（市場）",
-                "柑仔店（雜貨店）、冊店（書店）"
-              ],
-              "rightTitle": "咱的英雄與俗諺",
-              "rightPoints": [
-                "郵差、醫生、警察、消防員守護社區",
-                "「一枝草，一點露」與「七分靠打拚」"
+              "lang": "minnan",
+              "cards": [
+                {
+                  "phrase": "社區商店與攤位",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "擔仔位（攤位）、菜市仔（市場）",
+                  "lang": "minnan"
+                },
+                {
+                  "phrase": "社區商店與攤位",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "柑仔店（雜貨店）、冊店（書店）",
+                  "lang": "minnan"
+                },
+                {
+                  "phrase": "咱的英雄與俗諺",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "郵差、醫生、警察、消防員守護社區",
+                  "lang": "minnan"
+                },
+                {
+                  "phrase": "咱的英雄與俗諺",
+                  "pronunciation": "閩南語重點",
+                  "meaning": "「一枝草，一點露」與「七分靠打拚」",
+                  "lang": "minnan"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "冊店就是賣書的書店",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "一枝草一點露勉努力",
-                "anchorPointId": "right"
+                "text": "點字卡翻面查辭典",
+                "anchorPointId": "bottom"
               }
             ]
           },

@@ -34,7 +34,8 @@ export type LessonDiagramTemplateId =
   | 'plant_anatomy'
   | 'magnet_force'
   | 'light_optics'
-  | 'water_states';
+  | 'water_states'
+  | 'phrase_audio_cards';
 
 export interface SpatialLabel {
   id: string;
@@ -71,7 +72,9 @@ export interface Spatial3DSpec {
     | 'CUBOID_BLOCKS'
     | 'NET_UNFOLD'
     | 'CYLINDER_UNFOLD'
-    | 'EARTH_MOON_SUN';
+    | 'EARTH_MOON_SUN'
+    | 'PRISM_PYRAMID_NET'
+    | 'ANGLE_SYMMETRY_3D';
   params: Record<string, number | string>;
   allowedControls: Array<'UNFOLD_SLIDER' | 'LAYER_SLICE' | 'ORBIT_RESET'>;
 }
@@ -87,6 +90,8 @@ export interface LessonScene {
   workedExampleData?: WorkedExampleData;
   topicSignalTitle?: string;
   warmupCheck?: WarmupCheckData;
+  /** 雙題階梯暖身（向後相容既有單題 warmupCheck） */
+  warmupChecks?: WarmupCheckData[];
   spatial3dSpec?: Spatial3DSpec;
   factGroundingSourceId: string;
 }

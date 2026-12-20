@@ -48,7 +48,14 @@
                 "text": "10個千是10000",
                 "anchorPointId": "right"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 10000,
+              "step": 1000
+            }
           },
           "factGroundingSourceId": "115-s1/g3/math#u1"
         },
@@ -71,7 +78,17 @@
             ],
             "commonErrorContrast": "常見錯誤：忘記百位沒有錢幣要補 0，直接寫成三位數 473 元。",
             "selfExplanationPrompt": "想一想：如果把 4073 讀出來，百位的 0 要讀嗎？個位如果是 0 又該怎麼讀？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "十位寫 7、個位寫 3，合起來是 4073 元",
+                "不核對條件，直接「忘記百位沒有錢幣要補 0，直接寫成三位數 473 元。」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "十位寫 7、個位寫 3，合起來是 4073 元"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/math#u1"
         },
@@ -107,7 +124,32 @@
             "feedbackCorrect": "答對了！千位是 5，百位和十位都沒有數所以補 0，個位是 8，記作 5008。",
             "feedbackRetry": "注意「五千」後面是四位數喔！百位和十位都沒提到，應該各寫一個 0。"
           },
-          "factGroundingSourceId": "115-s1/g3/math#u1"
+          "factGroundingSourceId": "115-s1/g3/math#u1",
+          "warmupChecks": [
+            {
+              "prompt": "「五千零八」寫成阿拉伯數字是多少？",
+              "options": [
+                "508",
+                "5080",
+                "5008",
+                "5800"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！千位是 5，百位和十位都沒有數所以補 0，個位是 8，記作 5008。",
+              "feedbackRetry": "注意「五千」後面是四位數喔！百位和十位都沒提到，應該各寫一個 0。"
+            },
+            {
+              "prompt": "迷思排雷：解「第1章 10000 以內的數」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「忘記百位沒有錢幣要補 0，直接寫成三位數 473 元」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「忘記百位沒有錢幣要補 0，直接寫成三位數 473」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「忘記百位沒有錢幣要補 0，直接寫成三位數 473」喔！"
+            }
+          ]
         }
       ]
     },
@@ -142,7 +184,14 @@
                 "text": "千百十個四位對齊進位",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "value",
+              "label": "調整位值積木",
+              "min": 0,
+              "max": 3268,
+              "step": 100
+            }
           },
           "factGroundingSourceId": "115-s1/g3/math#u2"
         },
@@ -164,7 +213,17 @@
             ],
             "commonErrorContrast": "常見錯誤：借位給個位後，忘記十位與百位已經借走 1 而仍然用 10 去減。",
             "selfExplanationPrompt": "想一想：為什麼加法驗算時要把「算出的答案」加上「減掉的數」？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "3574 + 1426 = 5000，確認正確",
+                "不核對條件，直接「借位給個位後，忘記十位與百位已經借走 1 而仍然用 10 去減。」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "3574 + 1426 = 5000，確認正確"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/math#u2"
         },
@@ -200,7 +259,32 @@
             "feedbackCorrect": "完全正確！把剩下的 2850 和減去的 1350 加起來，如果等於 4200 就對了。",
             "feedbackRetry": "想一想：把「剩下的數」和「被減掉的數」合起來，應該會變回原來的哪一個數呢？"
           },
-          "factGroundingSourceId": "115-s1/g3/math#u2"
+          "factGroundingSourceId": "115-s1/g3/math#u2",
+          "warmupChecks": [
+            {
+              "prompt": "算完「4200 - 1350 = 2850」後，下面哪一個算式可以驗算它對不對？",
+              "options": [
+                "4200 + 2850",
+                "4200 + 1350",
+                "2850 - 1350",
+                "2850 + 1350"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！把剩下的 2850 和減去的 1350 加起來，如果等於 4200 就對了。",
+              "feedbackRetry": "想一想：把「剩下的數」和「被減掉的數」合起來，應該會變回原來的哪一個數呢？"
+            },
+            {
+              "prompt": "迷思排雷：解「第2章 10000 以內的加減」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「借位給個位後，忘記十位與百位已經借走 1 而仍然用 」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「借位給個位後，忘記十位與百位已經借走 1 而仍然」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「借位給個位後，忘記十位與百位已經借走 1 而仍然」喔！"
+            }
+          ]
         }
       ]
     },
@@ -245,7 +329,14 @@
                 "text": "往右加往左減",
                 "anchorPointId": "right"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 30,
+              "step": 10
+            }
           },
           "factGroundingSourceId": "115-s1/g3/math#u3"
         },
@@ -267,7 +358,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到 0 減 3 直接寫成 3 毫米，忘記向公分借 1 公分換成 10 毫米。",
             "selfExplanationPrompt": "想一想：如果把 12 公分先全部換成 120 毫米再減 43 毫米，答案會一樣嗎？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "11 - 4 = 7 公分，剩下 7 公分 7 毫米",
+                "不核對條件，直接「看到 0 減 3 直接寫成 3 毫米，忘記向公分借 1 公分換成」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "11 - 4 = 7 公分，剩下 7 公分 7 毫米"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/math#u3"
         },
@@ -303,7 +404,32 @@
             "feedbackCorrect": "答對了！9 公分是 90 毫米，加上 6 毫米就是 96 毫米。",
             "feedbackRetry": "1 公分等於 10 毫米，所以 9 公分是多少毫米呢？再加上 6 毫米看看！"
           },
-          "factGroundingSourceId": "115-s1/g3/math#u3"
+          "factGroundingSourceId": "115-s1/g3/math#u3",
+          "warmupChecks": [
+            {
+              "prompt": "把「9 公分 6 毫米」換算成毫米，一共是多少毫米？",
+              "options": [
+                "96 毫米",
+                "69 毫米",
+                "906 毫米",
+                "15 毫米"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！9 公分是 90 毫米，加上 6 毫米就是 96 毫米。",
+              "feedbackRetry": "1 公分等於 10 毫米，所以 9 公分是多少毫米呢？再加上 6 毫米看看！"
+            },
+            {
+              "prompt": "迷思排雷：解「第3章 毫米與數線」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「看到 0 減 3 直接寫成 3 毫米，忘記向公分借 」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「看到 0 減 3 直接寫成 3 毫米，忘記向公分」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「看到 0 減 3 直接寫成 3 毫米，忘記向公分」喔！"
+            }
+          ]
         }
       ]
     },
@@ -368,7 +494,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到十位是 0 就直接寫 0，忘記加上個位進上來的 2。",
             "selfExplanationPrompt": "想一想：如果用「300 × 4 + 7 × 4」來心算，結果是不是也是 1228？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "百位 3 × 4 = 12，合起來是 1228",
+                "不核對條件，直接「看到十位是 0 就直接寫 0，忘記加上個位進上來的 2。」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "百位 3 × 4 = 12，合起來是 1228"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/math#u4"
         },
@@ -404,7 +540,32 @@
             "feedbackCorrect": "很棒！495 非常接近 500，500 × 4 = 2000 元。",
             "feedbackRetry": "495 最接近哪一個整百的數字呢？用那個整百數乘以 4 看看！"
           },
-          "factGroundingSourceId": "115-s1/g3/math#u4"
+          "factGroundingSourceId": "115-s1/g3/math#u4",
+          "warmupChecks": [
+            {
+              "prompt": "一件外套 495 元，買 4 件大約需要準備多少元？",
+              "options": [
+                "大約 1600 元",
+                "大約 2000 元",
+                "大約 2400 元",
+                "大約 1200 元"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "很棒！495 非常接近 500，500 × 4 = 2000 元。",
+              "feedbackRetry": "495 最接近哪一個整百的數字呢？用那個整百數乘以 4 看看！"
+            },
+            {
+              "prompt": "迷思排雷：解「第4章 乘法」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「看到十位是 0 就直接寫 0，忘記加上個位進上來的 」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「看到十位是 0 就直接寫 0，忘記加上個位進上來」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「看到十位是 0 就直接寫 0，忘記加上個位進上來」喔！"
+            }
+          ]
         }
       ]
     },
@@ -446,7 +607,15 @@
                 "text": "四個角皆直角",
                 "anchorPointId": "bottom-right"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "base",
+              "label": "調整底邊長度",
+              "min": 2,
+              "max": 16,
+              "step": 1,
+              "unit": "cm"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/math#u5"
         },
@@ -468,7 +637,17 @@
             ],
             "commonErrorContrast": "常見錯誤：以為長方形的四條邊都一樣長，或以為把圖形旋轉斜斜放就不是直角了。",
             "selfExplanationPrompt": "想一想：把正方形課本轉一個角度斜斜擺在桌上，它的四個角還是直角嗎？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "四邊都一樣長是正方形；兩雙對邊分別等長是長方形",
+                "不核對條件，直接「以為長方形的四條邊都一樣長，或以為把圖形旋轉斜斜放就不是直角了。」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "四邊都一樣長是正方形；兩雙對邊分別等長是長方形"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/math#u5"
         },
@@ -482,6 +661,30 @@
             "直角記號表示該角為直角",
             "比直角小的叫銳角，比直角大的叫鈍角"
           ],
+          "factGroundingSourceId": "115-s1/g3/math#u5"
+        },
+        {
+          "sceneId": "s-spatial-3d",
+          "componentType": "SPATIAL_3D_SCENE",
+          "title": "立體觀察：第5章 角與形狀（對稱摺疊與旋轉角）",
+          "narrationText": "拖動下方的摺疊滑桿，觀察「第5章 角與形狀」的兩側圖形與對稱軸如何完全重疊！",
+          "cognitiveChunks": [
+            "拖動觀察「第5章 角與形狀」的空間結構",
+            "對照圖解中的面、邊或相對位置變化"
+          ],
+          "spatial3dSpec": {
+            "modelType": "ANGLE_SYMMETRY_3D",
+            "params": {
+              "length": 4,
+              "width": 4,
+              "height": 4,
+              "unit": "cm"
+            },
+            "allowedControls": [
+              "UNFOLD_SLIDER",
+              "ORBIT_RESET"
+            ]
+          },
           "factGroundingSourceId": "115-s1/g3/math#u5"
         },
         {
@@ -504,7 +707,32 @@
             "feedbackCorrect": "沒錯！角的大小只跟兩條邊張開的程度有關，跟邊有多長完全沒關係。",
             "feedbackRetry": "把角放到放大鏡下看，邊變長了但張開的角度沒變，所以角的大小是不會變的喔！"
           },
-          "factGroundingSourceId": "115-s1/g3/math#u5"
+          "factGroundingSourceId": "115-s1/g3/math#u5",
+          "warmupChecks": [
+            {
+              "prompt": "把一個三角形紙片剪掉一點點邊長，原本角落的角會變小嗎？",
+              "options": [
+                "會變小，因為邊變短了",
+                "會變成直角",
+                "不會變，只要兩邊張開程度沒變，角就一樣大",
+                "角會消失不見"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "沒錯！角的大小只跟兩條邊張開的程度有關，跟邊有多長完全沒關係。",
+              "feedbackRetry": "把角放到放大鏡下看，邊變長了但張開的角度沒變，所以角的大小是不會變的喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第5章 角與形狀」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「以為長方形的四條邊都一樣長，或以為把圖形旋轉斜斜放就」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「以為長方形的四條邊都一樣長，或以為把圖形旋轉斜斜」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「以為長方形的四條邊都一樣長，或以為把圖形旋轉斜斜」喔！"
+            }
+          ]
         }
       ]
     },
@@ -574,7 +802,17 @@
             ],
             "commonErrorContrast": "常見錯誤：只背 6 × 6 = 36，寫成餘數 11 顆（11 比 6 大，還沒分完！）。",
             "selfExplanationPrompt": "想一想：如果題目問「38 顆蘋果每 5 顆裝一袋，全部裝完最少要幾個袋子」，餘數該怎麼辦？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "檢查餘數 5 < 除數 6，驗算 6 × 7 + 5 = 47",
+                "不核對條件，直接「只背 6 × 6 = 36，寫成餘數 11 顆（11 比 6 大」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "檢查餘數 5 < 除數 6，驗算 6 × 7 + 5 = 47"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/math#u6"
         },
@@ -610,7 +848,32 @@
             "feedbackCorrect": "答對了！因為餘數必須比除數 5 小，所以最大只可能是 4。",
             "feedbackRetry": "餘數如果等於或大於 5，就代表還能再分一次，所以一定要比 5 小喔！"
           },
-          "factGroundingSourceId": "115-s1/g3/math#u6"
+          "factGroundingSourceId": "115-s1/g3/math#u6",
+          "warmupChecks": [
+            {
+              "prompt": "在「某數 ÷ 5」的除法算式中，餘數最大可能是多少？",
+              "options": [
+                "5",
+                "6",
+                "1",
+                "4"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！因為餘數必須比除數 5 小，所以最大只可能是 4。",
+              "feedbackRetry": "餘數如果等於或大於 5，就代表還能再分一次，所以一定要比 5 小喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第6章 除法」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「只背 6 × 6 = 36，寫成餘數 11 顆（11」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「只背 6 × 6 = 36，寫成餘數 11 顆（」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「只背 6 × 6 = 36，寫成餘數 11 顆（」喔！"
+            }
+          ]
         }
       ]
     },
@@ -656,7 +919,14 @@
                 "text": "半公斤=500g",
                 "anchorPointId": "right"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 2000,
+              "step": 500
+            }
           },
           "factGroundingSourceId": "115-s1/g3/math#u7"
         },
@@ -678,7 +948,17 @@
             ],
             "commonErrorContrast": "常見錯誤：以為 1 公斤等於 100 公克，借位後變成 250 - 450 而算錯。",
             "selfExplanationPrompt": "想一想：4080 公克改寫成幾公斤幾公克時，為什麼不是 4 公斤 800 公克？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "1150 - 450 = 700 公克，剩下 1 公斤 700 公克",
+                "不核對條件，直接「以為 1 公斤等於 100 公克，借位後變成 250 - 450」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "1150 - 450 = 700 公克，剩下 1 公斤 700 公克"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/math#u7"
         },
@@ -714,7 +994,32 @@
             "feedbackCorrect": "答對了！3 公斤是 3000 公克，加上 60 公克就是 3060 公克。",
             "feedbackRetry": "3 公斤是 3000 公克，60 公克在十位和個位，那百位是幾呢？"
           },
-          "factGroundingSourceId": "115-s1/g3/math#u7"
+          "factGroundingSourceId": "115-s1/g3/math#u7",
+          "warmupChecks": [
+            {
+              "prompt": "「3 公斤 60 公克」換算成公克是多少公克？",
+              "options": [
+                "3060 公克",
+                "3600 公克",
+                "3006 公克",
+                "360 公克"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！3 公斤是 3000 公克，加上 60 公克就是 3060 公克。",
+              "feedbackRetry": "3 公斤是 3000 公克，60 公克在十位和個位，那百位是幾呢？"
+            },
+            {
+              "prompt": "迷思排雷：解「第7章 公斤與公克」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「以為 1 公斤等於 100 公克，借位後變成 250」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「以為 1 公斤等於 100 公克，借位後變成 2」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「以為 1 公斤等於 100 公克，借位後變成 2」喔！"
+            }
+          ]
         }
       ]
     },
@@ -754,7 +1059,15 @@
                 "text": "占其中3份",
                 "anchorPointId": "right"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/math#u8"
         },
@@ -776,7 +1089,17 @@
             ],
             "commonErrorContrast": "常見錯誤：把分母也相減，或忘記先把 1 換成 7/7。",
             "selfExplanationPrompt": "想一想：同分母分數比大小時（例如 5/9 和 7/9），為什麼可以直接比分子？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "7 - 4 = 3，還剩下 3 個 1/7 條，即 3/7 條",
+                "不核對條件，直接「把分母也相減，或忘記先把 1 換成 7/7。」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "7 - 4 = 3，還剩下 3 個 1/7 條，即 3/7 條"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/math#u8",
           "visualSpec": {
@@ -792,7 +1115,15 @@
                 "text": "例題分數 4/7",
                 "anchorPointId": "top"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           }
         },
         {
@@ -827,7 +1158,32 @@
             "feedbackCorrect": "答對了！平分成 9 份而且全部 9 份都在，就剛好是完整的 1！",
             "feedbackRetry": "把一個披薩平分成 9 片，桌上剛好有 9 片，合起來是幾個披薩呢？"
           },
-          "factGroundingSourceId": "115-s1/g3/math#u8"
+          "factGroundingSourceId": "115-s1/g3/math#u8",
+          "warmupChecks": [
+            {
+              "prompt": "「9/9（九分之九）」和下面哪一個數一樣大？",
+              "options": [
+                "9",
+                "1",
+                "1/9",
+                "0"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！平分成 9 份而且全部 9 份都在，就剛好是完整的 1！",
+              "feedbackRetry": "把一個披薩平分成 9 片，桌上剛好有 9 片，合起來是幾個披薩呢？"
+            },
+            {
+              "prompt": "迷思排雷：解「第8章 分數」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「把分母也相減，或忘記先把 1 換成 7/7。」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「把分母也相減，或忘記先把 1 換成 7/7。」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「把分母也相減，或忘記先把 1 換成 7/7。」喔！"
+            }
+          ]
         }
       ]
     },
@@ -897,7 +1253,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到 11 ÷ 3 的商是 3 就誤以為看第 3 個顏色，其實要看「餘數」才對。",
             "selfExplanationPrompt": "想一想：如果剛好整除（餘數是 0），那代表這一組的第幾個顏色？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "餘 2 代表新一組的第 2 面，所以是「黃色」",
+                "不核對條件，直接「看到 11 ÷ 3 的商是 3 就誤以為看第 3 個顏色，其實要」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "餘 2 代表新一組的第 2 面，所以是「黃色」"
+            }
           },
           "factGroundingSourceId": "115-s1/g3/math#u9"
         },
@@ -933,7 +1299,32 @@
             "feedbackCorrect": "答對了！每次都加 5，25 + 5 = 30，剛好 30 + 5 = 35。",
             "feedbackRetry": "算算看 15 到 20 加了多少？20 到 25 又加了多少？"
           },
-          "factGroundingSourceId": "115-s1/g3/math#u9"
+          "factGroundingSourceId": "115-s1/g3/math#u9",
+          "warmupChecks": [
+            {
+              "prompt": "觀察數列「15, 20, 25, ( ? ), 35」，括號裡應該填多少？",
+              "options": [
+                "26",
+                "28",
+                "30",
+                "32"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！每次都加 5，25 + 5 = 30，剛好 30 + 5 = 35。",
+              "feedbackRetry": "算算看 15 到 20 加了多少？20 到 25 又加了多少？"
+            },
+            {
+              "prompt": "迷思排雷：解「第9章 列表與規律」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「看到 11 ÷ 3 的商是 3 就誤以為看第 3 個」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「看到 11 ÷ 3 的商是 3 就誤以為看第 3」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「看到 11 ÷ 3 的商是 3 就誤以為看第 3」喔！"
+            }
+          ]
         }
       ]
     }

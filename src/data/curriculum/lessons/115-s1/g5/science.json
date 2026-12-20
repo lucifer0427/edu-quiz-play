@@ -92,7 +92,17 @@
             ],
             "commonErrorContrast": "將屋頂用來洗澡的「太陽能熱水器」混同成「太陽光電發電系統」，以為熱水器停電就完全不能用電煮水或一定要配發電逆變器。",
             "selfExplanationPrompt": "注意看過屋頂裝太陽能熱水器的集熱管為什麼幾乎全部做成「深黑色」，而且斜斜朝著南方架高固定著？這兩點設計分別在配合什麼光熱原理？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "看清「光→電」vs「光→熱」兩套省能源路線，才真正讀懂生活裡面的太陽能科技。",
+                "不核對條件，直接「將屋頂用來洗澡的「太陽能熱水器」混同成「太陽光電發電系統」，以為」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "看清「光→電」vs「光→熱」兩套省能源路線，才真正讀懂生活裡面的太陽能科技。"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/science#u1"
         },
@@ -156,7 +166,14 @@
                 "text": "二分二至正午高度角變化",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlightSegment",
+              "label": "觀察區間變化",
+              "min": 0,
+              "max": 2,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g5/science#u1"
         },
@@ -286,7 +303,15 @@
                 "text": "從岸上看水中硬幣顯得較淺",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "incidentAngle",
+              "label": "調整入射角",
+              "min": 10,
+              "max": 80,
+              "step": 10,
+              "unit": "°"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/science#u1"
         },
@@ -853,7 +878,15 @@
                 "text": "純水與糖水不導電燈泡不亮",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "tempC",
+              "label": "調整溫度看三態",
+              "min": -10,
+              "max": 110,
+              "step": 10,
+              "unit": "°C"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/science#u3"
         },
@@ -965,7 +998,15 @@
                 "text": "紫高麗菜汁酸性紅鹼性藍綠",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "tempC",
+              "label": "調整溫度看三態",
+              "min": -10,
+              "max": 110,
+              "step": 10,
+              "unit": "°C"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/science#u3"
         },
@@ -1054,7 +1095,14 @@
                 "text": "檢驗水溶液是否能導電",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "closed",
+              "label": "切換開關通斷",
+              "min": 0,
+              "max": 1,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g5/science#u3"
         },
@@ -1167,7 +1215,15 @@
                 "text": "有大小與方向才能描述力",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "distance",
+              "label": "調整磁鐵距離",
+              "min": 1,
+              "max": 5,
+              "step": 1,
+              "unit": "格"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/science#u4"
         },
@@ -1201,6 +1257,30 @@
             "commonErrorContrast": "把地球儀上方（北極）誤以為是宇宙絕對「正上方」，以為南半球動物跟海水一直受到往下掉出地球外的危險力量；或將「地球引力（永遠面向球心、跟磁鐵不同、不需要鐵塊才吸、木頭塑膠空氣人水全都會被吸引！）」誤以為是像地球磁場那樣只吸鐵不吸木頭！",
             "selfExplanationPrompt": "注意看過牆壁掛著的一幅歪斜畫框，怎麼用一條綁著一顆橡皮擦的重重棉線（自製簡易重錘線）在零電量下對齊出絕對不歪斜的「垂直線」？甚至我們在四年級做的「太陽高度角測量器」底座上面也悄悄吊了哪一條線幫忙指出正垂直與正水平呢？",
             "keepStepCardVisible": false
+          },
+          "factGroundingSourceId": "115-s1/g5/science#u4"
+        },
+        {
+          "sceneId": "s-spatial-3d",
+          "componentType": "SPATIAL_3D_SCENE",
+          "title": "太空視角：1.地球引力（地球公轉與四季日照）",
+          "narrationText": "旋轉視角觀察地球繞太陽公轉時的傾斜角度，理解「1.地球引力」背後的晝夜與四季變化！",
+          "cognitiveChunks": [
+            "拖動觀察「1.地球引力」的空間結構",
+            "對照圖解中的面、邊或相對位置變化"
+          ],
+          "spatial3dSpec": {
+            "modelType": "EARTH_MOON_SUN",
+            "params": {
+              "mode": "seasons",
+              "length": 4,
+              "width": 4,
+              "height": 4,
+              "unit": "cm"
+            },
+            "allowedControls": [
+              "ORBIT_RESET"
+            ]
           },
           "factGroundingSourceId": "115-s1/g5/science#u4"
         },
@@ -1265,7 +1345,14 @@
                 "text": "扣除原長算伸長量與正比",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlightSegment",
+              "label": "觀察區間變化",
+              "min": 0,
+              "max": 3,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g5/science#u4"
         },
@@ -1376,7 +1463,15 @@
                 "text": "摩擦力方向阻擋物體移動",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "distance",
+              "label": "調整磁鐵距離",
+              "min": 1,
+              "max": 5,
+              "step": 1,
+              "unit": "格"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/science#u4"
         },

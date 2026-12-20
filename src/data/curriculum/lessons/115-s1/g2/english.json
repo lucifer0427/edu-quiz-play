@@ -26,29 +26,41 @@
           ],
           "analogyAnchor": "就像過馬路聽到救護車或平交道聲音要立刻停下來，英文的 Stop! 就是提醒大家保護自己的紅燈！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "注意安全指令",
-              "leftPoints": [
-                "Listen!（仔細聽）",
-                "Stop!（停下來）"
-              ],
-              "rightTitle": "課堂常用指令",
-              "rightPoints": [
-                "Louder, please!（請大聲點）",
-                "Hurry up!（快一點）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "注意安全指令",
+                  "pronunciation": "English",
+                  "meaning": "Listen!（仔細聽）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "注意安全指令",
+                  "pronunciation": "English",
+                  "meaning": "Stop!（停下來）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "課堂常用指令",
+                  "pronunciation": "English",
+                  "meaning": "Louder, please!（請大聲點）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "課堂常用指令",
+                  "pronunciation": "English",
+                  "meaning": "Hurry up!（快一點）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "聽到Stop要停下",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "請人幫忙加please",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -119,29 +131,41 @@
           ],
           "analogyAnchor": "就像龜兔賽跑一樣，平時過馬路不能亂跑（Run），撞到人要立刻說對不起（Sorry.），這樣才是金牌安全小將！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "動作單字",
-              "leftPoints": [
-                "Run（跑、奔跑）",
-                "Crawl（爬、爬行）"
-              ],
-              "rightTitle": "禮貌對話",
-              "rightPoints": [
-                "A: Sorry.（對不起。）",
-                "B: That is OK.（沒關係。）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "動作單字",
+                  "pronunciation": "English",
+                  "meaning": "Run（跑、奔跑）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "動作單字",
+                  "pronunciation": "English",
+                  "meaning": "Crawl（爬、爬行）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "禮貌對話",
+                  "pronunciation": "English",
+                  "meaning": "A: Sorry.（對不起。）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "禮貌對話",
+                  "pronunciation": "English",
+                  "meaning": "B: That is OK.（沒關係。）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "Run是跑Crawl是爬",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "道歉說Sorry",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -389,30 +413,41 @@
           ],
           "analogyAnchor": "就像義大利的街頭有各種聲音，打開耳朵「Listen.」，就能聽見 ant 爬過、bird 唱歌的聲音！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "字母與單字",
-              "leftPoints": [
-                "Aa — ant（螞蟻）",
-                "Bb — bird（小鳥）",
-                "Cc — cup（杯子）"
-              ],
-              "rightTitle": "生活用語與文化",
-              "rightPoints": [
-                "Listen.（仔細聽）",
-                "國家：Italy（義大利）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "字母與單字",
+                  "pronunciation": "English",
+                  "meaning": "Aa — ant（螞蟻）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "字母與單字",
+                  "pronunciation": "English",
+                  "meaning": "Bb — bird（小鳥）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "字母與單字",
+                  "pronunciation": "English",
+                  "meaning": "Cc — cup（杯子）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "生活用語與文化",
+                  "pronunciation": "English",
+                  "meaning": "Listen.（仔細聽）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "Aa–Cc 發音字彙",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "文化與用語",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -485,31 +520,41 @@
           ],
           "analogyAnchor": "就像聲音遙控器可以調大聲或小聲，在圖書館輕聲說 I'm sorry.、早上精神說 Good morning.！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "字母與單字",
-              "leftPoints": [
-                "Dd — duck（鴨子）",
-                "Ee — elephant（大象）",
-                "Ff — fan（電風扇）"
-              ],
-              "rightTitle": "生活用語與文化",
-              "rightPoints": [
-                "Good morning.（早安）",
-                "I'm sorry. / That's OK.",
-                "國家：Singapore（新加坡）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "字母與單字",
+                  "pronunciation": "English",
+                  "meaning": "Dd — duck（鴨子）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "字母與單字",
+                  "pronunciation": "English",
+                  "meaning": "Ee — elephant（大象）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "字母與單字",
+                  "pronunciation": "English",
+                  "meaning": "Ff — fan（電風扇）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "生活用語與文化",
+                  "pronunciation": "English",
+                  "meaning": "Good morning.（早安）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "Dd–Ff 發音字彙",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "禮貌與文化",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -581,29 +626,41 @@
           ],
           "analogyAnchor": "就像中秋節晚上賞月前先把作業寫完，用「生活小鬧鐘」規劃時間，就能安心過節又記熟 Aa–Ff！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "Unit 1–2 單字",
-              "leftPoints": [
-                "ant, bird, cup",
-                "duck, elephant, fan"
-              ],
-              "rightTitle": "節慶與活動",
-              "rightPoints": [
-                "中秋節 Moon Festival",
-                "生活小鬧鐘（時間管理）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "Unit 1–2 單字",
+                  "pronunciation": "English",
+                  "meaning": "ant, bird, cup",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "Unit 1–2 單字",
+                  "pronunciation": "English",
+                  "meaning": "duck, elephant, fan",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "節慶與活動",
+                  "pronunciation": "English",
+                  "meaning": "中秋節 Moon Festival",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "節慶與活動",
+                  "pronunciation": "English",
+                  "meaning": "生活小鬧鐘（時間管理）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "6 個代表單字",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "文化與習慣",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -675,31 +732,41 @@
           ],
           "analogyAnchor": "就像在教室打掃（Let's Clean Up）時想出分工辦法，大聲說出「I have an idea.」，大家就會回答「Good idea.」！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "字母與單字",
-              "leftPoints": [
-                "Gg — girl（女孩）",
-                "Hh — hat（帽子）",
-                "Ii — igloo（冰屋）"
-              ],
-              "rightTitle": "生活用語與文化",
-              "rightPoints": [
-                "I have an idea.（我有一個主意）",
-                "Good idea.（好主意）",
-                "國家：Egypt（埃及）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "字母與單字",
+                  "pronunciation": "English",
+                  "meaning": "Gg — girl（女孩）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "字母與單字",
+                  "pronunciation": "English",
+                  "meaning": "Hh — hat（帽子）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "字母與單字",
+                  "pronunciation": "English",
+                  "meaning": "Ii — igloo（冰屋）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "生活用語與文化",
+                  "pronunciation": "English",
+                  "meaning": "I have an idea.（我有一個主意）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "Gg–Ii 發音字彙",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "溝通與文化",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -772,32 +839,41 @@
           ],
           "analogyAnchor": "就像聖誕節交換禮物，雙手遞上禮物說「This is for you.」，對方說「Thank you.」，再微笑回「You're welcome.」！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "字母與單字",
-              "leftPoints": [
-                "Jj — jam（果醬）",
-                "Kk — key（鑰匙）",
-                "Ll — lamp（檯燈）",
-                "Mm — mom（媽媽）"
-              ],
-              "rightTitle": "生活用語與文化",
-              "rightPoints": [
-                "This is for you.（這是給你的）",
-                "Thank you. / You're welcome.",
-                "國家：the Netherlands（荷蘭）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "字母與單字",
+                  "pronunciation": "English",
+                  "meaning": "Jj — jam（果醬）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "字母與單字",
+                  "pronunciation": "English",
+                  "meaning": "Kk — key（鑰匙）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "字母與單字",
+                  "pronunciation": "English",
+                  "meaning": "Ll — lamp（檯燈）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "字母與單字",
+                  "pronunciation": "English",
+                  "meaning": "Mm — mom（媽媽）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "Jj–Mm 發音字彙",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "送禮與感謝",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -870,31 +946,41 @@
           ],
           "analogyAnchor": "就像農曆新年大掃除把家裡整理得亮晶晶，拼圖小達人把 13 個字母的大小寫都排整齊！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "Aa–Mm 13 字母",
-              "leftPoints": [
-                "A-B-C-D-E-F",
-                "G-H-I-J-K-L-M"
-              ],
-              "rightTitle": "生活用語總整理",
-              "rightPoints": [
-                "Listen. / Good morning.",
-                "I'm sorry. / That's OK.",
-                "I have an idea. / Good idea.",
-                "This is for you. / Thank you. / You're welcome."
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "Aa–Mm 13 字母",
+                  "pronunciation": "English",
+                  "meaning": "A-B-C-D-E-F",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "Aa–Mm 13 字母",
+                  "pronunciation": "English",
+                  "meaning": "G-H-I-J-K-L-M",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "生活用語總整理",
+                  "pronunciation": "English",
+                  "meaning": "Listen. / Good morning.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "生活用語總整理",
+                  "pronunciation": "English",
+                  "meaning": "I'm sorry. / That's OK.",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "13 個字母與單字",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "4 組對話",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },

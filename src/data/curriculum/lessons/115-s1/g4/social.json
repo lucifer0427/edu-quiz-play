@@ -53,6 +53,19 @@
           "factGroundingSourceId": "115-s1/g4/social#u1"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "1.陸地的運輸：因果脈絡與重點整理",
+          "narrationText": "閱讀「1.陸地的運輸」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：陸運兩大系統：公路運輸（汽車公車路線靈活到門口但受塞車影響）＋軌道運輸（捷運臺鐵高鐵專用路權準點載重大，高鐵最快但僅停大站）",
+            "應用檢核：客運與貨運分工：大貨車把貨物送到商店街，輕巧機車配送巷弄包裹",
+            "避錯提醒：以為高鐵什麼都能運或到處都能停，忽略了軌道建設成本高、通常停靠大城鎮且主要載人而非載砂石大貨！"
+          ],
+          "factGroundingSourceId": "115-s1/g4/social#u1"
+        },
+        {
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
@@ -70,7 +83,17 @@
             ],
             "commonErrorContrast": "以為高鐵什麼都能運或到處都能停，忽略了軌道建設成本高、通常停靠大城鎮且主要載人而非載砂石大貨！",
             "selfExplanationPrompt": "想一想：為什麼大城市通勤族上學上班越來越偏好搭乘「捷運或公車」，而不是每人開一輛私人轎車？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "車站或高鐵站下車後，搭配公車、捷運或計程車就能無縫抵達目的地！",
+                "不核對條件，直接「以為高鐵什麼都能運或到處都能停，忽略了軌道建設成本高、通常停靠大」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "車站或高鐵站下車後，搭配公車、捷運或計程車就能無縫抵達目的地！"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/social#u1"
         },
@@ -94,7 +117,32 @@
             "feedbackCorrect": "完全正確！捷運走在專屬軌道上，完全避開平面車陣紅綠燈，最適合高密度城市快速通勤！",
             "feedbackRetry": "找出走在獨立軌道上而且專為大都會短站通勤設計的工具喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/social#u1"
+          "factGroundingSourceId": "115-s1/g4/social#u1",
+          "warmupChecks": [
+            {
+              "prompt": "下列哪一種陸地運輸工具兼具「準點不塞車、一次載客多且行駛於都會地下或高架專用軌道」的特點？",
+              "options": [
+                "都會區大眾捷運系統",
+                "砂石重型卡車",
+                "巷弄外送電動機車",
+                "雙層觀光露天巴士"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！捷運走在專屬軌道上，完全避開平面車陣紅綠燈，最適合高密度城市快速通勤！",
+              "feedbackRetry": "找出走在獨立軌道上而且專為大都會短站通勤設計的工具喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「1.陸地的運輸」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「以為高鐵什麼都能運或到處都能停，忽略了軌道建設成本高」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「以為高鐵什麼都能運或到處都能停，忽略了軌道建設成」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「以為高鐵什麼都能運或到處都能停，忽略了軌道建設成」喔！"
+            }
+          ]
         }
       ]
     },
@@ -145,6 +193,19 @@
           "factGroundingSourceId": "115-s1/g4/social#u1"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "2.船運與空運：因果脈絡與重點整理",
+          "narrationText": "閱讀「2.船運與空運」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：船運優勢與限制：適合載運重量級、大體積不急的貨物（原油煤炭穀物貨櫃車），運費最便宜且支援澎湖蘭嶼離島航線；缺點是速度慢、受海象風浪影響",
+            "應用檢核：空運優勢與限制：速度最快，適合跨國商務緊急旅客與高價易腐生鮮／精密半導體晶片；缺點是票價運費貴且載重量有限",
+            "避錯提醒：有人說「反正直升機飛機最快，乾脆連所有煤炭礦石木材都全部用空運最好」，這會讓運費貴得比商品本身貴十幾倍，造成能源極大浪費！"
+          ],
+          "factGroundingSourceId": "115-s1/g4/social#u1"
+        },
+        {
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
@@ -162,7 +223,17 @@
             ],
             "commonErrorContrast": "有人說「反正直升機飛機最快，乾脆連所有煤炭礦石木材都全部用空運最好」，這會讓運費貴得比商品本身貴十幾倍，造成能源極大浪費！",
             "selfExplanationPrompt": "想一想：住在澎湖或綠島的小朋友如果急著運送生鮮食材或是緊急重症病患轉診，島際船運跟直升機醫療空運各自扮演什麼樣救命與生活角色？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "抵達美德後同樣轉接當地貨車或鐵路送入客戶大門！",
+                "不核對條件，直接「有人說「反正直升機飛機最快，乾脆連所有煤炭礦石木材都全部用空運最」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "抵達美德後同樣轉接當地貨車或鐵路送入客戶大門！"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/social#u1"
         },
@@ -231,6 +302,19 @@
           "factGroundingSourceId": "115-s1/g4/social#u1"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "3.訊息的傳播：因果脈絡與重點整理",
+          "narrationText": "閱讀「3.訊息的傳播」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：傳播演進脈絡：面對面口傳／烽火鼓聲 → 紙本書信驛站郵差 → 電報廣播電視（大衆單向傳播） → 網際網路與手機社群（雙向即時互動）",
+            "應用檢核：數位時代使用者規範：不惡意網路謾罵霸凌、遵守著作權（不隨便盜轉他人圖文作品）、保護帳號密碼與切勿沉迷影響作息",
+            "避錯提醒：因為網路世界看不到臉就誤以為「隨便抓圖沒人知道、在聊天室罵兩句不痛不癢」，其實每一條不當發送的紀錄都會留下真實足跡跟傷害！"
+          ],
+          "factGroundingSourceId": "115-s1/g4/social#u1"
+        },
+        {
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
@@ -248,7 +332,17 @@
             ],
             "commonErrorContrast": "因為網路世界看不到臉就誤以為「隨便抓圖沒人知道、在聊天室罵兩句不痛不癢」，其實每一條不當發送的紀錄都會留下真實足跡跟傷害！",
             "selfExplanationPrompt": "想一想：以前寫一封信要花一週才能收到對方回覆，現在一秒就能已讀回覆──這在帶給生活快捷方便的同時，對人們耐心跟家人面對面聊天造成了什麼微妙影響？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "立即撤除侵權圖像與向創作者及同學誠懇道歉修正錯誤，養成先思考再按發送的負責態度。",
+                "不核對條件，直接「因為網路世界看不到臉就誤以為「隨便抓圖沒人知道、在聊天室罵兩句不」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "立即撤除侵權圖像與向創作者及同學誠懇道歉修正錯誤，養成先思考再按發送的負責態度。"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/social#u1"
         },
@@ -314,6 +408,19 @@
               }
             ]
           },
+          "factGroundingSourceId": "115-s1/g4/social#u1"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "〈玩探究〉眼見為憑？分辨真假訊息：因果脈絡與重點整理",
+          "narrationText": "閱讀「〈玩探究〉眼見為憑？分辨真假訊息」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：假訊息常見五大特徵：標題超誇張驚悚（「趕快轉發！」）、找不到原始寫作者或來源不明、照片張冠李戴移花接木、沒有明確時間地點、夾帶不明抽獎釣魚連結",
+            "應用檢核：媒體識讀查證三問：1. 是誰發的（專業新聞機構／政府官網 vs. 無名社群帳號）？ 2. 有具體資料證據嗎？ 3. 有沒有去查第二三個可信管道或事實查核中心核對？",
+            "避錯提醒：因為訊息是「親近的長輩或好友傳來的，而且上面寫不轉傳會倒楣／快救親友」就立刻順手按下轉傳按鈕，只會讓假謠言一傳十十傳百害更多人！"
+          ],
           "factGroundingSourceId": "115-s1/g4/social#u1"
         },
         {
@@ -404,6 +511,19 @@
           "factGroundingSourceId": "115-s1/g4/social#u2"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "1.閱讀地圖認識家鄉：因果脈絡與重點整理",
+          "narrationText": "閱讀「1.閱讀地圖認識家鄉」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：八方位讀法口訣：永遠先讀東西或看南北再組合 ── 正確講「東北、東南、西北、西南」，絕不唸成「北東、南西」！",
+            "應用檢核：比例尺的意義：因為大城市與家鄉畫不進一張筆記本大，把真實距離依固定倍率「等比例縮小」（例如地圖 1 公分代表實際 1 公里）",
+            "避錯提醒：常有人不小心把夾在北方跟西方之間的方向唸成「北西方」，或直接拿地圖上寫的「圖上 3 公分」當成地面只隔了三公分步距──忘記乘上比例尺跟正統「東／西＋南／北」的讀法順序！"
+          ],
+          "factGroundingSourceId": "115-s1/g4/social#u2"
+        },
+        {
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
@@ -491,6 +611,19 @@
           "factGroundingSourceId": "115-s1/g4/social#u2"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "2.家鄉的地圖：因果脈絡與重點整理",
+          "narrationText": "閱讀「2.家鄉的地圖」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：紙本專題地圖家族：行政區圖（看縣市界線鄉鎮位置）、交通路線圖（看捷運站點國道交流道）、地形圖（看海拔高低平地丘陵）、觀光導覽圖（標出美食古蹟公廁打卡點）",
+            "應用檢核：電子智慧地圖優勢：隨手縮放街景、即時定位導航算時間與躲避塞車路段，但要注意手機耗電及保護自身定位隱私安全",
+            "避錯提醒：以為「只要名為地圖，隨便拿一張都能查出全地球任何一家餐廳或每座小山高度」，而不懂每種主題地圖各只突顯大家最關心的特定資訊！"
+          ],
+          "factGroundingSourceId": "115-s1/g4/social#u2"
+        },
+        {
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
@@ -508,7 +641,17 @@
             ],
             "commonErrorContrast": "以為「只要名為地圖，隨便拿一張都能查出全地球任何一家餐廳或每座小山高度」，而不懂每種主題地圖各只突顯大家最關心的特定資訊！",
             "selfExplanationPrompt": "想一想：用手機衛星電子地圖「即時導航」外出旅行非常方便，但在深山野林或出門一整天時，為什麼我們還是很建議袋子裡多放一份折好的紙本地圖與記下重要路標？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "帶一張大溪摺頁紙本地圖備用，就算手機沒電或山區沒訊號依然能平安玩透透！",
+                "不核對條件，直接「以為「只要名為地圖，隨便拿一張都能查出全地球任何一家餐廳或每座小」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "帶一張大溪摺頁紙本地圖備用，就算手機沒電或山區沒訊號依然能平安玩透透！"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/social#u2"
         },
@@ -574,6 +717,19 @@
               }
             ]
           },
+          "factGroundingSourceId": "115-s1/g4/social#u2"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "〈玩探究〉善用地圖探究家鄉：因果脈絡與重點整理",
+          "narrationText": "閱讀「〈玩探究〉善用地圖探究家鄉」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：規劃好行程三要素：1. 順路不繞大圈（活用方位與比例尺把相近景點排在同區） 2. 兼顧多元體驗與時間節奏（自然美景＋文化古蹟＋在地飲食） 3. 交通接駁安全友善",
+            "應用檢核：從「去觀光」到「讀懂土地故事」：旅遊不只是買紀念品打卡，透過查詢景點背景故事更能產生珍惜守護家鄉的情感",
+            "避錯提醒：只把自己喜歡的地點通通硬塞進一天行程表，沒打開地圖看地理方位跟算路程時間，最後只會整天被困在汽車車陣裡看著導航乾著急！"
+          ],
           "factGroundingSourceId": "115-s1/g4/social#u2"
         },
         {
@@ -669,6 +825,19 @@
           "factGroundingSourceId": "115-s1/g4/social#u3"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "1.家鄉的景觀：因果脈絡與重點整理",
+          "narrationText": "閱讀「1.家鄉的景觀」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：自然風景形成與代表：經年累月大自然地殼板塊造山、溪水侵蝕沖積與海浪拍打風化而成（如太魯閣峽谷、野柳女王頭、高美濕地）",
+            "應用檢核：人文開發景觀由來：居民為了吃飽、住安穩、遮風避雨或信仰祈福建造出的痕跡（如桃園千塘之鄉灌溉埤塘、大溪巴洛克山牆老街、各族群廟宇聚落）",
+            "避錯提醒：把人工挖掘灌溉的埤塘水庫或老街園區誤認成「地球開天闢地自然長出來的純自然景觀」，就沒讀懂先祖適應缺水臺地的驚人奮鬥故事了！"
+          ],
+          "factGroundingSourceId": "115-s1/g4/social#u3"
+        },
+        {
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
@@ -753,6 +922,19 @@
               }
             ]
           },
+          "factGroundingSourceId": "115-s1/g4/social#u3"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "2.家鄉景觀與生活：因果脈絡與重點整理",
+          "narrationText": "閱讀「2.家鄉景觀與生活」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：家鄉景觀三重生活價值：1. 生計經濟依賴（如漁港魚市、茶園觀光、水利灌溉保收成） 2. 休閒聚會與文化信仰中心（大廟廟口、文化廣場、公園綠帶） 3. 集體情感記憶地標",
+            "應用檢核：守護景觀公約：參觀生態濕地與古蹟建築時不攀爬、不刻字、不捕捉動植物、帶走垃圾並支持友善在地的環境維護計畫",
+            "避錯提醒：把自然海灘防風林只當成「無人管沒關係的免費大玩具場」，忘記這些自然地景其實是居民最前線的生命安全保護網與多年心血！"
+          ],
           "factGroundingSourceId": "115-s1/g4/social#u3"
         },
         {
@@ -842,6 +1024,19 @@
           "factGroundingSourceId": "115-s1/g4/social#u3"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "〈玩探究〉寫在牆上的故事：因果脈絡與重點整理",
+          "narrationText": "閱讀「〈玩探究〉寫在牆上的故事」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：牆上文字寶藏線索：建立落款年代（如光緒、昭和、民國幾年）、建造人團體或捐款者商行名字、文字背後的價值精神（敬天愛人、守望規矩、早年行號名稱）",
+            "應用檢核：歷史探究整理三要領：看清真實年代印記不猜測瞎編 → 對照圖書館檔案與訪談長輩核對背景 → 整理出有證據支持的口頭或書面觀點與夥伴分享",
+            "避錯提醒：看老牆文字看到看不懂的年代寫法就不去查資料、全憑想像力亂扯故事，或是連早年字句常常「右起閱讀」都不小心看反，都會鬧出歷史大烏龍！"
+          ],
+          "factGroundingSourceId": "115-s1/g4/social#u3"
+        },
+        {
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
@@ -925,6 +1120,19 @@
               }
             ]
           },
+          "factGroundingSourceId": "115-s1/g4/social#u4"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "1.家鄉的傳統節慶：因果脈絡與重點整理",
+          "narrationText": "閱讀「1.家鄉的傳統節慶」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：三大團圓敬祖大節：農曆春節（除舊布新吃年夜飯團圓領壓歲錢）、清明節（掃墓踏青追念祖先恩情，常吃潤餅草仔粿）、中秋節（農忙收成賞滿月聚會吃月餅柚子）",
+            "應用檢核：民俗時令保健與敬老節日：端午節（農曆五月仲夏蚊蟲多，掛菖蒲艾草、戴香包配龍舟賽祈安康）、元宵節（正月十五小過年吃湯圓提花燈）、重陽節（九月初九敬老登高祝長壽）",
+            "避錯提醒：把傳統節日簡化成只是「學校放假一天吃大餐」而完全不懂習俗背後包含的自然保健智慧、感恩孝道和家人情感，那就錯過節慶最動人的精華了！"
+          ],
           "factGroundingSourceId": "115-s1/g4/social#u4"
         },
         {
@@ -1222,6 +1430,19 @@
           "factGroundingSourceId": "115-s1/g4/social#u4"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "〈玩探究〉尋找生活中的節慶：因果脈絡與重點整理",
+          "narrationText": "閱讀「〈玩探究〉尋找生活中的節慶」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：國曆與農曆兩套計日曆法秘密：國曆依地球繞太陽公轉（四季固定如 4/4 兒童節、9/28 教師節）；農曆依月亮盈虧圓缺配太陽節氣（端午 5/5、中秋 8/15 每年對應的國曆日期會微調）",
+            "應用檢核：提出好探究問題（5W1H）：為什麼這樣過？原本從哪裡來的？跟現在以前過起來有什麼不一樣（變遷）？透過問長輩與查可靠史料尋找答案",
+            "避錯提醒：每天撕日曆只會數還有幾天放寒暑假，甚至以為中秋節是每年隨隨便便由日曆印刷廠老闆臨時抽籤印在哪天就好──多問一句「為什麼」，處處都能發現老祖宗驚人的天文生活知識！"
+          ],
+          "factGroundingSourceId": "115-s1/g4/social#u4"
+        },
+        {
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
@@ -1239,7 +1460,17 @@
             ],
             "commonErrorContrast": "每天撕日曆只會數還有幾天放寒暑假，甚至以為中秋節是每年隨隨便便由日曆印刷廠老闆臨時抽籤印在哪天就好──多問一句「為什麼」，處處都能發現老祖宗驚人的天文生活知識！",
             "selfExplanationPrompt": "想一想：如果在日曆上面發現某天標記了之前完全沒聽過的地方節慶或家族紀念日（例如「四月二十三桃園大忠村神明遶境」，或家中「祖先忌辰／家人受洗／父母結婚週年」），你可以去訪問哪個人並提出什麼問題探詢故事？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "再去問阿嬤冬至吃湯圓跟清明節氣怎麼準備食物，把自然科學曆法跟人文家鄉情感完美串起來！",
+                "不核對條件，直接「每天撕日曆只會數還有幾天放寒暑假，甚至以為中秋節是每年隨隨便便由」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "再去問阿嬤冬至吃湯圓跟清明節氣怎麼準備食物，把自然科學曆法跟人文家鄉情感完美串起來！"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/social#u4"
         },

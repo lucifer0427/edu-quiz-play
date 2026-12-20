@@ -87,17 +87,55 @@ export function shuffleQuestionOptions(
     return question;
   }
 
-  const shuffled = shuffleOptionsWithIndex(
-    question.options,
-    question.answerIndex,
-    randomFn,
-    options,
-  );
+  const origEntries = question.options.map((text, idx) => ({
+    text,
+    origIdx: idx as 0 | 1 | 2 | 3,
+    isCorrect: idx === question.answerIndex,
+  }));
+
+  for (let i = origEntries.length - 1; i > 0; i--) {
+    const j = Math.floor(randomFn() * (i + 1));
+    [origEntries[i], origEntries[j]] = [origEntries[j], origEntries[i]];
+  }
+
+  let nextAnswerIndex = origEntries.findIndex((item) => item.isCorrect);
+
+  if (
+    options?.avoidSamePosition &&
+    nextAnswerIndex === question.answerIndex &&
+    origEntries.length > 1
+  ) {
+    const otherIndices = origEntries
+      .map((_, idx) => idx)
+      .filter((idx) => idx !== nextAnswerIndex);
+    const pick = Math.min(
+      otherIndices.length - 1,
+      Math.floor(randomFn() * otherIndices.length),
+    );
+    const swapIdx = otherIndices[pick];
+    [origEntries[nextAnswerIndex], origEntries[swapIdx]] = [
+      origEntries[swapIdx],
+      origEntries[nextAnswerIndex],
+    ];
+    nextAnswerIndex = swapIdx;
+  }
+
+  let remappedNotes: Question['distractorNotes'];
+  if (question.distractorNotes) {
+    remappedNotes = {};
+    origEntries.forEach((entry, newIdx) => {
+      const note = question.distractorNotes?.[entry.origIdx];
+      if (note) {
+        remappedNotes![newIdx as 0 | 1 | 2 | 3] = note;
+      }
+    });
+  }
 
   return {
     ...question,
-    options: shuffled.options as Question['options'],
-    answerIndex: shuffled.answerIndex,
+    options: origEntries.map((item) => item.text) as Question['options'],
+    answerIndex: nextAnswerIndex >= 0 ? nextAnswerIndex : question.answerIndex,
+    ...(remappedNotes ? { distractorNotes: remappedNotes } : {}),
   };
 }
 

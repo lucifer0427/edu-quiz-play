@@ -26,29 +26,41 @@
           ],
           "analogyAnchor": "不同場合的數字有各自的專用單位：樓層用序數、溫度配 degrees、金額配 dollars！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "序數與年份",
-              "leftPoints": [
-                "三樓 → on the third floor",
-                "2026 年 → twenty twenty-six"
-              ],
-              "rightTitle": "溫度與金額",
-              "rightPoints": [
-                "25°C → twenty-five degrees Celsius",
-                "$350 → three hundred and fifty dollars"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "序數與年份",
+                  "pronunciation": "English",
+                  "meaning": "三樓 → on the third floor",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "序數與年份",
+                  "pronunciation": "English",
+                  "meaning": "2026 年 → twenty twenty-six",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "溫度與金額",
+                  "pronunciation": "English",
+                  "meaning": "25°C → twenty-five degrees Celsius",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "溫度與金額",
+                  "pronunciation": "English",
+                  "meaning": "$350 → three hundred and fifty dollars",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "g6s2-e-u0-l1",
-                "text": "樓層用序數third",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "g6s2-e-u0-l2",
-                "text": "溫度與金額表達",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -132,29 +144,41 @@
           ],
           "analogyAnchor": "was 和 were 就像時光機的過去按鈕：am 和 is 坐上時光機變成 was，are 坐上時光機變成 were！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "單數主詞配 was",
-              "leftPoints": [
-                "I / He / She / Amy → was",
-                "否定縮寫：wasn't"
-              ],
-              "rightTitle": "複數與 you 配 were",
-              "rightPoints": [
-                "You / We / They / Leo and Ken → were",
-                "否定縮寫：weren't"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "單數主詞配 was",
+                  "pronunciation": "English",
+                  "meaning": "I / He / She / Amy → was",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "單數主詞配 was",
+                  "pronunciation": "English",
+                  "meaning": "否定縮寫：wasn't",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "複數與 you 配 were",
+                  "pronunciation": "English",
+                  "meaning": "You / We / They / Leo and Ken → were",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "複數與 you 配 were",
+                  "pronunciation": "English",
+                  "meaning": "否定縮寫：weren't",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "g6s2-e-u1-l1",
-                "text": "I/He/She用was",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "g6s2-e-u1-l2",
-                "text": "複數配were",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -238,29 +262,41 @@
           ],
           "analogyAnchor": "助動詞 did 就像一顆「過去式吸塵器」，只要問句裡出現 did，後面的動作就通通吸回原形；回答沒有 did 時，動詞才自己穿上過去式外衣！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "問句／否定句（有 did / didn't）",
-              "leftPoints": [
-                "What did you do last night?",
-                "I didn't wash the dishes.（用原形）"
-              ],
-              "rightTitle": "肯定答句（無 did，動詞變過去式）",
-              "rightPoints": [
-                "規則：studied, watched, baked",
-                "不規則：went, ate, read, did"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "問句／否定句（有 did / didn't）",
+                  "pronunciation": "English",
+                  "meaning": "What did you do last night?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "問句／否定句（有 did / didn't）",
+                  "pronunciation": "English",
+                  "meaning": "I didn't wash the dishes.（用原形）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "肯定答句（無 did，動詞變過去式）",
+                  "pronunciation": "English",
+                  "meaning": "規則：studied, watched, baked",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "肯定答句（無 did，動詞變過去式）",
+                  "pronunciation": "English",
+                  "meaning": "不規則：went, ate, read, did",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "g6s2-e-u2-l1",
-                "text": "有did後面用原形",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "g6s2-e-u2-l2",
-                "text": "肯定句動詞變過去式",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -445,29 +481,41 @@
           ],
           "analogyAnchor": "買一件東西（單數）用 is 和 It's；買一雙或兩件以上（複數）用 are 和 They're！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "單數衣物（is / It's）",
-              "leftPoints": [
-                "the T-shirt / jacket / cap",
-                "How much is...? → It's ... dollars."
-              ],
-              "rightTitle": "複數衣物（are / They're）",
-              "rightPoints": [
-                "the shoes / socks / shorts",
-                "How much are...? → They're ... dollars."
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "單數衣物（is / It's）",
+                  "pronunciation": "English",
+                  "meaning": "the T-shirt / jacket / cap",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "單數衣物（is / It's）",
+                  "pronunciation": "English",
+                  "meaning": "How much is...? → It's ... dollars.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "複數衣物（are / They're）",
+                  "pronunciation": "English",
+                  "meaning": "the shoes / socks / shorts",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "複數衣物（are / They're）",
+                  "pronunciation": "English",
+                  "meaning": "How much are...? → They're ... dollars.",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "g6s2-e-u4-l1",
-                "text": "單數配is與It's",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "g6s2-e-u4-l2",
-                "text": "複數配are",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -551,29 +599,41 @@
           ],
           "analogyAnchor": "四季和溫度剛好配成對：spring 配 warm、summer 配 hot、fall 配 cool、winter 配 cold！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "春夏季節與天氣",
-              "leftPoints": [
-                "spring（春）→ warm and sunny",
-                "summer（夏）→ hot and sunny"
-              ],
-              "rightTitle": "秋冬季節與天氣",
-              "rightPoints": [
-                "fall（秋）→ cool and windy",
-                "winter（冬）→ cold and snowy"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "春夏季節與天氣",
+                  "pronunciation": "English",
+                  "meaning": "spring（春）→ warm and sunny",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "春夏季節與天氣",
+                  "pronunciation": "English",
+                  "meaning": "summer（夏）→ hot and sunny",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "秋冬季節與天氣",
+                  "pronunciation": "English",
+                  "meaning": "fall（秋）→ cool and windy",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "秋冬季節與天氣",
+                  "pronunciation": "English",
+                  "meaning": "winter（冬）→ cold and snowy",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "g6s2-e-u5-l1",
-                "text": "春warm夏hot",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "g6s2-e-u5-l2",
-                "text": "秋cool冬cold",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -657,29 +717,41 @@
           ],
           "analogyAnchor": "出發去旅行前要看氣象選衣服，到了當地還能跟外國朋友一起打球交流運動文化！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "Review 2 旅遊計畫",
-              "leftPoints": [
-                "天氣冷又下雨 → take a warm coat and an umbrella",
-                "購物問價 → How much is/are...?"
-              ],
-              "rightTitle": "世界運動文化",
-              "rightPoints": [
-                "soccer（足球）/ baseball（棒球）",
-                "Learn about and respect different sports cultures."
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "Review 2 旅遊計畫",
+                  "pronunciation": "English",
+                  "meaning": "天氣冷又下雨 → take a warm coat and an umbrella",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "Review 2 旅遊計畫",
+                  "pronunciation": "English",
+                  "meaning": "購物問價 → How much is/are...?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "世界運動文化",
+                  "pronunciation": "English",
+                  "meaning": "soccer（足球）/ baseball（棒球）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "世界運動文化",
+                  "pronunciation": "English",
+                  "meaning": "Learn about and respect different sports cultures.",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "g6s2-e-u6-l1",
-                "text": "依天氣準備衣物",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "g6s2-e-u6-l2",
-                "text": "尊重各國運動文化",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },

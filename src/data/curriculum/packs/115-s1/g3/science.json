@@ -10,7 +10,7 @@
       "subjectId": "science",
       "title": "1、認識植物",
       "description": "觀察校園常見植物的生長環境（陸生與水生），認識植物身體的基本部位並遵守安全愛護的觀察原則。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "slime",
       "monsterName": "1、認識植物守護獸",
       "monsterHp": 120,
@@ -182,7 +182,7 @@
       "subjectId": "science",
       "title": "2、植物的葉、莖、根",
       "description": "能具體比較植物的葉片外型特徵（葉形、葉緣、葉脈網狀／平行）及葉序排列（對生、互生、輪生），分辨柔軟草本莖與堅硬木本莖差異，並認識軸根系與鬚根系之不同機能。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "goblin",
       "monsterName": "2、植物的葉、莖、根守護獸",
       "monsterHp": 120,
@@ -354,7 +354,7 @@
       "subjectId": "science",
       "title": "3、植物的花、果實、種子",
       "description": "觀察認識花朵構造（花萼、花瓣、雄蕊、雌蕊），了解開花受粉後如何成長出保護「種子」的「果實」，以及多種植物散布種子（風力、水力、動物、彈力）延續下一代的奇妙本領。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "wolf",
       "monsterName": "3、植物的花、果實、種子守護獸",
       "monsterHp": 120,
@@ -526,7 +526,7 @@
       "subjectId": "science",
       "title": "1、磁鐵的磁力",
       "description": "實際實驗探索磁鐵只能吸引含有鐵（及鎳、鈷等磁性金屬）之物質，認識銅鋁金銀塑膠玻璃等不被吸引材質，並驗證磁力能隔空穿透薄紙水木板與隨距離遠近改變強弱的性質。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "golem",
       "monsterName": "1、磁鐵的磁力守護獸",
       "monsterHp": 120,
@@ -1244,7 +1244,17 @@
           "tags": [
             "核心素養",
             "2、奇妙的空氣"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "lever",
+              "leftArm": 3,
+              "rightArm": 2,
+              "leftWeight": 2,
+              "rightWeight": 3
+            }
+          }
         },
         {
           "id": "115-s1-g3-science-u3-l2-q2",

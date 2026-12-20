@@ -37,8 +37,28 @@
                 "text": "百位十位個位積木數",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "value",
+              "label": "調整位值積木",
+              "min": 0,
+              "max": 1135,
+              "step": 100
+            }
           },
+          "factGroundingSourceId": "115-s2/g2/math#u1"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第1章 1000 以內的數：解題關鍵字與算式轉換",
+          "narrationText": "在「第1章 1000 以內的數」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：10 個十＝100，10 個百＝1000",
+            "應用檢核：比大小先看百位，再看十位",
+            "避錯提醒：沒有把 10 個十進位，直接把 6、14、3 排在一起寫成 6143 或 643。"
+          ],
           "factGroundingSourceId": "115-s2/g2/math#u1"
         },
         {
@@ -135,6 +155,19 @@
           "factGroundingSourceId": "115-s2/g2/math#u2"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第2章 重量：解題關鍵字與算式轉換",
+          "narrationText": "在「第2章 重量」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：往下沉比較重，往上翹比較輕",
+            "應用檢核：兩邊一樣高表示重量相等",
+            "避錯提醒：用大小不同的石頭去量重量，或是忘記相減直接寫出 12 + 7 = 19 塊。"
+          ],
+          "factGroundingSourceId": "115-s2/g2/math#u2"
+        },
+        {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "用硬幣數一數誰比較重",
@@ -223,6 +256,19 @@
           "factGroundingSourceId": "115-s2/g2/math#u3"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第3章 加加減減：解題關鍵字與算式轉換",
+          "narrationText": "在「第3章 加加減減」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：直式對齊：個、十、百位",
+            "應用檢核：進位與借位都要記清楚",
+            "避錯提醒：十位借給個位後忘記減 1，直接用 10 - 4 = 6，誤算成 366。"
+          ],
+          "factGroundingSourceId": "115-s2/g2/math#u3"
+        },
+        {
           "sceneId": "u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "十位是 0 時怎麼借位減法？",
@@ -304,8 +350,29 @@
                 "text": "四邊相加是周長",
                 "anchorPointId": "center"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "base",
+              "label": "調整底邊長度",
+              "min": 2,
+              "max": 16,
+              "step": 1,
+              "unit": "公分"
+            }
           },
+          "factGroundingSourceId": "115-s2/g2/math#u4"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第4章 平面圖形與立體形體：解題關鍵字與算式轉換",
+          "narrationText": "在「第4章 平面圖形與立體形體」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：周長＝所有邊長的總和",
+            "應用檢核：正方體 6 個面都是相同正方形",
+            "避錯提醒：只加了一條長和一條寬（9 + 5 = 14 公分），忘記還有另外兩條邊。"
+          ],
           "factGroundingSourceId": "115-s2/g2/math#u4"
         },
         {
@@ -348,7 +415,15 @@
                 "text": "高 5 cm",
                 "anchorPointId": "height"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "base",
+              "label": "調整底邊長度",
+              "min": 2,
+              "max": 16,
+              "step": 1,
+              "unit": "cm"
+            }
           }
         },
         {
@@ -420,6 +495,19 @@
               }
             ]
           },
+          "factGroundingSourceId": "115-s2/g2/math#u5"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第5章 乘法：解題關鍵字與算式轉換",
+          "narrationText": "在「第5章 乘法」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：任何數 × 0 ＝ 0，× 1 ＝ 原本的數",
+            "應用檢核：8 × 6 和 6 × 8 答案一樣",
+            "避錯提醒：忘了算十位的 10，只算 4 × 3 = 12，然後把 1 寫在前面變成 12 或 32。"
+          ],
           "factGroundingSourceId": "115-s2/g2/math#u5"
         },
         {
@@ -505,8 +593,28 @@
                 "text": "200公分＝2公尺",
                 "anchorPointId": "end"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 200,
+              "step": 20
+            }
           },
+          "factGroundingSourceId": "115-s2/g2/math#u6"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第6章 公尺與公分：解題關鍵字與算式轉換",
+          "narrationText": "在「第6章 公尺與公分」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：1 公尺 ＝ 100 公分",
+            "應用檢核：幾公尺就是幾百公分",
+            "避錯提醒：沒有先變成 200 公分，直接把 2 和 5 寫成 25 公分或 250 公分。"
+          ],
           "factGroundingSourceId": "115-s2/g2/math#u6"
         },
         {
@@ -603,6 +711,19 @@
           "factGroundingSourceId": "115-s2/g2/math#u7"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第7章 乘與加減兩步驟：解題關鍵字與算式轉換",
+          "narrationText": "在「第7章 乘與加減兩步驟」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：先算總價錢再找錢＝先乘再減",
+            "應用檢核：先算一組變幾個再乘＝先加減再乘",
+            "避錯提醒：先算 12 × 5 = 60，然後只減掉 1 個 3 元變成 57 元，忘了 5 個麵包都有便宜 3 元。"
+          ],
+          "factGroundingSourceId": "115-s2/g2/math#u7"
+        },
+        {
           "sceneId": "u7-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "先算一個變多少，再乘以幾個",
@@ -693,6 +814,19 @@
               }
             ]
           },
+          "factGroundingSourceId": "115-s2/g2/math#u8"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第8章 年、月、日：解題關鍵字與算式轉換",
+          "narrationText": "在「第8章 年、月、日」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：1 年＝12 個月，1 星期＝7 天",
+            "應用檢核：大月 31 天：1、3、5、7、8、10、12 月",
+            "避錯提醒：直接用 18 - 12 = 6 天，漏掉了開始的 4 月 12 日那一天。"
+          ],
           "factGroundingSourceId": "115-s2/g2/math#u8"
         },
         {
@@ -789,6 +923,19 @@
           "factGroundingSourceId": "115-s2/g2/math#u9"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第9章 分裝與平分：解題關鍵字與算式轉換",
+          "narrationText": "在「第9章 分裝與平分」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：分裝：知道一袋幾個，求幾袋",
+            "應用檢核：平分：知道分給幾人，求每人幾個",
+            "避錯提醒：沒有算乘法，隨便猜可以分完，或是直接用 16 - 5 = 11 枝。"
+          ],
+          "factGroundingSourceId": "115-s2/g2/math#u9"
+        },
+        {
           "sceneId": "u9-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "檢查能不能「剛好平分完」",
@@ -869,8 +1016,29 @@
                 "text": "其中1份是1/4",
                 "anchorPointId": "part"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           },
+          "factGroundingSourceId": "115-s2/g2/math#u10"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第10章 認識分數：解題關鍵字與算式轉換",
+          "narrationText": "在「第10章 認識分數」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：每一份一樣大才叫等分",
+            "應用檢核：分母（總份數）寫下面，1 寫上面",
+            "避錯提醒：看到 6 比 3 大，就誤以為 1/6 條比 1/3 條長。"
+          ],
           "factGroundingSourceId": "115-s2/g2/math#u10"
         },
         {
@@ -907,7 +1075,15 @@
                 "text": "例題分數 1/3",
                 "anchorPointId": "top"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           }
         },
         {

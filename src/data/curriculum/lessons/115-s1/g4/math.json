@@ -37,7 +37,14 @@
                 "text": "四位一級對位讀寫",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "value",
+              "label": "調整位值積木",
+              "min": 0,
+              "max": 5909,
+              "step": 100
+            }
           },
           "factGroundingSourceId": "115-s1/g4/math#u1"
         },
@@ -60,7 +67,17 @@
             ],
             "commonErrorContrast": "常見錯誤：直接寫成 3080500，把個級的「0500」少寫一個 0，變成只有七位數。",
             "selfExplanationPrompt": "想一想：如果題目是「五千萬零二十」，個級的四位數應該寫成什麼？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "兩級合併起來，寫作 30800500",
+                "不核對條件，直接「直接寫成 3080500，把個級的「0500」少寫一個 0，變成」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "兩級合併起來，寫作 30800500"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/math#u1"
         },
@@ -97,7 +114,32 @@
             "feedbackCorrect": "完全正確！萬級 4006、個級 0080，合起來就是 40060080。",
             "feedbackRetry": "先寫出萬字前面的 4006，再把後面的「零八十」寫成四位數 0080 喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/math#u1"
+          "factGroundingSourceId": "115-s1/g4/math#u1",
+          "warmupChecks": [
+            {
+              "prompt": "把「四千零六萬零八十」寫成阿拉伯數字，下列哪一個正確？",
+              "options": [
+                "40060080",
+                "40060008",
+                "40060800",
+                "4060080"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！萬級 4006、個級 0080，合起來就是 40060080。",
+              "feedbackRetry": "先寫出萬字前面的 4006，再把後面的「零八十」寫成四位數 0080 喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第1章 一億以內的數」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「直接寫成 3080500，把個級的「0500」少寫一」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「直接寫成 3080500，把個級的「0500」少」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「直接寫成 3080500，把個級的「0500」少」喔！"
+            }
+          ]
         }
       ]
     },
@@ -164,7 +206,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到 4 × 25 = 100，誤以為總共只要湊成 3 個 0 而寫成 1000 或 10000。",
             "selfExplanationPrompt": "想一想：計算 125 × 112 時，可以把 112 拆成哪三個數分別乘以 125？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "在 100 後面補回 3 個 0，得到 100000",
+                "不核對條件，直接「看到 4 × 25 = 100，誤以為總共只要湊成 3 個 0 」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "在 100 後面補回 3 個 0，得到 100000"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/math#u2"
         },
@@ -201,7 +253,32 @@
             "feedbackCorrect": "答對了！180 後面再補上 150 的 1 個 0 和 1200 的 2 個 0，共 180000。",
             "feedbackRetry": "15 × 12 = 180 本身已有 1 個 0，再加上兩個乘數末尾共 3 個 0 喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/math#u2"
+          "factGroundingSourceId": "115-s1/g4/math#u2",
+          "warmupChecks": [
+            {
+              "prompt": "已知 15 × 12 = 180，那麼 150 × 1200 的結果是多少？",
+              "options": [
+                "18000",
+                "180000",
+                "1800",
+                "1800000"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！180 後面再補上 150 的 1 個 0 和 1200 的 2 個 0，共 180000。",
+              "feedbackRetry": "15 × 12 = 180 本身已有 1 個 0，再加上兩個乘數末尾共 3 個 0 喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第2章 乘法」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「看到 4 × 25 = 100，誤以為總共只要湊成 」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「看到 4 × 25 = 100，誤以為總共只要湊」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「看到 4 × 25 = 100，誤以為總共只要湊」喔！"
+            }
+          ]
         }
       ]
     },
@@ -242,7 +319,15 @@
                 "text": "半圈平角180度",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "minute",
+              "label": "調整分鐘刻度",
+              "min": 0,
+              "max": 55,
+              "step": 5,
+              "unit": "分"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/math#u3"
         },
@@ -265,7 +350,17 @@
             ],
             "commonErrorContrast": "常見錯誤：量角時看錯內外圈刻度，把 60 度的銳角誤讀成另一圈的 120 度。",
             "selfExplanationPrompt": "想一想：讀量角器刻度前，要如何確認該看內圈還是外圈？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "120 度大於 90 度且小於 180 度，屬於鈍角",
+                "不核對條件，直接「量角時看錯內外圈刻度，把 60 度的銳角誤讀成另一圈的 120 」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "120 度大於 90 度且小於 180 度，屬於鈍角"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/math#u3"
         },
@@ -280,6 +375,30 @@
             "逆時針：12 → 11 → 10 → 9",
             "拼成平角用 180 度減已知角"
           ],
+          "factGroundingSourceId": "115-s1/g4/math#u3"
+        },
+        {
+          "sceneId": "s-spatial-3d",
+          "componentType": "SPATIAL_3D_SCENE",
+          "title": "立體觀察：第3章 角度（對稱摺疊與旋轉角）",
+          "narrationText": "拖動下方的摺疊滑桿，觀察「第3章 角度」的兩側圖形與對稱軸如何完全重疊！",
+          "cognitiveChunks": [
+            "拖動觀察「第3章 角度」的空間結構",
+            "對照圖解中的面、邊或相對位置變化"
+          ],
+          "spatial3dSpec": {
+            "modelType": "ANGLE_SYMMETRY_3D",
+            "params": {
+              "length": 4,
+              "width": 4,
+              "height": 4,
+              "unit": "cm"
+            },
+            "allowedControls": [
+              "UNFOLD_SLIDER",
+              "ORBIT_RESET"
+            ]
+          },
           "factGroundingSourceId": "115-s1/g4/math#u3"
         },
         {
@@ -302,7 +421,32 @@
             "feedbackCorrect": "答對了！180 - 55 = 125 度，屬於鈍角。",
             "feedbackRetry": "平角是 180 度，用 180 減去 55 試試看喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/math#u3"
+          "factGroundingSourceId": "115-s1/g4/math#u3",
+          "warmupChecks": [
+            {
+              "prompt": "兩個角緊靠在一起拼成一個 180 度的平角，已知其中一個角是 55 度，另一個角是幾度？",
+              "options": [
+                "35 度",
+                "135 度",
+                "125 度",
+                "305 度"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！180 - 55 = 125 度，屬於鈍角。",
+              "feedbackRetry": "平角是 180 度，用 180 減去 55 試試看喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第3章 角度」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「量角時看錯內外圈刻度，把 60 度的銳角誤讀成另一圈」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「量角時看錯內外圈刻度，把 60 度的銳角誤讀成另」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「量角時看錯內外圈刻度，把 60 度的銳角誤讀成另」喔！"
+            }
+          ]
         }
       ]
     },
@@ -342,7 +486,15 @@
                 "text": "7/5等於1又2/5",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/math#u4"
         },
@@ -365,7 +517,17 @@
             ],
             "commonErrorContrast": "常見錯誤：把 7/7 當成真分數，忘了分子「等於」分母時也屬於假分數。",
             "selfExplanationPrompt": "想一想：比較「2 又 5/9」和「21/9」的大小時，怎麼換會最快？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "商 4 當整數、餘數 3 當分子，化成帶分數 4 又 3/5",
+                "不核對條件，直接「把 7/7 當成真分數，忘了分子「等於」分母時也屬於假分數。」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "商 4 當整數、餘數 3 當分子，化成帶分數 4 又 3/5"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/math#u4",
           "visualSpec": {
@@ -381,7 +543,15 @@
                 "text": "例題分數 4/7",
                 "anchorPointId": "top"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           }
         },
         {
@@ -417,7 +587,32 @@
             "feedbackCorrect": "完全正確！19 ÷ 4 = 4 餘 3，所以是 4 又 3/4。",
             "feedbackRetry": "算算看 19 除以 4 的商和餘數分別是多少！"
           },
-          "factGroundingSourceId": "115-s1/g4/math#u4"
+          "factGroundingSourceId": "115-s1/g4/math#u4",
+          "warmupChecks": [
+            {
+              "prompt": "把假分數「19/4」化成帶分數，結果是多少？",
+              "options": [
+                "3 又 3/4",
+                "4 又 1/4",
+                "5 又 1/4",
+                "4 又 3/4"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！19 ÷ 4 = 4 餘 3，所以是 4 又 3/4。",
+              "feedbackRetry": "算算看 19 除以 4 的商和餘數分別是多少！"
+            },
+            {
+              "prompt": "迷思排雷：解「第4章 假分數與帶分數」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「把 7/7 當成真分數，忘了分子「等於」分母時也屬於」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「把 7/7 當成真分數，忘了分子「等於」分母時也」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「把 7/7 當成真分數，忘了分子「等於」分母時也」喔！"
+            }
+          ]
         }
       ]
     },
@@ -458,7 +653,14 @@
                 "text": "1000公尺=1公里",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 1000,
+              "step": 200
+            }
           },
           "factGroundingSourceId": "115-s1/g4/math#u5"
         },
@@ -585,7 +787,17 @@
             ],
             "commonErrorContrast": "常見錯誤：直接寫成「商 7，餘 5」，忘了 700 × 7 + 5 = 4905 並不等於 5400。",
             "selfExplanationPrompt": "想一想：如果算「3560 ÷ 250」，最多可以同時劃掉幾個 0？餘數要補幾個 0？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "驗算 700 × 7 + 500 = 4900 + 500 = 5400，確認無誤",
+                "不核對條件，直接「直接寫成「商 7，餘 5」，忘了 700 × 7 + 5 = 4」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "驗算 700 × 7 + 500 = 4900 + 500 = 5400，確認無誤"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/math#u6"
         },
@@ -622,7 +834,32 @@
             "feedbackCorrect": "答對了！600 × 7 = 4200，4300 - 4200 = 100，商 7 餘 100。",
             "feedbackRetry": "同劃 2 個 0 算出 43 ÷ 6 = 7 餘 1 後，記得把 2 個 0 還給餘數喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/math#u6"
+          "factGroundingSourceId": "115-s1/g4/math#u6",
+          "warmupChecks": [
+            {
+              "prompt": "計算「4300 ÷ 600」時，商和餘數分別是多少？",
+              "options": [
+                "商 7，餘 10",
+                "商 7，餘 100",
+                "商 7，餘 1",
+                "商 70，餘 100"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！600 × 7 = 4200，4300 - 4200 = 100，商 7 餘 100。",
+              "feedbackRetry": "同劃 2 個 0 算出 43 ÷ 6 = 7 餘 1 後，記得把 2 個 0 還給餘數喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第6章 除法」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「直接寫成「商 7，餘 5」，忘了 700 × 7 +」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「直接寫成「商 7，餘 5」，忘了 700 × 7」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「直接寫成「商 7，餘 5」，忘了 700 × 7」喔！"
+            }
+          ]
         }
       ]
     },
@@ -664,7 +901,15 @@
                 "text": "高 4 cm",
                 "anchorPointId": "height"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "base",
+              "label": "調整底邊長度",
+              "min": 2,
+              "max": 16,
+              "step": 1,
+              "unit": "cm"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/math#u7"
         },
@@ -687,7 +932,17 @@
             ],
             "commonErrorContrast": "常見錯誤：以為只要看到「兩個銳角」就是銳角三角形，忘了直角和鈍角三角形也都有兩個銳角。",
             "selfExplanationPrompt": "想一想：正三角形的每個角都是 60 度，那正三角形一定同時也是哪一種三角形？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "等腰三角形兩底角相等，90 ÷ 2 = 45 度",
+                "不核對條件，直接「以為只要看到「兩個銳角」就是銳角三角形，忘了直角和鈍角三角形也都」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "等腰三角形兩底角相等，90 ÷ 2 = 45 度"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/math#u7"
         },
@@ -702,6 +957,30 @@
             "對應邊一樣長",
             "對應角一樣大"
           ],
+          "factGroundingSourceId": "115-s1/g4/math#u7"
+        },
+        {
+          "sceneId": "s-spatial-3d",
+          "componentType": "SPATIAL_3D_SCENE",
+          "title": "立體觀察：第7章 三角形與全等（對稱摺疊與旋轉角）",
+          "narrationText": "拖動下方的摺疊滑桿，觀察「第7章 三角形與全等」的兩側圖形與對稱軸如何完全重疊！",
+          "cognitiveChunks": [
+            "拖動觀察「第7章 三角形與全等」的空間結構",
+            "對照圖解中的面、邊或相對位置變化"
+          ],
+          "spatial3dSpec": {
+            "modelType": "ANGLE_SYMMETRY_3D",
+            "params": {
+              "length": 4,
+              "width": 4,
+              "height": 4,
+              "unit": "cm"
+            },
+            "allowedControls": [
+              "UNFOLD_SLIDER",
+              "ORBIT_RESET"
+            ]
+          },
           "factGroundingSourceId": "115-s1/g4/math#u7"
         },
         {
@@ -724,7 +1003,32 @@
             "feedbackCorrect": "完全正確！只要有一個 90 度的角，就是直角三角形。",
             "feedbackRetry": "看看三個角裡面最大的那個角是幾度喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/math#u7"
+          "factGroundingSourceId": "115-s1/g4/math#u7",
+          "warmupChecks": [
+            {
+              "prompt": "一個三角形的三個內角分別是 40 度、50 度和 90 度，它屬於哪一種三角形？",
+              "options": [
+                "銳角三角形",
+                "鈍角三角形",
+                "直角三角形",
+                "正三角形"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "完全正確！只要有一個 90 度的角，就是直角三角形。",
+              "feedbackRetry": "看看三個角裡面最大的那個角是幾度喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第7章 三角形與全等」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「以為只要看到「兩個銳角」就是銳角三角形，忘了直角和鈍」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「以為只要看到「兩個銳角」就是銳角三角形，忘了直角」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「以為只要看到「兩個銳角」就是銳角三角形，忘了直角」喔！"
+            }
+          ]
         }
       ]
     },
@@ -791,7 +1095,17 @@
             ],
             "commonErrorContrast": "常見錯誤：少寫括號寫成 45 - 10 × 6，或是算 240 ÷ 6 × 4 時先算後面的 6 × 4。",
             "selfExplanationPrompt": "想一想：計算「240 ÷ 6 × 4」時，為什麼一定要從左邊的除法開始算？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "再乘以 6 雙，寫成 (45 - 10) × 6 = 35 × 6 = 210 元",
+                "不核對條件，直接「少寫括號寫成 45 - 10 × 6，或是算 240 ÷ 6 ×」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "再乘以 6 雙，寫成 (45 - 10) × 6 = 35 × 6 = 210 元"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/math#u8"
         },
@@ -828,7 +1142,32 @@
             "feedbackCorrect": "完全正確！先算 12 × 5 = 60，再算 100 - 60 = 40。",
             "feedbackRetry": "注意！沒有括號時要先算後面的乘法 12 × 5 喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/math#u8"
+          "factGroundingSourceId": "115-s1/g4/math#u8",
+          "warmupChecks": [
+            {
+              "prompt": "計算「100 - 12 × 5」的結果是多少？",
+              "options": [
+                "440",
+                "88",
+                "60",
+                "40"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！先算 12 × 5 = 60，再算 100 - 60 = 40。",
+              "feedbackRetry": "注意！沒有括號時要先算後面的乘法 12 × 5 喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第8章 兩步驟問題與併式」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「少寫括號寫成 45 - 10 × 6，或是算 240」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「少寫括號寫成 45 - 10 × 6，或是算 2」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「少寫括號寫成 45 - 10 × 6，或是算 2」喔！"
+            }
+          ]
         }
       ]
     },
@@ -869,7 +1208,14 @@
                 "text": "第二位叫百分位",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 0.1,
+              "step": 0.01
+            }
           },
           "factGroundingSourceId": "115-s1/g4/math#u9"
         },
@@ -969,7 +1315,14 @@
                 "text": "折線圖看借閱趨勢高低",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlightSegment",
+              "label": "觀察區間變化",
+              "min": 0,
+              "max": 2,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g4/math#u10"
         },
@@ -992,7 +1345,17 @@
             ],
             "commonErrorContrast": "常見錯誤：沒看縱軸刻度單位，直接把「3 大格又半格」當成 3.5 人，或把水平線當成數值為 0。",
             "selfExplanationPrompt": "想一想：如果資料是 15、30、45、25，縱軸設定成每 1 小格代表幾人最好畫？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "兩者相加 12 + 2 = 14 人",
+                "不核對條件，直接「沒看縱軸刻度單位，直接把「3 大格又半格」當成 3.5 人，或把」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "兩者相加 12 + 2 = 14 人"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/math#u10"
         },
@@ -1029,7 +1392,32 @@
             "feedbackCorrect": "答對了！12、24、30、18 都是 6 的倍數，每格代表 6 人剛好對齊格線。",
             "feedbackRetry": "看看 12、24、30、18 這四個數字，它們都能被哪一個選項整除呢？"
           },
-          "factGroundingSourceId": "115-s1/g4/math#u10"
+          "factGroundingSourceId": "115-s1/g4/math#u10",
+          "warmupChecks": [
+            {
+              "prompt": "如果要把「12、24、30、18」四筆人數資料畫成長條圖，縱軸每 1 小格代表幾人最適合？",
+              "options": [
+                "每 1 小格代表 5 人",
+                "每 1 小格代表 6 人",
+                "每 1 小格代表 7 人",
+                "每 1 小格代表 100 人"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！12、24、30、18 都是 6 的倍數，每格代表 6 人剛好對齊格線。",
+              "feedbackRetry": "看看 12、24、30、18 這四個數字，它們都能被哪一個選項整除呢？"
+            },
+            {
+              "prompt": "迷思排雷：解「第10章 統計圖表（含學習加油讚二與數學園地）」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「沒看縱軸刻度單位，直接把「3 大格又半格」當成 3.」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「沒看縱軸刻度單位，直接把「3 大格又半格」當成 」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「沒看縱軸刻度單位，直接把「3 大格又半格」當成 」喔！"
+            }
+          ]
         }
       ]
     }

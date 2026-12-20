@@ -26,29 +26,41 @@
           ],
           "analogyAnchor": "大寫字母像爸爸媽媽高高大大的，小寫字母像小朋友小小可愛的，兩個是一對好朋友。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "字母大小寫",
-              "leftPoints": [
-                "A 配 a、B 配 b",
-                "C 配 c，照順序排隊"
-              ],
-              "rightTitle": "社交打招呼",
-              "rightPoints": [
-                "Hello! 你好",
-                "I am... 我是…"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "字母大小寫",
+                  "pronunciation": "English",
+                  "meaning": "A 配 a、B 配 b",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "字母大小寫",
+                  "pronunciation": "English",
+                  "meaning": "C 配 c，照順序排隊",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "社交打招呼",
+                  "pronunciation": "English",
+                  "meaning": "Hello! 你好",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "社交打招呼",
+                  "pronunciation": "English",
+                  "meaning": "I am... 我是…",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "A/a B/b C/c",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "Hello! 打招呼",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -131,29 +143,41 @@
           ],
           "analogyAnchor": "小寫 b 和 d 就像照鏡子的雙胞胎，b 的肚子在右邊，d 的肚子在左邊。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "字母 D E F",
-              "leftPoints": [
-                "D 配 d（肚子在左邊）",
-                "E 配 e、F 配 f"
-              ],
-              "rightTitle": "禮貌三寶",
-              "rightPoints": [
-                "Please（請）",
-                "Thank you!（謝謝）／ I'm sorry.（對不起）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "字母 D E F",
+                  "pronunciation": "English",
+                  "meaning": "D 配 d（肚子在左邊）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "字母 D E F",
+                  "pronunciation": "English",
+                  "meaning": "E 配 e、F 配 f",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "禮貌三寶",
+                  "pronunciation": "English",
+                  "meaning": "Please（請）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "禮貌三寶",
+                  "pronunciation": "English",
+                  "meaning": "Thank you!（謝謝）／ I'm sorry.（對不起）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "D/d E/e F/f",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "有禮貌的小劇場",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -337,29 +361,41 @@
           ],
           "analogyAnchor": "當個小小收納管家，把 book 收進 bag，pencil 放回鉛筆盒，教室桌面就乾淨整齊。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "字母 J K L M",
-              "leftPoints": [
-                "J/j（小雨傘鉤子）、K/k",
-                "L/l、M/m（兩個小拱門）"
-              ],
-              "rightTitle": "教室收納單字",
-              "rightPoints": [
-                "book（書本）、bag（書包）",
-                "pencil（鉛筆）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "字母 J K L M",
+                  "pronunciation": "English",
+                  "meaning": "J/j（小雨傘鉤子）、K/k",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "字母 J K L M",
+                  "pronunciation": "English",
+                  "meaning": "L/l、M/m（兩個小拱門）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "教室收納單字",
+                  "pronunciation": "English",
+                  "meaning": "book（書本）、bag（書包）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "教室收納單字",
+                  "pronunciation": "English",
+                  "meaning": "pencil（鉛筆）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "JKLM 複習 A–M",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "book 和 bag",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },

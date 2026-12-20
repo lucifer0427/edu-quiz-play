@@ -103,7 +103,32 @@
             "feedbackCorrect": "答對了！百位 4÷4=1，十位 1 不夠除寫 0，個位 12÷4=3，商是 103。",
             "feedbackRetry": "十位的 1 不夠除以 4，記得要在十位寫 0 佔位再把 2 放下來喔！"
           },
-          "factGroundingSourceId": "115-s2/g3/math#u1"
+          "factGroundingSourceId": "115-s2/g3/math#u1",
+          "warmupChecks": [
+            {
+              "prompt": "計算「412 ÷ 4」，正確的商是多少？",
+              "options": [
+                "13",
+                "130",
+                "102",
+                "103"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！百位 4÷4=1，十位 1 不夠除寫 0，個位 12÷4=3，商是 103。",
+              "feedbackRetry": "十位的 1 不夠除以 4，記得要在十位寫 0 佔位再把 2 放下來喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第1章 除法」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「十位忘記寫 0 補位，直接把答案寫成 13。」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「十位忘記寫 0 補位，直接把答案寫成 13。」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「十位忘記寫 0 補位，直接把答案寫成 13。」喔！"
+            }
+          ]
         }
       ]
     },
@@ -148,7 +173,14 @@
                 "text": "滿1000進1公升",
                 "anchorPointId": "right"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 2000,
+              "step": 500
+            }
           },
           "factGroundingSourceId": "115-s2/g3/math#u2"
         },
@@ -206,7 +238,32 @@
             "feedbackCorrect": "答對了！4 公升是 4000 毫升，加上 80 毫升就是 4080 毫升。",
             "feedbackRetry": "4 公升是 4000 毫升，80 毫升沒有百位，百位要記得寫 0 喔！"
           },
-          "factGroundingSourceId": "115-s2/g3/math#u2"
+          "factGroundingSourceId": "115-s2/g3/math#u2",
+          "warmupChecks": [
+            {
+              "prompt": "「4 公升 80 毫升」換算成毫升是多少毫升？",
+              "options": [
+                "4080 毫升",
+                "4008 毫升",
+                "4800 毫升",
+                "480 毫升"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！4 公升是 4000 毫升，加上 80 毫升就是 4080 毫升。",
+              "feedbackRetry": "4 公升是 4000 毫升，80 毫升沒有百位，百位要記得寫 0 喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第2章 公升與毫升」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「把 3 公升 60 毫升直接寫成 360 毫升，忘了」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「把 3 公升 60 毫升直接寫成 360 毫升，」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「把 3 公升 60 毫升直接寫成 360 毫升，」喔！"
+            }
+          ]
         }
       ]
     },
@@ -246,7 +303,15 @@
                 "text": "分子2+5=7",
                 "anchorPointId": "right"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           },
           "factGroundingSourceId": "115-s2/g3/math#u3"
         },
@@ -284,7 +349,15 @@
                 "text": "例題分數 2/6",
                 "anchorPointId": "top"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           }
         },
         {
@@ -319,7 +392,32 @@
             "feedbackCorrect": "答對了！分母 8 維持不變，分子 7 - 3 = 4，結果是 4/8。",
             "feedbackRetry": "同分母相減時，分母 8 不用減掉喔！"
           },
-          "factGroundingSourceId": "115-s2/g3/math#u3"
+          "factGroundingSourceId": "115-s2/g3/math#u3",
+          "warmupChecks": [
+            {
+              "prompt": "計算「7/8 - 3/8」，結果是多少？",
+              "options": [
+                "4/16",
+                "4/8",
+                "10/8",
+                "4/0"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！分母 8 維持不變，分子 7 - 3 = 4，結果是 4/8。",
+              "feedbackRetry": "同分母相減時，分母 8 不用減掉喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第3章 分數與加減」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「做分數加法時把分母也加起來（例如把 2/10 + 5」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「做分數加法時把分母也加起來（例如把 2/10 +」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「做分數加法時把分母也加起來（例如把 2/10 +」喔！"
+            }
+          ]
         }
       ]
     },
@@ -406,6 +504,29 @@
           "factGroundingSourceId": "115-s2/g3/math#u4"
         },
         {
+          "sceneId": "s-spatial-3d",
+          "componentType": "SPATIAL_3D_SCENE",
+          "title": "立體展開：第4章 圓",
+          "narrationText": "拖動展開滑桿，看看圓柱的側面展開後會變成什麼形狀？",
+          "cognitiveChunks": [
+            "拖動觀察「第4章 圓」的空間結構",
+            "對照圖解中的面、邊或相對位置變化"
+          ],
+          "spatial3dSpec": {
+            "modelType": "CYLINDER_UNFOLD",
+            "params": {
+              "radius": 3,
+              "height": 5,
+              "unit": "cm"
+            },
+            "allowedControls": [
+              "UNFOLD_SLIDER",
+              "ORBIT_RESET"
+            ]
+          },
+          "factGroundingSourceId": "115-s2/g3/math#u4"
+        },
+        {
           "sceneId": "u4-s4",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
@@ -425,7 +546,32 @@
             "feedbackCorrect": "答對了！直徑是半徑的 2 倍，8 × 2 = 16 公分。",
             "feedbackRetry": "從圓心到邊邊是 8 公分，那穿過圓心從左到右一共是幾個 8 公分呢？"
           },
-          "factGroundingSourceId": "115-s2/g3/math#u4"
+          "factGroundingSourceId": "115-s2/g3/math#u4",
+          "warmupChecks": [
+            {
+              "prompt": "一個圓形時鐘的半徑是 8 公分，這個時鐘的「直徑」是多少公分？",
+              "options": [
+                "4 公分",
+                "8 公分",
+                "16 公分",
+                "32 公分"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！直徑是半徑的 2 倍，8 × 2 = 16 公分。",
+              "feedbackRetry": "從圓心到邊邊是 8 公分，那穿過圓心從左到右一共是幾個 8 公分呢？"
+            },
+            {
+              "prompt": "迷思排雷：解「第4章 圓」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「看到直徑 10 公分就直接把圓規張開 10 公分，結」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「看到直徑 10 公分就直接把圓規張開 10 公分」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「看到直徑 10 公分就直接把圓規張開 10 公分」喔！"
+            }
+          ]
         }
       ]
     },
@@ -525,7 +671,32 @@
             "feedbackCorrect": "答對了！先算 26 + 22 = 48 顆，再 48 ÷ 6 = 8 顆。",
             "feedbackRetry": "第一步先把紅球和藍球加起來算出總數，第二步再除以 6 喔！"
           },
-          "factGroundingSourceId": "115-s2/g3/math#u5"
+          "factGroundingSourceId": "115-s2/g3/math#u5",
+          "warmupChecks": [
+            {
+              "prompt": "紅球有 26 顆、藍球有 22 顆，全部平分裝進 6 個袋子，每個袋子有幾顆球？",
+              "options": [
+                "48 顆",
+                "6 顆",
+                "9 顆",
+                "8 顆"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！先算 26 + 22 = 48 顆，再 48 ÷ 6 = 8 顆。",
+              "feedbackRetry": "第一步先把紅球和藍球加起來算出總數，第二步再除以 6 喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第5章 兩步驟應用問題」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「先算 350 × 5 = 1750 元後只減掉 1 」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「先算 350 × 5 = 1750 元後只減掉 」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「先算 350 × 5 = 1750 元後只減掉 」喔！"
+            }
+          ]
         }
       ]
     },
@@ -570,7 +741,14 @@
                 "text": "小數點上下對齊",
                 "anchorPointId": "right"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 3,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s2/g3/math#u6"
         },
@@ -628,7 +806,32 @@
             "feedbackCorrect": "答對了！30 個 0.1 是 3，加上 5 個 0.1 就是 3.5。",
             "feedbackRetry": "每 10 個 0.1 會變成 1，35 個 0.1 裡面有 3 個 1 和 5 個 0.1 喔！"
           },
-          "factGroundingSourceId": "115-s2/g3/math#u6"
+          "factGroundingSourceId": "115-s2/g3/math#u6",
+          "warmupChecks": [
+            {
+              "prompt": "把「35 個 0.1」合起來，用一位小數記作多少？",
+              "options": [
+                "3.5",
+                "35",
+                "30.5",
+                "0.35"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！30 個 0.1 是 3，加上 5 個 0.1 就是 3.5。",
+              "feedbackRetry": "每 10 個 0.1 會變成 1，35 個 0.1 裡面有 3 個 1 和 5 個 0.1 喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第6章 一位小數」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「沒有把 3 寫成 3.0，直接用 7 - 3 寫成 」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「沒有把 3 寫成 3.0，直接用 7 - 3 寫」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「沒有把 3 寫成 3.0，直接用 7 - 3 寫」喔！"
+            }
+          ]
         }
       ]
     },
@@ -668,7 +871,15 @@
                 "text": "1日=24小時",
                 "anchorPointId": "right"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "minute",
+              "label": "調整分鐘刻度",
+              "min": 0,
+              "max": 55,
+              "step": 5,
+              "unit": "分"
+            }
           },
           "factGroundingSourceId": "115-s2/g3/math#u7"
         },
@@ -705,7 +916,15 @@
                 "text": "9點30分",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "minute",
+              "label": "調整分鐘刻度",
+              "min": 0,
+              "max": 55,
+              "step": 5,
+              "unit": "分"
+            }
           }
         },
         {
@@ -740,7 +959,32 @@
             "feedbackCorrect": "答對了！2 分是 60 × 2 = 120 秒，加上 15 秒就是 135 秒。",
             "feedbackRetry": "1 分鐘是 60 秒，所以 2 分鐘是 120 秒喔，再加上 15 秒算算看！"
           },
-          "factGroundingSourceId": "115-s2/g3/math#u7"
+          "factGroundingSourceId": "115-s2/g3/math#u7",
+          "warmupChecks": [
+            {
+              "prompt": "「2 分 15 秒」換算成秒，一共是多少秒？",
+              "options": [
+                "215 秒",
+                "135 秒",
+                "125 秒",
+                "75 秒"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！2 分是 60 × 2 = 120 秒，加上 15 秒就是 135 秒。",
+              "feedbackRetry": "1 分鐘是 60 秒，所以 2 分鐘是 120 秒喔，再加上 15 秒算算看！"
+            },
+            {
+              "prompt": "迷思排雷：解「第7章 時間」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「借 1 小時卻只當成 100 分鐘或 10 分鐘來減」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「借 1 小時卻只當成 100 分鐘或 10 分鐘」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「借 1 小時卻只當成 100 分鐘或 10 分鐘」喔！"
+            }
+          ]
         }
       ]
     },
@@ -846,7 +1090,32 @@
             "feedbackCorrect": "答對了！用 120 ÷ 5 = 24（驗算 24 × 5 = 120）。",
             "feedbackRetry": "什麼數乘以 5 會等於 120 呢？用除法 120 除以 5 算算看！"
           },
-          "factGroundingSourceId": "115-s2/g3/math#u8"
+          "factGroundingSourceId": "115-s2/g3/math#u8",
+          "warmupChecks": [
+            {
+              "prompt": "已知「( ) × 5 = 120」，括號裡應該填入多少？",
+              "options": [
+                "22",
+                "115",
+                "24",
+                "600"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！用 120 ÷ 5 = 24（驗算 24 × 5 = 120）。",
+              "feedbackRetry": "什麼數乘以 5 會等於 120 呢？用除法 120 除以 5 算算看！"
+            },
+            {
+              "prompt": "迷思排雷：解「第8章 乘與除」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「看到除以 6 就直接把 19 除以 6，或看到 14」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「看到除以 6 就直接把 19 除以 6，或看到 」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「看到除以 6 就直接把 19 除以 6，或看到 」喔！"
+            }
+          ]
         }
       ]
     },
@@ -888,7 +1157,15 @@
                 "text": "2半格拼成1整格",
                 "anchorPointId": "bottom-right"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "base",
+              "label": "調整底邊長度",
+              "min": 2,
+              "max": 16,
+              "step": 1,
+              "unit": "cm"
+            }
           },
           "factGroundingSourceId": "115-s2/g3/math#u9"
         },
@@ -946,7 +1223,32 @@
             "feedbackCorrect": "答對了！6 × 4 = 24 格，而且面積單位是「平方公分」，所以是 24 平方公分。",
             "feedbackRetry": "注意算出 6 × 4 = 24 之後，面積的單位一定要選「平方公分」喔！"
           },
-          "factGroundingSourceId": "115-s2/g3/math#u9"
+          "factGroundingSourceId": "115-s2/g3/math#u9",
+          "warmupChecks": [
+            {
+              "prompt": "在 1 平方公分的方格板上，一個長方形每排 6 格、共有 4 排，它的面積是多少？",
+              "options": [
+                "10 平方公分",
+                "20 平方公分",
+                "24 公分",
+                "24 平方公分"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！6 × 4 = 24 格，而且面積單位是「平方公分」，所以是 24 平方公分。",
+              "feedbackRetry": "注意算出 6 × 4 = 24 之後，面積的單位一定要選「平方公分」喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第9章 面積」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「把半格也直接當成 1 整格加上去（錯算成 20），或」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「把半格也直接當成 1 整格加上去（錯算成 20）」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「把半格也直接當成 1 整格加上去（錯算成 20）」喔！"
+            }
+          ]
         }
       ]
     }

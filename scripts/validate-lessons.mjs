@@ -40,6 +40,7 @@ const ALLOWED_TEMPLATES = new Set([
   'magnet_force',
   'light_optics',
   'water_states',
+  'phrase_audio_cards',
 ]);
 const BANNED_SEDUCTIVE_TOKENS = [
   '吉祥物',

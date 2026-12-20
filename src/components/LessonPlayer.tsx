@@ -65,6 +65,7 @@ export function LessonPlayer({
 }: LessonPlayerProps) {
   const [sceneIndex, setSceneIndex] = useState(0);
   const [warmupSelected, setWarmupSelected] = useState<number | null>(null);
+  const [warmupStepIndex, setWarmupStepIndex] = useState<number>(0);
   const [warmupPassedOnce, setWarmupPassedOnce] = useState(false);
   const [checkedChunks, setCheckedChunks] = useState<Record<string, boolean>>(
     {},
@@ -83,16 +84,29 @@ export function LessonPlayer({
   const isLocalLanguage =
     stage.subjectId === 'minnan' || stage.subjectId === 'hakka';
 
-  const activeWarmup = useMemo(() => {
-    const wc = currentScene?.warmupCheck;
-    if (!wc) return null;
-    const shuffled = shuffleOptionsWithIndex(wc.options, wc.answerIndex);
-    return {
-      ...wc,
-      options: shuffled.options,
-      answerIndex: shuffled.answerIndex,
-    };
+  const activeWarmupList = useMemo(() => {
+    const rawList =
+      currentScene?.warmupChecks && currentScene.warmupChecks.length > 0
+        ? currentScene.warmupChecks
+        : currentScene?.warmupCheck
+          ? [currentScene.warmupCheck]
+          : [];
+    return rawList.map((wc) => {
+      const shuffled = shuffleOptionsWithIndex(wc.options, wc.answerIndex);
+      return {
+        ...wc,
+        options: shuffled.options,
+        answerIndex: shuffled.answerIndex,
+      };
+    });
   }, [currentScene, lesson.lessonId]);
+
+  const safeWarmupStep = Math.min(
+    warmupStepIndex,
+    Math.max(0, activeWarmupList.length - 1),
+  );
+  const activeWarmup = activeWarmupList[safeWarmupStep] ?? null;
+  const isLastWarmupStep = safeWarmupStep >= activeWarmupList.length - 1;
 
   const hasWarmupScene = scenes.some(
     (scene) => scene.componentType === 'WARMUP_CHECK',
@@ -102,6 +116,7 @@ export function LessonPlayer({
     warmupPassedOnce ||
     (currentScene?.componentType === 'WARMUP_CHECK' &&
       activeWarmup !== null &&
+      isLastWarmupStep &&
       warmupSelected === activeWarmup.answerIndex);
 
   const speakLessonText = (text: string, forceSlow?: boolean) => {
@@ -259,6 +274,7 @@ export function LessonPlayer({
     playTap();
     stopSpeech();
     setWarmupSelected(null);
+    setWarmupStepIndex(0);
     setTutorHelpOpen(false);
     setWorkedExampleActiveStep(0);
     setSceneIndex((prev) => prev + 1);
@@ -268,7 +284,9 @@ export function LessonPlayer({
     if (!activeWarmup) return;
     setWarmupSelected(idx);
     if (idx === activeWarmup.answerIndex) {
-      setWarmupPassedOnce(true);
+      if (isLastWarmupStep) {
+        setWarmupPassedOnce(true);
+      }
       playCorrect(1);
     } else {
       playWrong();
@@ -719,11 +737,27 @@ export function LessonPlayer({
                         : 'border-rose-300 bg-rose-50 text-rose-900'
                     }`}
                   >
+                  <div className="flex flex-wrap items-center gap-2">
                     <span>
                       {warmupSelected === activeWarmup.answerIndex
                         ? `✅ 小智老師：${activeWarmup.feedbackCorrect}`
                         : `💡 小智老師陪你再想想（零扣血，可直接重選）：${activeWarmup.feedbackRetry}`}
                     </span>
+                    {warmupSelected === activeWarmup.answerIndex &&
+                      !isLastWarmupStep && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            playTap();
+                            setWarmupSelected(null);
+                            setWarmupStepIndex((prev) => prev + 1);
+                          }}
+                          className="inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-black text-white hover:bg-emerald-500"
+                        >
+                          下一題暖身 ({safeWarmupStep + 2}/{activeWarmupList.length}) →
+                        </button>
+                      )}
+                  </div>
                     {speechAvailable && (
                       <button
                         type="button"

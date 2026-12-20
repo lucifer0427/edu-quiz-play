@@ -45,7 +45,14 @@
                 "text": "重合處即最小公倍數",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 12,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g6/math#u1"
         },
@@ -104,7 +111,32 @@
             "feedbackCorrect": "答對了！8 的因數只有 1, 2, 4, 8；15 的因數是 1, 3, 5, 15，共同因數只有 1，所以互質。",
             "feedbackRetry": "再檢查一次！看看哪一組除了 1 以外，找不到任何共同的公因數？"
           },
-          "factGroundingSourceId": "115-s1/g6/math#u1"
+          "factGroundingSourceId": "115-s1/g6/math#u1",
+          "warmupChecks": [
+            {
+              "prompt": "下列哪一組兩個數「互質」（最大公因數為 1）？",
+              "options": [
+                "6 和 9",
+                "10 和 12",
+                "8 和 15",
+                "14 和 21"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！8 的因數只有 1, 2, 4, 8；15 的因數是 1, 3, 5, 15，共同因數只有 1，所以互質。",
+              "feedbackRetry": "再檢查一次！看看哪一組除了 1 以外，找不到任何共同的公因數？"
+            },
+            {
+              "prompt": "迷思排雷：解「第一單元 最大公因數與最小公倍數」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「只除以一次 2 就忘記繼續除，或把最小公倍數算成只乘」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「只除以一次 2 就忘記繼續除，或把最小公倍數算成」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「只除以一次 2 就忘記繼續除，或把最小公倍數算成」喔！"
+            }
+          ]
         }
       ]
     },
@@ -145,7 +177,15 @@
                 "text": "3/4含3個1/4",
                 "anchorPointId": "whole"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           },
           "factGroundingSourceId": "115-s1/g6/math#u2"
         },
@@ -167,7 +207,17 @@
             ],
             "commonErrorContrast": "常見錯誤：誤把前面的「被除數」也顛倒成倒數，或忘記把帶分數先化為假分數就直接乘除。",
             "selfExplanationPrompt": "想一想：為什麼 5/2 ÷ 5/6 算完的商是 3，會比原來的被除數 2 又 1/2 還要大？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "分子分母交叉約分（5 與 5 約成 1，6 與 2 約成 3），得到 3",
+                "不核對條件，直接「誤把前面的「被除數」也顛倒成倒數，或忘記把帶分數先化為假分數就直」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "分子分母交叉約分（5 與 5 約成 1，6 與 2 約成 3），得到 3"
+            }
           },
           "factGroundingSourceId": "115-s1/g6/math#u2",
           "visualSpec": {
@@ -183,7 +233,15 @@
                 "text": "例題分數 1/2",
                 "anchorPointId": "top"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           }
         },
         {
@@ -219,7 +277,32 @@
             "feedbackCorrect": "完全正確！4 ÷ 2/3 = 4 × 3/2 = 6。",
             "feedbackRetry": "記得被除數 4 保持不變，把「除以 2/3」變成「乘以 3/2」再計算喔！"
           },
-          "factGroundingSourceId": "115-s1/g6/math#u2"
+          "factGroundingSourceId": "115-s1/g6/math#u2",
+          "warmupChecks": [
+            {
+              "prompt": "計算 4 ÷ 2/3 的結果是多少？",
+              "options": [
+                "8/3",
+                "1/6",
+                "12",
+                "6"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！4 ÷ 2/3 = 4 × 3/2 = 6。",
+              "feedbackRetry": "記得被除數 4 保持不變，把「除以 2/3」變成「乘以 3/2」再計算喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第二單元 分數除法」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「誤把前面的「被除數」也顛倒成倒數，或忘記把帶分數先化」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「誤把前面的「被除數」也顛倒成倒數，或忘記把帶分數」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「誤把前面的「被除數」也顛倒成倒數，或忘記把帶分數」喔！"
+            }
+          ]
         }
       ]
     },
@@ -285,7 +368,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到 1 個正方形 4 根，就直接寫成 4 × n，忽略了相鄰正方形會共用中間那一根吸管。",
             "selfExplanationPrompt": "想一想：把 n = 1、2、3 代入「3 × n + 1」，算出來是不是剛好是 4、7、10？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "排 n 個就需要 1 + 3 × n（即 3 × n + 1）根吸管",
+                "不核對條件，直接「看到 1 個正方形 4 根，就直接寫成 4 × n，忽略了相鄰正」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "排 n 個就需要 1 + 3 × n（即 3 × n + 1）根吸管"
+            }
           },
           "factGroundingSourceId": "115-s1/g6/math#u3"
         },
@@ -322,7 +415,32 @@
             "feedbackCorrect": "答對了！姊姊比弟弟大 4 歲，所以弟弟的年齡加上 4 就是姊姊的年齡：a + 4 = b。",
             "feedbackRetry": "想一想誰比較大？弟弟比較小，要加上 4 才會等於姊姊的歲數 b 喔！"
           },
-          "factGroundingSourceId": "115-s1/g6/math#u3"
+          "factGroundingSourceId": "115-s1/g6/math#u3",
+          "warmupChecks": [
+            {
+              "prompt": "姊姊比弟弟大 4 歲，若弟弟今年 a 歲，姊姊今年 b 歲，下列哪一個關係式正確？",
+              "options": [
+                "a + 4 = b",
+                "a ÷ 4 = b",
+                "a × 4 = b",
+                "a - 4 = b"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！姊姊比弟弟大 4 歲，所以弟弟的年齡加上 4 就是姊姊的年齡：a + 4 = b。",
+              "feedbackRetry": "想一想誰比較大？弟弟比較小，要加上 4 才會等於姊姊的歲數 b 喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第三單元 數量關係」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「看到 1 個正方形 4 根，就直接寫成 4 × n，」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「看到 1 個正方形 4 根，就直接寫成 4 × 」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「看到 1 個正方形 4 根，就直接寫成 4 × 」喔！"
+            }
+          ]
         }
       ]
     },
@@ -364,7 +482,14 @@
                 "text": "跳 4 次到 6",
                 "anchorPointId": "end"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 6,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g6/math#u4"
         },
@@ -386,7 +511,17 @@
             ],
             "commonErrorContrast": "常見錯誤：算出餘數 2 就直接寫剩下 2 公升（忘記餘數必須對齊原小數點變成 0.2 公升）。",
             "selfExplanationPrompt": "想一想：6 瓶 × 0.9 公升 = 5.4 公升，再加上剩下的 0.2 公升，剛好等於原本的 5.6 公升嗎？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "餘數的小數點要對齊原本 5.6 的小數點，所以剩下 0.2 公升",
+                "不核對條件，直接「算出餘數 2 就直接寫剩下 2 公升（忘記餘數必須對齊原小數點變」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "餘數的小數點要對齊原本 5.6 的小數點，所以剩下 0.2 公升"
+            }
           },
           "factGroundingSourceId": "115-s1/g6/math#u4"
         },
@@ -422,7 +557,32 @@
             "feedbackCorrect": "完全正確！12 和 0.4 同乘以 10 變成 120 ÷ 4 = 30。",
             "feedbackRetry": "把 0.4 往右移一位變成 4，12 也要往右移一位補 0 變成 120 再除喔！"
           },
-          "factGroundingSourceId": "115-s1/g6/math#u4"
+          "factGroundingSourceId": "115-s1/g6/math#u4",
+          "warmupChecks": [
+            {
+              "prompt": "計算 12 ÷ 0.4 的結果是多少？",
+              "options": [
+                "3",
+                "30",
+                "4.8",
+                "0.3"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "完全正確！12 和 0.4 同乘以 10 變成 120 ÷ 4 = 30。",
+              "feedbackRetry": "把 0.4 往右移一位變成 4，12 也要往右移一位補 0 變成 120 再除喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第四單元 小數除法」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「算出餘數 2 就直接寫剩下 2 公升（忘記餘數必須對」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「算出餘數 2 就直接寫剩下 2 公升（忘記餘數必」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「算出餘數 2 就直接寫剩下 2 公升（忘記餘數必」喔！"
+            }
+          ]
         }
       ]
     },
@@ -492,7 +652,17 @@
             ],
             "commonErrorContrast": "常見錯誤：直接用 350 ÷ 3 或 350 ÷ 4，忘記要先將比的前後項相加算出總份數 7 份。",
             "selfExplanationPrompt": "想一想：如果題目給的是小數比 0.6 : 0.8，要怎麼先變成最簡單整數比？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "甲佔 3 份，所以甲分到 50 × 3 = 150 顆",
+                "不核對條件，直接「直接用 350 ÷ 3 或 350 ÷ 4，忘記要先將比的前後項」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "甲佔 3 份，所以甲分到 50 × 3 = 150 顆"
+            }
           },
           "factGroundingSourceId": "115-s1/g6/math#u5"
         },
@@ -529,7 +699,32 @@
             "feedbackCorrect": "答對了！18 和 24 的最大公因數是 6，同除以 6 得到 3 : 4。",
             "feedbackRetry": "9 : 12 和 6 : 8 還可以繼續約分喔！找出 18 和 24 的最大公因數再除一次。"
           },
-          "factGroundingSourceId": "115-s1/g6/math#u5"
+          "factGroundingSourceId": "115-s1/g6/math#u5",
+          "warmupChecks": [
+            {
+              "prompt": "把 18 : 24 化簡成最簡單整數比，結果是多少？",
+              "options": [
+                "9 : 12",
+                "6 : 8",
+                "3 : 4",
+                "4 : 3"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！18 和 24 的最大公因數是 6，同除以 6 得到 3 : 4。",
+              "feedbackRetry": "9 : 12 和 6 : 8 還可以繼續約分喔！找出 18 和 24 的最大公因數再除一次。"
+            },
+            {
+              "prompt": "迷思排雷：解「第五單元 比與比值」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「直接用 350 ÷ 3 或 350 ÷ 4，忘記要先」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「直接用 350 ÷ 3 或 350 ÷ 4，忘記」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「直接用 350 ÷ 3 或 350 ÷ 4，忘記」喔！"
+            }
+          ]
         }
       ]
     },
@@ -568,7 +763,15 @@
                 "text": "直角 90° 四分之一圓",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "angle",
+              "label": "調整圓心角",
+              "min": 15,
+              "max": 360,
+              "step": 15,
+              "unit": "°"
+            }
           },
           "factGroundingSourceId": "115-s1/g6/math#u6"
         },
@@ -590,7 +793,17 @@
             ],
             "commonErrorContrast": "常見錯誤：算出弧長 15.7 公分就停下來當作扇形周長，忘記加上切開扇形的兩條直線半徑。",
             "selfExplanationPrompt": "想一想：如果題目問的是「半圓形」的周長，除了半圓弧長，還要加上哪一段長度？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "15.7 + 10 + 10 = 35.7 公分",
+                "不核對條件，直接「算出弧長 15.7 公分就停下來當作扇形周長，忘記加上切開扇形的」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "15.7 + 10 + 10 = 35.7 公分"
+            }
           },
           "factGroundingSourceId": "115-s1/g6/math#u6",
           "visualSpec": {
@@ -606,7 +819,15 @@
                 "text": "例題分數 1/4",
                 "anchorPointId": "top"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           }
         },
         {
@@ -619,6 +840,29 @@
             "給半徑 → 先 × 2 變直徑，再 × 3.14",
             "給圓周長求半徑 → 先 ÷ 3.14，再 ÷ 2"
           ],
+          "factGroundingSourceId": "115-s1/g6/math#u6"
+        },
+        {
+          "sceneId": "s-spatial-3d",
+          "componentType": "SPATIAL_3D_SCENE",
+          "title": "立體展開：第六單元 圓周長與扇形周長",
+          "narrationText": "拖動展開滑桿，看看圓柱的側面展開後會變成什麼形狀？",
+          "cognitiveChunks": [
+            "拖動觀察「第六單元 圓周長與扇形周長」的空間結構",
+            "對照圖解中的面、邊或相對位置變化"
+          ],
+          "spatial3dSpec": {
+            "modelType": "CYLINDER_UNFOLD",
+            "params": {
+              "radius": 3,
+              "height": 5,
+              "unit": "cm"
+            },
+            "allowedControls": [
+              "UNFOLD_SLIDER",
+              "ORBIT_RESET"
+            ]
+          },
           "factGroundingSourceId": "115-s1/g6/math#u6"
         },
         {
@@ -641,7 +885,32 @@
             "feedbackCorrect": "答對了！題目已經給直徑 10 公分，所以圓周長 = 10 × 3.14 = 31.4 公分。",
             "feedbackRetry": "題目給的是「直徑」10 公分喔！直接乘以 3.14 即可，不需要再乘 2。"
           },
-          "factGroundingSourceId": "115-s1/g6/math#u6"
+          "factGroundingSourceId": "115-s1/g6/math#u6",
+          "warmupChecks": [
+            {
+              "prompt": "一個直徑 10 公分的圓形時鐘，它的圓周長大約是多少公分？（圓周率以 3.14 計算）",
+              "options": [
+                "15.7 公分",
+                "62.8 公分",
+                "314 公分",
+                "31.4 公分"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！題目已經給直徑 10 公分，所以圓周長 = 10 × 3.14 = 31.4 公分。",
+              "feedbackRetry": "題目給的是「直徑」10 公分喔！直接乘以 3.14 即可，不需要再乘 2。"
+            },
+            {
+              "prompt": "迷思排雷：解「第六單元 圓周長與扇形周長」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「算出弧長 15.7 公分就停下來當作扇形周長，忘記加」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「算出弧長 15.7 公分就停下來當作扇形周長，忘」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「算出弧長 15.7 公分就停下來當作扇形周長，忘」喔！"
+            }
+          ]
         }
       ]
     },
@@ -683,7 +952,15 @@
                 "text": "寬＝半徑",
                 "anchorPointId": "side"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "base",
+              "label": "調整底邊長度",
+              "min": 2,
+              "max": 16,
+              "step": 1,
+              "unit": "半徑"
+            }
           },
           "factGroundingSourceId": "115-s1/g6/math#u7"
         },
@@ -719,6 +996,29 @@
             "圓周長：直徑 × 3.14",
             "圓面積：半徑 × 半徑 × 3.14"
           ],
+          "factGroundingSourceId": "115-s1/g6/math#u7"
+        },
+        {
+          "sceneId": "s-spatial-3d",
+          "componentType": "SPATIAL_3D_SCENE",
+          "title": "立體展開：第七單元 圓面積與扇形面積",
+          "narrationText": "拖動展開滑桿，看看圓柱的側面展開後會變成什麼形狀？",
+          "cognitiveChunks": [
+            "拖動觀察「第七單元 圓面積與扇形面積」的空間結構",
+            "對照圖解中的面、邊或相對位置變化"
+          ],
+          "spatial3dSpec": {
+            "modelType": "CYLINDER_UNFOLD",
+            "params": {
+              "radius": 3,
+              "height": 5,
+              "unit": "cm"
+            },
+            "allowedControls": [
+              "UNFOLD_SLIDER",
+              "ORBIT_RESET"
+            ]
+          },
           "factGroundingSourceId": "115-s1/g6/math#u7"
         },
         {
@@ -812,7 +1112,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到 36 公里直接除以 60 就以為是秒速，忘記 1 小時有 60 分鐘、每分鐘又有 60 秒（共 3600 秒）。",
             "selfExplanationPrompt": "想一想：如果上山 6 公里花 2 小時、下山 6 公里花 1 小時，全程的平均時速是多少？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "600 ÷ 60 = 10 公尺／秒",
+                "不核對條件，直接「看到 36 公里直接除以 60 就以為是秒速，忘記 1 小時有 」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "600 ÷ 60 = 10 公尺／秒"
+            }
           },
           "factGroundingSourceId": "115-s1/g6/math#u8"
         },
@@ -954,7 +1264,32 @@
             "feedbackCorrect": "完全正確！圖上 1 公分代表實際 10000 公分，除以 100 換算成公尺就是 100 公尺。",
             "feedbackRetry": "比例尺 1 : 10000 兩邊單位都是「公分」喔！把 10000 公分除以 100 換成公尺看看。"
           },
-          "factGroundingSourceId": "115-s1/g6/math#u9"
+          "factGroundingSourceId": "115-s1/g6/math#u9",
+          "warmupChecks": [
+            {
+              "prompt": "地圖比例尺是 1 : 10000，代表地圖上 1 公分相當於實際距離多少公尺？",
+              "options": [
+                "10 公尺",
+                "1000 公尺",
+                "100 公尺",
+                "10000 公尺"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "完全正確！圖上 1 公分代表實際 10000 公分，除以 100 換算成公尺就是 100 公尺。",
+              "feedbackRetry": "比例尺 1 : 10000 兩邊單位都是「公分」喔！把 10000 公分除以 100 換成公尺看看。"
+            },
+            {
+              "prompt": "迷思排雷：解「第九單元 放大圖、縮圖與比例尺」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「看到 25000 就直接以為 1 公分等於 2500」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「看到 25000 就直接以為 1 公分等於 25」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「看到 25000 就直接以為 1 公分等於 25」喔！"
+            }
+          ]
         }
       ]
     }

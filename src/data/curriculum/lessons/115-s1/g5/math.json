@@ -42,7 +42,14 @@
                 "text": "看斜線陡緩比較變化",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlightSegment",
+              "label": "觀察區間變化",
+              "min": 0,
+              "max": 2,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g5/math#u1"
         },
@@ -65,7 +72,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到 4 月溫度最高（26℃），就誤以為 4 月那段變化一定最大，忘了先算相減的差值。",
             "selfExplanationPrompt": "想一想：如果 4 月到 5 月都是 26℃，線段會呈現什麼方向？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "26 - 21 = 5℃，所以 3→4 月上升最多",
+                "不核對條件，直接「看到 4 月溫度最高（26℃），就誤以為 4 月那段變化一定最大」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "26 - 21 = 5℃，所以 3→4 月上升最多"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/math#u1",
           "visualSpec": {
@@ -86,7 +103,14 @@
                 "text": "3→4月最陡(+5℃)",
                 "anchorPointId": "peak"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlightSegment",
+              "label": "觀察區間變化",
+              "min": 0,
+              "max": 2,
+              "step": 1
+            }
           }
         },
         {
@@ -122,7 +146,32 @@
             "feedbackCorrect": "完全正確！水平線表示高度沒有變，前後兩個月數值相等。",
             "feedbackRetry": "看一看水平線的高度有沒有升高或降低？高度一樣代表前後金額相等喔！"
           },
-          "factGroundingSourceId": "115-s1/g5/math#u1"
+          "factGroundingSourceId": "115-s1/g5/math#u1",
+          "warmupChecks": [
+            {
+              "prompt": "在每月零用錢折線圖中，8 月到 9 月是一條平平的水平線，代表什麼？",
+              "options": [
+                "9 月零用錢變成 0 元",
+                "9 月比 8 月多出 10 元",
+                "9 月忘記畫圖了",
+                "8 月和 9 月金額一樣多"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！水平線表示高度沒有變，前後兩個月數值相等。",
+              "feedbackRetry": "看一看水平線的高度有沒有升高或降低？高度一樣代表前後金額相等喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第1章 折線圖」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「看到 4 月溫度最高（26℃），就誤以為 4 月那段」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「看到 4 月溫度最高（26℃），就誤以為 4 月」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「看到 4 月溫度最高（26℃），就誤以為 4 月」喔！"
+            }
+          ]
         }
       ]
     },
@@ -176,6 +225,19 @@
           "factGroundingSourceId": "115-s1/g5/math#u2"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第2章 倍數與因數：解題關鍵字與算式轉換",
+          "narrationText": "在「第2章 倍數與因數」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：倍數＝某數 × 正整數（越乘越大）",
+            "應用檢核：因數＝能整除某數的正整數（不會超過原數）",
+            "避錯提醒：只寫出 2、3、6、9，忘記把「1」和「18 自己」也算進因數裡。"
+          ],
+          "factGroundingSourceId": "115-s1/g5/math#u2"
+        },
+        {
           "sceneId": "u2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "成對列舉因數才不會漏掉",
@@ -218,7 +280,32 @@
             "feedbackCorrect": "答對了！能被 8 整除的數才是 8 的倍數：48 ÷ 8 ＝ 6，剛好每人分得整數張。",
             "feedbackRetry": "找找看四個數字中，哪一個可以用 8 剛好除盡、沒有餘數？"
           },
-          "factGroundingSourceId": "115-s1/g5/math#u2"
+          "factGroundingSourceId": "115-s1/g5/math#u2",
+          "warmupChecks": [
+            {
+              "prompt": "老師要將一疊貼紙平分給 8 組同學且剛好發完，這疊貼紙可能是幾張？",
+              "options": [
+                "48 張",
+                "44 張",
+                "52 張",
+                "30 張"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！能被 8 整除的數才是 8 的倍數：48 ÷ 8 ＝ 6，剛好每人分得整數張。",
+              "feedbackRetry": "找找看四個數字中，哪一個可以用 8 剛好除盡、沒有餘數？"
+            },
+            {
+              "prompt": "迷思排雷：解「第2章 倍數與因數」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「只寫出 2、3、6、9，忘記把「1」和「18 自己」」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「只寫出 2、3、6、9，忘記把「1」和「18 自」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「只寫出 2、3、6、9，忘記把「1」和「18 自」喔！"
+            }
+          ]
         }
       ]
     },
@@ -261,8 +348,29 @@
                 "text": "垂直高 4 cm",
                 "anchorPointId": "height"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "base",
+              "label": "調整底邊長度",
+              "min": 2,
+              "max": 16,
+              "step": 1,
+              "unit": "cm"
+            }
           },
+          "factGroundingSourceId": "115-s1/g5/math#u3"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第3章 平面圖形：解題關鍵字與算式轉換",
+          "narrationText": "在「第3章 平面圖形」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：最短兩邊和 > 最長邊才能圍成三角形",
+            "應用檢核：三角形 3 個內角和＝180°",
+            "避錯提醒：看到 4 + 5 = 9 剛好相等，就誤以為「兩邊和等於第三邊」也能圍成三角形。"
+          ],
           "factGroundingSourceId": "115-s1/g5/math#u3"
         },
         {
@@ -284,7 +392,41 @@
             ],
             "commonErrorContrast": "常見錯誤：看到 4 + 5 = 9 剛好相等，就誤以為「兩邊和等於第三邊」也能圍成三角形。",
             "selfExplanationPrompt": "想一想：如果把 9 cm 換成 8 cm，4 + 5 = 9 > 8，就可以圍成三角形了嗎？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "9 沒有大於 9（只會貼平重疊成一條線），所以不能圍成三角形",
+                "不核對條件，直接「看到 4 + 5 = 9 剛好相等，就誤以為「兩邊和等於第三邊」」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "9 沒有大於 9（只會貼平重疊成一條線），所以不能圍成三角形"
+            }
+          },
+          "factGroundingSourceId": "115-s1/g5/math#u3"
+        },
+        {
+          "sceneId": "s-spatial-3d",
+          "componentType": "SPATIAL_3D_SCENE",
+          "title": "立體觀察：第3章 平面圖形（對稱摺疊與旋轉角）",
+          "narrationText": "拖動下方的摺疊滑桿，觀察「第3章 平面圖形」的兩側圖形與對稱軸如何完全重疊！",
+          "cognitiveChunks": [
+            "拖動觀察「第3章 平面圖形」的空間結構",
+            "對照圖解中的面、邊或相對位置變化"
+          ],
+          "spatial3dSpec": {
+            "modelType": "ANGLE_SYMMETRY_3D",
+            "params": {
+              "length": 4,
+              "width": 4,
+              "height": 4,
+              "unit": "cm"
+            },
+            "allowedControls": [
+              "UNFOLD_SLIDER",
+              "ORBIT_RESET"
+            ]
           },
           "factGroundingSourceId": "115-s1/g5/math#u3"
         },
@@ -308,7 +450,32 @@
             "feedbackCorrect": "答對了！180° - 50° - 60° = 70°。",
             "feedbackRetry": "三角形三個角加起來是 180°，先算 50 + 60 = 110，再用 180 減 110 試試！"
           },
-          "factGroundingSourceId": "115-s1/g5/math#u3"
+          "factGroundingSourceId": "115-s1/g5/math#u3",
+          "warmupChecks": [
+            {
+              "prompt": "一個三角形的兩個內角分別是 50° 和 60°，第三個內角是多少度？",
+              "options": [
+                "60°",
+                "70°",
+                "80°",
+                "90°"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！180° - 50° - 60° = 70°。",
+              "feedbackRetry": "三角形三個角加起來是 180°，先算 50 + 60 = 110，再用 180 減 110 試試！"
+            },
+            {
+              "prompt": "迷思排雷：解「第3章 平面圖形」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「看到 4 + 5 = 9 剛好相等，就誤以為「兩邊和」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「看到 4 + 5 = 9 剛好相等，就誤以為「兩」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「看到 4 + 5 = 9 剛好相等，就誤以為「兩」喔！"
+            }
+          ]
         }
       ]
     },
@@ -363,6 +530,19 @@
           "factGroundingSourceId": "115-s1/g5/math#u4"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第4章 公倍數與公因數：解題關鍵字與算式轉換",
+          "narrationText": "在「第4章 公倍數與公因數」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：公倍數＝兩數共同的倍數（有無限多個）",
+            "應用檢核：最小公倍數＝公倍數中最小的正整數",
+            "避錯提醒：看到「最多」就去算最小公倍數 36，結果盒子比球還多，忘了平分是要變小。"
+          ],
+          "factGroundingSourceId": "115-s1/g5/math#u4"
+        },
+        {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "區分應用題要找公因數還是公倍數",
@@ -380,7 +560,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到「最多」就去算最小公倍數 36，結果盒子比球還多，忘了平分是要變小。",
             "selfExplanationPrompt": "想一想：裝成 6 盒時，每盒裡會各有幾顆紅球與藍球？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "公因數是 1, 2, 3, 6，題目問「最多幾盒」，答案是最大公因數 6 盒",
+                "不核對條件，直接「看到「最多」就去算最小公倍數 36，結果盒子比球還多，忘了平分是」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "公因數是 1, 2, 3, 6，題目問「最多幾盒」，答案是最大公因數 6 盒"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/math#u4"
         },
@@ -404,7 +594,32 @@
             "feedbackCorrect": "答對了！4 的倍數有 4, 8, 12…，6 的倍數有 6, 12…，最小公倍數是 12（不是直接相乘的 24）。",
             "feedbackRetry": "注意 24 雖然也是公倍數，但還有更小的喔！把 4 和 6 的倍數列出來找第一個重複的！"
           },
-          "factGroundingSourceId": "115-s1/g5/math#u4"
+          "factGroundingSourceId": "115-s1/g5/math#u4",
+          "warmupChecks": [
+            {
+              "prompt": "4 和 6 的最小公倍數是多少？",
+              "options": [
+                "2",
+                "10",
+                "12",
+                "24"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！4 的倍數有 4, 8, 12…，6 的倍數有 6, 12…，最小公倍數是 12（不是直接相乘的 24）。",
+              "feedbackRetry": "注意 24 雖然也是公倍數，但還有更小的喔！把 4 和 6 的倍數列出來找第一個重複的！"
+            },
+            {
+              "prompt": "迷思排雷：解「第4章 公倍數與公因數」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「看到「最多」就去算最小公倍數 36，結果盒子比球還多」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「看到「最多」就去算最小公倍數 36，結果盒子比球」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「看到「最多」就去算最小公倍數 36，結果盒子比球」喔！"
+            }
+          ]
         }
       ]
     },
@@ -460,6 +675,19 @@
           "factGroundingSourceId": "115-s1/g5/math#u5"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第5章 立體形體：解題關鍵字與算式轉換",
+          "narrationText": "在「第5章 立體形體」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：角柱：2 個平行底面、側面是長方形",
+            "應用檢核：角錐：1 個底面、側面是三角形",
+            "避錯提醒：把角柱當成角錐，忘記算進「上底面」而少算 1 個面或 5 個頂點。"
+          ],
+          "factGroundingSourceId": "115-s1/g5/math#u5"
+        },
+        {
           "sceneId": "s3d-prism-net",
           "componentType": "SPATIAL_3D_SCENE",
           "title": "立體形體與展開圖 3D 觀察",
@@ -501,7 +729,17 @@
             ],
             "commonErrorContrast": "常見錯誤：把角柱當成角錐，忘記算進「上底面」而少算 1 個面或 5 個頂點。",
             "selfExplanationPrompt": "想一想：如果改成「五角錐」，頂點數量會變成幾個？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "上底 5 條邊 + 下底 5 條邊 + 5 條側邊 = 15 條邊（3 × 5）",
+                "不核對條件，直接「把角柱當成角錐，忘記算進「上底面」而少算 1 個面或 5 個頂點」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "上底 5 條邊 + 下底 5 條邊 + 5 條側邊 = 15 條邊（3 × 5）"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/math#u5"
         },
@@ -525,7 +763,32 @@
             "feedbackCorrect": "答對了！6 個側面加上上下 2 個六邊形底面，一共 6 + 2 = 8 個面。",
             "feedbackRetry": "先數看看六角柱圍一圈有 6 個側面，再加上「上面」和「下面」兩個底面喔！"
           },
-          "factGroundingSourceId": "115-s1/g5/math#u5"
+          "factGroundingSourceId": "115-s1/g5/math#u5",
+          "warmupChecks": [
+            {
+              "prompt": "一個六角柱總共有幾個面？",
+              "options": [
+                "6 個面",
+                "7 個面",
+                "12 個面",
+                "8 個面"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！6 個側面加上上下 2 個六邊形底面，一共 6 + 2 = 8 個面。",
+              "feedbackRetry": "先數看看六角柱圍一圈有 6 個側面，再加上「上面」和「下面」兩個底面喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第5章 立體形體」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「把角柱當成角錐，忘記算進「上底面」而少算 1 個面或」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「把角柱當成角錐，忘記算進「上底面」而少算 1 個」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「把角柱當成角錐，忘記算進「上底面」而少算 1 個」喔！"
+            }
+          ]
         }
       ]
     },
@@ -586,7 +849,17 @@
             ],
             "commonErrorContrast": "常見錯誤：沒有遵守先乘除後加減而先算 6 + 37，或者提出 37 後忘記把 6 和 4 加上括號。",
             "selfExplanationPrompt": "想一想：37 × 6 + 37 × 4 相當於 6 個 37 加上 4 個 37，合起來是幾個 37？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "先算括號 6 + 4 = 10，最後 37 × 10 = 370",
+                "不核對條件，直接「沒有遵守先乘除後加減而先算 6 + 37，或者提出 37 後忘記」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "先算括號 6 + 4 = 10，最後 37 × 10 = 370"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/math#u6"
         },
@@ -622,7 +895,32 @@
             "feedbackCorrect": "太棒了！25 × (8 + 2) = 25 × 10 = 250，一秒就算出來！",
             "feedbackRetry": "把共同的 25 提出來：8 個 25 加上 2 個 25，一共有幾個 25 呢？"
           },
-          "factGroundingSourceId": "115-s1/g5/math#u6"
+          "factGroundingSourceId": "115-s1/g5/math#u6",
+          "warmupChecks": [
+            {
+              "prompt": "計算 25 × 8 + 25 × 2 的結果是多少？",
+              "options": [
+                "250",
+                "500",
+                "300",
+                "200"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！25 × (8 + 2) = 25 × 10 = 250，一秒就算出來！",
+              "feedbackRetry": "把共同的 25 提出來：8 個 25 加上 2 個 25，一共有幾個 25 呢？"
+            },
+            {
+              "prompt": "迷思排雷：解「第6章 整數四則運算」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「沒有遵守先乘除後加減而先算 6 + 37，或者提出 」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「沒有遵守先乘除後加減而先算 6 + 37，或者提」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「沒有遵守先乘除後加減而先算 6 + 37，或者提」喔！"
+            }
+          ]
         }
       ]
     },
@@ -680,6 +978,19 @@
           "factGroundingSourceId": "115-s1/g5/math#u7"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第7章 擴、約分與加減：解題關鍵字與算式轉換",
+          "narrationText": "在「第7章 擴、約分與加減」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：擴分：分子分母同乘一個不為 0 的數",
+            "應用檢核：約分：分子分母同除以一個公因數",
+            "避錯提醒：忘記通分，直接把分子加分子、分母加分母，寫成錯的 2/5。"
+          ],
+          "factGroundingSourceId": "115-s1/g5/math#u7"
+        },
+        {
           "sceneId": "u7-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "異分母分數加減：先通分再加減分子",
@@ -698,7 +1009,17 @@
             ],
             "commonErrorContrast": "常見錯誤：忘記通分，直接把分子加分子、分母加分母，寫成錯的 2/5。",
             "selfExplanationPrompt": "想一想：為什麼 1/2 + 1/3 一定比 1/2 大，不可能變成更小的 2/5？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "同分母相加，分母維持 6，分子 3 + 2 = 5，答案為 5/6",
+                "不核對條件，直接「忘記通分，直接把分子加分子、分母加分母，寫成錯的 2/5。」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "同分母相加，分母維持 6，分子 3 + 2 = 5，答案為 5/6"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/math#u7",
           "visualSpec": {
@@ -714,7 +1035,15 @@
                 "text": "例題分數 1/2",
                 "anchorPointId": "top"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           }
         },
         {
@@ -737,7 +1066,32 @@
             "feedbackCorrect": "答對了！把 1/2 擴分變成 2/4，再算 3/4 - 2/4 = 1/4。",
             "feedbackRetry": "先把 1/2 擴分成分母為 4 的分數（2/4），再用 3/4 減掉它看看！"
           },
-          "factGroundingSourceId": "115-s1/g5/math#u7"
+          "factGroundingSourceId": "115-s1/g5/math#u7",
+          "warmupChecks": [
+            {
+              "prompt": "計算 3/4 - 1/2 的結果是多少？",
+              "options": [
+                "2/2",
+                "1/4",
+                "1/2",
+                "2/4"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！把 1/2 擴分變成 2/4，再算 3/4 - 2/4 = 1/4。",
+              "feedbackRetry": "先把 1/2 擴分成分母為 4 的分數（2/4），再用 3/4 減掉它看看！"
+            },
+            {
+              "prompt": "迷思排雷：解「第7章 擴、約分與加減」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「忘記通分，直接把分子加分子、分母加分母，寫成錯的 2」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「忘記通分，直接把分子加分子、分母加分母，寫成錯的」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「忘記通分，直接把分子加分子、分母加分母，寫成錯的」喔！"
+            }
+          ]
         }
       ]
     },
@@ -788,6 +1142,19 @@
           "factGroundingSourceId": "115-s1/g5/math#u8"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第8章 面積：解題關鍵字與算式轉換",
+          "narrationText": "在「第8章 面積」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：平行四邊形面積＝底 × 高",
+            "應用檢核：三角形面積＝底 × 高 ÷ 2",
+            "避錯提醒：算完 8 × 5 = 40 就直接當成答案，忘記三角形與梯形最後必須除以 2。"
+          ],
+          "factGroundingSourceId": "115-s1/g5/math#u8"
+        },
+        {
           "sceneId": "u8-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "三角形與梯形別忘了「÷ 2」",
@@ -805,7 +1172,17 @@
             ],
             "commonErrorContrast": "常見錯誤：算完 8 × 5 = 40 就直接當成答案，忘記三角形與梯形最後必須除以 2。",
             "selfExplanationPrompt": "想一想：如果高換成旁邊斜斜的邊長而不是垂直的高，算出來還會是正確面積嗎？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "40 ÷ 2 = 20 平方公分",
+                "不核對條件，直接「算完 8 × 5 = 40 就直接當成答案，忘記三角形與梯形最後」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "40 ÷ 2 = 20 平方公分"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/math#u8",
           "visualSpec": {
@@ -827,7 +1204,15 @@
                 "text": "高 5 cm",
                 "anchorPointId": "height"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "base",
+              "label": "調整底邊長度",
+              "min": 2,
+              "max": 16,
+              "step": 1,
+              "unit": "cm"
+            }
           }
         },
         {
@@ -850,7 +1235,32 @@
             "feedbackCorrect": "答對了！(4 + 6) × 3 ÷ 2 = 10 × 3 ÷ 2 = 15 平方公分。",
             "feedbackRetry": "先把上底和下底加起來（4 + 6 = 10），乘以高（3）後，別忘了最後要除以 2 喔！"
           },
-          "factGroundingSourceId": "115-s1/g5/math#u8"
+          "factGroundingSourceId": "115-s1/g5/math#u8",
+          "warmupChecks": [
+            {
+              "prompt": "上底 4 cm、下底 6 cm、高 3 cm 的梯形，面積是多少平方公分？",
+              "options": [
+                "24 平方公分",
+                "30 平方公分",
+                "15 平方公分",
+                "36 平方公分"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！(4 + 6) × 3 ÷ 2 = 10 × 3 ÷ 2 = 15 平方公分。",
+              "feedbackRetry": "先把上底和下底加起來（4 + 6 = 10），乘以高（3）後，別忘了最後要除以 2 喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第8章 面積」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「算完 8 × 5 = 40 就直接當成答案，忘記三角」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「算完 8 × 5 = 40 就直接當成答案，忘記」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「算完 8 × 5 = 40 就直接當成答案，忘記」喔！"
+            }
+          ]
         }
       ]
     },
@@ -891,8 +1301,29 @@
                 "text": "色塊佔全部幾份",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           },
+          "factGroundingSourceId": "115-s1/g5/math#u9"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第9章 乘以幾分之一：解題關鍵字與算式轉換",
+          "narrationText": "在「第9章 乘以幾分之一」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：整數相除：a ÷ b = a/b",
+            "應用檢核：被除數寫分子、除數寫分母",
+            "避錯提醒：看到 3 與 5 隨意擺放，把「3 ÷ 5」寫成反過來的「5/3 公尺」。"
+          ],
           "factGroundingSourceId": "115-s1/g5/math#u9"
         },
         {
@@ -913,7 +1344,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到 3 與 5 隨意擺放，把「3 ÷ 5」寫成反過來的「5/3 公尺」。",
             "selfExplanationPrompt": "想一想：3 公尺分給 5 人，每人分到的長度應該比 1 公尺長還是短？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "求 20 的 1/4 倍，就是 20 × 1/4 = 20 ÷ 4 = 5 元",
+                "不核對條件，直接「看到 3 與 5 隨意擺放，把「3 ÷ 5」寫成反過來的「5/3」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "求 20 的 1/4 倍，就是 20 × 1/4 = 20 ÷ 4 = 5 元"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/math#u9",
           "visualSpec": {
@@ -929,7 +1370,15 @@
                 "text": "例題分數 1/4",
                 "anchorPointId": "top"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           }
         },
         {
@@ -952,7 +1401,32 @@
             "feedbackCorrect": "答對了！被分的 5 條吐司在分子、4 個人在分母，每人分到 5 ÷ 4 = 5/4 條（也就是 1 又 1/4 條）。",
             "feedbackRetry": "先想清楚誰是被平分的東西？5 條吐司 ÷ 4 個人，÷ 號前面寫分子，後面寫分母喔！"
           },
-          "factGroundingSourceId": "115-s1/g5/math#u9"
+          "factGroundingSourceId": "115-s1/g5/math#u9",
+          "warmupChecks": [
+            {
+              "prompt": "把 5 條相同吐司平分給 4 個人，每人分到幾條吐司？",
+              "options": [
+                "4/5 條",
+                "1/4 條",
+                "1/5 條",
+                "5/4 條"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！被分的 5 條吐司在分子、4 個人在分母，每人分到 5 ÷ 4 = 5/4 條（也就是 1 又 1/4 條）。",
+              "feedbackRetry": "先想清楚誰是被平分的東西？5 條吐司 ÷ 4 個人，÷ 號前面寫分子，後面寫分母喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第9章 乘以幾分之一」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「看到 3 與 5 隨意擺放，把「3 ÷ 5」寫成反過」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「看到 3 與 5 隨意擺放，把「3 ÷ 5」寫成」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「看到 3 與 5 隨意擺放，把「3 ÷ 5」寫成」喔！"
+            }
+          ]
         }
       ]
     },
@@ -1005,6 +1479,19 @@
           "factGroundingSourceId": "115-s1/g5/math#u10"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第10章 扇形：解題關鍵字與算式轉換",
+          "narrationText": "在「第10章 扇形」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：扇形＝兩條半徑 ＋ 一段圓弧",
+            "應用檢核：頂點一定位在圓心上",
+            "避錯提醒：把平角 180° 或直角 90° 當成一整個圓，導致算成 180 ÷ 6 = 30°。"
+          ],
+          "factGroundingSourceId": "115-s1/g5/math#u10"
+        },
+        {
           "sceneId": "u10-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "圓心角與幾分之幾圓互換",
@@ -1022,7 +1509,17 @@
             ],
             "commonErrorContrast": "常見錯誤：把平角 180° 或直角 90° 當成一整個圓，導致算成 180 ÷ 6 = 30°。",
             "selfExplanationPrompt": "想一想：把圓心角是 60° 的扇形排成一圈，一共需要幾片才能拼回完整的圓？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "算出圓心角為 60°",
+                "不核對條件，直接「把平角 180° 或直角 90° 當成一整個圓，導致算成 180」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "算出圓心角為 60°"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/math#u10",
           "visualSpec": {
@@ -1038,7 +1535,15 @@
                 "text": "例題分數 1/6",
                 "anchorPointId": "top"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           }
         },
         {
@@ -1061,7 +1566,32 @@
             "feedbackCorrect": "答對了！120° ÷ 360° = 120/360 = 1/3 圓。",
             "feedbackRetry": "把 120° 放在分子、完整的圓 360° 放在分母，約分看看 120/360 等於幾分之幾！"
           },
-          "factGroundingSourceId": "115-s1/g5/math#u10"
+          "factGroundingSourceId": "115-s1/g5/math#u10",
+          "warmupChecks": [
+            {
+              "prompt": "一個圓心角為 120° 的扇形，是幾分之幾圓？",
+              "options": [
+                "1/3 圓",
+                "1/6 圓",
+                "1/4 圓",
+                "1/2 圓"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！120° ÷ 360° = 120/360 = 1/3 圓。",
+              "feedbackRetry": "把 120° 放在分子、完整的圓 360° 放在分母，約分看看 120/360 等於幾分之幾！"
+            },
+            {
+              "prompt": "迷思排雷：解「第10章 扇形」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「把平角 180° 或直角 90° 當成一整個圓，導致」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「把平角 180° 或直角 90° 當成一整個圓，」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「把平角 180° 或直角 90° 當成一整個圓，」喔！"
+            }
+          ]
         }
       ]
     }

@@ -10,7 +10,7 @@
       "subjectId": "science",
       "title": "1.菜園大發現",
       "description": "觀察菜園常見蔬菜外型特徵，並依食用部位正確分類（根、莖、葉、花、果實與種子）。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "slime",
       "monsterName": "1.菜園大發現守護獸",
       "monsterHp": 120,
@@ -182,7 +182,7 @@
       "subjectId": "science",
       "title": "2.種植前的準備",
       "description": "了解播種種菜前的四大準備工作：挑選適合季節蔬菜、備妥透氣排水培養土、選擇有排水孔盆器與健康飽滿種子並配置陽光空間。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "goblin",
       "monsterName": "2.種植前的準備守護獸",
       "monsterHp": 120,
@@ -354,7 +354,7 @@
       "subjectId": "science",
       "title": "3.小農夫日記",
       "description": "實際投入照顧菜苗的日常行動（依乾濕適當澆水、除草疏苗、日照通風管理、友善除蟲不依賴劇毒農藥），並持續運用尺與感官圖文記錄植物長高及葉片增加變化。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "wolf",
       "monsterName": "3.小農夫日記守護獸",
       "monsterHp": 120,
@@ -526,7 +526,7 @@
       "subjectId": "science",
       "title": "1.毛細現象",
       "description": "觀察並驗證水會沿著物體細小縫隙向「上方、下方或旁邊各個方向」自動移動的「毛細現象」，實驗找出「縫隙越細小、水爬升高度越高」之規律並辨認生活實例。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "golem",
       "monsterName": "1.毛細現象守護獸",
       "monsterHp": 120,
@@ -1607,7 +1607,14 @@
           "tags": [
             "核心素養",
             "1.動物的身體構造與功能"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "circuit",
+              "closed": 1
+            }
+          }
         },
         {
           "id": "115-s2-g3-science-u4-l1-q3",

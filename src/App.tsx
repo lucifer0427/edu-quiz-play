@@ -1524,7 +1524,7 @@ export function App() {
         )}
       </Suspense>
       <footer className="mt-8 pb-6 text-center text-xs font-medium text-slate-400 print:hidden">
-        知識大冒險 EduQuiz Play · v17 ({typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'})
+        知識大冒險 EduQuiz Play · v18 ({typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'})
       </footer>
     </div>
   );

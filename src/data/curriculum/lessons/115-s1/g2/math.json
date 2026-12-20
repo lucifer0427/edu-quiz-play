@@ -37,8 +37,28 @@
                 "text": "點積木看百十個位",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "value",
+              "label": "調整位值積木",
+              "min": 0,
+              "max": 999,
+              "step": 100
+            }
           },
+          "factGroundingSourceId": "115-s1/g2/math#u1"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第1章 200 以內的數：解題關鍵字與算式轉換",
+          "narrationText": "在「第1章 200 以內的數」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：10 個十合起來是 100",
+            "應用檢核：百位、十位、個位各有位置",
+            "避錯提醒：忘記十位要補 0，把 1 個百和 8 個一直接寫成 18 或 180。"
+          ],
           "factGroundingSourceId": "115-s1/g2/math#u1"
         },
         {
@@ -126,8 +146,28 @@
                 "text": "28加17前進到45",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 20,
+              "max": 50,
+              "step": 5
+            }
           },
+          "factGroundingSourceId": "115-s1/g2/math#u2"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第2章 二位數的加減法：解題關鍵字與算式轉換",
+          "narrationText": "在「第2章 二位數的加減法」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：個位對個位，十位對十位",
+            "應用檢核：個位滿 10 要向十位進 1",
+            "避錯提醒：個位 2 減 6 算成 6 減 2 得 4，或是借了 1 卻忘記把十位的 4 改成 3。"
+          ],
           "factGroundingSourceId": "115-s1/g2/math#u2"
         },
         {
@@ -214,8 +254,28 @@
                 "text": "2到7共5公分",
                 "anchorPointId": "end"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 10,
+              "step": 1
+            }
           },
+          "factGroundingSourceId": "115-s1/g2/math#u3"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第3章 認識公分：解題關鍵字與算式轉換",
+          "narrationText": "在「第3章 認識公分」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：直尺上 0 到 1 是一公分",
+            "應用檢核：量長度要從刻度 0 對齊",
+            "避錯提醒：沒有減掉前面的 3，直接看終點刻度就回答 8 公分。"
+          ],
           "factGroundingSourceId": "115-s1/g2/math#u3"
         },
         {
@@ -313,6 +373,19 @@
           "factGroundingSourceId": "115-s1/g2/math#u4"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第4章 加減應用：解題關鍵字與算式轉換",
+          "narrationText": "在「第4章 加減應用」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：部分＋部分＝全部",
+            "應用檢核：全部－部分＝另一部分",
+            "避錯提醒：看到「放進」就以為要用加法，算成 24 + 40 = 64 顆。"
+          ],
+          "factGroundingSourceId": "115-s1/g2/math#u4"
+        },
+        {
           "sceneId": "u4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "找出空格裡的秘密數字",
@@ -401,6 +474,19 @@
           "factGroundingSourceId": "115-s1/g2/math#u5"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第5章 容量：解題關鍵字與算式轉換",
+          "narrationText": "在「第5章 容量」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：直接比較：直接倒水進去比",
+            "應用檢核：間接比較：倒進相同容器看水位",
+            "避錯提醒：以為杯數比較少的水壺容量比較大，或是用兩個不同大小的杯子來比。"
+          ],
+          "factGroundingSourceId": "115-s1/g2/math#u5"
+        },
+        {
           "sceneId": "u5-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "用小杯子比一比",
@@ -486,6 +572,19 @@
               }
             ]
           },
+          "factGroundingSourceId": "115-s1/g2/math#u6"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第6章 加減兩步驟：解題關鍵字與算式轉換",
+          "narrationText": "在「第6章 加減兩步驟」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：先讀懂題目有哪兩件事",
+            "應用檢核：增加用加法，減少用減法",
+            "避錯提醒：只算了前兩個數 16 + 24 = 40 就以為算完了，忘記加上第三個數 18。"
+          ],
           "factGroundingSourceId": "115-s1/g2/math#u6"
         },
         {
@@ -582,6 +681,19 @@
           "factGroundingSourceId": "115-s1/g2/math#u7"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第7章 乘法（一）：解題關鍵字與算式轉換",
+          "narrationText": "在「第7章 乘法（一）」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：被乘數＝每組有幾個",
+            "應用檢核：乘數＝一共有幾組（幾倍）",
+            "避錯提醒：看到 2 和 7 就直接相加，錯算成 2 + 7 = 9 條。"
+          ],
+          "factGroundingSourceId": "115-s1/g2/math#u7"
+        },
+        {
           "sceneId": "u7-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "分清楚誰放前面、誰放後面",
@@ -662,8 +774,29 @@
                 "text": "長針指6是30分",
                 "anchorPointId": "minuteHand"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "minute",
+              "label": "調整分鐘刻度",
+              "min": 0,
+              "max": 55,
+              "step": 5,
+              "unit": "分"
+            }
           },
+          "factGroundingSourceId": "115-s1/g2/math#u8"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第8章 時間：解題關鍵字與算式轉換",
+          "narrationText": "在「第8章 時間」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：短針（時針）看幾點",
+            "應用檢核：長針（分針）5 個 5 個數",
+            "避錯提醒：看到 45 和 05 就直接相減 45 - 5 = 40，忘記 60 分會進位到下一個整點。"
+          ],
           "factGroundingSourceId": "115-s1/g2/math#u8"
         },
         {
@@ -699,7 +832,15 @@
                 "text": "4點45分",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "minute",
+              "label": "調整分鐘刻度",
+              "min": 0,
+              "max": 55,
+              "step": 5,
+              "unit": "分"
+            }
           }
         },
         {
@@ -771,6 +912,19 @@
               }
             ]
           },
+          "factGroundingSourceId": "115-s1/g2/math#u9"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第9章 乘法（二）：解題關鍵字與算式轉換",
+          "narrationText": "在「第9章 乘法（二）」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：3 的乘法多一倍就是 6 的乘法",
+            "應用檢核：7 天是一星期，9 排好隊很好數",
+            "避錯提醒：忘記一星期是 7 天，或是把 7 × 6 記成 7 × 5 = 35。"
+          ],
           "factGroundingSourceId": "115-s1/g2/math#u9"
         },
         {
@@ -855,8 +1009,29 @@
                 "text": "鋪方格數張數",
                 "anchorPointId": "center"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "base",
+              "label": "調整底邊長度",
+              "min": 2,
+              "max": 16,
+              "step": 1,
+              "unit": "格"
+            }
           },
+          "factGroundingSourceId": "115-s1/g2/math#u10"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第10章 面的大小比較：解題關鍵字與算式轉換",
+          "narrationText": "在「第10章 面的大小比較」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：直接比較：疊在一起對齊比",
+            "應用檢核：間接比較：用報紙描下來比",
+            "避錯提醒：鋪的時候把色紙疊在一起，或用兩種不同大小的紙片來比張數。"
+          ],
           "factGroundingSourceId": "115-s1/g2/math#u10"
         },
         {

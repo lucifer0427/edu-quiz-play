@@ -549,12 +549,23 @@ export function Spatial3DScene({ spec }: Spatial3DSceneProps) {
     if (spec.modelType === 'CYLINDER_UNFOLD') {
       return `圓柱底面半徑 ${radiusVal} ${unitLabel} · 柱高 ${heightVal} ${unitLabel}｜側面展開為「底圓周長 × 高」的長方形`;
     }
+    if (spec.modelType === 'PRISM_PYRAMID_NET') {
+      const sides = Math.max(3, Math.min(6, Math.round(lengthVal || 4)));
+      return `${sides}角柱展開觀察｜頂點 ${sides * 2} · 邊 ${sides * 3} · 面 ${sides + 2}`;
+    }
+    if (spec.modelType === 'ANGLE_SYMMETRY_3D') {
+      return '線對稱摺疊與旋轉角互動觀察｜沿紅色對稱軸兩側全等重疊';
+    }
+    if (spec.params.mode === 'seasons') {
+      return '地球自轉軸傾斜與四季日照角度模型｜夏季直射偏北、晝長夜短';
+    }
     return '日、地、月立體軌道相對位置模型';
   }, [
     heightVal,
     lengthVal,
     radiusVal,
     spec.modelType,
+    spec.params.mode,
     unitLabel,
     visibleLayers,
     widthVal,
@@ -565,7 +576,10 @@ export function Spatial3DScene({ spec }: Spatial3DSceneProps) {
       controls.has('LAYER_SLICE') && spec.modelType === 'CUBOID_BLOCKS';
     const showUnfold =
       controls.has('UNFOLD_SLIDER') &&
-      (spec.modelType === 'NET_UNFOLD' || spec.modelType === 'CYLINDER_UNFOLD');
+      (spec.modelType === 'NET_UNFOLD' ||
+        spec.modelType === 'CYLINDER_UNFOLD' ||
+        spec.modelType === 'PRISM_PYRAMID_NET' ||
+        spec.modelType === 'ANGLE_SYMMETRY_3D');
     const showReset = !isFallback && controls.has('ORBIT_RESET');
 
     if (!showLayer && !showUnfold && !showReset) return null;
@@ -620,13 +634,19 @@ export function Spatial3DScene({ spec }: Spatial3DSceneProps) {
     );
   };
 
-  if (webglUnavailable) {
+  const isSvgInteractiveModel =
+    spec.modelType === 'PRISM_PYRAMID_NET' ||
+    spec.modelType === 'ANGLE_SYMMETRY_3D';
+
+  if (webglUnavailable || isSvgInteractiveModel) {
     return (
       <div className="space-y-3 rounded-2xl border-2 border-slate-200 bg-white p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-amber-50 px-3 py-2 text-xs font-black text-amber-900">
           <span>{summaryBanner}</span>
           <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-amber-800 ring-1 ring-amber-200">
-            裝置未啟用 WebGL 3D，已自動切換 2D 圖解模式
+            {isSvgInteractiveModel
+              ? '互動幾何展開／摺疊圖解模式'
+              : '裝置未啟用 WebGL 3D，已自動切換 2D 圖解模式'}
           </span>
         </div>
 

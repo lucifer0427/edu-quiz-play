@@ -442,7 +442,14 @@
                 "text": "把春天玩成創意大派對！",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "activeStage",
+              "label": "切換循環階段",
+              "min": 0,
+              "max": 3,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s2/g1/life#u2"
         },
@@ -1349,7 +1356,14 @@
                 "text": "點開看雨水從哪裡飛下來！",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "activeStage",
+              "label": "切換循環階段",
+              "min": 0,
+              "max": 3,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s2/g1/life#u6"
         },

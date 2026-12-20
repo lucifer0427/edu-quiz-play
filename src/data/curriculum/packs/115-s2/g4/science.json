@@ -10,7 +10,7 @@
       "subjectId": "science",
       "title": "【活動1-1】白天的景象",
       "description": "觀察白天天空中的太陽、雲朵變化及地面動植物活動，了解晝間自然現象與生活關聯。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "slime",
       "monsterName": "【活動1-1】白天的景象守護獸",
       "monsterHp": 130,
@@ -182,7 +182,7 @@
       "subjectId": "science",
       "title": "【活動1-2】夜晚的景象",
       "description": "觀察夜晚天空中出現的月亮、星辰（恆星與行星外觀差異）及夜行性動物活動，認識無光害星空之美與夜觀安全。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "goblin",
       "monsterName": "【活動1-2】夜晚的景象守護獸",
       "monsterHp": 130,
@@ -354,7 +354,7 @@
       "subjectId": "science",
       "title": "【活動2-1】太陽和影子",
       "description": "學習使用指北針辨別東南西北方位，認識「高度角」的概念及測量方法（自製高度角測量器或拳頭法），並整理太陽照射方向與影子位置、長短的相反對應規律。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "wolf",
       "monsterName": "【活動2-1】太陽和影子守護獸",
       "monsterHp": 130,
@@ -526,7 +526,7 @@
       "subjectId": "science",
       "title": "【活動2-2】一天中太陽位置的變化",
       "description": "整理一整天太陽高度角與方位的觀測數據繪製折線統計圖，掌握「早晨東起低角升高 → 正午最高 → 傍晚西落降低」的規律並比較太陽與影長、氣溫的時間關係。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "golem",
       "monsterName": "【活動2-2】一天中太陽位置的變化守護獸",
       "monsterHp": 130,
@@ -698,7 +698,7 @@
       "subjectId": "science",
       "title": "【活動3-1】我知道的月亮",
       "description": "認識月球表面特徵（無大氣無液態水、有高地與低窪暗斑月海、眾多隕石撞擊坑洞），理解月亮不會自己發光而是靠反射太陽光呈現亮面。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "ghost",
       "monsterName": "【活動3-1】我知道的月亮守護獸",
       "monsterHp": 130,
@@ -870,7 +870,7 @@
       "subjectId": "science",
       "title": "【活動3-2】月亮的位置改變了",
       "description": "實際持續定時觀測同一天夜晚（或傍晚到睡前）月亮在天空中的方位與高度角變化，理解月亮同樣受地球自轉影響呈現「東升西落」移動規律。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "dragon",
       "monsterName": "【活動3-2】月亮的位置改變了守護獸",
       "monsterHp": 130,
@@ -1042,7 +1042,7 @@
       "subjectId": "science",
       "title": "【活動3-3】月相變化",
       "description": "觀察並記錄連續一個月內（農曆初一到三十）每天月亮圓缺亮面的變化規律，認識朔、上弦、望（滿月）、下弦的農曆日期及循環周期（約 29.5 天）。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "slime",
       "monsterName": "【活動3-3】月相變化守護獸",
       "monsterHp": 130,
@@ -1214,7 +1214,7 @@
       "subjectId": "science",
       "title": "【活動1-1】大自然中水的移動",
       "description": "觀察大自然與生活中的水如何流動與移動，認識地心引力讓水由高往低流之外，水還會在植物與細縫中向上、向四方移動的現象。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "goblin",
       "monsterName": "【活動1-1】大自然中水的移動守護獸",
       "monsterHp": 130,
@@ -1386,7 +1386,7 @@
       "subjectId": "science",
       "title": "【活動1-2】水在細縫中的移動",
       "description": "經由「透明塑膠板夾縫實驗」與「不同口徑玻璃細管實驗」，驗證水在細縫中向上移動的現象──「毛細現象」，並歸納「細縫愈小（管徑愈細），水上升高度愈高」之規律。",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "monsterId": "wolf",
       "monsterName": "【活動1-2】水在細縫中的移動守護獸",
       "monsterHp": 130,
@@ -3671,7 +3671,14 @@
           "tags": [
             "核心素養",
             "【活動1-2】不同形式的能量"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "circuit",
+              "closed": 1
+            }
+          }
         },
         {
           "id": "115-s2-g4-science-u4-l2-q3",
@@ -3747,7 +3754,14 @@
           "tags": [
             "核心素養",
             "【活動1-2】不同形式的能量"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "circuit",
+              "closed": 1
+            }
+          }
         },
         {
           "id": "115-s2-g4-science-u4-l2-q7",
@@ -4626,7 +4640,14 @@
           "tags": [
             "核心素養",
             "【活動3-2】環保行動"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "circuit",
+              "closed": 1
+            }
+          }
         },
         {
           "id": "115-s2-g4-science-u4-l7-q8",
@@ -4760,7 +4781,14 @@
           "tags": [
             "核心素養",
             "【科學閱讀】"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "circuit",
+              "closed": 1
+            }
+          }
         },
         {
           "id": "115-s2-g4-science-u4-l8-q6",
@@ -4817,7 +4845,14 @@
           "tags": [
             "核心素養",
             "【科學閱讀】"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "circuit",
+              "closed": 1
+            }
+          }
         }
       ]
     }

@@ -899,6 +899,13 @@ export function MockExamArena({
           </div>
         </div>
 
+        {currentQuestion.passage && (
+          <div className="mb-3 whitespace-pre-line rounded-2xl border border-sky-200 bg-sky-50/70 p-4 text-sm leading-relaxed font-medium text-slate-800">
+            <div className="mb-1 text-xs font-black text-sky-800">📖 閱讀材料／情境資料</div>
+            {currentQuestion.passage}
+          </div>
+        )}
+
         <h3 className="text-lg font-black leading-relaxed text-slate-800 sm:text-xl">
           {currentQuestion.prompt}
         </h3>

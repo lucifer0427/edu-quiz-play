@@ -23,6 +23,87 @@ export function Spatial2DFallback({
   visibleLayers,
   unfoldPercent,
 }: Spatial2DFallbackProps) {
+  if (modelType === 'PRISM_PYRAMID_NET') {
+    const sides = Math.max(3, Math.min(6, Math.round(lengthVal || 4)));
+    const vertices = sides * 2;
+    const edges = sides * 3;
+    const faces = sides + 2;
+    const spread = Math.round(unfoldPercent * 0.55);
+    return (
+      <svg
+        viewBox="0 0 480 230"
+        className="h-auto w-full rounded-xl bg-slate-50"
+        role="img"
+        aria-label={`${sides}角柱展開與頂點邊面計數圖`}
+      >
+        <text x="240" y="24" textAnchor="middle" className="fill-slate-800 text-xs font-black">
+          {sides}角柱展開觀察（展開進度 {unfoldPercent}%）
+        </text>
+        {/* Side rectangular faces */}
+        {Array.from({ length: sides }).map((_, i) => {
+          const w = 44;
+          const totalW = sides * w;
+          const startX = 240 - totalW / 2;
+          return (
+            <rect
+              key={i}
+              x={startX + i * w}
+              y={80}
+              width={w}
+              height={72}
+              fill="#bae6fd"
+              stroke="#0284c7"
+              strokeWidth="2"
+            />
+          );
+        })}
+        {/* Top and bottom base polygons moving outward with unfoldPercent */}
+        <polygon
+          points={`240,${42 - Math.round(spread * 0.25)} 214,${78 - Math.round(spread * 0.15)} 266,${78 - Math.round(spread * 0.15)}`}
+          fill="#fde68a"
+          stroke="#d97706"
+          strokeWidth="2"
+        />
+        <polygon
+          points={`240,${192 + Math.round(spread * 0.25)} 214,${156 + Math.round(spread * 0.15)} 266,${156 + Math.round(spread * 0.15)}`}
+          fill="#fde68a"
+          stroke="#d97706"
+          strokeWidth="2"
+        />
+        <text x="240" y="216" textAnchor="middle" className="fill-slate-700 text-xs font-bold">
+          頂點：{vertices} 個 ｜ 邊：{edges} 條 ｜ 面：{faces} 個（2 個底面 + {sides} 個側面）
+        </text>
+      </svg>
+    );
+  }
+
+  if (modelType === 'ANGLE_SYMMETRY_3D') {
+    const fold = Math.max(0, Math.min(100, unfoldPercent));
+    const scaleX = Math.max(0.15, Math.abs(Math.cos((fold * Math.PI) / 100)));
+    return (
+      <svg
+        viewBox="0 0 480 230"
+        className="h-auto w-full rounded-xl bg-slate-50"
+        role="img"
+        aria-label="線對稱與旋轉角摺疊觀察圖"
+      >
+        <text x="240" y="24" textAnchor="middle" className="fill-slate-800 text-xs font-black">
+          線對稱摺疊與旋轉角觀察（摺疊 {fold}%）
+        </text>
+        <line x1="240" y1="42" x2="240" y2="192" stroke="#e11d48" strokeWidth="2.5" strokeDasharray="6 4" />
+        {/* Left fixed half */}
+        <polygon points="240,56 156,118 240,180" fill="#bae6fd" stroke="#0284c7" strokeWidth="2.5" />
+        {/* Right folding half */}
+        <g transform={`translate(240,0) scale(${fold < 50 ? scaleX : -scaleX}, 1) translate(-240,0)`}>
+          <polygon points="240,56 324,118 240,180" fill="#a7f3d0" fillOpacity="0.85" stroke="#059669" strokeWidth="2.5" />
+        </g>
+        <text x="240" y="214" textAnchor="middle" className="fill-slate-700 text-xs font-bold">
+          紅色虛線為對稱軸；拖動滑桿觀察左右兩半是否完全重疊
+        </text>
+      </svg>
+    );
+  }
+
   if (modelType === 'CUBOID_BLOCKS') {
     const clampedLayers = Math.max(1, Math.min(heightVal, visibleLayers));
     const perLayer = lengthVal * widthVal;

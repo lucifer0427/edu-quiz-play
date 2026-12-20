@@ -329,7 +329,15 @@
                 "text": "無細縫玻璃塑膠吸不上水柱",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "tempC",
+              "label": "調整溫度看三態",
+              "min": -10,
+              "max": 110,
+              "step": 10,
+              "unit": "°C"
+            }
           },
           "factGroundingSourceId": "115-s2/g3/science#u2"
         },
@@ -423,7 +431,14 @@
                 "text": "了解水三態吸熱放熱循環",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "activeStage",
+              "label": "切換循環階段",
+              "min": 0,
+              "max": 3,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s2/g3/science#u2"
         },
@@ -523,7 +538,15 @@
                 "text": "節約用水重複澆花與擦地板",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "tempC",
+              "label": "調整溫度看三態",
+              "min": -10,
+              "max": 110,
+              "step": 10,
+              "unit": "°C"
+            }
           },
           "factGroundingSourceId": "115-s2/g3/science#u2"
         },
@@ -621,7 +644,14 @@
                 "text": "從折線觀察一日氣溫變化",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlightSegment",
+              "label": "觀察區間變化",
+              "min": 0,
+              "max": 4,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s2/g3/science#u3"
         },
@@ -654,6 +684,30 @@
             "commonErrorContrast": "以為氣溫計只要隨手掛太陽下最方便就測得到真氣溫，或誤以為「裝雨水用的盆子口徑越大接到的雨水量『高度（毫米）』一定越深！」（其實直筒平底杯不管寬窄，在同一場均勻降雨下爬升的「毫米垂直高度」是相等的！）。",
             "selfExplanationPrompt": "想一想：為什麼學校或氣象站測量氣溫的「百葉箱」永遠漆成「全白色」──並且四周牆壁做成一排排向下斜著通風、從不漆成黑色密封鐵箱呢？",
             "keepStepCardVisible": false
+          },
+          "factGroundingSourceId": "115-s2/g3/science#u3"
+        },
+        {
+          "sceneId": "s-spatial-3d",
+          "componentType": "SPATIAL_3D_SCENE",
+          "title": "太空視角：1.觀測天氣（地球公轉與四季日照）",
+          "narrationText": "旋轉視角觀察地球繞太陽公轉時的傾斜角度，理解「1.觀測天氣」背後的晝夜與四季變化！",
+          "cognitiveChunks": [
+            "拖動觀察「1.觀測天氣」的空間結構",
+            "對照圖解中的面、邊或相對位置變化"
+          ],
+          "spatial3dSpec": {
+            "modelType": "EARTH_MOON_SUN",
+            "params": {
+              "mode": "seasons",
+              "length": 4,
+              "width": 4,
+              "height": 4,
+              "unit": "cm"
+            },
+            "allowedControls": [
+              "ORBIT_RESET"
+            ]
           },
           "factGroundingSourceId": "115-s2/g3/science#u3"
         },
@@ -716,7 +770,14 @@
                 "text": "判讀每日氣溫起伏曲線",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlightSegment",
+              "label": "觀察區間變化",
+              "min": 0,
+              "max": 2,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s2/g3/science#u3"
         },
@@ -821,7 +882,14 @@
                 "text": "了解四季交替與生命律動",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "activeStage",
+              "label": "切換循環階段",
+              "min": 0,
+              "max": 3,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s2/g3/science#u3"
         },

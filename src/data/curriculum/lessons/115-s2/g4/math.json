@@ -109,7 +109,32 @@
             "feedbackCorrect": "完全正確！千位數字是 3（小於 5），捨去後變成 50000。",
             "feedbackRetry": "取到萬位只要看千位數字 3，不要被百位的 6 影響喔！"
           },
-          "factGroundingSourceId": "115-s2/g4/math#u1"
+          "factGroundingSourceId": "115-s2/g4/math#u1",
+          "warmupChecks": [
+            {
+              "prompt": "將 53620 用四捨五入法取概數到萬位，53620 ≈ ？",
+              "options": [
+                "60000",
+                "54000",
+                "53000",
+                "50000"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！千位數字是 3（小於 5），捨去後變成 50000。",
+              "feedbackRetry": "取到萬位只要看千位數字 3，不要被百位的 6 影響喔！"
+            },
+            {
+              "prompt": "迷思排雷：解「第1章 概數」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「看到百位是 5 就先讓千位 4 進位成 5，再進位成」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「看到百位是 5 就先讓千位 4 進位成 5，再進」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「看到百位是 5 就先讓千位 4 進位成 5，再進」喔！"
+            }
+          ]
         }
       ]
     },
@@ -215,7 +240,32 @@
             "feedbackCorrect": "完全正確！由左而右先算 48 ÷ 6 = 8，再算 8 × 4 = 32。",
             "feedbackRetry": "不能先算後面的 6 × 4 喔！要從左邊的 48 ÷ 6 開始算！"
           },
-          "factGroundingSourceId": "115-s2/g4/math#u2"
+          "factGroundingSourceId": "115-s2/g4/math#u2",
+          "warmupChecks": [
+            {
+              "prompt": "計算「48 ÷ 6 × 4」的正確結果是多少？",
+              "options": [
+                "32",
+                "24",
+                "12",
+                "2"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！由左而右先算 48 ÷ 6 = 8，再算 8 × 4 = 32。",
+              "feedbackRetry": "不能先算後面的 6 × 4 喔！要從左邊的 48 ÷ 6 開始算！"
+            },
+            {
+              "prompt": "迷思排雷：解「第2章 四則運算」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「算 72 ÷ 9 × 2 時先算後面的 9 × 2 」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「算 72 ÷ 9 × 2 時先算後面的 9 × 」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「算 72 ÷ 9 × 2 時先算後面的 9 × 」喔！"
+            }
+          ]
         }
       ]
     },
@@ -258,7 +308,15 @@
                 "text": "垂直高 4 cm",
                 "anchorPointId": "height"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "base",
+              "label": "調整底邊長度",
+              "min": 2,
+              "max": 16,
+              "step": 1,
+              "unit": "cm"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u3"
         },
@@ -296,6 +354,30 @@
             "三角板緊貼直尺邊平移",
             "沿直角邊畫出平行線"
           ],
+          "factGroundingSourceId": "115-s2/g4/math#u3"
+        },
+        {
+          "sceneId": "s-spatial-3d",
+          "componentType": "SPATIAL_3D_SCENE",
+          "title": "立體觀察：第3章 垂直、平行與四邊形（對稱摺疊與旋轉角）",
+          "narrationText": "拖動下方的摺疊滑桿，觀察「第3章 垂直、平行與四邊形」的兩側圖形與對稱軸如何完全重疊！",
+          "cognitiveChunks": [
+            "拖動觀察「第3章 垂直、平行與四邊形」的空間結構",
+            "對照圖解中的面、邊或相對位置變化"
+          ],
+          "spatial3dSpec": {
+            "modelType": "ANGLE_SYMMETRY_3D",
+            "params": {
+              "length": 4,
+              "width": 4,
+              "height": 4,
+              "unit": "cm"
+            },
+            "allowedControls": [
+              "UNFOLD_SLIDER",
+              "ORBIT_RESET"
+            ]
+          },
           "factGroundingSourceId": "115-s2/g4/math#u3"
         },
         {
@@ -358,7 +440,15 @@
                 "text": "12/5等於2又2/5",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u4"
         },
@@ -397,7 +487,15 @@
                 "text": "例題分數 3/7",
                 "anchorPointId": "top"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           }
         },
         {
@@ -473,7 +571,15 @@
                 "text": "再乘總共疊幾層",
                 "anchorPointId": "top"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "base",
+              "label": "調整底邊長度",
+              "min": 2,
+              "max": 16,
+              "step": 1,
+              "unit": "1層20個"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u5"
         },
@@ -511,6 +617,30 @@
             "面積：平方公分（二維平面）",
             "體積：立方公分（三維空間）"
           ],
+          "factGroundingSourceId": "115-s2/g4/math#u5"
+        },
+        {
+          "sceneId": "s-spatial-3d",
+          "componentType": "SPATIAL_3D_SCENE",
+          "title": "立體展開：第5章 形體的大小（頂點／邊／面觀察）",
+          "narrationText": "拖動展開滑桿，數數看「第5章 形體的大小」展開後的底面、側面數量，以及頂點與邊的關係！",
+          "cognitiveChunks": [
+            "拖動觀察「第5章 形體的大小」的空間結構",
+            "對照圖解中的面、邊或相對位置變化"
+          ],
+          "spatial3dSpec": {
+            "modelType": "PRISM_PYRAMID_NET",
+            "params": {
+              "length": 4,
+              "width": 3,
+              "height": 4,
+              "unit": "cm"
+            },
+            "allowedControls": [
+              "UNFOLD_SLIDER",
+              "ORBIT_RESET"
+            ]
+          },
           "factGroundingSourceId": "115-s2/g4/math#u5"
         },
         {
@@ -569,7 +699,14 @@
                 "text": "小數倍數在數線累積",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 10,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u6"
         },
@@ -669,7 +806,15 @@
                 "text": "面積=長×寬",
                 "anchorPointId": "center"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "base",
+              "label": "調整底邊長度",
+              "min": 2,
+              "max": 16,
+              "step": 1,
+              "unit": "cm"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u7"
         },
@@ -714,7 +859,15 @@
                 "text": "高 9 cm",
                 "anchorPointId": "height"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "base",
+              "label": "調整底邊長度",
+              "min": 2,
+              "max": 16,
+              "step": 1,
+              "unit": "cm"
+            }
           }
         },
         {
@@ -789,7 +942,15 @@
                 "text": "通分同分母再加減",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u8"
         },
@@ -828,7 +989,15 @@
                 "text": "例題分數 1/2",
                 "anchorPointId": "top"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           }
         },
         {
@@ -904,7 +1073,14 @@
                 "text": "跨日切24時分段算",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 24,
+              "step": 6
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u9"
         },
@@ -942,7 +1118,15 @@
                 "text": "9點40分",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "minute",
+              "label": "調整分鐘刻度",
+              "min": 0,
+              "max": 55,
+              "step": 5,
+              "unit": "分"
+            }
           }
         },
         {
@@ -1015,7 +1199,14 @@
                 "text": "相鄰間隔觀察數字規律",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 12,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u10"
         },

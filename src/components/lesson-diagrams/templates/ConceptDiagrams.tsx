@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import type { SpatialLabel } from '../../../types/lesson';
 import {
   compactDiagramLabel,
@@ -1308,11 +1308,133 @@ export function WordPartsTemplate({
         })}
       </div>
       {labels[0] && (
-        <div className="text-center text-[11px] font-black text-slate-500">
+        <div className="text-center text-xs font-black text-slate-500">
           {labels[0].text}
         </div>
       )}
     </div>
   );
 }
+
+export function PhraseAudioCardsTemplate({
+  params,
+  labels,
+  activeIndex,
+  onSelectNode,
+}: {
+  params: DiagramParams;
+  labels: SpatialLabel[];
+  activeIndex?: number | null;
+  onSelectNode?: NodeSelectHandler;
+}) {
+  const [flippedMap, setFlippedMap] = useState<Record<number, boolean>>({});
+  const rawCards = Array.isArray(params.cards) ? params.cards : [];
+  const cards = rawCards.map((entry, idx) => {
+    if (typeof entry === 'string') {
+      const [phrase = '', pronunciation = '', meaning = ''] = entry.split('|');
+      return {
+        phrase: phrase.trim(),
+        pronunciation: pronunciation.trim(),
+        meaning: meaning.trim(),
+        lang: typeof params.lang === 'string' ? params.lang : 'en-US',
+        idx,
+      };
+    }
+    const obj = (entry && typeof entry === 'object' ? entry : {}) as Record<string, unknown>;
+    return {
+      phrase: String(obj.phrase ?? '').trim(),
+      pronunciation: String(obj.pronunciation ?? '').trim(),
+      meaning: String(obj.meaning ?? '').trim(),
+      lang: String(obj.lang ?? params.lang ?? 'en-US'),
+      idx,
+    };
+  }).filter((c) => c.phrase);
+
+  const isLocalLang =
+    params.lang === 'hakka' || params.lang === 'minnan';
+
+  return (
+    <div className="w-full space-y-2.5">
+      <div className="grid w-full gap-2.5 sm:grid-cols-2">
+        {cards.map((card) => {
+          const flipped = Boolean(flippedMap[card.idx]);
+          const isActive = activeIndex === card.idx;
+          return (
+            <div
+              key={card.idx}
+              className={`flex flex-col justify-between rounded-2xl border-2 p-3.5 transition ${
+                isActive
+                  ? 'border-sky-400 bg-sky-50'
+                  : 'border-slate-200 bg-slate-50/70 hover:border-sky-300'
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setFlippedMap((prev) => ({
+                    ...prev,
+                    [card.idx]: !prev[card.idx],
+                  }));
+                  onSelectNode?.(
+                    card.idx,
+                    card.phrase,
+                    card.meaning || card.phrase,
+                  );
+                }}
+                aria-expanded={flipped}
+                className="min-h-[44px] w-full text-left"
+              >
+                <div className="text-base font-black text-slate-900">
+                  {card.phrase}
+                </div>
+                {card.pronunciation && (
+                  <div className="mt-0.5 text-xs font-bold text-indigo-700">
+                    {card.pronunciation}
+                  </div>
+                )}
+                <div className="mt-2 text-xs font-bold text-slate-600">
+                  {flipped ? `中文意思：${card.meaning}` : '👆 點一下翻看中文意思'}
+                </div>
+              </button>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {isLocalLang ? (
+                  <a
+                    href={
+                      params.lang === 'hakka'
+                        ? 'https://hakka.dict.edu.tw/'
+                        : 'https://sutian.moe.edu.tw/'
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[40px] items-center rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-xs font-black text-amber-800 hover:bg-amber-50"
+                  >
+                    📖 查辭典發音
+                  </a>
+                ) : (
+                  onSelectNode && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onSelectNode(card.idx, card.phrase, card.phrase)
+                      }
+                      className="inline-flex min-h-[40px] items-center rounded-lg border border-sky-300 bg-white px-2.5 py-1 text-xs font-black text-sky-800 hover:bg-sky-100"
+                    >
+                      🔊 聽發音
+                    </button>
+                  )
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {labels[0] && (
+        <div className="text-center text-xs font-black text-slate-500">
+          {labels[0].text}
+        </div>
+      )}
+    </div>
+  );
+}
+
 

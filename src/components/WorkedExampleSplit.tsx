@@ -26,13 +26,18 @@ export function WorkedExampleSplit({
   );
   const [trapChecked, setTrapChecked] = useState(false);
   const [thoughtChecked, setThoughtChecked] = useState(false);
+  const [lastStepChoice, setLastStepChoice] = useState<number | null>(null);
 
   useEffect(() => {
     setRevealedCount(data.keepStepCardVisible ? data.steps.length : 1);
     setTrapChecked(false);
     setThoughtChecked(false);
+    setLastStepChoice(null);
   }, [data]);
 
+  const interactiveLast = data.interactiveLastStep;
+  const lastStepSolved =
+    !interactiveLast || lastStepChoice === interactiveLast.answerIndex;
   const allRevealed = revealedCount >= data.steps.length;
 
   return (
@@ -55,7 +60,7 @@ export function WorkedExampleSplit({
             type="button"
             onClick={onDismiss}
             aria-label="收起示範卡"
-            className="shrink-0 rounded-lg bg-white/80 p-1.5 text-slate-500 hover:bg-white hover:text-slate-800"
+            className="min-h-[40px] min-w-[40px] shrink-0 rounded-lg bg-white/80 p-1.5 text-slate-500 hover:bg-white hover:text-slate-800"
           >
             <X className="h-4 w-4" />
           </button>
@@ -71,6 +76,54 @@ export function WorkedExampleSplit({
 
           <ol className="space-y-1.5">
             {data.steps.slice(0, revealedCount).map((step, idx) => {
+              const isMaskedFinal =
+                interactiveLast &&
+                !lastStepSolved &&
+                idx === data.steps.length - 1;
+              if (isMaskedFinal) {
+                return (
+                  <li
+                    key={idx}
+                    className="rounded-xl border-2 border-dashed border-sky-300 bg-sky-50/80 p-3"
+                  >
+                    <div className="text-xs font-black text-sky-900 sm:text-sm">
+                      ✍️ 換你完成最後一步：{interactiveLast.prompt}
+                    </div>
+                    <div className="mt-2 grid gap-1.5">
+                      {interactiveLast.options.map((opt, optIdx) => {
+                        const picked = lastStepChoice === optIdx;
+                        const isWrong = picked && optIdx !== interactiveLast.answerIndex;
+                        return (
+                          <button
+                            key={optIdx}
+                            type="button"
+                            onClick={() => {
+                              setLastStepChoice(optIdx);
+                              if (optIdx === interactiveLast.answerIndex) {
+                                onActiveStepChange?.(idx);
+                                onSpeakStep?.(step);
+                              }
+                            }}
+                            className={`min-h-[44px] w-full rounded-lg border px-3 py-2 text-left text-xs font-bold transition sm:text-sm ${
+                              isWrong
+                                ? 'border-rose-300 bg-rose-50 text-rose-800'
+                                : 'border-sky-200 bg-white text-slate-800 hover:border-sky-400 hover:bg-sky-100/60'
+                            }`}
+                          >
+                            {opt}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {lastStepChoice !== null &&
+                      lastStepChoice !== interactiveLast.answerIndex && (
+                        <div className="mt-2 text-xs font-bold text-rose-700">
+                          再想一下喔！{interactiveLast.feedback}
+                        </div>
+                      )}
+                  </li>
+                );
+              }
               const isStepActive = activeStepIndex === idx;
               return (
                 <li key={idx}>
@@ -80,7 +133,7 @@ export function WorkedExampleSplit({
                       onActiveStepChange?.(idx);
                       onSpeakStep?.(step);
                     }}
-                    className={`w-full rounded-lg px-2.5 py-1.5 text-left text-xs leading-relaxed font-bold transition sm:text-sm ${
+                    className={`min-h-[40px] w-full rounded-lg px-2.5 py-1.5 text-left text-xs leading-relaxed font-bold transition sm:text-sm ${
                       isStepActive
                         ? 'bg-emerald-100 text-emerald-950 ring-2 ring-emerald-500'
                         : 'bg-emerald-50/70 text-slate-800 hover:bg-emerald-100/70'
@@ -93,6 +146,12 @@ export function WorkedExampleSplit({
             })}
           </ol>
 
+          {interactiveLast && lastStepSolved && (
+            <div className="mt-2 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-black text-emerald-800">
+              ✓ 完成步驟演練！{interactiveLast.feedback}
+            </div>
+          )}
+
           {!data.keepStepCardVisible && !allRevealed && (
             <button
               type="button"
@@ -101,7 +160,7 @@ export function WorkedExampleSplit({
                 setRevealedCount(nextCount);
                 onActiveStepChange?.(nextCount - 1);
               }}
-              className="mt-2.5 inline-flex items-center gap-1 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-black text-emerald-800 hover:bg-emerald-100"
+              className="mt-2.5 inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-black text-emerald-800 hover:bg-emerald-100"
             >
               <span>
                 看下一步 ({revealedCount}/{data.steps.length})
@@ -125,7 +184,7 @@ export function WorkedExampleSplit({
             type="button"
             onClick={() => setTrapChecked((prev) => !prev)}
             aria-pressed={trapChecked}
-            className={`mt-2.5 self-start rounded-xl border px-3 py-1 text-xs font-black transition ${
+            className={`mt-2.5 min-h-[40px] self-start rounded-xl border px-3 py-1.5 text-xs font-black transition ${
               trapChecked
                 ? 'border-emerald-300 bg-emerald-100 text-emerald-800'
                 : 'border-rose-300 bg-white text-rose-700 hover:bg-rose-100'
@@ -146,7 +205,7 @@ export function WorkedExampleSplit({
             type="button"
             onClick={() => setThoughtChecked((prev) => !prev)}
             aria-pressed={thoughtChecked}
-            className={`shrink-0 rounded-lg border px-2.5 py-1 text-[11px] font-black transition ${
+            className={`min-h-[40px] shrink-0 rounded-lg border px-2.5 py-1.5 text-xs font-black transition ${
               thoughtChecked
                 ? 'border-emerald-300 bg-emerald-100 text-emerald-800'
                 : 'border-indigo-300 bg-white text-indigo-700 hover:bg-indigo-100'

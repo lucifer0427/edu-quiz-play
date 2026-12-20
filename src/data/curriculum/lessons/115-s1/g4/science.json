@@ -62,7 +62,17 @@
             ],
             "commonErrorContrast": "只看地面有沒有長草或樹木，卻忽略海拔高度、坡度陡緩與水流速度的地形差異。",
             "selfExplanationPrompt": "想一想：為什麼早期的村莊與稻田大多建立在平坦的平原或河岸旁，而不是陡峭的懸崖上？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "地形的差異不只在於樹木多少，還包含高度、坡度與地表岩石沙土分布！",
+                "不核對條件，直接「只看地面有沒有長草或樹木，卻忽略海拔高度、坡度陡緩與水流速度的地」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "地形的差異不只在於樹木多少，還包含高度、坡度與地表岩石沙土分布！"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u1"
         },
@@ -86,7 +96,32 @@
             "feedbackCorrect": "判斷精準！看海拔高度、起伏坡度與地表組成，就能清楚辨別各種地形。",
             "feedbackRetry": "再想想，分類高山、丘陵與平原時，最關鍵的是哪兩項地勢條件？"
           },
-          "factGroundingSourceId": "115-s1/g4/science#u1"
+          "factGroundingSourceId": "115-s1/g4/science#u1",
+          "warmupChecks": [
+            {
+              "prompt": "考察家鄉戶外環境時，哪一項特徵最能區分「高山地形」與「平原地形」？",
+              "options": [
+                "操場旗桿在正午時刻的高低變化",
+                "海拔高度與坡度陡緩的明顯差異",
+                "天空當天的雲朵形狀是否像棉花糖",
+                "路旁經過的汽車車牌顏色深淺"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "判斷精準！看海拔高度、起伏坡度與地表組成，就能清楚辨別各種地形。",
+              "feedbackRetry": "再想想，分類高山、丘陵與平原時，最關鍵的是哪兩項地勢條件？"
+            },
+            {
+              "prompt": "迷思排雷：解「【活動1-1】地表環境有什麼」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「只看地面有沒有長草或樹木，卻忽略海拔高度、坡度陡緩與」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「只看地面有沒有長草或樹木，卻忽略海拔高度、坡度陡」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「只看地面有沒有長草或樹木，卻忽略海拔高度、坡度陡」喔！"
+            }
+          ]
         }
       ]
     },
@@ -164,7 +199,17 @@
             ],
             "commonErrorContrast": "把「透水快的量筒水很多」誤會成「土壤很會吸水保水」──正好相反，水全流下去了，代表留在土壤裡的所剩無幾！",
             "selfExplanationPrompt": "想一想：用相同力氣把三種微濕的土壤搓成圓條，哪一種最不容易斷裂、可拿來捏陶土杯子？為什麼？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "倒水量、土量、漏斗大小都必須維持相同，結果才可靠！",
+                "不核對條件，直接「把「透水快的量筒水很多」誤會成「土壤很會吸水保水」──正好相反，」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "倒水量、土量、漏斗大小都必須維持相同，結果才可靠！"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u1"
         },
@@ -282,7 +327,32 @@
             "feedbackCorrect": "控制變因觀念正確！只讓「水量／流速大小」不同，其餘地形條件保持一致，就能單純看到水量帶來的侵蝕差距。（完整重點：保持土堆坡度與土壤相同，分別使用細孔小灑水器與大口水壺澆水比較）",
             "feedbackRetry": "想單純測出「水量多少」造成的影響，坡度和土質可以同時亂改嗎？"
           },
-          "factGroundingSourceId": "115-s1/g4/science#u1"
+          "factGroundingSourceId": "115-s1/g4/science#u1",
+          "warmupChecks": [
+            {
+              "prompt": "在課堂「小土堆流水實驗」中，想要清楚比較水量大小對土壤侵蝕的影響，應改變哪一項操作變因？",
+              "options": [
+                "一組在陡坡用土堆，另一組改在平放的大理石桌上澆水",
+                "兩組同時改變土壤種類、斜坡傾斜度以及澆水總時間長短",
+                "在水中大量倒入洗碗精看泡泡會不會把小土丘全部淹沒",
+                "保持土堆坡度與土壤相同"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "控制變因觀念正確！只讓「水量／流速大小」不同，其餘地形條件保持一致，就能單純看到水量帶來的侵蝕差距。（完整重點：保持土堆坡度與土壤相同，分別使用細孔小灑水器與大口水壺澆水比較）",
+              "feedbackRetry": "想單純測出「水量多少」造成的影響，坡度和土質可以同時亂改嗎？"
+            },
+            {
+              "prompt": "迷思排雷：解「【活動2-1】變動的大地」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「把河流「凹岸（水急被掏空處）」和「凸岸（水緩堆出沙洲」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「把河流「凹岸（水急被掏空處）」和「凸岸（水緩堆出」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「把河流「凹岸（水急被掏空處）」和「凸岸（水緩堆出」喔！"
+            }
+          ]
         }
       ]
     },
@@ -360,7 +430,17 @@
             ],
             "commonErrorContrast": "以為把山坡鋪成全密封平滑水泥地最穩固乾淨──其實底層沒樹根拉住且無處滲水，反而讓周邊低窪區或邊坡承受更大的積水與沖刷壓力。",
             "selfExplanationPrompt": "找找看自己學校校園裡有哪些地方設計成草地、生態池或有縫隙的透水磚步道？它們在下大雨時幫忙擔當了什麼任務？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "選擇方案乙！真正好的建設是與自然排水和植物合作，而不是把大地全封死。",
+                "不核對條件，直接「以為把山坡鋪成全密封平滑水泥地最穩固乾淨──其實底層沒樹根拉住且」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "選擇方案乙！真正好的建設是與自然排水和植物合作，而不是把大地全封死。"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u1"
         },
@@ -653,7 +733,17 @@
             ],
             "commonErrorContrast": "以為盆栽只要偶爾擦擦葉面灰塵就夠，忘記陽光（能量）與水分（運輸撐起細胞）才是生命引擎的基本燃料！",
             "selfExplanationPrompt": "想一想：如果在酷熱乾燥的沙漠裡種下一株每天都要泡在水裡的睡蓮，或是把耐旱沙漠仙人掌泡在水缸深處兩週，分別會發生什麼事？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "陽光與水分是維持植物生命活動最關鍵的環境條件之一，缺一就難以存活！",
+                "不核對條件，直接「以為盆栽只要偶爾擦擦葉面灰塵就夠，忘記陽光（能量）與水分（運輸撐」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "陽光與水分是維持植物生命活動最關鍵的環境條件之一，缺一就難以存活！"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u2"
         },
@@ -677,7 +767,32 @@
             "feedbackCorrect": "完美連結結構與功能！葉片面積大小正是對環境「光線夠不夠」跟「水夠不夠」做的最佳調整。",
             "feedbackRetry": "對比森林裡陰暗多雨，而沙漠裡陽光超強又極缺水──兩者面對的生存挑戰各自該把葉面積變大還是變小？"
           },
-          "factGroundingSourceId": "115-s1/g4/science#u2"
+          "factGroundingSourceId": "115-s1/g4/science#u2",
+          "warmupChecks": [
+            {
+              "prompt": "為什麼熱帶雨林裡許多林下植物葉片長得特別寬大翠綠，而乾旱沙漠裡的仙人掌卻把葉片退化成細細的尖刺？",
+              "options": [
+                "因為仙人掌討厭鳥類唱歌才故意生氣變尖",
+                "因為熱帶雨林的雨點太大會把小葉子打成寬葉",
+                "兩種植物原本其實是同一棵，只是剪刀修剪形狀不同",
+                "寬葉有助於陰暗林下爭取更多微弱陽光"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完美連結結構與功能！葉片面積大小正是對環境「光線夠不夠」跟「水夠不夠」做的最佳調整。",
+              "feedbackRetry": "對比森林裡陰暗多雨，而沙漠裡陽光超強又極缺水──兩者面對的生存挑戰各自該把葉面積變大還是變小？"
+            },
+            {
+              "prompt": "迷思排雷：解「【活動1-1】認識生物生存的環境」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「以為盆栽只要偶爾擦擦葉面灰塵就夠，忘記陽光（能量）與」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「以為盆栽只要偶爾擦擦葉面灰塵就夠，忘記陽光（能量」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「以為盆栽只要偶爾擦擦葉面灰塵就夠，忘記陽光（能量」喔！"
+            }
+          ]
         }
       ]
     },
@@ -758,7 +873,17 @@
             ],
             "commonErrorContrast": "以為水池跟溪流都是「淡水」所以植物種類一定一樣──忽略水流快慢與底部石頭泥土會決定植物留不留得住！",
             "selfExplanationPrompt": "想一想：生活在水和鹽水交會、每天還會淹水再露出的河口泥灘（像淡水紅樹林），那裡的水筆仔跟招潮蟹面臨什麼比一般水田更艱難的考驗？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "「水流速度」直接篩選出誰能在該水域定居──水流平緩靜水區才適合漂浮水生植物聚居！",
+                "不核對條件，直接「以為水池跟溪流都是「淡水」所以植物種類一定一樣──忽略水流快慢與」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "「水流速度」直接篩選出誰能在該水域定居──水流平緩靜水區才適合漂浮水生植物聚居！"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u2"
         },
@@ -782,7 +907,32 @@
             "feedbackCorrect": "抓住關鍵！河口半鹹水與每日漲退潮交錯，讓紅樹林發展出耐鹽過濾跟呼吸根等超強絕活。",
             "feedbackRetry": "想想河口靠海邊，水喝起來是什麼味道？水位一天早晚又會發生什麼明顯升降變化？"
           },
-          "factGroundingSourceId": "115-s1/g4/science#u2"
+          "factGroundingSourceId": "115-s1/g4/science#u2",
+          "warmupChecks": [
+            {
+              "prompt": "考察「溪流」與「海邊出海口紅樹林」這兩個水域環境時，哪一項水質特性是分辨兩者最直接的條件？",
+              "options": [
+                "水流是否含明顯鹽分與是否隨潮汐定時漲退潮",
+                "溪流裡頭的水一定是透明的，紅樹林里的水一定是紅色的",
+                "溪流全都在高山海拔五千公尺，紅樹林則全都懸在半空中",
+                "溪水裡面完全沒有任何氧氣，海水才有一點點空氣"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "抓住關鍵！河口半鹹水與每日漲退潮交錯，讓紅樹林發展出耐鹽過濾跟呼吸根等超強絕活。",
+              "feedbackRetry": "想想河口靠海邊，水喝起來是什麼味道？水位一天早晚又會發生什麼明顯升降變化？"
+            },
+            {
+              "prompt": "迷思排雷：解「【活動1-2】拜訪水域環境」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「以為水池跟溪流都是「淡水」所以植物種類一定一樣──忽」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「以為水池跟溪流都是「淡水」所以植物種類一定一樣─」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「以為水池跟溪流都是「淡水」所以植物種類一定一樣─」喔！"
+            }
+          ]
         }
       ]
     },
@@ -1237,7 +1387,15 @@
                 "text": "停止振動時聲音立刻停止",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "incidentAngle",
+              "label": "調整入射角",
+              "min": 10,
+              "max": 80,
+              "step": 10,
+              "unit": "°"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u3"
         },
@@ -1258,7 +1416,17 @@
             ],
             "commonErrorContrast": "以為發聲音叉「看起來靜止沒動」，忽略人眼無法看清每秒數百次的微細高速振動，必須靠水面水花或彈跳豆子來顯像。",
             "selfExplanationPrompt": "想一想：把幾顆小綠豆放在大鼓鼓面上再用力敲鼓邊，綠豆的跳動代表什麼意思？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "手一握停振動，聲音便瞬間中止，證實發聲必伴隨振動！",
+                "不核對條件，直接「以為發聲音叉「看起來靜止沒動」，忽略人眼無法看清每秒數百次的微細」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "手一握停振動，聲音便瞬間中止，證實發聲必伴隨振動！"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u3"
         },
@@ -1326,7 +1494,15 @@
                 "text": "離發聲體愈遠聽起來愈小",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "incidentAngle",
+              "label": "調整入射角",
+              "min": 10,
+              "max": 80,
+              "step": 10,
+              "unit": "°"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u3"
         },
@@ -1415,7 +1591,15 @@
                 "text": "真空沒有介質聲音無法傳播",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "incidentAngle",
+              "label": "調整入射角",
+              "min": 10,
+              "max": 80,
+              "step": 10,
+              "unit": "°"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u3"
         },
@@ -1515,7 +1699,15 @@
                 "text": "光線進眼睛物體才會被看見",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "incidentAngle",
+              "label": "調整入射角",
+              "min": 10,
+              "max": 80,
+              "step": 10,
+              "unit": "°"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u3"
         },
@@ -1615,7 +1807,15 @@
                 "text": "影子和光源永遠在相反方向",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "incidentAngle",
+              "label": "調整入射角",
+              "min": 10,
+              "max": 80,
+              "step": 10,
+              "unit": "°"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u3"
         },
@@ -1671,7 +1871,32 @@
             "feedbackCorrect": "驗證準確！光沒有魔法自行拐過不透光障礙，一移歪第二片孔洞就立刻被擋下啦！（完整重點：看不到光點了，因為光線沿直線前進，被中間沒孔處的不透光紙板直接擋住）",
             "feedbackRetry": "光線在均勻空氣中自己會轉彎嗎？第二片紙板移開 2 公分後，光線直直向前走會撞到孔還是撞到紙板？"
           },
-          "factGroundingSourceId": "115-s1/g4/science#u3"
+          "factGroundingSourceId": "115-s1/g4/science#u3",
+          "warmupChecks": [
+            {
+              "prompt": "課堂上把三片中央都刺了一個小洞的厚紙板立在桌上對齊排成一直線，後方放一片不透光白紙當紙屏。在最前方第一片紙板小孔外開手電筒照射，如果將「中間第二片紙板」往右移動 2 公分錯開孔洞，後方白紙屏上還能看到手電筒透出的圓亮光點嗎？",
+              "options": [
+                "會在白色紙屏上立刻變出七道彩虹並發出鈴聲",
+                "看不到光點了，因為光線沿直線前進",
+                "看得到，因為光線碰到紙板會自動左轉彎繞過障礙鑽進孔裡",
+                "光線雖然稍微變暗但依然會穿透厚實黑紙板直直噴出"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "驗證準確！光沒有魔法自行拐過不透光障礙，一移歪第二片孔洞就立刻被擋下啦！（完整重點：看不到光點了，因為光線沿直線前進，被中間沒孔處的不透光紙板直接擋住）",
+              "feedbackRetry": "光線在均勻空氣中自己會轉彎嗎？第二片紙板移開 2 公分後，光線直直向前走會撞到孔還是撞到紙板？"
+            },
+            {
+              "prompt": "迷思排雷：解「【活動2-2】光如何行進」相關題目時，哪個做法能避開常見錯誤？",
+              "options": [
+                "先檢查並避免「把光源和影子的遠近大小關係記反──誤以為東西離手電筒」",
+                "只看題目第一個數字就立刻選出答案",
+                "不需要核對條件或關鍵字直接作答"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！你成功避開「把光源和影子的遠近大小關係記反──誤以為東西離手」這個陷阱！",
+              "feedbackRetry": "再讀一次避錯提醒：別踩到「把光源和影子的遠近大小關係記反──誤以為東西離手」喔！"
+            }
+          ]
         }
       ]
     },
@@ -1715,7 +1940,15 @@
                 "text": "潛望鏡與後照鏡皆應用反射",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "incidentAngle",
+              "label": "調整入射角",
+              "min": 10,
+              "max": 80,
+              "step": 10,
+              "unit": "°"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u3"
         },
@@ -1815,7 +2048,15 @@
                 "text": "強光反光避免直射損傷視力",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "incidentAngle",
+              "label": "調整入射角",
+              "min": 10,
+              "max": 80,
+              "step": 10,
+              "unit": "°"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u3"
         },
@@ -1847,7 +2088,17 @@
             ],
             "commonErrorContrast": "以為戴上入耳式耳機開最大聲蓋過旁邊馬路噪音就「完全不傷耳朵」──其實耳機直接在極近距離把高分貝聲波打進耳膜，對聽力的破壞比遠處吵雜馬路還嚴重上許多！",
             "selfExplanationPrompt": "注意過台灣越來越多行人穿越道會伴隨著「布穀聲（東西向）」或「鳥叫啁啾聲（南北向）」嗎？這個貼心的設計除了告訴我們綠燈外，幫助了誰安心自己過馬路？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "尊重別人休息的安寧與夜晚黑夜權益，就是最文明成熟的現代科學城市態度！",
+                "不核對條件，直接「以為戴上入耳式耳機開最大聲蓋過旁邊馬路噪音就「完全不傷耳朵」──」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "尊重別人休息的安寧與夜晚黑夜權益，就是最文明成熟的現代科學城市態度！"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u3"
         },
@@ -1998,7 +2249,14 @@
                 "text": "檢視電流完整形成通路發亮",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "closed",
+              "label": "切換開關通斷",
+              "min": 0,
+              "max": 1,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u4"
         },
@@ -2087,7 +2345,14 @@
                 "text": "觀察開關彈片切斷即變斷路",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "closed",
+              "label": "切換開關通斷",
+              "min": 0,
+              "max": 1,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u4"
         },
@@ -2176,7 +2441,14 @@
                 "text": "電池串聯高亮與並聯耐久",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "closed",
+              "label": "切換開關通斷",
+              "min": 0,
+              "max": 1,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u4"
         },
@@ -2265,7 +2537,14 @@
                 "text": "了解並聯各自發亮互不干擾",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "closed",
+              "label": "切換開關通斷",
+              "min": 0,
+              "max": 1,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u4"
         },
@@ -2365,7 +2644,14 @@
                 "text": "了解電流反接控制馬達轉向",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "closed",
+              "label": "切換開關通斷",
+              "min": 0,
+              "max": 1,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u4"
         },
@@ -2455,7 +2741,14 @@
                 "text": "通電閉合安全防過載",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "closed",
+              "label": "切換開關通斷",
+              "min": 0,
+              "max": 1,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u4"
         },
@@ -2487,7 +2780,17 @@
             ],
             "commonErrorContrast": "以為「教室 1.5 伏特電池摸了不會痛，所以家裡 110 伏特壁插拿鐵釘或濕手測試一下頂多稍微麻麻的」──家庭用電足以引起心臟停止跳動或致命嚴重電擊與火災！",
             "selfExplanationPrompt": "注意過很多插在冰箱後面或電視櫃後方好幾年都沒拔出來的插頭上面常常卡滿厚厚的黑灰塵嗎？為什麼消防隊總叮嚀大家要定期擦乾拔下清理插座積塵？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "學會這些防呆檢視，全家都能把用電意外降到最低點！",
+                "不核對條件，直接「以為「教室 1.5 伏特電池摸了不會痛，所以家裡 110 伏特壁」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "學會這些防呆檢視，全家都能把用電意外降到最低點！"
+            }
           },
           "factGroundingSourceId": "115-s1/g4/science#u4"
         },

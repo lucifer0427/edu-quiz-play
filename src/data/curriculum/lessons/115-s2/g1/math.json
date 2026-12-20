@@ -43,7 +43,14 @@
                 "text": "數到50",
                 "anchorPointId": "end"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 50,
+              "step": 5
+            }
           },
           "factGroundingSourceId": "115-s2/g1/math#u1"
         },
@@ -137,7 +144,14 @@
                 "text": "先湊滿 10 再往後數",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 18,
+              "step": 2
+            }
           },
           "factGroundingSourceId": "115-s2/g1/math#u2"
         },
@@ -337,7 +351,14 @@
                 "text": "往回倒數找剩餘數量",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 0,
+              "max": 18,
+              "step": 2
+            }
           },
           "factGroundingSourceId": "115-s2/g1/math#u4"
         },
@@ -541,7 +562,14 @@
                 "text": "99加1＝100",
                 "anchorPointId": "end"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlight",
+              "label": "數線跳格觀察",
+              "min": 50,
+              "max": 100,
+              "step": 5
+            }
           },
           "factGroundingSourceId": "115-s2/g1/math#u6"
         },
@@ -634,7 +662,14 @@
                 "text": "1 個十換 10 個一",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "value",
+              "label": "調整位值積木",
+              "min": 0,
+              "max": 999,
+              "step": 10
+            }
           },
           "factGroundingSourceId": "115-s2/g1/math#u7"
         },
@@ -727,7 +762,14 @@
                 "text": "十位與個位分開對齊",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "value",
+              "label": "調整位值積木",
+              "min": 0,
+              "max": 999,
+              "step": 10
+            }
           },
           "factGroundingSourceId": "115-s2/g1/math#u8"
         },

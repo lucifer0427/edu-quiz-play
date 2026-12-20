@@ -43,7 +43,15 @@
                 "text": "先化成同分母再運算",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           },
           "factGroundingSourceId": "115-s2/g6/math#u1"
         },
@@ -81,7 +89,15 @@
                 "text": "例題分數 4/5",
                 "anchorPointId": "top"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           }
         },
         {
@@ -261,6 +277,19 @@
           "factGroundingSourceId": "115-s2/g6/math#u3"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第三單元 柱體體積與表面積：解題關鍵字與算式轉換",
+          "narrationText": "在「第三單元 柱體體積與表面積」裡，動筆計算前先找出關鍵條件，再把題意翻譯成算式或圖解，就不容易算錯！",
+          "cognitiveChunks": [
+            "核心抓重點：柱體體積＝底面積 × 柱高（角柱、圓柱都適用）",
+            "應用檢核：圓柱展開後＝2 個圓底面 ＋ 1 個長方形側面",
+            "避錯提醒：算側面長方形時誤把「底面積」乘以柱高，或表面積忘記加「2 個」底面。"
+          ],
+          "factGroundingSourceId": "115-s2/g6/math#u3"
+        },
+        {
           "sceneId": "g6s2-u3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "分開算柱體的「底面積」與「側面積」",
@@ -300,7 +329,15 @@
                 "text": "高 5 cm",
                 "anchorPointId": "height"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "base",
+              "label": "調整底邊長度",
+              "min": 2,
+              "max": 16,
+              "step": 1,
+              "unit": "cm"
+            }
           }
         },
         {
@@ -364,7 +401,15 @@
                 "text": "比較量看倍數",
                 "anchorPointId": "part"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "scaleFactor",
+              "label": "擴分倍率觀察",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "unit": "倍"
+            }
           },
           "factGroundingSourceId": "115-s2/g6/math#u4"
         },
@@ -608,6 +653,29 @@
             "百分率越大 → 可能性越高",
             "百分率越小 → 可能性越低"
           ],
+          "factGroundingSourceId": "115-s2/g6/math#u6"
+        },
+        {
+          "sceneId": "s-spatial-3d",
+          "componentType": "SPATIAL_3D_SCENE",
+          "title": "立體展開：第六單元 圓形圖",
+          "narrationText": "拖動展開滑桿，看看圓柱的側面展開後會變成什麼形狀？",
+          "cognitiveChunks": [
+            "拖動觀察「第六單元 圓形圖」的空間結構",
+            "對照圖解中的面、邊或相對位置變化"
+          ],
+          "spatial3dSpec": {
+            "modelType": "CYLINDER_UNFOLD",
+            "params": {
+              "radius": 3,
+              "height": 5,
+              "unit": "cm"
+            },
+            "allowedControls": [
+              "UNFOLD_SLIDER",
+              "ORBIT_RESET"
+            ]
+          },
           "factGroundingSourceId": "115-s2/g6/math#u6"
         },
         {

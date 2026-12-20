@@ -26,29 +26,41 @@
           ],
           "analogyAnchor": "就像每個名字都有正裝和大寫頭銜，字母也有大寫（領頭用）和小寫（平時寫詞用）。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "形狀相同（大小不同）",
-              "leftPoints": [
-                "C / c、O / o、S / s",
-                "只差在格線高低與大小"
-              ],
-              "rightTitle": "容易混淆的方向雙胞胎",
-              "rightPoints": [
-                "b 肚子向右、d 肚子向左",
-                "p 圓圈向右、q 圓圈向左"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "形狀相同（大小不同）",
+                  "pronunciation": "English",
+                  "meaning": "C / c、O / o、S / s",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "形狀相同（大小不同）",
+                  "pronunciation": "English",
+                  "meaning": "只差在格線高低與大小",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "容易混淆的方向雙胞胎",
+                  "pronunciation": "English",
+                  "meaning": "b 肚子向右、d 肚子向左",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "容易混淆的方向雙胞胎",
+                  "pronunciation": "English",
+                  "meaning": "p 圓圈向右、q 圓圈向左",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "C/c, O/o 同形",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "b/d, p/q 辨方向",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -233,29 +245,41 @@
           ],
           "analogyAnchor": "心情就像天空的晴雨變化，用「How are you?」問候，就是幫朋友撐起一把關心的傘。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "心情情緒詞",
-              "leftPoints": [
-                "happy（開心的）",
-                "sad（難過的）、angry（生氣的）"
-              ],
-              "rightTitle": "身體感受詞",
-              "rightPoints": [
-                "tired（累的）",
-                "hungry（肚子餓的）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "心情情緒詞",
+                  "pronunciation": "English",
+                  "meaning": "happy（開心的）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "心情情緒詞",
+                  "pronunciation": "English",
+                  "meaning": "sad（難過的）、angry（生氣的）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "身體感受詞",
+                  "pronunciation": "English",
+                  "meaning": "tired（累的）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "身體感受詞",
+                  "pronunciation": "English",
+                  "meaning": "hungry（肚子餓的）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "happy / sad",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "tired/hungry",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -339,29 +363,41 @@
           ],
           "analogyAnchor": "看故事前先看插圖和標題，就像看電影前先看預告片，能幫我們更快聽懂故事。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "How are you?",
-              "leftPoints": [
-                "問心情或近況（你好嗎？）",
-                "答：I am fine, thank you."
-              ],
-              "rightTitle": "How old are you?",
-              "rightPoints": [
-                "問年齡（你幾歲？）",
-                "答：I am nine years old."
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "How are you?",
+                  "pronunciation": "English",
+                  "meaning": "問心情或近況（你好嗎？）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "How are you?",
+                  "pronunciation": "English",
+                  "meaning": "答：I am fine, thank you.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "How old are you?",
+                  "pronunciation": "English",
+                  "meaning": "問年齡（你幾歲？）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "How old are you?",
+                  "pronunciation": "English",
+                  "meaning": "答：I am nine years old.",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "問近況用are you",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "問年齡加old",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -445,29 +481,41 @@
           ],
           "analogyAnchor": "在玩具店看到沒見過的新玩具，指著它問「What is this?」，店員就會用「It is a ...」介紹給你。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "問這是什麼？",
-              "leftPoints": [
-                "What is this?",
-                "答：It is a robot."
-              ],
-              "rightTitle": "確認是不是某玩具？",
-              "rightPoints": [
-                "Is it a ball?",
-                "答：Yes, it is."
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "問這是什麼？",
+                  "pronunciation": "English",
+                  "meaning": "What is this?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "問這是什麼？",
+                  "pronunciation": "English",
+                  "meaning": "答：It is a robot.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "確認是不是某玩具？",
+                  "pronunciation": "English",
+                  "meaning": "Is it a ball?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "確認是不是某玩具？",
+                  "pronunciation": "English",
+                  "meaning": "答：Yes, it is.",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "指物問 What?",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "It is a ...",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -551,29 +599,41 @@
           ],
           "analogyAnchor": "聖誕樹上有紅色的彩球（red）、綠色的松葉（green）和黃色星星（yellow），把顏色和物品連起來就更好記。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "顏色問答",
-              "leftPoints": [
-                "問：What color is it?",
-                "答：It is red / blue."
-              ],
-              "rightTitle": "聖誕節慶",
-              "rightPoints": [
-                "Merry Christmas!",
-                "裝飾聖誕樹、交換禮物（gift）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "顏色問答",
+                  "pronunciation": "English",
+                  "meaning": "問：What color is it?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "顏色問答",
+                  "pronunciation": "English",
+                  "meaning": "答：It is red / blue.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "聖誕節慶",
+                  "pronunciation": "English",
+                  "meaning": "Merry Christmas!",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "聖誕節慶",
+                  "pronunciation": "English",
+                  "meaning": "裝飾聖誕樹、交換禮物（gift）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "顏色放名詞前面",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "聖誕祝福語",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -657,29 +717,41 @@
           ],
           "analogyAnchor": "把單字放進「數字盒、情緒盒、玩具盒、顏色盒」四個收納箱，考前複習一下就全部找得到。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "情緒 & 數字",
-              "leftPoints": [
-                "happy, sad, tired, hungry",
-                "one ~ ten（問答年齡）"
-              ],
-              "rightTitle": "玩具 & 顏色",
-              "rightPoints": [
-                "ball, doll, kite, car, robot",
-                "red, blue, yellow, green"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "情緒 & 數字",
+                  "pronunciation": "English",
+                  "meaning": "happy, sad, tired, hungry",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "情緒 & 數字",
+                  "pronunciation": "English",
+                  "meaning": "one ~ ten（問答年齡）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "玩具 & 顏色",
+                  "pronunciation": "English",
+                  "meaning": "ball, doll, kite, car, robot",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "玩具 & 顏色",
+                  "pronunciation": "English",
+                  "meaning": "red, blue, yellow, green",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "四大主題分類",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "字母W, X, Y, Z",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },

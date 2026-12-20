@@ -36,7 +36,15 @@
                 "text": "施力臂較長即可較省力平衡",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "effortArm",
+              "label": "調整施力臂格數",
+              "min": 1,
+              "max": 6,
+              "step": 1,
+              "unit": "格"
+            }
           },
           "factGroundingSourceId": "115-s2/g6/science#u1"
         },
@@ -137,7 +145,15 @@
                 "text": "動滑輪省半力卻費雙倍距",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "effortArm",
+              "label": "調整施力臂格數",
+              "min": 1,
+              "max": 6,
+              "step": 1,
+              "unit": "格"
+            }
           },
           "factGroundingSourceId": "115-s2/g6/science#u1"
         },
@@ -259,7 +275,15 @@
                 "text": "套同皮帶鍊條兩輪轉向同",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "distance",
+              "label": "調整磁鐵距離",
+              "min": 1,
+              "max": 5,
+              "step": 1,
+              "unit": "格"
+            }
           },
           "factGroundingSourceId": "115-s2/g6/science#u1"
         },
@@ -649,6 +673,30 @@
           "factGroundingSourceId": "115-s2/g6/science#u2"
         },
         {
+          "sceneId": "s-spatial-3d",
+          "componentType": "SPATIAL_3D_SCENE",
+          "title": "太空視角：3.地球的生態系（地球公轉與四季日照）",
+          "narrationText": "旋轉視角觀察地球繞太陽公轉時的傾斜角度，理解「3.地球的生態系」背後的晝夜與四季變化！",
+          "cognitiveChunks": [
+            "拖動觀察「3.地球的生態系」的空間結構",
+            "對照圖解中的面、邊或相對位置變化"
+          ],
+          "spatial3dSpec": {
+            "modelType": "EARTH_MOON_SUN",
+            "params": {
+              "mode": "seasons",
+              "length": 4,
+              "width": 4,
+              "height": 4,
+              "unit": "cm"
+            },
+            "allowedControls": [
+              "ORBIT_RESET"
+            ]
+          },
+          "factGroundingSourceId": "115-s2/g6/science#u2"
+        },
+        {
           "sceneId": "s3-warmup",
           "componentType": "WARMUP_CHECK",
           "title": "零扣血暖身小試",
@@ -950,7 +998,14 @@
                 "text": "減碳循環與棲地守護並行",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "activeStage",
+              "label": "切換循環階段",
+              "min": 0,
+              "max": 3,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s2/g6/science#u3"
         },

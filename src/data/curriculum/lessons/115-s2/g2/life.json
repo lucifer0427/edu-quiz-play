@@ -917,7 +917,14 @@
                 "text": "點看源頭減量與折袋妙法",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "activeStage",
+              "label": "切換循環階段",
+              "min": 0,
+              "max": 3,
+              "step": 1
+            }
           },
           "factGroundingSourceId": "115-s2/g2/life#u4"
         },

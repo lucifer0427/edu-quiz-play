@@ -26,29 +26,41 @@
           ],
           "analogyAnchor": "記英文數字 16 到 19 就像戴上同樣的帽子「-teen」，到了整十 20 時再換成「-ty」變成 twenty。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "16–19（字尾 -teen）",
-              "leftPoints": [
-                "sixteen (16)、seventeen (17)",
-                "eighteen (18)、nineteen (19)"
-              ],
-              "rightTitle": "整十 20（字尾 -ty）",
-              "rightPoints": [
-                "twenty (20)，不加 -teen",
-                "注意 eighteen 中間只有一個 t"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "16–19（字尾 -teen）",
+                  "pronunciation": "English",
+                  "meaning": "sixteen (16)、seventeen (17)",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "16–19（字尾 -teen）",
+                  "pronunciation": "English",
+                  "meaning": "eighteen (18)、nineteen (19)",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "整十 20（字尾 -ty）",
+                  "pronunciation": "English",
+                  "meaning": "twenty (20)，不加 -teen",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "整十 20（字尾 -ty）",
+                  "pronunciation": "English",
+                  "meaning": "注意 eighteen 中間只有一個 t",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "u0-l1",
-                "text": "16到19字尾teen",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "u0-l2",
-                "text": "20拼成twenty",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -133,29 +145,41 @@
           ],
           "analogyAnchor": "把天氣名詞 sun、rain、wind、cloud 加上「-y」小尾巴，就變成形容今天天氣的詞彙 sunny、rainy、windy、cloudy。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "詢問天氣",
-              "leftPoints": [
-                "How's the weather?",
-                "（今天天氣如何？）"
-              ],
-              "rightTitle": "回答天氣（It's + 天氣詞）",
-              "rightPoints": [
-                "sunny（晴朗）、rainy（下雨）",
-                "windy（有風）、cloudy（多雲）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "詢問天氣",
+                  "pronunciation": "English",
+                  "meaning": "How's the weather?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "詢問天氣",
+                  "pronunciation": "English",
+                  "meaning": "（今天天氣如何？）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "回答天氣（It's + 天氣詞）",
+                  "pronunciation": "English",
+                  "meaning": "sunny（晴朗）、rainy（下雨）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "回答天氣（It's + 天氣詞）",
+                  "pronunciation": "English",
+                  "meaning": "windy（有風）、cloudy（多雲）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "u1-l1",
-                "text": "問句How's開頭",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "u1-l2",
-                "text": "答句It's開頭",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -240,29 +264,41 @@
           ],
           "analogyAnchor": "英語問答就像面對面照鏡子：對方指著「你（you）」發問，輪到你回答時要指回「我（I）」，所以回答用 Yes, I am.。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "詢問對方（Are you ...?）",
-              "leftPoints": [
-                "Are you thirsty?（你渴嗎？）",
-                "Are you hungry?（你餓嗎？）"
-              ],
-              "rightTitle": "回答自己（I / I'm ...）",
-              "rightPoints": [
-                "肯定：Yes, I am.",
-                "否定：No, I'm not."
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "詢問對方（Are you ...?）",
+                  "pronunciation": "English",
+                  "meaning": "Are you thirsty?（你渴嗎？）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "詢問對方（Are you ...?）",
+                  "pronunciation": "English",
+                  "meaning": "Are you hungry?（你餓嗎？）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "回答自己（I / I'm ...）",
+                  "pronunciation": "English",
+                  "meaning": "肯定：Yes, I am.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "回答自己（I / I'm ...）",
+                  "pronunciation": "English",
+                  "meaning": "否定：No, I'm not.",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "u2-l1",
-                "text": "問句用Are you",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "u2-l2",
-                "text": "答句換成I am",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -347,29 +383,41 @@
           ],
           "analogyAnchor": "天氣是外在環境，主詞派「It」當代表；感覺是自己的心情或身體狀況，主詞派「I」當代表。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "Unit 1 天氣（主詞 It）",
-              "leftPoints": [
-                "How's the weather?",
-                "It's hot / sunny / cloudy."
-              ],
-              "rightTitle": "Unit 2 感覺（主詞 I）",
-              "rightPoints": [
-                "Are you hungry / thirsty?",
-                "I'm hungry / thirsty / happy."
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "Unit 1 天氣（主詞 It）",
+                  "pronunciation": "English",
+                  "meaning": "How's the weather?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "Unit 1 天氣（主詞 It）",
+                  "pronunciation": "English",
+                  "meaning": "It's hot / sunny / cloudy.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "Unit 2 感覺（主詞 I）",
+                  "pronunciation": "English",
+                  "meaning": "Are you hungry / thirsty?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "Unit 2 感覺（主詞 I）",
+                  "pronunciation": "English",
+                  "meaning": "I'm hungry / thirsty / happy.",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "u3-l1",
-                "text": "天氣主詞用It",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "u3-l2",
-                "text": "感覺主詞用I",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -455,29 +503,41 @@
           ],
           "analogyAnchor": "數量從 1 變成 2 以上時，句子要全套升級：is 升級成 are，this 升級成 these，It's 升級成 They're，水果字尾也要戴上 -s。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "單數（只有 1 個）",
-              "leftPoints": [
-                "What's this?",
-                "It's an apple. / a banana."
-              ],
-              "rightTitle": "複數（2 個以上）",
-              "rightPoints": [
-                "What are these?",
-                "They're apples. / bananas."
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "單數（只有 1 個）",
+                  "pronunciation": "English",
+                  "meaning": "What's this?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "單數（只有 1 個）",
+                  "pronunciation": "English",
+                  "meaning": "It's an apple. / a banana.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "複數（2 個以上）",
+                  "pronunciation": "English",
+                  "meaning": "What are these?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "複數（2 個以上）",
+                  "pronunciation": "English",
+                  "meaning": "They're apples. / bananas.",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "u4-l1",
-                "text": "單數this配It's",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "u4-l2",
-                "text": "複數用They're",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -563,29 +623,41 @@
           ],
           "analogyAnchor": "句子裡已經有動作詞「want（想要）」時，不能請 Are 來幫忙，要請助動詞「Do」站到句首當提問隊長。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "禮貌接受對方好意",
-              "leftPoints": [
-                "Yes, please.",
-                "I want some pizza, please."
-              ],
-              "rightTitle": "禮貌婉拒對方好意",
-              "rightPoints": [
-                "No, thank you.",
-                "（不用了，謝謝你。）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "禮貌接受對方好意",
+                  "pronunciation": "English",
+                  "meaning": "Yes, please.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "禮貌接受對方好意",
+                  "pronunciation": "English",
+                  "meaning": "I want some pizza, please.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "禮貌婉拒對方好意",
+                  "pronunciation": "English",
+                  "meaning": "No, thank you.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "禮貌婉拒對方好意",
+                  "pronunciation": "English",
+                  "meaning": "（不用了，謝謝你。）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "u5-l1",
-                "text": "Yes, please",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "u5-l2",
-                "text": "No, thanks",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -670,29 +742,41 @@
           ],
           "analogyAnchor": "全冊句型就像四把實用的英語鑰匙：問天氣用 How's、問感覺用 Are you、問物品複數用 What are these、問想要什麼用 Do you want。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "be 動詞疑問句（Are you）",
-              "leftPoints": [
-                "接形容詞：thirsty, hungry, happy",
-                "Are you thirsty?"
-              ],
-              "rightTitle": "助動詞疑問句（Do you）",
-              "rightPoints": [
-                "接一般動詞：want",
-                "Do you want some water?"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "be 動詞疑問句（Are you）",
+                  "pronunciation": "English",
+                  "meaning": "接形容詞：thirsty, hungry, happy",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "be 動詞疑問句（Are you）",
+                  "pronunciation": "English",
+                  "meaning": "Are you thirsty?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "助動詞疑問句（Do you）",
+                  "pronunciation": "English",
+                  "meaning": "接一般動詞：want",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "助動詞疑問句（Do you）",
+                  "pronunciation": "English",
+                  "meaning": "Do you want some water?",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "u6-l1",
-                "text": "形容詞搭配Are",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "u6-l2",
-                "text": "動詞want搭配Do",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },

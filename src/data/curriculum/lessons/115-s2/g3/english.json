@@ -26,29 +26,41 @@
           ],
           "analogyAnchor": "五個母音字母就像英語單字的發動機，幾乎每個單字裡面都找得到它們！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "課室英語指令",
-              "leftPoints": [
-                "Open your book, please.",
-                "Stand up. / Listen carefully."
-              ],
-              "rightTitle": "拼讀基礎觀察",
-              "rightPoints": [
-                "母音字母：a, e, i, o, u",
-                "比對字首(bed/red)與字尾(cat/cap)"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "課室英語指令",
+                  "pronunciation": "English",
+                  "meaning": "Open your book, please.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "課室英語指令",
+                  "pronunciation": "English",
+                  "meaning": "Stand up. / Listen carefully.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "拼讀基礎觀察",
+                  "pronunciation": "English",
+                  "meaning": "母音字母：a, e, i, o, u",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "拼讀基礎觀察",
+                  "pronunciation": "English",
+                  "meaning": "比對字首(bed/red)與字尾(cat/cap)",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "母音aeiou",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "辨字首與字尾",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -132,29 +144,41 @@
           ],
           "analogyAnchor": "就像一隻大象念起來「a elephant」會卡住，加上 n 變成「an elephant」就變得好唸又順口！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "單數（一隻）",
-              "leftPoints": [
-                "字首子音：a tiger, a monkey",
-                "字首母音：an elephant, an ant"
-              ],
-              "rightTitle": "複數（兩隻以上）",
-              "rightPoints": [
-                "不加 a / an",
-                "名詞字尾加 -s：two ducks, three bears"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "單數（一隻）",
+                  "pronunciation": "English",
+                  "meaning": "字首子音：a tiger, a monkey",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "單數（一隻）",
+                  "pronunciation": "English",
+                  "meaning": "字首母音：an elephant, an ant",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "複數（兩隻以上）",
+                  "pronunciation": "English",
+                  "meaning": "不加 a / an",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "複數（兩隻以上）",
+                  "pronunciation": "English",
+                  "meaning": "名詞字尾加 -s：two ducks, three bears",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "an接母音開頭",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "複數名詞加s",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -238,29 +262,41 @@
           ],
           "analogyAnchor": "就像運動會接力賽，有人跑得快（run）、有人跳得高（jump），互助合作就是最棒的 Teamwork！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "肯定能力",
-              "leftPoints": [
-                "Yes, I can.",
-                "A bird can fly.（接原形動詞）"
-              ],
-              "rightTitle": "否定能力",
-              "rightPoints": [
-                "No, I can't.（can't = cannot）",
-                "Let's help each other!"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "肯定能力",
+                  "pronunciation": "English",
+                  "meaning": "Yes, I can.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "肯定能力",
+                  "pronunciation": "English",
+                  "meaning": "A bird can fly.（接原形動詞）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "否定能力",
+                  "pronunciation": "English",
+                  "meaning": "No, I can't.（can't = cannot）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "否定能力",
+                  "pronunciation": "English",
+                  "meaning": "Let's help each other!",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "can接原形動詞",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "互相幫忙合作",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -344,29 +380,41 @@
           ],
           "analogyAnchor": "把動物卡和動作卡配對起來，還要檢查單字有沒有少寫字母（例如兔子 rabbit 有兩個 b）。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "動物與代名詞",
-              "leftPoints": [
-                "Can a dog jump?",
-                "Yes, it can.（單數動物用 it）"
-              ],
-              "rightTitle": "拼讀與拼字重點",
-              "rightPoints": [
-                "短母音 i：pig, big, dig",
-                "雙寫字母：rabbit（兩個 b）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "動物與代名詞",
+                  "pronunciation": "English",
+                  "meaning": "Can a dog jump?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "動物與代名詞",
+                  "pronunciation": "English",
+                  "meaning": "Yes, it can.（單數動物用 it）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "拼讀與拼字重點",
+                  "pronunciation": "English",
+                  "meaning": "短母音 i：pig, big, dig",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "拼讀與拼字重點",
+                  "pronunciation": "English",
+                  "meaning": "雙寫字母：rabbit（兩個 b）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "動物用it回答",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "短母音i押韻",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -450,29 +498,41 @@
           ],
           "analogyAnchor": "就像替可愛小怪獸畫自畫像，數清楚牠有幾個鼻子（a big nose）、幾隻眼睛（two big eyes），再用 has 介紹牠！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "描述怪獸外觀",
-              "leftPoints": [
-                "It's cute!（牠好可愛！）",
-                "It has two big eyes / a big nose."
-              ],
-              "rightTitle": "母親節節慶",
-              "rightPoints": [
-                "May（五月）第二個 Sunday（星期日）",
-                "Happy Mother's Day! I love you, Mom!"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "描述怪獸外觀",
+                  "pronunciation": "English",
+                  "meaning": "It's cute!（牠好可愛！）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "描述怪獸外觀",
+                  "pronunciation": "English",
+                  "meaning": "It has two big eyes / a big nose.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "母親節節慶",
+                  "pronunciation": "English",
+                  "meaning": "May（五月）第二個 Sunday（星期日）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "母親節節慶",
+                  "pronunciation": "English",
+                  "meaning": "Happy Mother's Day! I love you, Mom!",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "It配has不配have",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "五月May星期日",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -556,29 +616,41 @@
           ],
           "analogyAnchor": "就像打開家庭相簿，指著男生用 he、女生用 she，驕傲地向朋友介紹每位家人的工作與貢獻。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "家人稱謂 & 代名詞",
-              "leftPoints": [
-                "男生 (he)：father, brother, grandfather",
-                "女生 (she)：mother, sister, grandmother"
-              ],
-              "rightTitle": "職業介紹 & 性別平等",
-              "rightPoints": [
-                "He is a doctor. / She is a cook.",
-                "男女都能當醫生、護理師或警察"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "家人稱謂 & 代名詞",
+                  "pronunciation": "English",
+                  "meaning": "男生 (he)：father, brother, grandfather",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "家人稱謂 & 代名詞",
+                  "pronunciation": "English",
+                  "meaning": "女生 (she)：mother, sister, grandmother",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "職業介紹 & 性別平等",
+                  "pronunciation": "English",
+                  "meaning": "He is a doctor. / She is a cook.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "職業介紹 & 性別平等",
+                  "pronunciation": "English",
+                  "meaning": "男女都能當醫生、護理師或警察",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "男用he女用she",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "職業不分性別",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -662,29 +734,41 @@
           ],
           "analogyAnchor": "讀英文短文就像玩偵探解謎：圈出「family、cook、cakes」等認識的關鍵字，就能輕鬆看懂整段意思！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "疑問詞與代名詞",
-              "leftPoints": [
-                "Who is she? / Can you sing?",
-                "brother → he, sister → she, elephant → it"
-              ],
-              "rightTitle": "短母音 o & 閱讀",
-              "rightPoints": [
-                "dog, box, hot, pot, fox（短母音 o）",
-                "圈關鍵字看懂短文意思"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "疑問詞與代名詞",
+                  "pronunciation": "English",
+                  "meaning": "Who is she? / Can you sing?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "疑問詞與代名詞",
+                  "pronunciation": "English",
+                  "meaning": "brother → he, sister → she, elephant → it",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "短母音 o & 閱讀",
+                  "pronunciation": "English",
+                  "meaning": "dog, box, hot, pot, fox（短母音 o）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "短母音 o & 閱讀",
+                  "pronunciation": "English",
+                  "meaning": "圈關鍵字看懂短文意思",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "Who問人Can問能力",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "圈關鍵字讀短文",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },

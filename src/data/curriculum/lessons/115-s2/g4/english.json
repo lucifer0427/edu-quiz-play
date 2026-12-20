@@ -26,29 +26,41 @@
           ],
           "analogyAnchor": "拼 21 到 29 就像先把「20」twenty 放前面，中間牽一條連字號小橋，再把 1 到 9 接在後面；到 30 才換成 thirty。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "21–29（twenty-個位）",
-              "leftPoints": [
-                "twenty-three (23)、twenty-five (25)",
-                "twenty-eight (28)、twenty-nine (29)"
-              ],
-              "rightTitle": "30（thirty）與倍數",
-              "rightPoints": [
-                "30 是 thirty，13 才是 thirteen",
-                "5 的倍數：25, 30；偶數：22, 24, 26"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "21–29（twenty-個位）",
+                  "pronunciation": "English",
+                  "meaning": "twenty-three (23)、twenty-five (25)",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "21–29（twenty-個位）",
+                  "pronunciation": "English",
+                  "meaning": "twenty-eight (28)、twenty-nine (29)",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "30（thirty）與倍數",
+                  "pronunciation": "English",
+                  "meaning": "30 是 thirty，13 才是 thirteen",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "30（thirty）與倍數",
+                  "pronunciation": "English",
+                  "meaning": "5 的倍數：25, 30；偶數：22, 24, 26",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "u0-l1",
-                "text": "21-29用twenty",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "u0-l2",
-                "text": "30拼成thirty",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -149,7 +161,15 @@
                 "text": "to後接原形動詞",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "minute",
+              "label": "調整分鐘刻度",
+              "min": 0,
+              "max": 55,
+              "step": 5,
+              "unit": "分"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/english#u1"
         },
@@ -232,29 +252,41 @@
           ],
           "analogyAnchor": "現在進行式就像手機正在錄影的「ING 進行中」符號：不能只有動詞，前面一定要有 be 動詞 am 當電源，字尾還要加上 -ing。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "問句（正在做什麼）",
-              "leftPoints": [
-                "What are you doing?",
-                "（注意 be 動詞 are + doing）"
-              ],
-              "rightTitle": "答句（I am + 動詞-ing）",
-              "rightPoints": [
-                "I am drawing. / cooking.",
-                "I am reading. / writing."
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "問句（正在做什麼）",
+                  "pronunciation": "English",
+                  "meaning": "What are you doing?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "問句（正在做什麼）",
+                  "pronunciation": "English",
+                  "meaning": "（注意 be 動詞 are + doing）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "答句（I am + 動詞-ing）",
+                  "pronunciation": "English",
+                  "meaning": "I am drawing. / cooking.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "答句（I am + 動詞-ing）",
+                  "pronunciation": "English",
+                  "meaning": "I am reading. / writing.",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "u2-l1",
-                "text": "be動詞am不能省",
-                "anchorPointId": "right"
-              },
-              {
-                "id": "u2-l2",
-                "text": "動詞字尾加-ing",
-                "anchorPointId": "left"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -339,29 +371,41 @@
           ],
           "analogyAnchor": "分清楚兩個「What」問句：看到 time 就看時鐘回答幾點鐘；看到 doing 就看雙手正在做什麼動作。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "What time is it?（問時間）",
-              "leftPoints": [
-                "It's twelve o'clock.",
-                "It's time to have lunch."
-              ],
-              "rightTitle": "What are you doing?（問動作）",
-              "rightPoints": [
-                "I am singing. / reading.",
-                "I am writing my homework."
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "What time is it?（問時間）",
+                  "pronunciation": "English",
+                  "meaning": "It's twelve o'clock.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "What time is it?（問時間）",
+                  "pronunciation": "English",
+                  "meaning": "It's time to have lunch.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "What are you doing?（問動作）",
+                  "pronunciation": "English",
+                  "meaning": "I am singing. / reading.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "What are you doing?（問動作）",
+                  "pronunciation": "English",
+                  "meaning": "I am writing my homework.",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "u3-l1",
-                "text": "問時間答It's時刻",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "u3-l2",
-                "text": "問動作答I am-ing",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -446,29 +490,41 @@
           ],
           "analogyAnchor": "房間單字很多都是「功能 + room」拼起來的：床 (bed) + room = 臥室、洗澡 (bath) + room = 浴室、生活 (living) + room = 客廳。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "單字合寫（不空格）",
-              "leftPoints": [
-                "bedroom（臥室）",
-                "bathroom（浴室）、kitchen（廚房）"
-              ],
-              "rightTitle": "兩個字分開寫",
-              "rightPoints": [
-                "living room（客廳）",
-                "dining room（餐廳／飯廳）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "單字合寫（不空格）",
+                  "pronunciation": "English",
+                  "meaning": "bedroom（臥室）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "單字合寫（不空格）",
+                  "pronunciation": "English",
+                  "meaning": "bathroom（浴室）、kitchen（廚房）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "兩個字分開寫",
+                  "pronunciation": "English",
+                  "meaning": "living room（客廳）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "兩個字分開寫",
+                  "pronunciation": "English",
+                  "meaning": "dining room（餐廳／飯廳）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "u4-l1",
-                "text": "在房間裡用in",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "u4-l2",
-                "text": "客廳餐廳分開寫",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -553,30 +609,41 @@
           ],
           "analogyAnchor": "想像一隻可愛的小貓玩捉迷藏：鑽進盒子裡是 in the box、跳上桌子是 on the desk、躲在椅子底下是 under the chair。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "三大方位介系詞",
-              "leftPoints": [
-                "in（在裡面）：in the pencil case",
-                "on（在上面）：on the desk",
-                "under（在下面）：under the chair"
-              ],
-              "rightTitle": "單數物品代名詞",
-              "rightPoints": [
-                "Where's my hat?（單數）",
-                "It's on the bed.（用 It's）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "三大方位介系詞",
+                  "pronunciation": "English",
+                  "meaning": "in（在裡面）：in the pencil case",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "三大方位介系詞",
+                  "pronunciation": "English",
+                  "meaning": "on（在上面）：on the desk",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "三大方位介系詞",
+                  "pronunciation": "English",
+                  "meaning": "under（在下面）：under the chair",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "單數物品代名詞",
+                  "pronunciation": "English",
+                  "meaning": "Where's my hat?（單數）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "u5-l1",
-                "text": "in裡on上under下",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "u5-l2",
-                "text": "單數物品用It's",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -661,29 +728,41 @@
           ],
           "analogyAnchor": "全冊英語句型就像一張居家與世界地圖：先定位人在哪個房間、物品在哪個方位，再把視野放大到認識世界各地的著名地標。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "問人在哪（Where are you?）",
-              "leftPoints": [
-                "回答用 I'm / He's / She's",
-                "I'm in the bedroom."
-              ],
-              "rightTitle": "問物在哪（Where's my ...?）",
-              "rightPoints": [
-                "單數物品回答用 It's",
-                "It's on the sofa in the living room."
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "問人在哪（Where are you?）",
+                  "pronunciation": "English",
+                  "meaning": "回答用 I'm / He's / She's",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "問人在哪（Where are you?）",
+                  "pronunciation": "English",
+                  "meaning": "I'm in the bedroom.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "問物在哪（Where's my ...?）",
+                  "pronunciation": "English",
+                  "meaning": "單數物品回答用 It's",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "問物在哪（Where's my ...?）",
+                  "pronunciation": "English",
+                  "meaning": "It's on the sofa in the living room.",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "u6-l1",
-                "text": "問人答I'm/He's",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "u6-l2",
-                "text": "問單數物答It's",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },

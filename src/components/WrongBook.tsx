@@ -723,6 +723,13 @@ export function WrongBook({
                   </div>
                 </div>
 
+                {q.passage && (
+                  <div className="mt-3 whitespace-pre-line rounded-2xl border border-sky-200 bg-sky-50/70 p-3.5 text-sm leading-relaxed font-medium text-slate-800">
+                    <div className="mb-1 text-xs font-black text-sky-800">📖 閱讀材料／情境資料</div>
+                    {q.passage}
+                  </div>
+                )}
+
                 <QuestionVisual question={q} />
 
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">

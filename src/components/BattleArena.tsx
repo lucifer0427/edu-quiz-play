@@ -1536,6 +1536,13 @@ export function BattleArena({
           </div>
         </div>
 
+        {currentQuestion.passage && (
+          <div className="mt-3 whitespace-pre-line rounded-2xl border border-sky-200 bg-sky-50/70 p-4 text-sm leading-relaxed font-medium text-slate-800">
+            <div className="mb-1 text-xs font-black text-sky-800">📖 閱讀材料／情境資料</div>
+            {currentQuestion.passage}
+          </div>
+        )}
+
         <QuestionVisual question={currentQuestion} />
 
         {scratchpadOpen &&
@@ -1697,6 +1704,20 @@ export function BattleArena({
                         ? '💪 看懂解析了嗎？這題等一下還會再考一次喔！'
                         : '💪 沒關係！看看小老師解析就會了：'}
                 </div>
+                {!isAnswerCorrect &&
+                  selectedOption !== null &&
+                  currentQuestion.distractorNotes?.[
+                    selectedOption as 0 | 1 | 2 | 3
+                  ] && (
+                    <div className="mb-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-900">
+                      🎯 錯因診斷：
+                      {
+                        currentQuestion.distractorNotes[
+                          selectedOption as 0 | 1 | 2 | 3
+                        ]
+                      }
+                    </div>
+                  )}
                 <p className="text-sm leading-relaxed font-medium text-slate-700">
                   {currentQuestion.explanation}
                 </p>

@@ -15,6 +15,7 @@ import {
   CycleLoopTemplate,
   FlowCauseTemplate,
   LeverBalanceTemplate,
+  PhraseAudioCardsTemplate,
   TimelineTemplate,
   WordPartsTemplate,
 } from './templates/ConceptDiagrams';
@@ -392,6 +393,15 @@ export function LessonDiagram({
       case 'water_states':
         return (
           <WaterStatesTemplate
+            params={effectiveParams}
+            labels={labels}
+            activeIndex={activeIndex}
+            onSelectNode={handleSelectNode}
+          />
+        );
+      case 'phrase_audio_cards':
+        return (
+          <PhraseAudioCardsTemplate
             params={effectiveParams}
             labels={labels}
             activeIndex={activeIndex}

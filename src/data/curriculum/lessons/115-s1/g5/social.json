@@ -48,6 +48,19 @@
           "factGroundingSourceId": "115-s1/g5/social#u1"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "第1課 臺灣的地理位置與文化發展有何關係？：因果脈絡與重點整理",
+          "narrationText": "閱讀「第1課 臺灣的地理位置與文化發展有何關係？」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：地理關鍵座標：亞洲大陸東南方、西太平洋島鏈中央樞紐、西為臺灣海峽、南臨巴士海峽；北回歸線經過嘉義水上、花蓮瑞穗一帶",
+            "應用檢核：位置塑造文化：四面環海與東亞航道必經處，歷史上吸收了南島原住民族、漢人先民與世界航海文化，展現開放多元風貌",
+            "避錯提醒：把海峽想成阻斷世界的高牆──其實在航海發達後，「海就是連結各大陸最寬廣的公路」，因此海洋地位反而讓臺灣更容易與世界連結！"
+          ],
+          "factGroundingSourceId": "115-s1/g5/social#u1"
+        },
+        {
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
@@ -65,7 +78,17 @@
             ],
             "commonErrorContrast": "把海峽想成阻斷世界的高牆──其實在航海發達後，「海就是連結各大陸最寬廣的公路」，因此海洋地位反而讓臺灣更容易與世界連結！",
             "selfExplanationPrompt": "想一想：同處北回歸線經過的世界上很多陸地其實是乾燥大沙漠（如北非撒哈拉），為什麼臺灣同樣位於北回歸線旁卻綠意盎然、四季潮濕呢？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "明白地理位置帶來的好處，我們更應珍惜臺灣海洋資源並學習以包容禮貌與世界各國和平互動。",
+                "不核對條件，直接「把海峽想成阻斷世界的高牆──其實在航海發達後，「海就是連結各大陸」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "明白地理位置帶來的好處，我們更應珍惜臺灣海洋資源並學習以包容禮貌與世界各國和平互動。"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/social#u1"
         },
@@ -676,7 +699,17 @@
             ],
             "commonErrorContrast": "將極其豐富多元的各族原住民簡化成「全部只住深山、都穿同款紅色服裝跳同一支舞」，或是把「禁止休獵期／禁魚期」這類高深環境保護智慧誤認成單純沒道理的落後迷信禁忌！",
             "selfExplanationPrompt": "想一想：面對現在越來越多部落青年積極投入「尋找阿公阿嬤學部落母語、將傳統部落採集植物與環境教育結合開發深度導覽旅遊」，在邀請外界旅客認識原民文化時，什麼禮儀原則絕對不能跨越冒犯？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步推導，最後一步正確的做法是？",
+              "options": [
+                "以後再也不會把十六族和眾多平埔族群通通當作「都住山上同一樣子」囉！",
+                "不核對條件，直接「將極其豐富多元的各族原住民簡化成「全部只住深山、都穿同款紅色服裝」",
+                "跳過單位與關鍵字檢查直接作答"
+              ],
+              "answerIndex": 0,
+              "feedback": "以後再也不會把十六族和眾多平埔族群通通當作「都住山上同一樣子」囉！"
+            }
           },
           "factGroundingSourceId": "115-s1/g5/social#u3"
         },

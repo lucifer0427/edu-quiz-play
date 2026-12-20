@@ -48,6 +48,19 @@
           "factGroundingSourceId": "115-s2/g4/social#u1"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "1.家鄉的地形：因果脈絡與重點整理",
+          "narrationText": "閱讀「1.家鄉的地形」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：五大地形辨識要點：山地（高度最高坡度陡）、丘陵（海拔約千公尺以下緩坡連綿）、臺地（頂面平、四周有陡坡）、盆地（中間低四周高像碗）、平原（地勢平坦面積廣）",
+            "應用檢核：地形與居民型態：平原與盆地平坦交通容易修路，聚落房屋集中熱鬧；山地與丘陵可開墾平地少，聚落較小或沿河谷緩坡分布",
+            "避錯提醒：常把「頂平四周低」的臺地跟「四周高中間低」的盆地搞混！用「倒扣的蛋糕盒＝臺地、裝湯大碗公＝盆地」就不會再記相反囉！"
+          ],
+          "factGroundingSourceId": "115-s2/g4/social#u1"
+        },
+        {
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
@@ -133,8 +146,28 @@
                 "text": "從折線起伏看全年氣溫氣候",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlightSegment",
+              "label": "觀察區間變化",
+              "min": 0,
+              "max": 4,
+              "step": 1
+            }
           },
+          "factGroundingSourceId": "115-s2/g4/social#u1"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "2.家鄉的氣候：因果脈絡與重點整理",
+          "narrationText": "閱讀「2.家鄉的氣候」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：天氣 vs 氣候區辨：天氣＝短時間幾天內晴雨冷熱變化；氣候＝累積數十年的長年各月氣溫雨量平均特徵",
+            "應用檢核：圖表解讀力：氣溫多用「折線圖」（線條往上爬越熱、往下低越冷，臺灣平地夏高冬涼）；雨量常用「長條圖」（柱子高代表當月雨水特別豐沛，例如梅雨季與颱風季）",
+            "避錯提醒：聽到新聞說「今天寒流來北部只剩 11℃ 快穿羽絨衣」，就把這句單日天氣誤認成「全台灣全年永遠都只剩 11℃ 寒冷氣候」，混淆了短期天氣與長期氣候！"
+          ],
           "factGroundingSourceId": "115-s2/g4/social#u1"
         },
         {
@@ -225,6 +258,19 @@
           "factGroundingSourceId": "115-s2/g4/social#u1"
         },
         {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "3.地形、氣候與生活：因果脈絡與重點整理",
+          "narrationText": "閱讀「3.地形、氣候與生活」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：農特產看天吃飯：熱帶高溫平原孕育芒果鳳梨甘蔗；涼爽山坡丘陵多產茶葉蘋果水蜜桃；強風乾燥地區發展日曬風乾（九降風吹出柿餅米粉）",
+            "應用檢核：傳統建築順應風雨：北部山區多雨故蓋「斜屋頂＋深屋簷＋石牆擋東北強風」（如九份油毛氈防風防雨黑屋頂）；離島蘭嶼「半穴居地下屋」躲強風暑熱；三合院坐北朝南冬擋北風夏迎南涼風",
+            "避錯提醒：站在現代空調大樓的立場以為以前矮小黑屋頂或地下屋「看起來落伍怪異」，忽略在沒電力年代，這才是真正能扛住十級狂風豪雨又天然節能的頂尖生存建築設計！"
+          ],
+          "factGroundingSourceId": "115-s2/g4/social#u1"
+        },
+        {
           "sceneId": "s2-example",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "跟著做一題與易錯對比",
@@ -310,8 +356,28 @@
                 "text": "從水庫蓄水下降線抓原因",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "highlightSegment",
+              "label": "觀察區間變化",
+              "min": 0,
+              "max": 4,
+              "step": 1
+            }
           },
+          "factGroundingSourceId": "115-s2/g4/social#u1"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "〈玩探究〉水情亮紅燈？：因果脈絡與重點整理",
+          "narrationText": "閱讀「〈玩探究〉水情亮紅燈？」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：臺灣容易缺水三大關鍵真相：1. 地形「山高海近坡陡流急」雨水還沒留住多數立刻急奔沖進大海 2. 「人口極高密度分布」每人實際分到水量遠低於全球平均 3. 「降雨時間極集中夏秋」，遇到沒颱風或空梅隔年春夏即鬧旱災",
+            "應用檢核：看懂水情燈號＋省水三招：看懂藍（正常）綠（提醒）黃（減壓）橙（減量）紅（分區輪供）燈警訊；行動採「節約減量＋雨水儲蓄中水回收（如拖地澆花再用）＋定期檢修漏水管線」",
+            "避錯提醒：以為「台灣一直都是寶島整天都在下颱風大雨，水龍頭一開永遠都有水根本用不完」，或是認為節水只會影響自己不洗車就好，其實農夫停灌沒米菜吃與科技業沒冷卻水停產都會立刻波及每一家！"
+          ],
           "factGroundingSourceId": "115-s2/g4/social#u1"
         },
         {
@@ -398,6 +464,19 @@
               }
             ]
           },
+          "factGroundingSourceId": "115-s2/g4/social#u2"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "1.家鄉的產業：因果脈絡與重點整理",
+          "narrationText": "閱讀「1.家鄉的產業」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：家鄉三大產業類別與特色：1. 農林漁牧礦（直接從土地、森林、海洋或礦脈取得初級天然原料） 2. 製造業（利用人力機械技術把原料加工成半成品或成品商品） 3. 服務業（不產實物而靠知識技術通道提供運送、買賣、餐飲、教學醫療資訊娛樂）",
+            "應用檢核：互利共生價值：單打獨鬥很難做好每一步，當每種產業專心把自己的環節做到最高品質，整座家鄉生活水準便一起向上成長",
+            "避錯提醒：往往只記得感謝「收銀檯面前遞給你那包食物的小店長」或「電視廣告明星」，忽略了在背後默默供應機器、原料與運輸線的十幾家製造和農業夥伴！"
+          ],
           "factGroundingSourceId": "115-s2/g4/social#u2"
         },
         {
@@ -801,6 +880,19 @@
               }
             ]
           },
+          "factGroundingSourceId": "115-s2/g4/social#u3"
+        },
+        {
+          "sceneId": "s-signal-scaffold",
+          "componentType": "TOPIC_SIGNAL_BOX",
+          "title": "核心觀念拆解站",
+          "topicSignalTitle": "2.家鄉人口的分布與變化：因果脈絡與重點整理",
+          "narrationText": "閱讀「2.家鄉人口的分布與變化」時，試着用「背景原因 → 關鍵事件／特色 → 帶來的影響」整理，記憶會更清楚！",
+          "cognitiveChunks": [
+            "核心抓重點：人口變化兩公式：1. 自然增加／減少 ＝ 出生人數 － 死亡人數（看醫療衛生與生育意願） 2. 社會增加／減少 ＝ 移入人數 － 移出人數（看工作機會、交通方便度、房價與就學環境吸引力）",
+            "應用檢核：分布失衡與當代兩大趨勢：平原工商都市吸納大批移入人口（密度高）；山區離島偏鄉因工作少青壯年外流加上「少子化＋高齡化」，面對聚落衰退挑戰",
+            "避錯提醒：單看某城市人很多就只想到「那裡一定每家都狂生十個小孩」，卻忽略了外縣市青壯人口為謀生與住房選擇所引發的大規模「人口遷移流動」！"
+          ],
           "factGroundingSourceId": "115-s2/g4/social#u3"
         },
         {

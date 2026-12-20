@@ -26,29 +26,41 @@
           ],
           "analogyAnchor": "把數字想成積木組合：先拿出整十積木（sixty, seventy, eighty, ninety），再接上個位數積木，就能拼出 60 到 99。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "十幾 (-teen)",
-              "leftPoints": [
-                "sixteen (16)",
-                "seventeen (17)"
-              ],
-              "rightTitle": "整十 (-ty)",
-              "rightPoints": [
-                "sixty (60)",
-                "seventy (70)"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "十幾 (-teen)",
+                  "pronunciation": "English",
+                  "meaning": "sixteen (16)",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "十幾 (-teen)",
+                  "pronunciation": "English",
+                  "meaning": "seventeen (17)",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "整十 (-ty)",
+                  "pronunciation": "English",
+                  "meaning": "sixty (60)",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "整十 (-ty)",
+                  "pronunciation": "English",
+                  "meaning": "seventy (70)",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "十幾字尾 -teen",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "整十字尾 -ty",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -133,29 +145,41 @@
           ],
           "analogyAnchor": "星期二的 Tuesday 有 u（二），星期四的 Thursday 有 h（四），記住字母差別就不會把兩天搞混。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "容易混淆的星期",
-              "leftPoints": [
-                "Tuesday (星期二, Tu-)",
-                "Thursday (星期四, Th-)"
-              ],
-              "rightTitle": "問答核心句型",
-              "rightPoints": [
-                "What day is today?",
-                "It's Wednesday."
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "容易混淆的星期",
+                  "pronunciation": "English",
+                  "meaning": "Tuesday (星期二, Tu-)",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "容易混淆的星期",
+                  "pronunciation": "English",
+                  "meaning": "Thursday (星期四, Th-)",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "問答核心句型",
+                  "pronunciation": "English",
+                  "meaning": "What day is today?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "問答核心句型",
+                  "pronunciation": "English",
+                  "meaning": "It's Wednesday.",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "Tu週二 / Th週四",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "星期問答句型",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -240,29 +264,41 @@
           ],
           "analogyAnchor": "介系詞 on 就像把課表卡片「貼在」星期的格子上，所以星期幾前面都要用 on（如 on Monday）。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "常見科目單字",
-              "leftPoints": [
-                "PE (體育) / art (美術)",
-                "math (數學) / science (自然)"
-              ],
-              "rightTitle": "課表問答文法",
-              "rightPoints": [
-                "on + 星期 (on Friday)",
-                "Yes, I do. / No, I don't."
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "常見科目單字",
+                  "pronunciation": "English",
+                  "meaning": "PE (體育) / art (美術)",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "常見科目單字",
+                  "pronunciation": "English",
+                  "meaning": "math (數學) / science (自然)",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "課表問答文法",
+                  "pronunciation": "English",
+                  "meaning": "on + 星期 (on Friday)",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "課表問答文法",
+                  "pronunciation": "English",
+                  "meaning": "Yes, I do. / No, I don't.",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "科目名稱",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "on配星期/do簡答",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -453,29 +489,41 @@
           ],
           "analogyAnchor": "問去向的句型就像設定導航目的地：Where is/are + 人 + going? 先選對人稱的 be 動詞，再把目的地接在 going to the 後面。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "社區場所功能",
-              "leftPoints": [
-                "post office 寄信 / hospital 看病",
-                "supermarket 買菜 / library 借書"
-              ],
-              "rightTitle": "去向問答搭配",
-              "rightPoints": [
-                "Where are you going? -> I'm...",
-                "Where is Tom going? -> He's..."
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "社區場所功能",
+                  "pronunciation": "English",
+                  "meaning": "post office 寄信 / hospital 看病",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "社區場所功能",
+                  "pronunciation": "English",
+                  "meaning": "supermarket 買菜 / library 借書",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "去向問答搭配",
+                  "pronunciation": "English",
+                  "meaning": "Where are you going? -> I'm...",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "去向問答搭配",
+                  "pronunciation": "English",
+                  "meaning": "Where is Tom going? -> He's...",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "認識社區場所",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "主詞配 be 動詞",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -560,29 +608,41 @@
           ],
           "analogyAnchor": "數量就像天平兩端：單數 1 隻走 There is 這條路，複數 2 隻以上走 There are 並讓名詞加上 s 這條路。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "單數 (1 隻)",
-              "leftPoints": [
-                "There is only one lion.",
-                "名詞不加 s"
-              ],
-              "rightTitle": "複數 (2 隻以上)",
-              "rightPoints": [
-                "There are fifteen zebras.",
-                "名詞記得加 s"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "單數 (1 隻)",
+                  "pronunciation": "English",
+                  "meaning": "There is only one lion.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "單數 (1 隻)",
+                  "pronunciation": "English",
+                  "meaning": "名詞不加 s",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "複數 (2 隻以上)",
+                  "pronunciation": "English",
+                  "meaning": "There are fifteen zebras.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "複數 (2 隻以上)",
+                  "pronunciation": "English",
+                  "meaning": "名詞記得加 s",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
                 "id": "l1",
-                "text": "單數There is",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "l2",
-                "text": "複數There are",
-                "anchorPointId": "right"
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },

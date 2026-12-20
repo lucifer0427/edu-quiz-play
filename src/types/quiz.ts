@@ -74,19 +74,31 @@ export interface CurriculumGradeCatalog {
 
 export type InterleavingOriginTag = 'CURRENT_UNIT' | 'PREVIOUS_UNIT_REVIEW';
 
+export interface InteractiveLastStepData {
+  prompt: string;
+  options: string[];
+  answerIndex: number;
+  feedback: string;
+}
+
 export interface WorkedExampleData {
   problemStatement: string;
   steps: string[];
   commonErrorContrast: string;
   selfExplanationPrompt?: string;
   keepStepCardVisible: boolean;
+  /** 漸進撤除例題：步驟 3 互動留白讓學生親自點擊填入 */
+  interactiveLastStep?: InteractiveLastStepData;
 }
 
 export type VisualDiagramType =
   | 'fraction_bar'
   | 'rect_geometry'
   | 'clock_face'
-  | 'number_line';
+  | 'number_line'
+  | 'angle_protractor'
+  | 'bar_line_chart'
+  | 'circuit_lever_mini';
 
 export interface VisualDiagramSpec {
   type: VisualDiagramType;
@@ -100,6 +112,10 @@ export interface Question {
   answerIndex: number;
   explanation: string;
   hint?: string;
+  /** 題組共用短文、實驗紀錄表或背景情境 */
+  passage?: string;
+  /** 針對特定干擾選項（key 為 option index 0-3）的精準迷思診斷 */
+  distractorNotes?: Partial<Record<0 | 1 | 2 | 3, string>>;
   speechText?: string;
   /** 作答完成後於解析區播放的示範發音（避免作答前朗讀直接洩漏正解） */
   answerSpeechText?: string;

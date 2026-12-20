@@ -265,7 +265,15 @@
                 "text": "夜裡沿大熊或仙后找星",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "distance",
+              "label": "調整磁鐵距離",
+              "min": 1,
+              "max": 5,
+              "step": 1,
+              "unit": "格"
+            }
           },
           "factGroundingSourceId": "115-s2/g5/science#u1"
         },
@@ -838,7 +846,15 @@
                 "text": "日曬脫水冷凍低溫抑制腐敗",
                 "anchorPointId": "p3"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "tempC",
+              "label": "調整溫度看三態",
+              "min": -10,
+              "max": 110,
+              "step": 10,
+              "unit": "°C"
+            }
           },
           "factGroundingSourceId": "115-s2/g5/science#u3"
         },

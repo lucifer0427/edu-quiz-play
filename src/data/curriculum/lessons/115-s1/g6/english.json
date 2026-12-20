@@ -26,29 +26,41 @@
           ],
           "analogyAnchor": "英文報讀門牌或電話就像唸一串密碼，把每個數字分開唸清楚（遇到 0 唸 oh），對方就能立刻記下來。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "編號類數字（逐字唸）",
-              "leftPoints": [
-                "房號 Room 305 → three-oh-five",
-                "手機號碼 0912 → oh-nine-one-two"
-              ],
-              "rightTitle": "數量與測量（整數唸）",
-              "rightPoints": [
-                "80% → eighty percent",
-                "500 公尺 → five hundred meters"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "編號類數字（逐字唸）",
+                  "pronunciation": "English",
+                  "meaning": "房號 Room 305 → three-oh-five",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "編號類數字（逐字唸）",
+                  "pronunciation": "English",
+                  "meaning": "手機號碼 0912 → oh-nine-one-two",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "數量與測量（整數唸）",
+                  "pronunciation": "English",
+                  "meaning": "80% → eighty percent",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "數量與測量（整數唸）",
+                  "pronunciation": "English",
+                  "meaning": "500 公尺 → five hundred meters",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "g6-e-u0-l1",
-                "text": "編號逐字唸0唸oh",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "g6-e-u0-l2",
-                "text": "高度與百分比整唸",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -132,29 +144,41 @@
           ],
           "analogyAnchor": "from 就像行李箱上的出發地標籤，問「你從哪裡來」只要記住 be 動詞配 from。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "詢問與回答國家",
-              "leftPoints": [
-                "you / they → 配 are",
-                "he / she / Kevin → 配 is"
-              ],
-              "rightTitle": "Unit 1 字母拼讀",
-              "rightPoints": [
-                "ir / ur → bird, turtle, shirt",
-                "-er / -or → teacher, doctor"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "詢問與回答國家",
+                  "pronunciation": "English",
+                  "meaning": "you / they → 配 are",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "詢問與回答國家",
+                  "pronunciation": "English",
+                  "meaning": "he / she / Kevin → 配 is",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "Unit 1 字母拼讀",
+                  "pronunciation": "English",
+                  "meaning": "ir / ur → bird, turtle, shirt",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "Unit 1 字母拼讀",
+                  "pronunciation": "English",
+                  "meaning": "-er / -or → teacher, doctor",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "g6-e-u1-l1",
-                "text": "be動詞+from+國家",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "g6-e-u1-l2",
-                "text": "ir/ur,-er/or",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -238,29 +262,41 @@
           ],
           "analogyAnchor": "坐進交通工具裡用 by（by bus, by MRT, by bike），用自己的雙腳踩在地上走則是用 on foot。",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "搭乘交通工具（用 by）",
-              "leftPoints": [
-                "by bus / by MRT / by train",
-                "by bike / by car / by scooter"
-              ],
-              "rightTitle": "步行走路（用 on）",
-              "rightPoints": [
-                "固定用法：on foot",
-                "不加 a/the 也不加 s"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "搭乘交通工具（用 by）",
+                  "pronunciation": "English",
+                  "meaning": "by bus / by MRT / by train",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "搭乘交通工具（用 by）",
+                  "pronunciation": "English",
+                  "meaning": "by bike / by car / by scooter",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "步行走路（用 on）",
+                  "pronunciation": "English",
+                  "meaning": "固定用法：on foot",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "步行走路（用 on）",
+                  "pronunciation": "English",
+                  "meaning": "不加 a/the 也不加 s",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "g6-e-u2-l1",
-                "text": "交通工具用 by",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "g6-e-u2-l2",
-                "text": "走路用 on foot",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -344,29 +380,41 @@
           ],
           "analogyAnchor": "看到 from 找 be 動詞（am/is/are），看到動作 go 找助動詞（do/does），兩個家族絕對不混用！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "Unit 1（be 動詞家族）",
-              "leftPoints": [
-                "Where are you from?",
-                "Is she from Korea? → No, she isn't."
-              ],
-              "rightTitle": "Unit 2（助動詞家族）",
-              "rightPoints": [
-                "How does he go to Taipei?",
-                "Does he go by bus? → No, he doesn't."
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "Unit 1（be 動詞家族）",
+                  "pronunciation": "English",
+                  "meaning": "Where are you from?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "Unit 1（be 動詞家族）",
+                  "pronunciation": "English",
+                  "meaning": "Is she from Korea? → No, she isn't.",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "Unit 2（助動詞家族）",
+                  "pronunciation": "English",
+                  "meaning": "How does he go to Taipei?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "Unit 2（助動詞家族）",
+                  "pronunciation": "English",
+                  "meaning": "Does he go by bus? → No, he doesn't.",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "g6-e-u3-l1",
-                "text": "from配be動詞",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "g6-e-u3-l2",
-                "text": "go配do或does",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -450,29 +498,41 @@
           ],
           "analogyAnchor": "free time 就像課表上的空白格子，可以用 listen to music、go hiking 或 read comic books 把它填滿！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "第一、二人稱與複數",
-              "leftPoints": [
-                "What do you do in your free time?",
-                "I / We watch TV. (原形動詞)"
-              ],
-              "rightTitle": "第三人稱單數",
-              "rightPoints": [
-                "What does Mia do on weekends?",
-                "She plays the piano. (動詞加 s/es)"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "第一、二人稱與複數",
+                  "pronunciation": "English",
+                  "meaning": "What do you do in your free time?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "第一、二人稱與複數",
+                  "pronunciation": "English",
+                  "meaning": "I / We watch TV. (原形動詞)",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "第三人稱單數",
+                  "pronunciation": "English",
+                  "meaning": "What does Mia do on weekends?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "第三人稱單數",
+                  "pronunciation": "English",
+                  "meaning": "She plays the piano. (動詞加 s/es)",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "g6-e-u4-l1",
-                "text": "do問句動詞用原形",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "g6-e-u4-l2",
-                "text": "單數肯定句加s/es",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },
@@ -573,7 +633,15 @@
                 "text": "six thirty",
                 "anchorPointId": "bottom"
               }
-            ]
+            ],
+            "interactiveParam": {
+              "key": "minute",
+              "label": "調整分鐘刻度",
+              "min": 0,
+              "max": 55,
+              "step": 5,
+              "unit": "分"
+            }
           },
           "factGroundingSourceId": "115-s1/g6/english#u5"
         },
@@ -655,29 +723,41 @@
           ],
           "analogyAnchor": "學會問活動（What do you do）與問時間（What time），就能跟外國筆友分享你一天的生活與新年慶祝方式！",
           "visualSpec": {
-            "templateId": "concept_compare",
+            "templateId": "phrase_audio_cards",
             "params": {
-              "leftTitle": "Review 2 核心句型",
-              "leftPoints": [
-                "活動：What do/does... do in... free time?",
-                "作息：What time do/does... get up?"
-              ],
-              "rightTitle": "文化與節慶詞彙",
-              "rightPoints": [
-                "custom（習俗）/ festival（節慶）",
-                "fireworks（煙火）/ respect（尊重）"
+              "lang": "en-US",
+              "cards": [
+                {
+                  "phrase": "Review 2 核心句型",
+                  "pronunciation": "English",
+                  "meaning": "活動：What do/does... do in... free time?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "Review 2 核心句型",
+                  "pronunciation": "English",
+                  "meaning": "作息：What time do/does... get up?",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "文化與節慶詞彙",
+                  "pronunciation": "English",
+                  "meaning": "custom（習俗）/ festival（節慶）",
+                  "lang": "en-US"
+                },
+                {
+                  "phrase": "文化與節慶詞彙",
+                  "pronunciation": "English",
+                  "meaning": "fireworks（煙火）/ respect（尊重）",
+                  "lang": "en-US"
+                }
               ]
             },
             "spatialLabels": [
               {
-                "id": "g6-e-u6-l1",
-                "text": "活動與作息總複習",
-                "anchorPointId": "left"
-              },
-              {
-                "id": "g6-e-u6-l2",
-                "text": "理解並尊重多元文化",
-                "anchorPointId": "right"
+                "id": "l1",
+                "text": "點字卡翻面聽發音",
+                "anchorPointId": "bottom"
               }
             ]
           },

@@ -10,7 +10,7 @@
       "subjectId": "science",
       "title": "1.星空大解密",
       "description": "觀察夜空星座傳說與西方 88 星座系統，認識恆星的亮度等級（星等）以及星星表面溫度與發光顏色（藍白高溫 → 黃白中溫 → 橘紅低溫）的對應規律。",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "monsterId": "slime",
       "monsterName": "1.星空大解密守護獸",
       "monsterHp": 140,
@@ -182,7 +182,7 @@
       "subjectId": "science",
       "title": "2.一起觀星星",
       "description": "學習正確操作使用「星座盤」（對齊國曆月日與時刻、舉高頭頂令盤面南北東西對齊真實天地方位），認識台灣春、夏、秋、冬四季代表性星座與知名亮星三角（春季大三角、夏季大三角、秋季四邊形、冬季大三角）。",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "monsterId": "goblin",
       "monsterName": "2.一起觀星星守護獸",
       "monsterHp": 140,
@@ -354,7 +354,7 @@
       "subjectId": "science",
       "title": "3.夜裡辨認方位",
       "description": "學習在晴朗無月光幹擾或自然夜晚裡，利用「北極星永遠固定在正北方」以及透過「春季／夏季大勺子北斗七星（大熊座）」和「秋季／冬季 W 字仙后座」延伸五倍線段這兩種最可靠的指北尋星法辨認北方方位。",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "monsterId": "wolf",
       "monsterName": "3.夜裡辨認方位守護獸",
       "monsterHp": 140,
@@ -460,7 +460,14 @@
           "tags": [
             "核心素養",
             "3.夜裡辨認方位"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "circuit",
+              "closed": 1
+            }
+          }
         },
         {
           "id": "115-s2-g5-science-u1-l3-q6",
@@ -526,7 +533,7 @@
       "subjectId": "science",
       "title": "1.氧氣與燃燒",
       "description": "透過「雙氧水加紅蘿蔔塊（或二氧化錳／馬鈴薯）催化製氧氣」與「線香助燃」以及「密閉玻璃瓶罩住燃燒蠟燭」實驗，理解氧氣的性質（無色無臭、本身不可燃但「助燃」、空氣中約占 1/5、支持生物呼吸與物質燃燒）。",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "monsterId": "golem",
       "monsterName": "1.氧氣與燃燒守護獸",
       "monsterHp": 140,
@@ -1091,7 +1098,14 @@
           "tags": [
             "核心素養",
             "1.生鏽知多少"
-          ]
+          ],
+          "visualDiagram": {
+            "type": "circuit_lever_mini",
+            "params": {
+              "mode": "circuit",
+              "closed": 1
+            }
+          }
         },
         {
           "id": "115-s2-g5-science-u3-l1-q3",
