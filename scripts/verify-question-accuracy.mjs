@@ -644,6 +644,33 @@ for (const [tail, count] of distractorTailCounts.entries()) {
   }
 }
 
+// 選項殘句斷尾與已知事實回歸守門
+const DANGLING_OPT_END_RE =
+  /(?:不僅|而且|但是|因為|所以|如果|或是|以及|怎麼花|未經正當法律程序|為了|透過)$/;
+const DANGLING_NOT_ONLY_RE = /^不僅/;
+const FACTUAL_REGRESSION_RE = /(高雄山界|花蓮礁溪溫泉)/;
+for (const file of walkJsonFiles(PACKS_DIR)) {
+  const pack = JSON.parse(fs.readFileSync(file, 'utf8'));
+  for (const stage of pack.stages || []) {
+    for (const q of stage.questions || []) {
+      const exp = String(q.explanation ?? '');
+      const opts = Array.isArray(q.options) ? q.options : [];
+      if (FACTUAL_REGRESSION_RE.test(`${q.prompt ?? ''}${opts.join('')}${exp}`)) {
+        errors.push(`[${q.id}] 偵測到已修正之地理事實回歸（高雄山界／花蓮礁溪溫泉）`);
+      }
+      if (exp.includes('（完整重點：')) {
+        const ans = String(opts[q.answerIndex] ?? '').trim();
+        if (
+          DANGLING_OPT_END_RE.test(ans) ||
+          (DANGLING_NOT_ONLY_RE.test(ans) && !/[，,；;。！？!]/.test(ans))
+        ) {
+          errors.push(`[${q.id}] 正確選項疑似截斷殘句：「${ans}」`);
+        }
+      }
+    }
+  }
+}
+
 const HANZI_VOCAB_PATH = path.join(ROOT, 'src', 'data', 'hanziVocab.ts');
 if (fs.existsSync(HANZI_VOCAB_PATH)) {
   const hanziRaw = fs.readFileSync(HANZI_VOCAB_PATH, 'utf8');

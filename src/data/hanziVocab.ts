@@ -8,7 +8,7 @@ export interface HanziWordEntry {
 
 export const GRADE_HANZI_VOCAB: Record<Grade, HanziWordEntry[]> = {
   1: [
-    { char: '一', zhuyin: 'ㄧ', word: '一個、第一' },
+    { char: '一', zhuyin: 'ㄧ', word: '一個（變調 ㄧˊ）、第一（本調 ㄧ）' },
     { char: '二', zhuyin: 'ㄦˋ', word: '二月、十二' },
     { char: '三', zhuyin: 'ㄙㄢ', word: '三個、星期三' },
     { char: '人', zhuyin: 'ㄖㄣˊ', word: '大人、好人' },

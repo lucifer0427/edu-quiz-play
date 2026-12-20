@@ -1480,7 +1480,10 @@ export function App() {
               profiles.find((p) => (p.defaultGrade ?? 9) <= 2)?.nickname ?? '二寶'
             }
             onAwardCoins={handleAwardCoins}
-            onClose={() => setDuoOpen(false)}
+            onClose={() => {
+              setDuoOpen(false);
+              setActiveTab('map');
+            }}
           />
         )}
         {mathToolsOpen && (
@@ -1520,6 +1523,9 @@ export function App() {
           />
         )}
       </Suspense>
+      <footer className="mt-8 pb-6 text-center text-xs font-medium text-slate-400 print:hidden">
+        知識大冒險 EduQuiz Play · v17 ({typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'})
+      </footer>
     </div>
   );
 }

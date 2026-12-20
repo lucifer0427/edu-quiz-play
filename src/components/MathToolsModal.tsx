@@ -280,10 +280,13 @@ export function MathToolsModal({
                 <div className="grid grid-cols-2 gap-2.5">
                   {problem.options.map((opt) => (
                     <button
-                      key={opt}
+                      key={`${problem.a}x${problem.b}-${score}-${combo}-${opt}`}
                       type="button"
-                      onClick={() => handleBlitzAnswer(opt)}
-                      className="rounded-2xl border-2 border-amber-200 bg-white py-3.5 text-xl font-black text-slate-800 transition hover:border-amber-400 hover:bg-amber-100 active:scale-95"
+                      onClick={(e) => {
+                        (e.currentTarget as HTMLButtonElement).blur();
+                        handleBlitzAnswer(opt);
+                      }}
+                      className="min-h-[44px] rounded-2xl border-2 border-amber-200 bg-white py-3.5 text-xl font-black text-slate-800 transition hover:border-amber-400 hover:bg-amber-100 focus:outline-none active:scale-95"
                     >
                       {opt}
                     </button>
@@ -460,7 +463,7 @@ export function MathToolsModal({
                       >
                         {clockQuizAnswer === 'correct'
                           ? '答對了！你很會看時鐘喔！'
-                          : `提示：短針看小時(${clockHour})、長針看分鐘(${clockMinute})`}
+                          : '再試試看！先看短針（時針）指在哪兩個數字之間，再數長針（分針）走過幾大格（每大格 5 分鐘）喔！'}
                       </div>
                     )}
                     <div className="mt-3 flex gap-2">

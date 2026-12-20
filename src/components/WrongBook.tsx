@@ -97,6 +97,16 @@ export function WrongBook({
       stopSpeech();
     };
   }, []);
+  const [revealedIds, setRevealedIds] = useState<Set<string>>(() => new Set());
+  const toggleReveal = (id: string) => {
+    playTap();
+    setRevealedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
   const [subjectFilter, setSubjectFilter] = useState<SubjectId | 'all'>(() => {
     try {
       const raw = sessionStorage.getItem('edu_wrongbook_filter_v1');
@@ -295,8 +305,17 @@ export function WrongBook({
   const launchReview = (sourceItems: WrongQuestionItem[], earlyPractice: boolean) => {
     if (sourceItems.length === 0) return;
     playTap();
-    const effectiveCap = Math.min(sourceItems.length, reviewCap);
-    const reviewQuestions = sourceItems
+    const seenPrompts = new Set<string>();
+    const dedupedItems = sourceItems.filter((item) => {
+      const normalized = item.question.prompt
+        .replace(/^配合「[^」]+」[^：:]*[：:]\s*/, '')
+        .trim();
+      if (seenPrompts.has(normalized)) return false;
+      seenPrompts.add(normalized);
+      return true;
+    });
+    const effectiveCap = Math.min(dedupedItems.length, reviewCap);
+    const reviewQuestions = dedupedItems
       .slice(0, effectiveCap)
       .map((item) => item.question);
     const reviewSubjectId =
@@ -708,14 +727,15 @@ export function WrongBook({
 
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {q.options.map((opt, oIdx) => {
-                    const isCorrect = oIdx === q.answerIndex;
+                    const isRevealed = revealedIds.has(q.id);
+                    const isCorrect = isRevealed && oIdx === q.answerIndex;
                     return (
                       <div
                         key={oIdx}
                         className={`rounded-xl border px-3 py-2 text-sm font-bold ${
                           isCorrect
                             ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                            : 'border-slate-200 bg-slate-50 text-slate-500'
+                            : 'border-slate-200 bg-slate-50 text-slate-600'
                         }`}
                       >
                         {isCorrect ? '✓ ' : ''}
@@ -725,14 +745,27 @@ export function WrongBook({
                   })}
                 </div>
 
-                <div className="mt-3 rounded-xl bg-amber-50 px-3.5 py-2.5 text-sm font-medium text-amber-900">
-                  <span className="font-black">小老師解析：</span>
-                  {q.explanation}
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleReveal(q.id)}
+                    aria-expanded={revealedIds.has(q.id)}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-black text-amber-800 transition hover:bg-amber-100"
+                  >
+                    {revealedIds.has(q.id) ? '🙈 隱藏答案與解析' : '👀 查看答案與解析'}
+                  </button>
                 </div>
+
+                {revealedIds.has(q.id) && (
+                  <div className="mt-2.5 rounded-xl bg-amber-50 px-3.5 py-2.5 text-sm font-medium text-amber-900">
+                    <span className="font-black">小老師解析：</span>
+                    {q.explanation}
+                  </div>
+                )}
 
                 {onSetWrongReasonTag && (
                   <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] font-bold text-slate-500">
+                    <span className="text-xs font-bold text-slate-500">
                       錯因備忘：
                     </span>
                     {REASON_TAGS.map((rt) => {

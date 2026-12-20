@@ -1701,30 +1701,53 @@ export function BattleArena({
                   {currentQuestion.explanation}
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
-                  {canPlayQuestionAudio &&
-                    (() => {
-                      const postSpeech = getPostAnswerSpeech(
-                        currentQuestion,
-                        stage.subjectId,
-                      );
-                      if (!postSpeech) return null;
+                  {(() => {
+                    const isLocalLang =
+                      stage.subjectId === 'hakka' ||
+                      stage.subjectId === 'minnan';
+                    if (isLocalLang && !currentQuestion.audioUrl) {
+                      const dictUrl =
+                        stage.subjectId === 'hakka'
+                          ? 'https://hakka.dict.edu.tw/'
+                          : 'https://sutian.moe.edu.tw/';
+                      const dictLabel =
+                        stage.subjectId === 'hakka'
+                          ? '📖 查教育部客語辭典發音'
+                          : '📖 查教育部臺語辭典發音';
                       return (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            speakText(postSpeech.text, postSpeech.lang, {
-                              grade: stageGrade,
-                              slowMode: speechSlowMode,
-                              audioUrl: currentQuestion.audioUrl,
-                            })
-                          }
-                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-violet-300 bg-white px-3 py-1.5 text-xs font-black text-violet-800 shadow-2xs hover:bg-violet-50"
+                        <a
+                          href={dictUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-xs font-black text-amber-800 shadow-2xs hover:bg-amber-50"
                         >
-                          <Volume2 className="h-3.5 w-3.5" />
-                          <span>🔊 聽示範發音</span>
-                        </button>
+                          <span>{dictLabel}</span>
+                        </a>
                       );
-                    })()}
+                    }
+                    if (!canPlayQuestionAudio) return null;
+                    const postSpeech = getPostAnswerSpeech(
+                      currentQuestion,
+                      stage.subjectId,
+                    );
+                    if (!postSpeech) return null;
+                    return (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          speakText(postSpeech.text, postSpeech.lang, {
+                            grade: stageGrade,
+                            slowMode: speechSlowMode,
+                            audioUrl: currentQuestion.audioUrl,
+                          })
+                        }
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-violet-300 bg-white px-3 py-1.5 text-xs font-black text-violet-800 shadow-2xs hover:bg-violet-50"
+                      >
+                        <Volume2 className="h-3.5 w-3.5" />
+                        <span>🔊 聽示範發音</span>
+                      </button>
+                    );
+                  })()}
                   {!isAnswerCorrect && stage.subjectId !== 'custom' && (
                     <button
                       type="button"

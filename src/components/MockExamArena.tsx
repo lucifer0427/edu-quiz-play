@@ -1086,9 +1086,9 @@ export function MockExamArena({
             </div>
             <p className="text-sm font-medium leading-relaxed text-slate-600">
               你目前已經作答了 <strong className="text-indigo-700">{answeredCount}/{totalCount}</strong> 題。
-              離開考場將會清除本次作答進度，且不會計入成績。
+              你可以暫存進度稍後回來續作，或放棄本次作答進度。
             </p>
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="flex flex-wrap justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => {
@@ -1098,6 +1098,32 @@ export function MockExamArena({
                 className="min-h-[44px] rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-black text-slate-700 hover:bg-slate-50"
               >
                 繼續作答
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  stopSpeech();
+                  try {
+                    window.sessionStorage.setItem(
+                      draftStorageKey,
+                      JSON.stringify({
+                        answers,
+                        flagged,
+                        elapsedSec,
+                        currentIndex,
+                        optionOrders: examState.optionOrders,
+                      }),
+                    );
+                  } catch {
+                    // ignore storage quota errors
+                  }
+                  setConfirmExitOpen(false);
+                  onExit();
+                }}
+                className="min-h-[44px] rounded-xl bg-amber-500 px-4 py-2 text-xs font-black text-white hover:bg-amber-600"
+              >
+                暫存並離開
               </button>
               <button
                 type="button"

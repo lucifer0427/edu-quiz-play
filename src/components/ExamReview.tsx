@@ -269,13 +269,78 @@ export function ExamReview({
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [speakingId, setSpeakingId] = useState<string | null>(null);
 
-  const [mockCount, setMockCount] = useState<number>(15);
-  const [mockStrategy, setMockStrategy] =
-    useState<MockStrategy>('weakness-first');
-  const [examStyle, setExamStyle] = useState<MockExamStyle>('real');
-  const [timeLimitMin, setTimeLimitMin] = useState<number>(
-    (progress.selectedGrade ?? 5) <= 2 ? 0 : 25,
-  );
+  const [mockCount, setMockCount] = useState<number>(() => {
+    try {
+      const raw = window.localStorage.getItem('edu_mock_exam_prefs_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw) as { mockCount?: number };
+        if (
+          typeof parsed.mockCount === 'number' &&
+          [10, 15, 20, 25].includes(parsed.mockCount)
+        ) {
+          return parsed.mockCount;
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return 15;
+  });
+  const [mockStrategy, setMockStrategy] = useState<MockStrategy>(() => {
+    try {
+      const raw = window.localStorage.getItem('edu_mock_exam_prefs_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw) as { mockStrategy?: MockStrategy };
+        if (
+          parsed.mockStrategy === 'weakness-first' ||
+          parsed.mockStrategy === 'balanced'
+        ) {
+          return parsed.mockStrategy;
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return 'weakness-first';
+  });
+  const [examStyle, setExamStyle] = useState<MockExamStyle>(() => {
+    try {
+      const raw = window.localStorage.getItem('edu_mock_exam_prefs_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw) as { examStyle?: MockExamStyle };
+        if (parsed.examStyle === 'real' || parsed.examStyle === 'practice') {
+          return parsed.examStyle;
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return 'real';
+  });
+  const [timeLimitMin, setTimeLimitMin] = useState<number>(() => {
+    try {
+      const raw = window.localStorage.getItem('edu_mock_exam_prefs_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw) as { timeLimitMin?: number };
+        if (typeof parsed.timeLimitMin === 'number' && parsed.timeLimitMin >= 0) {
+          return parsed.timeLimitMin;
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return (progress.selectedGrade ?? 5) <= 2 ? 0 : 25;
+  });
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        'edu_mock_exam_prefs_v1',
+        JSON.stringify({ mockCount, mockStrategy, examStyle, timeLimitMin }),
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }, [mockCount, mockStrategy, examStyle, timeLimitMin]);
   const [buildingMock, setBuildingMock] = useState(false);
   const [printPaper, setPrintPaper] = useState<{
     title: string;

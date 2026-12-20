@@ -422,6 +422,9 @@ export default function ParentWeeklyReportModal({
                 : '本週剛起步，持續累積！'}
             </span>
           </div>
+          <p className="mt-1.5 text-xs font-medium text-slate-500">
+            統計口徑：含主線關卡、段考模擬與 FSRS 錯題複習；雙人對戰、數學教具與微課暖身不計入題數。
+          </p>
           <div className="mt-3 grid grid-cols-7 gap-2">
             {stats.weekly.days.map((day) => {
               const barPct =

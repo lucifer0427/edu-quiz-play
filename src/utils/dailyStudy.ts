@@ -169,7 +169,9 @@ export function getWeeklyHistorySummary(
     const key = recentKeys[i];
     const rec = history[key];
     const answered =
-      rec?.answered ?? (key === todayKey ? todayActivity?.answeredCount ?? 0 : 0);
+      key === todayKey
+        ? Math.max(rec?.answered ?? 0, todayActivity?.answeredCount ?? 0)
+        : (rec?.answered ?? 0);
     const correct = rec?.correct ?? 0;
     thisWeekAnswered += answered;
     thisWeekCorrect += correct;
@@ -265,7 +267,9 @@ export function recordDailyStudyActivity(
       ? {
           ...prevHistory,
           [todayKey]: {
-            answered: prevDayRec.answered + addedAnswered,
+            answered:
+              Math.max(prevDayRec.answered, prevActivity.answeredCount) +
+              addedAnswered,
             correct: prevDayRec.correct + addedCorrect,
           },
         }
