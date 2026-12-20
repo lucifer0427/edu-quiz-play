@@ -1,30 +1,13 @@
 import { CheckCircle2, RotateCcw, Sparkles, Volume2, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Grade, Question } from '../types/quiz';
+import type { Grade } from '../types/quiz';
 import { playCorrect, playTap, playWrong } from '../utils/sound';
 import { isSpeechSupported, speakText, stopSpeech } from '../utils/speech';
 
-export interface SpellingWordItem {
-  word: string;
-  hint: string;
-}
-
-export function extractSpellingWords(questions: Question[]): SpellingWordItem[] {
-  const seen = new Set<string>();
-  const items: SpellingWordItem[] = [];
-  for (const q of questions) {
-    const ans = q.options[q.answerIndex]?.trim();
-    if (!ans || !/^[a-zA-Z]{2,14}$/.test(ans)) continue;
-    const lower = ans.toLowerCase();
-    if (seen.has(lower)) continue;
-    seen.add(lower);
-    items.push({
-      word: ans,
-      hint: q.prompt.replace(/Listen and choose:\s*/i, ''),
-    });
-  }
-  return items;
-}
+import {
+  type SpellingWordItem,
+} from '../utils/englishSpelling';
+export { extractSpellingWords, type SpellingWordItem } from '../utils/englishSpelling';
 
 function shuffleLetters(word: string): Array<{ id: number; char: string }> {
   const chars = word.split('').map((char, idx) => ({ id: idx, char }));

@@ -2,6 +2,7 @@ import { BookOpen, PenTool, Play, Star, Swords, Zap } from 'lucide-react';
 import { SUBJECT_META } from '../data/subjects';
 import type { LessonScript } from '../types/lesson';
 import type { Stage } from '../types/quiz';
+import { extractSpellingWords } from '../utils/englishSpelling';
 import {
   getStageQuestionCount,
   isDynamicStage,
@@ -26,6 +27,7 @@ export interface StageCardProps {
   onStartStage: (stage: Stage) => void;
   onStartLesson?: (lesson: LessonScript, stage: Stage) => void;
   onPracticeHanzi?: (stage: Stage) => void;
+  onPracticeSpelling?: (stage: Stage) => void;
 }
 
 export function StageCard({
@@ -37,6 +39,7 @@ export function StageCard({
   onStartStage,
   onStartLesson,
   onPracticeHanzi,
+  onPracticeSpelling,
 }: StageCardProps) {
   const meta = SUBJECT_META[stage.subjectId];
   const diff = DIFFICULTY_BADGE[stage.difficulty];
@@ -189,6 +192,24 @@ export function StageCard({
           </button>
         </div>
       )}
+
+      {stage.subjectId === 'english' &&
+        onPracticeSpelling &&
+        (() => {
+          const spellingCount = extractSpellingWords(stage.questions).length;
+          if (spellingCount === 0) return null;
+          return (
+            <div className="mt-2 flex justify-end">
+              <button
+                type="button"
+                onClick={() => onPracticeSpelling(stage)}
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-violet-200 bg-white/90 px-3 py-2 text-xs font-black text-violet-700 hover:bg-violet-50"
+              >
+                <span>🔤 拼寫本單元單字 ({spellingCount} 詞)</span>
+              </button>
+            </div>
+          );
+        })()}
     </div>
   );
 }

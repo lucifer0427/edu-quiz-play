@@ -123,7 +123,7 @@ function getPostAnswerSpeech(
   const hasCjk = /[\u4e00-\u9fff]/.test(demoText);
   return {
     text: demoText,
-    lang: hasCjk ? 'zh-TW' : question.speechLang || (isEnglish ? 'en-US' : 'zh-TW'),
+    lang: hasCjk ? 'zh-TW' : isEnglish ? 'en-US' : question.speechLang || 'zh-TW',
   };
 }
 
@@ -266,6 +266,15 @@ export function BattleArena({
       queue.some(
         (item) => item.question.interleavingOriginTag === 'PREVIOUS_UNIT_REVIEW',
       ),
+    [queue],
+  );
+  const interleavedReviewCount = useMemo(
+    () =>
+      queue.filter(
+        (item) =>
+          !item.isRetry &&
+          item.question.interleavingOriginTag === 'PREVIOUS_UNIT_REVIEW',
+      ).length,
     [queue],
   );
   const speechAvailable = isSpeechSupported();
@@ -1073,6 +1082,13 @@ export function BattleArena({
               ? `錯題再挑戰（主線 ${currentBaseNumber} / ${baseQuestionCount} 題）`
               : `第 ${currentBaseNumber} / ${baseQuestionCount} 題`}
           </span>
+          {!currentItem.isRetry &&
+            hasInterleavedQuestions &&
+            interleavedReviewCount > 0 && (
+              <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-black text-indigo-800">
+                含 {interleavedReviewCount} 題前單元複習
+              </span>
+            )}
           <div className="h-3 w-28 overflow-hidden rounded-full bg-slate-100 sm:w-40">
             <div
               className="h-full rounded-full bg-emerald-400 transition-all duration-300"

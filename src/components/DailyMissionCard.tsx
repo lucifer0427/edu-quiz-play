@@ -13,6 +13,7 @@ import { SUBJECT_META } from '../data/subjects';
 import type { LessonScript } from '../types/lesson';
 import type { Semester, Stage } from '../types/quiz';
 import type { ExamSprintSummary } from '../utils/examPlanner';
+import { getStageQuestionCount } from '../utils/generators/registry';
 import { playTap } from '../utils/sound';
 
 const DAILY_GOAL_OPTIONS = [5, 10, 15, 20] as const;
@@ -75,12 +76,12 @@ export function DailyMissionCard({
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-black text-indigo-950 sm:text-sm">
                 <span>{examSprint.title}</span>
-                <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[11px] text-rose-700">
+                <span className="rounded-full bg-rose-100 px-2 py-0.5 text-xs text-rose-700">
                   {examSprint.daysLeft === 0
                     ? '就是今天！'
                     : `倒數 ${examSprint.daysLeft} 天`}
                 </span>
-                <span className="rounded-full bg-white px-2 py-0.5 text-[11px] text-indigo-700">
+                <span className="rounded-full bg-white px-2 py-0.5 text-xs text-indigo-700">
                   {examSprint.phaseLabel} · 準備度 {examSprint.overallReadinessPercent}%
                 </span>
               </div>
@@ -184,7 +185,7 @@ export function DailyMissionCard({
           {onUpdateDailyGoal && (
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold text-slate-500">
-                每日目標：
+                今日累計目標：
               </span>
               {DAILY_GOAL_OPTIONS.map((goalOpt) => (
                 <button
@@ -221,9 +222,14 @@ export function DailyMissionCard({
                 正在載入本科單元...
               </p>
             ) : recommendedNext ? (
-              <p className="mt-1 text-sm font-black text-slate-800">
-                {recommendedNext.stage.title}
-              </p>
+              <div className="mt-1 flex flex-wrap items-center gap-2">
+                <p className="text-sm font-black text-slate-800">
+                  {recommendedNext.stage.title}
+                </p>
+                <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-black text-sky-700 ring-1 ring-sky-200">
+                  本關 {getStageQuestionCount(recommendedNext.stage)} 題
+                </span>
+              </div>
             ) : (
               <p className="mt-1 text-sm font-black text-emerald-700">
                 本科單元都已練過一輪囉！

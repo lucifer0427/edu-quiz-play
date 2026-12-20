@@ -23,6 +23,7 @@ import {
   WebGLRenderer,
 } from 'three';
 import type { Spatial3DSpec } from '../../types/lesson';
+import { Spatial2DFallback } from './Spatial2DFallback';
 
 interface Spatial3DSceneProps {
   spec: Spatial3DSpec;
@@ -559,30 +560,19 @@ export function Spatial3DScene({ spec }: Spatial3DSceneProps) {
     widthVal,
   ]);
 
-  if (webglUnavailable) {
+  const renderInteractiveControls = (isFallback: boolean) => {
+    const showLayer =
+      controls.has('LAYER_SLICE') && spec.modelType === 'CUBOID_BLOCKS';
+    const showUnfold =
+      controls.has('UNFOLD_SLIDER') &&
+      (spec.modelType === 'NET_UNFOLD' || spec.modelType === 'CYLINDER_UNFOLD');
+    const showReset = !isFallback && controls.has('ORBIT_RESET');
+
+    if (!showLayer && !showUnfold && !showReset) return null;
+
     return (
-      <div className="rounded-2xl border-2 border-slate-200 bg-slate-50 p-5 text-center text-sm font-bold text-slate-600">
-        目前裝置不支援 WebGL 3D 渲染；重點整理：{summaryBanner}
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-3 rounded-2xl border-2 border-slate-200 bg-white p-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-100 px-3 py-2 text-xs font-black text-slate-800">
-        <span>{summaryBanner}</span>
-        <span className="text-[11px] font-bold text-slate-500">
-          可拖曳旋轉視角
-        </span>
-      </div>
-
-      <div
-        ref={containerRef}
-        className="w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
-      />
-
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sky-200 bg-sky-50/70 px-3.5 py-2.5">
-        {controls.has('LAYER_SLICE') && spec.modelType === 'CUBOID_BLOCKS' && (
+        {showLayer && (
           <label className="flex flex-1 items-center gap-3 text-xs font-black text-sky-900">
             <span className="shrink-0">逐層顯示積木：</span>
             <input
@@ -600,35 +590,77 @@ export function Spatial3DScene({ spec }: Spatial3DSceneProps) {
           </label>
         )}
 
-        {controls.has('UNFOLD_SLIDER') &&
-          (spec.modelType === 'NET_UNFOLD' ||
-            spec.modelType === 'CYLINDER_UNFOLD') && (
-            <label className="flex flex-1 items-center gap-3 text-xs font-black text-sky-900">
-              <span className="shrink-0">展開／摺疊圖形：</span>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                step={5}
-                value={unfoldPercent}
-                onChange={(e) => handleUnfoldChange(Number(e.target.value))}
-                className="h-2 flex-1 cursor-pointer accent-sky-600"
-              />
-              <span className="w-12 shrink-0 text-right">{unfoldPercent}%</span>
-            </label>
-          )}
+        {showUnfold && (
+          <label className="flex flex-1 items-center gap-3 text-xs font-black text-sky-900">
+            <span className="shrink-0">展開／摺疊圖形：</span>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              step={5}
+              value={unfoldPercent}
+              onChange={(e) => handleUnfoldChange(Number(e.target.value))}
+              className="h-2 flex-1 cursor-pointer accent-sky-600"
+            />
+            <span className="w-12 shrink-0 text-right">{unfoldPercent}%</span>
+          </label>
+        )}
 
-        {controls.has('ORBIT_RESET') && (
+        {showReset && (
           <button
             type="button"
             onClick={() => resetCameraRef.current?.()}
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-sky-300 bg-white px-3 py-1.5 text-xs font-black text-sky-800 hover:bg-sky-100"
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-xl border border-sky-300 bg-white px-3 py-1.5 text-xs font-black text-sky-800 hover:bg-sky-100"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>重設標準視角</span>
           </button>
         )}
       </div>
+    );
+  };
+
+  if (webglUnavailable) {
+    return (
+      <div className="space-y-3 rounded-2xl border-2 border-slate-200 bg-white p-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-amber-50 px-3 py-2 text-xs font-black text-amber-900">
+          <span>{summaryBanner}</span>
+          <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-amber-800 ring-1 ring-amber-200">
+            裝置未啟用 WebGL 3D，已自動切換 2D 圖解模式
+          </span>
+        </div>
+
+        <Spatial2DFallback
+          modelType={spec.modelType}
+          lengthVal={lengthVal}
+          widthVal={widthVal}
+          heightVal={heightVal}
+          radiusVal={radiusVal}
+          unitLabel={unitLabel}
+          visibleLayers={visibleLayers}
+          unfoldPercent={unfoldPercent}
+        />
+
+        {renderInteractiveControls(true)}
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-3 rounded-2xl border-2 border-slate-200 bg-white p-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-100 px-3 py-2 text-xs font-black text-slate-800">
+        <span>{summaryBanner}</span>
+        <span className="text-xs font-bold text-slate-500">
+          可拖曳旋轉視角
+        </span>
+      </div>
+
+      <div
+        ref={containerRef}
+        className="w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
+      />
+
+      {renderInteractiveControls(false)}
     </div>
   );
 }

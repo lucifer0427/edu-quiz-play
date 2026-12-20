@@ -21,6 +21,11 @@ import {
   exportProgressJson,
   parseImportedProgressJson,
 } from '../utils/storage';
+import { ParentGateModal } from './ParentGateModal';
+
+type PendingGateAction =
+  | { type: 'import-progress'; progress: PlayerProgress }
+  | { type: 'delete-stage'; stageId: string; stageTitle: string };
 
 interface TeacherPanelProps {
   progress: PlayerProgress;
@@ -63,6 +68,8 @@ export function TeacherPanel({
     message: string;
   } | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [pendingGateAction, setPendingGateAction] =
+    useState<PendingGateAction | null>(null);
 
   const handleImportProgressFile = async (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -77,16 +84,35 @@ export function TeacherPanel({
         setImportFeedback({ type: 'error', message: parsed.error });
         return;
       }
-      onImportProgress(parsed.progress);
-      playUnlock();
-      setImportFeedback({
-        type: 'success',
-        message: `已成功還原「${parsed.progress.nickname}」的學習紀錄（XP ${parsed.progress.xp}、錯題排程 ${parsed.progress.wrongQuestionIds.length} 題）！`,
+      setImportFeedback(null);
+      setPendingGateAction({
+        type: 'import-progress',
+        progress: parsed.progress,
       });
     } catch {
       setImportFeedback({
         type: 'error',
         message: '讀取備份檔案失敗，請重試一次。',
+      });
+    }
+  };
+
+  const handleGateSuccess = () => {
+    const action = pendingGateAction;
+    setPendingGateAction(null);
+    if (!action) return;
+    if (action.type === 'import-progress') {
+      onImportProgress(action.progress);
+      playUnlock();
+      setImportFeedback({
+        type: 'success',
+        message: `已成功還原「${action.progress.nickname}」的學習紀錄（XP ${action.progress.xp}、錯題排程 ${action.progress.wrongQuestionIds.length} 題）！`,
+      });
+    } else if (action.type === 'delete-stage') {
+      onDeleteCustomStage(action.stageId);
+      setFeedback({
+        type: 'success',
+        messages: [`已刪除自訂關卡「${action.stageTitle}」。`],
       });
     }
   };
@@ -288,7 +314,7 @@ export function TeacherPanel({
                 playTap();
                 downloadCsvTemplate();
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2 text-xs font-black text-emerald-700 hover:bg-emerald-100"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2 text-xs font-black text-emerald-700 hover:bg-emerald-100"
             >
               <Download className="h-4 w-4" />
               <span>下載 CSV 題庫範本</span>
@@ -299,12 +325,12 @@ export function TeacherPanel({
                 playTap();
                 exportProgressJson(progress);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-sky-300 bg-sky-50 px-3.5 py-2 text-xs font-black text-sky-700 hover:bg-sky-100"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-sky-300 bg-sky-50 px-3.5 py-2 text-xs font-black text-sky-700 hover:bg-sky-100"
             >
               <Download className="h-4 w-4" />
               <span>匯出學習紀錄 JSON</span>
             </button>
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-300 bg-indigo-50 px-3.5 py-2 text-xs font-black text-indigo-700 hover:bg-indigo-100">
+            <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-300 bg-indigo-50 px-3.5 py-2 text-xs font-black text-indigo-700 hover:bg-indigo-100">
               <Upload className="h-4 w-4" />
               <span>匯入還原 JSON</span>
               <input
@@ -477,7 +503,7 @@ export function TeacherPanel({
                   <button
                     type="button"
                     onClick={() => handleCopyShareUrl(stage)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-sky-300 bg-white px-3 py-2 text-xs font-black text-sky-700 hover:bg-sky-50"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-sky-300 bg-white px-3 py-2 text-xs font-black text-sky-700 hover:bg-sky-50"
                   >
                     {copiedId === stage.id ? (
                       <>
@@ -498,7 +524,7 @@ export function TeacherPanel({
                       playTap();
                       onStartStage(stage);
                     }}
-                    className="inline-flex items-center gap-1 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-black text-slate-900 hover:bg-amber-300"
+                    className="inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-black text-slate-900 hover:bg-amber-300"
                   >
                     <Play className="h-3.5 w-3.5 fill-slate-900" />
                     <span>試玩</span>
@@ -508,12 +534,17 @@ export function TeacherPanel({
                     type="button"
                     onClick={() => {
                       playTap();
-                      onDeleteCustomStage(stage.id);
+                      setPendingGateAction({
+                        type: 'delete-stage',
+                        stageId: stage.id,
+                        stageTitle: stage.title,
+                      });
                     }}
-                    className="rounded-xl bg-white p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                    className="min-h-[40px] min-w-[40px] rounded-xl bg-white p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
                     title="刪除關卡"
+                    aria-label={`刪除關卡 ${stage.title}`}
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="mx-auto h-4 w-4" />
                   </button>
                 </div>
               </div>
@@ -521,6 +552,20 @@ export function TeacherPanel({
           </div>
         )}
       </section>
+
+      <ParentGateModal
+        open={Boolean(pendingGateAction)}
+        savedPin={progress.parentPin}
+        description={
+          pendingGateAction?.type === 'import-progress'
+            ? `即將以「${pendingGateAction.progress.nickname}」的備份（XP ${pendingGateAction.progress.xp}、錯題 ${pendingGateAction.progress.wrongQuestionIds.length} 題）覆蓋目前學習紀錄，請由家長驗證後確認。`
+            : pendingGateAction?.type === 'delete-stage'
+              ? `即將永久刪除自訂關卡「${pendingGateAction.stageTitle}」，請由家長驗證後確認。`
+              : undefined
+        }
+        onSuccess={handleGateSuccess}
+        onClose={() => setPendingGateAction(null)}
+      />
     </div>
   );
 }

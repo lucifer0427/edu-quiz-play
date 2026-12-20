@@ -48,6 +48,44 @@ function hasBrokenGrammar(opt) {
   return false;
 }
 
+const FULL_NOTE_RE = /（完整重點：([^）]+)）/;
+const TRUNCATED_END_FUNC_RE =
+  /(?:的|(?<!草|落|陸|聖|土|場|原|空|高|田|山|平|盆|濕|實|特|當|各|外|內|本|棲|園|菜|綠|基|著)地|得|(?<!端|修|真|公|方|立|糾|改|轉|回|中|午|純|嚴|剛|平)正|必須|正在|包括|例如|像是|包含|與|和|或|及|且|並|而|但|卻|讓|使|把|將|被|對|向)$/;
+const DANGLING_SUBORD_RE = /^(?:不管|無論|只要|凡是|哪怕|雖然|儘管|即使|如果|若是|假如)/;
+
+function hasTruncatedAnswer(q, ans, others) {
+  const exp = String(q.explanation ?? '');
+  const m = exp.match(FULL_NOTE_RE);
+  if (!m) return false;
+  const full = m[1].trim();
+  const trimmedAns = String(ans ?? '').trim();
+  if (!trimmedAns || !full) return false;
+
+  // 1. 斷尾截斷於明顯未完結的虛詞／連詞／副詞
+  if (full.startsWith(trimmedAns) && full.length > trimmedAns.length && TRUNCATED_END_FUNC_RE.test(trimmedAns)) {
+    return true;
+  }
+  // 2. 頓號後截斷在單字（如「、參」）
+  if (full.startsWith(trimmedAns) && /、[一-龥]$/.test(trimmedAns) && /^[^，。；、！？：）」』]/.test(full.slice(trimmedAns.length))) {
+    return true;
+  }
+  // 3. 懸空無主句從句（含條件／讓步開頭，正解無逗號且原完整重點有逗號）
+  if (DANGLING_SUBORD_RE.test(trimmedAns) && !/[，,]/.test(trimmedAns) && /[，,]/.test(full)) {
+    return true;
+  }
+  // 4. 多項配對分號截斷失衡
+  const fullSemi = (full.match(/；/g) || []).length;
+  const ansSemi = (trimmedAns.match(/；/g) || []).length;
+  const otherSemiMax = Math.max(...others.map((o) => (String(o ?? '').match(/；/g) || []).length));
+  if (
+    fullSemi > ansSemi &&
+    (otherSemiMax > ansSemi || /分別|各是|兩個都|兩組|三組/.test(`${q.prompt ?? ''}${q.hint ?? ''}`))
+  ) {
+    return true;
+  }
+  return false;
+}
+
 // 合理字面出現題型白名單（如大小寫字母轉換、注音／部首指稱原字）
 const PROMPT_LEAK_ALLOW_RE =
   /(把大寫字母|把小寫字母|換成小寫|換成大寫|國字「|字母「|部首|筆畫|共有幾畫|發什麼音|讀音是|注音是|拼讀|算式|等於多少|共有幾|剩下幾|現在有幾)/;
@@ -170,8 +208,9 @@ function auditQuestion(q, subjectId) {
     flags.push('F9_TRUNCATED_TITLE');
   }
 
-  // F10: 機械替換語病或異常中文空白
-  if (options.some((o) => hasBrokenGrammar(o))) {
+  // F10: 機械替換語病、異常中文空白，或疑似截斷殘句／多項配對缺漏
+  const hasTruncation = hasTruncatedAnswer(q, ans, others);
+  if (options.some((o) => hasBrokenGrammar(o)) || hasTruncation) {
     flags.push('F10_BROKEN_GRAMMAR');
   }
 

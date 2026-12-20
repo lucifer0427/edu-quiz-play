@@ -8,7 +8,7 @@ import {
   Star,
   Users,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { loadLessonPack } from '../data/curriculum/lessonLoader';
 import {
   findCurriculumEntry,
@@ -32,6 +32,10 @@ import type {
   SubjectId,
 } from '../types/quiz';
 import { getTodayStudyStats } from '../utils/dailyStudy';
+import {
+  extractSpellingWords,
+  type SpellingWordItem,
+} from '../utils/englishSpelling';
 import { buildExamSprintSummary } from '../utils/examPlanner';
 import { countDueWrongQuestions } from '../utils/fsrs';
 import { resolveLessonForStage } from '../utils/lessonSynthesizer';
@@ -40,6 +44,8 @@ import { getLevelFromXp, loadProgress } from '../utils/storage';
 import { DailyMissionCard } from './DailyMissionCard';
 import { HeroSprite } from './GameSprites';
 import { StageCard } from './StageCard';
+
+const EnglishSpellingModal = lazy(() => import('./EnglishSpellingModal'));
 
 interface WorldMapProps {
   progress: PlayerProgress;
@@ -107,6 +113,10 @@ export function WorldMap({
   const activeSemester: Semester = progress.selectedSemester ?? 1;
   const [offlineCacheKey, setOfflineCacheKey] = useState<string | null>(null);
   const [offlineCaching, setOfflineCaching] = useState(false);
+  const [spellingModal, setSpellingModal] = useState<{
+    title: string;
+    words: SpellingWordItem[];
+  } | null>(null);
 
   const classicStages = useMemo(
     () => [...progress.customStages, ...BUILTIN_STAGES],
@@ -339,6 +349,20 @@ export function WorldMap({
     () => countDueWrongQuestions(progress),
     [progress],
   );
+  const packSpellingWords = useMemo(() => {
+    if (activeCurriculumSubject !== 'english' || !loadedPack) return [];
+    return extractSpellingWords(loadedPack.stages.flatMap((s) => s.questions));
+  }, [activeCurriculumSubject, loadedPack]);
+
+  const handlePracticeStageSpelling = (stage: Stage) => {
+    playTap();
+    const words = extractSpellingWords(stage.questions);
+    if (words.length === 0) return;
+    setSpellingModal({
+      title: `${stage.title} 英語拼字練習`,
+      words,
+    });
+  };
 
   const recommendedNext = useMemo(() => {
     const candidates = loadedPack?.stages ?? [];
@@ -478,7 +502,7 @@ export function WorldMap({
                     <div className="truncate text-sm font-black text-slate-800">
                       {prof.nickname}
                     </div>
-                    <div className="mt-0.5 flex flex-wrap gap-x-2.5 text-[11px] font-bold text-slate-500">
+                    <div className="mt-0.5 flex flex-wrap gap-x-2.5 text-xs font-bold text-slate-500">
                       <span>🔥 連續 {profStats.streakDays} 天</span>
                       <span>
                         📝 今日 {profStats.answeredToday}/{profStats.goal} 題
@@ -945,6 +969,23 @@ export function WorldMap({
                     題庫建置中（課綱預覽）
                   </span>
                 )}
+                {activeCurriculumSubject === 'english' &&
+                  !packLoading &&
+                  packSpellingWords.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playTap();
+                        setSpellingModal({
+                          title: `${GRADE_LABELS[activeGrade]}${activeSemester === 1 ? '上' : '下'}學期 英語聽音拼字練習`,
+                          words: packSpellingWords,
+                        });
+                      }}
+                      className="btn-3d inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl bg-violet-600 px-4 py-2 text-xs font-black text-white shadow-[0_3px_0_#5b21b6] hover:bg-violet-500"
+                    >
+                      <span>🔤 英語聽音拼字練習 ({packSpellingWords.length} 詞)</span>
+                    </button>
+                  )}
               </div>
             </div>
           </div>
@@ -970,6 +1011,11 @@ export function WorldMap({
                     onStartStage={onStartStage}
                     onStartLesson={onStartLesson}
                     onPracticeHanzi={onPracticeHanzi}
+                    onPracticeSpelling={
+                      activeCurriculumSubject === 'english'
+                        ? handlePracticeStageSpelling
+                        : undefined
+                    }
                   />
                 );
               })}
@@ -1027,6 +1073,11 @@ export function WorldMap({
                         onStartStage={onStartStage}
                         onStartLesson={onStartLesson}
                         onPracticeHanzi={onPracticeHanzi}
+                        onPracticeSpelling={
+                          activeCurriculumSubject === 'english'
+                            ? handlePracticeStageSpelling
+                            : undefined
+                        }
                       />
                     );
                   });
@@ -1082,6 +1133,32 @@ export function WorldMap({
             </div>
           )}
         </section>
+      )}
+
+      {spellingModal && (
+        <Suspense
+          fallback={
+            <div
+              role="status"
+              aria-live="polite"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-xs"
+            >
+              <div className="flex items-center gap-3 rounded-2xl border-2 border-violet-200 bg-white px-5 py-4 text-sm font-black text-slate-800 shadow-xl">
+                <span className="h-5 w-5 animate-spin rounded-full border-2 border-violet-500 border-t-transparent" />
+                <span>載入英語聽音拼字積木中⋯</span>
+              </div>
+            </div>
+          }
+        >
+          <EnglishSpellingModal
+            open={true}
+            title={spellingModal.title}
+            grade={activeGrade}
+            words={spellingModal.words}
+            speechSlowMode={progress.speechRateMode === 'slow'}
+            onClose={() => setSpellingModal(null)}
+          />
+        </Suspense>
       )}
     </div>
   );

@@ -5,6 +5,7 @@ import { playTap } from '../utils/sound';
 interface ParentGateModalProps {
   open: boolean;
   savedPin?: string;
+  description?: string;
   onSuccess: () => void;
   onClose: () => void;
 }
@@ -20,6 +21,7 @@ const CHALLENGES = [
 export function ParentGateModal({
   open,
   savedPin,
+  description,
   onSuccess,
   onClose,
 }: ParentGateModalProps) {
@@ -29,9 +31,11 @@ export function ParentGateModal({
   onCloseRef.current = onClose;
 
   useEffect(() => {
-    if (!open) return;
-    setAnswer('');
-    setError('');
+    if (!open) {
+      setAnswer('');
+      setError('');
+      return;
+    }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         playTap();
@@ -98,13 +102,18 @@ export function ParentGateModal({
               onClose();
             }}
             aria-label="關閉家長驗證"
-            className="rounded-xl bg-slate-100 p-1.5 text-slate-500 hover:bg-slate-200"
+            className="min-h-[40px] min-w-[40px] rounded-xl bg-slate-100 p-2 text-slate-500 hover:bg-slate-200"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4 mx-auto" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+          {description && (
+            <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-bold leading-relaxed text-amber-900">
+              {description}
+            </p>
+          )}
           <p className="text-sm font-bold text-slate-700">
             {hasPin
               ? '請輸入 4 位數家長管理密碼：'
@@ -127,7 +136,7 @@ export function ParentGateModal({
           )}
           <button
             type="submit"
-            className="btn-3d w-full rounded-2xl bg-emerald-600 py-2.5 text-sm font-black text-white shadow-[0_3px_0_#047857] hover:bg-emerald-500"
+            className="btn-3d min-h-[44px] w-full rounded-2xl bg-emerald-600 py-2.5 text-sm font-black text-white shadow-[0_3px_0_#047857] hover:bg-emerald-500"
           >
             確認解鎖
           </button>
