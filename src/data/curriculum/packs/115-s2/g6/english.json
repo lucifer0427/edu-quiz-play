@@ -340,6 +340,85 @@
             "英語應用"
           ],
           "isListeningQuestion": true
+        },
+        {
+          "id": "115-s2-g6-english-u0-q17",
+          "prompt": "在英文生活數字裡，西元年分「2026」最常見的讀法是哪一個？",
+          "options": [
+            "twenty twenty-six",
+            "two zero two sixty",
+            "two hundred sixty",
+            "twenty-two six zero"
+          ],
+          "answerIndex": 0,
+          "explanation": "西元年分常拆成兩段兩位數來讀，2026 可讀作 twenty twenty-six（或 two thousand and twenty-six）。",
+          "hint": "把 2026 拆成前面 20 和後面 26 來念。",
+          "speechText": "在英文生活數字裡，西元年分「2026」最常見的讀法是哪一個？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Numbers",
+            "生活數字"
+          ],
+          "answerSpeechText": "twenty twenty-six"
+        },
+        {
+          "id": "115-s2-g6-english-u0-q18",
+          "prompt": "百貨公司電梯標示「5F」，想用英文表達「五樓」，應該說哪一個？",
+          "options": [
+            "the five floor",
+            "the fifth floor",
+            "the fifty floor",
+            "the fifteen floor"
+          ],
+          "answerIndex": 1,
+          "explanation": "表達樓層要使用序數，第五樓是「the fifth floor」。",
+          "hint": "樓層要使用序數（第幾），不是基數喔！",
+          "speechText": "百貨公司電梯標示「5F」，想用英文表達「五樓」，應該說哪一個？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Numbers",
+            "生活數字"
+          ],
+          "answerSpeechText": "the fifth floor"
+        },
+        {
+          "id": "115-s2-g6-english-u0-q19",
+          "prompt": "閱讀短文：「Today it is thirty-two degrees Celsius in Tainan. Please drink more water.」請問今天的氣溫是多少？",
+          "options": [
+            "氣溫攝氏二十三度",
+            "氣溫攝氏三十五度",
+            "氣溫攝氏三十二度",
+            "氣溫攝氏二十度整"
+          ],
+          "answerIndex": 2,
+          "explanation": "thirty-two 是 32，degrees Celsius 是攝氏度。",
+          "hint": "先確認 thirty-two 代表哪個數字。",
+          "speechText": "閱讀短文：「Today it is thirty-two degrees Celsius in Tainan. Please drink more water.」請問今天的氣溫是多少？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Numbers",
+            "閱讀理解"
+          ]
+        },
+        {
+          "id": "115-s2-g6-english-u0-q20",
+          "prompt": "如果商品標價「$150」，用英文讀出來最標準的是哪一個？",
+          "options": [
+            "one hundred fifty dollar",
+            "one hundred fifteen dollars",
+            "one thousand fifty dollars",
+            "one hundred and fifty dollars"
+          ],
+          "answerIndex": 3,
+          "explanation": "150 讀作 one hundred and fifty，且超過一元要加 s 成為 dollars。",
+          "hint": "注意金額超過一元，dollar 要加 s。",
+          "speechText": "如果商品標價「$150」，用英文讀出來最標準的是哪一個？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Numbers",
+            "生活數字"
+          ],
+          "answerSpeechText": "one hundred and fifty dollars"
         }
       ]
     },
@@ -678,6 +757,85 @@
             "Unit 1 Where Were You Yesterday?",
             "英語應用"
           ]
+        },
+        {
+          "id": "115-s2-g6-english-u1-q17",
+          "prompt": "你想問同學「你昨天在哪裡？」，使用過去式 be 動詞的正確句型是哪一句？",
+          "options": [
+            "Where were you yesterday?",
+            "Where are you yesterday?",
+            "Where was you yesterday?",
+            "Where did you yesterday?"
+          ],
+          "answerIndex": 0,
+          "explanation": "yesterday 表示過去時間，且主詞為 you，過去式 be 動詞要使用 were。",
+          "hint": "過去式問句搭配 you 要用 was 還是 were？",
+          "speechText": "你想問同學「你昨天在哪裡？」，使用過去式 be 動詞的正確句型是哪一句？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Past Tense be",
+            "句型文法"
+          ],
+          "answerSpeechText": "Where were you yesterday?"
+        },
+        {
+          "id": "115-s2-g6-english-u1-q18",
+          "prompt": "朋友問：「Where was Tina yesterday?」如果她昨天在博物館，哪一句回答正確？",
+          "options": [
+            "She were at the museum.",
+            "She was at the museum.",
+            "She is at the museum.",
+            "She did at the museum."
+          ],
+          "answerIndex": 1,
+          "explanation": "主詞為第三人稱單數 She 且時間是昨天（過去式），be 動詞要用 was。",
+          "hint": "單數過去式 be 動詞要用哪一個字？",
+          "speechText": "朋友問：「Where was Tina yesterday?」如果她昨天在博物館，哪一句回答正確？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Past Tense be",
+            "句型文法"
+          ],
+          "answerSpeechText": "She was at the museum."
+        },
+        {
+          "id": "115-s2-g6-english-u1-q19",
+          "prompt": "閱讀短文：「Last Sunday, we were at the beach. The weather was sunny and warm.」請問他們上週日去哪裡？",
+          "options": [
+            "他們上週日去圖書館",
+            "他們上週日去電影院",
+            "他們上週日去海邊玩",
+            "他們上週日去百貨行"
+          ],
+          "answerIndex": 2,
+          "explanation": "beach 的意思是「海邊、沙灘」，與短文描述一致。",
+          "hint": "找出短文第一句最後的地名名詞。",
+          "speechText": "閱讀短文：「Last Sunday, we were at the beach. The weather was sunny and warm.」請問他們上週日去哪裡？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Past Tense be",
+            "閱讀理解"
+          ]
+        },
+        {
+          "id": "115-s2-g6-english-u1-q20",
+          "prompt": "在子音複合音拼讀裡，哪一個單字屬於 l-blends（如 black、clap）？",
+          "options": [
+            "frog",
+            "star",
+            "tree",
+            "flag"
+          ],
+          "answerIndex": 3,
+          "explanation": "flag 開頭為 fl-，屬於 l-blends；frog、tree 為 r-blends，star 為 s-blends。",
+          "hint": "找出第二個字母是 l 的單字。",
+          "speechText": "在子音複合音拼讀裡，哪一個單字屬於 l-blends（如 black、clap）？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Phonics blends",
+            "字母拼讀"
+          ],
+          "answerSpeechText": "flag"
         }
       ]
     },
@@ -1017,6 +1175,85 @@
             "英語應用"
           ],
           "isListeningQuestion": true
+        },
+        {
+          "id": "115-s2-g6-english-u2-q17",
+          "prompt": "星期一早上，你想問同學「你昨晚做了什麼？」，哪一句英語最標準？",
+          "options": [
+            "What did you do last night?",
+            "What do you do last night?",
+            "What are you do last night?",
+            "What were you do last night?"
+          ],
+          "answerIndex": 0,
+          "explanation": "last night 是過去時間，詢問過去的動作要用過去式助動詞「did」。",
+          "hint": "過去式一般動詞問句要用哪一個助動詞？",
+          "speechText": "星期一早上，你想問同學「你昨晚做了什麼？」，哪一句英語最標準？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Past Tense did",
+            "句型文法"
+          ],
+          "answerSpeechText": "What did you do last night?"
+        },
+        {
+          "id": "115-s2-g6-english-u2-q18",
+          "prompt": "下列哪一句過去式動詞變化完全正確？",
+          "options": [
+            "I watch TV yesterday.",
+            "I watched TV yesterday.",
+            "I watching TV yesterday.",
+            "I watches TV yesterday."
+          ],
+          "answerIndex": 1,
+          "explanation": "yesterday 表示過去時間，規則動詞 watch 的過去式要加 ed，寫成 watched。",
+          "hint": "找出規則動詞過去式加 ed 的選項。",
+          "speechText": "下列哪一句過去式動詞變化完全正確？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Past Tense did",
+            "句型文法"
+          ],
+          "answerSpeechText": "I watched TV yesterday."
+        },
+        {
+          "id": "115-s2-g6-english-u2-q19",
+          "prompt": "閱讀短文：「Yesterday, Ben went to the park and played basketball. He did not play video games.」請問 Ben 昨天沒有做什麼事？",
+          "options": [
+            "他昨天沒有去公園",
+            "他昨天沒有去打球",
+            "他昨天沒有玩電玩",
+            "他昨天沒有吃午餐"
+          ],
+          "answerIndex": 2,
+          "explanation": "did not play video games 代表他昨天沒有玩電子遊戲。",
+          "hint": "找出包含 did not 的否定句。",
+          "speechText": "閱讀短文：「Yesterday, Ben went to the park and played basketball. He did not play video games.」請問 Ben 昨天沒有做什麼事？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Past Tense did",
+            "閱讀理解"
+          ]
+        },
+        {
+          "id": "115-s2-g6-english-u2-q20",
+          "prompt": "不規則動詞「go」的過去式是哪一個單字？",
+          "options": [
+            "goed",
+            "going",
+            "goes",
+            "went"
+          ],
+          "answerIndex": 3,
+          "explanation": "go 屬於不規則變化動詞，它的過去式是 went。",
+          "hint": "這個動詞的過去式不是直接加 ed 喔！",
+          "speechText": "不規則動詞「go」的過去式是哪一個單字？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Past Tense did",
+            "字彙理解"
+          ],
+          "answerSpeechText": "went"
         }
       ]
     },
@@ -1357,6 +1594,85 @@
             "英語應用"
           ],
           "isListeningQuestion": true
+        },
+        {
+          "id": "115-s2-g6-english-u3-q17",
+          "prompt": "閱讀日記短文：「May 5. It was rainy. I was at home and studied English for two hours.」請問作者在五月五日做了什麼？",
+          "options": [
+            "她在家裡讀英文兩小時",
+            "她去公園放風箏一整天",
+            "她去海邊游泳了兩小時",
+            "她去餐廳幫忙洗碗盤呢"
+          ],
+          "answerIndex": 0,
+          "explanation": "studied English for two hours 代表讀英文兩小時。",
+          "hint": "注意 studied English 後面的時間。",
+          "speechText": "閱讀日記短文：「May 5. It was rainy. I was at home and studied English for two hours.」請問作者在五月五日做了什麼？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Review 1",
+            "閱讀理解"
+          ]
+        },
+        {
+          "id": "115-s2-g6-english-u3-q18",
+          "prompt": "關於過去式的問答搭配，下列哪一組完全正確？",
+          "options": [
+            "Did you play? Yes, I was.",
+            "Did you play? Yes, I did.",
+            "Were you happy? Yes, I did.",
+            "Was he there? Yes, he did."
+          ],
+          "answerIndex": 1,
+          "explanation": "用 Did 提問就要用 did 簡答；用 was/were 提問才用 was/were 簡答。",
+          "hint": "檢查問句開頭和簡答結尾的動詞是否一致。",
+          "speechText": "關於過去式的問答搭配，下列哪一組完全正確？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Review 1",
+            "句型文法"
+          ],
+          "answerSpeechText": "Did you play? Yes, I did."
+        },
+        {
+          "id": "115-s2-g6-english-u3-q19",
+          "prompt": "妹妹說：「I cleaned my room last weekend.」如果老師想確認是不是昨天晚上，哪一句追問正確？",
+          "options": [
+            "Did you cleaned it last night?",
+            "Do you clean it last night?",
+            "Did you clean it last night?",
+            "Are you clean it last night?"
+          ],
+          "answerIndex": 2,
+          "explanation": "過去式疑問句中，助動詞 did 後方的動詞必須恢復為原形 clean。",
+          "hint": "記得 did 後面要搭配原形動詞。",
+          "speechText": "妹妹說：「I cleaned my room last weekend.」如果老師想確認是不是昨天晚上，哪一句追問正確？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Review 1",
+            "句型文法"
+          ],
+          "answerSpeechText": "Did you clean it last night?"
+        },
+        {
+          "id": "115-s2-g6-english-u3-q20",
+          "prompt": "下列哪一個不規則過去式動詞代表「昨晚吃了披薩」？",
+          "options": [
+            "I eated pizza last night.",
+            "I eat pizza last night.",
+            "I eating pizza last night.",
+            "I ate pizza last night."
+          ],
+          "answerIndex": 3,
+          "explanation": "eat 的不規則過去式是 ate，不是 eated。",
+          "hint": "回想一下 eat 的不規則過去式拼法。",
+          "speechText": "下列哪一個不規則過去式動詞代表「昨晚吃了披薩」？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Review 1",
+            "字彙理解"
+          ],
+          "answerSpeechText": "I ate pizza last night."
         }
       ]
     },
@@ -1696,6 +2012,85 @@
             "英語應用"
           ],
           "isListeningQuestion": true
+        },
+        {
+          "id": "115-s2-g6-english-u4-q17",
+          "prompt": "在服飾店想問這件單數 T 恤多少錢，哪一句英語最標準？",
+          "options": [
+            "How much is the T-shirt?",
+            "How many is the T-shirt?",
+            "How much are the T-shirt?",
+            "How old is the T-shirt?"
+          ],
+          "answerIndex": 0,
+          "explanation": "詢問價格一律使用「How much」，且 T-shirt 為單數所以搭配 be 動詞 is。",
+          "hint": "問價錢要用 much 還是 many？",
+          "speechText": "在服飾店想問這件單數 T 恤多少錢，哪一句英語最標準？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Shopping",
+            "句型文法"
+          ],
+          "answerSpeechText": "How much is the T-shirt?"
+        },
+        {
+          "id": "115-s2-g6-english-u4-q18",
+          "prompt": "如果想問一雙鞋子（shoes，複數）的價錢，下列哪一句問句正確？",
+          "options": [
+            "How much is the shoes?",
+            "How much are the shoes?",
+            "How many are the shoes?",
+            "How much does the shoes?"
+          ],
+          "answerIndex": 1,
+          "explanation": "shoes 為複數名詞，詢問價格要使用「How much are the shoes?」。",
+          "hint": "確認 shoes 是單數還是複數名詞。",
+          "speechText": "如果想問一雙鞋子（shoes，複數）的價錢，下列哪一句問句正確？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Shopping",
+            "句型文法"
+          ],
+          "answerSpeechText": "How much are the shoes?"
+        },
+        {
+          "id": "115-s2-g6-english-u4-q19",
+          "prompt": "閱讀短文：「The red cap is 250 dollars. The blue jeans are 600 dollars.」請問這兩樣一起買總共要多少錢？",
+          "options": [
+            "總共要七百五十元",
+            "總共要八百元整呢",
+            "總共要八百五十元",
+            "總共要九百五十元"
+          ],
+          "answerIndex": 2,
+          "explanation": "250 加上 600 等於 850 元（eight hundred and fifty dollars）。",
+          "hint": "把帽子和牛仔褲的標價相加。",
+          "speechText": "閱讀短文：「The red cap is 250 dollars. The blue jeans are 600 dollars.」請問這兩樣一起買總共要多少錢？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Shopping",
+            "閱讀理解"
+          ]
+        },
+        {
+          "id": "115-s2-g6-english-u4-q20",
+          "prompt": "店員回答你的問價說：「They’re four hundred dollars.」代表你剛才問的東西應該是哪一種？",
+          "options": [
+            "是一件單數的外套",
+            "是一頂單數的帽子",
+            "是一條單數的圍巾",
+            "是一雙複數的襪子"
+          ],
+          "answerIndex": 3,
+          "explanation": "回答使用複數代名詞 They’re，表示剛才詢問的是複數衣物（例如襪子 socks）。",
+          "hint": "注意開頭的代名詞是 They’re。",
+          "speechText": "店員回答你的問價說：「They’re four hundred dollars.」代表你剛才問的東西應該是哪一種？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Shopping",
+            "情境對話"
+          ],
+          "answerSpeechText": "They are four hundred dollars."
         }
       ]
     },
@@ -2034,6 +2429,84 @@
             "Unit 4 What's Your Favorite Season?",
             "英語應用"
           ]
+        },
+        {
+          "id": "115-s2-g6-english-u5-q17",
+          "prompt": "你想知道好朋友最喜歡哪一個季節，下列哪一句英語最道地？",
+          "options": [
+            "What’s your favorite season?",
+            "Where’s your favorite season?",
+            "Who’s your favorite season?",
+            "When’s your favorite season?"
+          ],
+          "answerIndex": 0,
+          "explanation": "詢問最喜歡的季節，固定句型為「What’s your favorite season?」。",
+          "hint": "問「什麼」要用哪一個 W 開頭的疑問詞？",
+          "speechText": "你想知道好朋友最喜歡哪一個季節，下列哪一句英語最道地？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Seasons",
+            "句型文法"
+          ],
+          "answerSpeechText": "What's your favorite season?"
+        },
+        {
+          "id": "115-s2-g6-english-u5-q18",
+          "prompt": "閱讀短文：「My favorite season is winter because it is cold and I can see snow.」請問作者為什麼喜歡冬天？",
+          "options": [
+            "因為天氣溫暖又常去海邊",
+            "因為天氣寒冷且可以看到雪",
+            "因為可以欣賞滿天的櫻花",
+            "因為樹木的葉子都變黃了"
+          ],
+          "answerIndex": 1,
+          "explanation": "短文清楚寫著「because it is cold and I can see snow.」。",
+          "hint": "仔細閱讀 because 後面的原因。",
+          "speechText": "閱讀短文：「My favorite season is winter because it is cold and I can see snow.」請問作者為什麼喜歡冬天？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Seasons",
+            "閱讀理解"
+          ]
+        },
+        {
+          "id": "115-s2-g6-english-u5-q19",
+          "prompt": "在台灣，秋天（autumn / fall）的天氣通常有什麼特色？",
+          "options": [
+            "天氣非常酷熱而且常有雷雨",
+            "平地到處都會下起厚厚大雪",
+            "天氣漸漸涼爽且早晚溫差大",
+            "一整天都是攝氏四十度高溫"
+          ],
+          "answerIndex": 2,
+          "explanation": "autumn（fall）是秋天，氣候通常轉涼且舒適（cool）。",
+          "hint": "想想秋季的氣候形容詞是 cool 還是 hot。",
+          "speechText": "在台灣，秋天（autumn / fall）的天氣通常有什麼特色？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Seasons",
+            "字彙理解"
+          ]
+        },
+        {
+          "id": "115-s2-g6-english-u5-q20",
+          "prompt": "如果對方問：「Which season is warm with many flowers?」哪一個單字最符合描述？",
+          "options": [
+            "winter",
+            "summer",
+            "autumn",
+            "spring"
+          ],
+          "answerIndex": 3,
+          "explanation": "溫暖（warm）且百花盛開（many flowers）的季節是春天（spring）。",
+          "hint": "想想哪一個季節是溫暖開花的。",
+          "speechText": "如果對方問：「Which season is warm with many flowers?」哪一個單字最符合描述？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Seasons",
+            "情境對話"
+          ],
+          "answerSpeechText": "spring"
         }
       ]
     },
@@ -2374,6 +2847,84 @@
             "英語應用"
           ],
           "isListeningQuestion": true
+        },
+        {
+          "id": "115-s2-g6-english-u6-q17",
+          "prompt": "閱讀旅遊計畫短文：「We will visit Japan in winter. We should bring thick jackets and buy gloves.」請問他們準備去日本時，最需要帶哪種衣物？",
+          "options": [
+            "保暖厚外套與手套",
+            "泳衣與海灘夾腳拖",
+            "短袖背心與太陽鏡",
+            "涼鞋與輕薄短褲呢"
+          ],
+          "answerIndex": 0,
+          "explanation": "thick jackets 是厚外套，gloves 是手套，符合冬天去日本的保暖需求。",
+          "hint": "注意 winter 和 thick jackets 的意思。",
+          "speechText": "閱讀旅遊計畫短文：「We will visit Japan in winter. We should bring thick jackets and buy gloves.」請問他們準備去日本時，最需要帶哪種衣物？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Review 2",
+            "閱讀理解"
+          ]
+        },
+        {
+          "id": "115-s2-g6-english-u6-q18",
+          "prompt": "在「Sports Around the World」單元裡，我們學到各國喜愛的運動各有不同，下列哪一種態度最值得稱讚？",
+          "options": [
+            "覺得只有自己喜歡的運動才棒",
+            "尊重並樂於欣賞各國運動文化",
+            "嘲笑自己沒見過的傳統運動",
+            "拒絕跟不同國籍的朋友一起玩"
+          ],
+          "answerIndex": 1,
+          "explanation": "探索世界各地的運動文化時，應該尊重並欣賞多元特色。",
+          "hint": "選出符合開放包容與多元尊重的選項。",
+          "speechText": "在「Sports Around the World」單元裡，我們學到各國喜愛的運動各有不同，下列哪一種態度最值得稱讚？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Sports Culture",
+            "文化素養"
+          ]
+        },
+        {
+          "id": "115-s2-g6-english-u6-q19",
+          "prompt": "期末綜合對話：同學規劃去夏天海島旅遊，問你：「What should I buy?」下列哪一句回答最合理？",
+          "options": [
+            "You can buy thick winter coats.",
+            "You can buy heavy snow boots.",
+            "You can buy sunglasses and caps.",
+            "You can buy warm wool scarves."
+          ],
+          "answerIndex": 2,
+          "explanation": "夏天去海島最適合準備太陽眼鏡（sunglasses）和遮陽帽（caps）。",
+          "hint": "炎熱的海島旅遊最需要什麼防曬配件？",
+          "speechText": "期末綜合對話：同學規劃去夏天海島旅遊，問你：「What should I buy?」下列哪一句回答最合理？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Review 2",
+            "情境對話"
+          ],
+          "answerSpeechText": "You can buy sunglasses and caps."
+        },
+        {
+          "id": "115-s2-g6-english-u6-q20",
+          "prompt": "下列哪一句英語正確結合了季節、原因與價格的問答概念？",
+          "options": [
+            "I like summer because it is cold.",
+            "I like winter because it is hot.",
+            "How many is this warm scarf?",
+            "How much is this warm coat?"
+          ],
+          "answerIndex": 3,
+          "explanation": "詢問這件保暖外套（單數）多少錢，文法最正確的是「How much is this warm coat?」。",
+          "hint": "排除季節描述矛盾與 many 誤用價錢的選項。",
+          "speechText": "下列哪一句英語正確結合了季節、原因與價格的問答概念？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Review 2",
+            "句型文法"
+          ],
+          "answerSpeechText": "How much is this warm coat?"
         }
       ]
     }

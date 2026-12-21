@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "生活科技語詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "kho-ki kah sing-ua̍h／tshiú-ki-á",
                   "meaning": "科技佮（和）生活、手機仔",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "生活科技語詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "siong ba̍k-tsiu（入聲 -k）",
                   "meaning": "久看螢幕會傷目睭（眼睛）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "職業與尊重",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tsoh-tshân-lâng／kíng-tshat／lāu-su",
                   "meaning": "作田人（農夫）、警察、老師",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "職業與尊重",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "bô hun kuân-kē／lóng ta̍t-tit",
                   "meaning": "各行各業無分懸低，攏值得敬重",
                   "lang": "minnan"
                 }
@@ -121,7 +121,33 @@
             "feedbackCorrect": "答對了！作田人即是農夫，在農田耕作栽種水稻、蔬果供應我們日常糧食。",
             "feedbackRetry": "想一下農夫辛勤耕種的水田或農地裡面種出來的是什麼食物？"
           },
-          "factGroundingSourceId": "115-s1/g5/minnan#u1"
+          "factGroundingSourceId": "115-s1/g5/minnan#u1",
+          "warmupChecks": [
+            {
+              "prompt": "閩南語〈作田人〉歌唱出田裡工作的辛勞，「田」在這裡主要用來種什麼糧食？",
+              "options": [
+                "塑膠玩具積木與電池零件",
+                "稻米、蔬菜與地瓜等農作物",
+                "印刷彩色教科書與原子筆",
+                "鐵鋁罐頭和玻璃彈珠"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！作田人即是農夫，在農田耕作栽種水稻、蔬果供應我們日常糧食。",
+              "feedbackRetry": "想一下農夫辛勤耕種的水田或農地裡面種出來的是什麼食物？"
+            },
+            {
+              "prompt": "查閱臺羅拼音並辨識生活科技詞彙時，下列哪一項說明最正確？",
+              "options": [
+                "「電火」和「跤踏車」都用來指智慧手機",
+                "「手機仔」是日常使用的行動通訊工具",
+                "臺羅拼音的鼻化韻母符號應該寫成「mm」",
+                "「作田人」是專門負責修理電燈的師傅"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！「手機仔」指手機，臺羅鼻化韻母符號則是「nn」。",
+              "feedbackRetry": "別把電燈（電火）和腳踏車（跤踏車）跟手機仔搞混，鼻化符號是「nn」喔！"
+            }
+          ]
         }
       ]
     },
@@ -151,25 +177,25 @@
               "cards": [
                 {
                   "phrase": "正向開心語詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tsiok huann-hí／tsin thiòng",
                   "meaning": "足歡喜（很開心）、真暢（很暢快）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "正向開心語詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "lán tsò-hué phah-piànn",
                   "meaning": "咱作伙拍拚（一起努力向前衝）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "低落與緊張語詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "ut-tsut／kiann-hiânn",
                   "meaning": "鬱卒（煩悶）、驚惶（驚慌害怕）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "低落與緊張語詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "siū-khì（冷靜莫受氣）",
                   "meaning": "受氣（生氣），要冷靜莫發火",
                   "lang": "minnan"
                 }
@@ -240,7 +266,33 @@
             "feedbackCorrect": "答對了！「鬱卒（ut-tsut）」就是心裡有煩惱、悶悶不樂的狀態。",
             "feedbackRetry": "弄丟心愛的東西時，心情會是興奮還是悶悶不樂呢？"
           },
-          "factGroundingSourceId": "115-s1/g5/minnan#u2"
+          "factGroundingSourceId": "115-s1/g5/minnan#u2",
+          "warmupChecks": [
+            {
+              "prompt": "小美因為心愛的鉛筆不見了，一整天看起來「足鬱卒」。請問閩南語詞彙「鬱卒」形容的是哪一種心情？",
+              "options": [
+                "興奮得跳起來",
+                "肚子很餓想吃飯",
+                "悶悶不樂、心裡煩悶苦惱",
+                "覺得天氣很涼爽"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「鬱卒（ut-tsut）」就是心裡有煩惱、悶悶不樂的狀態。",
+              "feedbackRetry": "弄丟心愛的東西時，心情會是興奮還是悶悶不樂呢？"
+            },
+            {
+              "prompt": "當好朋友跟我們說「我今仔日真受氣，規工足鬱卒」，代表他的心情狀況是什麼？",
+              "options": [
+                "覺得對方態度很客氣而且非常興奮",
+                "肚子吃太飽有點脹氣所以想睡覺",
+                "覺得又生氣又煩悶需要冷靜聽他傾訴",
+                "心情非常暢快想馬上找大家一起慶祝"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「受氣」是生氣，「鬱卒」是煩悶，可以溫柔安慰朋友。",
+              "feedbackRetry": "注意詞義：「受氣」不是客氣或脹氣，而是生氣；「鬱卒」則是悶悶不樂喔！"
+            }
+          ]
         }
       ]
     },
@@ -270,25 +322,25 @@
               "cards": [
                 {
                   "phrase": "北中舊地名對照",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "Ke-lâng／Báng-kah",
                   "meaning": "雞籠＝基隆、艋舺＝萬華（獨木舟）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "北中舊地名對照",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "Thô-á-hn̂g／Tik-tshàm",
                   "meaning": "桃仔園＝桃園、竹塹＝新竹",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "南部舊地名對照",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "Tsu-lô／Ka-gī",
                   "meaning": "諸羅＝嘉義（嘉其忠義）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "南部舊地名對照",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "Tá-káu／Ko-hiông",
                   "meaning": "打狗＝高雄（平埔族語：竹林）",
                   "lang": "minnan"
                 }
@@ -359,7 +411,33 @@
             "feedbackCorrect": "答對了！臺灣島的輪廓常被比喻為在太平洋悠游的美麗鯨魚（海翁）。（完整重點：認捌＝認識、了解；海翁＝鯨魚）",
             "feedbackRetry": "從空中看臺灣的形狀像哪一種會噴水的大型海洋哺乳動物呢？"
           },
-          "factGroundingSourceId": "115-s1/g5/minnan#u3"
+          "factGroundingSourceId": "115-s1/g5/minnan#u3",
+          "warmupChecks": [
+            {
+              "prompt": "第三單元〈認捌臺灣〉第一課是〈臺灣美麗的海翁〉。請問在閩南語裡，「認捌」和「海翁」分別是什麼意思？",
+              "options": [
+                "認捌＝唱歌；海翁＝海龜",
+                "認捌＝迷路；海翁＝海鷗",
+                "認捌＝離開；海翁＝老漁夫",
+                "認捌＝認識、了解"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！臺灣島的輪廓常被比喻為在太平洋悠游的美麗鯨魚（海翁）。（完整重點：認捌＝認識、了解；海翁＝鯨魚）",
+              "feedbackRetry": "從空中看臺灣的形狀像哪一種會噴水的大型海洋哺乳動物呢？"
+            },
+            {
+              "prompt": "介紹臺灣舊地名的由來時，下列哪一組說明沒有混淆地理與歷史原意？",
+              "options": [
+                "「打狗」源於平埔族語指竹林，今為高雄",
+                "「打狗」是因為當地有很多流浪狗聚集",
+                "「竹塹」位於南部地區，就是現在的嘉義",
+                "「諸羅」位於北部地區，就是現在的新竹"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！高雄舊名「打狗」源自平埔族語「竹林」，竹塹是新竹、諸羅是嘉義。",
+              "feedbackRetry": "別被字面誤導喔！「打狗」與動物狗無關，竹塹是新竹、諸羅是嘉義。"
+            }
+          ]
         }
       ]
     },
@@ -389,25 +467,25 @@
               "cards": [
                 {
                   "phrase": "課室與問候語",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "liām khuànn-māi／khoo khuànn-māi",
                   "meaning": "唸看覓（唸看看）、箍看覓（圈起來）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "課室與問候語",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "gâu-tsá／liām kah tsin hó",
                   "meaning": "熬早（早安）、唸甲真好足流利",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "疑問詞與副詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tó-uī／siánn-mih／án-tsuánn",
                   "meaning": "佗位（哪裡）、啥物（什麼）、按怎（怎麼）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "疑問詞與副詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tsò-hué／tsi̍t pái",
                   "meaning": "作伙（一起）、一擺（一次）",
                   "lang": "minnan"
                 }
@@ -478,7 +556,33 @@
             "feedbackCorrect": "答對了！「佗位（tó-uī）」就是詢問地點「哪裡」的常用疑問詞。",
             "feedbackRetry": "問地點「哪裡」搭車時，要用「佗＿」這個詞彙喔！"
           },
-          "factGroundingSourceId": "115-s1/g5/minnan#u4"
+          "factGroundingSourceId": "115-s1/g5/minnan#u4",
+          "warmupChecks": [
+            {
+              "prompt": "外地朋友問你：「大溪老街愛去＿＿坐車？」想表達「要到『哪裡』搭車」，空格裡的閩南語疑問詞應該是哪一個？",
+              "options": [
+                "佗位（tó-uī）",
+                "當時（tang-sî）",
+                "幾歲（kuí-huè）",
+                "啥物（siánn-mih）"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！「佗位（tó-uī）」就是詢問地點「哪裡」的常用疑問詞。",
+              "feedbackRetry": "問地點「哪裡」搭車時，要用「佗＿」這個詞彙喔！"
+            },
+            {
+              "prompt": "早上進教室遇到老師，想禮貌打招呼並詢問老師手上的教具是什麼，下列哪一組用語最恰當？",
+              "options": [
+                "先說「失禮」問早，再用「佗位」問物品",
+                "先說「熬早」問早，再用「啥物」問物品",
+                "先說「熬早」問早，再用「佗位」問物品",
+                "先說「失禮」問早，再用「啥物」問物品"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！「熬早」是早安，「啥物」是詢問「什麼」物品的疑問詞。",
+              "feedbackRetry": "再分辨一下：「失禮」是對不起，「佗位」是問「哪裡」，問物品要用「啥物」喔！"
+            }
+          ]
         }
       ]
     }

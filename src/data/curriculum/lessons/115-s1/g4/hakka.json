@@ -106,7 +106,35 @@
             "feedbackCorrect": "答對了！「蹶山」就是爬山、登山健行！",
             "feedbackRetry": "留意詞彙裡的「山」字，假日帶水壺穿球鞋走山路是什麼活動呢？"
           },
-          "factGroundingSourceId": "115-s1/g4/hakka#u1"
+          "factGroundingSourceId": "115-s1/g4/hakka#u1",
+          "warmupChecks": [
+            {
+              "question": "第一課課名〈蹶山〉是客家話裡生動的戶外活動詞彙。請問客語說的「蹶山」相當於國語的什麼活動？",
+              "prompt": "第一課課名〈蹶山〉是客家話裡生動的戶外活動詞彙。請問客語說的「蹶山」相當於國語的什麼活動？",
+              "options": [
+                "爬山、登山健行",
+                "潛水看珊瑚",
+                "在室內打籃球",
+                "在圖書館借漫畫"
+              ],
+              "answerIndex": 0,
+              "explanation": "客語的「蹶」有向上攀登的意思，「蹶山」就是爬山、登山健行！",
+              "feedbackCorrect": "答對了！「蹶山」就是爬山、登山健行！",
+              "feedbackRetry": "留意詞彙裡的「山」字，假日帶水壺穿球鞋走山路是什麼活動呢？"
+            },
+            {
+              "prompt": "全家人週末要去「蹶山」，下列哪一種準備方式最符合登山安全與愛護山林的做法？",
+              "options": [
+                "穿著抓地運動鞋，並把垃圾全部帶下山",
+                "把果皮丟進草叢，認為自然會腐爛",
+                "穿著滑溜的拖鞋出發，走起來比較輕鬆",
+                "沿途折下樹枝帶回家，方便記住路線"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！登山要穿防滑鞋具，而且就連果皮也要帶下山，才不會影響山林生態。",
+              "feedbackRetry": "想想看，果皮會吸引野生動物改變覓食習慣，拖鞋也容易在山路滑倒喔！"
+            }
+          ]
         }
       ]
     },
@@ -136,25 +164,25 @@
               "cards": [
                 {
                   "phrase": "福菜與味覺詞彙",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "味緒 mi-si；當芳 dong+ piong+",
                   "meaning": "味緒＝味道；當芳（好香）、當甜、當脆",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "福菜與味覺詞彙",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "福菜 fukˋ coi；覆菜 pukˋ coi",
                   "meaning": "芥菜曬鹽醃漬再倒覆瓶甕＝福菜（覆菜）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "姐婆菜園與桔醬",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "姐婆 jiaˋ poˇ；菜頭 coi teuˇ",
                   "meaning": "姐婆＝外婆；菜頭、番薯、白菜助消化",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "姐婆菜園與桔醬",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "酸桔 son+ gidˋ；桔醬 gidˋ jiong",
                   "meaning": "酸桔熬成桔醬，沾肉蔬去油解膩",
                   "lang": "hakka"
                 }
@@ -227,7 +255,35 @@
             "feedbackCorrect": "答對了！「姐婆」就是親切的外婆！",
             "feedbackRetry": "在客語稱謂裡，爸爸的父母叫阿公阿婆，那「姐公、姐婆」是哪一邊的長輩呢？"
           },
-          "factGroundingSourceId": "115-s1/g4/hakka#u2"
+          "factGroundingSourceId": "115-s1/g4/hakka#u2",
+          "warmupChecks": [
+            {
+              "question": "第三課課名是〈姐婆个菜園〉，請問客語親屬稱謂「姐婆（tsiá-phò）」是指家裡的哪一位長輩？",
+              "prompt": "第三課課名是〈姐婆个菜園〉，請問客語親屬稱謂「姐婆（tsiá-phò）」是指家裡的哪一位長輩？",
+              "options": [
+                "爸爸的妹妹（姑姑）",
+                "媽媽的媽媽（外婆／外祖母）",
+                "哥哥的妻子（嫂嫂）",
+                "爸爸的哥哥（伯伯）"
+              ],
+              "answerIndex": 1,
+              "explanation": "在客語稱謂中，「阿公、阿婆」是爺爺奶奶，而「姐公、姐婆」則是外公外婆喔！",
+              "feedbackCorrect": "答對了！「姐婆」就是親切的外婆！",
+              "feedbackRetry": "在客語稱謂裡，爸爸的父母叫阿公阿婆，那「姐公、姐婆」是哪一邊的長輩呢？"
+            },
+            {
+              "prompt": "小安在作文中想用客語稱讚阿姨煮的福菜湯「很香、味道很好」，下列哪一種說法最正確？",
+              "options": [
+                "這碗湯的顏色叫作味緒，看起來很綠",
+                "這碗福菜湯味緒當芳，喝起來很順口",
+                "阿姨煮的湯要拿給姐婆的姑姑一起喝",
+                "外婆的正確客語稱呼是姑姑和姊姊"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！「味緒」是味道的意思，「當芳」就是好香，用來稱讚料理非常道地。",
+              "feedbackRetry": "注意「味緒」指的是氣味與口感，不是顏色；「姐婆」才是外婆喔！"
+            }
+          ]
         }
       ]
     },
@@ -257,25 +313,25 @@
               "cards": [
                 {
                   "phrase": "商店功能與購物禮儀",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "雜貨店 cab fohˋ diam；油鹽 iuˇ iamˇ",
                   "meaning": "藥房買藥、書店買文具、雜貨店買油鹽",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "商店功能與購物禮儀",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "恁早 anˋ zoˋ；恁仔細 anˋ ziiˋ se",
                   "meaning": "問候「恁早」、道謝「恁仔細」、誠實找零",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "分類與壞銅壞鐵變寶",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "資源回收 zii+ ngienˇ fiˇ su+",
                   "meaning": "寶特瓶與舊紙箱→資源回收；果皮→廚餘",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "分類與壞銅壞鐵變寶",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "壞銅壞鐵 fai tungˇ fai tiedˋ",
                   "meaning": "空玻璃罐變筆筒、廢紙變草稿本",
                   "lang": "hakka"
                 }
@@ -348,7 +404,35 @@
             "feedbackCorrect": "答對了！破舊廢棄的器物只要好好分類再生就能變成寶！",
             "feedbackRetry": "「壞」是指舊的、損壞的，「銅、鐵」是金屬，合起來指家裡哪些要整理的東西呢？"
           },
-          "factGroundingSourceId": "115-s1/g4/hakka#u3"
+          "factGroundingSourceId": "115-s1/g4/hakka#u3",
+          "warmupChecks": [
+            {
+              "question": "第五課課名是〈壞銅壞鐵變成寶〉，請問客語裡所說的「壞銅壞鐵」原本指的是什麼東西？",
+              "prompt": "第五課課名是〈壞銅壞鐵變成寶〉，請問客語裡所說的「壞銅壞鐵」原本指的是什麼東西？",
+              "options": [
+                "菜市場裡新鮮翠綠的高麗菜",
+                "剛買回來的新亮手機與平板電腦",
+                "破舊生鏽的銅器鐵片、廢棄金屬或舊物品",
+                "學校圖書館裡全新的精裝百科全書"
+              ],
+              "answerIndex": 2,
+              "explanation": "客語「壞（fai）」是壞掉、廢棄的意思，「壞銅壞鐵」泛指破銅爛鐵等舊物，透過分類與巧思就能變成寶！",
+              "feedbackCorrect": "答對了！破舊廢棄的器物只要好好分類再生就能變成寶！",
+              "feedbackRetry": "「壞」是指舊的、損壞的，「銅、鐵」是金屬，合起來指家裡哪些要整理的東西呢？"
+            },
+            {
+              "prompt": "大掃除後，小華手上有喝完的寶特瓶、吃剩的果皮和舊紙箱。他應該怎麼處理才符合環保分類？",
+              "options": [
+                "全部裝進同一個垃圾袋，交給垃圾車清運",
+                "把果皮放進紙箱一起回收，比較節省空間",
+                "寶特瓶和舊紙箱拿去資源回收，果皮丟廚餘",
+                "把舊紙箱和廢棄金屬都當作新黃金拿去賣"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！正確區分資源回收與廚餘，能讓各種舊物妥善再利用。",
+              "feedbackRetry": "果皮屬於廚餘，不能和寶特瓶或紙箱混在一起喔！"
+            }
+          ]
         }
       ]
     },
@@ -378,25 +462,25 @@
               "cards": [
                 {
                   "phrase": "客家伯公信仰特色",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "伯公 bagˋ gung+（四縣腔）",
                   "meaning": "土地公稱為「伯公」，守護田園豐收",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "客家伯公信仰特色",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "開基伯公 koi+ gi+ bagˋ gung+",
                   "meaning": "美濃開基伯公：半圓壇式無屋頂、立石碑",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "四上客語總複習",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "搞麼个 gauˋ magˋ ge；恁仔細 anˋ ziiˋ se",
                   "meaning": "搞麼个（做什麼）、恁仔細（謝謝）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "四上客語總複習",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "有兜悿矣 iu+ deu+ tiamˋ eˋ；歇一下 hiedˋ idˋ ha",
                   "meaning": "有兜悿矣（有點累）、飲水歇一下仔",
                   "lang": "hakka"
                 }
@@ -469,7 +553,35 @@
             "feedbackCorrect": "答對了！客家人親切稱呼土地公為「伯公」！",
             "feedbackRetry": "這個稱呼把土地公當成家族長輩，名字裡有個「伯」也有個「公」喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/hakka#u4"
+          "factGroundingSourceId": "115-s1/g4/hakka#u4",
+          "warmupChecks": [
+            {
+              "question": "在臺灣客家語裡，客家人通常把守護農田與家園的「土地公」親切地稱作什麼？",
+              "prompt": "在臺灣客家語裡，客家人通常把守護農田與家園的「土地公」親切地稱作什麼？",
+              "options": [
+                "伯公（pak-kûng）",
+                "山神兄",
+                "海龍王",
+                "灶神爺"
+              ],
+              "answerIndex": 0,
+              "explanation": "客家人把土地公當成家裡受敬重的長輩（伯祖父）一樣親切尊稱為「伯公」！",
+              "feedbackCorrect": "答對了！客家人親切稱呼土地公為「伯公」！",
+              "feedbackRetry": "這個稱呼把土地公當成家族長輩，名字裡有個「伯」也有個「公」喔！"
+            },
+            {
+              "prompt": "下列關於客家伯公信仰與日常問候語的說法，哪一項最正確？",
+              "options": [
+                "所有伯公壇都一定要蓋高大屋頂並放雕像",
+                "想向店家表達感謝時，可以大聲說「搞麼个」",
+                "問別人正在做什麼時，適合說「恁仔細」",
+                "美濃開基伯公採用半圓壇式無屋頂、立石碑"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！美濃開基伯公保留早期無屋頂的壇式石碑形式，非常具有地方特色。",
+              "feedbackRetry": "「搞麼个」是問做什麼，「恁仔細」才是謝謝，而且伯公壇也有露天石碑形式喔！"
+            }
+          ]
         }
       ]
     }

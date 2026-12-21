@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "夢遊太平山 (環境教育)",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "太平山 tai pinˇ san+；當靚 dong+ ziang+",
                   "meaning": "山林當靚（很漂亮）、空氣清新",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "夢遊太平山 (環境教育)",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "毋好亂擲 mˇ hoˋ lon dadˋ；共下 kiung ha",
                   "meaning": "垃圾毋好亂擲，共下保護山林",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "迎媽祖 (海洋與民俗)",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "迎媽祖 ngiangˇ ma+ zuˋ；平安 pinˇ on+",
                   "meaning": "先民橫渡黑水溝祈求海上平安",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "迎媽祖 (海洋與民俗)",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "當鬧熱 dong+ nau ngied（很熱鬧）",
                   "meaning": "廟會「當鬧熱」，尊重秩序減少空汙",
                   "lang": "hakka"
                 }
@@ -120,7 +120,33 @@
             "feedbackCorrect": "完全正確！客語「鬧熱」和國語「熱鬧」剛好字序相反，意思完全一樣喔！",
             "feedbackRetry": "把「鬧熱」兩個字順序倒過來念念看，廟會人群聚集時是什麼感覺？"
           },
-          "factGroundingSourceId": "115-s2/g6/hakka#u1"
+          "factGroundingSourceId": "115-s2/g6/hakka#u1",
+          "warmupChecks": [
+            {
+              "prompt": "在〈迎媽祖〉認識臺灣民俗活動時，常聽長輩說迎神賽會現場「當鬧熱」！請問客語「鬧熱」是指國語的什麼意思？",
+              "options": [
+                "天氣太熱到中暑",
+                "大家吵架生氣",
+                "熱鬧、人潮眾多且氣氛歡騰",
+                "安靜沒有聲音"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "完全正確！客語「鬧熱」和國語「熱鬧」剛好字序相反，意思完全一樣喔！",
+              "feedbackRetry": "把「鬧熱」兩個字順序倒過來念念看，廟會人群聚集時是什麼感覺？"
+            },
+            {
+              "prompt": "假期去太平山健行並順道參觀媽祖廟會，下列哪一種說法與行為最恰當？",
+              "options": [
+                "把垃圾帶下山，並以尊重秩序的態度參與廟會",
+                "說現場「當鬧熱」意思是天氣太熱會中暑",
+                "認為媽祖信仰全都是迷信，沒有任何文化價值",
+                "在山林步道喝完飲料後，隨手把空瓶丟在草地"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！「鬧熱」就是熱鬧，尊重民俗信仰並愛護山林環境才是成熟公民。",
+              "feedbackRetry": "「鬧熱」和國語「熱鬧」字序相反但意思相同，在山林步道也要把垃圾帶走喔！"
+            }
+          ]
         }
       ]
     },
@@ -150,25 +176,25 @@
               "cards": [
                 {
                   "phrase": "生活作息與昔時賢文",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "忍床 ngiunˇ congˇ；䟘床 hong congˇ",
                   "meaning": "忍床（賴床）vs. 䟘床（起床）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "生活作息與昔時賢文",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "光陰 gong+ im+；莫忘 mogˋ mong",
                   "meaning": "一寸光陰一寸金、莫忘祖宗言",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "傳統米食與客語祝福",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "菜包 coi bau+；豬籠粄 zu+ lungˇ banˋ",
                   "meaning": "菜包（豬籠粄）分送親友傳福氣",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "傳統米食與客語祝福",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "煞猛 sadˋ mang+；順順利利 sun sun li li",
                   "meaning": "祝福詞：加油煞猛、順順利利",
                   "lang": "hakka"
                 }
@@ -238,7 +264,33 @@
             "feedbackCorrect": "答對了！客語「莫過」是不要再、「忍床」是賴床，叫你別再賴床要趕快起身準備！",
             "feedbackRetry": "早上鬧鐘響了卻「忍床」不肯起來，媽媽是在催你快從被窩起身喔！"
           },
-          "factGroundingSourceId": "115-s2/g6/hakka#u2"
+          "factGroundingSourceId": "115-s2/g6/hakka#u2",
+          "warmupChecks": [
+            {
+              "prompt": "鬧鐘響了好幾聲，媽媽叫喚：「莫過忍床（mò-ko ngiùn-tshòng）喔！」，媽媽在提醒你做什麼？",
+              "options": [
+                "趕快把棉被疊進衣櫃深處",
+                "睡前記得檢查課本有沒有放好",
+                "早上出門前要再穿一件厚外套",
+                "別再賴在暖呼呼的被窩裡了，快起床"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！客語「莫過」是不要再、「忍床」是賴床，叫你別再賴床要趕快起身準備！",
+              "feedbackRetry": "早上鬧鐘響了卻「忍床」不肯起來，媽媽是在催你快從被窩起身喔！"
+            },
+            {
+              "prompt": "下列關於客語生活作息詞彙與「菜包（豬籠粄）」文化的敘述，哪一項完全正確？",
+              "options": [
+                "「忍床」是指晚上躺在床上努力忍住不睡覺",
+                "「忍床」是指賴床，「䟘床」則是起床的意思",
+                "「䟘床」就是「睡目」，都是指去睡覺休息",
+                "菜包只能自己偷偷吃掉，不能分送給親友們"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！「忍床」是賴床、「䟘床」是起床，菜包也常分送親友傳遞豐收祝福。",
+              "feedbackRetry": "別把「䟘床（起床）」和「睡目（睡覺）」搞混，菜包也是代表祝福的米食喔！"
+            }
+          ]
         }
       ]
     },
@@ -340,7 +392,33 @@
             "feedbackCorrect": "完全正確！〈客家本色〉唱出了客家人吃苦耐勞、重情義與不忘根本的寶貴精神。",
             "feedbackRetry": "想一想歌名「客家本色」，歌詞裡是不是勉勵大家做人要勤勞打拚、不能忘記根本呢？"
           },
-          "factGroundingSourceId": "115-s2/g6/hakka#u3"
+          "factGroundingSourceId": "115-s2/g6/hakka#u3",
+          "warmupChecks": [
+            {
+              "prompt": "補充課程選唱的經典客語名曲〈客家本色〉傳唱海內外，這首歌主要傳達哪一種珍貴的客家精神？",
+              "options": [
+                "勤儉樸實、努力打拚與不忘本源的硬頸精神",
+                "鼓勵大家每天忍床睡到中午都不工作",
+                "教大家怎麼做荷蘭起司與木鞋",
+                "只描寫冬天滑雪的旅遊風景"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！〈客家本色〉唱出了客家人吃苦耐勞、重情義與不忘根本的寶貴精神。",
+              "feedbackRetry": "想一想歌名「客家本色」，歌詞裡是不是勉勵大家做人要勤勞打拚、不能忘記根本呢？"
+            },
+            {
+              "prompt": "回顧六年級客語學習與古詩文化時，下列哪一項觀念與稱呼最正確？",
+              "options": [
+                "〈送孟浩然之廣陵〉主要描寫戰場打仗過程",
+                "客語只能用在古代生活，不適合現代社會溝通",
+                "客語裡稱呼學校老師通常叫做「先生」",
+                "〈客家本色〉主要鼓勵大家每天睡到中午休息"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！客語尊稱老師為「先生（sin-sang）」，母語也能在現代生活中自然使用。",
+              "feedbackRetry": "〈送孟浩然之廣陵〉是送別詩，而客語在現代家庭與社區依然非常實用喔！"
+            }
+          ]
         }
       ]
     }

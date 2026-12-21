@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "好日與時間語詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tíng lé-pài／tsit lé-pài／āu lé-pài",
                   "meaning": "頂禮拜（上週）→這禮拜→後禮拜（下週）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "好日與時間語詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "huann-huann-hí-hí／to-siā／lô-la̍t",
                   "meaning": "疊字：歡歡喜喜、熱熱鬧鬧；道謝：多謝、勞力",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "辦桌與文章結構",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "pān-toh／biō-tiânn／tsóng-phòo-sai",
                   "meaning": "空地廟埕搭棚架、總舖師掌廚上菜",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "辦桌與文章結構",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tshài-bué（菜尾）／sioh-tsia̍h（惜食）",
                   "meaning": "起承轉合：緣由→場景→亮點惜食→感悟",
                   "lang": "minnan"
                 }
@@ -120,7 +120,33 @@
             "feedbackCorrect": "答對了！這禮拜日就是這個星期天，頂禮拜是上星期、後禮拜是下星期。",
             "feedbackRetry": "注意「頂」是上面（過去的上一週）、「後」是後面（未來的下一週）喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/minnan#u1"
+          "factGroundingSourceId": "115-s1/g4/minnan#u1",
+          "warmupChecks": [
+            {
+              "prompt": "在閩南語運用「禮拜」安排生活計畫時，下列哪一句的說法與意思配對正確？",
+              "options": [
+                "「禮拜一」是指放假的星期天",
+                "「頂禮拜」是指下個月的這一天",
+                "「這禮拜日」是指這個星期天",
+                "「後禮拜」是指上個星期"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！這禮拜日就是這個星期天，頂禮拜是上星期、後禮拜是下星期。",
+              "feedbackRetry": "注意「頂」是上面（過去的上一週）、「後」是後面（未來的下一週）喔！"
+            },
+            {
+              "prompt": "參加阿姑的辦桌喜宴後，桌上還有許多完好沒動過的菜尾，下列哪一種處理方式最合乎惜食精神？",
+              "options": [
+                "自備環保盒把菜尾打包回家分食",
+                "將剩下的菜尾全部倒進路邊水溝",
+                "把「頂禮拜」誤當成下週再來打包",
+                "嘲笑隔壁桌長輩的方音腔調不標準"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！自備環保盒打包菜尾既環保又實踐惜食精神。",
+              "feedbackRetry": "再想想喔！辦桌吃不完的菜可以打包回家，不要浪費食物或嘲笑別人腔調。"
+            }
+          ]
         }
       ]
     },
@@ -222,7 +248,33 @@
             "feedbackCorrect": "答對了！閩南語常把綠色稱為「青」，所以紅綠燈就叫做「青紅燈」。",
             "feedbackRetry": "閩南語把綠色叫作「青色」（如青菜），「青」跟「紅」合起來是路口的什麼燈呢？"
           },
-          "factGroundingSourceId": "115-s1/g4/minnan#u2"
+          "factGroundingSourceId": "115-s1/g4/minnan#u2",
+          "warmupChecks": [
+            {
+              "prompt": "第二單元〈二、顧安全〉的第三課課名是〈青紅燈〉。在臺灣閩南語裡，「青紅燈」指的是路口常見的什麼設施？",
+              "options": [
+                "藍白路燈",
+                "消防車警鈴",
+                "教室電風扇",
+                "紅綠燈號誌"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！閩南語常把綠色稱為「青」，所以紅綠燈就叫做「青紅燈」。",
+              "feedbackRetry": "閩南語把綠色叫作「青色」（如青菜），「青」跟「紅」合起來是路口的什麼燈呢？"
+            },
+            {
+              "prompt": "放學過馬路及搭乘機車回家時，下列哪一種安全做法最正確？",
+              "options": [
+                "綠燈一亮就低頭滑手機快步穿越路口",
+                "把路口的青紅燈當成藍白色的照明路燈",
+                "騎車時把安全帽帽帶掛在手上方便透氣",
+                "注意路口青紅燈並把安全帽帽帶確實扣緊"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！過馬路要留意號誌與來車，搭機車也要扣緊安全帽帽帶。",
+              "feedbackRetry": "提醒自己：青紅燈是紅綠燈，綠燈也要看轉彎車，安全帽更要扣緊帽帶喔！"
+            }
+          ]
         }
       ]
     },
@@ -252,25 +304,25 @@
               "cards": [
                 {
                   "phrase": "洗身軀（洗澡）",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "sap-bûn／bīn-pòo／khí-bín",
                   "meaning": "雪文（肥皂）、面布（毛巾）、齒抿（牙刷）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "洗身軀（洗澡）",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "sé sin-khu／tshit ta／phang-kòng-kòng",
                   "meaning": "水省省仔用、洗好緊拭焦、芳貢貢",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "摒掃（打掃）",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "sàu-tshiú／pùn-táu／thôo-kha",
                   "meaning": "掃手（掃把）、畚斗、塗跤（地板）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "摒掃（打掃）",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "pùn-sò／khǹg hó-sè",
                   "meaning": "倒糞埽（垃圾）、工具囥好勢（收妥）",
                   "lang": "minnan"
                 }
@@ -340,7 +392,33 @@
             "feedbackCorrect": "答對了！「雪文」是肥皂，「面布」就是擦臉擦身體的毛巾。（完整重點：雪文 ↔ 肥皂；面布 ↔ 毛巾／洗臉巾）",
             "feedbackRetry": "想一想：「面」是臉、「布」是擦臉的織品，而「雪文」是早年常用來起泡泡洗澡的物品喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/minnan#u3"
+          "factGroundingSourceId": "115-s1/g4/minnan#u3",
+          "warmupChecks": [
+            {
+              "prompt": "準備去「洗身軀（洗澡）」時，下列哪一組「閩南語清潔用品 ↔ 國語意思」的配對完全正確？",
+              "options": [
+                "雪文 ↔ 肥皂",
+                "雪文 ↔ 熱水瓶；面布 ↔ 吹風機",
+                "洗頭毛精 ↔ 牙膏；齒抿 ↔ 浴缸",
+                "茶箍 ↔ 拖鞋；手巾仔 ↔ 蓮蓬頭"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！「雪文」是肥皂，「面布」就是擦臉擦身體的毛巾。（完整重點：雪文 ↔ 肥皂；面布 ↔ 毛巾／洗臉巾）",
+              "feedbackRetry": "想一想：「面」是臉、「布」是擦臉的織品，而「雪文」是早年常用來起泡泡洗澡的物品喔！"
+            },
+            {
+              "prompt": "大掃除完畢後，同學說「工具愛囥好勢，塗跤才清氣」。請問下列哪個做法符合這句話的意思？",
+              "options": [
+                "把「雪文」誤認成裝熱水的熱水瓶",
+                "以為「清氣」是在形容同學很生氣",
+                "把掃把與畚斗歸位收妥讓地板乾淨",
+                "把用完的掃把直接橫放在走廊中央"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「囥好勢」是收妥歸位，「清氣」是乾淨的意思。",
+              "feedbackRetry": "再檢查詞義：「雪文」是肥皂、「清氣」是乾淨，打掃完要把工具收妥喔！"
+            }
+          ]
         }
       ]
     }

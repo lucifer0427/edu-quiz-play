@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "注意安全指令",
-                  "pronunciation": "English",
+                  "pronunciation": "Listen! /ˈlɪs.ən/ · 中間 t 不發音",
                   "meaning": "Listen!（仔細聽）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "注意安全指令",
-                  "pronunciation": "English",
+                  "pronunciation": "Stop! /stɑːp/ · 短母音乾淨收尾",
                   "meaning": "Stop!（停下來）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "課堂常用指令",
-                  "pronunciation": "English",
+                  "pronunciation": "Louder, please! /ˈlaʊ.dər pliːz/",
                   "meaning": "Louder, please!（請大聲點）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "課堂常用指令",
-                  "pronunciation": "English",
+                  "pronunciation": "Hurry up! /ˈhɜːr.i ʌp/ · 連讀自然輕快",
                   "meaning": "Hurry up!（快一點）",
                   "lang": "en-US"
                 }
@@ -121,7 +121,33 @@
             "feedbackCorrect": "答對了！Stop! 就是「停下來！」的意思。",
             "feedbackRetry": "紅燈或有車子來時要先停下腳步，哪一個字是「停」呢？"
           },
-          "factGroundingSourceId": "115-s1/g2/english#u1"
+          "factGroundingSourceId": "115-s1/g2/english#u1",
+          "warmupChecks": [
+            {
+              "prompt": "看到馬路上有車子開過來，想提醒同伴「停下來！」，要說哪一句英文？",
+              "options": [
+                "Hurry up!",
+                "Stop!",
+                "Woof!",
+                "Thank you."
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！Stop! 就是「停下來！」的意思。",
+              "feedbackRetry": "紅燈或有車子來時要先停下腳步，哪一個字是「停」呢？"
+            },
+            {
+              "prompt": "哪一個小寫字母的圓肚子朝「右邊」，對應到英文單字 ball（球）？",
+              "options": [
+                "d",
+                "p",
+                "b",
+                "q"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！小寫 b 的圓肚子朝右邊，別和圓肚朝左的 d 搞混囉！",
+              "feedbackRetry": "把 b 和 d 像鏡子一樣比一比，b 的直線在左、圓肚在右。"
+            }
+          ]
         }
       ]
     },
@@ -151,25 +177,25 @@
               "cards": [
                 {
                   "phrase": "動作單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Run /rʌn/ · 短母音 u 念 /ʌ/",
                   "meaning": "Run（跑、奔跑）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "動作單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Crawl /krɔːl/ · aw 念長音 /ɔː/",
                   "meaning": "Crawl（爬、爬行）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "禮貌對話",
-                  "pronunciation": "English",
+                  "pronunciation": "Sorry. /ˈsɔːr.i/ · 重音在前",
                   "meaning": "A: Sorry.（對不起。）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "禮貌對話",
-                  "pronunciation": "English",
+                  "pronunciation": "That is OK. /ðæt ɪz oʊˈkeɪ/",
                   "meaning": "B: That is OK.（沒關係。）",
                   "lang": "en-US"
                 }
@@ -240,7 +266,33 @@
             "feedbackCorrect": "答對了！Good morning. 就是「早安。」。",
             "feedbackRetry": "找一找有表示早上的 morning 那一句喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/english#u2"
+          "factGroundingSourceId": "115-s1/g2/english#u2",
+          "warmupChecks": [
+            {
+              "prompt": "早上看到老師和同學時，說「早安。」要用哪一句英文？",
+              "options": [
+                "Sorry.",
+                "That is OK.",
+                "Good morning.",
+                "Excuse me."
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！Good morning. 就是「早安。」。",
+              "feedbackRetry": "找一找有表示早上的 morning 那一句喔！"
+            },
+            {
+              "prompt": "排隊時同學不小心踩到你的腳並說「Sorry.」，你應該回答哪一句最友善？",
+              "options": [
+                "That is OK.",
+                "Stop!",
+                "Good morning.",
+                "Hurry up!"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！聽到別人道歉說 Sorry.，可以微笑回答 That is OK.。",
+              "feedbackRetry": "Stop! 和 Good morning. 都不是回應道歉的話，再選一次。"
+            }
+          ]
         }
       ]
     },
@@ -342,7 +394,33 @@
             "feedbackCorrect": "答對了！Good idea! 就是「好主意！」的意思。",
             "feedbackRetry": "想一想，哪一句裡面有「好（Good）」和「主意（idea）」呢？"
           },
-          "factGroundingSourceId": "115-s1/g2/english#u3"
+          "factGroundingSourceId": "115-s1/g2/english#u3",
+          "warmupChecks": [
+            {
+              "prompt": "同學說「I have an idea!」，你覺得他的想法很棒，要回答哪一句？",
+              "options": [
+                "Good idea!",
+                "Sorry.",
+                "Stop!",
+                "Go home."
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！Good idea! 就是「好主意！」的意思。",
+              "feedbackRetry": "想一想，哪一句裡面有「好（Good）」和「主意（idea）」呢？"
+            },
+            {
+              "prompt": "按照英文字母順序唸過去，「e」後面緊接著的兩個小寫字母是哪一組？",
+              "options": [
+                "g, h",
+                "h, g",
+                "f, h",
+                "f, g"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！e, f, g 照順序唸，不要跳過 f 喔！",
+              "feedbackRetry": "從 d 開始慢慢唸：d, e, f, g，再看一次選項。"
+            }
+          ]
         }
       ]
     },
@@ -444,7 +522,33 @@
             "feedbackCorrect": "答對了！You're welcome. 就是「不客氣。」。",
             "feedbackRetry": "別人說謝謝的時候，要微笑說「不客氣（You're welcome.）」喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/english#u4"
+          "factGroundingSourceId": "115-s1/g2/english#u4",
+          "warmupChecks": [
+            {
+              "prompt": "聽到同學對你說「Thank you.」時，回答「不客氣。」要說哪一句英文？",
+              "options": [
+                "Come back!",
+                "You're welcome.",
+                "Hurry up!",
+                "Watch out!"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！You're welcome. 就是「不客氣。」。",
+              "feedbackRetry": "別人說謝謝的時候，要微笑說「不客氣（You're welcome.）」喔！"
+            },
+            {
+              "prompt": "小美幫小傑撿起掉在地上的鉛筆，小傑應該先說哪一句英文？",
+              "options": [
+                "You're welcome.",
+                "Thank you.",
+                "I'm sorry.",
+                "Stop!"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！接受幫忙的小傑要先說 Thank you.，小美再回 You're welcome.。",
+              "feedbackRetry": "You're welcome. 是聽到謝謝之後才回答的「不客氣」喔！"
+            }
+          ]
         }
       ]
     },
@@ -475,25 +579,25 @@
               "cards": [
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Aa /æ/ · ant /ænt/ · 嘴巴張開短音",
                   "meaning": "Aa — ant（螞蟻）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Bb /b/ · bird /bɜːrd/ · 捲舌長音",
                   "meaning": "Bb — bird（小鳥）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Cc /k/ · cup /kʌp/ · 短促收尾 p",
                   "meaning": "Cc — cup（杯子）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "生活用語與文化",
-                  "pronunciation": "English",
+                  "pronunciation": "Listen. /ˈlɪs.ən/ · t 靜音不念",
                   "meaning": "Listen.（仔細聽）",
                   "lang": "en-US"
                 }
@@ -565,7 +669,33 @@
             "feedbackCorrect": "答對了！Bb — bird 就是小鳥。",
             "feedbackRetry": "再想想看，ant 是螞蟻，cup 是杯子喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/english#u5"
+          "factGroundingSourceId": "115-s1/g2/english#u5",
+          "warmupChecks": [
+            {
+              "prompt": "「小鳥」的英文單字是哪一個？",
+              "options": [
+                "ant",
+                "cup",
+                "bird",
+                "duck"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！Bb — bird 就是小鳥。",
+              "feedbackRetry": "再想想看，ant 是螞蟻，cup 是杯子喔！"
+            },
+            {
+              "prompt": "小寫「d」的圓肚子朝左邊，下面哪一個單字是用 d 開頭？",
+              "options": [
+                "bird",
+                "cup",
+                "ant",
+                "duck"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！duck 由圓肚朝左的 d 開頭，bird 則是由圓肚朝右的 b 開頭。",
+              "feedbackRetry": "仔細看第一個字母，哪一個的圓肚子在左邊呢？"
+            }
+          ]
         }
       ]
     },
@@ -596,25 +726,25 @@
               "cards": [
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Dd /d/ · duck /dʌk/ · ck 合念 /k/",
                   "meaning": "Dd — duck（鴨子）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Ee /ɛ/ · elephant /ˈɛl.ə.fənt/ · 重音在前",
                   "meaning": "Ee — elephant（大象）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Ff /f/ · fan /fæn/ · 輕咬下唇送氣",
                   "meaning": "Ff — fan（電風扇）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "生活用語與文化",
-                  "pronunciation": "English",
+                  "pronunciation": "Good morning. /ɡʊd ˈmɔːr.nɪŋ/",
                   "meaning": "Good morning.（早安）",
                   "lang": "en-US"
                 }
@@ -685,7 +815,33 @@
             "feedbackCorrect": "答對了！fan 就是電風扇或扇子。",
             "feedbackRetry": "再想想看，會吹出涼風的是 f 開頭的字喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/english#u6"
+          "factGroundingSourceId": "115-s1/g2/english#u6",
+          "warmupChecks": [
+            {
+              "prompt": "天氣好熱想要吹風，需要用到哪一個英文單字的物品？",
+              "options": [
+                "fan",
+                "elephant",
+                "duck",
+                "bird"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！fan 就是電風扇或扇子。",
+              "feedbackRetry": "再想想看，會吹出涼風的是 f 開頭的字喔！"
+            },
+            {
+              "prompt": "小華不小心打翻同學的水壺，說了「I'm sorry.」，同學應該回答哪一句？",
+              "options": [
+                "You're welcome.",
+                "That's OK.",
+                "Good morning.",
+                "Thank you."
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！回應道歉用 That's OK.，回應謝謝才用 You're welcome.。",
+              "feedbackRetry": "先分辨對方是在「道謝」還是「道歉」再選回應喔！"
+            }
+          ]
         }
       ]
     },
@@ -716,25 +872,25 @@
               "cards": [
                 {
                   "phrase": "Unit 1–2 單字",
-                  "pronunciation": "English",
+                  "pronunciation": "ant /ænt/ · bird /bɜːrd/ · cup /kʌp/",
                   "meaning": "ant, bird, cup",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "Unit 1–2 單字",
-                  "pronunciation": "English",
+                  "pronunciation": "duck /dʌk/ · elephant /ˈɛl.ə.fənt/ · fan /fæn/",
                   "meaning": "duck, elephant, fan",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "節慶與活動",
-                  "pronunciation": "English",
+                  "pronunciation": "Moon Festival /muːn ˈfɛs.tə.vəl/",
                   "meaning": "中秋節 Moon Festival",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "節慶與活動",
-                  "pronunciation": "English",
+                  "pronunciation": "alarm clock /əˈlɑːrm klɑːk/",
                   "meaning": "生活小鬧鐘（時間管理）",
                   "lang": "en-US"
                 }
@@ -805,7 +961,33 @@
             "feedbackCorrect": "太棒了！A, B, C, D, E, F 順序完全正確。",
             "feedbackRetry": "再唱一次 A-B-C-D-E-F 確認看看喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/english#u7"
+          "factGroundingSourceId": "115-s1/g2/english#u7",
+          "warmupChecks": [
+            {
+              "prompt": "字母順序「A, B, C, __, E, F」的空格裡應該填哪一個字母？",
+              "options": [
+                "G",
+                "D",
+                "H",
+                "C"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "太棒了！A, B, C, D, E, F 順序完全正確。",
+              "feedbackRetry": "再唱一次 A-B-C-D-E-F 確認看看喔！"
+            },
+            {
+              "prompt": "觀察單字開頭的小寫字母，「bird」和「duck」的配對哪一個說法正確？",
+              "options": [
+                "bird 開頭是 b，圓肚朝左邊",
+                "duck 開頭是 d，圓肚朝右邊",
+                "bird 開頭是 b，圓肚朝右邊",
+                "兩個單字的開頭字母長一樣"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！b 的圓肚向右（bird），d 的圓肚向左（duck）。",
+              "feedbackRetry": "把手指比出 b 和 d 的方向，再檢查哪一句描述正確。"
+            }
+          ]
         }
       ]
     },
@@ -836,25 +1018,25 @@
               "cards": [
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Gg /ɡ/ · girl /ɡɜːrl/ · ir 念 /ɜːr/",
                   "meaning": "Gg — girl（女孩）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Hh /h/ · hat /hæt/ · 字首輕吐氣音",
                   "meaning": "Hh — hat（帽子）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Ii /ɪ/ · igloo /ˈɪɡ.luː/ · 重音在前",
                   "meaning": "Ii — igloo（冰屋）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "生活用語與文化",
-                  "pronunciation": "English",
+                  "pronunciation": "I have an idea. /aɪ hæv ən aɪˈdɪə/",
                   "meaning": "I have an idea.（我有一個主意）",
                   "lang": "en-US"
                 }
@@ -926,7 +1108,33 @@
             "feedbackCorrect": "答對了！Hh — hat 就是帽子。",
             "feedbackRetry": "再試試看，h-a-t 念作 hat，就是帽子喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/english#u8"
+          "factGroundingSourceId": "115-s1/g2/english#u8",
+          "warmupChecks": [
+            {
+              "prompt": "戴在頭上的「帽子」，英文單字是哪一個？",
+              "options": [
+                "girl",
+                "igloo",
+                "hat",
+                "jam"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！Hh — hat 就是帽子。",
+              "feedbackRetry": "再試試看，h-a-t 念作 hat，就是帽子喔！"
+            },
+            {
+              "prompt": "在單字「hat（帽子）」裡，開頭的字母 h 發出什麼聲音？",
+              "options": [
+                "像輕吐一口氣的 /h/ 音",
+                "像字母名稱一樣念 /eɪtʃ/",
+                "像母音一樣念 /æ/",
+                "完全不發任何聲音"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！字母名是 /eɪtʃ/，但在單字字首會發出輕吐氣的 /h/ 音。",
+              "feedbackRetry": "念一次 hat，開頭是不是像哈一口氣的聲音呢？"
+            }
+          ]
         }
       ]
     },
@@ -957,25 +1165,25 @@
               "cards": [
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Jj /dʒ/ · jam /dʒæm/ · 雙唇閉合收 m",
                   "meaning": "Jj — jam（果醬）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Kk /k/ · key /kiː/ · ey 念長音 /iː/",
                   "meaning": "Kk — key（鑰匙）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Ll /l/ · lamp /læmp/ · 舌尖頂上齒齦",
                   "meaning": "Ll — lamp（檯燈）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Mm /m/ · mom /mɑːm/ · 頭尾皆閉唇",
                   "meaning": "Mm — mom（媽媽）",
                   "lang": "en-US"
                 }
@@ -1047,7 +1255,33 @@
             "feedbackCorrect": "答對了！Ll — lamp 就是檯燈。",
             "feedbackRetry": "再想想看，l 開頭的 l-a-m-p 才是燈喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/english#u9"
+          "factGroundingSourceId": "115-s1/g2/english#u9",
+          "warmupChecks": [
+            {
+              "prompt": "晚上寫功課時桌上用來照明的「檯燈」，英文是哪一個？",
+              "options": [
+                "lamp",
+                "key",
+                "jam",
+                "mom"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！Ll — lamp 就是檯燈。",
+              "feedbackRetry": "再想想看，l 開頭的 l-a-m-p 才是燈喔！"
+            },
+            {
+              "prompt": "當同學對你說「Thank you.」時，你回答「You're welcome.」是什麼意思？",
+              "options": [
+                "歡迎光臨",
+                "請排好隊",
+                "早安你好",
+                "不客氣"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！在道謝對話裡，You're welcome. 的意思是「不客氣」。",
+              "feedbackRetry": "這句話除了歡迎以外，在別人說謝謝後代表什麼呢？"
+            }
+          ]
         }
       ]
     },
@@ -1078,25 +1312,25 @@
               "cards": [
                 {
                   "phrase": "Aa–Mm 13 字母",
-                  "pronunciation": "English",
+                  "pronunciation": "A /eɪ/ · B /biː/ · C /siː/ · D /diː/ · E /iː/ · F /ɛf/",
                   "meaning": "A-B-C-D-E-F",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "Aa–Mm 13 字母",
-                  "pronunciation": "English",
+                  "pronunciation": "G /dʒiː/ · H /eɪtʃ/ · I /aɪ/ · J /dʒeɪ/ · K /keɪ/ · L /ɛl/ · M /ɛm/",
                   "meaning": "G-H-I-J-K-L-M",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "生活用語總整理",
-                  "pronunciation": "English",
+                  "pronunciation": "Listen. /ˈlɪs.ən/ · Good morning. /ɡʊd ˈmɔːr.nɪŋ/",
                   "meaning": "Listen. / Good morning.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "生活用語總整理",
-                  "pronunciation": "English",
+                  "pronunciation": "I'm sorry. /aɪm ˈsɔːr.i/ · That's OK. /ðæts oʊˈkeɪ/",
                   "meaning": "I'm sorry. / That's OK.",
                   "lang": "en-US"
                 }
@@ -1168,7 +1402,33 @@
             "feedbackCorrect": "答對了！J 配 j，下面有彎鉤！",
             "feedbackRetry": "再看清楚，下面有小彎鉤、上面有一點的才是 j 喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/english#u10"
+          "factGroundingSourceId": "115-s1/g2/english#u10",
+          "warmupChecks": [
+            {
+              "prompt": "大寫「J」的小寫是哪一個？",
+              "options": [
+                "i",
+                "j",
+                "l",
+                "b"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！J 配 j，下面有彎鉤！",
+              "feedbackRetry": "再看清楚，下面有小彎鉤、上面有一點的才是 j 喔！"
+            },
+            {
+              "prompt": "下列哪一組大小寫字母「完全配對正確」，沒有鏡像或長相混淆？",
+              "options": [
+                "B — d",
+                "L — l",
+                "D — b",
+                "I — l"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！L 的小寫就是直直的 l，其他選項都把鏡像字母或 i/l 弄混了。",
+              "feedbackRetry": "仔細檢查 b/d 方向和大寫 I 與小寫 l 的區別喔！"
+            }
+          ]
         }
       ]
     }

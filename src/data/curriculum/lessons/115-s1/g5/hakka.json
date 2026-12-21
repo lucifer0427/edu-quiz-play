@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "生活詞彙與素養",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "現下 hien ha；當無閒 dong+ moˇ hanˇ",
                   "meaning": "現下（現在）、當無閒（很忙碌）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "生活詞彙與素養",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "護眼 fu ngienˋ；休息 hiu+ xidˋ",
                   "meaning": "護眼休息、公共場合同理他人",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "東方美人茶（膨風茶）",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "著涎 cog ienˇ；膨風茶 pongˇ fung+ caˇ",
                   "meaning": "不噴農藥讓小綠葉蟬「著涎」",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "東方美人茶（膨風茶）",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "蜂蜜 fung+ midˋ；茶湯 caˇ tong+",
                   "meaning": "琥珀茶湯帶天然蜂蜜與熟果香",
                   "lang": "hakka"
                 }
@@ -121,7 +121,33 @@
             "feedbackCorrect": "答對了！現下是現在、摎是和、个是的，合起來就是「現在與未來」！",
             "feedbackRetry": "把「神奇＿手機」想成國語「神奇＿手機」，就能猜出「个」是什麼字囉！"
           },
-          "factGroundingSourceId": "115-s1/g5/hakka#u1"
+          "factGroundingSourceId": "115-s1/g5/hakka#u1",
+          "warmupChecks": [
+            {
+              "prompt": "主題〈現下摎未來〉與〈神奇个手機(仔)〉中，「現下」、「摎」與「个」分別代表什麼？",
+              "options": [
+                "從前；忘記；沒有",
+                "明天；比較；因為",
+                "現在；和、與；的",
+                "以前；離開；但是"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！現下是現在、摎是和、个是的，合起來就是「現在與未來」！",
+              "feedbackRetry": "把「神奇＿手機」想成國語「神奇＿手機」，就能猜出「个」是什麼字囉！"
+            },
+            {
+              "prompt": "媽媽說她今天「當無閒」，又提醒弟弟晚上滑手機要注意護眼。下列哪一項理解與做法最正確？",
+              "options": [
+                "媽媽今天非常忙碌，弟弟應定時休息護眼",
+                "媽媽今天很閒沒事做，可以陪大家玩整天",
+                "關燈躺在被窩滑手機比較省電又不會傷眼",
+                "在公車上開最大聲播放影片不會打擾別人"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！「當無閒」是指很忙碌，使用 3C 產品也要注意光線充足與適度休息。",
+              "feedbackRetry": "「無閒」是沒有空閒，也就是很忙碌，別和「很閒」搞混囉！"
+            }
+          ]
         }
       ]
     },
@@ -223,7 +249,33 @@
             "feedbackCorrect": "答對了！桃竹苗客庄善用酸桔做成客家桔醬，美味解膩又惜物！",
             "feedbackRetry": "它是用黃澄澄的「酸桔」做成的沾醬，名字裡有「桔」字喔！"
           },
-          "factGroundingSourceId": "115-s1/g5/hakka#u2"
+          "factGroundingSourceId": "115-s1/g5/hakka#u2",
+          "warmupChecks": [
+            {
+              "prompt": "傳統客家料理常拿來沾白斬雞或五花肉、金黃酸甜帶柑橘清香的特色沾醬叫什麼名字？",
+              "options": [
+                "客家桔醬",
+                "沙茶醬",
+                "美乃滋",
+                "烏醋醬"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！桃竹苗客庄善用酸桔做成客家桔醬，美味解膩又惜物！",
+              "feedbackRetry": "它是用黃澄澄的「酸桔」做成的沾醬，名字裡有「桔」字喔！"
+            },
+            {
+              "prompt": "下列關於客家鹹菜與傳統飲食文化的敘述，哪一項最符合課堂所學的惜物精神？",
+              "options": [
+                "點菜時點滿整桌吃兩口就倒掉，顯得大方",
+                "將盛產芥菜曬醃保存，並搭配桔醬不浪費",
+                "做鹹菜只是為了把家裡多餘鹽巴全部用完",
+                "客家人只喜歡喝甜湯，很少製作醃漬蔬菜"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！傳統客家料理透過醃漬保存食材，善用在地物產，展現節儉惜物的智慧。",
+              "feedbackRetry": "想想看先民為什麼要把蔬菜曬乾醃漬，主要目的是延長保存、珍惜食材喔！"
+            }
+          ]
         }
       ]
     },
@@ -253,25 +305,25 @@
               "cards": [
                 {
                   "phrase": "客庄名產與旅遊",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "北埔 bedˋ bu+；柿餅 ki+ biangˋ",
                   "meaning": "北埔：膨風茶、柿餅",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "客庄名產與旅遊",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "油紙傘 iuˇ ziiˋ sanˋ；粄條 banˋ tiauˇ",
                   "meaning": "美濃：油紙傘、客家粄條",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "苗栗三義與家庭關懷",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "三義 sam+ ngi；木雕 mugˋ diau+",
                   "meaning": "樟腦歷史→結合樟木成木雕之鄉",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "苗栗三義與家庭關懷",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "名產 miangˇ sanˋ；當歡喜 dong+ fon+ hiˋ",
                   "meaning": "留意家人喜愛的客家名產傳心意",
                   "lang": "hakka"
                 }
@@ -342,7 +394,33 @@
             "feedbackCorrect": "答對了！三義匠師利用樟木雕刻出神像與藝術品，成為馳名中外的木雕藝術之鄉！",
             "feedbackRetry": "想想三義最著名的博物館，是用「樹木的木頭」進行雕刻創作喔！"
           },
-          "factGroundingSourceId": "115-s1/g5/hakka#u3"
+          "factGroundingSourceId": "115-s1/g5/hakka#u3",
+          "warmupChecks": [
+            {
+              "prompt": "苗栗「三義」早年因開採樟腦而盛產樟木，後來結合工藝技術發展成全臺聞名的什麼藝術重鎮？",
+              "options": [
+                "玻璃吹製之鄉",
+                "木雕藝術之鄉",
+                "瓷器拉坯之鄉",
+                "竹編燈籠之鄉"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！三義匠師利用樟木雕刻出神像與藝術品，成為馳名中外的木雕藝術之鄉！",
+              "feedbackRetry": "想想三義最著名的博物館，是用「樹木的木頭」進行雕刻創作喔！"
+            },
+            {
+              "prompt": "班上到苗栗三義木雕博物館校外教學時，下列哪一位同學的參觀表現最值得學習？",
+              "options": [
+                "伸手去摳木雕花紋，檢查木頭是不是真的",
+                "在展示牆壁角落刻上名字，當作旅遊紀念",
+                "雙眼專心欣賞作品並保持距離，愛護展品",
+                "邊走邊追逐推擠同學，大聲拍打木雕玻璃"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！參觀工藝與文化景點時，保持距離、不動手觸摸才是尊重匠師的表現。",
+              "feedbackRetry": "木雕作品和牆面都非常珍貴，用手摳或刻字會造成無法修復的損壞喔！"
+            }
+          ]
         }
       ]
     },
@@ -372,25 +450,25 @@
               "cards": [
                 {
                   "phrase": "核心詞彙與問答",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "搞麼个 gauˋ magˋ ge；哪位 nai+ vi",
                   "meaning": "搞麼个（做什麼）vs 哪位（哪裡）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "核心詞彙與問答",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "食晝吂 siid zu mangˇ；食飽咧 siid bauˋ leˇ",
                   "meaning": "食晝吂（吃午飯沒）→ 食飽咧",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "童謠與感恩俗諺",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "掌牛哥仔 zongˋ ngiuˇ go+ eˋ",
                   "meaning": "掌牛哥仔：農村牧童勞動童趣",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "童謠與感恩俗諺",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "好心 hoˋ xim+；好稻 hoˋ voˇ",
                   "meaning": "好心有好報，好田有好稻",
                   "lang": "hakka"
                 }
@@ -461,7 +539,33 @@
             "feedbackCorrect": "答對了！「掌」有看守照料的意思，掌牛哥仔就是早年農村幫忙放牛的小牧童！",
             "feedbackRetry": "「掌管、看守牛隻」的工作，早年鄉下孩子常牽著水牛去草地做什麼呢？"
           },
-          "factGroundingSourceId": "115-s1/g5/hakka#u4"
+          "factGroundingSourceId": "115-s1/g5/hakka#u4",
+          "warmupChecks": [
+            {
+              "prompt": "第 19 週客家童謠〈掌牛哥仔面黃黃〉中的「掌牛」，是指做什麼工作？",
+              "options": [
+                "煮牛肉麵的老闆",
+                "專門畫水牛的畫家",
+                "看顧牛隻、放牛吃草（牧童）",
+                "在田邊種稻子的農夫"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「掌」有看守照料的意思，掌牛哥仔就是早年農村幫忙放牛的小牧童！",
+              "feedbackRetry": "「掌管、看守牛隻」的工作，早年鄉下孩子常牽著水牛去草地做什麼呢？"
+            },
+            {
+              "prompt": "阿明不小心撞到同學想道歉，並詢問對方午餐吃了沒。下列哪一組客語詞彙搭配最恰當？",
+              "options": [
+                "道歉說「承蒙你」，問在哪裡說「搞麼个」",
+                "道歉說「食飽咧」，問做什麼說「哪位」",
+                "道歉說「麼个」，問謝謝你說「失禮」",
+                "道歉說「失禮」，問吃午飯沒說「食晝吂」"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！「失禮」是對不起，「承蒙你」才是謝謝；「食晝吂」則是問吃午飯沒。",
+              "feedbackRetry": "把「麼个（什麼）」、「哪位（哪裡）」、「失禮（對不起）」各自對應清楚喔！"
+            }
+          ]
         }
       ]
     }

@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "編號類數字（逐字唸）",
-                  "pronunciation": "English",
+                  "pronunciation": "/θri o faɪv/（數字 0 在編號中讀 oh /o/）",
                   "meaning": "房號 Room 305 → three-oh-five",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "編號類數字（逐字唸）",
-                  "pronunciation": "English",
+                  "pronunciation": "/o naɪn wʌn tu/（逐字清楚停頓唸出）",
                   "meaning": "手機號碼 0912 → oh-nine-one-two",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "數量與測量（整數唸）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˈeti pɚˈsɛnt/（percent 重音在 -cent）",
                   "meaning": "80% → eighty percent",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "數量與測量（整數唸）",
-                  "pronunciation": "English",
+                  "pronunciation": "/faɪv ˈhʌndrəd ˈmitɚz/（hundred 重音在 hun-）",
                   "meaning": "500 公尺 → five hundred meters",
                   "lang": "en-US"
                 }
@@ -120,7 +120,33 @@
             "feedbackCorrect": "答對了！60% 唸作 sixty percent。",
             "feedbackRetry": "表示「百分比（%）」的英文單字是 percent 喔！"
           },
-          "factGroundingSourceId": "115-s1/g6/english#u0"
+          "factGroundingSourceId": "115-s1/g6/english#u0",
+          "warmupChecks": [
+            {
+              "prompt": "英文氣象預報說今天降雨機率是 60%，英文應該怎麼說？",
+              "options": [
+                "sixty percent",
+                "six o'clock",
+                "sixteen dollars",
+                "sixty meters"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！60% 唸作 sixty percent。",
+              "feedbackRetry": "表示「百分比（%）」的英文單字是 percent 喔！"
+            },
+            {
+              "prompt": "在英文櫃檯辦理入住時，房號「Room 305」應該怎麼唸才符合習慣？",
+              "options": [
+                "Room three-oh-five",
+                "Room three hundred five dollars",
+                "Room thirty-five hundred",
+                "Room three thousand and five"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！房號屬於編號類數字，逐字唸並把 0 唸作 oh。",
+              "feedbackRetry": "房號不是金額也不是數量，記得逐字唸出來喔！"
+            }
+          ]
         }
       ]
     },
@@ -150,25 +176,25 @@
               "cards": [
                 {
                   "phrase": "詢問與回答國家",
-                  "pronunciation": "English",
+                  "pronunciation": "you /ju/、they /ðe/、are /ɑr/",
                   "meaning": "you / they → 配 are",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "詢問與回答國家",
-                  "pronunciation": "English",
+                  "pronunciation": "he /hi/、she /ʃi/、is /ɪz/（s 讀 /z/）",
                   "meaning": "he / she / Kevin → 配 is",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "Unit 1 字母拼讀",
-                  "pronunciation": "English",
+                  "pronunciation": "ir / ur 皆讀捲舌音 /ɝ/（/bɝd/, /ˈtɝtəl/, /ʃɝt/）",
                   "meaning": "ir / ur → bird, turtle, shirt",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "Unit 1 字母拼讀",
-                  "pronunciation": "English",
+                  "pronunciation": "字尾 -er / -or 皆讀輕音 /ɚ/（/ˈtitʃɚ/, /ˈdɑktɚ/）",
                   "meaning": "-er / -or → teacher, doctor",
                   "lang": "en-US"
                 }
@@ -238,7 +264,33 @@
             "feedbackCorrect": "完全正確！Tom 是第三人稱單數（He），be 動詞要用 is。",
             "feedbackRetry": "主詞 Tom 只有一個人，和 he 一樣要搭配哪一個 be 動詞呢？"
           },
-          "factGroundingSourceId": "115-s1/g6/english#u1"
+          "factGroundingSourceId": "115-s1/g6/english#u1",
+          "warmupChecks": [
+            {
+              "prompt": "填空：\"Where ___ Tom from? — He is from Canada.\"",
+              "options": [
+                "am",
+                "is",
+                "are",
+                "do"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "完全正確！Tom 是第三人稱單數（He），be 動詞要用 is。",
+              "feedbackRetry": "主詞 Tom 只有一個人，和 he 一樣要搭配哪一個 be 動詞呢？"
+            },
+            {
+              "prompt": "想用英文問新同學「你來自哪裡？」，哪一句文法完全正確？",
+              "options": [
+                "Where do you from?",
+                "Where are you come?",
+                "Where are you from?",
+                "Where do you from Taiwan?"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！詢問國籍來源要用 be 動詞配 from：Where are you from?。",
+              "feedbackRetry": "這句沒有一般動詞，不可用 do，也別忘了介系詞 from 喔！"
+            }
+          ]
         }
       ]
     },
@@ -268,25 +320,25 @@
               "cards": [
                 {
                   "phrase": "搭乘交通工具（用 by）",
-                  "pronunciation": "English",
+                  "pronunciation": "bus /bʌs/、MRT /ˌɛm ɑr ˈti/、train /tren/",
                   "meaning": "by bus / by MRT / by train",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "搭乘交通工具（用 by）",
-                  "pronunciation": "English",
+                  "pronunciation": "bike /baɪk/、car /kɑr/、scooter /ˈskutɚ/",
                   "meaning": "by bike / by car / by scooter",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "步行走路（用 on）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ɑn fʊt/（oo 讀短音 /ʊ/，勿讀長音 /u/）",
                   "meaning": "固定用法：on foot",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "步行走路（用 on）",
-                  "pronunciation": "English",
+                  "pronunciation": "on /ɑn/ 與 foot /fʊt/ 直接連讀，無冠詞",
                   "meaning": "不加 a/the 也不加 s",
                   "lang": "en-US"
                 }
@@ -356,7 +408,33 @@
             "feedbackCorrect": "完全正確！「走路、步行」的固定英文表達就是 on foot。",
             "feedbackRetry": "「步行」是特別的固定片語，不用 by，要用站在腳上的 on foot 喔！"
           },
-          "factGroundingSourceId": "115-s1/g6/english#u2"
+          "factGroundingSourceId": "115-s1/g6/english#u2",
+          "warmupChecks": [
+            {
+              "prompt": "如果小明每天都走路去上學，英文應該怎麼說？",
+              "options": [
+                "He goes to school by foot.",
+                "He goes to school in foot.",
+                "He goes to school on foot.",
+                "He go to school on bus."
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "完全正確！「走路、步行」的固定英文表達就是 on foot。",
+              "feedbackRetry": "「步行」是特別的固定片語，不用 by，要用站在腳上的 on foot 喔！"
+            },
+            {
+              "prompt": "要表達「Ken 怎麼去上學？」，以及「我騎腳踏車去」，哪一組說法正確？",
+              "options": [
+                "How does Ken goes / on bike",
+                "How does Ken go / by bike",
+                "How does Ken goes / by bike",
+                "How does Ken go / on bike"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！助動詞 does 後動詞要用原形 go，交通工具 bike 前用 by。",
+              "feedbackRetry": "有 does 了動詞就不加 es，交通工具騎腳踏車要用 by bike 喔！"
+            }
+          ]
         }
       ]
     },
@@ -386,25 +464,25 @@
               "cards": [
                 {
                   "phrase": "Unit 1（be 動詞家族）",
-                  "pronunciation": "English",
+                  "pronunciation": "/hwɛr ɑr ju frʌm/（from 單音節 /frʌm/）",
                   "meaning": "Where are you from?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "Unit 1（be 動詞家族）",
-                  "pronunciation": "English",
+                  "pronunciation": "Korea /kəˈriə/、isn't /ˈɪzənt/（s 讀 /z/）",
                   "meaning": "Is she from Korea? → No, she isn't.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "Unit 2（助動詞家族）",
-                  "pronunciation": "English",
+                  "pronunciation": "/haʊ dʌz hi ɡo tə ˌtaɪˈpe/（does 讀 /dʌz/）",
                   "meaning": "How does he go to Taipei?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "Unit 2（助動詞家族）",
-                  "pronunciation": "English",
+                  "pronunciation": "doesn't /ˈdʌzənt/（oe 讀短音 /ʌ/）",
                   "meaning": "Does he go by bus? → No, he doesn't.",
                   "lang": "en-US"
                 }
@@ -474,7 +552,33 @@
             "feedbackCorrect": "完全正確！My brother 是單數配 goes，語序「主詞 + goes + to 地點 + by train」完全標準。",
             "feedbackRetry": "檢查單複數搭配與介系詞：They 要配 are，She 要配 goes，搭公車是 by bus 喔！"
           },
-          "factGroundingSourceId": "115-s1/g6/english#u3"
+          "factGroundingSourceId": "115-s1/g6/english#u3",
+          "warmupChecks": [
+            {
+              "prompt": "下列哪一個英文句子「完全正確」？",
+              "options": [
+                "They is from Canada.",
+                "She go to school by MRT.",
+                "He goes to school on bus.",
+                "My brother goes to Taipei by train."
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！My brother 是單數配 goes，語序「主詞 + goes + to 地點 + by train」完全標準。",
+              "feedbackRetry": "檢查單複數搭配與介系詞：They 要配 are，She 要配 goes，搭公車是 by bus 喔！"
+            },
+            {
+              "prompt": "同學問你：\"Is she from Korea?\" 如果不是，哪一個簡答句型正確？",
+              "options": [
+                "No, she doesn't.",
+                "No, she don't.",
+                "No, she didn't.",
+                "No, she isn't."
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！用 be 動詞 Is 開頭提問，就要用 be 動詞 isn't 簡答。",
+              "feedbackRetry": "記得前後一致：Is she...? 的問句不能用助動詞 doesn't 回答喔！"
+            }
+          ]
         }
       ]
     },
@@ -504,25 +608,25 @@
               "cards": [
                 {
                   "phrase": "第一、二人稱與複數",
-                  "pronunciation": "English",
+                  "pronunciation": "/hwɑt du ju du ɪn jʊr fri taɪm/（free 長 /i/）",
                   "meaning": "What do you do in your free time?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "第一、二人稱與複數",
-                  "pronunciation": "English",
+                  "pronunciation": "watch /wɑtʃ/（ch 讀 /tʃ/，動詞原形）",
                   "meaning": "I / We watch TV. (原形動詞)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "第三人稱單數",
-                  "pronunciation": "English",
+                  "pronunciation": "weekends /ˈwikˌɛndz/（d 與 s 連讀 /dz/）",
                   "meaning": "What does Mia do on weekends?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "第三人稱單數",
-                  "pronunciation": "English",
+                  "pronunciation": "plays /plez/、piano /piˈæno/（重音在 -a-）",
                   "meaning": "She plays the piano. (動詞加 s/es)",
                   "lang": "en-US"
                 }
@@ -592,7 +696,33 @@
             "feedbackCorrect": "完全正確！問句已有 does 後面用原形 do；答句主詞 He 是第三人稱單數，go 要改成 goes。",
             "feedbackRetry": "問句有 does 後面要放原形動詞 do；回答時沒有 does，He 後面的 go 記得加上 es 喔！"
           },
-          "factGroundingSourceId": "115-s1/g6/english#u4"
+          "factGroundingSourceId": "115-s1/g6/english#u4",
+          "warmupChecks": [
+            {
+              "prompt": "填空：\"What does Ken ___ on weekends? — He ___ hiking.\"",
+              "options": [
+                "do / goes",
+                "doing / going",
+                "do / go",
+                "does / go"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！問句已有 does 後面用原形 do；答句主詞 He 是第三人稱單數，go 要改成 goes。",
+              "feedbackRetry": "問句有 does 後面要放原形動詞 do；回答時沒有 does，He 後面的 go 記得加上 es 喔！"
+            },
+            {
+              "prompt": "填空：\"My sister and I ___ TV every evening.\" 哪個動詞形式正確？",
+              "options": [
+                "watch",
+                "watches",
+                "watching",
+                "watcheds"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！My sister and I 是兩個人（複數），動詞用原形 watch。",
+              "feedbackRetry": "別只看到 I 或以為是單數，兩個人合起來相當於 we（複數）喔！"
+            }
+          ]
         }
       ]
     },
@@ -699,7 +829,33 @@
             "feedbackCorrect": "答對了！具體的時刻 9:30 前面必須使用介系詞 at。",
             "feedbackRetry": "把動作釘在具體的幾點幾分上，要用兩個字母的介系詞 at 喔！"
           },
-          "factGroundingSourceId": "115-s1/g6/english#u5"
+          "factGroundingSourceId": "115-s1/g6/english#u5",
+          "warmupChecks": [
+            {
+              "prompt": "完成句子：\"What time do you go to bed? — I go to bed ___ 9:30.\"",
+              "options": [
+                "on",
+                "at",
+                "in",
+                "by"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！具體的時刻 9:30 前面必須使用介系詞 at。",
+              "feedbackRetry": "把動作釘在具體的幾點幾分上，要用兩個字母的介系詞 at 喔！"
+            },
+            {
+              "prompt": "要寫「Tom 每天六點半起床」，哪一句沒有遺漏介系詞或用錯動詞？",
+              "options": [
+                "Tom get up at 6:30.",
+                "Tom gets up 6:30.",
+                "Tom gets up at 6:30.",
+                "Tom get up 6:30."
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！Tom 是第三人稱單數用 gets up，幾點前要加 at。",
+              "feedbackRetry": "同時檢查兩點：第三人稱單數動詞加 s，時間點前面要加 at 喔！"
+            }
+          ]
         }
       ]
     },
@@ -729,25 +885,25 @@
               "cards": [
                 {
                   "phrase": "Review 2 核心句型",
-                  "pronunciation": "English",
+                  "pronunciation": "free time /fri taɪm/（i_e 讀長母音 /aɪ/）",
                   "meaning": "活動：What do/does... do in... free time?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "Review 2 核心句型",
-                  "pronunciation": "English",
+                  "pronunciation": "get up /ɡɛt ʌp/（可連讀為 /ɡɛtʌp/）",
                   "meaning": "作息：What time do/does... get up?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "文化與節慶詞彙",
-                  "pronunciation": "English",
+                  "pronunciation": "custom /ˈkʌstəm/、festival /ˈfɛstəvəl/",
                   "meaning": "custom（習俗）/ festival（節慶）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "文化與節慶詞彙",
-                  "pronunciation": "English",
+                  "pronunciation": "fireworks /ˈfaɪrˌwɝks/、respect /rɪˈspɛkt/",
                   "meaning": "fireworks（煙火）/ respect（尊重）",
                   "lang": "en-US"
                 }
@@ -817,7 +973,33 @@
             "feedbackCorrect": "答對了！fireworks 就是煙火的意思。",
             "feedbackRetry": "煙火在夜空中像「火（fire）」一樣燦爛綻放，找 fire 開頭的單字喔！"
           },
-          "factGroundingSourceId": "115-s1/g6/english#u6"
+          "factGroundingSourceId": "115-s1/g6/english#u6",
+          "warmupChecks": [
+            {
+              "prompt": "在跨年或新年慶祝活動中，許多城市會在夜空施放美麗的「煙火」，英文單字是哪一個？",
+              "options": [
+                "weekdays",
+                "homework",
+                "fireworks",
+                "continents"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！fireworks 就是煙火的意思。",
+              "feedbackRetry": "煙火在夜空中像「火（fire）」一樣燦爛綻放，找 fire 開頭的單字喔！"
+            },
+            {
+              "prompt": "有人問：\"What does Mia do in her free time?\" 哪一個回答沒有答非所問？",
+              "options": [
+                "She gets up at seven.",
+                "She plays the piano.",
+                "She is from Japan.",
+                "She goes by bus."
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！問句問的是空閒時做的「活動」，回答彈鋼琴最貼切。",
+              "feedbackRetry": "看清楚問句是問 free time 活動，不是問時間、國家或交通方式喔！"
+            }
+          ]
         }
       ]
     }

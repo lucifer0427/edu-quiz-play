@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "21–29（twenty-個位）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˈtwɛnti θri/、/ˈtwɛnti faɪv/（重音在個位數）",
                   "meaning": "twenty-three (23)、twenty-five (25)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "21–29（twenty-個位）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˈtwɛnti et/、/ˈtwɛnti naɪn/（eight gh 不發音）",
                   "meaning": "twenty-eight (28)、twenty-nine (29)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "30（thirty）與倍數",
-                  "pronunciation": "English",
+                  "pronunciation": "thirty /ˈθɝti/（前重）、thirteen /ˌθɝˈtin/（後重）",
                   "meaning": "30 是 thirty，13 才是 thirteen",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "30（thirty）與倍數",
-                  "pronunciation": "English",
+                  "pronunciation": "twenty-five /ˈtwɛnti faɪv/、thirty /ˈθɝti/",
                   "meaning": "5 的倍數：25, 30；偶數：22, 24, 26",
                   "lang": "en-US"
                 }
@@ -121,7 +121,33 @@
             "feedbackCorrect": "完全正確！twenty 是 20，seven 是 7，合起來就是 27。",
             "feedbackRetry": "twenty 是「二十」，再看看後面的 seven 是幾喔！"
           },
-          "factGroundingSourceId": "115-s2/g4/english#u0"
+          "factGroundingSourceId": "115-s2/g4/english#u0",
+          "warmupChecks": [
+            {
+              "prompt": "英文數字「twenty-seven」代表哪一個阿拉伯數字？",
+              "options": [
+                "17",
+                "27",
+                "72",
+                "26"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "完全正確！twenty 是 20，seven 是 7，合起來就是 27。",
+              "feedbackRetry": "twenty 是「二十」，再看看後面的 seven 是幾喔！"
+            },
+            {
+              "prompt": "寫卡片時想把數字「30」和「25」寫成英文，哪一組拼法完全正確？",
+              "options": [
+                "thirty / twenty-five",
+                "thirteen / twenty-five",
+                "thirty / fifty-two",
+                "twenty-ten / fifty-two"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！30 是 thirty，25 是 twenty-five。",
+              "feedbackRetry": "thirteen 是 13，fifty-two 是 52，再確認一下十位數和個位數喔！"
+            }
+          ]
         }
       ]
     },
@@ -228,7 +254,33 @@
             "feedbackCorrect": "完全正確！to 後面要接原形動詞 go，不能加 -ing。",
             "feedbackRetry": "記得 \"It's time to\" 後面必須接不加 -ing 的原形動詞喔！"
           },
-          "factGroundingSourceId": "115-s2/g4/english#u1"
+          "factGroundingSourceId": "115-s2/g4/english#u1",
+          "warmupChecks": [
+            {
+              "prompt": "晚上十點了，想提醒妹妹「該去睡覺了」，哪一句英文文法完全正確？",
+              "options": [
+                "It's time to going to bed.",
+                "It's time go to bed.",
+                "It's time to go to bed.",
+                "What time is bed?"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "完全正確！to 後面要接原形動詞 go，不能加 -ing。",
+              "feedbackRetry": "記得 \"It's time to\" 後面必須接不加 -ing 的原形動詞喔！"
+            },
+            {
+              "prompt": "現在是「4 點整，該吃早餐了」，哪一句英文拼法與動詞搭配完全正確？",
+              "options": [
+                "It's forty o'clock. It's time to eat.",
+                "It's four o'clock. It's time to eating.",
+                "It's four o'clock. It's time to eat.",
+                "It's forty o'clock. It's time to eating."
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！4 點是 four o'clock，time to 後面要接原形動詞 eat。",
+              "feedbackRetry": "forty 是 40 不是 4，而且 to 後面要接原形動詞，不可加 -ing 喔！"
+            }
+          ]
         }
       ]
     },
@@ -258,25 +310,25 @@
               "cards": [
                 {
                   "phrase": "問句（正在做什麼）",
-                  "pronunciation": "English",
+                  "pronunciation": "/hwɑt ɑr ju ˈduɪŋ/（字尾 -ng 鼻音 /ŋ/）",
                   "meaning": "What are you doing?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "問句（正在做什麼）",
-                  "pronunciation": "English",
+                  "pronunciation": "doing /ˈduɪŋ/（o 讀長音 /u/，字尾 /ɪŋ/）",
                   "meaning": "（注意 be 動詞 are + doing）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "答句（I am + 動詞-ing）",
-                  "pronunciation": "English",
+                  "pronunciation": "drawing /ˈdrɔɪŋ/、cooking /ˈkʊkɪŋ/（oo 短音）",
                   "meaning": "I am drawing. / cooking.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "答句（I am + 動詞-ing）",
-                  "pronunciation": "English",
+                  "pronunciation": "reading /ˈridɪŋ/、writing /ˈraɪtɪŋ/（w 不發音）",
                   "meaning": "I am reading. / writing.",
                   "lang": "en-US"
                 }
@@ -347,7 +399,33 @@
             "feedbackCorrect": "完全正確！be 動詞 am 和字尾 -ing 都有寫出來，就是標準的現在進行式。",
             "feedbackRetry": "記得回答「我正在……」時，am 和 -ing 兩個好朋友缺一不可喔！"
           },
-          "factGroundingSourceId": "115-s2/g4/english#u2"
+          "factGroundingSourceId": "115-s2/g4/english#u2",
+          "warmupChecks": [
+            {
+              "prompt": "媽媽問你：\"What are you doing?\"，如果你「正在閱讀」，哪一句文法完全正確？",
+              "options": [
+                "I am read.",
+                "I reading.",
+                "It's reading.",
+                "I am reading."
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！be 動詞 am 和字尾 -ing 都有寫出來，就是標準的現在進行式。",
+              "feedbackRetry": "記得回答「我正在……」時，am 和 -ing 兩個好朋友缺一不可喔！"
+            },
+            {
+              "prompt": "想告訴同學「我正在畫畫」，哪一句符合現在進行式句型？",
+              "options": [
+                "I drawing now.",
+                "I am draw now.",
+                "I is drawing now.",
+                "I am drawing now."
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！現在進行式需要 I + am + 動詞-ing。",
+              "feedbackRetry": "am 和 -ing 缺一不可，少寫任何一個句子就不完整喔！"
+            }
+          ]
         }
       ]
     },
@@ -377,25 +455,25 @@
               "cards": [
                 {
                   "phrase": "What time is it?（問時間）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ɪts twɛlv əˈklɑk/（o'clock 重音在 -clock）",
                   "meaning": "It's twelve o'clock.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "What time is it?（問時間）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ɪts taɪm tə hæv lʌntʃ/（ch 讀 /tʃ/）",
                   "meaning": "It's time to have lunch.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "What are you doing?（問動作）",
-                  "pronunciation": "English",
+                  "pronunciation": "singing /ˈsɪŋɪŋ/、reading /ˈridɪŋ/（ea 長 /i/）",
                   "meaning": "I am singing. / reading.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "What are you doing?（問動作）",
-                  "pronunciation": "English",
+                  "pronunciation": "homework /ˈhomˌwɝk/（or 在 w 後讀 /ɝ/）",
                   "meaning": "I am writing my homework.",
                   "lang": "en-US"
                 }
@@ -466,7 +544,33 @@
             "feedbackCorrect": "完全正確！問「正在做什麼」就回答「我正在寫功課」。",
             "feedbackRetry": "注意問句是問時間（time）還是問動作（doing），別答非所問喔！"
           },
-          "factGroundingSourceId": "115-s2/g4/english#u3"
+          "factGroundingSourceId": "115-s2/g4/english#u3",
+          "warmupChecks": [
+            {
+              "prompt": "下列哪一組「問句與回答」配對完全正確？",
+              "options": [
+                "What are you doing? — I am writing my homework.",
+                "What are you doing? — It's ten o'clock.",
+                "What time is it? — Yes, I am.",
+                "What time is it? — I am singing."
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！問「正在做什麼」就回答「我正在寫功課」。",
+              "feedbackRetry": "注意問句是問時間（time）還是問動作（doing），別答非所問喔！"
+            },
+            {
+              "prompt": "同學指著時鐘問你：\"What time is it?\" 你應該選哪一句回答？",
+              "options": [
+                "I am reading a book.",
+                "It's twelve o'clock.",
+                "I'm in the library.",
+                "Yes, I have lunch."
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！What time is it? 問的是現在幾點，回答十二點整最正確。",
+              "feedbackRetry": "這題是問「幾點鐘」，不要答成自己正在做什麼動作喔！"
+            }
+          ]
         }
       ]
     },
@@ -496,25 +600,25 @@
               "cards": [
                 {
                   "phrase": "單字合寫（不空格）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˈbɛdˌrum/（重音在 bed-，oo 讀 /u/）",
                   "meaning": "bedroom（臥室）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "單字合寫（不空格）",
-                  "pronunciation": "English",
+                  "pronunciation": "bathroom /ˈbæθˌrum/、kitchen /ˈkɪtʃən/",
                   "meaning": "bathroom（浴室）、kitchen（廚房）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "兩個字分開寫",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˈlɪvɪŋ rum/（living 重音在第一音節）",
                   "meaning": "living room（客廳）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "兩個字分開寫",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˈdaɪnɪŋ rum/（i 讀長母音 /aɪ/）",
                   "meaning": "dining room（餐廳／飯廳）",
                   "lang": "en-US"
                 }
@@ -585,7 +689,33 @@
             "feedbackCorrect": "完全正確！bed（床）加上 room（房間）就是 bedroom（臥室）。",
             "feedbackRetry": "臥室裡面有床（bed），把 bed 和 room 合起來看喔！"
           },
-          "factGroundingSourceId": "115-s2/g4/english#u4"
+          "factGroundingSourceId": "115-s2/g4/english#u4",
+          "warmupChecks": [
+            {
+              "prompt": "晚上準備上床睡覺的「臥室」，英文單字是哪一個？",
+              "options": [
+                "bathroom",
+                "bedroom",
+                "kitchen",
+                "living room"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "完全正確！bed（床）加上 room（房間）就是 bedroom（臥室）。",
+              "feedbackRetry": "臥室裡面有床（bed），把 bed 和 room 合起來看喔！"
+            },
+            {
+              "prompt": "媽媽在找你，問：\"Where are you?\" 若你在廚房裡，哪一句回答正確？",
+              "options": [
+                "I'm on the kitchen.",
+                "You're in the kitchen.",
+                "I'm in the kitchen.",
+                "You're on the kitchen."
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！回答自己主詞用 I'm，在房間「裡面」要用介系詞 in。",
+              "feedbackRetry": "記得把主詞 you 換成 I，並用 in 表示在房間裡面喔！"
+            }
+          ]
         }
       ]
     },
@@ -615,25 +745,25 @@
               "cards": [
                 {
                   "phrase": "三大方位介系詞",
-                  "pronunciation": "English",
+                  "pronunciation": "in /ɪn/、pencil case /ˈpɛnsəl kes/",
                   "meaning": "in（在裡面）：in the pencil case",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "三大方位介系詞",
-                  "pronunciation": "English",
+                  "pronunciation": "on /ɑn/、desk /dɛsk/（e 讀短音 /ɛ/）",
                   "meaning": "on（在上面）：on the desk",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "三大方位介系詞",
-                  "pronunciation": "English",
+                  "pronunciation": "under /ˈʌndɚ/、chair /tʃɛr/（ch 讀 /tʃ/）",
                   "meaning": "under（在下面）：under the chair",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "單數物品代名詞",
-                  "pronunciation": "English",
+                  "pronunciation": "/hwɛrz maɪ hæt/（a 讀蝴蝶音 /æ/）",
                   "meaning": "Where's my hat?（單數）",
                   "lang": "en-US"
                 }
@@ -704,7 +834,33 @@
             "feedbackCorrect": "完全正確！在容器或房間「裡面」用介系詞 in。",
             "feedbackRetry": "鉛筆被收進鉛筆盒「裡面」去了，要用兩個字母的 in 喔！"
           },
-          "factGroundingSourceId": "115-s2/g4/english#u5"
+          "factGroundingSourceId": "115-s2/g4/english#u5",
+          "warmupChecks": [
+            {
+              "prompt": "想表達「鉛筆在鉛筆盒裡面」，下列哪一個介系詞正確？\"The pencil is ___ the pencil case.\"",
+              "options": [
+                "on",
+                "under",
+                "in",
+                "between"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "完全正確！在容器或房間「裡面」用介系詞 in。",
+              "feedbackRetry": "鉛筆被收進鉛筆盒「裡面」去了，要用兩個字母的 in 喔！"
+            },
+            {
+              "prompt": "問句：\"Where's my hat?\"（帽子在書桌下面。）哪一句答句最正確？",
+              "options": [
+                "It's under the desk.",
+                "They're under the desk.",
+                "It's on the desk.",
+                "I'm under the desk."
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！一頂帽子用 It's，「在下面」用 under。",
+              "feedbackRetry": "hat 是單數物品所以用 It's，位置是「在下面」要選 under 喔！"
+            }
+          ]
         }
       ]
     },
@@ -734,25 +890,25 @@
               "cards": [
                 {
                   "phrase": "問人在哪（Where are you?）",
-                  "pronunciation": "English",
+                  "pronunciation": "I'm /aɪm/、He's /hiz/、She's /ʃiz/",
                   "meaning": "回答用 I'm / He's / She's",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "問人在哪（Where are you?）",
-                  "pronunciation": "English",
+                  "pronunciation": "/aɪm ɪn ðə ˈbɛdˌrum/（in the 輕讀連音）",
                   "meaning": "I'm in the bedroom.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "問物在哪（Where's my ...?）",
-                  "pronunciation": "English",
+                  "pronunciation": "It's /ɪts/（注意短母音 /ɪ/，非長音 /i/）",
                   "meaning": "單數物品回答用 It's",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "問物在哪（Where's my ...?）",
-                  "pronunciation": "English",
+                  "pronunciation": "sofa /ˈsofə/、living room /ˈlɪvɪŋ rum/",
                   "meaning": "It's on the sofa in the living room.",
                   "lang": "en-US"
                 }
@@ -824,7 +980,33 @@
             "feedbackCorrect": "完全正確！問「我的包包在哪裡」，用單數物品代名詞 It's 回答在客廳沙發上。",
             "feedbackRetry": "記得問「你（you）」要答 I'm，問「包包（bag）」要答 It's 喔！"
           },
-          "factGroundingSourceId": "115-s2/g4/english#u6"
+          "factGroundingSourceId": "115-s2/g4/english#u6",
+          "warmupChecks": [
+            {
+              "prompt": "下列哪一組地點問答對話完全正確？",
+              "options": [
+                "Where are you? — It's under the chair.",
+                "Where's my bag? — I'm in the bedroom.",
+                "Where are you? — It's nine o'clock.",
+                "Where's my bag? — It's on the sofa in the living room."
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！問「我的包包在哪裡」，用單數物品代名詞 It's 回答在客廳沙發上。",
+              "feedbackRetry": "記得問「你（you）」要答 I'm，問「包包（bag）」要答 It's 喔！"
+            },
+            {
+              "prompt": "同學問你：\"Where's my bag?\" 哪一個回答的代名詞使用正確？",
+              "options": [
+                "I'm in the bedroom.",
+                "He's in the bedroom.",
+                "You're in the bedroom.",
+                "It's in the bedroom."
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！bag 是單數物品，回答時要用 It's 來指代它。",
+              "feedbackRetry": "書包不是人，不能回答 I'm 或 He's，要改用 It's 喔！"
+            }
+          ]
         }
       ]
     }

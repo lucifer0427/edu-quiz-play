@@ -106,7 +106,37 @@
             "feedbackCorrect": "答對了！做伙是一起、𨑨迌就是遊玩的意思！",
             "feedbackRetry": "想想〈去旅行〉和〈露營〉都是大家相約一起出門玩樂的活動喔！"
           },
-          "factGroundingSourceId": "115-s2/g3/minnan#u1"
+          "factGroundingSourceId": "115-s2/g3/minnan#u1",
+          "warmupChecks": [
+            {
+              "question": "在臺灣閩南語裡，「做伙（tsò-hué）」和「𨑨迌（tshit-thô）」分別是什麼意思？",
+              "prompt": "在臺灣閩南語裡，「做伙（tsò-hué）」和「𨑨迌（tshit-thô）」分別是什麼意思？",
+              "options": [
+                "「做伙」是一個人躲起來；「𨑨迌」是打掃廚房",
+                "「做伙」是點燃火把；「𨑨迌」是寫考試卷",
+                "「做伙」是一起、共同；「𨑨迌」是遊玩、玩樂",
+                "「做伙」是買便當；「𨑨迌」是整理書包"
+              ],
+              "answerIndex": 2,
+              "explanation": "「做伙」表示一起作伴、「𨑨迌」是遊玩散心，所以〈做伙來𨑨迌〉就是邀請大家一起出去玩！",
+              "feedbackCorrect": "答對了！做伙是一起、𨑨迌就是遊玩的意思！",
+              "feedbackRetry": "想想〈去旅行〉和〈露營〉都是大家相約一起出門玩樂的活動喔！"
+            },
+            {
+              "question": "週末全家準備「做伙」去露營，爸爸拿出「布帆」準備搭帳棚。這兩個詞各是什麼意思？",
+              "prompt": "週末全家準備「做伙」去露營，爸爸拿出「布帆」準備搭帳棚。這兩個詞各是什麼意思？",
+              "options": [
+                "做伙是生火煮飯；布帆是裝水的水壺",
+                "做伙是一起作伴；布帆是遮風擋雨帆布",
+                "做伙是一個人躲起來；布帆是野餐便當",
+                "做伙是收拾書包；布帆是登山用的拐杖"
+              ],
+              "answerIndex": 1,
+              "explanation": "「做伙（tsò-hué）」是「一起」，不是生火；「布帆（pòo-phâng）」是帳棚或帆布，不是喝水的水壺。",
+              "feedbackCorrect": "答對了！做伙是一起、布帆是帆布，去露營時常會用到喔！",
+              "feedbackRetry": "別照字面把「做伙」想成生火，或把「布帆」當成水壺喔！"
+            }
+          ]
         }
       ]
     },
@@ -136,25 +166,25 @@
               "cards": [
                 {
                   "phrase": "意外傷害與安全提醒",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "跋倒 pua̍h-tó / 挵著 lòng-tio̍h / 燙著 thǹg-tio̍h / 割著 kuah-tio̍h",
                   "meaning": "跋倒（跌倒）、挵著（撞到）、燙著、割著",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "意外傷害與安全提醒",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "澹糊糊 tâm-kôo-kôo / 行路愛細膩 kiânn-lōo ài sè-jī",
                   "meaning": "地下澹糊糊（濕滑），行路愛細膩！",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "「無（動詞）著」與俗諺",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "好佳哉 hó-ka-tsài / 無跋著 bô pua̍h-tio̍h / 無割著 bô kuah-tio̍h",
                   "meaning": "好佳哉無跋著、無割著（幸好沒傷到）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "「無（動詞）著」與俗諺",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "人有失錯，馬有失蹄 lâng ū sit-tshò, bé ū sit-tê",
                   "meaning": "人有失錯，馬有失蹄（莫大意）",
                   "lang": "minnan"
                 }
@@ -227,7 +257,37 @@
             "feedbackCorrect": "答對了！愛細膩是要小心，好佳哉是幸好、好在！",
             "feedbackRetry": "長輩常叮嚀「行路愛細膩」，沒發生意外時會鬆一口氣說「好佳哉」喔！"
           },
-          "factGroundingSourceId": "115-s2/g3/minnan#u2"
+          "factGroundingSourceId": "115-s2/g3/minnan#u2",
+          "warmupChecks": [
+            {
+              "question": "在臺灣閩南語日常對話裡，「愛細膩（ài sè-jī）」和「好佳哉（hó-ka-tsài）」這兩個詞語分別是什麼意思？",
+              "prompt": "在臺灣閩南語日常對話裡，「愛細膩（ài sè-jī）」和「好佳哉（hó-ka-tsài）」這兩個詞語分別是什麼意思？",
+              "options": [
+                "「愛細膩」是要小心留意；「好佳哉」是幸好、好在",
+                "「愛細膩」是趕快跑起來；「好佳哉」是非常生氣",
+                "「愛細膩」是喜歡吃甜點；「好佳哉」是祝你生日快樂",
+                "「愛細膩」是安靜睡覺；「好佳哉」是不好意思"
+              ],
+              "answerIndex": 0,
+              "explanation": "出門前叮嚀「行路愛細膩（走路要小心）」，差點跌倒沒受傷時會慶幸地說「好佳哉（幸好）」！",
+              "feedbackCorrect": "答對了！愛細膩是要小心，好佳哉是幸好、好在！",
+              "feedbackRetry": "長輩常叮嚀「行路愛細膩」，沒發生意外時會鬆一口氣說「好佳哉」喔！"
+            },
+            {
+              "question": "走廊剛拖過地濕滑，阿明差點滑一跤幸好沒事，說：「好佳哉無跋倒！」這裡的詞是什麼意思？",
+              "prompt": "走廊剛拖過地濕滑，阿明差點滑一跤幸好沒事，說：「好佳哉無跋倒！」這裡的詞是什麼意思？",
+              "options": [
+                "好佳哉是問幾點；跋倒是被桌子撞到",
+                "好佳哉是請借過；跋倒是被熱水燙到",
+                "好佳哉是幸好沒事；跋倒是腳滑跌倒",
+                "好佳哉是不好意思；跋倒是被刀割到"
+              ],
+              "answerIndex": 2,
+              "explanation": "「好佳哉（hó-ka-tsài）」是「幸好、好在」，不是問時間；「跋倒（pua̍h-tó）」是「跌倒」，「挵著」才是撞到。",
+              "feedbackCorrect": "答對了！好佳哉是幸好、跋倒是跌倒，分清楚就能正確提醒大家安全！",
+              "feedbackRetry": "記住：「跋倒」是跌倒，「挵著」才是撞到；「好佳哉」是慶幸的說法喔！"
+            }
+          ]
         }
       ]
     },
@@ -257,25 +317,25 @@
               "cards": [
                 {
                   "phrase": "時刻與時長分辨",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "三點 sann tiám",
                   "meaning": "三點＝下午或凌晨三點的「時刻」",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "時刻與時長分辨",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "三點鐘 sann tiám-tsing",
                   "meaning": "三點鐘＝經過「三個小時」的長度",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "時間規劃好詞彙",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "寫煞 siá-suah / 半點鐘 puànn tiám-tsing",
                   "meaning": "寫煞（寫完）功課才去散步半點鐘",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "時間規劃好詞彙",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "拖沙 thua-sua / 今仔日 kin-á-ji̍t",
                   "meaning": "專心不拖沙（拖延），今仔日事今仔日畢",
                   "lang": "minnan"
                 }
@@ -348,7 +408,37 @@
             "feedbackCorrect": "答對了！「三點」是時刻，「三點鐘」是三個小時！",
             "feedbackRetry": "造句比比看：「我三點去圖書館」跟「我在圖書館看冊看三點鐘」喔！"
           },
-          "factGroundingSourceId": "115-s2/g3/minnan#u3"
+          "factGroundingSourceId": "115-s2/g3/minnan#u3",
+          "warmupChecks": [
+            {
+              "question": "在日常閩南語裡，「三點（sann tiám）」和「三點鐘（sann tiám-tsing）」有什麼不同？",
+              "prompt": "在日常閩南語裡，「三點（sann tiám）」和「三點鐘（sann tiám-tsing）」有什麼不同？",
+              "options": [
+                "「三點」是指三天；「三點鐘」是指三個星期",
+                "「三點」指三點的時刻",
+                "「三點」是指三分鐘；「三點鐘」是指三十秒",
+                "「三點」是指三十分鐘；「三點鐘」是指整整三天"
+              ],
+              "answerIndex": 1,
+              "explanation": "說時間點用「幾點」，說時間長度（幾小時）才會在後面加個「鐘」字變成「幾點鐘」！",
+              "feedbackCorrect": "答對了！「三點」是時刻，「三點鐘」是三個小時！",
+              "feedbackRetry": "造句比比看：「我三點去圖書館」跟「我在圖書館看冊看三點鐘」喔！"
+            },
+            {
+              "question": "姊姊說：「時間走傷緊，我讀冊讀三點鐘囉！」請問「傷」是什麼意思？「三點鐘」又代表什麼？",
+              "prompt": "姊姊說：「時間走傷緊，我讀冊讀三點鐘囉！」請問「傷」是什麼意思？「三點鐘」又代表什麼？",
+              "options": [
+                "「傷」是跌倒受傷；「三點鐘」是時刻",
+                "「傷」是覺得難過；「三點鐘」是三點",
+                "「傷」是生氣罵人；「三點鐘」是三分鐘",
+                "「傷」是太、過於；「三點鐘」是三小時"
+              ],
+              "answerIndex": 3,
+              "explanation": "閩南語「傷緊（siunn kín）」的「傷」是「太、過於」，不是受傷；加了「鐘」的「三點鐘」代表經過三個小時。",
+              "feedbackCorrect": "答對了！「傷緊」是太快、「三點鐘」是三個小時，完全沒混淆！",
+              "feedbackRetry": "在「傷緊」裡，「傷」不是身體受傷的意思；後面有「鐘」字代表時間長度喔！"
+            }
+          ]
         }
       ]
     },
@@ -378,25 +468,25 @@
               "cards": [
                 {
                   "phrase": "肉粽節傳統習俗",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "縛肉粽 pa̍k bah-tsàng / 扒龍船 pê lîng-tsûn",
                   "meaning": "縛肉粽（包粽）、扒龍船（划龍舟）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "肉粽節傳統習俗",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "戴香芳 tì hiunn-phang / 艾草 hiānn-tsháu / 立卵 li̍p-nn̄g",
                   "meaning": "戴香芳（香包）、掛艾草、立卵（立蛋）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "家庭、多元與安全健康",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "鬥相共 tàu-sann-kāng / 洗粽葉 sé tsàng-hio̍h",
                   "meaning": "幫長輩鬥相共洗粽葉，尊重各族群粽食",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "家庭、多元與安全健康",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "肉粽 bah-tsàng / 龍船 lîng-tsûn",
                   "meaning": "糯米粽適量配蔬果、看龍舟守水域安全",
                   "lang": "minnan"
                 }
@@ -469,7 +559,37 @@
             "feedbackCorrect": "答對了！縛肉粽、扒龍船、香芳全都配對正確！",
             "feedbackRetry": "「縛」是用繩子綁起來、「扒」是用槳划水的動作喔！"
           },
-          "factGroundingSourceId": "115-s2/g3/minnan#u4"
+          "factGroundingSourceId": "115-s2/g3/minnan#u4",
+          "warmupChecks": [
+            {
+              "question": "配合〈肉粽節〉認識端午節的閩南語傳統習俗語詞，下列哪一組配對完全正確？",
+              "prompt": "配合〈肉粽節〉認識端午節的閩南語傳統習俗語詞，下列哪一組配對完全正確？",
+              "options": [
+                "「立卵」＝吃湯圓；「香芳」＝掃把",
+                "「縛肉粽」＝放鞭炮；「扒龍船」＝放天燈",
+                "「縛肉粽」＝包粽子",
+                "「香芳」＝紅包袋；「肉粽節」＝中秋節"
+              ],
+              "answerIndex": 2,
+              "explanation": "「縛（pa̍k）」是綁、「扒（pê）」是划船、「香芳（hiunn-phang）」就是芳香避邪的小香包！",
+              "feedbackCorrect": "答對了！縛肉粽、扒龍船、香芳全都配對正確！",
+              "feedbackRetry": "「縛」是用繩子綁起來、「扒」是用槳划水的動作喔！"
+            },
+            {
+              "question": "肉粽節這天，關於閩南語習俗說法與健康飲食習慣，下面哪一項完全正確？",
+              "prompt": "肉粽節這天，關於閩南語習俗說法與健康飲食習慣，下面哪一項完全正確？",
+              "options": [
+                "縛肉粽是包粽子，糯米粽要適量配蔬果",
+                "縛肉粽是放鞭炮，一次吃五顆也不用配菜",
+                "縛肉粽是貼春聯，晚餐只要吃肉粽就好",
+                "縛肉粽是放天燈，看龍舟可以靠水邊跑"
+              ],
+              "answerIndex": 0,
+              "explanation": "「縛肉粽（pa̍k bah-tsàng）」是綁粽子、包粽子，不是放鞭炮；糯米較難消化，應該適量食用並搭配蔬果。",
+              "feedbackCorrect": "答對了！縛肉粽是包粽子，吃粽子也要記得適量配蔬果才健康！",
+              "feedbackRetry": "想想「縛」是用繩子綁住的動作，端午節也不會放鞭炮喔！"
+            }
+          ]
         }
       ]
     }

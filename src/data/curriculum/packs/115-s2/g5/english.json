@@ -340,6 +340,85 @@
             "開學預備週 Starter",
             "英語應用"
           ]
+        },
+        {
+          "id": "115-s2-g5-english-u0-q17",
+          "prompt": "五下開學暖身數字裡，「350」的正確英文讀法是哪一個？",
+          "options": [
+            "three hundred and fifty",
+            "three hundred and fifteen",
+            "thirty-five hundred zero",
+            "three fifty hundred only"
+          ],
+          "answerIndex": 0,
+          "explanation": "300 是 three hundred，50 是 fifty，讀作 three hundred and fifty。",
+          "hint": "分辨 fifty（50）與 fifteen（15）。",
+          "speechText": "五下開學暖身數字裡，「350」的正確英文讀法是哪一個？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Numbers 100-1000",
+            "Starter"
+          ],
+          "answerSpeechText": "three hundred and fifty"
+        },
+        {
+          "id": "115-s2-g5-english-u0-q18",
+          "prompt": "閱讀短文：「Our school library gets two hundred new books. Now there are one thousand books in total.」請問圖書館現在共有幾本書？",
+          "options": [
+            "現在共有八百本書",
+            "現在共有一千本書",
+            "現在共有兩百本書",
+            "現在共有五百本書"
+          ],
+          "answerIndex": 1,
+          "explanation": "one thousand 的意思是「一千（1000）」。",
+          "hint": "確認最後一句提到的英文數字 one thousand。",
+          "speechText": "閱讀短文：「Our school library gets two hundred new books. Now there are one thousand books in total.」請問圖書館現在共有幾本書？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Numbers 100-1000",
+            "閱讀理解"
+          ]
+        },
+        {
+          "id": "115-s2-g5-english-u0-q19",
+          "prompt": "下列哪一個英文數字代表「700」？",
+          "options": [
+            "seventeen hundred",
+            "seventy hundred",
+            "seven hundred",
+            "seven thousand"
+          ],
+          "answerIndex": 2,
+          "explanation": "700 的標準英文是 seven hundred。",
+          "hint": "百位的英文是 hundred。",
+          "speechText": "下列哪一個英文數字代表「700」？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Numbers 100-1000",
+            "數字字彙"
+          ],
+          "answerSpeechText": "seven hundred"
+        },
+        {
+          "id": "115-s2-g5-english-u0-q20",
+          "prompt": "當數字剛好是「100」時，我們常說哪一個英文表達？",
+          "options": [
+            "one thousand",
+            "one eighteen",
+            "one million",
+            "one hundred"
+          ],
+          "answerIndex": 3,
+          "explanation": "100 是 one hundred（也可說 a hundred）。",
+          "hint": "回憶一下百位數字的基本說法。",
+          "speechText": "當數字剛好是「100」時，我們常說哪一個英文表達？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Numbers 100-1000",
+            "數字字彙"
+          ],
+          "answerSpeechText": "one hundred"
         }
       ]
     },
@@ -681,6 +760,85 @@
             "英語應用"
           ],
           "isListeningQuestion": true
+        },
+        {
+          "id": "115-s2-g5-english-u1-q17",
+          "prompt": "看到同學揉著腳看起來很痛，你想關心他「怎麼了？」，最自然的英語問句是哪一句？",
+          "options": [
+            "What’s wrong?",
+            "What’s your age?",
+            "What’s the time?",
+            "What’s the date?"
+          ],
+          "answerIndex": 0,
+          "explanation": "詢問他人身體不舒服或遇到什麼問題時，最常用「What’s wrong?」。",
+          "hint": "找出表達「怎麼了、哪裡不舒服」的問句。",
+          "speechText": "看到同學揉著腳看起來很痛，你想關心他「怎麼了？」，最自然的英語問句是哪一句？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Health",
+            "情境對話"
+          ],
+          "answerSpeechText": "What's wrong?"
+        },
+        {
+          "id": "115-s2-g5-english-u1-q18",
+          "prompt": "如果不小心扭傷了腳，想表達「我的腳好痛」，哪一句英語最正確？",
+          "options": [
+            "My eye hurts.",
+            "My foot hurts.",
+            "My ear hurts.",
+            "My nose hurts."
+          ],
+          "answerIndex": 1,
+          "explanation": "腳的英文是 foot，單數身體部位搭配 hurts，成為「My foot hurts.」。",
+          "hint": "確認「腳」的英文單字。",
+          "speechText": "如果不小心扭傷了腳，想表達「我的腳好痛」，哪一句英語最正確？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Body Parts",
+            "句型文法"
+          ],
+          "answerSpeechText": "My foot hurts."
+        },
+        {
+          "id": "115-s2-g5-english-u1-q19",
+          "prompt": "閱讀短文：「Leo eats too much candy and now his tooth hurts very badly.」請問他應該去看哪一位醫生？",
+          "options": [
+            "他應該去看眼科醫生",
+            "他應該去看皮膚醫生",
+            "他應該去看牙齒醫生",
+            "他應該去看耳鼻喉醫"
+          ],
+          "answerIndex": 2,
+          "explanation": "tooth hurts 表示牙齒痛，因此應該去看牙醫（dentist）。",
+          "hint": "找出短文裡提到會痛的身體部位。",
+          "speechText": "閱讀短文：「Leo eats too much candy and now his tooth hurts very badly.」請問他應該去看哪一位醫生？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Body Parts",
+            "閱讀理解"
+          ]
+        },
+        {
+          "id": "115-s2-g5-english-u1-q20",
+          "prompt": "在 sh / th 的字母拼讀規則裡，下列哪一個單字含有 sh 的 /ʃ/ 發音？",
+          "options": [
+            "thin",
+            "bath",
+            "math",
+            "ship"
+          ],
+          "answerIndex": 3,
+          "explanation": "ship 的 sh 發 /ʃ/；thin、bath、math 的 th 皆發 /θ/。",
+          "hint": "找出字母開頭是 sh 的單字。",
+          "speechText": "在 sh / th 的字母拼讀規則裡，下列哪一個單字含有 sh 的 /ʃ/ 發音？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Phonics sh/th",
+            "字母拼讀"
+          ],
+          "answerSpeechText": "ship"
         }
       ]
     },
@@ -1024,6 +1182,85 @@
             "英語應用"
           ],
           "isListeningQuestion": true
+        },
+        {
+          "id": "115-s2-g5-english-u2-q17",
+          "prompt": "同學看起來沒精神，你想問他「你發燒了嗎？」，哪一句英語最正確？",
+          "options": [
+            "Do you have a fever?",
+            "Are you have a fever?",
+            "Does you have a fever?",
+            "Is you have a fever?"
+          ],
+          "answerIndex": 0,
+          "explanation": "主詞為 you 且動詞為一般動詞 have 時，疑問句必須用助動詞 Do 開頭。",
+          "hint": "搭配主詞 you 的一般動詞疑問助動詞是什麼？",
+          "speechText": "同學看起來沒精神，你想問他「你發燒了嗎？」，哪一句英語最正確？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Illness",
+            "句型文法"
+          ],
+          "answerSpeechText": "Do you have a fever?"
+        },
+        {
+          "id": "115-s2-g5-english-u2-q18",
+          "prompt": "媽媽問：「Does Amy have a headache?」如果她真的頭痛，應該怎麼簡答？",
+          "options": [
+            "Yes, she do.",
+            "Yes, she does.",
+            "Yes, she is.",
+            "Yes, she can."
+          ],
+          "answerIndex": 1,
+          "explanation": "問句使用助動詞 Does 開頭，肯定簡答也要對應「Yes, she does.」。",
+          "hint": "用什麼助動詞問，就用什麼助動詞答。",
+          "speechText": "媽媽問：「Does Amy have a headache?」如果她真的頭痛，應該怎麼簡答？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Illness",
+            "句型文法"
+          ],
+          "answerSpeechText": "Yes, she does."
+        },
+        {
+          "id": "115-s2-g5-english-u2-q19",
+          "prompt": "閱讀短文：「Sam stays home today because he has a bad cold and a runny nose.」請問 Sam 今天為什麼沒有去上學？",
+          "options": [
+            "因為他正在出國旅遊",
+            "因為他今天要去比賽",
+            "因為他感冒又流鼻水",
+            "因為他睡過頭遲到了"
+          ],
+          "answerIndex": 2,
+          "explanation": "a bad cold 是重感冒，a runny nose 是流鼻水，這就是他在家休息的原因。",
+          "hint": "注意 because 後面描述的症狀。",
+          "speechText": "閱讀短文：「Sam stays home today because he has a bad cold and a runny nose.」請問 Sam 今天為什麼沒有去上學？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Illness",
+            "閱讀理解"
+          ]
+        },
+        {
+          "id": "115-s2-g5-english-u2-q20",
+          "prompt": "在 -nk 與 ph 的字母拼讀規則中，哪一個單字的 ph 發音與 /f/ 相同？",
+          "options": [
+            "pink",
+            "sink",
+            "bank",
+            "phone"
+          ],
+          "answerIndex": 3,
+          "explanation": "phone 中的 ph 組合發 /f/；pink、sink、bank 則含有 -nk 組合。",
+          "hint": "找找看哪一個單字裡有 ph。",
+          "speechText": "在 -nk 與 ph 的字母拼讀規則中，哪一個單字的 ph 發音與 /f/ 相同？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Phonics -nk/ph",
+            "字母拼讀"
+          ],
+          "answerSpeechText": "phone"
         }
       ]
     },
@@ -1363,6 +1600,85 @@
             "英語應用"
           ],
           "isListeningQuestion": true
+        },
+        {
+          "id": "115-s2-g5-english-u3-q17",
+          "prompt": "保健室阿姨問：「Does Ben have a toothache?」如果沒有，他只是耳朵痛，哪一句回答正確？",
+          "options": [
+            "No, he does. His ear hurts.",
+            "No, he doesn’t. His ear hurts.",
+            "No, he isn’t. His ear hurts.",
+            "No, he don’t. His ear hurts."
+          ],
+          "answerIndex": 1,
+          "explanation": "Does 提問的否定簡答是「No, he doesn’t.」，接著補充 His ear hurts.。",
+          "hint": "注意第三人稱單數的否定助動詞縮寫。",
+          "speechText": "保健室阿姨問：「Does Ben have a toothache?」如果沒有，他只是耳朵痛，哪一句回答正確？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Review 1",
+            "句型文法"
+          ],
+          "answerSpeechText": "No, he doesn't. His ear hurts."
+        },
+        {
+          "id": "115-s2-g5-english-u3-q18",
+          "prompt": "閱讀短文：「Nina drinks warm water and takes a rest because her throat hurts.」請問 Nina 的哪一個部位不舒服？",
+          "options": [
+            "她的膝蓋不太舒服",
+            "她的手腕不太舒服",
+            "她的喉嚨不太舒服",
+            "她的腳趾不太舒服"
+          ],
+          "answerIndex": 2,
+          "explanation": "throat 的意思是「喉嚨」，搭配喝溫水休息非常合理。",
+          "hint": "找出 hurts 前面的名詞 throat。",
+          "speechText": "閱讀短文：「Nina drinks warm water and takes a rest because her throat hurts.」請問 Nina 的哪一個部位不舒服？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Review 1",
+            "閱讀理解"
+          ]
+        },
+        {
+          "id": "115-s2-g5-english-u3-q19",
+          "prompt": "下列哪一句英語將病症與關懷建議搭配得最自然？",
+          "options": [
+            "I have a cold. I should drink cold ice water.",
+            "I have a fever. I should go run in the sun.",
+            "I have a headache. I should play loud drums.",
+            "I have a fever. I should take some rest now."
+          ],
+          "answerIndex": 3,
+          "explanation": "發燒時應該好好休息（take some rest），對身體恢復最有幫助。",
+          "hint": "發燒時哪一種做法對身體最好？",
+          "speechText": "下列哪一句英語將病症與關懷建議搭配得最自然？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Review 1",
+            "情境對話"
+          ],
+          "answerSpeechText": "I have a fever. I should take some rest now."
+        },
+        {
+          "id": "115-s2-g5-english-u3-q20",
+          "prompt": "在 ch / sh / th 的綜合拼讀中，哪一組兩個單字開頭都是發 /tʃ/ 音？",
+          "options": [
+            "chair and cheese",
+            "chair and sheep",
+            "ship and think",
+            "fish and cherry"
+          ],
+          "answerIndex": 0,
+          "explanation": "chair 與 cheese 都以 ch 開頭，發音皆為 /tʃ/。",
+          "hint": "選出兩個單字開頭都是 ch 的選項。",
+          "speechText": "在 ch / sh / th 的綜合拼讀中，哪一組兩個單字開頭都是發 /tʃ/ 音？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Review 1",
+            "字母拼讀"
+          ],
+          "answerSpeechText": "chair and cheese"
         }
       ]
     },
@@ -1702,6 +2018,85 @@
             "Unit 3 What Would You Like for Dinner?",
             "英語應用"
           ]
+        },
+        {
+          "id": "115-s2-g5-english-u4-q17",
+          "prompt": "在餐廳裡服務生親切問你：「What would you like for dinner?」哪一句回答最有禮貌且自然？",
+          "options": [
+            "I'd like some noodles, please.",
+            "I like eat noodles very much.",
+            "Yes, I am very hungry now.",
+            "No, thank you very much."
+          ],
+          "answerIndex": 0,
+          "explanation": "回應「What would you like...?」時，最禮貌標準的句型是「I’d like ..., please.」。",
+          "hint": "使用 would like 的禮貌縮寫回答。",
+          "speechText": "在餐廳裡服務生親切問你：「What would you like for dinner?」哪一句回答最有禮貌且自然？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Food & Meals",
+            "情境對話"
+          ],
+          "answerSpeechText": "I'd like some noodles, please."
+        },
+        {
+          "id": "115-s2-g5-english-u4-q18",
+          "prompt": "如果你想禮貌詢問對方「晚餐想吃什麼？」，下列哪一句最完整？",
+          "options": [
+            "What do you like for dinner?",
+            "What would you like for dinner?",
+            "What are you like for dinner?",
+            "Where would you like for dinner?"
+          ],
+          "answerIndex": 1,
+          "explanation": "點餐時最禮貌的問句是「What would you like for dinner?」。",
+          "hint": "禮貌表達「想要」會搭配助動詞 would。",
+          "speechText": "如果你想禮貌詢問對方「晚餐想吃什麼？」，下列哪一句最完整？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Food & Meals",
+            "句型文法"
+          ],
+          "answerSpeechText": "What would you like for dinner?"
+        },
+        {
+          "id": "115-s2-g5-english-u4-q19",
+          "prompt": "閱讀短文：「Tim orders a hamburger, soup, and milk. He finishes all his food without wasting anything.」請問下列哪一項最符合 Tim 的表現？",
+          "options": [
+            "他只吃漢堡不喝牛奶",
+            "他覺得湯太難喝倒掉",
+            "他珍惜食物全部吃完",
+            "他忘了付錢就直接走"
+          ],
+          "answerIndex": 2,
+          "explanation": "「finishes all his food without wasting anything」代表他不浪費食物、全部吃光。",
+          "hint": "找出 without wasting anything 的意思。",
+          "speechText": "閱讀短文：「Tim orders a hamburger, soup, and milk. He finishes all his food without wasting anything.」請問下列哪一項最符合 Tim 的表現？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Food & Meals",
+            "閱讀理解"
+          ]
+        },
+        {
+          "id": "115-s2-g5-english-u4-q20",
+          "prompt": "在餐點分類中，下列哪一個英文單字屬於「早餐（breakfast）」？",
+          "options": [
+            "dinner",
+            "lunch",
+            "snack",
+            "toast"
+          ],
+          "answerIndex": 3,
+          "explanation": "toast（吐司）是常見的早餐食物；dinner、lunch、snack 是一天中的用餐時段。",
+          "hint": "選出真正的「食物名稱」而非時段名稱。",
+          "speechText": "在餐點分類中，下列哪一個英文單字屬於「早餐（breakfast）」？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Food & Meals",
+            "字彙理解"
+          ],
+          "answerSpeechText": "toast"
         }
       ]
     },
@@ -2044,6 +2439,84 @@
             "英語應用"
           ],
           "isListeningQuestion": true
+        },
+        {
+          "id": "115-s2-g5-english-u5-q17",
+          "prompt": "在走廊上撿到一個藍色書包，你想問「那是誰的書包？」，哪一句英語最正確？",
+          "options": [
+            "Whose backpack is that?",
+            "Who backpack is that?",
+            "What backpack is that?",
+            "Where backpack is that?"
+          ],
+          "answerIndex": 0,
+          "explanation": "詢問物品歸屬（誰的）要使用疑問詞「Whose」，組成「Whose backpack is that?」。",
+          "hint": "問「誰的」要用哪一個 W 開頭的疑問詞？",
+          "speechText": "在走廊上撿到一個藍色書包，你想問「那是誰的書包？」，哪一句英語最正確？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Possessives",
+            "句型文法"
+          ],
+          "answerSpeechText": "Whose backpack is that?"
+        },
+        {
+          "id": "115-s2-g5-english-u5-q18",
+          "prompt": "同學問：「Whose glasses are these?」如果想回答「是我的」，應該怎麼說？",
+          "options": [
+            "It’s mine.",
+            "They’re mine.",
+            "It’s my.",
+            "They’re my."
+          ],
+          "answerIndex": 1,
+          "explanation": "glasses 是複數名詞，回答要搭配複數代名詞 They’re 與所有格代名詞 mine。",
+          "hint": "眼鏡是複數，而且單獨結尾要用 mine 還是 my？",
+          "speechText": "同學問：「Whose glasses are these?」如果想回答「是我的」，應該怎麼說？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Possessives",
+            "句型文法"
+          ],
+          "answerSpeechText": "They're mine."
+        },
+        {
+          "id": "115-s2-g5-english-u5-q19",
+          "prompt": "端午節（The Dragon Boat Festival）時，臺灣常見的傳統習俗是什麼？",
+          "options": [
+            "堆雪人與裝飾聖誕樹",
+            "去戶外賞月吃甜月餅",
+            "包肉粽與看划龍舟賽",
+            "把彩蛋藏在草叢裡找"
+          ],
+          "answerIndex": 2,
+          "explanation": "端午節的兩大代表習俗是吃粽子（rice dumplings）與賽龍舟（dragon boat races）。",
+          "hint": "想想五月初五最有名的水上比賽。",
+          "speechText": "端午節（The Dragon Boat Festival）時，臺灣常見的傳統習俗是什麼？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Dragon Boat Festival",
+            "節慶文化"
+          ]
+        },
+        {
+          "id": "115-s2-g5-english-u5-q20",
+          "prompt": "閱讀短文：「Leo found a red umbrella under the desk. It isn’t Amy’s. It’s Kevin’s.」請問那把紅雨傘是誰的？",
+          "options": [
+            "是老師的紅雨傘",
+            "是艾咪的紅雨傘",
+            "是里歐的紅雨傘",
+            "是凱文的紅雨傘"
+          ],
+          "answerIndex": 3,
+          "explanation": "短文最後一句清楚說明「It’s Kevin’s.」，表示雨傘屬於凱文。",
+          "hint": "注意最後一句的所有格人名。",
+          "speechText": "閱讀短文：「Leo found a red umbrella under the desk. It isn’t Amy’s. It’s Kevin’s.」請問那把紅雨傘是誰的？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Possessives",
+            "閱讀理解"
+          ]
         }
       ]
     },
@@ -2384,6 +2857,84 @@
             "英語應用"
           ],
           "isListeningQuestion": true
+        },
+        {
+          "id": "115-s2-g5-english-u6-q17",
+          "prompt": "閱讀短文：「In Korea, people often eat rice with a spoon and metal chopsticks.」請問韓國人常用什麼餐具吃飯？",
+          "options": [
+            "常用湯匙與鐵筷吃飯",
+            "常用吸管與刀叉吃飯",
+            "常用雙手直接抓飯吃",
+            "常用竹籤插著米飯吃"
+          ],
+          "answerIndex": 0,
+          "explanation": "a spoon 是湯匙，metal chopsticks 是金屬筷子。",
+          "hint": "找出 spoon 和 metal chopsticks 的中文。",
+          "speechText": "閱讀短文：「In Korea, people often eat rice with a spoon and metal chopsticks.」請問韓國人常用什麼餐具吃飯？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Culture",
+            "閱讀理解"
+          ]
+        },
+        {
+          "id": "115-s2-g5-english-u6-q18",
+          "prompt": "期末綜合對話：同學問「Whose cap is this?」如果那是爸爸的帽子，哪一句回答正確？",
+          "options": [
+            "It’s Dad.",
+            "It’s Dad’s.",
+            "They’re Dad’s.",
+            "It’s my Dad."
+          ],
+          "answerIndex": 1,
+          "explanation": "cap 是單數名詞用 It’s，且表示「爸爸的」須加上所有格撇號 s，寫成 Dad’s。",
+          "hint": "記得人名後面要加所有格記號喔！",
+          "speechText": "期末綜合對話：同學問「Whose cap is this?」如果那是爸爸的帽子，哪一句回答正確？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Review 2",
+            "句型文法"
+          ],
+          "answerSpeechText": "It's Dad's."
+        },
+        {
+          "id": "115-s2-g5-english-u6-q19",
+          "prompt": "下列哪一句點餐對話完全符合禮貌與文法規範？",
+          "options": [
+            "I want some chicken now.",
+            "Give me some hot soup now.",
+            "I'd like some rice, please.",
+            "You give me some salad now."
+          ],
+          "answerIndex": 2,
+          "explanation": "「I’d like ..., please.」是禮貌點餐的標準表達。",
+          "hint": "找出語氣最有禮貌的一句話。",
+          "speechText": "下列哪一句點餐對話完全符合禮貌與文法規範？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Review 2",
+            "情境對話"
+          ],
+          "answerSpeechText": "I'd like some rice, please."
+        },
+        {
+          "id": "115-s2-g5-english-u6-q20",
+          "prompt": "當我們透過 Country Profile 認識世界各地不同的餐桌文化時，哪一種表現最棒？",
+          "options": [
+            "強迫對方改用自己慣用餐具",
+            "批評他國食物看起來很奇怪",
+            "完全不想了解其他國家習俗",
+            "尊重並試著理解各國的差異"
+          ],
+          "answerIndex": 3,
+          "explanation": "包容並尊重各地的生活與飲食文化，是重要的國際理解能力。",
+          "hint": "選出符合尊重多元文化的做法。",
+          "speechText": "當我們透過 Country Profile 認識世界各地不同的餐桌文化時，哪一種表現最棒？",
+          "speechLang": "zh-TW",
+          "tags": [
+            "Culture",
+            "文化素養"
+          ]
         }
       ]
     }

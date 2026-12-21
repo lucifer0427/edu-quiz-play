@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "戶外觀察與愛護自然",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「油菜花」iuˇ coi faˊ；「蜜蜂」mid pungˊ（嗡嗡採蜜）",
                   "meaning": "油菜花黃澄澄、小蜜蜂傳花粉",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "戶外觀察與愛護自然",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「蟲仔」cungˇ eˋ（「仔」輕讀 eˋ，指小昆蟲）",
                   "meaning": "安靜欣賞不摘花也不抓蟲仔",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "客家掃墓安全與環保",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「掃墓」so mu（亦稱「掛紙」gua ziiˋ，懷念祖先）",
                   "meaning": "整理墓園敬拜，懷念感謝祖先",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "客家掃墓安全與環保",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「細義」se ngi（小心謹慎）；牽手慢行重安全",
                   "meaning": "牽大人手慢走、小心火燭帶走垃圾",
                   "lang": "hakka"
                 }
@@ -123,7 +123,37 @@
             "feedbackCorrect": "答對了！「麼个」是「什麼」的意思，「這係麼个蟲仔」就是問「這是什麼小蟲子」。",
             "feedbackRetry": "客語裡的疑問詞「麼个」就是華語「什麼」的意思喔！"
           },
-          "factGroundingSourceId": "115-s2/g1/hakka#u1"
+          "factGroundingSourceId": "115-s2/g1/hakka#u1",
+          "warmupChecks": [
+            {
+              "question": "小美指著花圃裡會飛的昆蟲用客語問「這係麼个蟲仔？」，她是在問什麼？",
+              "prompt": "小美指著花圃裡會飛的昆蟲用客語問「這係麼个蟲仔？」，她是在問什麼？",
+              "options": [
+                "這隻蟲子是不是正在睡覺",
+                "花盆為什麼放在走廊外面",
+                "眼前這隻是什麼小蟲子",
+                "這隻蝴蝶為什麼飛這麼快"
+              ],
+              "answerIndex": 2,
+              "explanation": "「麼个」是「什麼」的意思，「這係麼个蟲仔」就是問「這是什麼小蟲子」。",
+              "feedbackCorrect": "答對了！「麼个」是「什麼」的意思，「這係麼个蟲仔」就是問「這是什麼小蟲子」。",
+              "feedbackRetry": "客語裡的疑問詞「麼个」就是華語「什麼」的意思喔！"
+            },
+            {
+              "question": "跟家人到郊外山坡掃墓時，哪一個行為同時兼顧了安全與環保？",
+              "prompt": "跟家人到郊外山坡掃墓時，哪一個行為同時兼顧了安全與環保？",
+              "options": [
+                "牽著大人手慢走，離開時把垃圾帶走",
+                "自己跑到陡坡上面追逐打鬧玩躲貓貓",
+                "覺得山裡很寬闊，順手把垃圾丟草叢",
+                "拿著點燃的香在乾燥草堆旁邊揮舞"
+              ],
+              "answerIndex": 0,
+              "explanation": "戶外掃墓地形可能有坡度，不能獨自在陡坡奔跑，也要小心火燭並把垃圾帶走，愛護環境。",
+              "feedbackCorrect": "答對了！牽大人手慢走、垃圾不落地，掃墓既安全又環保。",
+              "feedbackRetry": "如果在陡坡上亂跑或亂丟垃圾，可能會發生什麼危險和環境問題呢？"
+            }
+          ]
         }
       ]
     },
@@ -153,25 +183,25 @@
               "cards": [
                 {
                   "phrase": "貓仔好洗面與衛生",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「洗手」seˋ suˋ／「洗身」seˋ siinˊ／「洗面」seˋ mien",
                   "meaning": "肥皂洗手、牙刷刷牙、毛巾擦臉",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "貓仔好洗面與衛生",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「細義」se ngi（小心）；浴室地板防滑、遠離清潔劑",
                   "meaning": "浴室地面乾爽、清潔劑不可吞食",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "五月雪油桐花",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「油桐花」iuˇ tungˇ faˊ；「五月雪」ngˋ ngied xiedˋ",
                   "meaning": "春夏之交雪白花瓣飄落如雪",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "五月雪油桐花",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「落花」log faˊ（「落」陽入聲短促，賞花不折枝）",
                   "meaning": "只撿地上落花，不搖樹不留垃圾",
                   "lang": "hakka"
                 }
@@ -244,7 +274,37 @@
             "feedbackCorrect": "答對了！飯後使用牙刷刷牙能帶走齒縫菜渣，保持口腔健康清新。",
             "feedbackRetry": "每天飯後用來刷洗牙齒的乾淨好幫手是哪一樣工具？"
           },
-          "factGroundingSourceId": "115-s2/g1/hakka#u2"
+          "factGroundingSourceId": "115-s2/g1/hakka#u2",
+          "warmupChecks": [
+            {
+              "question": "吃完午飯後要保護牙齒乾淨，應該拿客語單元裡哪一樣用品來清潔牙面？",
+              "prompt": "吃完午飯後要保護牙齒乾淨，應該拿客語單元裡哪一樣用品來清潔牙面？",
+              "options": [
+                "牙刷（配清水與牙膏）",
+                "吹頭髮用的塑膠梳子",
+                "擦拭桌面的溼抹布",
+                "擦皮鞋用的乾海綿"
+              ],
+              "answerIndex": 0,
+              "explanation": "飯後使用牙刷刷牙能帶走齒縫菜渣，保持口腔健康清新。",
+              "feedbackCorrect": "答對了！飯後使用牙刷刷牙能帶走齒縫菜渣，保持口腔健康清新。",
+              "feedbackRetry": "每天飯後用來刷洗牙齒的乾淨好幫手是哪一樣工具？"
+            },
+            {
+              "question": "在浴室裡看到一瓶顏色像果汁的洗衣精，而且地板剛沖完水濕答答的，應該怎麼做？",
+              "prompt": "在浴室裡看到一瓶顏色像果汁的洗衣精，而且地板剛沖完水濕答答的，應該怎麼做？",
+              "options": [
+                "覺得顏色很漂亮，打開瓶蓋偷喝一口",
+                "保持地板乾爽不跳高，且不去碰觸清潔劑",
+                "趁地板滑滑的，在浴室裡面比賽跳高",
+                "把洗衣精倒在地板上當作溜冰場滑行"
+              ],
+              "answerIndex": 1,
+              "explanation": "洗衣精等清潔劑絕對不可誤食，再像飲料也不能打開試喝；濕滑地板也不可跳高奔跑以免滑倒受傷。",
+              "feedbackCorrect": "答對了！遠離清潔劑、小心濕滑地板，才能在浴室裡平平安安。",
+              "feedbackRetry": "清潔劑只是顏色漂亮，其實是有毒的！濕地板又容易讓人怎麼樣呢？"
+            }
+          ]
         }
       ]
     },
@@ -274,25 +334,25 @@
               "cards": [
                 {
                   "phrase": "彩色个衫與性平安全",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「彩色个衫」caiˋ sedˋ ge samˊ（「个」讀 ge，相當於「的」）",
                   "meaning": "个衫＝的衣服，顏色不分男女",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "彩色个衫與性平安全",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「落水」log suiˋ（下雨）；「水衣」suiˋ iˊ（雨衣）",
                   "meaning": "雨天穿亮黃色雨衣讓駕駛看見",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "熱天果子與客家仙草",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「熱天」ngied tienˊ；「果子」goˋ ziiˋ（水果）",
                   "meaning": "熱天＝夏天、果子＝水果（西瓜）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "熱天果子與客家仙草",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「仙草」xienˊ coˋ（「仙」陰平、「草」上聲）",
                   "meaning": "客家仙草黑亮滑嫩，夏天最消暑",
                   "lang": "hakka"
                 }
@@ -365,7 +425,37 @@
             "feedbackCorrect": "答對了！客語稱夏天為「熱天」、水果為「果子」，提醒炎夏多補充水分與蔬果。",
             "feedbackRetry": "記得「熱天」是指夏天，「果子」是指多汁的水果喔！"
           },
-          "factGroundingSourceId": "115-s2/g1/hakka#u3"
+          "factGroundingSourceId": "115-s2/g1/hakka#u3",
+          "warmupChecks": [
+            {
+              "question": "阿公說「熱天愛多食果子、多飲茶」，他建議夏天多吃哪類食物？",
+              "prompt": "阿公說「熱天愛多食果子、多飲茶」，他建議夏天多吃哪類食物？",
+              "options": [
+                "熱呼呼的火鍋熱湯",
+                "當季清爽香甜的水果",
+                "剛烤出爐的厚奶油麵包",
+                "剛煎好油滋滋的炸雞排"
+              ],
+              "answerIndex": 1,
+              "explanation": "客語稱夏天為「熱天」、水果為「果子」，提醒炎夏多補充水分與蔬果。",
+              "feedbackCorrect": "答對了！客語稱夏天為「熱天」、水果為「果子」，提醒炎夏多補充水分與蔬果。",
+              "feedbackRetry": "記得「熱天」是指夏天，「果子」是指多汁的水果喔！"
+            },
+            {
+              "question": "雨天傍晚天色昏暗，小華要穿雨衣走路回家，選哪一種做法最能讓駕駛人清楚看見他？",
+              "prompt": "雨天傍晚天色昏暗，小華要穿雨衣走路回家，選哪一種做法最能讓駕駛人清楚看見他？",
+              "options": [
+                "穿全黑雨衣走在馬路正中間",
+                "撐黑色大雨傘低頭邊走邊玩",
+                "穿亮黃色或有反光條的雨衣走人行道",
+                "穿深藍色雨衣並躲在路邊貨車後面"
+              ],
+              "answerIndex": 2,
+              "explanation": "雨天視線不佳，穿全黑又沒有反光條的雨衣很難被駕駛發現；選亮色或有反光條的雨衣才更安全。",
+              "feedbackCorrect": "答對了！亮黃色和反光條能提醒駕駛注意，保護雨天行路安全。",
+              "feedbackRetry": "傍晚天色暗暗的，深色和亮色哪一種比較容易被開車的大人看到呢？"
+            }
+          ]
         }
       ]
     },
@@ -469,7 +559,37 @@
             "feedbackCorrect": "答對了！「火焰蟲」就是亮晶晶的螢火蟲！",
             "feedbackRetry": "夏夜草叢裡哪一種昆蟲的屁股像提著一盞小燈籠會發亮呢？"
           },
-          "factGroundingSourceId": "115-s2/g1/hakka#u4"
+          "factGroundingSourceId": "115-s2/g1/hakka#u4",
+          "warmupChecks": [
+            {
+              "question": "客家童謠〈火焰蟲╱揚蝶仔〉裡，晚上尾巴會一閃一閃發光的「火焰蟲」是什麼昆蟲？",
+              "prompt": "客家童謠〈火焰蟲╱揚蝶仔〉裡，晚上尾巴會一閃一閃發光的「火焰蟲」是什麼昆蟲？",
+              "options": [
+                "小螞蟻",
+                "大蝗蟲",
+                "螢火蟲",
+                "大蜘蛛"
+              ],
+              "answerIndex": 2,
+              "explanation": "客語把晚上尾巴會一閃一閃發光的「螢火蟲」叫做「火焰蟲」，非常形象可愛！",
+              "feedbackCorrect": "答對了！「火焰蟲」就是亮晶晶的螢火蟲！",
+              "feedbackRetry": "夏夜草叢裡哪一種昆蟲的屁股像提著一盞小燈籠會發亮呢？"
+            },
+            {
+              "question": "晚上散步時在草叢旁看見屁股一閃一閃發光的小昆蟲，同學問「你在看麼个？」，怎麼回答最正確？",
+              "prompt": "晚上散步時在草叢旁看見屁股一閃一閃發光的小昆蟲，同學問「你在看麼个？」，怎麼回答最正確？",
+              "options": [
+                "我在看冬天飛來的老鷹",
+                "我在看池塘裡跳動的青蛙",
+                "我在看樹上長出來的西瓜",
+                "我在看會發光的火焰蟲（螢火蟲）"
+              ],
+              "answerIndex": 3,
+              "explanation": "客語的「火焰蟲」是指會發光的螢火蟲，不是青蛙；回答「在看麼个？」也要緊扣眼前看到的活動內容。",
+              "feedbackCorrect": "答對了！晚上發光的小精靈就是「火焰蟲」，你答得又準又貼題！",
+              "feedbackRetry": "提示一下：「火焰蟲」的名字裡有「火」和「蟲」，牠是會發光的小昆蟲喔！"
+            }
+          ]
         }
       ]
     }

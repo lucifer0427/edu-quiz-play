@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "健康與安全習慣",
-                  "pronunciation": "English",
+                  "pronunciation": "Brush teeth /brʌʃ tiːθ/ · th 輕吐舌氣音",
                   "meaning": "Brush teeth（刷牙）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "健康與安全習慣",
-                  "pronunciation": "English",
+                  "pronunciation": "Good habit /ɡʊd ˈhæb.ɪt/ · 重音在 hab",
                   "meaning": "Good habit（好習慣）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "教室禮貌對話",
-                  "pronunciation": "English",
+                  "pronunciation": "May I come in? /meɪ aɪ kʌm ɪn/ · 尾音上揚",
                   "meaning": "May I come in?（我能進來嗎？）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "教室禮貌對話",
-                  "pronunciation": "English",
+                  "pronunciation": "Please sit down. /pliːz sɪt daʊn/",
                   "meaning": "Please sit down.（請坐下。）",
                   "lang": "en-US"
                 }
@@ -121,7 +121,33 @@
             "feedbackCorrect": "答對了！Brush teeth 就是「刷牙」。",
             "feedbackRetry": "找找看裡面有「牙齒（teeth）」的那一個片語喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/english#u1"
+          "factGroundingSourceId": "115-s2/g2/english#u1",
+          "warmupChecks": [
+            {
+              "prompt": "早上起床和睡覺前都要「刷牙」保護牙齒，英文怎麼說？",
+              "options": [
+                "Brush teeth",
+                "Please sit down",
+                "Bad habit",
+                "Thank you"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！Brush teeth 就是「刷牙」。",
+              "feedbackRetry": "找找看裡面有「牙齒（teeth）」的那一個片語喔！"
+            },
+            {
+              "prompt": "觀察小寫字母的方向，下面哪一組敘述完全正確？",
+              "options": [
+                "p 的圓圈朝左，q 的圓圈朝右",
+                "p 的圓圈朝右，q 的圓圈朝左",
+                "p 和 q 的圓圈都朝同一個方向",
+                "p 和 q 都是大寫字母的簡寫"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！p 的圓圈在右邊，q 的圓圈在左邊，寫的時候方向要看清。",
+              "feedbackRetry": "想像 p 和 q 背靠背站在直線旁，哪一個圓圈朝右邊呢？"
+            }
+          ]
         }
       ]
     },
@@ -223,7 +249,33 @@
             "feedbackCorrect": "答對了！Nice to meet you. 就是「很高興認識你。」。",
             "feedbackRetry": "找找看裡面有「見到你（meet you）」的那一句喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/english#u2"
+          "factGroundingSourceId": "115-s2/g2/english#u2",
+          "warmupChecks": [
+            {
+              "prompt": "開學遇到新同學時，微笑著說「很高興認識你。」要用哪一句英文？",
+              "options": [
+                "Bad habit!",
+                "Nice to meet you.",
+                "Brush teeth.",
+                "Hurry up!"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！Nice to meet you. 就是「很高興認識你。」。",
+              "feedbackRetry": "找找看裡面有「見到你（meet you）」的那一句喔！"
+            },
+            {
+              "prompt": "站在教室門口敲門，想有禮貌地問老師「我能進來嗎？」，該說哪一句？",
+              "options": [
+                "Thank you very much.",
+                "Please sit down.",
+                "May I come in?",
+                "Good morning!"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！May I come in? 是詢問能不能進來的禮貌用語。",
+              "feedbackRetry": "come in 代表「進來」，找找看含有這組詞的問句喔！"
+            }
+          ]
         }
       ]
     },
@@ -253,25 +305,25 @@
               "cards": [
                 {
                   "phrase": "英雄好特質",
-                  "pronunciation": "English",
+                  "pronunciation": "Brave /breɪv/ · Kind /kaɪnd/",
                   "meaning": "Brave（勇敢的）、Kind（善良的）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "英雄好特質",
-                  "pronunciation": "English",
+                  "pronunciation": "Helpful /ˈhɛlp.fəl/ · 重音在第一音節",
                   "meaning": "Helpful（樂於助人的）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "互助禮貌對話",
-                  "pronunciation": "English",
+                  "pronunciation": "Here you are. /hɪər juː ɑːr/",
                   "meaning": "Here you are.（給你。）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "互助禮貌對話",
-                  "pronunciation": "English",
+                  "pronunciation": "Thank you very much. /θæŋk juː ˈvɛr.i mʌtʃ/",
                   "meaning": "Thank you very much.（非常謝謝你。）",
                   "lang": "en-US"
                 }
@@ -342,7 +394,33 @@
             "feedbackCorrect": "答對了！Helpful 就是「樂於助人的」。",
             "feedbackRetry": "這個字裡面藏著「幫忙（help）」四個字母喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/english#u3"
+          "factGroundingSourceId": "115-s2/g2/english#u3",
+          "warmupChecks": [
+            {
+              "prompt": "看到同學東西掉了主動幫忙撿起來，形容他「樂於助人的」英文單字是哪一個？",
+              "options": [
+                "Dentist",
+                "Summer",
+                "Helpful",
+                "Window"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！Helpful 就是「樂於助人的」。",
+              "feedbackRetry": "這個字裡面藏著「幫忙（help）」四個字母喔！"
+            },
+            {
+              "prompt": "按照英文字母順序唸下去，「O, P, Q, ___, S」空格中該填入哪一個字母？",
+              "options": [
+                "R",
+                "T",
+                "V",
+                "N"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！P, Q, R, S 依序相連，沒有跳過字母或寫反順序。",
+              "feedbackRetry": "從 N 開始唸：N, O, P, Q, ..., S，中間漏了誰？"
+            }
+          ]
         }
       ]
     },
@@ -372,25 +450,25 @@
               "cards": [
                 {
                   "phrase": "戶外探索對話",
-                  "pronunciation": "English",
+                  "pronunciation": "Hurry up! /ˈhɜːr.i ʌp/ · 連讀俐落",
                   "meaning": "Hurry up!（快一點！）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "戶外探索對話",
-                  "pronunciation": "English",
+                  "pronunciation": "Wait for me! /weɪt fɔːr miː/",
                   "meaning": "Wait for me!（等等我！）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "夏日安全守則",
-                  "pronunciation": "English",
+                  "pronunciation": "Be safe! /biː seɪf/ · hold on /hoʊld ɑːn/",
                   "meaning": "搭大眾運輸坐穩抓扶手",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "夏日安全守則",
-                  "pronunciation": "English",
+                  "pronunciation": "warm up /wɔːrm ʌp/ · stay safe /steɪ seɪf/",
                   "meaning": "戲水要有大人陪並暖身",
                   "lang": "en-US"
                 }
@@ -461,7 +539,33 @@
             "feedbackCorrect": "答對了！Wait for me! 就是「等等我！」。",
             "feedbackRetry": "找找看裡面有「等（Wait）」和「我（me）」的那一句喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/english#u4"
+          "factGroundingSourceId": "115-s2/g2/english#u4",
+          "warmupChecks": [
+            {
+              "prompt": "鞋帶鬆開要綁一下，想請前面的同學「等等我！」，英文要說哪一句？",
+              "options": [
+                "Wait for me!",
+                "Please sit down.",
+                "Here you are.",
+                "Nice to meet you."
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！Wait for me! 就是「等等我！」。",
+              "feedbackRetry": "找找看裡面有「等（Wait）」和「我（me）」的那一句喔！"
+            },
+            {
+              "prompt": "下列哪一個字母的形狀開口「朝上」，長得像一個小杯子？",
+              "options": [
+                "n",
+                "m",
+                "U",
+                "A"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！U 的開口朝上像杯子，n 和 m 的拱門開口都是朝下的喔！",
+              "feedbackRetry": "觀察哪一個字母可以拿來「裝水」，就是開口朝上的那個。"
+            }
+          ]
         }
       ]
     },
@@ -492,25 +596,25 @@
               "cards": [
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Nn /n/ · nose /noʊz/ · 長母音 o",
                   "meaning": "Nn — nose（鼻子）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Oo /ɑː/ · octopus /ˈɑːk.tə.pəs/ · 重音在前",
                   "meaning": "Oo — octopus（章魚）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Pp /p/ · pencil /ˈpɛn.səl/ · 重音在前",
                   "meaning": "Pp — pencil（鉛筆）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "生活用語與文化",
-                  "pronunciation": "English",
+                  "pronunciation": "Nice to meet you, too. /naɪs tə miːt juː tuː/",
                   "meaning": "Nice to meet you. / Nice to meet you, too.",
                   "lang": "en-US"
                 }
@@ -582,7 +686,33 @@
             "feedbackCorrect": "答對了！Pp — pencil 就是鉛筆。",
             "feedbackRetry": "再想想看，p 開頭的 p-e-n-c-i-l 才是鉛筆喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/english#u5"
+          "factGroundingSourceId": "115-s2/g2/english#u5",
+          "warmupChecks": [
+            {
+              "prompt": "寫作業用的「鉛筆」，英文單字是哪一個？",
+              "options": [
+                "nose",
+                "pencil",
+                "octopus",
+                "queen"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！Pp — pencil 就是鉛筆。",
+              "feedbackRetry": "再想想看，p 開頭的 p-e-n-c-i-l 才是鉛筆喔！"
+            },
+            {
+              "prompt": "朋友對你說「Nice to meet you.」，你回答「我也一樣」的正確拼寫是哪一句？",
+              "options": [
+                "Nice to meet you, two.",
+                "Nice to meet you, too.",
+                "Nice to meet you, to.",
+                "Nice to meet you, ten."
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！表示「也」要寫兩個 o 的 too，不是數字 two 喔！",
+              "feedbackRetry": "記得 two 是數字 2，表示「也」的字尾有兩個 o。"
+            }
+          ]
         }
       ]
     },
@@ -613,25 +743,25 @@
               "cards": [
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Qq /kw/ · queen /kwiːn/ · ee 長音 /iː/",
                   "meaning": "Qq — queen（皇后）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Rr /r/ · rabbit /ˈræb.ɪt/ · 重音在前",
                   "meaning": "Rr — rabbit（兔子）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Ss /s/ · snake /sneɪk/ · a_e 長音 /eɪ/",
                   "meaning": "Ss — snake（蛇）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "生活用語與文化",
-                  "pronunciation": "English",
+                  "pronunciation": "Have a nice day. /hæv ə naɪs deɪ/ · You, too.",
                   "meaning": "Have a nice day. / You, too.",
                   "lang": "en-US"
                 }
@@ -700,7 +830,33 @@
             "feedbackCorrect": "答對了！Rr — rabbit 就是兔子。",
             "feedbackRetry": "再想想看，r 開頭的 r-a-b-b-i-t 才是兔子喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/english#u6"
+          "factGroundingSourceId": "115-s2/g2/english#u6",
+          "warmupChecks": [
+            {
+              "prompt": "長耳朵、會跳躍的「兔子」，英文單字是哪一個？",
+              "options": [
+                "queen",
+                "snake",
+                "rabbit",
+                "turtle"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！Rr — rabbit 就是兔子。",
+              "feedbackRetry": "再想想看，r 開頭的 r-a-b-b-i-t 才是兔子喔！"
+            },
+            {
+              "prompt": "按照字母順序「O, p, q, R」，小寫 p 和 q 的方向敘述哪一個正確？",
+              "options": [
+                "p 圓圈朝右看，q 圓圈朝左看",
+                "p 圓圈朝左看，q 圓圈朝右看",
+                "兩個字母的圓圈都朝向最左邊",
+                "兩個字母的直線都放在正中間"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！p 在左朝右看，q 在右回頭朝左看，兩個剛好面對面。",
+              "feedbackRetry": "把 p 和 q 寫在紙上看看，它們的圓圈是不是互相朝著對方？"
+            }
+          ]
         }
       ]
     },
@@ -731,25 +887,25 @@
               "cards": [
                 {
                   "phrase": "Unit 1–2 單字",
-                  "pronunciation": "English",
+                  "pronunciation": "nose /noʊz/ · octopus /ˈɑːk.tə.pəs/ · pencil /ˈpɛn.səl/",
                   "meaning": "nose, octopus, pencil",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "Unit 1–2 單字",
-                  "pronunciation": "English",
+                  "pronunciation": "queen /kwiːn/ · rabbit /ˈræb.ɪt/ · snake /sneɪk/",
                   "meaning": "queen, rabbit, snake",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "節慶與對話",
-                  "pronunciation": "English",
+                  "pronunciation": "Mother's Day /ˈmʌð.ərz deɪ/",
                   "meaning": "母親節 Mother's Day",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "節慶與對話",
-                  "pronunciation": "English",
+                  "pronunciation": "Nice to meet you. · Have a nice day.",
                   "meaning": "Nice to meet you. / Have a nice day.",
                   "lang": "en-US"
                 }
@@ -820,7 +976,33 @@
             "feedbackCorrect": "答對了！Qq — queen 就是皇后！",
             "feedbackRetry": "再看清楚開頭字母，q-u-e-e-n 是 Qq 喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/english#u7"
+          "factGroundingSourceId": "115-s2/g2/english#u7",
+          "warmupChecks": [
+            {
+              "prompt": "「queen」是哪一個字母的代表單字？",
+              "options": [
+                "Qq",
+                "Pp",
+                "Rr",
+                "Ss"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！Qq — queen 就是皇后！",
+              "feedbackRetry": "再看清楚開頭字母，q-u-e-e-n 是 Qq 喔！"
+            },
+            {
+              "prompt": "下午放學要跟剛認識的新朋友道別，祝他有美好的一天，要說哪一句？",
+              "options": [
+                "Nice to meet you.",
+                "Listen carefully.",
+                "Good morning.",
+                "Have a nice day."
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！Have a nice day. 適合道別祝福；Nice to meet you. 是見面問候。",
+              "feedbackRetry": "想一想，已經要說再見了，哪一句才是祝福對方「有美好的一天」？"
+            }
+          ]
         }
       ]
     },
@@ -851,25 +1033,25 @@
               "cards": [
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Tt /t/ · turtle /ˈtɜːr.təl/ · ur 念 /ɜːr/",
                   "meaning": "Tt — turtle（烏龜）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Uu /ʌ/ · up /ʌp/ · 短母音乾淨利落",
                   "meaning": "Uu — up（向上）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Vv /v/ · van /væn/ · 下唇輕觸上排齒",
                   "meaning": "Vv — van（箱型車）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "生活用語與文化",
-                  "pronunciation": "English",
+                  "pronunciation": "Let's play. /lɛts pleɪ/",
                   "meaning": "Let's play.（我們來玩吧）",
                   "lang": "en-US"
                 }
@@ -941,7 +1123,33 @@
             "feedbackCorrect": "答對了！Vv — van 就是箱型車。",
             "feedbackRetry": "再想想看，v-a-n 念作 van 才是箱型車喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/english#u8"
+          "factGroundingSourceId": "115-s2/g2/english#u8",
+          "warmupChecks": [
+            {
+              "prompt": "「箱型車」的英文單字是哪一個？",
+              "options": [
+                "turtle",
+                "van",
+                "up",
+                "window"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！Vv — van 就是箱型車。",
+              "feedbackRetry": "再想想看，v-a-n 念作 van 才是箱型車喔！"
+            },
+            {
+              "prompt": "念單字「van（箱型車）」時，字首 Vv 的正確嘴型應該怎麼做？",
+              "options": [
+                "雙唇圓圓向前嘟出去",
+                "上排牙齒輕觸下嘴唇",
+                "雙唇緊閉不出聲音",
+                "嘴巴張到最大吐氣"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！Vv 的 /v/ 要輕觸下嘴唇並振動聲帶，才不會念成 /w/。",
+              "feedbackRetry": "嘟嘴唇念出的是 Ww 的 /w/，Vv 要輕觸下嘴唇喔！"
+            }
+          ]
         }
       ]
     },
@@ -972,25 +1180,25 @@
               "cards": [
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Ww /w/ · window /ˈwɪn.doʊ/ · 嘟唇不咬唇",
                   "meaning": "Ww — window（窗戶）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Xx /ks/ · fox /fɑːks/ · 字尾輕快 /ks/",
                   "meaning": "Xx — fox（狐狸）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Yy /j/ · yellow /ˈjɛl.oʊ/ · 重音在前",
                   "meaning": "Yy — yellow（黃色）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母與單字",
-                  "pronunciation": "English",
+                  "pronunciation": "Zz /z/ · zebra /ˈziː.brə/ · 聲帶振動 /z/",
                   "meaning": "Zz — zebra（斑馬）",
                   "lang": "en-US"
                 }
@@ -1063,7 +1271,33 @@
             "feedbackCorrect": "答對了！Zz — zebra 就是斑馬。",
             "feedbackRetry": "再想想看，最後一個字母 Zz 的代表字才是斑馬喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/english#u9"
+          "factGroundingSourceId": "115-s2/g2/english#u9",
+          "warmupChecks": [
+            {
+              "prompt": "身上有黑白條紋的「斑馬」，英文單字是哪一個？",
+              "options": [
+                "fox",
+                "yellow",
+                "zebra",
+                "window"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！Zz — zebra 就是斑馬。",
+              "feedbackRetry": "再想想看，最後一個字母 Zz 的代表字才是斑馬喔！"
+            },
+            {
+              "prompt": "下面哪一個單字的開頭發音需要「嘟起嘴唇」，而不是輕咬下嘴唇？",
+              "options": [
+                "window",
+                "van",
+                "fan",
+                "zebra"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！window 開頭是 /w/，需要嘟嘴唇；van 和 fan 則要輕觸下唇。",
+              "feedbackRetry": "比一比 w 和 v 的嘴型，念念看 window 是不是要先嘟嘴呢？"
+            }
+          ]
         }
       ]
     },
@@ -1094,25 +1328,25 @@
               "cards": [
                 {
                   "phrase": "Nn–Zz 13 字母",
-                  "pronunciation": "English",
+                  "pronunciation": "N /ɛn/ · O /oʊ/ · P /piː/ · Q /kjuː/ · R /ɑːr/ · S /ɛs/",
                   "meaning": "N-O-P-Q-R-S",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "Nn–Zz 13 字母",
-                  "pronunciation": "English",
+                  "pronunciation": "T /tiː/ · U /juː/ · V /viː/ · W /ˈdʌb.əl.juː/ · X~Z",
                   "meaning": "T-U-V-W-X-Y-Z",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "生活用語總整理",
-                  "pronunciation": "English",
+                  "pronunciation": "Nice to meet you. · Have a nice day.",
                   "meaning": "Nice to meet you. / Have a nice day.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "生活用語總整理",
-                  "pronunciation": "English",
+                  "pronunciation": "Let's play. /lɛts pleɪ/ · Hurry up. /ˈhɜːr.i ʌp/",
                   "meaning": "Let's play. / Hurry up.",
                   "lang": "en-US"
                 }
@@ -1184,7 +1418,33 @@
             "feedbackCorrect": "答對了！u 開口朝上，Uu — up 就是向上！",
             "feedbackRetry": "再看清楚，像杯子一樣開口朝上的是 u 喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/english#u10"
+          "factGroundingSourceId": "115-s2/g2/english#u10",
+          "warmupChecks": [
+            {
+              "prompt": "「n」和「u」哪一個開口朝上（像杯子），對應單字「up」？",
+              "options": [
+                "u",
+                "n",
+                "v",
+                "w"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！u 開口朝上，Uu — up 就是向上！",
+              "feedbackRetry": "再看清楚，像杯子一樣開口朝上的是 u 喔！"
+            },
+            {
+              "prompt": "在四線格書寫小寫字母「p」和「q」時，它們的圓圈應該放在哪裡？",
+              "options": [
+                "放在最上面的那一格",
+                "整顆寫到最底下一格",
+                "跨滿上中下三個格子",
+                "穩穩留在正中間一格"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！p 和 q 的圓圈留在中間格，直線才往下伸到最底格。",
+              "feedbackRetry": "回想四線格位置，小寫圓肚多數會停在中間那一格喔！"
+            }
+          ]
         }
       ]
     }

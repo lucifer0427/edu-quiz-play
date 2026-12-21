@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "每日禮貌用語",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "敖早 gâu-tsá",
                   "meaning": "早上問好：敖早",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "每日禮貌用語",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "多謝 to-siā / 再會 tsài-huē",
                   "meaning": "謝謝幫忙：多謝、道別：再會",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "阮兜的家人稱謂",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "阿公 a-kong / 阿媽 a-má",
                   "meaning": "阿公（爺爺）、阿媽（奶奶）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "阮兜的家人稱謂",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "阿爸 a-pah / 阿母 a-bú",
                   "meaning": "阿爸（爸爸）、阿母（媽媽）",
                   "lang": "minnan"
                 }
@@ -123,7 +123,37 @@
             "feedbackCorrect": "答對了！閩南語「冊」就是書本，「讀冊」指的是唸書與上學學習。",
             "feedbackRetry": "想想背著裝滿「冊（書本）」的書包是要去唸書還是買東西呢？"
           },
-          "factGroundingSourceId": "115-s1/g1/minnan#u1"
+          "factGroundingSourceId": "115-s1/g1/minnan#u1",
+          "warmupChecks": [
+            {
+              "question": "阿明背好書包出門前說：「我要來去讀冊囉！」這表示他準備去做什麼？",
+              "prompt": "阿明背好書包出門前說：「我要來去讀冊囉！」這表示他準備去做什麼？",
+              "options": [
+                "要去上學讀書",
+                "要去市場買菜",
+                "要回家整理房間",
+                "要去公園盪鞦韆"
+              ],
+              "answerIndex": 0,
+              "explanation": "閩南語「冊」就是書本，「讀冊」指的是唸書與上學學習。",
+              "feedbackCorrect": "答對了！閩南語「冊」就是書本，「讀冊」指的是唸書與上學學習。",
+              "feedbackRetry": "想想背著裝滿「冊（書本）」的書包是要去唸書還是買東西呢？"
+            },
+            {
+              "question": "同學幫你把掉在地上的課本撿起來，如果你想用閩南語表達感謝，下面哪一種說法最正確？",
+              "prompt": "同學幫你把掉在地上的課本撿起來，如果你想用閩南語表達感謝，下面哪一種說法最正確？",
+              "options": [
+                "多謝你幫我撿起來",
+                "失禮，我馬上回家",
+                "再會，明天見面喔",
+                "敖早，今天天氣好"
+              ],
+              "answerIndex": 0,
+              "explanation": "「多謝」是謝謝、「失禮」是對不起、「再會」是再見、「敖早」是早安，不能拿「失禮」或「再會」當作謝謝。",
+              "feedbackCorrect": "答對了！向別人道謝要說「多謝」，「失禮」是對不起、「再會」是再見喔！",
+              "feedbackRetry": "想一想：「失禮」是道歉，「再會」是道別，哪一句才是謝謝呢？"
+            }
+          ]
         }
       ]
     },
@@ -153,25 +183,25 @@
               "cards": [
                 {
                   "phrase": "書包裡的文具詞彙",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "冊包 tsheh-pau",
                   "meaning": "冊包＝書包",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "書包裡的文具詞彙",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "鉛筆 iân-pit / 尺 tshioh / 拭仔 tshit-á",
                   "meaning": "鉛筆、尺、拭仔（橡皮擦）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "借物與整潔好習慣",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "會當借我無？ ē-tàng tsioh guá--bô?",
                   "meaning": "借用前先問「會當借我無？」",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "借物與整潔好習慣",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "鉛筆盒仔 iân-pit-a̍p-á / 糞埽桶 pùn-sò-tháng",
                   "meaning": "用完收進鉛筆盒，橡皮屑丟垃圾桶",
                   "lang": "minnan"
                 }
@@ -244,7 +274,37 @@
             "feedbackCorrect": "答對了！閩南語把裝書本與文具的書包稱作「冊包」或「冊包仔」。",
             "feedbackRetry": "書本叫做「冊」，用來裝冊的袋子包包叫做什麼？"
           },
-          "factGroundingSourceId": "115-s1/g1/minnan#u2"
+          "factGroundingSourceId": "115-s1/g1/minnan#u2",
+          "warmupChecks": [
+            {
+              "question": "晚上睡前想把明天課本和鉛筆盒收整齊，用閩南語說要裝進哪裡？",
+              "prompt": "晚上睡前想把明天課本和鉛筆盒收整齊，用閩南語說要裝進哪裡？",
+              "options": [
+                "便當盒",
+                "冊包仔",
+                "茶杯仔",
+                "飯碗仔"
+              ],
+              "answerIndex": 1,
+              "explanation": "閩南語把裝書本與文具的書包稱作「冊包」或「冊包仔」。",
+              "feedbackCorrect": "答對了！閩南語把裝書本與文具的書包稱作「冊包」或「冊包仔」。",
+              "feedbackRetry": "書本叫做「冊」，用來裝冊的袋子包包叫做什麼？"
+            },
+            {
+              "question": "上美勞課忘了帶尺，想借旁邊同學的尺來用，下面哪一種做法最有禮貌？",
+              "prompt": "上美勞課忘了帶尺，想借旁邊同學的尺來用，下面哪一種做法最有禮貌？",
+              "options": [
+                "趁同學轉頭直接拿來用",
+                "用命令口氣叫他拿過來",
+                "先問：這支尺會當借我無？",
+                "什麼都不說就先收進抽屜"
+              ],
+              "answerIndex": 2,
+              "explanation": "借東西前要先徵求同意，用閩南語親切問「會當借我無？」，用完還要記得歸還並道謝。",
+              "feedbackCorrect": "答對了！先問「會當借我無？」才是尊重同學的好禮儀。",
+              "feedbackRetry": "再想想：不問就拿或用命令口氣，都會讓同學不開心喔！"
+            }
+          ]
         }
       ]
     },
@@ -348,7 +408,37 @@
             "feedbackCorrect": "答對了！「古錐」是可愛、討人喜歡的意思，「足古錐」就是非常可愛！",
             "feedbackRetry": "回想剛學到的詞語：台語常說小朋友或小動物「古錐」，是稱讚牠很可愛！"
           },
-          "factGroundingSourceId": "115-s1/g1/minnan#u3"
+          "factGroundingSourceId": "115-s1/g1/minnan#u3",
+          "warmupChecks": [
+            {
+              "question": "看到小貓咪圓滾滾打哈欠，鄰居阿公笑著說「足古錐！」，他在誇獎小貓什麼？",
+              "prompt": "看到小貓咪圓滾滾打哈欠，鄰居阿公笑著說「足古錐！」，他在誇獎小貓什麼？",
+              "options": [
+                "動作很大力氣很強",
+                "跑得跟汽車一樣快",
+                "模樣十分可愛討喜",
+                "毛色好長像條繩子"
+              ],
+              "answerIndex": 2,
+              "explanation": "「古錐」是可愛、討人喜歡的意思，「足古錐」就是非常可愛！",
+              "feedbackCorrect": "答對了！「古錐」是可愛、討人喜歡的意思，「足古錐」就是非常可愛！",
+              "feedbackRetry": "回想剛學到的詞語：台語常說小朋友或小動物「古錐」，是稱讚牠很可愛！"
+            },
+            {
+              "question": "媽媽請你幫忙拿「兩本冊」放在書桌上，這句閩南語的意思是指什麼？",
+              "prompt": "媽媽請你幫忙拿「兩本冊」放在書桌上，這句閩南語的意思是指什麼？",
+              "options": [
+                "三雙白色球鞋",
+                "兩本閱讀的書",
+                "三支藍色原子筆",
+                "兩把量長度的尺"
+              ],
+              "answerIndex": 1,
+              "explanation": "閩南語的「兩（nn̄g）」是數字 2，「冊（tsheh）」是書本，不要把「兩」誤以為是 3。",
+              "feedbackCorrect": "答對了！「兩本冊」就是兩本書本，你沒有把數字記錯喔！",
+              "feedbackRetry": "提醒一下：「兩」是 2，「冊」是書本，再選選看！"
+            }
+          ]
         }
       ]
     },
@@ -378,25 +468,25 @@
               "cards": [
                 {
                   "phrase": "傳統念謠與俗諺",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "一放雞 tsi̍t pàng ke",
                   "meaning": "〈一放雞〉用數字搭動物押韻念唱",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "傳統念謠與俗諺",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "食果子，拜樹頭 tsia̍h kué-tsí, pài tshiū-thâu",
                   "meaning": "「食果子，拜樹頭」教人感恩惜福",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "農曆過年好禮儀",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "貼春聯 tah tshun-liân / 圍爐 uî-lôo",
                   "meaning": "貼春聯祈求平安、全家圍爐團圓",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "農曆過年好禮儀",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "身體健康 sin-thé kiān-khong / 新年快樂 sin-nî khuài-lo̍k",
                   "meaning": "說「身體健康、新年快樂」祝賀長輩",
                   "lang": "minnan"
                 }
@@ -469,7 +559,37 @@
             "feedbackCorrect": "答對了！傳統念謠押韻又帶數字順序，跟著拍手唸唱能輕鬆熟悉語音韻律。",
             "feedbackRetry": "這首唸謠一句接一句都有押韻和數字，主要是邊唸唱邊練習什麼？"
           },
-          "factGroundingSourceId": "115-s1/g1/minnan#u4"
+          "factGroundingSourceId": "115-s1/g1/minnan#u4",
+          "warmupChecks": [
+            {
+              "question": "課堂上唸到「一放雞，二放鴨」這類閩南語傳統念謠，有什麼好處？",
+              "prompt": "課堂上唸到「一放雞，二放鴨」這類閩南語傳統念謠，有什麼好處？",
+              "options": [
+                "藉著押韻數數順口記住語音節奏",
+                "用來練習英文二十六個大小寫字母",
+                "專用來背誦高年級圓周率公式",
+                "用來計算大賣場每天進貨的價格"
+              ],
+              "answerIndex": 0,
+              "explanation": "傳統念謠押韻又帶數字順序，跟著拍手唸唱能輕鬆熟悉語音韻律。",
+              "feedbackCorrect": "答對了！傳統念謠押韻又帶數字順序，跟著拍手唸唱能輕鬆熟悉語音韻律。",
+              "feedbackRetry": "這首唸謠一句接一句都有押韻和數字，主要是邊唸唱邊練習什麼？"
+            },
+            {
+              "question": "過年時阿公阿媽笑著遞給你一個紅包，下面哪一種表現最符合有禮貌的過年禮儀？",
+              "prompt": "過年時阿公阿媽笑著遞給你一個紅包，下面哪一種表現最符合有禮貌的過年禮儀？",
+              "options": [
+                "馬上拆開看裡面包多少錢",
+                "把紅包丟在桌上直接跑走",
+                "抱怨今年紅包比去年還小",
+                "雙手接過說多謝與祝賀話"
+              ],
+              "answerIndex": 3,
+              "explanation": "收紅包時要雙手接過，向長輩說「多謝」並祝賀「身體健康、新年快樂」，不當面拆開嫌多嫌少。",
+              "feedbackCorrect": "答對了！雙手接紅包並道謝祝賀，長輩一定覺得你很貼心。",
+              "feedbackRetry": "想一想：當面拆開紅包或嫌少是很不禮貌的行為喔！"
+            }
+          ]
         }
       ]
     }

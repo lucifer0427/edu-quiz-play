@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "𪹚龍與職人手藝",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "𪹚龍 bong liungˇ；垃圾 lebˋ sabˋ",
                   "meaning": "𪹚龍觀賞守距、環保減煙清垃圾",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "𪹚龍與職人手藝",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "藝術 ngi sud；手藝 suˋ ngi",
                   "meaning": "參訪工坊專心聽、愛惜工具與作品",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "美濃油紙傘",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "油紙傘 iuˇ ziiˋ sanˋ；有子 iu+ ziiˋ",
                   "meaning": "「油紙」＝有子，圓傘＝團圓祝福",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "美濃油紙傘",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "桐油 tungˇ iuˇ；耐用 nai iung",
                   "meaning": "刷桐油防水耐用，兼顧傳承與創新",
                   "lang": "hakka"
                 }
@@ -121,7 +121,33 @@
             "feedbackCorrect": "答對了！天然桐油乾燥後形成保護膜，能讓紙傘遮風擋雨又耐用！",
             "feedbackRetry": "下雨撐傘最怕紙張被水淋爛，塗上「桐油」能發揮什麼保護作用呢？"
           },
-          "factGroundingSourceId": "115-s2/g5/hakka#u1"
+          "factGroundingSourceId": "115-s2/g5/hakka#u1",
+          "warmupChecks": [
+            {
+              "prompt": "製作美濃油紙傘時，糊好棉紙並彩繪之後，為什麼還要在傘面均勻刷上「桐油」？",
+              "options": [
+                "為了讓紙傘防水、防潮且更堅韌耐用",
+                "為了把彩繪圖案全部洗掉",
+                "為了讓紙傘重到打不開",
+                "為了讓紙傘變得像石頭一樣堅硬"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！天然桐油乾燥後形成保護膜，能讓紙傘遮風擋雨又耐用！",
+              "feedbackRetry": "下雨撐傘最怕紙張被水淋爛，塗上「桐油」能發揮什麼保護作用呢？"
+            },
+            {
+              "prompt": "關於美濃油紙傘這項客家傳統工藝，下列哪一種看法最符合文化傳承與科學原理？",
+              "options": [
+                "刷上天然桐油能防水防潮，讓彩繪紙傘更耐用",
+                "傳統工藝只給長輩看，小學生不需要去了解",
+                "在傘面刷桐油只是為了讓紙傘聞起來像油飯",
+                "參觀紙傘工坊時可以隨意觸摸未乾的彩繪傘"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！天然桐油乾燥後形成防水保護膜，讓油紙傘兼具實用與藝術價值。",
+              "feedbackRetry": "桐油的主要功能不是增添香味，而是防水、防潮並保護傘面棉紙喔！"
+            }
+          ]
         }
       ]
     },
@@ -151,25 +177,25 @@
               "cards": [
                 {
                   "phrase": "班項个稱讚詞",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "恁慶 anˋ kiang；當煞猛 dong+ sadˋ mang+",
                   "meaning": "恁慶（這麼厲害）、當煞猛（很勤勞）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "班項个稱讚詞",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "真靚 ziin+ ziang+；盡熱心 cin ngied xim+",
                   "meaning": "真靚（很漂亮）、盡熱心（很熱心）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "客家「做膽」禮俗",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "做膽 zo damˋ；洗三朝 seˋ sam+ zeu+",
                   "meaning": "出生滿三天（洗三朝）以膽石輕撫祈福",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "客家「做膽」禮俗",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "膽石 damˋ sag；平安 pinˇ on+",
                   "meaning": "祝福孩子健壯穩重、平安不驚嚇",
                   "lang": "hakka"
                 }
@@ -240,7 +266,33 @@
             "feedbackCorrect": "答對了！長輩用圓潤的「膽石」並念吉祥話，祝福寶寶像石頭一樣健壯穩重不害怕！",
             "feedbackRetry": "什麼自然界圓滑堅實的物品，能象徵寶寶穩重有膽量呢？"
           },
-          "factGroundingSourceId": "115-s2/g5/hakka#u2"
+          "factGroundingSourceId": "115-s2/g5/hakka#u2",
+          "warmupChecks": [
+            {
+              "prompt": "客家傳統生育禮俗「做膽」，長輩會在洗三朝時準備什麼物品放進洗澡水中輕撫寶寶祈福？",
+              "options": [
+                "剪刀和鐵鎚",
+                "一顆圓潤平滑的小石頭（膽石）",
+                "冰塊和辣椒",
+                "木梳子和鑰匙"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！長輩用圓潤的「膽石」並念吉祥話，祝福寶寶像石頭一樣健壯穩重不害怕！",
+              "feedbackRetry": "什麼自然界圓滑堅實的物品，能象徵寶寶穩重有膽量呢？"
+            },
+            {
+              "prompt": "認識客家傳統禮俗「做膽」後，下列哪一位同學最能實踐「勇敢」的真正意義？",
+              "options": [
+                "為了證明自己很大膽，從二樓樓梯往下跳",
+                "勇於承認自己的過失，並主動幫助需要的人",
+                "故意用力推撞低年級學弟妹，展現自己力量",
+                "做錯事立刻把責任推給同學，避免被老師罵"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！真正的勇敢是勇於負責、守護他人，而不是做出危險或欺負人的行為。",
+              "feedbackRetry": "「做膽」祝福孩子穩重不驚嚇，危險跳樓或推撞別人並不是真正的勇敢喔！"
+            }
+          ]
         }
       ]
     },
@@ -270,25 +322,25 @@
               "cards": [
                 {
                   "phrase": "健康與安全詞彙",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "烏青 vu+ ciang+；割著 godˋ doˋ",
                   "meaning": "烏青（瘀青）、跌倒、割著（割傷）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "健康與安全詞彙",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "頭那痛 teuˇ na+ tung；肚屎痛 duˋ siiˋ tung",
                   "meaning": "頭那痛（頭痛）、肚屎痛（肚子痛）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "就醫習慣與鼓王戰",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "看醫生 kon i+ sen+；口罩 heuˋ zau",
                   "meaning": "不吃舊藥偏方、看醫生戴口罩",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "就醫習慣與鼓王戰",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "扛鼓 gong+ guˋ；硬頸 ngang giangˋ",
                   "meaning": "花蓮瑞穗人力扛鼓展現團隊硬頸",
                   "lang": "hakka"
                 }
@@ -359,7 +411,33 @@
             "feedbackCorrect": "答對了！頭那是頭、肚屎是肚子、燒燒是發燒，要趕快就醫休息喔！",
             "feedbackRetry": "看看句子裡的「頭那」和「肚屎」，各自對應身體上哪兩個部位呢？"
           },
-          "factGroundingSourceId": "115-s2/g5/hakka#u3"
+          "factGroundingSourceId": "115-s2/g5/hakka#u3",
+          "warmupChecks": [
+            {
+              "prompt": "妹妹跟媽媽說：「阿姆，𠊎『頭那痛』又『肚屎痛』，額頭也燒燒！」她正在反映什麼身體不適？",
+              "options": [
+                "牙齒痛與腳底發癢",
+                "眼睛進沙與手臂扭傷",
+                "頭痛與肚子痛（且伴隨發燒）",
+                "喉嚨沙啞與耳朵耳鳴"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！頭那是頭、肚屎是肚子、燒燒是發燒，要趕快就醫休息喔！",
+              "feedbackRetry": "看看句子裡的「頭那」和「肚屎」，各自對應身體上哪兩個部位呢？"
+            },
+            {
+              "prompt": "在學校出現感冒症狀或使用美工刀做勞作時，下列哪一種做法最能保護自己與同學？",
+              "options": [
+                "生病硬撐不告訴老師，還對著同學大聲咳嗽",
+                "做勞作時不墊切割墊，直接在木頭課桌上割",
+                "身體不適主動告知並戴口罩，切割時墊好墊子",
+                "感覺肚子很痛時，自己亂吃家裡不明的舊藥"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！健康時不硬撐、生病戴口罩並遵守工具安全規範，才能保護大家。",
+              "feedbackRetry": "不戴口罩對人咳嗽會傳染病菌，沒墊切割墊也容易割傷手或損壞桌面喔！"
+            }
+          ]
         }
       ]
     },
@@ -461,7 +539,33 @@
             "feedbackCorrect": "答對了！你已經把五年級下學期的三大客家文化與客語精華都掌握住囉！",
             "feedbackRetry": "抓住三個線索的關鍵字：「桐油紙傘」、「圓石做膽」和「扛鼓競技」的順序喔！"
           },
-          "factGroundingSourceId": "115-s2/g5/hakka#u4"
+          "factGroundingSourceId": "115-s2/g5/hakka#u4",
+          "warmupChecks": [
+            {
+              "prompt": "三大文化線索配對：① 竹骨糊紙塗桐油；② 洗三朝圓石祈福；③ 合力扛鼓競技。依序是哪三項客家文化？",
+              "options": [
+                "美濃油紙傘 → 做膽生育禮俗 → 鼓王爭霸戰",
+                "鼓王爭霸戰 → 美濃油紙傘 → 做膽",
+                "做膽 → 鼓王爭霸戰 → 美濃油紙傘",
+                "美濃油紙傘 → 鼓王爭霸戰 → 做膽生育禮俗"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！你已經把五年級下學期的三大客家文化與客語精華都掌握住囉！",
+              "feedbackRetry": "抓住三個線索的關鍵字：「桐油紙傘」、「圓石做膽」和「扛鼓競技」的順序喔！"
+            },
+            {
+              "prompt": "下課時學妹跑太快跌倒膝蓋「烏青」，而且同學說她有點「寒著了」。下列做法何者正確？",
+              "options": [
+                "在旁邊大笑學妹好笨，認為「烏青」很有趣",
+                "以為「寒著了」是得第一名，拍手向她恭喜",
+                "把學妹拉起來繼續跑步比賽，不必在意傷口",
+                "先扶她去保健室檢查傷口，並提醒多加保暖"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！「烏青」是瘀青，「寒著了」是感冒著涼，先關心協助就醫才是好同學。",
+              "feedbackRetry": "「寒著了」是著涼感冒的意思，看到同學受傷也絕對不能嘲笑喔！"
+            }
+          ]
         }
       ]
     }

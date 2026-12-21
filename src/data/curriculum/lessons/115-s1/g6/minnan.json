@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "句型「……當咧……」",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tng-teh（表示進行中）",
                   "meaning": "意思：正在進行某個動作",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "句型「……當咧……」",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tsit-má a-hiann tng-teh tsíng-lí",
                   "meaning": "例：這馬阿兄當咧整理舊冊",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "連讀變調基本規律",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "pún-tiāu（詞尾字保留原調）",
                   "meaning": "最後一個字多維持「本調」",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "連讀變調基本規律",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "piàn-tiāu（前字連讀依規轉調）",
                   "meaning": "前面的字依規則轉成「變調」",
                   "lang": "minnan"
                 }
@@ -122,7 +122,33 @@
             "feedbackCorrect": "完全正確！「當咧」搭配「這馬（現在）」，表示動作正在進行中。",
             "feedbackRetry": "句首有「這馬（現在）」，想表達「正在」進行動作要用哪一個詞呢？"
           },
-          "factGroundingSourceId": "115-s1/g6/minnan#u1"
+          "factGroundingSourceId": "115-s1/g6/minnan#u1",
+          "warmupChecks": [
+            {
+              "prompt": "句子「這馬阿兄＿＿整理舊冊，準備愛捐予偏鄉圖書館。」想表達哥哥「正在」整理，應填入哪一個詞？",
+              "options": [
+                "已經（í-king）",
+                "當咧（tng-leh）",
+                "毋曾（m̄-bat）",
+                "連鞭（liâm-pinn）"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "完全正確！「當咧」搭配「這馬（現在）」，表示動作正在進行中。",
+              "feedbackRetry": "句首有「這馬（現在）」，想表達「正在」進行動作要用哪一個詞呢？"
+            },
+            {
+              "prompt": "班上舉辦愛心物資募集活動時，下列哪一句話的用語與公益做法都正確？",
+              "options": [
+                "這馬阮「已經」整理舊冊，代表正在進行中",
+                "這馬阮「毋曾」整理舊冊，代表正在進行中",
+                "把破舊不能穿的衣服當作愛心物資捐出去",
+                "這馬阮「當咧」整理完好舊冊準備捐贈"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！「當咧」表示動作正在進行，公益捐贈也要挑選完好堪用的物品。",
+              "feedbackRetry": "注意時間副詞：「已經」是完成、「毋曾」是未曾，表示「正在」要用「當咧」喔！"
+            }
+          ]
         }
       ]
     },
@@ -152,25 +178,25 @@
               "cards": [
                 {
                   "phrase": "「……哪會……」",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "ná-ē（表驚訝或反問）",
                   "meaning": "意思：怎麼會……（驚訝疑問）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "「……哪會……」",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tsit siunn nāi-tsi ná-ē tsiah-nī tinn",
                   "meaning": "例：這箱荔枝哪會遮爾甜？",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "「……毋但……閣……」",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "m̄-nā … koh …（遞進句型）",
                   "meaning": "意思：不但……而且……",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "「……毋但……閣……」",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "m̄-nā hó-sńg, koh jīn-bat bûn-huà",
                   "meaning": "例：毋但好耍，閣認捌文化",
                   "lang": "minnan"
                 }
@@ -242,7 +268,33 @@
             "feedbackCorrect": "完全正確！「紙箱仔揣朋友」就是紙箱去找朋友的意思。",
             "feedbackRetry": "放進句子「書包不見矣，緊去共伊揣出來！」猜猜看是要去做什麼動作？"
           },
-          "factGroundingSourceId": "115-s1/g6/minnan#u2"
+          "factGroundingSourceId": "115-s1/g6/minnan#u2",
+          "warmupChecks": [
+            {
+              "prompt": "第二課課名〈紙箱仔揣朋友〉中，閩南語常用漢字「揣」是什麼意思？",
+              "options": [
+                "剪開、拆掉",
+                "用力推開",
+                "尋找、找尋",
+                "輕輕拭去"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "完全正確！「紙箱仔揣朋友」就是紙箱去找朋友的意思。",
+              "feedbackRetry": "放進句子「書包不見矣，緊去共伊揣出來！」猜猜看是要去做什麼動作？"
+            },
+            {
+              "prompt": "老師示範句型「……毋但……閣……」時，下列哪一句的前後銜接最合理且符合閩南語語意？",
+              "options": [
+                "這張卡片「閣」代表我忘記所有人的名字",
+                "這本繪本毋但真有趣味，閣會當學俗諺",
+                "這個地方毋但風景真媠，閣真歹看無趣味",
+                "這箱荔枝毋但遮爾甜，閣完全無一點仔甜味"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！「閣」有「又／而且」的意思，前後句子要同向遞進才通順。",
+              "feedbackRetry": "想一想：「毋但……閣……」用來補充第二項同向優點或特點，前後不能互相矛盾喔！"
+            }
+          ]
         }
       ]
     },
@@ -272,25 +324,25 @@
               "cards": [
                 {
                   "phrase": "「到底……抑……」選擇問句",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tàu-té … ia̍h …（選擇問句）",
                   "meaning": "意思：到底……還是……",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "「到底……抑……」選擇問句",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tàu-té beh tsia̍h siū-si, ia̍h-sī phī-sà",
                   "meaning": "例：到底欲食壽司，抑是披薩？",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "「食桌」與「開講」詞彙",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tsia̍h-toh（圍桌吃喜宴）",
                   "meaning": "食桌＝圍桌吃辦桌喜宴",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "「食桌」與「開講」詞彙",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "sio-tsio lâi khai-káng",
                   "meaning": "相招來開講＝揪伴聊天談心",
                   "lang": "minnan"
                 }
@@ -362,7 +414,33 @@
             "feedbackCorrect": "完全正確！「到底……抑……」正好對應「到底……還是……」。",
             "feedbackRetry": "這是一個二選一的疑問句，要用哪一組連接詞來問「到底……還是……」呢？"
           },
-          "factGroundingSourceId": "115-s1/g6/minnan#u3"
+          "factGroundingSourceId": "115-s1/g6/minnan#u3",
+          "warmupChecks": [
+            {
+              "prompt": "文化體驗時想問：「咱欲食＿＿是日本壽司，＿＿是義大利披薩？」兩個空格依序應填入什麼？",
+              "options": [
+                "到底 ／ 抑",
+                "當咧 ／ 閣",
+                "毋但 ／ 哪會",
+                "因為 ／ 所以"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！「到底……抑……」正好對應「到底……還是……」。",
+              "feedbackRetry": "這是一個二選一的疑問句，要用哪一組連接詞來問「到底……還是……」呢？"
+            },
+            {
+              "prompt": "參與多元文化交流餐會時，下列哪一種言行與詞語理解最符合禮貌與尊重？",
+              "options": [
+                "用公筷母匙夾菜，並相招同學輕鬆開講聊天",
+                "只用自己的私筷在公湯裡翻攪挑選喜歡的料",
+                "看到不熟悉的異國料理大喊好噁心並立刻丟掉",
+                "以為「開講」是指每個人都必須上臺正式演講"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！使用公筷並友善尊重多元飲食，而「開講」是輕鬆聊天的意思。",
+              "feedbackRetry": "提醒自己：吃合菜要用公筷、尊重不同文化飲食，「開講」是聊天談心不是上臺演講喔！"
+            }
+          ]
         }
       ]
     },
@@ -392,25 +470,25 @@
               "cards": [
                 {
                   "phrase": "四大核心句型總覽",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tng-teh／ná-ē",
                   "meaning": "當咧（正在）、哪會（怎麼會）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "四大核心句型總覽",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "m̄-nā … koh …",
                   "meaning": "毋但…閣…（不但…而且…）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "選擇問句與常用時間詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tàu-té … ia̍h …",
                   "meaning": "到底…抑…（到底…還是…）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "選擇問句與常用時間詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tsit-má／bîn-á-tsài",
                   "meaning": "這馬（現在）、明仔載（明天）",
                   "lang": "minnan"
                 }
@@ -482,7 +560,33 @@
             "feedbackCorrect": "完全正確！「相仝」是相同、「無仝」是不同，而把詞卡拼組起來造句就是「鬥」起來。（完整重點：無仝＝不一樣、不同；鬥＝拼湊、組合起來）",
             "feedbackRetry": "「仝」是相同的意思，「無仝」就是相反喔；把詞語拼成一句話又是哪個動作呢？"
           },
-          "factGroundingSourceId": "115-s1/g6/minnan#u4"
+          "factGroundingSourceId": "115-s1/g6/minnan#u4",
+          "warmupChecks": [
+            {
+              "prompt": "活動名稱〈語詞聲調大無仝〉與〈語句鬥看覓〉中，「無仝（bô-kāng）」和「鬥（tàu）」分別是什麼意思？",
+              "options": [
+                "無仝＝完全一樣；鬥＝互相吵架",
+                "無仝＝不一樣、不同",
+                "無仝＝沒有聲音；鬥＝用紅筆畫線",
+                "無仝＝特別大聲；鬥＝丟進垃圾桶"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "完全正確！「相仝」是相同、「無仝」是不同，而把詞卡拼組起來造句就是「鬥」起來。（完整重點：無仝＝不一樣、不同；鬥＝拼湊、組合起來）",
+              "feedbackRetry": "「仝」是相同的意思，「無仝」就是相反喔；把詞語拼成一句話又是哪個動作呢？"
+            },
+            {
+              "prompt": "老師寫下：「＿＿＿＿阮欲出發去校外教學，這兩套節目內容完全無仝。」想表示「明天」要出發，空格與「無仝」的理解何者正確？",
+              "options": [
+                "填入「昨昏」，而「無仝」代表完全一樣",
+                "填入「頂擺」，而「無仝」代表非常相似",
+                "填入「明仔載」，而「無仝」代表不相同",
+                "填入「昨昏」，而「無仝」代表數量很多"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「明仔載」是明天（尚未發生），「無仝」則是不同的意思。",
+              "feedbackRetry": "檢查時間詞：「昨昏」是昨天、「頂擺」是上次，明天是「明仔載」，而「無仝」指不同喔！"
+            }
+          ]
         }
       ]
     }

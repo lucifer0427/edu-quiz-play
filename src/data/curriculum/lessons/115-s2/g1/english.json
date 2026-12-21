@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "字母 N O P",
-                  "pronunciation": "English",
+                  "pronunciation": "Nn /ɛn/ · 舌尖頂上顎收音",
                   "meaning": "N 配 n（1 個小拱門）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母 N O P",
-                  "pronunciation": "English",
+                  "pronunciation": "Oo /oʊ/ · Pp /piː/ · p 輕噴氣不振動",
                   "meaning": "O 配 o、P 配 p（圓圈在右）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "健康生活守則",
-                  "pronunciation": "English",
+                  "pronunciation": "sleep /sliːp/ · water /ˈwɔː.tər/",
                   "meaning": "早睡早起、多喝開水",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "健康生活守則",
-                  "pronunciation": "English",
+                  "pronunciation": "wash hands /wɑːʃ hændz/ · fruit /fruːt/",
                   "meaning": "飯前洗手、天天吃蔬果",
                   "lang": "en-US"
                 }
@@ -120,7 +120,33 @@
             "feedbackCorrect": "答對了！M 後面就是 N, O, P！",
             "feedbackRetry": "從 J, K, L, M 接著往下唸，後面三個字母是誰呢？"
           },
-          "factGroundingSourceId": "115-s2/g1/english#u1"
+          "factGroundingSourceId": "115-s2/g1/english#u1",
+          "warmupChecks": [
+            {
+              "prompt": "照英文字母順序唸過去，緊接在「M」後面的三個大寫字母是哪一組？",
+              "options": [
+                "J, K, L",
+                "Q, R, S",
+                "N, O, P",
+                "T, U, V"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！M 後面就是 N, O, P！",
+              "feedbackRetry": "從 J, K, L, M 接著往下唸，後面三個字母是誰呢？"
+            },
+            {
+              "prompt": "看字形認字母：哪一個選項依序是「1 個小拱門的 n」和「圓圈在右的 p」？",
+              "options": [
+                "m、q",
+                "n、q",
+                "n、p",
+                "m、p"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！n 只有 1 個拱門，p 的圓圈在右邊，沒有跟 m、q 混淆。",
+              "feedbackRetry": "數數看拱門數量，m 有 2 個，n 有 1 個；p 的圓圈朝右邊。"
+            }
+          ]
         }
       ]
     },
@@ -150,25 +176,25 @@
               "cards": [
                 {
                   "phrase": "字母 Q R S",
-                  "pronunciation": "English",
+                  "pronunciation": "Qq /kjuː/ · Rr /ɑːr/ · r 舌尖微捲",
                   "meaning": "Q 配 q（圓圈在左）、R 配 r",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母 Q R S",
-                  "pronunciation": "English",
+                  "pronunciation": "Ss /ɛs/ · 像小蛇輕輕嘶氣音",
                   "meaning": "S 配 s（彎彎像小蛇）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "實地考察禮儀安全",
-                  "pronunciation": "English",
+                  "pronunciation": "quiet /ˈkwaɪ.ət/ · line up /laɪn ʌp/",
                   "meaning": "安靜館舍輕聲細語、排隊不推擠",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "實地考察禮儀安全",
-                  "pronunciation": "English",
+                  "pronunciation": "Stop, look, listen! /stɑːp lʊk ˈlɪs.ən/",
                   "meaning": "跟緊老師，過馬路先停看聽",
                   "lang": "en-US"
                 }
@@ -238,7 +264,33 @@
             "feedbackCorrect": "答對了！R 的小寫就是像小嫩芽一樣的 r！",
             "feedbackRetry": "找找看小寫裡面像小樹苗往右邊伸出小小彎芽的那一個！"
           },
-          "factGroundingSourceId": "115-s2/g1/english#u2"
+          "factGroundingSourceId": "115-s2/g1/english#u2",
+          "warmupChecks": [
+            {
+              "prompt": "大寫字母「R」的小寫字母是哪一個？",
+              "options": [
+                "n",
+                "v",
+                "r",
+                "k"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！R 的小寫就是像小嫩芽一樣的 r！",
+              "feedbackRetry": "找找看小寫裡面像小樹苗往右邊伸出小小彎芽的那一個！"
+            },
+            {
+              "prompt": "大寫字母「Q」的小寫寫法，下面哪一個選項是正確的？",
+              "options": [
+                "p",
+                "g",
+                "b",
+                "q"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！q 的圓圈在左邊、直直往下，不像 p 朝右，也不像 g 尾巴彎起。",
+              "feedbackRetry": "檢查圓圈方向和尾巴：q 圓圈在左邊且尾巴筆直。"
+            }
+          ]
         }
       ]
     },
@@ -268,25 +320,25 @@
               "cards": [
                 {
                   "phrase": "英文問候語",
-                  "pronunciation": "English",
+                  "pronunciation": "Good morning! /ɡʊd ˈmɔːr.nɪŋ/ · 重音在 mor",
                   "meaning": "Good morning!（早安！）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "英文問候語",
-                  "pronunciation": "English",
+                  "pronunciation": "Hello! /həˈloʊ/ · Hey! /heɪ/",
                   "meaning": "Hello! / Hey!（你好！嘿！）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "活力密碼 H E Y",
-                  "pronunciation": "English",
+                  "pronunciation": "Hh /eɪtʃ/ · Ee /iː/ · Yy /waɪ/",
                   "meaning": "H 配 h、E 配 e、Y 配 y",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "活力密碼 H E Y",
-                  "pronunciation": "English",
+                  "pronunciation": "help /hɛlp/ · kind /kaɪnd/",
                   "meaning": "主動幫忙掉東西的同學",
                   "lang": "en-US"
                 }
@@ -356,7 +408,33 @@
             "feedbackCorrect": "答對了！Good morning! 就是早安！",
             "feedbackRetry": "morning 是早上的意思，找找看有 morning 的那一句喔！"
           },
-          "factGroundingSourceId": "115-s2/g1/english#u3"
+          "factGroundingSourceId": "115-s2/g1/english#u3",
+          "warmupChecks": [
+            {
+              "prompt": "早上到學校遇見老師或同學，想用英文說「早安！」，要說哪一句？",
+              "options": [
+                "Good morning!",
+                "Good night!",
+                "Goodbye!",
+                "Good afternoon!"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！Good morning! 就是早安！",
+              "feedbackRetry": "morning 是早上的意思，找找看有 morning 的那一句喔！"
+            },
+            {
+              "prompt": "晚上準備上床睡覺前，跟爸爸媽媽道晚安應該說哪一句英文？",
+              "options": [
+                "Good morning!",
+                "Good night!",
+                "Hello! H-E-Y!",
+                "Let's play!"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！早安是 Good morning!，睡前晚安才是 Good night!。",
+              "feedbackRetry": "想想看 morning 是早上，哪一個詞才是夜晚睡覺前說的呢？"
+            }
+          ]
         }
       ]
     },
@@ -386,25 +464,25 @@
               "cards": [
                 {
                   "phrase": "字母 W X Y Z",
-                  "pronunciation": "English",
+                  "pronunciation": "Ww /ˈdʌb.əl.juː/ · Xx /ɛks/",
                   "meaning": "W/w（開口朝上）、X/x（小叉叉）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母 W X Y Z",
-                  "pronunciation": "English",
+                  "pronunciation": "Yy /waɪ/ · Zz /ziː/ · z 聲帶振動",
                   "meaning": "Y/y、Z/z（最後一個字母）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "邀請一起玩",
-                  "pronunciation": "English",
+                  "pronunciation": "Let's play! /lɛts pleɪ/ · 語氣輕快",
                   "meaning": "Let's play!（我們去玩吧！）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "邀請一起玩",
-                  "pronunciation": "English",
+                  "pronunciation": "Yes! Let's play! /jɛs lɛts pleɪ/",
                   "meaning": "Yes! Let's play!（好啊！）",
                   "lang": "en-US"
                 }
@@ -474,7 +552,33 @@
             "feedbackCorrect": "太棒了！Let's play! 我們一起去玩吧！",
             "feedbackRetry": "找找看裡面有 play（玩耍）這個字的句子喔！"
           },
-          "factGroundingSourceId": "115-s2/g1/english#u4"
+          "factGroundingSourceId": "115-s2/g1/english#u4",
+          "warmupChecks": [
+            {
+              "prompt": "下課想邀請好朋友一起到戶外玩遊戲，要對同學說哪一句英文？",
+              "options": [
+                "Good night.",
+                "I'm sorry.",
+                "Sit down.",
+                "Let's play!"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "太棒了！Let's play! 我們一起去玩吧！",
+              "feedbackRetry": "找找看裡面有 play（玩耍）這個字的句子喔！"
+            },
+            {
+              "prompt": "大寫字母「W」的小寫，以及字母表最後一個字母，依序是哪一組？",
+              "options": [
+                "m、S",
+                "w、S",
+                "m、Z",
+                "w、Z"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！小寫 w 開口朝上，最後一個字母是折線形的 Z，不是 S。",
+              "feedbackRetry": "比一比開口方向：w 開口朝上、m 開口朝下；最後一個字是 Z。"
+            }
+          ]
         }
       ]
     },
@@ -504,25 +608,25 @@
               "cards": [
                 {
                   "phrase": "字母 T U V",
-                  "pronunciation": "English",
+                  "pronunciation": "Tt /tiː/ · t 舌尖輕彈上齒齦",
                   "meaning": "T 配 t（橫槓小桌子）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母 T U V",
-                  "pronunciation": "English",
+                  "pronunciation": "Uu /juː/ · Vv /viː/ · v 下唇輕觸上齒",
                   "meaning": "U 配 u（圓底杯子）、V 配 v（尖底 V）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "26 字母總整理",
-                  "pronunciation": "English",
+                  "pronunciation": "Q /kjuː/ R /ɑːr/ S /ɛs/ · T /tiː/ U /juː/ V /viː/ · W~Z",
                   "meaning": "Q, R, S, T, U, V, W, X, Y, Z",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "26 字母總整理",
-                  "pronunciation": "English",
+                  "pronunciation": "big /bɪɡ/ · small /smɔːl/ · 每個配成對",
                   "meaning": "每個字母都有大寫和小寫",
                   "lang": "en-US"
                 }
@@ -593,7 +697,33 @@
             "feedbackCorrect": "答對了！Q, R, S, T, U, V，S 後面就是 T！",
             "feedbackRetry": "再唱一次 Q, R, S, ___ , U！"
           },
-          "factGroundingSourceId": "115-s2/g1/english#u5"
+          "factGroundingSourceId": "115-s2/g1/english#u5",
+          "warmupChecks": [
+            {
+              "prompt": "在字母歌裡，排在 S 後面、U 前面的是哪一個字母？",
+              "options": [
+                "V",
+                "T",
+                "R",
+                "W"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！Q, R, S, T, U, V，S 後面就是 T！",
+              "feedbackRetry": "再唱一次 Q, R, S, ___ , U！"
+            },
+            {
+              "prompt": "按照順序唸到 T 後面，哪一個說明正確區分了「u」和「v」？",
+              "options": [
+                "u 圓底像杯子，排在 v 前面",
+                "v 尖底像山谷，排在 u 前面",
+                "u 尖底像山谷，排在 v 後面",
+                "u 和 v 兩者順序可以隨便對調"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！T, U, V 的順序固定，小寫 u 是圓底、v 是尖底。",
+              "feedbackRetry": "再唱一次字母歌：Q, R, S, T, U, V，誰先誰後呢？"
+            }
+          ]
         }
       ]
     }

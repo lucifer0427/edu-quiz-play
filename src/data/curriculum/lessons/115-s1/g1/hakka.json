@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "校園禮貌客語",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「先生」xienˊ sangˊ；「恁早」anˋ zoˋ（早安）",
                   "meaning": "先生（老師）、先生早！",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "校園禮貌客語",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「承蒙你」siinˇ mungˇ ngiˇ（表謝意，語氣溫和上揚）",
                   "meaning": "承蒙你（謝謝你）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "學用品與惜物",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「寫字摎畫圖」siaˋ sii lauˊ fa tuˇ（「摎」讀 lauˊ，和、與）",
                   "meaning": "寫字摎（和）畫圖：鉛筆、彩色筆",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "學用品與惜物",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「蠟筆」lab bidˋ（入聲短促）；「白紙」pagˋ ziiˋ",
                   "meaning": "蠟筆蓋好、剩餘白紙收好",
                   "lang": "hakka"
                 }
@@ -123,7 +123,37 @@
             "feedbackCorrect": "答對了！客語裡「先生」指老師、「恁早」是早安，向老師問早要說「先生，恁早」。",
             "feedbackRetry": "想想客語中對老師的尊稱，以及代表「早安」的問候語是哪一組！"
           },
-          "factGroundingSourceId": "115-s1/g1/hakka#u1"
+          "factGroundingSourceId": "115-s1/g1/hakka#u1",
+          "warmupChecks": [
+            {
+              "question": "早上走進校園大門遇到班級導師時，用客語向老師打招呼怎麼說最有禮貌？",
+              "prompt": "早上走進校園大門遇到班級導師時，用客語向老師打招呼怎麼說最有禮貌？",
+              "options": [
+                "阿公，食飽吂",
+                "同學，再會",
+                "先生，恁早",
+                "先生，愛去哪"
+              ],
+              "answerIndex": 2,
+              "explanation": "客語裡「先生」指老師、「恁早」是早安，向老師問早要說「先生，恁早」。",
+              "feedbackCorrect": "答對了！客語裡「先生」指老師、「恁早」是早安，向老師問早要說「先生，恁早」。",
+              "feedbackRetry": "想想客語中對老師的尊稱，以及代表「早安」的問候語是哪一組！"
+            },
+            {
+              "question": "同學幫你把掉在桌下的彩色筆撿起來還給你，下列哪一句客語最適合用來道謝？",
+              "prompt": "同學幫你把掉在桌下的彩色筆撿起來還給你，下列哪一句客語最適合用來道謝？",
+              "options": [
+                "承蒙你！",
+                "搞麼个？",
+                "再會囉！",
+                "去哪尞？"
+              ],
+              "answerIndex": 0,
+              "explanation": "「承蒙你」用來表達感謝；「搞麼个」是問做什麼，「再會」則是道別，不能當成道謝使用。",
+              "feedbackCorrect": "答對了！收到同學幫忙時，微笑說「承蒙你！」最有禮貌。",
+              "feedbackRetry": "再想想：「搞麼个」是問做什麼，那用來表達謝謝的客語是哪一句呢？"
+            }
+          ]
         }
       ]
     },
@@ -227,7 +257,37 @@
             "feedbackCorrect": "答對了！狗仔、貓仔、鳥仔就是小狗、小貓和小鳥！",
             "feedbackRetry": "把每個詞後面的「仔」字想成「小」字看看吧！"
           },
-          "factGroundingSourceId": "115-s1/g1/hakka#u2"
+          "factGroundingSourceId": "115-s1/g1/hakka#u2",
+          "warmupChecks": [
+            {
+              "question": "客語裡「狗仔」、「貓仔」、「鳥仔」這三個詞，分別是指哪三種動物？",
+              "prompt": "客語裡「狗仔」、「貓仔」、「鳥仔」這三個詞，分別是指哪三種動物？",
+              "options": [
+                "小狗、小貓、小鳥",
+                "大象、老虎、青蛙",
+                "獅子、斑馬、企鵝",
+                "長頸鹿、河馬、海豚"
+              ],
+              "answerIndex": 0,
+              "explanation": "客語常在動物名稱後面加上「仔」，表示小巧可愛，所以狗仔、貓仔、鳥仔就是小狗、小貓和小鳥！",
+              "feedbackCorrect": "答對了！狗仔、貓仔、鳥仔就是小狗、小貓和小鳥！",
+              "feedbackRetry": "把每個詞後面的「仔」字想成「小」字看看吧！"
+            },
+            {
+              "question": "草地上原本有 3 隻白兔仔，後來又跳來了 4 隻白兔仔，要算出總共有幾隻該怎麼做？",
+              "prompt": "草地上原本有 3 隻白兔仔，後來又跳來了 4 隻白兔仔，要算出總共有幾隻該怎麼做？",
+              "options": [
+                "只保留原本的 3 隻，不用理會跳來的",
+                "把原本的 3 隻加上跳來的 4 隻，共 7 隻",
+                "用原本的 3 隻減掉 4 隻，算成負 1 隻",
+                "把白兔仔和旁邊的小鳥全部隨便猜成 5 隻"
+              ],
+              "answerIndex": 1,
+              "explanation": "題目問「總共有幾隻」，必須把原有的 3 隻和後來增加的 4 隻合起來相加，得到 3 + 4 = 7 隻。",
+              "feedbackCorrect": "太棒了！算總數要把原本的 3 隻加上跳來的 4 隻，一共是 7 隻白兔仔。",
+              "feedbackRetry": "「又跳來了 4 隻」表示數量變多了，要把兩個數字合起來算喔！"
+            }
+          ]
         }
       ]
     },
@@ -257,25 +317,25 @@
               "cards": [
                 {
                   "phrase": "屋下親屬稱謂",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「阿公」aˊ gungˊ；「阿婆」aˊ poˇ（爺爺、奶奶）",
                   "meaning": "阿公（爺爺）、阿婆（奶奶）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "屋下親屬稱謂",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「阿爸」aˊ baˊ；「阿姆」aˊ meˊ（爸爸、媽媽）",
                   "meaning": "阿爸（爸爸）、阿姆（媽媽）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "生活用語與孝順",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「遽遽大」giagˋ giagˋ tai；「轉屋下」zonˋ vugˋ haˊ",
                   "meaning": "遽遽大（快快長大）、轉屋下（回家）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "生活用語與孝順",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「食飯」siid fan；道謝說「承蒙你」siinˇ mungˇ ngiˇ",
                   "meaning": "幫忙擺碗筷、說「承蒙你」",
                   "lang": "hakka"
                 }
@@ -348,7 +408,37 @@
             "feedbackCorrect": "答對了！「遽遽大」意指快快長大，表達長輩盼望孩子健康成長的心意。",
             "feedbackRetry": "想想客語詞彙「遽遽」代表「很快」的意思，阿婆在祝福孫子什麼？"
           },
-          "factGroundingSourceId": "115-s1/g1/hakka#u3"
+          "factGroundingSourceId": "115-s1/g1/hakka#u3",
+          "warmupChecks": [
+            {
+              "question": "阿婆摸著孫子的頭說：「愛乖乖食飯，正會遽遽大。」這句客語祝福什麼？",
+              "prompt": "阿婆摸著孫子的頭說：「愛乖乖食飯，正會遽遽大。」這句客語祝福什麼？",
+              "options": [
+                "出門小心走路",
+                "快點平安長大",
+                "認真整理書包",
+                "記得早點去睡覺"
+              ],
+              "answerIndex": 1,
+              "explanation": "「遽遽大」意指快快長大，表達長輩盼望孩子健康成長的心意。",
+              "feedbackCorrect": "答對了！「遽遽大」意指快快長大，表達長輩盼望孩子健康成長的心意。",
+              "feedbackRetry": "想想客語詞彙「遽遽」代表「很快」的意思，阿婆在祝福孫子什麼？"
+            },
+            {
+              "question": "放學回到屋下，阿公和阿婆坐在客廳笑著迎接你。這裡的「阿婆」是指哪一位家人？",
+              "prompt": "放學回到屋下，阿公和阿婆坐在客廳笑著迎接你。這裡的「阿婆」是指哪一位家人？",
+              "options": [
+                "學校的同學",
+                "家裡的姐姐",
+                "家裡的奶奶",
+                "媽媽的同事"
+              ],
+              "answerIndex": 2,
+              "explanation": "客語裡「阿公」指爺爺、「阿婆」指奶奶，不要把「阿婆」誤認成阿姨、姐姐或外面的同學。",
+              "feedbackCorrect": "答對了！在客語家庭稱謂中，「阿婆」就是親切的奶奶喔！",
+              "feedbackRetry": "「阿公」和「阿婆」常一起出現，想想看爺爺的另一半是哪一位長輩呢？"
+            }
+          ]
         }
       ]
     },
@@ -452,7 +542,37 @@
             "feedbackCorrect": "答對了！「搞麼个？」就是「在做什麼呢？」！",
             "feedbackRetry": "看到朋友低頭在忙，好奇問他正在做什麼時會怎麼問呢？"
           },
-          "factGroundingSourceId": "115-s1/g1/hakka#u4"
+          "factGroundingSourceId": "115-s1/g1/hakka#u4",
+          "warmupChecks": [
+            {
+              "question": "複習單元〈搞麼个？〉是客語很常聽到的問句，這句話是什麼意思？",
+              "prompt": "複習單元〈搞麼个？〉是客語很常聽到的問句，這句話是什麼意思？",
+              "options": [
+                "你吃了沒？",
+                "現在幾點鐘？",
+                "在做什麼呢？",
+                "你要去哪裡玩？"
+              ],
+              "answerIndex": 2,
+              "explanation": "客語的「搞」有做、玩的意思，「麼个」是「什麼」，合起來就是「在做什麼呢？」",
+              "feedbackCorrect": "答對了！「搞麼个？」就是「在做什麼呢？」！",
+              "feedbackRetry": "看到朋友低頭在忙，好奇問他正在做什麼時會怎麼問呢？"
+            },
+            {
+              "question": "期末複習詞卡時，下列哪一組客語詞彙和國語意思的配對完全正確？",
+              "prompt": "期末複習詞卡時，下列哪一組客語詞彙和國語意思的配對完全正確？",
+              "options": [
+                "屋下＝學校、先生＝同學",
+                "先生＝屋頂、屋下＝教室",
+                "承蒙你＝再見、屋下＝公園",
+                "屋下＝家裡、先生＝老師"
+              ],
+              "answerIndex": 3,
+              "explanation": "「屋下」是家裡的意思，不是學校；「先生」是老師的意思，不是同學。",
+              "feedbackCorrect": "完全正確！你把「屋下（家裡）」和「先生（老師）」都記得很清楚！",
+              "feedbackRetry": "小心別搞混了：「屋下」是我們住的地方，「先生」是在學校教書的人喔。"
+            }
+          ]
         }
       ]
     }

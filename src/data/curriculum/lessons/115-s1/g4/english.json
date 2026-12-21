@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "16–19（字尾 -teen）",
-                  "pronunciation": "English",
+                  "pronunciation": "/sɪksˈtin/、/ˌsɛvənˈtin/（重音在 -teen）",
                   "meaning": "sixteen (16)、seventeen (17)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "16–19（字尾 -teen）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˌeˈtin/、/ˌnaɪnˈtin/（重音在 -teen）",
                   "meaning": "eighteen (18)、nineteen (19)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "整十 20（字尾 -ty）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˈtwɛnti/（重音在第一音節 twen-）",
                   "meaning": "twenty (20)，不加 -teen",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "整十 20（字尾 -ty）",
-                  "pronunciation": "English",
+                  "pronunciation": "eighteen /ˌeˈtin/（t 只發一次音）",
                   "meaning": "注意 eighteen 中間只有一個 t",
                   "lang": "en-US"
                 }
@@ -121,7 +121,33 @@
             "feedbackCorrect": "答對了！19 是 nineteen，20 是 twenty。",
             "feedbackRetry": "19 字尾是 -teen，到了 20 要換成 twenty 喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/english#u0"
+          "factGroundingSourceId": "115-s1/g4/english#u0",
+          "warmupChecks": [
+            {
+              "prompt": "數字「19」與「20」的正確英文拼法分別是哪一組？",
+              "options": [
+                "ninety / twenteen",
+                "nine / twelve",
+                "nineteen / twenty",
+                "nineteen / twenteen"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！19 是 nineteen，20 是 twenty。",
+              "feedbackRetry": "19 字尾是 -teen，到了 20 要換成 twenty 喔！"
+            },
+            {
+              "prompt": "卡片上要寫出「18」和「20」的英文，哪一組拼法完全避開了常見錯誤？",
+              "options": [
+                "eightteen / twenteen",
+                "eighteen / twenty",
+                "eightteen / twenty",
+                "eighteen / twenteen"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！eighteen 中間只有一個 t，20 則是 twenty。",
+              "feedbackRetry": "再檢查拼字：18 不會寫兩個 t，20 也不會加上 -teen 喔！"
+            }
+          ]
         }
       ]
     },
@@ -151,25 +177,25 @@
               "cards": [
                 {
                   "phrase": "詢問天氣",
-                  "pronunciation": "English",
+                  "pronunciation": "/haʊz ðə ˈwɛðɚ/（th 發有聲 /ð/）",
                   "meaning": "How's the weather?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "詢問天氣",
-                  "pronunciation": "English",
+                  "pronunciation": "How’s 為 How is 縮寫 /haʊz/",
                   "meaning": "（今天天氣如何？）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "回答天氣（It's + 天氣詞）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˈsʌni/、/ˈreni/（字尾 -y 讀 /i/）",
                   "meaning": "sunny（晴朗）、rainy（下雨）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "回答天氣（It's + 天氣詞）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˈwɪndi/、/ˈklaʊdi/（ou 讀 /aʊ/）",
                   "meaning": "windy（有風）、cloudy（多雲）",
                   "lang": "en-US"
                 }
@@ -240,7 +266,33 @@
             "feedbackCorrect": "答對了！回答天氣用 It's，下雨天是 rainy，合起來是 It's rainy.",
             "feedbackRetry": "記得描述天氣要用「It's」開頭，rain（雨）變成 rainy 喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/english#u1"
+          "factGroundingSourceId": "115-s1/g4/english#u1",
+          "warmupChecks": [
+            {
+              "prompt": "當同學問你 \"How's the weather?\"，外面正在下雨時要怎麼回答？",
+              "options": [
+                "I'm rainy.",
+                "It's sunny.",
+                "Yes, I am.",
+                "It's rainy."
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！回答天氣用 It's，下雨天是 rainy，合起來是 It's rainy.",
+              "feedbackRetry": "記得描述天氣要用「It's」開頭，rain（雨）變成 rainy 喔！"
+            },
+            {
+              "prompt": "同學問今天天氣如何，想表達「今天很晴朗」，哪一句沒有用錯主詞？",
+              "options": [
+                "I'm sunny today.",
+                "You're sunny today.",
+                "He's sunny today.",
+                "It's sunny today."
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！描述天氣要用 It's + 天氣形容詞。",
+              "feedbackRetry": "天氣不是指「你」或「我」，要記得用 It's 來開頭喔！"
+            }
+          ]
         }
       ]
     },
@@ -270,25 +322,25 @@
               "cards": [
                 {
                   "phrase": "詢問對方（Are you ...?）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ɑr ju ˈθɝsti/（th 發無聲 /θ/）",
                   "meaning": "Are you thirsty?（你渴嗎？）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "詢問對方（Are you ...?）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ɑr ju ˈhʌŋɡri/（u 讀短音 /ʌ/）",
                   "meaning": "Are you hungry?（你餓嗎？）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "回答自己（I / I'm ...）",
-                  "pronunciation": "English",
+                  "pronunciation": "/jɛs, aɪ æm/（語調自然下降）",
                   "meaning": "肯定：Yes, I am.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "回答自己（I / I'm ...）",
-                  "pronunciation": "English",
+                  "pronunciation": "/no, aɪm nɑt/（I'm 連讀 /aɪm/）",
                   "meaning": "否定：No, I'm not.",
                   "lang": "en-US"
                 }
@@ -359,7 +411,33 @@
             "feedbackCorrect": "完全正確！對方問 you，自己回答時要用 Yes, I am.。",
             "feedbackRetry": "別人問你「Are you ...?」，回答時主詞要換成「我（I）」喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/english#u2"
+          "factGroundingSourceId": "115-s1/g4/english#u2",
+          "warmupChecks": [
+            {
+              "prompt": "當同學問你 \"Are you thirsty?\"，如果你真的很渴，要怎麼回答？",
+              "options": [
+                "Yes, I am.",
+                "Yes, you are.",
+                "No, I'm not.",
+                "Yes, it is."
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！對方問 you，自己回答時要用 Yes, I am.。",
+              "feedbackRetry": "別人問你「Are you ...?」，回答時主詞要換成「我（I）」喔！"
+            },
+            {
+              "prompt": "爸爸問你：\"Are you hungry?\" 你現在並不餓，應該選哪一句回答自己？",
+              "options": [
+                "No, I'm not.",
+                "No, you aren't.",
+                "No, it isn't.",
+                "No, he isn't."
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！對方用 you 問你，回答自己時主詞要換成 I。",
+              "feedbackRetry": "記得轉換主詞：別人問 Are you...? 時，要回答自己 I'm not 喔！"
+            }
+          ]
         }
       ]
     },
@@ -389,25 +467,25 @@
               "cards": [
                 {
                   "phrase": "Unit 1 天氣（主詞 It）",
-                  "pronunciation": "English",
+                  "pronunciation": "/haʊz ðə ˈwɛðɚ/（疑問句尾略降）",
                   "meaning": "How's the weather?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "Unit 1 天氣（主詞 It）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ɪts hɑt/、/ˈsʌni/、/ˈklaʊdi/",
                   "meaning": "It's hot / sunny / cloudy.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "Unit 2 感覺（主詞 I）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ɑr ju ˈhʌŋɡri/（Yes/No 句尾上揚）",
                   "meaning": "Are you hungry / thirsty?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "Unit 2 感覺（主詞 I）",
-                  "pronunciation": "English",
+                  "pronunciation": "/aɪm ˈhʌŋɡri/、/ˈθɝsti/、/ˈhæpi/",
                   "meaning": "I'm hungry / thirsty / happy.",
                   "lang": "en-US"
                 }
@@ -479,7 +557,33 @@
             "feedbackCorrect": "完全正確！天氣用 It's cloudy.，自己的感覺用 I'm happy.。",
             "feedbackRetry": "記得「天氣用 It、感覺用 I」，檢查看看有沒有對調喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/english#u3"
+          "factGroundingSourceId": "115-s1/g4/english#u3",
+          "warmupChecks": [
+            {
+              "prompt": "想表達「天氣多雲」和「我很開心」，下列哪一組句子完全正確？",
+              "options": [
+                "I'm cloudy. / It's happy.",
+                "It's cloudy. / I'm happy.",
+                "They're cloudy. / You're happy.",
+                "It's happy. / I'm cloudy."
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "完全正確！天氣用 It's cloudy.，自己的感覺用 I'm happy.。",
+              "feedbackRetry": "記得「天氣用 It、感覺用 I」，檢查看看有沒有對調喔！"
+            },
+            {
+              "prompt": "要同時介紹「外面在下雨」和「我覺得很渴」，哪一組主詞搭配正確？",
+              "options": [
+                "I'm rainy. / It's thirsty.",
+                "It's rainy. / It's thirsty.",
+                "It's rainy. / I'm thirsty.",
+                "I'm rainy. / I'm thirsty."
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！天氣用 It's，自己的感覺用 I'm。",
+              "feedbackRetry": "先分清楚誰是天氣（It's）、誰是人的感覺（I'm）再配對喔！"
+            }
+          ]
         }
       ]
     },
@@ -509,25 +613,25 @@
               "cards": [
                 {
                   "phrase": "單數（只有 1 個）",
-                  "pronunciation": "English",
+                  "pronunciation": "/hwɑts ðɪs/（th 讀 /ð/，i 讀短音 /ɪ/）",
                   "meaning": "What's this?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "單數（只有 1 個）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ən ˈæpəl/、/ə bəˈnænə/（母音前用 an）",
                   "meaning": "It's an apple. / a banana.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "複數（2 個以上）",
-                  "pronunciation": "English",
+                  "pronunciation": "/hwɑt ɑr ðiz/（these 母音長音 /i/）",
                   "meaning": "What are these?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "複數（2 個以上）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ðɛr ˈæpəlz/、/bəˈnænəz/（-s 讀 /z/）",
                   "meaning": "They're apples. / bananas.",
                   "lang": "en-US"
                 }
@@ -599,7 +703,33 @@
             "feedbackCorrect": "答對了！複數指示代名詞 These 搭配 are 和複數名詞 grapes。",
             "feedbackRetry": "複數「這些」要用 These are，而且不可加上單數的 a 喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/english#u4"
+          "factGroundingSourceId": "115-s1/g4/english#u4",
+          "warmupChecks": [
+            {
+              "prompt": "想表達「這些是葡萄」，下列哪一個英文句子完全正確？",
+              "options": [
+                "This is grapes.",
+                "These are a grapes.",
+                "These are grapes.",
+                "It's grapes."
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！複數指示代名詞 These 搭配 are 和複數名詞 grapes。",
+              "feedbackRetry": "複數「這些」要用 These are，而且不可加上單數的 a 喔！"
+            },
+            {
+              "prompt": "桌上放著兩顆蘋果，指著它們說「這些是蘋果」，哪一句單複數用法正確？",
+              "options": [
+                "They're an apples.",
+                "They're apples.",
+                "They're apple.",
+                "It's apples."
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！複數物品用 They're，不加 an，名詞字尾加 -s。",
+              "feedbackRetry": "複數時不能留著 an，也別忘記幫名詞 apple 加上字尾 -s 喔！"
+            }
+          ]
         }
       ]
     },
@@ -629,25 +759,25 @@
               "cards": [
                 {
                   "phrase": "禮貌接受對方好意",
-                  "pronunciation": "English",
+                  "pronunciation": "/jɛs, pliz/（ea 讀長母音 /i/）",
                   "meaning": "Yes, please.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "禮貌接受對方好意",
-                  "pronunciation": "English",
+                  "pronunciation": "/aɪ wɑnt sʌm ˈpitsə, pliz/（zz 讀 /ts/）",
                   "meaning": "I want some pizza, please.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "禮貌婉拒對方好意",
-                  "pronunciation": "English",
+                  "pronunciation": "/no, θæŋk ju/（th 咬舌無聲 /θ/）",
                   "meaning": "No, thank you.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "禮貌婉拒對方好意",
-                  "pronunciation": "English",
+                  "pronunciation": "No, thank you. 語氣緩和有禮",
                   "meaning": "（不用了，謝謝你。）",
                   "lang": "en-US"
                 }
@@ -718,7 +848,33 @@
             "feedbackCorrect": "完全正確！禮貌婉拒別人提供的食物或飲料時，說 No, thank you.。",
             "feedbackRetry": "拒絕別人的好意時要加上感謝，是「No, thank you.」喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/english#u5"
+          "factGroundingSourceId": "115-s1/g4/english#u5",
+          "warmupChecks": [
+            {
+              "prompt": "朋友端出果汁問你：\"Do you want some juice?\"，如果你不想喝，最有禮貌的回答是哪一句？",
+              "options": [
+                "No, I am.",
+                "Yes, it is.",
+                "Yes, I don't.",
+                "No, thank you."
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！禮貌婉拒別人提供的食物或飲料時，說 No, thank you.。",
+              "feedbackRetry": "拒絕別人的好意時要加上感謝，是「No, thank you.」喔！"
+            },
+            {
+              "prompt": "在早餐店想禮貌詢問「你想要一些牛奶嗎？」，哪一句文法完全正確？",
+              "options": [
+                "Are you want some milk?",
+                "Do you want a milks?",
+                "Are you want a milks?",
+                "Do you want some milk?"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！want 是一般動詞要用 Do you...，不可數的 milk 用 some。",
+              "feedbackRetry": "want 不能配 Are you，而且牛奶不可數，要用 some milk 喔！"
+            }
+          ]
         }
       ]
     },
@@ -748,25 +904,25 @@
               "cards": [
                 {
                   "phrase": "be 動詞疑問句（Are you）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˈθɝsti/、/ˈhʌŋɡri/、/ˈhæpi/",
                   "meaning": "接形容詞：thirsty, hungry, happy",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "be 動詞疑問句（Are you）",
-                  "pronunciation": "English",
+                  "pronunciation": "/ɑr ju ˈθɝsti/（句尾語調上揚）",
                   "meaning": "Are you thirsty?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "助動詞疑問句（Do you）",
-                  "pronunciation": "English",
+                  "pronunciation": "/du ju/ + /wɑnt/（a 在 w 後讀 /ɑ/）",
                   "meaning": "接一般動詞：want",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "助動詞疑問句（Do you）",
-                  "pronunciation": "English",
+                  "pronunciation": "/du ju wɑnt sʌm ˈwɔtɚ/（句尾上揚）",
                   "meaning": "Do you want some water?",
                   "lang": "en-US"
                 }
@@ -837,7 +993,33 @@
             "feedbackCorrect": "完全正確！抓到這個詞性規則，英文疑問句就再也不會用錯囉！",
             "feedbackRetry": "比較看看兩個句子裡關鍵字「hungry（形容詞）」和「want（動詞）」的詞性差異喔！"
           },
-          "factGroundingSourceId": "115-s1/g4/english#u6"
+          "factGroundingSourceId": "115-s1/g4/english#u6",
+          "warmupChecks": [
+            {
+              "prompt": "為什麼問「你餓了嗎？」說 \"Are you hungry?\"，問「你想要一些水嗎？」卻說 \"Do you want some water?\"？",
+              "options": [
+                "因為 hungry 是形容詞配 Are",
+                "因為只有水才需要用 Do",
+                "兩者可以隨便交換使用",
+                "因為早上用 Are，下午用 Do"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！抓到這個詞性規則，英文疑問句就再也不會用錯囉！",
+              "feedbackRetry": "比較看看兩個句子裡關鍵字「hungry（形容詞）」和「want（動詞）」的詞性差異喔！"
+            },
+            {
+              "prompt": "下面哪一組問句與名詞寫法完全正確，沒有混用 Do/Are 或可數名詞錯誤？",
+              "options": [
+                "Are you thirsty? / some rice",
+                "Do you thirsty? / some rice",
+                "Are you thirsty? / a rices",
+                "Do you thirsty? / a rices"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！thirsty 是形容詞配 Are you，米飯不可數用 some rice。",
+              "feedbackRetry": "形容詞 thirsty 要搭配 be 動詞 Are，米飯 rice 也不能加 a 或 s 喔！"
+            }
+          ]
         }
       ]
     }

@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "整百與整千",
-                  "pronunciation": "English",
+                  "pronunciation": "/fɔr ˈhʌndrəd/（hundred 重音在 hun-）",
                   "meaning": "four hundred (400)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "整百與整千",
-                  "pronunciation": "English",
+                  "pronunciation": "/wʌn ˈθaʊzənd/（th 咬舌無聲 /θ/，ou 讀 /aʊ/）",
                   "meaning": "one thousand (1000)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "幾百幾十",
-                  "pronunciation": "English",
+                  "pronunciation": "/tu ˈhʌndrəd ənd ˈfɪfti/（and 輕讀 /ənd/）",
                   "meaning": "two hundred and fifty (250)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "幾百幾十",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˈsɛvən ˈhʌndrəd ənd ˈeti/（eighty 字尾短 /i/）",
                   "meaning": "seven hundred and eighty (780)",
                   "lang": "en-US"
                 }
@@ -120,7 +120,33 @@
             "feedbackCorrect": "答對了！1,000 就是 one thousand。",
             "feedbackRetry": "「百」是 hundred，「千」則是 thousand 喔！"
           },
-          "factGroundingSourceId": "115-s2/g5/english#u0"
+          "factGroundingSourceId": "115-s2/g5/english#u0",
+          "warmupChecks": [
+            {
+              "prompt": "從 999 再加 1 變成「1,000」時，英文怎麼說？",
+              "options": [
+                "one hundred",
+                "nine hundred and ninety",
+                "ten thousand",
+                "one thousand"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！1,000 就是 one thousand。",
+              "feedbackRetry": "「百」是 hundred，「千」則是 thousand 喔！"
+            },
+            {
+              "prompt": "標示牌上寫著數字「780」和「400」，下列哪一組英文完全正確？",
+              "options": [
+                "seven hundred and eighteen / forty",
+                "seven hundred and eighty / four hundred",
+                "seven hundred and eighty / forty",
+                "seven hundred and eighteen / four hundred"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！780 結尾是 eighty，400 是 four hundred。",
+              "feedbackRetry": "eighteen 是 18、forty 是 40，別漏看整十和整百的差異喔！"
+            }
+          ]
         }
       ]
     },
@@ -150,25 +176,25 @@
               "cards": [
                 {
                   "phrase": "身體部位字彙",
-                  "pronunciation": "English",
+                  "pronunciation": "head /hɛd/（ea 短音 /ɛ/）、nose /noz/",
                   "meaning": "head (頭) / nose (鼻子)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "身體部位字彙",
-                  "pronunciation": "English",
+                  "pronunciation": "hands /hændz/、leg /lɛɡ/（e 短音 /ɛ/）",
                   "meaning": "hands (手) / leg (腿)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "關心與表達疼痛",
-                  "pronunciation": "English",
+                  "pronunciation": "/hwɑts rɔŋ/（wrong 開頭 w 不發音）",
                   "meaning": "What's wrong?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "關心與表達疼痛",
-                  "pronunciation": "English",
+                  "pronunciation": "/maɪ lɛɡ hɝts/（ur 讀捲舌音 /ɝ/）",
                   "meaning": "My leg hurts.",
                   "lang": "en-US"
                 }
@@ -239,7 +265,33 @@
             "feedbackCorrect": "答對了！用「My leg hurts.」清楚表達腿痛！",
             "feedbackRetry": "找一個包含「leg（腿）」和「hurts（痛）」的句子喔！"
           },
-          "factGroundingSourceId": "115-s2/g5/english#u1"
+          "factGroundingSourceId": "115-s2/g5/english#u1",
+          "warmupChecks": [
+            {
+              "prompt": "同學問你：\"What's wrong?\" 如果你跑步跌倒「腿痛」，該怎麼回答？",
+              "options": [
+                "My leg hurts.",
+                "What day is today?",
+                "Yes, I am fine.",
+                "I like running."
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！用「My leg hurts.」清楚表達腿痛！",
+              "feedbackRetry": "找一個包含「leg（腿）」和「hurts（痛）」的句子喔！"
+            },
+            {
+              "prompt": "保健室阿姨關心你：\"What's wrong?\" 哪一個回答最適合說明身體不適？",
+              "options": [
+                "Yes, I am fine.",
+                "No, thank you.",
+                "My head hurts.",
+                "It's Monday today."
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！What's wrong? 不是 Yes/No 問句，要直接說哪裡不舒服。",
+              "feedbackRetry": "這句是在問「怎麼了？」，要用 My + 身體部位 + hurts. 說明狀況喔！"
+            }
+          ]
         }
       ]
     },
@@ -269,25 +321,25 @@
               "cards": [
                 {
                   "phrase": "詢問你 (you)",
-                  "pronunciation": "English",
+                  "pronunciation": "headache /ˈhɛdˌek/（ch 讀 /k/，非 /tʃ/）",
                   "meaning": "Do you have a headache?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "詢問你 (you)",
-                  "pronunciation": "English",
+                  "pronunciation": "/jɛs, aɪ du/、/no, aɪ dont/",
                   "meaning": "Yes, I do. / No, I don't.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "詢問他／她 (he/she/Amy)",
-                  "pronunciation": "English",
+                  "pronunciation": "fever /ˈfivɚ/（第一個 e 讀長母音 /i/）",
                   "meaning": "Does Amy have a fever?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "詢問他／她 (he/she/Amy)",
-                  "pronunciation": "English",
+                  "pronunciation": "have /hæv/（a 讀蝴蝶音 /æ/，v 輕咬下唇）",
                   "meaning": "助動詞後要用原形 have",
                   "lang": "en-US"
                 }
@@ -358,7 +410,33 @@
             "feedbackCorrect": "完全正確！Does 開頭後面的動詞必須還原為原形 have！",
             "feedbackRetry": "Tom 是單數第三人稱，助動詞要用 Does，而且後面動詞要變回原形 have 喔！"
           },
-          "factGroundingSourceId": "115-s2/g5/english#u2"
+          "factGroundingSourceId": "115-s2/g5/english#u2",
+          "warmupChecks": [
+            {
+              "prompt": "想問「Tom 有沒有牙痛（a toothache）？」時，哪一個英文問句完全正確？",
+              "options": [
+                "Do Tom has a toothache?",
+                "Does Tom have a toothache?",
+                "Does Tom has a toothache?",
+                "Is Tom have a toothache?"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "完全正確！Does 開頭後面的動詞必須還原為原形 have！",
+              "feedbackRetry": "Tom 是單數第三人稱，助動詞要用 Does，而且後面動詞要變回原形 have 喔！"
+            },
+            {
+              "prompt": "問句：\"Do you have a headache?\" 如果你真的頭痛，哪一個肯定簡答正確？",
+              "options": [
+                "Yes, I do.",
+                "Yes, I am.",
+                "Yes, I does.",
+                "Yes, I have."
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！Do you 問句的肯定簡答要配合主詞 I 使用 do。",
+              "feedbackRetry": "用 Do 開頭的問句就要用 do 簡答，主詞 I 不能配 does 或 am 喔！"
+            }
+          ]
         }
       ]
     },
@@ -388,25 +466,25 @@
               "cards": [
                 {
                   "phrase": "What's wrong?",
-                  "pronunciation": "English",
+                  "pronunciation": "throat /θrot/（th 無聲 /θ/）、hurts /hɝts/",
                   "meaning": "My throat hurts.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "What's wrong?",
-                  "pronunciation": "English",
+                  "pronunciation": "has /hæz/、cold /kold/（o 讀雙母音 /o/）",
                   "meaning": "She has a cold.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "Do you have...?",
-                  "pronunciation": "English",
+                  "pronunciation": "/jɛs, aɪ du/（肯定簡答不縮寫）",
                   "meaning": "Yes, I do.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "Do you have...?",
-                  "pronunciation": "English",
+                  "pronunciation": "/no, aɪ dont/（don't 含雙母音 /o/）",
                   "meaning": "No, I don't.",
                   "lang": "en-US"
                 }
@@ -476,7 +554,33 @@
             "feedbackCorrect": "答對了！cheese, chin, chicken 都以 ch 開頭。",
             "feedbackRetry": "找三個單字字首都是 ch 的那一組喔！"
           },
-          "factGroundingSourceId": "115-s2/g5/english#u3"
+          "factGroundingSourceId": "115-s2/g5/english#u3",
+          "warmupChecks": [
+            {
+              "prompt": "請選出開頭皆為「ch」音組（與 chair 同音）的一組單字：",
+              "options": [
+                "sheep, shirt, fish",
+                "whale, wheel, white",
+                "cheese, chin, chicken",
+                "sing, ring, wing"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！cheese, chin, chicken 都以 ch 開頭。",
+              "feedbackRetry": "找三個單字字首都是 ch 的那一組喔！"
+            },
+            {
+              "prompt": "完成肯定句：\"He ___ a toothache today.\" 空格應該填入哪一個動詞？",
+              "options": [
+                "have",
+                "are",
+                "does",
+                "has"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！肯定句沒有助動詞，第三人稱單數 He 要用 has。",
+              "feedbackRetry": "這句是肯定句、沒有 Does，所以要改成第三人稱單數形式喔！"
+            }
+          ]
         }
       ]
     },
@@ -506,25 +610,25 @@
               "cards": [
                 {
                   "phrase": "點餐問與答",
-                  "pronunciation": "English",
+                  "pronunciation": "would /wʊd/（l 不發音）、dinner /ˈdɪnɚ/",
                   "meaning": "What would you like for dinner?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "點餐問與答",
-                  "pronunciation": "English",
+                  "pronunciation": "noodles /ˈnudəlz/（oo 長音 /u/，字尾 /z/）",
                   "meaning": "I'd like some noodles, please.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "接受或禮貌婉拒",
-                  "pronunciation": "English",
+                  "pronunciation": "/wʊd ju laɪk sʌm dʒus/（ui 讀長 /u/）",
                   "meaning": "Would you like some juice?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "接受或禮貌婉拒",
-                  "pronunciation": "English",
+                  "pronunciation": "/no, θæŋk ju/（thank nk 讀 /ŋk/）",
                   "meaning": "No, thank you.",
                   "lang": "en-US"
                 }
@@ -594,7 +698,33 @@
             "feedbackCorrect": "答對了！fish 字尾是 sh，sandwich 字尾則是 ch。",
             "feedbackRetry": "注意看四個單字的最後兩個字母，哪一個是 sh 呢？"
           },
-          "factGroundingSourceId": "115-s2/g5/english#u4"
+          "factGroundingSourceId": "115-s2/g5/english#u4",
+          "warmupChecks": [
+            {
+              "prompt": "在「rice, chicken, sandwich, fish」四個食物單字中，哪一個字尾含有「sh」音組？",
+              "options": [
+                "rice",
+                "chicken",
+                "sandwich",
+                "fish"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！fish 字尾是 sh，sandwich 字尾則是 ch。",
+              "feedbackRetry": "注意看四個單字的最後兩個字母，哪一個是 sh 呢？"
+            },
+            {
+              "prompt": "在下面四個食物單字中，哪一個配對的中文意思與字尾音組完全正確？",
+              "options": [
+                "lunch（早餐）／ fish（-ch）",
+                "breakfast（早餐）／ sandwich（-ch）",
+                "lunch（午餐）／ fish（-ch）",
+                "breakfast（午餐）／ sandwich（-sh）"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！breakfast 是早餐，sandwich 字尾是 -ch 音組。",
+              "feedbackRetry": "lunch 是午餐、breakfast 是早餐，fish 字尾是 -sh 不是 -ch 喔！"
+            }
+          ]
         }
       ]
     },
@@ -624,25 +754,25 @@
               "cards": [
                 {
                   "phrase": "單數物品",
-                  "pronunciation": "English",
+                  "pronunciation": "whose /huz/（w 不發音）、backpack /ˈbækˌpæk/",
                   "meaning": "Whose backpack is that?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "單數物品",
-                  "pronunciation": "English",
+                  "pronunciation": "Kevin's /ˈkɛvɪnz/、mine /maɪn/（i_e 讀 /aɪ/）",
                   "meaning": "It's Kevin's. / It's mine.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "複數物品 (glasses)",
-                  "pronunciation": "English",
+                  "pronunciation": "glasses /ˈɡlæsɪz/（字尾 -es 讀 /ɪz/）",
                   "meaning": "Whose glasses are these?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "複數物品 (glasses)",
-                  "pronunciation": "English",
+                  "pronunciation": "Mom's /mɑmz/（'s 在鼻音 m 後讀 /z/）",
                   "meaning": "They are Mom's.",
                   "lang": "en-US"
                 }
@@ -712,7 +842,33 @@
             "feedbackCorrect": "答對了！端午節看龍舟賽（dragon boat races）和吃粽子（rice dumplings）。",
             "feedbackRetry": "找找看哪一句有出現 dragon boat（龍舟）和 rice dumplings（粽子）！"
           },
-          "factGroundingSourceId": "115-s2/g5/english#u5"
+          "factGroundingSourceId": "115-s2/g5/english#u5",
+          "warmupChecks": [
+            {
+              "prompt": "下列哪一個句子最正確地描述了「The Dragon Boat Festival（端午節）」的傳統活動？",
+              "options": [
+                "People watch dragon boat races and eat rice dumplings.",
+                "People go trick-or-treating.",
+                "People look for Easter eggs.",
+                "People decorate Christmas trees."
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！端午節看龍舟賽（dragon boat races）和吃粽子（rice dumplings）。",
+              "feedbackRetry": "找找看哪一句有出現 dragon boat（龍舟）和 rice dumplings（粽子）！"
+            },
+            {
+              "prompt": "看到一副媽媽的眼鏡，問答「Whose glasses ___ these? — ___ Mom's.」該怎麼填？",
+              "options": [
+                "is / It's",
+                "are / They",
+                "are / They're",
+                "is / They're"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！glasses 習慣用複數，配 are 與 They're（They are）。",
+              "feedbackRetry": "眼鏡有兩片鏡片在英文視為複數，要用 are 和 They're 喔！"
+            }
+          ]
         }
       ]
     },
@@ -742,25 +898,25 @@
               "cards": [
                 {
                   "phrase": "亞洲常見餐具",
-                  "pronunciation": "English",
+                  "pronunciation": "chopsticks /ˈtʃɑpˌstɪks/（ch 讀 /tʃ/）",
                   "meaning": "chopsticks (筷子)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "亞洲常見餐具",
-                  "pronunciation": "English",
+                  "pronunciation": "Taiwan /ˌtaɪˈwɑn/、Japan /dʒəˈpæn/",
                   "meaning": "如臺灣、日本飲食文化",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "歐美西餐餐具",
-                  "pronunciation": "English",
+                  "pronunciation": "fork /fɔrk/、knife /naɪf/（k 不發音）",
                   "meaning": "a fork and a knife (刀叉)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "歐美西餐餐具",
-                  "pronunciation": "English",
+                  "pronunciation": "tradition /trəˈdɪʃən/（-tion 讀 /ʃən/）",
                   "meaning": "理解並尊重不同傳統",
                   "lang": "en-US"
                 }
@@ -831,7 +987,33 @@
             "feedbackCorrect": "太棒了！whale 和 white 都以 wh 開頭，屬於同一組拼讀規則！",
             "feedbackRetry": "仔細看兩個字開頭或結尾的雙字母組合是不是完全一樣喔！"
           },
-          "factGroundingSourceId": "115-s2/g5/english#u6"
+          "factGroundingSourceId": "115-s2/g5/english#u6",
+          "warmupChecks": [
+            {
+              "prompt": "下面哪一組兩個單字「含有相同的子音拼讀音組」？",
+              "options": [
+                "shop / chair",
+                "whale / white",
+                "photo / thumb",
+                "sing / think"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "太棒了！whale 和 white 都以 wh 開頭，屬於同一組拼讀規則！",
+              "feedbackRetry": "仔細看兩個字開頭或結尾的雙字母組合是不是完全一樣喔！"
+            },
+            {
+              "prompt": "服務生問你：\"What would you like for dinner?\" 哪一個回答最合乎情境？",
+              "options": [
+                "I'd like some noodles, please.",
+                "It's Amy's cap.",
+                "Yes, I do.",
+                "It's under the table."
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！點餐問晚餐想吃什麼，回答 I'd like + 食物最自然。",
+              "feedbackRetry": "看清楚問句是在點晚餐，不要回答物品歸屬或 Yes/No 喔！"
+            }
+          ]
         }
       ]
     }

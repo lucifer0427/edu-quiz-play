@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "形狀相同（大小不同）",
-                  "pronunciation": "English",
+                  "pronunciation": "Cc /siː/ · Oo /oʊ/ · Ss /ɛs/",
                   "meaning": "C / c、O / o、S / s",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "形狀相同（大小不同）",
-                  "pronunciation": "English",
+                  "pronunciation": "big /bɪɡ/ · small /smɔːl/ · 高低位置不同",
                   "meaning": "只差在格線高低與大小",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "容易混淆的方向雙胞胎",
-                  "pronunciation": "English",
+                  "pronunciation": "b /biː/（圓肚向右）· d /diː/（圓肚向左）",
                   "meaning": "b 肚子向右、d 肚子向左",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "容易混淆的方向雙胞胎",
-                  "pronunciation": "English",
+                  "pronunciation": "p /piː/（圓圈向右）· q /kjuː/（圓圈向左）",
                   "meaning": "p 圓圈向右、q 圓圈向左",
                   "lang": "en-US"
                 }
@@ -120,7 +120,33 @@
             "feedbackCorrect": "答對了！G 的小寫就是 g。",
             "feedbackRetry": "注意 b/d 和 p/q 是不同的字母喔，M 的小寫則是 m 不是 w。"
           },
-          "factGroundingSourceId": "115-s1/g3/english#u0"
+          "factGroundingSourceId": "115-s1/g3/english#u0",
+          "warmupChecks": [
+            {
+              "prompt": "下面哪一組英文字母的大小寫配對「完全正確」？",
+              "options": [
+                "G - g",
+                "M - w",
+                "P - q",
+                "B - d"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！G 的小寫就是 g。",
+              "feedbackRetry": "注意 b/d 和 p/q 是不同的字母喔，M 的小寫則是 m 不是 w。"
+            },
+            {
+              "prompt": "關於小寫字母「b」和「d」的關係，下面哪一個說明最正確？",
+              "options": [
+                "它們是同一個字母的大小寫",
+                "它們是兩個不同的小寫字母",
+                "它們都可以代表大寫 B",
+                "它們的圓肚都朝同一個方向"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！b 配 B，d 配 D，只是小寫長得左右對稱，並不是大小寫關係。",
+              "feedbackRetry": "記得 b 的大寫是 B、d 的大寫是 D，兩者是不同字母喔！"
+            }
+          ]
         }
       ]
     },
@@ -221,7 +247,33 @@
             "feedbackCorrect": "答對了！用「How old are you?」詢問對方幾歲。",
             "feedbackRetry": "問年齡的句子裡會有「old（幾歲）」這個字喔！"
           },
-          "factGroundingSourceId": "115-s1/g3/english#u1"
+          "factGroundingSourceId": "115-s1/g3/english#u1",
+          "warmupChecks": [
+            {
+              "prompt": "想知道新朋友今年幾歲，應該用哪一句英文提問？",
+              "options": [
+                "What color is it?",
+                "How old are you?",
+                "Thank you!",
+                "Happy birthday!"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！用「How old are you?」詢問對方幾歲。",
+              "feedbackRetry": "問年齡的句子裡會有「old（幾歲）」這個字喔！"
+            },
+            {
+              "prompt": "有人問你「How old are you?」，哪一個回答才符合問題意思？",
+              "options": [
+                "I am fine, thank you.",
+                "I am happy today.",
+                "I am nine years old.",
+                "Goodbye, see you!"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！How old are you? 在問年齡，要回答歲數而不是心情或近況。",
+              "feedbackRetry": "看清楚句子裡有 old，代表對方想知道你「幾歲」喔！"
+            }
+          ]
         }
       ]
     },
@@ -251,25 +303,25 @@
               "cards": [
                 {
                   "phrase": "心情情緒詞",
-                  "pronunciation": "English",
+                  "pronunciation": "happy /ˈhæp.i/ · 重音在第一音節",
                   "meaning": "happy（開心的）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "心情情緒詞",
-                  "pronunciation": "English",
+                  "pronunciation": "sad /sæd/ · angry /ˈæŋ.ɡri/",
                   "meaning": "sad（難過的）、angry（生氣的）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "身體感受詞",
-                  "pronunciation": "English",
+                  "pronunciation": "tired /taɪərd/ · 雙母音 /aɪə/",
                   "meaning": "tired（累的）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "身體感受詞",
-                  "pronunciation": "English",
+                  "pronunciation": "hungry /ˈhʌŋ.ɡri/ · 重音在前",
                   "meaning": "hungry（肚子餓的）",
                   "lang": "en-US"
                 }
@@ -339,7 +391,33 @@
             "feedbackCorrect": "答對了！hungry 就是「肚子餓的」。",
             "feedbackRetry": "happy 是開心、eight 是八歲、fine 是很好，哪一個才是「餓了」呢？"
           },
-          "factGroundingSourceId": "115-s1/g3/english#u2"
+          "factGroundingSourceId": "115-s1/g3/english#u2",
+          "warmupChecks": [
+            {
+              "prompt": "快到午餐時間肚子好餓，下面哪一句英文表示「我肚子餓了」？",
+              "options": [
+                "I am happy.",
+                "I am eight.",
+                "I am hungry.",
+                "I am fine."
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！hungry 就是「肚子餓的」。",
+              "feedbackRetry": "happy 是開心、eight 是八歲、fine 是很好，哪一個才是「餓了」呢？"
+            },
+            {
+              "prompt": "跑完操場好累想說「我累了」，下面哪一句把正確的情緒詞放進空格？",
+              "options": [
+                "I am tired.",
+                "I am blue.",
+                "I am seven.",
+                "I am yellow."
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！tired 是形容身體感受的詞，不能放顏色或數字喔！",
+              "feedbackRetry": "blue 是顏色、seven 是數字，哪一個才是「累的」呢？"
+            }
+          ]
         }
       ]
     },
@@ -369,25 +447,25 @@
               "cards": [
                 {
                   "phrase": "How are you?",
-                  "pronunciation": "English",
+                  "pronunciation": "How are you? /haʊ ɑːr juː/ · 句尾語調自然",
                   "meaning": "問心情或近況（你好嗎？）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "How are you?",
-                  "pronunciation": "English",
+                  "pronunciation": "I am fine, thank you. /aɪ æm faɪn θæŋk juː/",
                   "meaning": "答：I am fine, thank you.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "How old are you?",
-                  "pronunciation": "English",
+                  "pronunciation": "How old are you? /haʊ oʊld ɑːr juː/",
                   "meaning": "問年齡（你幾歲？）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "How old are you?",
-                  "pronunciation": "English",
+                  "pronunciation": "I am nine years old. /aɪ æm naɪn jɪərz oʊld/",
                   "meaning": "答：I am nine years old.",
                   "lang": "en-US"
                 }
@@ -457,7 +535,33 @@
             "feedbackCorrect": "答對了！回答「I am fine, thank you.」既禮貌又道地。",
             "feedbackRetry": "「How are you?」是在問你好不好，不是問幾歲喔！"
           },
-          "factGroundingSourceId": "115-s1/g3/english#u3"
+          "factGroundingSourceId": "115-s1/g3/english#u3",
+          "warmupChecks": [
+            {
+              "prompt": "同學問你「How are you?」時，下面哪一個回答最有禮貌且正確？",
+              "options": [
+                "I am ten.",
+                "Happy birthday!",
+                "It is a ball.",
+                "I am fine, thank you."
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！回答「I am fine, thank you.」既禮貌又道地。",
+              "feedbackRetry": "「How are you?」是在問你好不好，不是問幾歲喔！"
+            },
+            {
+              "prompt": "想用英文表達「我好開心」，哪一個句子挑選的單字意思完全正確？",
+              "options": [
+                "I am angry.",
+                "I am hungry.",
+                "I am sad.",
+                "I am happy."
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！先想清楚每個小寫單字的中文意思：happy 才是開心的。",
+              "feedbackRetry": "再對照一次：sad 難過、angry 生氣、hungry 餓，哪個是開心？"
+            }
+          ]
         }
       ]
     },
@@ -487,25 +591,25 @@
               "cards": [
                 {
                   "phrase": "問這是什麼？",
-                  "pronunciation": "English",
+                  "pronunciation": "What is this? /wʌt ɪz ðɪs/ · th 輕吐舌",
                   "meaning": "What is this?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "問這是什麼？",
-                  "pronunciation": "English",
+                  "pronunciation": "It is a robot. /ɪt ɪz ə ˈroʊ.bɑːt/",
                   "meaning": "答：It is a robot.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "確認是不是某玩具？",
-                  "pronunciation": "English",
+                  "pronunciation": "Is it a ball? /ɪz ɪt ə bɔːl/ · 問句尾音上揚",
                   "meaning": "Is it a ball?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "確認是不是某玩具？",
-                  "pronunciation": "English",
+                  "pronunciation": "Yes, it is. /jɛs ɪt ɪz/",
                   "meaning": "答：Yes, it is.",
                   "lang": "en-US"
                 }
@@ -575,7 +679,33 @@
             "feedbackCorrect": "答對了！kite 就是風箏。",
             "feedbackRetry": "ball 是球、doll 是洋娃娃、car 是車子，剩下一種就是風箏喔！"
           },
-          "factGroundingSourceId": "115-s1/g3/english#u4"
+          "factGroundingSourceId": "115-s1/g3/english#u4",
+          "warmupChecks": [
+            {
+              "prompt": "天氣晴朗微風吹來，適合去公園放飛天空的玩具「風箏」英文是什麼？",
+              "options": [
+                "kite",
+                "doll",
+                "car",
+                "ball"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！kite 就是風箏。",
+              "feedbackRetry": "ball 是球、doll 是洋娃娃、car 是車子，剩下一種就是風箏喔！"
+            },
+            {
+              "prompt": "朋友指著桌上的機器人問「Is it a robot?」，哪一個肯定回答最正確？",
+              "options": [
+                "Yes, I am.",
+                "Yes, it is.",
+                "I am eight.",
+                "Yes, you are."
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！機器人是物品，問句用 it，回答也要用 it 搭配 is。",
+              "feedbackRetry": "物品不能用 I am 來回答，找找看有 it 的選項！"
+            }
+          ]
         }
       ]
     },
@@ -605,25 +735,25 @@
               "cards": [
                 {
                   "phrase": "顏色問答",
-                  "pronunciation": "English",
+                  "pronunciation": "What color is it? /wʌt ˈkʌl.ər ɪz ɪt/",
                   "meaning": "問：What color is it?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "顏色問答",
-                  "pronunciation": "English",
+                  "pronunciation": "red /rɛd/ · blue /bluː/",
                   "meaning": "答：It is red / blue.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "聖誕節慶",
-                  "pronunciation": "English",
+                  "pronunciation": "Merry Christmas! /ˈmɛr.i ˈkrɪs.məs/ · t 靜音",
                   "meaning": "Merry Christmas!",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "聖誕節慶",
-                  "pronunciation": "English",
+                  "pronunciation": "gift /ɡɪft/ · 字尾 ft 輕快連讀",
                   "meaning": "裝飾聖誕樹、交換禮物（gift）",
                   "lang": "en-US"
                 }
@@ -693,7 +823,33 @@
             "feedbackCorrect": "答對了！blue 是藍色、yellow 是黃色。",
             "feedbackRetry": "red 和 green 是聖誕節常見的紅和綠喔，再找找藍色與黃色！"
           },
-          "factGroundingSourceId": "115-s1/g3/english#u5"
+          "factGroundingSourceId": "115-s1/g3/english#u5",
+          "warmupChecks": [
+            {
+              "prompt": "晴朗天空的「藍色」和向日葵的「黃色」，英文分別是哪一組？",
+              "options": [
+                "red and green",
+                "blue and yellow",
+                "black and white",
+                "green and blue"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！blue 是藍色、yellow 是黃色。",
+              "feedbackRetry": "red 和 green 是聖誕節常見的紅和綠喔，再找找藍色與黃色！"
+            },
+            {
+              "prompt": "如果蘋果是「紅色」、樹葉是「綠色」，英文依序應該怎麼配對？",
+              "options": [
+                "red、green",
+                "blue、red",
+                "green、red",
+                "yellow、blue"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！紅色是 red，綠色是 green，順序和顏色都沒記反。",
+              "feedbackRetry": "念一次單字確認順序：紅 red、藍 blue、黃 yellow、綠 green。"
+            }
+          ]
         }
       ]
     },
@@ -723,25 +879,25 @@
               "cards": [
                 {
                   "phrase": "情緒 & 數字",
-                  "pronunciation": "English",
+                  "pronunciation": "happy /ˈhæp.i/ · sad /sæd/ · tired /taɪərd/ · hungry /ˈhʌŋ.ɡri/",
                   "meaning": "happy, sad, tired, hungry",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "情緒 & 數字",
-                  "pronunciation": "English",
+                  "pronunciation": "one /wʌn/ ~ ten /tɛn/ · 注意 three 吐舌音",
                   "meaning": "one ~ ten（問答年齡）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "玩具 & 顏色",
-                  "pronunciation": "English",
+                  "pronunciation": "ball /bɔːl/ · doll /dɑːl/ · kite /kaɪt/ · car /kɑːr/ · robot /ˈroʊ.bɑːt/",
                   "meaning": "ball, doll, kite, car, robot",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "玩具 & 顏色",
-                  "pronunciation": "English",
+                  "pronunciation": "red /rɛd/ · blue /bluː/ · yellow /ˈjɛl.oʊ/ · green /ɡriːn/",
                   "meaning": "red, blue, yellow, green",
                   "lang": "en-US"
                 }
@@ -811,7 +967,33 @@
             "feedbackCorrect": "太棒了！red, blue, yellow, green 都是顏色單字，準備好挑戰 Review 2 了！",
             "feedbackRetry": "第一組是玩具、第三組是情緒、第四組是數字喔，哪一組才是顏色呢？"
           },
-          "factGroundingSourceId": "115-s1/g3/english#u6"
+          "factGroundingSourceId": "115-s1/g3/english#u6",
+          "warmupChecks": [
+            {
+              "prompt": "下面哪一組英文單字全部都屬於「常見顏色（Colors）」？",
+              "options": [
+                "ball, doll, kite, car",
+                "happy, sad, angry, tired",
+                "red, blue, yellow, green",
+                "six, seven, eight, nine"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "太棒了！red, blue, yellow, green 都是顏色單字，準備好挑戰 Review 2 了！",
+              "feedbackRetry": "第一組是玩具、第三組是情緒、第四組是數字喔，哪一組才是顏色呢？"
+            },
+            {
+              "prompt": "同學拿起一顆球問「What color is it?」，下面哪一個回答文法與意思都正確？",
+              "options": [
+                "I am happy.",
+                "Merry Christmas!",
+                "I am ten.",
+                "It is blue."
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！問物品的顏色要用 It is + 顏色回答，主詞是 It。",
+              "feedbackRetry": "這題問的是 color（顏色），找找看用 It is 開頭的回答喔！"
+            }
+          ]
         }
       ]
     }

@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "海洋世界與山貓保育",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "蝦公 haˇ gung+；蟹仔 haiˋ eˋ",
                   "meaning": "蝦公、蟹仔、海龜、鯨魚棲息海洋",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "海洋世界與山貓保育",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "山貓 san+ meu+；慢慢仔行 man man eˋ hangˇ",
                   "meaning": "山貓＝石虎（淺山保育類），道路慢行",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "生態智慧與客語表達",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "生態 sen+ tai；保護 boˋ fu",
                   "meaning": "禁忌傳說：敬畏自然、節制濫捕護生態",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "生態智慧與客語表達",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "摎 lau+（和）；屋家 vugˋ ga+（家）",
                   "meaning": "海洋摎山林都係動物个屋家，愛保護！",
                   "lang": "hakka"
                 }
@@ -123,7 +123,35 @@
             "feedbackCorrect": "答對了！「山貓」就是臺灣珍貴的保育類動物石虎！",
             "feedbackRetry": "這種動物外型像家貓、身上有斑點，在苗栗淺山客庄常被大家叫做山貓喔！"
           },
-          "factGroundingSourceId": "115-s2/g4/hakka#u1"
+          "factGroundingSourceId": "115-s2/g4/hakka#u1",
+          "warmupChecks": [
+            {
+              "question": "在臺灣客語與鄉土稱呼中，「山貓（sân-meu）」常指棲息在臺灣淺山地區的哪一種保育類野生貓科動物？",
+              "prompt": "在臺灣客語與鄉土稱呼中，「山貓（sân-meu）」常指棲息在臺灣淺山地區的哪一種保育類野生貓科動物？",
+              "options": [
+                "石虎",
+                "北極狐",
+                "斑馬",
+                "無尾熊"
+              ],
+              "answerIndex": 0,
+              "explanation": "臺灣客庄民間常將野生保育類「石虎」親切地稱為「山貓」，需要大家共同守護淺山棲地！",
+              "feedbackCorrect": "答對了！「山貓」就是臺灣珍貴的保育類動物石虎！",
+              "feedbackRetry": "這種動物外型像家貓、身上有斑點，在苗栗淺山客庄常被大家叫做山貓喔！"
+            },
+            {
+              "prompt": "校外教學到海邊潮間帶觀察與認識「山貓（石虎）」保育，下列哪一種做法最正確？",
+              "options": [
+                "遠觀拍照不帶走生物，並呼籲淺山道路慢行",
+                "把漂亮的寄居蟹和貝殼裝進袋子帶回家養",
+                "以為「山貓」是家裡的金魚，養在魚缸裡面",
+                "為了多看幾眼，大聲拍打水面嚇跑小魚蝦"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！海洋與淺山都是動物的家，不帶走生物並守護棲地才是生態保育。",
+              "feedbackRetry": "「山貓」指的是淺山保育類動物石虎，潮間帶的生物也不可以帶回家喔！"
+            }
+          ]
         }
       ]
     },
@@ -153,25 +181,25 @@
               "cards": [
                 {
                   "phrase": "電器詞彙與圖書館",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "電風 tien fung+；電火 tien foˋ；洗衫機 seˋ sam+ gi+",
                   "meaning": "電風（電扇）、電火（電燈）、洗衫機",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "電器詞彙與圖書館",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "圖書館 tuˇ su+ gonˋ；利便 li pien",
                   "meaning": "擦乾手用電、圖書館查索書號借閱",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "舊山線歷史藝術地標",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "勝興車站 siin hin+ ca+ zam",
                   "meaning": "勝興車站：縱貫鐵路海拔最高木造老站",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "舊山線歷史藝術地標",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "龍騰斷橋 liungˇ tenˇ ton kiauˇ",
                   "meaning": "龍騰斷橋：紅磚圓拱橋墩，鐵路藝術極品",
                   "lang": "hakka"
                 }
@@ -244,7 +272,35 @@
             "feedbackCorrect": "答對了！利便是方便，電風是電風扇、電火是電燈！",
             "feedbackRetry": "把「利便」兩個字倒過來想成「便利」，再從「風」和「火（光亮）」猜猜電器名稱吧！"
           },
-          "factGroundingSourceId": "115-s2/g4/hakka#u2"
+          "factGroundingSourceId": "115-s2/g4/hakka#u2",
+          "warmupChecks": [
+            {
+              "question": "第三課課名是〈利便个生活〉，請問客語詞「利便」是什麼意思？下列電器配對又何者正確？",
+              "prompt": "第三課課名是〈利便个生活〉，請問客語詞「利便」是什麼意思？下列電器配對又何者正確？",
+              "options": [
+                "「利便」是危險；「電風」＝吸塵器、「電火」＝冰箱",
+                "「利便」是方便；「電風」＝電風扇、「電火」＝電燈",
+                "「利便」是安靜；「洗衫機」＝吹風機、「電火」＝微波爐",
+                "「利便」是貴；「電風」＝電鍋、「洗衫機」＝電視機"
+              ],
+              "answerIndex": 1,
+              "explanation": "「利便」就是便利、方便，而「電風、電火、洗衫機」分別是電風扇、電燈與洗衣機！",
+              "feedbackCorrect": "答對了！利便是方便，電風是電風扇、電火是電燈！",
+              "feedbackRetry": "把「利便」兩個字倒過來想成「便利」，再從「風」和「火（光亮）」猜猜電器名稱吧！"
+            },
+            {
+              "prompt": "關於居家用電安全與舊山線地標的配對，下列哪一項敘述完全正確？",
+              "options": [
+                "客語「電火」指微波爐，洗完手可以直接插電",
+                "客語「電火」指電燈，用電前應先把雙手擦乾",
+                "勝興車站以紅磚圓拱橋墩聞名，龍騰斷橋是木造站",
+                "圖書館借書只需要隨便翻找，不必看索書號"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！「電火」是電燈，插拔插頭前要先擦乾雙手，避免觸電危險。",
+              "feedbackRetry": "注意勝興車站才是木造老站，龍騰斷橋是紅磚圓拱橋墩；「電火」是電燈喔！"
+            }
+          ]
         }
       ]
     },
@@ -274,25 +330,25 @@
               "cards": [
                 {
                   "phrase": "客語情緒感受詞彙",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "歡喜 fon+ hiˋ；緊張 ginˋ zong+；傷心 song+ xim+",
                   "meaning": "歡喜（開心）、緊張、傷心（難過）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "客語情緒感受詞彙",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "煩惱 fanˇ noˋ；著驚 cog giang+",
                   "meaning": "煩惱（擔心）、著驚（嚇到害怕）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "四海大平安（五大腔調）",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣 xi ien；海陸 hoiˋ liugˋ；大埔 tai bu+",
                   "meaning": "四（四縣）、海（海陸）、大（大埔）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "四海大平安（五大腔調）",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "饒平 ngiauˇ pinˇ；詔安 zeu on+",
                   "meaning": "平（饒平）、安（詔安），各有語韻之美",
                   "lang": "hakka"
                 }
@@ -365,7 +421,35 @@
             "feedbackCorrect": "答對了！四海大平安就是臺灣客語的五大主要腔調！",
             "feedbackRetry": "照著「四、海、大、平、安」五個字的第一個音聯想看看地名與腔調喔！"
           },
-          "factGroundingSourceId": "115-s2/g4/hakka#u3"
+          "factGroundingSourceId": "115-s2/g4/hakka#u3",
+          "warmupChecks": [
+            {
+              "question": "〈單元活動三〉常聽到的口訣「四海大平安」依序代表哪五種臺灣主要客語腔調？",
+              "prompt": "〈單元活動三〉常聽到的口訣「四海大平安」依序代表哪五種臺灣主要客語腔調？",
+              "options": [
+                "四合院、海水浴、大龍船、平安符、安樂窩",
+                "四季節、海洋風、大山脈、平原路、安全門",
+                "四縣腔、海陸腔、大埔腔、饒平腔、詔安腔",
+                "四方桌、海灘椅、大客廳、平底鍋、安全帶"
+              ],
+              "answerIndex": 2,
+              "explanation": "「四海大平安」依序是四縣腔、海陸腔、大埔腔、饒平腔、詔安腔，展現臺灣客語的豐富多元！",
+              "feedbackCorrect": "答對了！四海大平安就是臺灣客語的五大主要腔調！",
+              "feedbackRetry": "照著「四、海、大、平、安」五個字的第一個音聯想看看地名與腔調喔！"
+            },
+            {
+              "prompt": "班上同學用不同的客語腔調朗讀課文，下列哪一種態度與說法最正確？",
+              "options": [
+                "聽到別人的腔調不同時，直接笑說聽起來奇怪",
+                "把「四海大平安」記成五個著名的觀光景點",
+                "欣賞五大腔調各有語韻特色，尊重多元差異",
+                "以為客語詞彙「著驚」是指比賽得獎很開心"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「四海大平安」是五大客語腔調，每一種腔調都有獨特的歷史與音韻之美。",
+              "feedbackRetry": "「著驚」是嚇到害怕的意思，面對不同腔調應該保持尊重與欣賞喔！"
+            }
+          ]
         }
       ]
     },
@@ -469,7 +553,35 @@
             "feedbackCorrect": "答對了！阿啾箭就是農村常見的大卷尾（烏秋）！（完整重點：「阿啾箭」是大卷尾（烏秋）；「尾砣砣」形容牠長長垂擺的尾巴）",
             "feedbackRetry": "這是一種常見停在牛背或電線上的黑色鳥兒，「尾」字點出了牠長長的尾羽喔！"
           },
-          "factGroundingSourceId": "115-s2/g4/hakka#u4"
+          "factGroundingSourceId": "115-s2/g4/hakka#u4",
+          "warmupChecks": [
+            {
+              "question": "第 19 週客語童謠〈阿啾箭，尾砣砣〉中，「阿啾箭」和「尾砣砣」分別指什麼？",
+              "prompt": "第 19 週客語童謠〈阿啾箭，尾砣砣〉中，「阿啾箭」和「尾砣砣」分別指什麼？",
+              "options": [
+                "「阿啾箭」是大卷尾（烏秋）",
+                "「阿啾箭」是池塘裡的小青蛙；「尾砣砣」指坐在荷葉上唱歌",
+                "「阿啾箭」是竹編大菜籃；「尾砣砣」形容籃子很重",
+                "「阿啾箭」是山上的老鷹；「尾砣砣」指展翅高飛"
+              ],
+              "answerIndex": 0,
+              "explanation": "客庄農村常見的黑色野鳥「大卷尾（烏秋）」客語叫「阿啾箭」，牠長長分叉垂擺的尾羽就是「尾砣砣」！",
+              "feedbackCorrect": "答對了！阿啾箭就是農村常見的大卷尾（烏秋）！（完整重點：「阿啾箭」是大卷尾（烏秋）；「尾砣砣」形容牠長長垂擺的尾巴）",
+              "feedbackRetry": "這是一種常見停在牛背或電線上的黑色鳥兒，「尾」字點出了牠長長的尾羽喔！"
+            },
+            {
+              "prompt": "複習四年級下學期客語與生活安全知識時，下列哪一項配對完全正確？",
+              "options": [
+                "童謠「阿啾箭」是指池塘裡呱呱叫的小青蛙",
+                "「四海大平安」代表臺灣五種常見的淡水魚",
+                "剛洗完手濕答答時，可以順便插拔電視插頭",
+                "童謠「阿啾箭」是指大卷尾，尾羽長而分叉"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！「阿啾箭」是農村常見的大卷尾（烏秋），用電則一定要先擦乾手。",
+              "feedbackRetry": "「四海大平安」是客語五大腔調，濕手摸插頭會有觸電危險喔！"
+            }
+          ]
         }
       ]
     }

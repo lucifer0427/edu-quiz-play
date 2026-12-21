@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "十幾 (-teen)",
-                  "pronunciation": "English",
+                  "pronunciation": "/sɪksˈtin/（重音落在第二音節 -teen）",
                   "meaning": "sixteen (16)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "十幾 (-teen)",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˌsɛvənˈtin/（重音落在字尾 -teen）",
                   "meaning": "seventeen (17)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "整十 (-ty)",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˈsɪksti/（重音落在第一音節 six-）",
                   "meaning": "sixty (60)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "整十 (-ty)",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˈsɛvənti/（重音在 sev-，字尾短促）",
                   "meaning": "seventy (70)",
                   "lang": "en-US"
                 }
@@ -121,7 +121,33 @@
             "feedbackCorrect": "答對了！seventy 是 70，seventeen 則是 17。",
             "feedbackRetry": "注意整十結尾是 -ty，不是 -teen 喔！"
           },
-          "factGroundingSourceId": "115-s1/g5/english#u0"
+          "factGroundingSourceId": "115-s1/g5/english#u0",
+          "warmupChecks": [
+            {
+              "prompt": "數字「70」的正確英文拼字是哪一個？",
+              "options": [
+                "seventeen",
+                "sixty",
+                "seventy",
+                "sixteen"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！seventy 是 70，seventeen 則是 17。",
+              "feedbackRetry": "注意整十結尾是 -ty，不是 -teen 喔！"
+            },
+            {
+              "prompt": "聽力題中你聽到字尾短促、重音在開頭的 /ˈsɛvənti/，代表的是哪個數字？",
+              "options": [
+                "17（seventeen）",
+                "7（seven）",
+                "70（seventy）",
+                "71（seventy-one）"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！重音在前面、字尾短促的 -ty 代表整十 seventy（70）。",
+              "feedbackRetry": "注意重音位置：拉長的 -teen 是十幾，短促的 -ty 才是整十喔！"
+            }
+          ]
         }
       ]
     },
@@ -151,25 +177,25 @@
               "cards": [
                 {
                   "phrase": "容易混淆的星期",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˈtjuzde/（開頭 Tu- 讀 /tju/ 或 /tu/）",
                   "meaning": "Tuesday (星期二, Tu-)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "容易混淆的星期",
-                  "pronunciation": "English",
+                  "pronunciation": "/ˈθɝzde/（開頭 Th- 咬舌無聲 /θ/）",
                   "meaning": "Thursday (星期四, Th-)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "問答核心句型",
-                  "pronunciation": "English",
+                  "pronunciation": "/hwɑt de ɪz təˈde/（today 重音在 -day）",
                   "meaning": "What day is today?",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "問答核心句型",
-                  "pronunciation": "English",
+                  "pronunciation": "/ɪts ˈwɛnzde/（中間的 d 不發音）",
                   "meaning": "It's Wednesday.",
                   "lang": "en-US"
                 }
@@ -240,7 +266,33 @@
             "feedbackCorrect": "答對了！Thursday 是星期四，Tuesday 是星期二。",
             "feedbackRetry": "再看一次開頭字母：星期四是 Th- 開頭的 Thursday 喔！"
           },
-          "factGroundingSourceId": "115-s1/g5/english#u1"
+          "factGroundingSourceId": "115-s1/g5/english#u1",
+          "warmupChecks": [
+            {
+              "prompt": "下列哪一個單字指的是「星期四」？",
+              "options": [
+                "Tuesday",
+                "Wednesday",
+                "Saturday",
+                "Thursday"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！Thursday 是星期四，Tuesday 是星期二。",
+              "feedbackRetry": "再看一次開頭字母：星期四是 Th- 開頭的 Thursday 喔！"
+            },
+            {
+              "prompt": "想用英文問同學「今天是星期幾？」，問句空格「What ___ is today?」該填哪個字？",
+              "options": [
+                "time",
+                "day",
+                "date",
+                "year"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！詢問星期幾要用 What day is today?。",
+              "feedbackRetry": "time 是問幾點鐘，詢問星期幾要填入 day 喔！"
+            }
+          ]
         }
       ]
     },
@@ -270,25 +322,25 @@
               "cards": [
                 {
                   "phrase": "常見科目單字",
-                  "pronunciation": "English",
+                  "pronunciation": "PE /ˌpiˈi/、art /ɑrt/（ar 讀 /ɑr/）",
                   "meaning": "PE (體育) / art (美術)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "常見科目單字",
-                  "pronunciation": "English",
+                  "pronunciation": "math /mæθ/、science /ˈsaɪəns/（c 讀 /s/）",
                   "meaning": "math (數學) / science (自然)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "課表問答文法",
-                  "pronunciation": "English",
+                  "pronunciation": "/ɑn ˈfraɪde/（on 輕讀，重音在 Fri-）",
                   "meaning": "on + 星期 (on Friday)",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "課表問答文法",
-                  "pronunciation": "English",
+                  "pronunciation": "/jɛs, aɪ du/、/no, aɪ dont/（t 輕音）",
                   "meaning": "Yes, I do. / No, I don't.",
                   "lang": "en-US"
                 }
@@ -359,7 +411,33 @@
             "feedbackCorrect": "完全正確！星期幾前面固定使用介系詞 on。",
             "feedbackRetry": "回想一下課表小口訣：把課表「貼在」星期幾上，要用 on 喔！"
           },
-          "factGroundingSourceId": "115-s1/g5/english#u2"
+          "factGroundingSourceId": "115-s1/g5/english#u2",
+          "warmupChecks": [
+            {
+              "prompt": "「I have art class ___ Friday.」空格裡應該填入哪一個介系詞？",
+              "options": [
+                "on",
+                "at",
+                "under",
+                "in"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！星期幾前面固定使用介系詞 on。",
+              "feedbackRetry": "回想一下課表小口訣：把課表「貼在」星期幾上，要用 on 喔！"
+            },
+            {
+              "prompt": "同學問你：\"Do you have PE class today?\" 若今天沒有體育課，哪個簡答正確？",
+              "options": [
+                "No, I am not.",
+                "No, it isn't.",
+                "No, I wasn't.",
+                "No, I don't."
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！用 Do 開頭的問句，否定簡答要用 don't。",
+              "feedbackRetry": "看清楚開頭助動詞是 Do，所以回答要用 do 或 don't 喔！"
+            }
+          ]
         }
       ]
     },
@@ -465,7 +543,33 @@
             "feedbackCorrect": "太棒了！bike (i_e)、pie (ie)、fly (y) 都發長母音 I！",
             "feedbackRetry": "念念看選項，找出母音聽起來像字母 I 讀音的那一組！"
           },
-          "factGroundingSourceId": "115-s1/g5/english#u3"
+          "factGroundingSourceId": "115-s1/g5/english#u3",
+          "warmupChecks": [
+            {
+              "prompt": "下面哪一組單字全部都發長母音 I（/aɪ/）？",
+              "options": [
+                "pig / sit / six",
+                "bike / pie / fly",
+                "tree / tea / bee",
+                "cake / rain / day"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "太棒了！bike (i_e)、pie (ie)、fly (y) 都發長母音 I！",
+              "feedbackRetry": "念念看選項，找出母音聽起來像字母 I 讀音的那一組！"
+            },
+            {
+              "prompt": "整理單字卡時，哪一組「數字／科目」的英文與中文配對完全正確？",
+              "options": [
+                "ninety（90）／ science（自然）",
+                "nineteen（90）／ science（數學）",
+                "ninety（19）／ science（自然）",
+                "nineteen（90）／ science（自然）"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！ninety 是 90，science 是自然科學。",
+              "feedbackRetry": "別把字尾 -ty 和 -teen 弄混，science 也不是數學喔！"
+            }
+          ]
         }
       ]
     },
@@ -495,25 +599,25 @@
               "cards": [
                 {
                   "phrase": "社區場所功能",
-                  "pronunciation": "English",
+                  "pronunciation": "post office /post ˈɔfɪs/、hospital /ˈhɑspɪtəl/",
                   "meaning": "post office 寄信 / hospital 看病",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "社區場所功能",
-                  "pronunciation": "English",
+                  "pronunciation": "supermarket /ˈsupɚˌmɑrkɪt/、library /ˈlaɪˌbrɛri/",
                   "meaning": "supermarket 買菜 / library 借書",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "去向問答搭配",
-                  "pronunciation": "English",
+                  "pronunciation": "/hwɛr ɑr ju ˈɡoɪŋ/（wh 讀 /hw/ 或 /w/）",
                   "meaning": "Where are you going? -> I'm...",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "去向問答搭配",
-                  "pronunciation": "English",
+                  "pronunciation": "/hwɛr ɪz tɑm ˈɡoɪŋ/（is 重讀區分單數）",
                   "meaning": "Where is Tom going? -> He's...",
                   "lang": "en-US"
                 }
@@ -584,7 +688,33 @@
             "feedbackCorrect": "答對了！home (o_e)、boat (oa)、snow (ow) 都發長母音 O！",
             "feedbackRetry": "找出包含 o_e、oa、ow 拼讀組合的那一組單字喔！"
           },
-          "factGroundingSourceId": "115-s1/g5/english#u4"
+          "factGroundingSourceId": "115-s1/g5/english#u4",
+          "warmupChecks": [
+            {
+              "prompt": "下面哪一組單字全都發長母音 O（/o/）？",
+              "options": [
+                "hot / box / dog",
+                "bike / kite / tie",
+                "home / boat / snow",
+                "day / train / cake"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！home (o_e)、boat (oa)、snow (ow) 都發長母音 O！",
+              "feedbackRetry": "找出包含 o_e、oa、ow 拼讀組合的那一組單字喔！"
+            },
+            {
+              "prompt": "想問「Amy 現在要去哪裡？」，空格「Where ___ Amy going?」該填入哪個字？",
+              "options": [
+                "are",
+                "am",
+                "is",
+                "do"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！主詞 Amy 是第三人稱單數，be 動詞要配 is。",
+              "feedbackRetry": "不能直接套用 are，先看主詞 Amy 是單數一個人再選 be 動詞喔！"
+            }
+          ]
         }
       ]
     },
@@ -614,25 +744,25 @@
               "cards": [
                 {
                   "phrase": "單數 (1 隻)",
-                  "pronunciation": "English",
+                  "pronunciation": "/ðɛr ɪz ˈonli wʌn ˈlaɪən/（lion 重音在 li-）",
                   "meaning": "There is only one lion.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "單數 (1 隻)",
-                  "pronunciation": "English",
+                  "pronunciation": "單數名詞無字尾 /s/ 或 /z/",
                   "meaning": "名詞不加 s",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "複數 (2 隻以上)",
-                  "pronunciation": "English",
+                  "pronunciation": "/ðɛr ɑr ˈfɪfˈtin ˈzibrəz/（ee 讀長 /i/）",
                   "meaning": "There are fifteen zebras.",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "複數 (2 隻以上)",
-                  "pronunciation": "English",
+                  "pronunciation": "複數字尾 -s 依前音讀 /s/、/z/ 或 /ɪz/",
                   "meaning": "名詞記得加 s",
                   "lang": "en-US"
                 }
@@ -703,7 +833,33 @@
             "feedbackCorrect": "答對了！因為只有 one lion（單數），所以要用 There is！",
             "feedbackRetry": "注意後面是「only one lion（只有一隻獅子）」，單數要用哪一個 be 動詞呢？"
           },
-          "factGroundingSourceId": "115-s1/g5/english#u5"
+          "factGroundingSourceId": "115-s1/g5/english#u5",
+          "warmupChecks": [
+            {
+              "prompt": "「How many lions are there? — There ___ only one lion.」空格該填什麼？",
+              "options": [
+                "are",
+                "am",
+                "do",
+                "is"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！因為只有 one lion（單數），所以要用 There is！",
+              "feedbackRetry": "注意後面是「only one lion（只有一隻獅子）」，單數要用哪一個 be 動詞呢？"
+            },
+            {
+              "prompt": "動物園裡「有十五隻斑馬」，下列哪一個英文句子完全正確？",
+              "options": [
+                "There is fifteen zebra.",
+                "There are fifteen zebras.",
+                "There are fifteen zebra.",
+                "There is fifteen zebras."
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！15 隻是複數，要用 There are 且 zebra 字尾要加 s。",
+              "feedbackRetry": "數量大於 1 時，動詞要用 are，後面的名詞也要加上複數 s 喔！"
+            }
+          ]
         }
       ]
     },
@@ -810,7 +966,33 @@
             "feedbackCorrect": "太棒了！play (ay) 和 train (ai) 都屬於長母音 A 家族！",
             "feedbackRetry": "找一找同時包含 ay 與 ai 這兩組長母音 A 規則的選項！"
           },
-          "factGroundingSourceId": "115-s1/g5/english#u6"
+          "factGroundingSourceId": "115-s1/g5/english#u6",
+          "warmupChecks": [
+            {
+              "prompt": "下列哪一組單字兩個都屬於「長母音 A」家族？",
+              "options": [
+                "play / train",
+                "cake / snow",
+                "tree / bike",
+                "boat / glue"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！play (ay) 和 train (ai) 都屬於長母音 A 家族！",
+              "feedbackRetry": "找一找同時包含 ay 與 ai 這兩組長母音 A 規則的選項！"
+            },
+            {
+              "prompt": "短文說：「公園原本有 60 朵紅花，後來又開了 20 朵。」請問總共有幾朵花？",
+              "options": [
+                "forty (40)",
+                "sixty (60)",
+                "sixteen (16)",
+                "eighty (80)"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！60 + 20 = 80，英文是 eighty。",
+              "feedbackRetry": "別只看第一個數字 60，記得把後來新開的 20 朵也加進去喔！"
+            }
+          ]
         }
       ]
     }

@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "三餐與夜市對話",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "早頓 tsá-tǹg / 食晝 tsia̍h-tàu / 暗頓 àm-tǹg",
                   "meaning": "早頓（早餐）、食晝（午餐）、暗頓（晚餐）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "三餐與夜市對話",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "頭家請問愛偌濟錢？ guā-tsē tsînn / 勞力 lóo-la̍t",
                   "meaning": "頭家請問愛偌濟錢？勞力！",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "ABB 食物滋味疊字詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "燒燙燙 sio-thǹg-thǹg / 芳貢貢 phang-kòng-kòng",
                   "meaning": "燒燙燙（熱騰騰）、芳貢貢（香氣四溢）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "ABB 食物滋味疊字詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "鹹篤篤 kiâm-tok-tok",
                   "meaning": "鹹篤篤（很鹹），生動描寫口感溫度",
                   "lang": "minnan"
                 }
@@ -123,7 +123,37 @@
             "feedbackCorrect": "答對了！食早頓、食晝、食暗頓就是早、午、晚餐！",
             "feedbackRetry": "依「早（早晨）、晝（中午）、暗（夜晚）」的順序想想看喔！"
           },
-          "factGroundingSourceId": "115-s1/g3/minnan#u1"
+          "factGroundingSourceId": "115-s1/g3/minnan#u1",
+          "warmupChecks": [
+            {
+              "question": "在臺灣閩南語的日常時間用語裡，早、中、晚三餐的說法配對，哪一項完全正確？",
+              "prompt": "在臺灣閩南語的日常時間用語裡，早、中、晚三餐的說法配對，哪一項完全正確？",
+              "options": [
+                "食早頓＝吃早餐；食晝＝吃午餐；食暗頓＝吃晚餐",
+                "食早頓＝吃宵夜；食晝＝吃下午茶；食暗頓＝吃早餐",
+                "食早頓＝吃午餐；食晝＝吃晚餐；食暗頓＝吃點心",
+                "食早頓＝吃點心；食晝＝吃早餐；食暗頓＝吃午餐"
+              ],
+              "answerIndex": 0,
+              "explanation": "「早」對應早晨、「晝」指正午、「暗」指天黑傍晚，所以食早頓、食晝、食暗頓分別是吃早、午、晚餐！",
+              "feedbackCorrect": "答對了！食早頓、食晝、食暗頓就是早、午、晚餐！",
+              "feedbackRetry": "依「早（早晨）、晝（中午）、暗（夜晚）」的順序想想看喔！"
+            },
+            {
+              "question": "小明說：「我今仔日食晝的湯燒燙燙、芳貢貢！」關於這句話裡的詞語，哪一個說法正確？",
+              "prompt": "小明說：「我今仔日食晝的湯燒燙燙、芳貢貢！」關於這句話裡的詞語，哪一個說法正確？",
+              "options": [
+                "食晝是早餐、燒燙燙是 AABB",
+                "食晝是午餐、燒燙燙是 ABB",
+                "食晝是晚餐、芳貢貢是 ABAB",
+                "食晝是消夜、芳貢貢是 AABB"
+              ],
+              "answerIndex": 1,
+              "explanation": "「食晝（tsia̍h-tàu）」是吃午餐；「燒燙燙」和「芳貢貢」都是後面兩個字疊起來的 ABB 詞，不是 AABB（如歡歡喜喜）。",
+              "feedbackCorrect": "答對了！食晝是午餐，燒燙燙、芳貢貢都是 ABB 疊字詞。",
+              "feedbackRetry": "「晝」是指中午喔！而且「燙燙」只有後兩字重複，是哪種結構呢？"
+            }
+          ]
         }
       ]
     },
@@ -227,7 +257,37 @@
             "feedbackCorrect": "答對了！拍球、跳索、搝大索就是打球、跳繩和拔河！（完整重點：拍球＝打球；跳索＝跳繩；搝大索＝拔河）",
             "feedbackRetry": "記得「索」是繩子的意思，用力拉大繩子的比賽是哪一項呢？"
           },
-          "factGroundingSourceId": "115-s1/g3/minnan#u2"
+          "factGroundingSourceId": "115-s1/g3/minnan#u2",
+          "warmupChecks": [
+            {
+              "question": "下列校園運動會活動的「閩南語詞彙 ↔ 國語意思」配對，哪一個完全正確？",
+              "prompt": "下列校園運動會活動的「閩南語詞彙 ↔ 國語意思」配對，哪一個完全正確？",
+              "options": [
+                "拍球＝寫書法；跳索＝畫水彩",
+                "拍球＝打球，跳索＝跳繩",
+                "搝大索＝彈鋼琴；走標＝看電影",
+                "走標＝摺紙飛機；搝大索＝唱兒歌"
+              ],
+              "answerIndex": 1,
+              "explanation": "「拍」是打、「索」是繩子，所以拍球是打球、跳索是跳繩、搝大索是拔河！",
+              "feedbackCorrect": "答對了！拍球、跳索、搝大索就是打球、跳繩和拔河！（完整重點：拍球＝打球；跳索＝跳繩；搝大索＝拔河）",
+              "feedbackRetry": "記得「索」是繩子的意思，用力拉大繩子的比賽是哪一項呢？"
+            },
+            {
+              "question": "運動會賽跑後，同學說：「這場比賽你跑上緊！」這裡的「上」是什麼意思，賽後又該怎麼做？",
+              "prompt": "運動會賽跑後，同學說：「這場比賽你跑上緊！」這裡的「上」是什麼意思，賽後又該怎麼做？",
+              "options": [
+                "「上」是上課；輸了要怪對手",
+                "「上」是上面；生氣不理裁判",
+                "「上」是最；禮貌謝謝對手",
+                "「上」是上方；大喊裁判不公"
+              ],
+              "answerIndex": 2,
+              "explanation": "閩南語的「上（siōng）」是「最」的意思，所以「上緊」就是最快；賽後無論輸贏都要保持風度，不指責裁判與對手。",
+              "feedbackCorrect": "答對了！「上緊」就是最快，展現運動家精神最重要。",
+              "feedbackRetry": "別把「上」當成上課或上面喔！在「上緊」裡是指程度「最」的意思。"
+            }
+          ]
         }
       ]
     },
@@ -257,25 +317,25 @@
               "cards": [
                 {
                   "phrase": "社區商店與攤位",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "擔仔位 tànn-á-uī / 菜市仔 tshài-tshī-á",
                   "meaning": "擔仔位（攤位）、菜市仔（市場）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "社區商店與攤位",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "柑仔店 kám-á-tiàm / 冊店 tsheh-tiàm",
                   "meaning": "柑仔店（雜貨店）、冊店（書店）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "咱的英雄與俗諺",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "郵差 iû-tshai / 醫生 i-sing / 警察 kíng-tshat",
                   "meaning": "郵差、醫生、警察、消防員守護社區",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "咱的英雄與俗諺",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "一枝草，一點露 tsi̍t ki tsháu, tsi̍t tiám lōo",
                   "meaning": "「一枝草，一點露」與「七分靠打拚」",
                   "lang": "minnan"
                 }
@@ -348,7 +408,37 @@
             "feedbackCorrect": "答對了！菜市仔、柑仔店、冊店全部配對正確！（完整重點：菜市仔＝菜市場；柑仔店＝傳統雜貨店；冊店＝書店）",
             "feedbackRetry": "記得「冊」是書本，所以「冊店」是賣什麼的店呢？"
           },
-          "factGroundingSourceId": "115-s1/g3/minnan#u3"
+          "factGroundingSourceId": "115-s1/g3/minnan#u3",
+          "warmupChecks": [
+            {
+              "question": "配合〈4.擔仔位〉學習社區商店說法，下列哪一組「閩南語場所名稱 ↔ 國語意思」配對完全正確？",
+              "prompt": "配合〈4.擔仔位〉學習社區商店說法，下列哪一組「閩南語場所名稱 ↔ 國語意思」配對完全正確？",
+              "options": [
+                "冊店＝水果攤；柑仔店＝消防局",
+                "菜市仔＝游泳池；柑仔店＝汽車修理廠",
+                "菜市仔＝菜市場，柑仔店＝傳統雜貨店",
+                "擔仔位＝火車站；冊店＝五金行"
+              ],
+              "answerIndex": 2,
+              "explanation": "「菜市仔」是菜市場、「柑仔店」是傳統雜貨店、「冊店」是賣書的書店！",
+              "feedbackCorrect": "答對了！菜市仔、柑仔店、冊店全部配對正確！（完整重點：菜市仔＝菜市場；柑仔店＝傳統雜貨店；冊店＝書店）",
+              "feedbackRetry": "記得「冊」是書本，所以「冊店」是賣什麼的店呢？"
+            },
+            {
+              "question": "爺爺說要去「咱的社區柑仔店」買醬油，下列哪一種理解與態度最正確？",
+              "prompt": "爺爺說要去「咱的社區柑仔店」買醬油，下列哪一種理解與態度最正確？",
+              "options": [
+                "柑仔店只賣橘子、咱的是別人",
+                "柑仔店是書店、辦公室才重要",
+                "柑仔店是水果攤、勞力較低等",
+                "柑仔店是雜貨店、各行業都尊敬"
+              ],
+              "answerIndex": 3,
+              "explanation": "「咱的（lán ê）」是我們的，「柑仔店（kám-á-tiàm）」是雜貨店而非水果攤；行行出狀元，每一種正當職業都值得尊敬。",
+              "feedbackCorrect": "答對了！「咱的」是我們的，「柑仔店」是雜貨店，各行各業都值得敬佩。",
+              "feedbackRetry": "小心別被字面誤導！「柑仔店」不是水果攤，「咱的」也不是別人的喔！"
+            }
+          ]
         }
       ]
     }

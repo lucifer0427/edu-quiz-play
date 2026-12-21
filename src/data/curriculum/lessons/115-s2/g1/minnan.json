@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "圖書館（看冊、借冊）",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "圖書館 tôo-su-kuán / 看冊 khuànn tsheh",
                   "meaning": "輕聲細語安靜閱讀",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "圖書館（看冊、借冊）",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "恬恬看冊 tiām-tiām khuànn tsheh",
                   "meaning": "不奔跑、不爬高書架",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "操場（運動、做體操）",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "操場 tshau-tiûnn / 運動 ūn-tōng",
                   "meaning": "空間寬敞適合跑步做操",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "操場（運動、做體操）",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "咱做伙去 lán tsò-hué khì",
                   "meaning": "約朋友「咱做伙去…」親切有禮",
                   "lang": "minnan"
                 }
@@ -123,7 +123,37 @@
             "feedbackCorrect": "答對了！「今仔日」是今天，「真歡喜」就是非常開心愉快！",
             "feedbackRetry": "聽聽看「歡喜」是不是就是高興、開心的心情呢？"
           },
-          "factGroundingSourceId": "115-s2/g1/minnan#u1"
+          "factGroundingSourceId": "115-s2/g1/minnan#u1",
+          "warmupChecks": [
+            {
+              "question": "下課聽到同學開朗地笑說「今仔日真歡喜！」，代表他今天覺得怎麼樣？",
+              "prompt": "下課聽到同學開朗地笑說「今仔日真歡喜！」，代表他今天覺得怎麼樣？",
+              "options": [
+                "肚子很餓想趕快吃午餐",
+                "覺得作業太多很煩惱",
+                "心情十分愉快高興",
+                "腳好痠不想去操場跑步"
+              ],
+              "answerIndex": 2,
+              "explanation": "「今仔日」是今天，「真歡喜」就是非常開心愉快！",
+              "feedbackCorrect": "答對了！「今仔日」是今天，「真歡喜」就是非常開心愉快！",
+              "feedbackRetry": "聽聽看「歡喜」是不是就是高興、開心的心情呢？"
+            },
+            {
+              "question": "下課想去圖書館借書，下面哪一種說法和行動最適合校園禮儀？",
+              "prompt": "下課想去圖書館借書，下面哪一種說法和行動最適合校園禮儀？",
+              "options": [
+                "命令同學不准跟著一起去",
+                "親切說：咱做伙去圖書館",
+                "拿著課本在走廊大聲奔跑",
+                "在圖書館裡爬上高高書架"
+              ],
+              "answerIndex": 1,
+              "explanation": "邀請朋友要親切有禮地說「咱做伙去…」，在圖書館與走廊上都不可以奔跑或爬書架。",
+              "feedbackCorrect": "答對了！用親切的語氣約朋友，並遵守圖書館安靜安全的規定。",
+              "feedbackRetry": "想一想：用命令口氣或拿書奔跑，哪裡不符合禮儀與安全呢？"
+            }
+          ]
         }
       ]
     },
@@ -153,25 +183,25 @@
               "cards": [
                 {
                   "phrase": "動物與水果詞彙",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "鳥鼠 niáu-tshí / 食 tsia̍h",
                   "meaning": "鳥鼠（小老鼠）、食（吃）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "動物與水果詞彙",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "菝仔 pa̍t-á / 弓蕉 king-tsio",
                   "meaning": "菝仔（芭樂）、弓蕉（香蕉）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "校園顏色與惜物",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "紅花 âng-hue / 白雲 pe̍h-hûn / 青葉 tshenn-hio̍h",
                   "meaning": "紅花、白雲、青（綠）葉",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "校園顏色與惜物",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "食果子，拜樹頭 tsia̍h kué-tsí, pài tshiū-thâu",
                   "meaning": "「食果子，拜樹頭」惜物不浪費",
                   "lang": "minnan"
                 }
@@ -244,7 +274,37 @@
             "feedbackCorrect": "答對了！閩南語把香蕉稱為「弓蕉」，「king-tsio」就是彎彎香甜的香蕉。",
             "feedbackRetry": "想一下黃黃彎彎像把弓一樣的水果是哪一種？"
           },
-          "factGroundingSourceId": "115-s2/g1/minnan#u2"
+          "factGroundingSourceId": "115-s2/g1/minnan#u2",
+          "warmupChecks": [
+            {
+              "question": "在市場看到一串外皮黃澄澄的水果，攤位老闆講閩南語「弓蕉（king-tsio）」，其實是買什麼？",
+              "prompt": "在市場看到一串外皮黃澄澄的水果，攤位老闆講閩南語「弓蕉（king-tsio）」，其實是買什麼？",
+              "options": [
+                "一串香甜香蕉",
+                "一顆大蘋果",
+                "兩顆紅蕃茄",
+                "三顆綠檸檬"
+              ],
+              "answerIndex": 0,
+              "explanation": "閩南語把香蕉稱為「弓蕉」，「king-tsio」就是彎彎香甜的香蕉。",
+              "feedbackCorrect": "答對了！閩南語把香蕉稱為「弓蕉」，「king-tsio」就是彎彎香甜的香蕉。",
+              "feedbackRetry": "想一下黃黃彎彎像把弓一樣的水果是哪一種？"
+            },
+            {
+              "question": "故事裡說廚房角落出現一隻「鳥鼠（niáu-tshí）」，請問大家看到的是哪一種動物？",
+              "prompt": "故事裡說廚房角落出現一隻「鳥鼠（niáu-tshí）」，請問大家看到的是哪一種動物？",
+              "options": [
+                "會在天上飛翔的麻雀",
+                "停在樹枝上唱歌的綠繡眼",
+                "在地上跑來跑去的小老鼠",
+                "在水池裡游泳的黃色小鴨"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！雖然「鳥鼠」字面有鳥字，在閩南語裡其實是指小老鼠喔！",
+              "feedbackRetry": "別被「鳥」字騙囉！「鳥鼠」是閩南語常見的老鼠稱呼。",
+              "explanation": "閩南語的「鳥鼠（niáu-tshí）」是指小老鼠，不是天上的小鳥。"
+            }
+          ]
         }
       ]
     },
@@ -274,25 +334,25 @@
               "cards": [
                 {
                   "phrase": "臉部五官閩南語",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "目睭 ba̍k-tsiu / 耳仔 hīnn-á",
                   "meaning": "目睭（眼睛）、耳仔（耳朵）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "臉部五官閩南語",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "鼻仔 phīnn-á / 喙 tshuì",
                   "meaning": "鼻仔（鼻子）、喙（嘴巴）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "愛護身體與尊重",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "洗手 sé-tshiú / 洗面 sé-bīn",
                   "meaning": "看書保持距離、飯後刷牙、常洗手洗面",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "愛護身體與尊重",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "身軀 sin-khu / 尊重 tsun-tiōng",
                   "meaning": "不隨便碰觸或取笑同學身體",
                   "lang": "minnan"
                 }
@@ -365,7 +425,37 @@
             "feedbackCorrect": "答對了！「目睭」就是明亮的眼睛！",
             "feedbackRetry": "要看清楚黑板上的字，要靠臉上的哪一個五官呢？"
           },
-          "factGroundingSourceId": "115-s2/g1/minnan#u3"
+          "factGroundingSourceId": "115-s2/g1/minnan#u3",
+          "warmupChecks": [
+            {
+              "question": "我們用來「看書、看黑板」的五官，閩南語叫做「目睭」，它是指什麼？",
+              "prompt": "我們用來「看書、看黑板」的五官，閩南語叫做「目睭」，它是指什麼？",
+              "options": [
+                "鼻子",
+                "眼睛",
+                "耳朵",
+                "嘴巴"
+              ],
+              "answerIndex": 1,
+              "explanation": "閩南語把「眼睛」叫做「目睭」，看書時保持適當距離與光線才能保護它喔！",
+              "feedbackCorrect": "答對了！「目睭」就是明亮的眼睛！",
+              "feedbackRetry": "要看清楚黑板上的字，要靠臉上的哪一個五官呢？"
+            },
+            {
+              "question": "風沙吹過來覺得臉上癢癢的，關於「目睭」和「喙」的照顧，下面哪一項最正確？",
+              "prompt": "風沙吹過來覺得臉上癢癢的，關於「目睭」和「喙」的照顧，下面哪一項最正確？",
+              "options": [
+                "目睭是耳朵，用髒手去揉沒關係",
+                "喙是鼻子，吃東西前不用去洗手",
+                "目睭是嘴巴，看書趴在桌上比較近",
+                "目睭是眼睛，要先洗手不能髒手揉"
+              ],
+              "answerIndex": 3,
+              "explanation": "「目睭（ba̍k-tsiu）」是眼睛，「喙（tshuì）」是嘴巴；眼睛不舒服時千萬不可用髒手直接揉眼睛。",
+              "feedbackCorrect": "答對了！目睭是眼睛、喙是嘴巴，不可以用髒手直接揉眼睛喔！",
+              "feedbackRetry": "再對照一次五官詞：「目睭」是眼睛、「喙」是嘴巴，用手揉眼睛安全嗎？"
+            }
+          ]
         }
       ]
     },
@@ -469,7 +559,37 @@
             "feedbackCorrect": "答對了！閩南語動詞「跋（pua̍h）」常指跌倒，「跋一倒」就是摔了一跤。",
             "feedbackRetry": "「跋（pua̍h）」這個動作是在跑步腳絆到地面的時候最容易發生的意外喔！"
           },
-          "factGroundingSourceId": "115-s2/g1/minnan#u4"
+          "factGroundingSourceId": "115-s2/g1/minnan#u4",
+          "warmupChecks": [
+            {
+              "question": "看見弟弟跑步不小心在地上「跋一倒」，台語裡發生了什麼狀況？",
+              "prompt": "看見弟弟跑步不小心在地上「跋一倒」，台語裡發生了什麼狀況？",
+              "options": [
+                "弟弟撿到一顆皮球",
+                "弟弟跳過了兩條繩子",
+                "弟弟不小心跌倒了",
+                "弟弟在操場跑了三圈"
+              ],
+              "answerIndex": 2,
+              "explanation": "閩南語動詞「跋（pua̍h）」常指跌倒，「跋一倒」就是摔了一跤。",
+              "feedbackCorrect": "答對了！閩南語動詞「跋（pua̍h）」常指跌倒，「跋一倒」就是摔了一跤。",
+              "feedbackRetry": "「跋（pua̍h）」這個動作是在跑步腳絆到地面的時候最容易發生的意外喔！"
+            },
+            {
+              "question": "念謠唱到「天頂的星」時，關於「天頂」的意思與聽完念謠的態度，哪一項正確？",
+              "prompt": "念謠唱到「天頂的星」時，關於「天頂」的意思與聽完念謠的態度，哪一項正確？",
+              "options": [
+                "天頂是天空，不爬高模仿",
+                "天頂是地板，要站高才安全",
+                "天頂是牆角，可爬窗戶去看",
+                "天頂是書桌，可站在椅子跳"
+              ],
+              "answerIndex": 0,
+              "explanation": "閩南語的「天頂（thinn-tíng）」是指高高的天空，不是地板；念謠是趣味學習，不可為了模仿而爬高處。",
+              "feedbackCorrect": "答對了！「天頂」就是天空，也要記住安全第一不爬高喔！",
+              "feedbackRetry": "星星會出現在地板上還是天空上呢？念謠好玩但不能做危險動作喔！"
+            }
+          ]
         }
       ]
     }

@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "基本情緒語詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "歡喜 huann-hí / 鬱卒 ut-tsut",
                   "meaning": "歡喜（高興）、鬱卒（悶悶不樂）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "基本情緒語詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "受氣 siū-khì / 驚 kiann",
                   "meaning": "受氣（生氣）、驚（害怕）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "禮貌相借問",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "敖早 gâu-tsá / 你好 lí hó",
                   "meaning": "見面問好：敖早、你好",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "禮貌相借問",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "歹勢 pháinn-sè / 無要緊 bô iàu-kín",
                   "meaning": "道歉回應：歹勢、無要緊",
                   "lang": "minnan"
                 }
@@ -122,7 +122,33 @@
             "feedbackCorrect": "答對了！歡喜就是開心，代誌就是事情，合起來就是開心的事！",
             "feedbackRetry": "收到好朋友送的小禮物時，心裡開心的感覺叫「歡喜」，生活發生的事叫「代誌」喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/minnan#u1"
+          "factGroundingSourceId": "115-s1/g2/minnan#u1",
+          "warmupChecks": [
+            {
+              "prompt": "課名「歡喜的代誌」裡的「歡喜」和「代誌」，各是什麼意思？",
+              "options": [
+                "歡喜＝開心快樂；代誌＝事情",
+                "歡喜＝生氣；代誌＝書包",
+                "歡喜＝想睡覺；代誌＝鞋子",
+                "歡喜＝肚子餓；代誌＝雨傘"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！歡喜就是開心，代誌就是事情，合起來就是開心的事！",
+              "feedbackRetry": "收到好朋友送的小禮物時，心裡開心的感覺叫「歡喜」，生活發生的事叫「代誌」喔！"
+            },
+            {
+              "prompt": "走廊上同學不小心撞到你，馬上說「歹勢，我無故意的！」，這時怎麼回應最友善？",
+              "options": [
+                "大聲生氣叫他馬上離開",
+                "笑著回應說無要緊就好",
+                "用力把對方推到牆壁邊",
+                "坐在地上大哭不理別人"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！同學已經有禮貌道歉，回應「無要緊」大家還是好朋友！",
+              "feedbackRetry": "對方已經說「歹勢（對不起）」囉，哪一種回應最有禮貌呢？"
+            }
+          ]
         }
       ]
     },
@@ -152,25 +178,25 @@
               "cards": [
                 {
                   "phrase": "家裡常見隔間",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "客廳 kheh-thiann / 眠床間 bîn-tshn̂g-king",
                   "meaning": "客廳（客廳）、眠床間（臥室）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "家裡常見隔間",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "灶跤 tsàu-kha / 便所 piān-sóo",
                   "meaning": "灶跤（廚房）、便所（廁所）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "可愛小動物與待客",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "狗蟻 káu-hiā / 露螺 lōo-lê",
                   "meaning": "狗蟻（螞蟻）、露螺（蝸牛）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "可愛小動物與待客",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "歡迎來阮兜 huan-gîng lâi gún tau",
                   "meaning": "歡迎來阮兜！緊入來坐！",
                   "lang": "minnan"
                 }
@@ -242,7 +268,33 @@
             "feedbackCorrect": "答對了！露螺就是蝸牛，常在有露水或雨天過後出現喔！",
             "feedbackRetry": "「露螺」背上有像海螺一樣的殼，沒有腳卻爬得慢慢的喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/minnan#u2"
+          "factGroundingSourceId": "115-s1/g2/minnan#u2",
+          "warmupChecks": [
+            {
+              "prompt": "第三課課名「露螺」，是指雨後常在菜葉或牆角慢慢爬的哪一種小動物？",
+              "options": [
+                "在水裡游泳的金魚",
+                "背著殼慢慢爬的蝸牛",
+                "在天上飛的麻雀",
+                "在草地上跳高的青蛙"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！露螺就是蝸牛，常在有露水或雨天過後出現喔！",
+              "feedbackRetry": "「露螺」背上有像海螺一樣的殼，沒有腳卻爬得慢慢的喔！"
+            },
+            {
+              "prompt": "晚上阿媽說：「我先去灶跤煮湯，你去眠床間準備睡覺。」請問兩個房間各是什麼？",
+              "options": [
+                "灶跤是臥室、眠床間是客廳",
+                "灶跤是廁所、眠床間是陽台",
+                "灶跤是廚房、眠床間是臥室",
+                "灶跤是書房、眠床間是廚房"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「灶跤」是煮飯的廚房，「眠床間」才是睡覺的臥室喔！",
+              "feedbackRetry": "別搞混啦！「灶」是用來煮飯的，「眠床」才是睡覺的床喔！"
+            }
+          ]
         }
       ]
     },
@@ -272,25 +324,25 @@
               "cards": [
                 {
                   "phrase": "植物與小昆蟲",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "玉蘭花 gio̍k-lân-hue / 刺毛蟲 tshì-moo-thâng",
                   "meaning": "玉蘭花芳貢貢、刺毛蟲（毛毛蟲）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "植物與小昆蟲",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "尾蝶仔 bué-ia̍h-á / 草蜢仔 tsháu-meh-á",
                   "meaning": "尾蝶仔（蝴蝶）、草蜢仔（蚱蜢）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "天氣變化用語",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "好天 hó-thinn / 落雨 lo̍h-hōo",
                   "meaning": "好天（晴天）、落雨（下雨）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "天氣變化用語",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "起風矣 khí-hong--ah / 透風 thàu-hong",
                   "meaning": "起風矣（起風了）、透風（颳大風）",
                   "lang": "minnan"
                 }
@@ -362,7 +414,33 @@
             "feedbackCorrect": "答對了！「矣」放在句尾代表變化發生，「起風矣」就是開始吹風了！",
             "feedbackRetry": "樹葉搖來搖去，爸爸還提醒要穿外套，想一想是什麼天氣變化呢？"
           },
-          "factGroundingSourceId": "115-s1/g2/minnan#u3"
+          "factGroundingSourceId": "115-s1/g2/minnan#u3",
+          "warmupChecks": [
+            {
+              "prompt": "爸爸看著搖動的樹葉說：「起風矣，緊去穿外套！」請問「起風矣」是什麼意思？",
+              "options": [
+                "已經下大雨了",
+                "太陽出來好熱喔",
+                "開始吹風了",
+                "地上結成厚厚的冰了"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「矣」放在句尾代表變化發生，「起風矣」就是開始吹風了！",
+              "feedbackRetry": "樹葉搖來搖去，爸爸還提醒要穿外套，想一想是什麼天氣變化呢？"
+            },
+            {
+              "prompt": "阿嬤開窗戶說：「外面起風矣！」這時候你應該怎麼做比較體貼又正確？",
+              "options": [
+                "叫阿嬤把外套脫掉吹涼",
+                "拿出一把大雨傘擋太陽",
+                "以為外面正出大太陽很熱",
+                "提醒阿嬤穿上薄外套保暖"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！「起風矣」是起風變涼了，提醒阿嬤穿外套很貼心！",
+              "feedbackRetry": "「起風矣」是指風吹起來了，不是出大太陽變很熱喔！"
+            }
+          ]
         }
       ]
     },
@@ -465,7 +543,33 @@
             "feedbackCorrect": "答對了！蠓仔就是蚊子，記得把積水倒掉才不會養出很多蚊子喔！",
             "feedbackRetry": "「蠓仔」會在耳邊嗡嗡叫又會叮人，還要點蚊香或掛蚊帳防牠喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/minnan#u4"
+          "factGroundingSourceId": "115-s1/g2/minnan#u4",
+          "warmupChecks": [
+            {
+              "prompt": "活動名稱「來唱囡仔歌──蠓仔」裡，「蠓仔」是指哪一種小昆蟲？",
+              "options": [
+                "會在耳邊嗡嗡叫、叮人的蚊子",
+                "在花上飛舞的蝴蝶",
+                "背著硬殼的蝸牛",
+                "在草叢裡鳴叫的蟋蟀"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！蠓仔就是蚊子，記得把積水倒掉才不會養出很多蚊子喔！",
+              "feedbackRetry": "「蠓仔」會在耳邊嗡嗡叫又會叮人，還要點蚊香或掛蚊帳防牠喔！"
+            },
+            {
+              "prompt": "向同學借來的彩虹筆已經畫完了，還回去時下面哪一種做法最負責任？",
+              "options": [
+                "說多謝，若弄壞主動道歉",
+                "默默放回桌上什麼都不說",
+                "弄壞筆尖假裝沒這件事",
+                "隨便塞進別人書包就離開"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！歸還物品要記得道謝，如果不小心弄壞也要誠實道歉喔！",
+              "feedbackRetry": "想一想：還東西不道謝，或是弄壞不道歉，都不是好習慣喔！"
+            }
+          ]
         }
       ]
     }

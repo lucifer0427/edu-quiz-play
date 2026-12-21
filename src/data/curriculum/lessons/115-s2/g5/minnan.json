@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "傳統民間技藝",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "liap-mī ang-á／pòo-tē-hì／uē-thn̂g",
                   "meaning": "捏麵尪仔、布袋戲、畫糖",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "傳統民間技藝",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tsin ū kang-hu（手藝純熟）",
                   "meaning": "稱讚老師傅「真有功夫」",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "迎媽祖祭典",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "sîn-kiō／khuànn lāu-jia̍t／tīn-thâu",
                   "meaning": "恭迎神轎繞境、看鬧熱、陣頭",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "迎媽祖祭典",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "sann-gue̍h siáu Má-tsóo",
                   "meaning": "俗諺：三月痟媽祖",
                   "lang": "minnan"
                 }
@@ -121,7 +121,33 @@
             "feedbackCorrect": "答對了！用彩色糯米麵團揉捏出人偶或動物造型的傳統技藝，就叫做「捏麵尪仔」。（完整重點：「捏」是用手揉捏塑形；「尪仔」是指人偶或公仔）",
             "feedbackRetry": "想一想老師傅拿彩色麵團在手裡揉捏，最後變出可愛小公仔的樣子喔！"
           },
-          "factGroundingSourceId": "115-s2/g5/minnan#u1"
+          "factGroundingSourceId": "115-s2/g5/minnan#u1",
+          "warmupChecks": [
+            {
+              "prompt": "第一課課名〈捏麵尪仔〉介紹臺灣有趣的傳統民俗技藝。請問閩南語詞彙「捏」和「尪仔」分別是什麼意思？",
+              "options": [
+                "「捏」是敲打鑼鼓；「尪仔」是指旗幟",
+                "「捏」是用毛筆寫書法；「尪仔」是指毛筆",
+                "「捏」是用剪刀剪紙；「尪仔」是指大湯鍋",
+                "「捏」是用手揉捏塑形"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！用彩色糯米麵團揉捏出人偶或動物造型的傳統技藝，就叫做「捏麵尪仔」。（完整重點：「捏」是用手揉捏塑形；「尪仔」是指人偶或公仔）",
+              "feedbackRetry": "想一想老師傅拿彩色麵團在手裡揉捏，最後變出可愛小公仔的樣子喔！"
+            },
+            {
+              "prompt": "跟著長輩去看廟會迎媽祖與欣賞傳統戲曲時，下列哪一種認知與表現最合適？",
+              "options": [
+                "禮讓長輩與小孩不推擠，並認識歌仔戲是唱念表演",
+                "以為「歌仔戲」是演員完全不能開口的無聲默劇",
+                "為了搶拿到平安糖，在擁擠人群中用力推擠長輩",
+                "覺得傳統民間技藝沒有變化，當場大聲嘲笑師傅"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！欣賞傳統文化要懂得禮讓安全，歌仔戲結合歌唱、說白與身段表演。",
+              "feedbackRetry": "提醒自己：歌仔戲有唱腔與對白不是默劇，參加廟會更要注意安全與禮讓喔！"
+            }
+          ]
         }
       ]
     },
@@ -151,25 +177,25 @@
               "cards": [
                 {
                   "phrase": "讚美與祝福詞彙",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "o-ló／kóo-tsui",
                   "meaning": "呵咾（稱讚）、古錐（可愛）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "讚美與祝福詞彙",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "kut-la̍t／tshing-khì",
                   "meaning": "骨力（勤勞）、清氣（乾淨）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "生活溫馨應用",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tsiok a-má tsia̍h pah-jī",
                   "meaning": "祝阿媽食百二（祝長壽安康）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "生活溫馨應用",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "to-siā o-ló／kè-sio̍k phah-piànn",
                   "meaning": "多謝呵咾，我會繼續拍拚",
                   "lang": "minnan"
                 }
@@ -240,7 +266,33 @@
             "feedbackCorrect": "答對了！「呵咾（o-ló）」就是稱讚、誇獎的意思。",
             "feedbackRetry": "阿媽笑得合不攏嘴還說阿傑足乖，當然是在做哪一種正向反應呢？"
           },
-          "factGroundingSourceId": "115-s2/g5/minnan#u2"
+          "factGroundingSourceId": "115-s2/g5/minnan#u2",
+          "warmupChecks": [
+            {
+              "prompt": "短文：「阿媽生日前一工，阿傑畫一張祝壽卡片祝阿媽食百二，阿媽笑甲合袂攏喙，一直『呵咾』阿傑足乖。」請問「呵咾」是什麼意思？",
+              "options": [
+                "稱讚、誇獎",
+                "生氣責罵",
+                "大聲哭泣",
+                "忘記姓名"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！「呵咾（o-ló）」就是稱讚、誇獎的意思。",
+              "feedbackRetry": "阿媽笑得合不攏嘴還說阿傑足乖，當然是在做哪一種正向反應呢？"
+            },
+            {
+              "prompt": "阿嬤誇獎孫子「真骨力」，孫子回祝阿嬤「食百二」。下列哪一組理解完全正確？",
+              "options": [
+                "誇獎孫子很偷懶，祝阿嬤每餐吃一百二十碗飯",
+                "誇獎孫子很愛睡，祝阿嬤每天要多走一百二十步",
+                "誇獎孫子很勤勞，祝福阿嬤長壽健康到一百二十歲",
+                "誇獎孫子很頑皮，祝阿嬤今年可以買一百二十本書"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「骨力」是勤勞認真，「食百二」是祝福長輩長壽安康的吉祥話。",
+              "feedbackRetry": "注意吉祥話不能只照字面猜喔！「骨力」是勤勞，「食百二」是指活到一百二十歲。"
+            }
+          ]
         }
       ]
     },
@@ -270,25 +322,25 @@
               "cards": [
                 {
                   "phrase": "島嶼地形地貌",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "suann-lūn／khe-á／hái-pinn",
                   "meaning": "山崙（山丘）、溪仔（溪流）、海邊",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "島嶼地形地貌",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tsháu-poo／suann-phiânn",
                   "meaning": "草埔與山坪（平坦開闊地）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "防災與氣候照顧",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tē-tāng（地震防災三步驟）",
                   "meaning": "地動時「趴下、掩護、穩住」",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "防災與氣候照顧",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tsin kuânn／sè-jī lōo ku̍t",
                   "meaning": "真寒加穿一領衫、雨天細膩路滑",
                   "lang": "minnan"
                 }
@@ -359,7 +411,33 @@
             "feedbackCorrect": "答對了！大地搖晃震動就是「地震」，臺灣因位於板塊交界而常有地震。",
             "feedbackRetry": "從字面「大地在動」想一想，是哪一種板塊擠壓造成的自然災害呢？"
           },
-          "factGroundingSourceId": "115-s2/g5/minnan#u3"
+          "factGroundingSourceId": "115-s2/g5/minnan#u3",
+          "warmupChecks": [
+            {
+              "prompt": "第五課課名〈地動〉帶領大家理解天然災害成因與預防。請問閩南語「地動」是什麼自然災害？它的主要自然成因為何？",
+              "options": [
+                "下冰雹；夏天氣溫太高把雲融化",
+                "地震；地殼板塊擠壓運動與斷層錯動釋放能量",
+                "旱災；太陽連續三天沒升起",
+                "海市蜃樓；沙子反射陽光"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！大地搖晃震動就是「地震」，臺灣因位於板塊交界而常有地震。",
+              "feedbackRetry": "從字面「大地在動」想一想，是哪一種板塊擠壓造成的自然災害呢？"
+            },
+            {
+              "prompt": "收到「做風颱」警報或遇到「地動」搖晃時，下列哪一種防災觀念與做法最正確？",
+              "options": [
+                "趁「做風颱」風浪變大，相約家人去海邊觀浪",
+                "遇到「地動」立刻衝向電梯，快速搭到一樓逃生",
+                "以為單元名稱「光景」是指夜晚關燈後完全漆黑",
+                "「地動」時執行趴下掩護穩住，颱風天留在室內"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！地動時要「趴下、掩護、穩住」，颱風天則應待在安全室內切勿觀浪。",
+              "feedbackRetry": "防災安全很重要！千萬不要在颱風天去海邊觀浪，或是在地震時搭乘電梯喔！"
+            }
+          ]
         }
       ]
     },
@@ -389,25 +467,25 @@
               "cards": [
                 {
                   "phrase": "臺羅入聲韻尾",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "liap（雙唇塞尾）／tit（舌尖塞尾）",
                   "meaning": "-p（捏 liap）、-t（得 tit）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "臺羅入聲韻尾",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tsiok（舌根塞尾）／tsia̍h（喉塞尾）",
                   "meaning": "-k（祝 tsiok）、-h（食 tsia̍h）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "生活對話與閱讀",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "to-siā lí ê o-ló, guá ē kè-sio̍k phah-piànn",
                   "meaning": "「多謝你的呵咾，我會繼續拍拚！」",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "生活對話與閱讀",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "liap-mī ang-á／tsia̍h pah-jī／tē-tāng",
                   "meaning": "串聯捏麵尪仔、食百二與地動知識",
                   "lang": "minnan"
                 }
@@ -478,7 +556,33 @@
             "feedbackCorrect": "答對了！從「liap、tit、tsiok、tsia̍h」的字尾就能輕鬆記住 -p、-t、-k、-h 四個入聲韻尾喔！",
             "feedbackRetry": "觀察題目裡四個例字的最後一個字母：liap、tit、tsiok、tsia̍h，合起來是哪四個字母呢？"
           },
-          "factGroundingSourceId": "115-s2/g5/minnan#u4"
+          "factGroundingSourceId": "115-s2/g5/minnan#u4",
+          "warmupChecks": [
+            {
+              "prompt": "在〈入聲韻母框看覓〉中，臺羅拼音是用哪四個結尾字母來標記短促收尾的「入聲韻尾」（例如：捏 liap、得 tit、祝 tsiok、食 tsia̍h）？",
+              "options": [
+                "-a、-e、-i、-o",
+                "-m、-n、-ng、-nn",
+                "-p、-t、-k、-h",
+                "-b、-d、-g、-z"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！從「liap、tit、tsiok、tsia̍h」的字尾就能輕鬆記住 -p、-t、-k、-h 四個入聲韻尾喔！",
+              "feedbackRetry": "觀察題目裡四個例字的最後一個字母：liap、tit、tsiok、tsia̍h，合起來是哪四個字母呢？"
+            },
+            {
+              "prompt": "同學整理臺羅入聲韻尾筆記，並在被老師稱讚後練習回應。下列哪一項做法最正確？",
+              "options": [
+                "把入聲韻尾 -p/-t/-k/-h 和鼻音韻尾混寫成同一類",
+                "正確區分入聲 -p/-t/-k/-h，並禮貌道謝說會繼續拍拚",
+                "被老師「呵咾」稱讚時，用不禮貌語氣大聲拒絕對方",
+                "認為所有臺羅拼音的韻尾念起來都是一樣長且無差別"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！-p/-t/-k/-h 是短促收尾的入聲韻尾，受到稱讚時要禮貌道謝。",
+              "feedbackRetry": "要分清楚：鼻音韻尾是 -m/-n/-ng，入聲韻尾才是 -p/-t/-k/-h，被稱讚也要有禮貌喔！"
+            }
+          ]
         }
       ]
     }

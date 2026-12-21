@@ -104,7 +104,35 @@
             "feedbackCorrect": "答對了！掃把和畚斗是一起打掃的好搭檔，「摎」則是「和、與」的意思！",
             "feedbackRetry": "打掃教室時手上拿著掃地的長工具，「和」它配成一對裝灰塵的工具是什麼呢？"
           },
-          "factGroundingSourceId": "115-s1/g3/hakka#u1"
+          "factGroundingSourceId": "115-s1/g3/hakka#u1",
+          "warmupChecks": [
+            {
+              "prompt": "第一課課名〈掃把摎畚斗〉裡的「掃把」、「摎」與「畚斗」，分別是什麼意思？",
+              "options": [
+                "雨傘；忘記；水壺",
+                "筷子；比較；鉛筆盒",
+                "掃帚；和、與；畚箕",
+                "毛巾；因為；垃圾桶"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！掃把和畚斗是一起打掃的好搭檔，「摎」則是「和、與」的意思！",
+              "feedbackRetry": "打掃教室時手上拿著掃地的長工具，「和」它配成一對裝灰塵的工具是什麼呢？"
+            },
+            {
+              "question": "打掃時間剛用完掃把和畚斗把地板掃乾淨，準備吃點心前，哪一個做法最安全又衛生？",
+              "prompt": "打掃時間剛用完掃把和畚斗把地板掃乾淨，準備吃點心前，哪一個做法最安全又衛生？",
+              "options": [
+                "先收好工具並洗手，再去拿蘋果吃",
+                "拿著長掃把在走廊當寶劍追打玩耍",
+                "不洗手就直接抓起蘋果大口吃下去",
+                "把裝滿灰塵的畚斗放在餐桌旁邊"
+              ],
+              "answerIndex": 0,
+              "explanation": "掃具不是玩具，不能拿來追打；剛打掃完手上沾有灰塵，吃東西前務必先收好掃具並洗手。",
+              "feedbackCorrect": "答對了！掃具收好、雙手洗淨再吃點心，既安全又衛生。",
+              "feedbackRetry": "剛拿過掃把和畚斗，手上會有很多灰塵，而且追打掃把容易受傷喔！"
+            }
+          ]
         }
       ]
     },
@@ -134,25 +162,25 @@
               "cards": [
                 {
                   "phrase": "生活對話與時間",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「你愛去哪尞」ngiˇ oi hi nai liau（「尞」讀 liau，玩耍）",
                   "meaning": "你愛去哪尞？（要去哪裡玩？）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "生活對話與時間",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「昨晡日」coˊ buˊ ngidˋ／「今晡日」gimˊ buˊ ngidˋ／「天光日」tienˊ gongˊ ngidˋ",
                   "meaning": "昨晡日／今晡日／天光日（韶早）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "語言與文化特色",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：聲調有陰平、陽平、上聲、去聲與入聲，調不同意不同",
                   "meaning": "調號不同會變成不同語詞意思",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "語言與文化特色",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「花布」faˊ bu（名詞讀音清楚短穩，象徵喜氣圓滿）",
                   "meaning": "客家花布紅底牡丹象徵富貴圓滿",
                   "lang": "hakka"
                 }
@@ -223,7 +251,35 @@
             "feedbackCorrect": "答對了！記住昨、今、天光，就能輕鬆說出昨天、今天和明天！（完整重點：昨晡日＝昨天；今晡日＝今天；天光日／韶早＝明天）",
             "feedbackRetry": "注意詞語裡的「昨」、「今」和「天光（天亮後的新一天）」喔！"
           },
-          "factGroundingSourceId": "115-s1/g3/hakka#u2"
+          "factGroundingSourceId": "115-s1/g3/hakka#u2",
+          "warmupChecks": [
+            {
+              "prompt": "下列哪一組客語時間詞彙的配對完全正確？",
+              "options": [
+                "昨晡日＝昨天，今晡日＝今天",
+                "昨晡日＝明天；天光日＝上個禮拜",
+                "今晡日＝去年；昨晡日＝下個月",
+                "天光日＝昨天；今晡日＝下個月"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！記住昨、今、天光，就能輕鬆說出昨天、今天和明天！（完整重點：昨晡日＝昨天；今晡日＝今天；天光日／韶早＝明天）",
+              "feedbackRetry": "注意詞語裡的「昨」、「今」和「天光（天亮後的新一天）」喔！"
+            },
+            {
+              "question": "朋友約你明天一起去圖書館看書，談到「明天」和夢想時，下列哪一個說法完全正確？",
+              "prompt": "朋友約你明天一起去圖書館看書，談到「明天」和夢想時，下列哪一個說法完全正確？",
+              "options": [
+                "「昨晡日」是指明天，只有男生適合當科學家",
+                "「天光日」是指明天，每個人都能許願當科學家",
+                "「昨晡日」和「天光日」都是指今天早上",
+                "男生只能許願當運動員，女生不能進實驗室"
+              ],
+              "answerIndex": 1,
+              "explanation": "「昨晡日」是昨天，「天光日」才是明天；而且職業夢想不分性別，每個人都可以許願成為科學家。",
+              "feedbackCorrect": "答對了！時間詞彙分得清清楚楚，也懂得尊重每個人的夢想！",
+              "feedbackRetry": "再檢查一下：「昨晡日」是過去的昨天，還是即將到來的明天呢？"
+            }
+          ]
         }
       ]
     },
@@ -253,25 +309,25 @@
               "cards": [
                 {
                   "phrase": "第四課：去市場買菜",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「菜頭」coi teuˇ／「番豆」fanˊ teu／「雞卵」gieˊ lonˋ",
                   "meaning": "菜頭（白蘿蔔）、番豆（花生）、雞卵（雞蛋）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "第四課：去市場買菜",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「幾多錢」giˋ doˊ cienˇ；道謝「承蒙你」siinˇ mungˇ ngiˇ",
                   "meaning": "自備環保袋、問幾多錢說承蒙你",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "第五課：過冬節",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「粄圓」banˋ ienˇ（湯圓）；「冬節」dungˊ ziedˋ（冬至）",
                   "meaning": "搓粄圓（湯圓）象徵團圓與添歲",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "第五課：過冬節",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「共下」kiung ha（一起）；「分」binˊ（分享、分工）",
                   "meaning": "全家不分性別共同備料、尊重多元食俗",
                   "lang": "hakka"
                 }
@@ -342,7 +398,35 @@
             "feedbackCorrect": "答對了！粄圓圓滾滾的，象徵全家團圓圓滿、平安添歲！（完整重點：稱作「粄圓」，象徵全家團圓圓滿以及又添一歲）",
             "feedbackRetry": "客家人常把糯米做的食物稱為「粄」，圓圓的湯圓代表全家聚在一起喔！"
           },
-          "factGroundingSourceId": "115-s1/g3/hakka#u3"
+          "factGroundingSourceId": "115-s1/g3/hakka#u3",
+          "warmupChecks": [
+            {
+              "prompt": "客家人把冬至叫做「冬節」，傳統用糯米搓成的湯圓稱作什麼？又象徵什麼意義？",
+              "options": [
+                "稱作「粽仔」，象徵趕走壞天氣",
+                "稱作「粄圓」",
+                "稱作「月餅」，象徵中秋賞月",
+                "稱作「甜粿」，象徵慶祝端午節"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！粄圓圓滾滾的，象徵全家團圓圓滿、平安添歲！（完整重點：稱作「粄圓」，象徵全家團圓圓滿以及又添一歲）",
+              "feedbackRetry": "客家人常把糯米做的食物稱為「粄」，圓圓的湯圓代表全家聚在一起喔！"
+            },
+            {
+              "question": "冬節到了，班上分享不同家庭的過節食物，下列哪一種態度最符合多元文化與性別平等？",
+              "prompt": "冬節到了，班上分享不同家庭的過節食物，下列哪一種態度最符合多元文化與性別平等？",
+              "options": [
+                "覺得只有女生可以進廚房幫忙搓湯圓",
+                "嘲笑冬至習慣吃水餃的同學很不一樣",
+                "家人不分性別一起搓粄圓，並尊重各族群食俗",
+                "規定全班只能吃同一種甜湯圓，不准介紹其他食物"
+              ],
+              "answerIndex": 2,
+              "explanation": "廚房家事不分性別，家人都可以一起搓粄圓；同時我們要尊重不同族群在冬至吃湯圓或水餃的習俗。",
+              "feedbackCorrect": "說得真好！一起幫忙做料理、尊重不同家庭的飲食文化，冬節更溫暖！",
+              "feedbackRetry": "想想看：男生也可以進廚房嗎？遇到習慣吃不同食物的同學該怎麼相處呢？"
+            }
+          ]
         }
       ]
     },
@@ -372,25 +456,25 @@
               "cards": [
                 {
                   "phrase": "動物與日常對話",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「羊仔」iongˇ eˋ／「雞嫲」gieˊ maˇ／「牛牯」ngiuˇ guˋ",
                   "meaning": "羊仔（羊）、雞嫲（母雞）、牛牯（公牛）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "動物與日常對話",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「搞麼个」gauˋ magˋ ge；道別「正來尞」zang loiˇ liau",
                   "meaning": "問做啥：搞麼个？／道別：正來尞",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "文化俗諺與品德",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「食果子，拜樹頭」siid goˋ ziiˋ, bai su teuˇ",
                   "meaning": "食果子，拜樹頭（飲水思源）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "文化俗諺與品德",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「人愛有禮，樹愛有皮」nginˇ oi iuˊ liˊ, su oi iuˊ piˇ",
                   "meaning": "人愛有禮，樹愛有皮（重視禮貌）",
                   "lang": "hakka"
                 }
@@ -461,7 +545,35 @@
             "feedbackCorrect": "答對了！果實甜美靠樹根養分，提醒我們永遠不要忘本、要常懷感恩之心！（完整重點：懂得飲水思源與知恩圖報，感念父母師長和幫助過自己的人）",
             "feedbackRetry": "果子能長大靠的是「樹頭（樹根）」吸收養分，就像我們長大靠誰的照顧與付出呢？"
           },
-          "factGroundingSourceId": "115-s1/g3/hakka#u4"
+          "factGroundingSourceId": "115-s1/g3/hakka#u4",
+          "warmupChecks": [
+            {
+              "prompt": "經典客家俗諺「食果子，拜樹頭」，最主要是提醒我們培養什麼好品德？",
+              "options": [
+                "吃水果時要對著大樹跪拜三十分鐘",
+                "吃水果絕對不能吐出果核",
+                "懂得飲水思源與知恩圖報",
+                "摘水果一定要爬到最高樹枝"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！果實甜美靠樹根養分，提醒我們永遠不要忘本、要常懷感恩之心！（完整重點：懂得飲水思源與知恩圖報，感念父母師長和幫助過自己的人）",
+              "feedbackRetry": "果子能長大靠的是「樹頭（樹根）」吸收養分，就像我們長大靠誰的照顧與付出呢？"
+            },
+            {
+              "question": "阿公分享客家俗諺「食果子，拜樹頭」，他最希望我們在日常生活中怎麼做到？",
+              "prompt": "阿公分享客家俗諺「食果子，拜樹頭」，他最希望我們在日常生活中怎麼做到？",
+              "options": [
+                "每次吃完水果就對大樹跪拜半小時",
+                "把水果皮全部埋在操場角落的樹下",
+                "只要有水果吃就好，不必管誰種的",
+                "心懷感恩，感謝曾經幫助照顧自己的人"
+              ],
+              "answerIndex": 3,
+              "explanation": "「食果子，拜樹頭」是比喻飲水思源、懂得感恩，並不是字面上要對著大樹跪拜三十分鐘。",
+              "feedbackCorrect": "答對了！俗諺用樹頭比喻恩情，提醒我們常常懷著感恩的心！",
+              "feedbackRetry": "這句俗諺不是要我們真的對樹跪拜，而是提醒我們吃水果時要想到什麼心意呢？"
+            }
+          ]
         }
       ]
     }

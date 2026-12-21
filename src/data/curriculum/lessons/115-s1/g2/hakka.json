@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "看天氣著衫",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「寒天」honˇ tienˊ（冬天）；「著衫」zogˋ samˊ（穿衣服）",
                   "meaning": "寒天（冬天）：穿長袖、加外套",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "看天氣著衫",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「熱天」ngied tienˊ（夏天，「熱」陽入聲短促）",
                   "meaning": "熱天（夏天）：穿短袖、透氣舒適",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "傳統客家藍衫",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「藍衫」lamˇ samˊ（「藍」陽平低平，「衫」陰平）",
                   "meaning": "靛藍布料耐髒耐洗又大方",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "傳統客家藍衫",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「袖口」ciu keuˋ；客家傳統「著衫」講求實用耐穿",
                   "meaning": "寬大袖口反摺可當小口袋",
                   "lang": "hakka"
                 }
@@ -122,7 +122,35 @@
             "feedbackCorrect": "答對了！著就是穿、衫就是衣服，合起來就是「要穿什麼衣服」！",
             "feedbackRetry": "換季時大家都在想「要穿什麼衣服」，找找看穿和衣服的配對喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/hakka#u1"
+          "factGroundingSourceId": "115-s1/g2/hakka#u1",
+          "warmupChecks": [
+            {
+              "prompt": "單元「四季仰般著」和第二課「愛著麼个衫」裡，「著」和「衫」各是什麼意思？",
+              "options": [
+                "著＝吃飯；衫＝鉛筆",
+                "著＝睡覺；衫＝餅乾",
+                "著＝穿；衫＝衣服",
+                "著＝走路；衫＝書包"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！著就是穿、衫就是衣服，合起來就是「要穿什麼衣服」！",
+              "feedbackRetry": "換季時大家都在想「要穿什麼衣服」，找找看穿和衣服的配對喔！"
+            },
+            {
+              "question": "氣象預報說今天寒流來襲又下起冷雨，下列哪一種穿衣搭配最符合「看天氣著衫」？",
+              "prompt": "氣象預報說今天寒流來襲又下起冷雨，下列哪一種穿衣搭配最符合「看天氣著衫」？",
+              "options": [
+                "穿長袖上衣並加上保暖外套",
+                "只穿短袖背心直接出門淋雨",
+                "去海邊穿涼鞋和無袖小背心",
+                "把外套留在衣櫃裡吹冷風走"
+              ],
+              "answerIndex": 0,
+              "explanation": "天氣變冷又下雨時，應該穿長袖與保暖外套，避免只穿短袖背心而受涼著涼。",
+              "feedbackCorrect": "答對了！寒天要穿長袖加外套，這才是懂得看天氣著衫的好表現！",
+              "feedbackRetry": "又冷又下雨的時候，穿哪一種衣服才不會感冒受寒呢？"
+            }
+          ]
         }
       ]
     },
@@ -152,25 +180,25 @@
               "cards": [
                 {
                   "phrase": "認識自家五官",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「目珠」mugˋ zuˊ（眼睛）；「耳公」ngiˋ gungˊ（耳朵）",
                   "meaning": "目珠（眼睛）、耳公（耳朵）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "認識自家五官",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「鼻公」pi gungˊ（鼻子）；「嘴」zoi（嘴巴）",
                   "meaning": "鼻公（鼻子）、嘴（嘴巴）",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "衛生與客家美食",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「洗身」seˋ siinˊ（「洗」上聲、「身」陰平，洗澡）",
                   "meaning": "流汗玩耍後要「洗身」洗澡",
                   "lang": "hakka"
                 },
                 {
                   "phrase": "衛生與客家美食",
-                  "pronunciation": "客語重點",
+                  "pronunciation": "四縣腔：「野薑花粽」iaˊ giongˊ faˊ zung（「粽」讀 zung）",
                   "meaning": "新竹內灣特色：野薑花粽",
                   "lang": "hakka"
                 }
@@ -242,7 +270,35 @@
             "feedbackCorrect": "答對了！洗身就是洗澡，流汗玩耍後洗個澡最舒服健康了！",
             "feedbackRetry": "玩得滿身大汗黏黏的時候，進浴室沖水擦肥皂叫做什麼呢？"
           },
-          "factGroundingSourceId": "115-s1/g2/hakka#u2"
+          "factGroundingSourceId": "115-s1/g2/hakka#u2",
+          "warmupChecks": [
+            {
+              "prompt": "第四課課名是「洗身」，請問客語的「洗身」是指每天哪一個好習慣？",
+              "options": [
+                "洗澡，讓身體乾淨清爽",
+                "洗衣服",
+                "洗書包",
+                "洗碗筷"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！洗身就是洗澡，流汗玩耍後洗個澡最舒服健康了！",
+              "feedbackRetry": "玩得滿身大汗黏黏的時候，進浴室沖水擦肥皂叫做什麼呢？"
+            },
+            {
+              "question": "下午在操場跑跳流了一身汗，加上同學的五官長相和你不一樣，哪一個做法最恰當？",
+              "prompt": "下午在操場跑跳流了一身汗，加上同學的五官長相和你不一樣，哪一個做法最恰當？",
+              "options": [
+                "取笑同學五官不同，不洗身直接睡",
+                "尊重同學差異，回家記得確實洗身",
+                "好幾天都不洗身，還叫同學也別洗",
+                "只在衣服上噴香水，不用清潔身體"
+              ],
+              "answerIndex": 1,
+              "explanation": "每個人五官各有特色，應該彼此尊重不取笑；流汗後也要養成「洗身（洗澡）」的衛生習慣。",
+              "feedbackCorrect": "答對了！尊重每個人的樣子、流汗後確實洗身，就是愛護身體的好習慣！",
+              "feedbackRetry": "想想看：我們應該怎麼對待長相不同的同學？流汗後身體又需要什麼清潔呢？"
+            }
+          ]
         }
       ]
     },
@@ -345,7 +401,35 @@
             "feedbackCorrect": "答對了！雙手接過並說「承蒙你」，是最有教養的小客人！",
             "feedbackRetry": "客語說謝謝您是「承蒙」或「恁仔細」，還要用雙手接過長輩的心意喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/hakka#u3"
+          "factGroundingSourceId": "115-s1/g2/hakka#u3",
+          "warmupChecks": [
+            {
+              "prompt": "長輩遞給你紅包並祝福你平安長大時，用客語怎麼回應最有禮貌？",
+              "options": [
+                "一句話都不說拿了就跑",
+                "雙手接過並笑著說「承蒙你」",
+                "馬上拆開看有多少錢",
+                "嫌紅包袋太舊要求換一個"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！雙手接過並說「承蒙你」，是最有教養的小客人！",
+              "feedbackRetry": "客語說謝謝您是「承蒙」或「恁仔細」，還要用雙手接過長輩的心意喔！"
+            },
+            {
+              "question": "過年向長輩拜年時，阿公笑著遞給你一個紅包，哪一個舉動最有禮貌？",
+              "prompt": "過年向長輩拜年時，阿公笑著遞給你一個紅包，哪一個舉動最有禮貌？",
+              "options": [
+                "拿了紅包一句話不說直接跑走",
+                "當著長輩面前立刻拆開數裡面金額",
+                "雙手接過紅包，禮貌說「承蒙你」",
+                "嫌紅包看起來太薄，退回去重換"
+              ],
+              "answerIndex": 2,
+              "explanation": "收到長輩給的紅包時，要雙手接過並禮貌道謝「承蒙你」，不要當場拆開數錢或直接跑走。",
+              "feedbackCorrect": "太有禮貌了！雙手接過並道謝，長輩聽到一定很開心。",
+              "feedbackRetry": "拿紅包最重要的不是看裡面多少錢，而是怎麼回應長輩的祝福喔！"
+            }
+          ]
         }
       ]
     },
@@ -448,7 +532,35 @@
             "feedbackCorrect": "答對了！「嘴嘟嘟」形容小朋友嘴巴嘟起來的可愛模樣喔！",
             "feedbackRetry": "想想小朋友撒嬌或鬧脾氣時，嘴巴會做出什麼可愛的表情呢？"
           },
-          "factGroundingSourceId": "115-s1/g2/hakka#u4"
+          "factGroundingSourceId": "115-s1/g2/hakka#u4",
+          "warmupChecks": [
+            {
+              "prompt": "客家童謠〈嘴嘟嘟╱水打一雙鞋〉裡，「嘴嘟嘟」是什麼意思？",
+              "options": [
+                "牙齒好痛",
+                "肚子好餓",
+                "嘴巴嘟起來的樣子",
+                "腳好痠走不動"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「嘴嘟嘟」形容小朋友嘴巴嘟起來的可愛模樣喔！",
+              "feedbackRetry": "想想小朋友撒嬌或鬧脾氣時，嘴巴會做出什麼可愛的表情呢？"
+            },
+            {
+              "question": "分組闖關時，同學問你「你在搞麼个？」，而同組夥伴客語講得比較慢，你該怎麼做？",
+              "prompt": "分組闖關時，同學問你「你在搞麼个？」，而同組夥伴客語講得比較慢，你該怎麼做？",
+              "options": [
+                "笑夥伴講太慢，不讓他再參加闖關",
+                "假裝沒聽到，隨便講一個無關動物",
+                "搶走夥伴的字卡，自己一個人回答",
+                "照實說出正在做的事，耐心鼓勵夥伴"
+              ],
+              "answerIndex": 3,
+              "explanation": "被問「在搞麼个？」應針對正在做的事情回答；分組合作時要耐心包容，不能取笑講得較慢的同學。",
+              "feedbackCorrect": "答對了！回答貼切又能耐心陪伴夥伴，是最棒的闖關隊友！",
+              "feedbackRetry": "想想看：對方在問你做什麼，而且夥伴比較緊張時，怎麼回應最友善呢？"
+            }
+          ]
         }
       ]
     }

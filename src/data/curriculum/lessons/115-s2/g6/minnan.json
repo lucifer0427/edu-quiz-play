@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "ABB 疊字形容詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "sio-kún-kún／phang-kòng-kòng",
                   "meaning": "燒滾滾（滾燙）、芳貢貢（很香）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "ABB 疊字形容詞",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "líng-ki-ki／tinn-but-but",
                   "meaning": "冷吱吱（冰涼）、甜粅粅（極甜）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "文讀音 vs 白讀音",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "bûn-tha̍k-im（如：大學 tāi-ha̍k）",
                   "meaning": "文讀音：吟誦詩文成語（如大學）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "文讀音 vs 白讀音",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "pe̍h-tha̍k-im（如：大細 tuā-sè）",
                   "meaning": "白讀音：日常口語白話（如大細）",
                   "lang": "minnan"
                 }
@@ -122,7 +122,33 @@
             "feedbackCorrect": "完全正確！「踅夜市」就是逛夜市，「喝賣」就是攤販大聲叫賣商品。（完整重點：踅＝逛街、繞行；喝賣＝大聲吆喝招攬客人買東西）",
             "feedbackRetry": "走進夜市一條條逛過去叫「踅」，那老闆喊著招攬客人買小吃又是哪個動作？"
           },
-          "factGroundingSourceId": "115-s2/g6/minnan#u1"
+          "factGroundingSourceId": "115-s2/g6/minnan#u1",
+          "warmupChecks": [
+            {
+              "prompt": "第一單元〈來去踅夜市〉與第一課〈看人咧喝賣〉中，「踅」和「喝賣」分別是什麼意思？",
+              "options": [
+                "踅＝排隊付錢；喝賣＝低頭記帳",
+                "踅＝逛街、繞行",
+                "踅＝打電話訂貨；喝賣＝收攤關燈",
+                "踅＝煮熟、加熱；喝賣＝打包外帶"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "完全正確！「踅夜市」就是逛夜市，「喝賣」就是攤販大聲叫賣商品。（完整重點：踅＝逛街、繞行；喝賣＝大聲吆喝招攬客人買東西）",
+              "feedbackRetry": "走進夜市一條條逛過去叫「踅」，那老闆喊著招攬客人買小吃又是哪個動作？"
+            },
+            {
+              "prompt": "逛夜市吃美食時，想用閩南語形容剛起鍋的熱湯與冰涼的冬瓜茶，並分辨「文白音」，何者正確？",
+              "options": [
+                "熱湯用「冷吱吱」，冰茶用「燒滾滾」來形容",
+                "以為「文白音」是指寫字要同時使用藍筆與白筆",
+                "熱湯用「燒滾滾」，冰茶用「冷吱吱」來形容",
+                "以為白讀音專門用於吟誦古詩，不能拿來說日常話"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「燒滾滾」形容滾燙、「冷吱吱」形容冰涼，文白音則是讀音差異。",
+              "feedbackRetry": "溫度疊字要配對正確喔！燒滾滾是熱、冷吱吱是冷，文白音指文讀與白讀兩種讀音。"
+            }
+          ]
         }
       ]
     },
@@ -152,25 +178,25 @@
               "cards": [
                 {
                   "phrase": "生活智慧俗諺",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tshun-thinn āu-bú-bīn",
                   "meaning": "春天後母面：春天天氣多變",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "生活智慧俗諺",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tsia̍h kué-tsí, pài tshiū-thâu",
                   "meaning": "食果子，拜樹頭：飲水思源感恩",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "漢詩與對話文白音",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "bûn-tha̍k-im（吟誦漢詩語音）",
                   "meaning": "朗誦賴和〈題畫扇〉多用文讀音",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "漢詩與對話文白音",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "sio-tsio lâi khai-káng",
                   "meaning": "「相招來開講」邀人輕鬆聊天",
                   "lang": "minnan"
                 }
@@ -242,7 +268,33 @@
             "feedbackCorrect": "完全正確！春天天氣冷暖晴雨不定，就像提醒大家換季要多注意添減衣物。（完整重點：春天天氣變化非常快，一會兒晴朗溫暖、一會兒陰冷下雨）",
             "feedbackRetry": "想一想春天的天氣是不是常早上出太陽、下午突然變冷或下雨呢？"
           },
-          "factGroundingSourceId": "115-s2/g6/minnan#u2"
+          "factGroundingSourceId": "115-s2/g6/minnan#u2",
+          "warmupChecks": [
+            {
+              "prompt": "臺灣俗諺常說「春天後母面」，這句話是在形容春天哪一種常見現象？",
+              "options": [
+                "春天絕對不會颳風下雨",
+                "整個春天每天都下大雪",
+                "春天天氣變化非常快",
+                "春天陽光永遠溫和穩定不變"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "完全正確！春天天氣冷暖晴雨不定，就像提醒大家換季要多注意添減衣物。（完整重點：春天天氣變化非常快，一會兒晴朗溫暖、一會兒陰冷下雨）",
+              "feedbackRetry": "想一想春天的天氣是不是常早上出太陽、下午突然變冷或下雨呢？"
+            },
+            {
+              "prompt": "認識春天的苦楝樹與俗諺「食果子，拜樹頭」時，下列哪一項說法最符合自然觀察與俗諺本意？",
+              "options": [
+                "苦楝春天開淡紫花，俗諺提醒大家要懂得飲水思源",
+                "苦楝只在冬天開鮮紅花朵，而且全年完全不會落葉",
+                "「食果子，拜樹頭」是教人吃完果皮直接丟在樹下",
+                "春天開花季節代表天氣全年固定不變，完全無溫差"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！俗諺「食果子，拜樹頭」提醒人們享受成果時要懷抱感恩的心。",
+              "feedbackRetry": "再想想喔！俗諺重點是「飲水思源、懂得感恩」，並不是把果皮丟在樹下。"
+            }
+          ]
         }
       ]
     },
@@ -272,25 +324,25 @@
               "cards": [
                 {
                   "phrase": "畢業與感恩花語",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "hōng-hông-hue（畢業祝福）",
                   "meaning": "鳳凰花：六月畢業珍重祝福",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "畢業與感恩花語",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "khong-nái-hing（感恩花語）",
                   "meaning": "康乃馨：感恩親情與師長",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "向日葵與祝福回應",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "hiòng-ji̍t-khuî（迎向光明）",
                   "meaning": "向日葵：朝氣蓬勃迎向光明",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "向日葵與祝福回應",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "kì tī sim-kuann-thâu",
                   "meaning": "道謝：多謝祝福，記佇心肝頭",
                   "lang": "minnan"
                 }
@@ -362,7 +414,33 @@
             "feedbackCorrect": "完全正確！康乃馨傳達感恩心意，向日葵則象徵陽光與希望。",
             "feedbackRetry": "想一想母親節常送什麼花代表感謝，而面向太陽的花又代表什麼正面力量？"
           },
-          "factGroundingSourceId": "115-s2/g6/minnan#u3"
+          "factGroundingSourceId": "115-s2/g6/minnan#u3",
+          "warmupChecks": [
+            {
+              "prompt": "在畢業與感恩時節送花時，下列哪一組「花卉與花語象徵意義」的配對最貼切？",
+              "options": [
+                "康乃馨象徵感恩關愛",
+                "向日葵象徵消極退縮",
+                "康乃馨象徵忘記長輩辛勞",
+                "向日葵象徵離別悲傷永不見面"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！康乃馨傳達感恩心意，向日葵則象徵陽光與希望。",
+              "feedbackRetry": "想一想母親節常送什麼花代表感謝，而面向太陽的花又代表什麼正面力量？"
+            },
+            {
+              "prompt": "畢業前夕收到老師寫的祝福卡片，想表達感謝並規劃國中新生活，下列哪一種做法最成熟？",
+              "options": [
+                "收到卡片不知道怎麼回應，直接放在抽屜裡不理會",
+                "對升上國中感到害怕，決定不設定任何學習目標",
+                "趁暑假每天熬夜滑手機，把原本的規律作息全打亂",
+                "禮貌道謝「記佇心肝頭」，並訂定合理的學習目標"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！收到祝福要誠懇道謝，並以正向態度規劃新階段的學習與生活。",
+              "feedbackRetry": "畢業是新的開始，記得向師長禮貌道謝，並避免熬夜滑手機或逃避訂定目標喔！"
+            }
+          ]
         }
       ]
     },
@@ -392,25 +470,25 @@
               "cards": [
                 {
                   "phrase": "色彩感官 ABB 疊字",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "âng-kì-kì／pe̍h-phāu-phāu",
                   "meaning": "紅記記（紅通通）、白泡泡（白嫩）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "色彩感官 ABB 疊字",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "oo-liu-liu／tshenn-lâng-lâng",
                   "meaning": "烏溜溜（黑亮）、青蘢蘢（翠綠）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "生活詞彙與畢業勉勵",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "siá khuànn-māi／khoo khuànn-māi",
                   "meaning": "寫看覓／箍看覓＝試著寫／圈",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "生活詞彙與畢業勉勵",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tshiū-thâu khiā hōo tsāi",
                   "meaning": "樹頭徛予在，毋驚樹尾做風颱",
                   "lang": "minnan"
                 }
@@ -482,7 +560,33 @@
             "feedbackCorrect": "完全正確！「寫看覓、箍看覓」就是邀請大家試著寫寫看、圈圈看。",
             "feedbackRetry": "大樹長滿綠葉很有生機叫做「青青」，那「寫看覓」的「看覓」接在動詞後面是什麼意思呢？"
           },
-          "factGroundingSourceId": "115-s2/g6/minnan#u4"
+          "factGroundingSourceId": "115-s2/g6/minnan#u4",
+          "warmupChecks": [
+            {
+              "prompt": "補充活動〈大樹青青〉與〈看圖寫看覓〉中，「青青」和「看覓」分別是什麼意思？",
+              "options": [
+                "青青是指枯黃落葉；看覓是指閉眼睡覺",
+                "青青形容青翠茂盛充滿生機",
+                "青青是指結冰發抖；看覓是指忘記帶課本",
+                "青青是指大雨傾盆；看覓是指關燈睡覺"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "完全正確！「寫看覓、箍看覓」就是邀請大家試著寫寫看、圈圈看。",
+              "feedbackRetry": "大樹長滿綠葉很有生機叫做「青青」，那「寫看覓」的「看覓」接在動詞後面是什麼意思呢？"
+            },
+            {
+              "prompt": "參加〈語詞連看覓〉配對活動時，下列哪一組「感官 ABB 疊字／生活詞彙 ↔ 情境用法」完全正確？",
+              "options": [
+                "剛煮好的熱湯可以形容成「冷吱吱」",
+                "天上蓬鬆的白雲可以形容成「烏溜溜」",
+                "老師在課堂上說的「喝賣」是指安靜哭泣",
+                "剛採收的紅番茄可以形容成「紅記記」"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！「紅記記」形容紅通通，「烏溜溜」形容黑亮，「冷吱吱」則是冰冷。",
+              "feedbackRetry": "檢查形容詞是否對應：「冷吱吱」是冰涼、「烏溜溜」是黑亮、「喝賣」是叫賣聲喔！"
+            }
+          ]
         }
       ]
     }

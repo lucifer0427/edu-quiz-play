@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "草地風景與鄰里",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tshiū-á／hue-luí tng khui／liâng-hong",
                   "meaning": "樹仔青翠、花蕊當開、涼風爽快",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "草地風景與鄰里",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tshù-pinn（鄰居）／tshù-pinn-thâu-bué",
                   "meaning": "千金買厝，萬金買厝邊（重鄰誼）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "便利商店應對",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "guā-tsē tsînn（kuí khoo）／to-siā",
                   "meaning": "請問愛偌濟錢（幾箍）？多謝你！",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "便利商店應對",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tē-á（袋子）／huat-phiò",
                   "meaning": "自備環保袋（免拿袋仔）、帶回發票",
                   "lang": "minnan"
                 }
@@ -120,7 +120,33 @@
             "feedbackCorrect": "答對了！物件是東西，箍是貨幣單位元／塊，所以問「幾箍」就是問幾塊錢。",
             "feedbackRetry": "結帳時在櫃台付錢，最常問店員這項東西要「多少錢」對吧！"
           },
-          "factGroundingSourceId": "115-s2/g4/minnan#u1"
+          "factGroundingSourceId": "115-s2/g4/minnan#u1",
+          "warmupChecks": [
+            {
+              "prompt": "在〈便利商店〉結帳時常聽到閩南語「買物件」與「幾箍」，這兩個詞語分別是什麼意思？",
+              "options": [
+                "放進冰箱；店裡有幾個人",
+                "買東西；多少元、幾塊錢",
+                "去圖書館借書；書本有幾頁",
+                "修理腳踏車；現在幾點鐘"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！物件是東西，箍是貨幣單位元／塊，所以問「幾箍」就是問幾塊錢。",
+              "feedbackRetry": "結帳時在櫃台付錢，最常問店員這項東西要「多少錢」對吧！"
+            },
+            {
+              "prompt": "阿明幫媽媽去便利商店買米和鹽，結帳時下列哪一種說法與詞義理解最恰當？",
+              "options": [
+                "挑完自己想吃的零食就離開，忘記媽媽交代的物品",
+                "拿著商品直接對店員說「莫算錢直接送我」",
+                "把鄰里互助的「厝邊頭尾」誤解成屋頂的瓦片",
+                "禮貌詢問店員「愛偌濟錢」並道謝後拿取發票"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！購物時要記得任務物品、禮貌問價道謝，並留意「厝邊頭尾」是指鄰居。",
+              "feedbackRetry": "再想想喔！出門買東西要有禮貌，而「厝邊頭尾」是指左鄰右舍不是屋頂瓦片。"
+            }
+          ]
         }
       ]
     },
@@ -150,25 +176,25 @@
               "cards": [
                 {
                   "phrase": "核心詞彙語意",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "pó-sioh／oo-pe̍h／tìm",
                   "meaning": "寶惜（珍惜）、烏白（胡亂）、抌（丟）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "核心詞彙語意",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tsit-má beh án-tsuánn／m̄-thang",
                   "meaning": "這馬欲按怎（現在該怎麼辦）、毋通（不要）",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "生態反思與俗諺",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "khue-pinn／pó-hōo sing-thài",
                   "meaning": "溪邊不驚擾捕捉生物，改用環保袋減塑",
                   "lang": "minnan"
                 },
                 {
                   "phrase": "生態反思與俗諺",
-                  "pronunciation": "閩南語重點",
+                  "pronunciation": "tsia̍h kué-tsí, pài tshiū-thâu",
                   "meaning": "食果子拜樹頭（飲水思源）、愛惜物命",
                   "lang": "minnan"
                 }
@@ -238,7 +264,33 @@
             "feedbackCorrect": "答對了！「烏白」就是胡亂、隨意，所以「烏白抌」是亂丟、「烏白唬」是胡亂吹噓嚇唬人。",
             "feedbackRetry": "長輩常勸我們不要「烏白講話」或「烏白丟垃圾」，這裡的「烏白」是指什麼態度呢？"
           },
-          "factGroundingSourceId": "115-s2/g4/minnan#u2"
+          "factGroundingSourceId": "115-s2/g4/minnan#u2",
+          "warmupChecks": [
+            {
+              "prompt": "在日常閩南語中，「烏白」常接在動詞前面（例如烏白講、烏白抌、烏白唬），請問「烏白」是什麼意思？",
+              "options": [
+                "分辨黑色與白色",
+                "清晨和夜晚",
+                "胡亂、隨便、沒有根據",
+                "非常仔細認真"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「烏白」就是胡亂、隨意，所以「烏白抌」是亂丟、「烏白唬」是胡亂吹噓嚇唬人。",
+              "feedbackRetry": "長輩常勸我們不要「烏白講話」或「烏白丟垃圾」，這裡的「烏白」是指什麼態度呢？"
+            },
+            {
+              "prompt": "到溪邊觀察自然生態時，小華用閩南語提醒弟弟「這馬毋通烏白捉」。這句話的意思與適當做法為何？",
+              "options": [
+                "把「這馬」當成動物馬匹，騎馬離開溪邊",
+                "現在不要胡亂捕捉，留給青蛙自然生活環境",
+                "以為「烏白」指只捕捉黑色與白色的青蛙",
+                "把捉到的青蛙關進密不透風的塑膠罐帶回家"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！「這馬」是現在、「烏白」是胡亂，愛護生態應該不驚擾捕捉小生物。",
+              "feedbackRetry": "小心詞義陷阱：「這馬」不是動物馬，「烏白」也不是黑白色，是指胡亂做喔！"
+            }
+          ]
         }
       ]
     },
@@ -340,7 +392,33 @@
             "feedbackCorrect": "答對了！昨昏是昨天、今仔日是今天、明仔載是明天。",
             "feedbackRetry": "看看三個詞開頭的漢字「昨」、「今」、「明」，就能依序排出來囉！"
           },
-          "factGroundingSourceId": "115-s2/g4/minnan#u3"
+          "factGroundingSourceId": "115-s2/g4/minnan#u3",
+          "warmupChecks": [
+            {
+              "prompt": "日記本裡常出現閩南語日期說法：「昨昏」、「今仔日」、「明仔載」，這三個詞語依序指的是哪三天？",
+              "options": [
+                "上個月 → 這個月 → 下個月",
+                "明天 → 今天 → 昨天",
+                "前年 → 今年 → 明年",
+                "昨天 → 今天 → 明天"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！昨昏是昨天、今仔日是今天、明仔載是明天。",
+              "feedbackRetry": "看看三個詞開頭的漢字「昨」、「今」、「明」，就能依序排出來囉！"
+            },
+            {
+              "prompt": "規劃假日作息表時，同學寫下「中晝十二點集合，莫晏到」。下列哪一種理解與安排最合理？",
+              "options": [
+                "傍晚六點集合，並故意晚到不用事先通知",
+                "把「明仔載」當成昨天，回顧已經發生的行程",
+                "中午十二點準時集合，並預留休息與運動時間",
+                "把整天時間表排滿不留休息，累了再臨時取消"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「中晝」是中午，「晏到」是遲到，時間規劃也要記得留白休息。",
+              "feedbackRetry": "再對照時間詞：「中晝」是中午不是傍晚，「明仔載」是明天，約會要準時不晏到喔！"
+            }
+          ]
         }
       ]
     }

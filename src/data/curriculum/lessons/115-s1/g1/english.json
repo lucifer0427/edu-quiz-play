@@ -32,25 +32,25 @@
               "cards": [
                 {
                   "phrase": "字母大小寫",
-                  "pronunciation": "English",
+                  "pronunciation": "Aa /eɪ/ · Bb /biː/ · 注意小寫 b 圓肚朝右",
                   "meaning": "A 配 a、B 配 b",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母大小寫",
-                  "pronunciation": "English",
+                  "pronunciation": "Cc /siː/ · A→B→C 依序念",
                   "meaning": "C 配 c，照順序排隊",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "社交打招呼",
-                  "pronunciation": "English",
+                  "pronunciation": "Hello! /həˈloʊ/ · 重音在後",
                   "meaning": "Hello! 你好",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "社交打招呼",
-                  "pronunciation": "English",
+                  "pronunciation": "I am /aɪ æm/ · 清楚念出兩個音",
                   "meaning": "I am... 我是…",
                   "lang": "en-US"
                 }
@@ -120,7 +120,33 @@
             "feedbackCorrect": "答對了！A, B, C，第三個字母就是 C！",
             "feedbackRetry": "從頭唸一次字母歌：A, B, ..."
           },
-          "factGroundingSourceId": "115-s1/g1/english#u1"
+          "factGroundingSourceId": "115-s1/g1/english#u1",
+          "warmupChecks": [
+            {
+              "prompt": "按照字母順序「A, B, ___」，第三個大寫字母是誰？",
+              "options": [
+                "C",
+                "D",
+                "E",
+                "F"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！A, B, C，第三個字母就是 C！",
+              "feedbackRetry": "從頭唸一次字母歌：A, B, ..."
+            },
+            {
+              "prompt": "早上剛到教室見到新同學，想先親切打招呼再道別，哪一組順序才正確？",
+              "options": [
+                "先說 Goodbye!，放學再說 Hello!",
+                "先說 Hello!，放學再說 Goodbye!",
+                "見面和放學都只能說 Goodbye!",
+                "見面先說 I am Goodbye!"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！見面打招呼用 Hello!，放學道別才用 Goodbye!。",
+              "feedbackRetry": "再想想：Goodbye! 是揮手說再見的時候才用的喔！"
+            }
+          ]
         }
       ]
     },
@@ -150,25 +176,25 @@
               "cards": [
                 {
                   "phrase": "字母 D E F",
-                  "pronunciation": "English",
+                  "pronunciation": "Dd /diː/ · 小寫 d 圓肚朝左",
                   "meaning": "D 配 d（肚子在左邊）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母 D E F",
-                  "pronunciation": "English",
+                  "pronunciation": "Ee /iː/ · Ff /ɛf/ · 下唇輕觸上排齒",
                   "meaning": "E 配 e、F 配 f",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "禮貌三寶",
-                  "pronunciation": "English",
+                  "pronunciation": "Please /pliːz/ · 字尾帶輕輕 z 音",
                   "meaning": "Please（請）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "禮貌三寶",
-                  "pronunciation": "English",
+                  "pronunciation": "Thank you /θæŋk juː/ · I'm sorry /aɪm ˈsɔːri/",
                   "meaning": "Thank you!（謝謝）／ I'm sorry.（對不起）",
                   "lang": "en-US"
                 }
@@ -238,7 +264,33 @@
             "feedbackCorrect": "好棒！不小心撞到別人時說「I'm sorry.」很有禮貌喔！",
             "feedbackRetry": "想一想，哪一句裡面有 sorry 這個道歉的字呢？"
           },
-          "factGroundingSourceId": "115-s1/g1/english#u2"
+          "factGroundingSourceId": "115-s1/g1/english#u2",
+          "warmupChecks": [
+            {
+              "prompt": "走路不小心輕輕撞到同學時，要用哪一句英文說「對不起」？",
+              "options": [
+                "I'm sorry.",
+                "Thank you!",
+                "Please.",
+                "Hello!"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "好棒！不小心撞到別人時說「I'm sorry.」很有禮貌喔！",
+              "feedbackRetry": "想一想，哪一句裡面有 sorry 這個道歉的字呢？"
+            },
+            {
+              "prompt": "同學借你一枝彩色筆，接過手時最有禮貌的英文道謝是哪一句？",
+              "options": [
+                "I'm sorry.",
+                "Goodbye!",
+                "Thank you!",
+                "Dance!"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "太棒了！收到幫忙或借到東西時要說 Thank you!，不是 I'm sorry.。",
+              "feedbackRetry": "不小心撞到別人才說 I'm sorry.，借到東西要說謝謝喔！"
+            }
+          ]
         }
       ]
     },
@@ -339,7 +391,33 @@
             "feedbackCorrect": "答對了！D, E, F 後面就是 G, H, I！",
             "feedbackRetry": "從 A 開始唱一遍到 F，接下來三個字母是誰呢？"
           },
-          "factGroundingSourceId": "115-s1/g1/english#u3"
+          "factGroundingSourceId": "115-s1/g1/english#u3",
+          "warmupChecks": [
+            {
+              "prompt": "接在「D, E, F」後面的三個大寫字母是哪一組？",
+              "options": [
+                "A, B, C",
+                "G, H, I",
+                "J, K, L",
+                "M, N, O"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！D, E, F 後面就是 G, H, I！",
+              "feedbackRetry": "從 A 開始唱一遍到 F，接下來三個字母是誰呢？"
+            },
+            {
+              "prompt": "在路口看到紅色的「STOP」交通標誌，應該怎麼做才安全？",
+              "options": [
+                "立刻加速往前衝",
+                "閉上眼睛慢慢走",
+                "大喊 Go 繼續跑",
+                "停下來看清左右"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！STOP 是停下來，千萬不要看成往前走的 Go。",
+              "feedbackRetry": "注意看字母是 S-T-O-P，代表要先停下來喔！"
+            }
+          ]
         }
       ]
     },
@@ -369,25 +447,25 @@
               "cards": [
                 {
                   "phrase": "字母 J K L M",
-                  "pronunciation": "English",
+                  "pronunciation": "Jj /dʒeɪ/ · Kk /keɪ/ · 韻尾同 /eɪ/",
                   "meaning": "J/j（小雨傘鉤子）、K/k",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "字母 J K L M",
-                  "pronunciation": "English",
+                  "pronunciation": "Ll /ɛl/ · Mm /ɛm/ · m 結尾雙唇閉合",
                   "meaning": "L/l、M/m（兩個小拱門）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "教室收納單字",
-                  "pronunciation": "English",
+                  "pronunciation": "book /bʊk/ · bag /bæɡ/ · 短母音差異",
                   "meaning": "book（書本）、bag（書包）",
                   "lang": "en-US"
                 },
                 {
                   "phrase": "教室收納單字",
-                  "pronunciation": "English",
+                  "pronunciation": "pencil /ˈpɛn.səl/ · 重音在前",
                   "meaning": "pencil（鉛筆）",
                   "lang": "en-US"
                 }
@@ -457,7 +535,33 @@
             "feedbackCorrect": "答對了！book 就是書本！",
             "feedbackRetry": "想一想，開頭是 b、中間有兩個 oo 的那個單字喔！"
           },
-          "factGroundingSourceId": "115-s1/g1/english#u4"
+          "factGroundingSourceId": "115-s1/g1/english#u4",
+          "warmupChecks": [
+            {
+              "prompt": "當「收納小管家」要把桌上的「書本」收整齊，「書本」的英文怎麼說？",
+              "options": [
+                "bag",
+                "book",
+                "pencil",
+                "stop"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！book 就是書本！",
+              "feedbackRetry": "想一想，開頭是 b、中間有兩個 oo 的那個單字喔！"
+            },
+            {
+              "prompt": "關於一年級上學期學到的英文字母，下面哪一個說法才正確？",
+              "options": [
+                "已經學完 A 到 M，還沒學到 Z",
+                "已經把 A 到 Z 全部 26 個學完",
+                "只學了 A、B、C 三個字母",
+                "只學大寫字母，沒有學小寫"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！這學期先認識 A 到 M 的大小寫，下學期才會繼續學到 Z。",
+              "feedbackRetry": "回想一下，這單元學完 L 和 M，後面還有 N 到 Z 喔！"
+            }
+          ]
         }
       ]
     }
