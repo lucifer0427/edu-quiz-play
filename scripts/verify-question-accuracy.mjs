@@ -538,6 +538,17 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
       if (promptStr.includes('））')) {
         errors.push(`題幹殘留雙右括號（）：${rel} (${q.id})`);
       }
+      if (/(?:【元：|【閱讀短文：元|〈元〔|【元〔)/.test(`${promptStr} ${String(q.speechText ?? '')} ${String(q.passage ?? '')}`)) {
+        errors.push(`題目／語音／短文殘留截斷單元前綴（「元：」或「元〔」）：${rel} (${q.id})`);
+      }
+      if (path.basename(file) === 'mandarin.json' && q.distractorNotes && typeof q.distractorNotes === 'object') {
+        for (const [noteIdx, noteText] of Object.entries(q.distractorNotes)) {
+          const optText = String(q.options?.[Number(noteIdx)] ?? '').trim();
+          if ([...optText].length === 1 && String(noteText ?? '').includes('感情色彩')) {
+            errors.push(`國語單字選項 distractorNotes 誤套用「感情色彩」：${rel} (${q.id} opt=${optText})`);
+          }
+        }
+      }
       if (path.basename(file) === 'english.json') {
         const pStr = promptStr;
         const spStr = String(q.speechText ?? '').trim();

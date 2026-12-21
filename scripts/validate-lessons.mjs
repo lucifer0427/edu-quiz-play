@@ -684,6 +684,12 @@ export function validateLessonPack(
                   ) {
                     errors.push(`${ilsWhere}.options[${optIdx}] 含舊版模板干擾項`);
                   }
+                  if (
+                    (lesson.ageBand === 'AGE_6_8_LOWER' || pack.grade <= 2) &&
+                    /(?:已知條件|算式關係|數值|核對題目|題目所問|驗算步驟|中間步驟|最終答案)/.test(trimmed)
+                  ) {
+                    errors.push(`${ilsWhere}.options[${optIdx}] 違反低年級護欄：含抽象成人術語`);
+                  }
                 });
               }
               if (
