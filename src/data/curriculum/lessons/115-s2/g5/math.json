@@ -127,7 +127,33 @@
             "feedbackCorrect": "答對了！小數點後第一位是十分位（0.1），第二位才是百分位（0.01），所以 4 在百分位。",
             "feedbackRetry": "從小數點往右數：第一位是十分位（0.1），第二位才是百分位（0.01）！"
           },
-          "factGroundingSourceId": "115-s2/g5/math#u1"
+          "factGroundingSourceId": "115-s2/g5/math#u1",
+          "warmupChecks": [
+            {
+              "prompt": "多位小數「0.246」裡，代表「4 個 0.01」的是哪一個數位上的數字？",
+              "options": [
+                "十分位上的「2」",
+                "百分位上的「4」",
+                "千分位上的「6」",
+                "個位上的「0」"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！小數點後第一位是十分位（0.1），第二位才是百分位（0.01），所以 4 在百分位。",
+              "feedbackRetry": "從小數點往右數：第一位是十分位（0.1），第二位才是百分位（0.01）！"
+            },
+            {
+              "prompt": "利用刪去相同個數的 0 來算「42000 ÷ 600」，正確的商是多少？",
+              "options": [
+                "7",
+                "70",
+                "700",
+                "7000"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！兩邊同時劃掉 2 個 0，變成 420 ÷ 6 ＝ 70。",
+              "feedbackRetry": "被除數和除數只能劃掉「相同個數」的 0，這裡兩邊只能各劃 2 個喔！"
+            }
+          ]
         }
       ]
     },
@@ -258,7 +284,33 @@
             "feedbackCorrect": "答對了！因為乘數 3/4 < 1，所以乘起來會比原本的 5/6 小。",
             "feedbackRetry": "找出後面那個「乘數」比 1 小的真分數喔！"
           },
-          "factGroundingSourceId": "115-s2/g5/math#u2"
+          "factGroundingSourceId": "115-s2/g5/math#u2",
+          "warmupChecks": [
+            {
+              "prompt": "不直接算出答案，下列哪一個算式的積會「小於」被乘數 5/6？",
+              "options": [
+                "5/6 × 4/3",
+                "5/6 × 1",
+                "5/6 × 3/4",
+                "5/6 × 1又1/2"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！因為乘數 3/4 < 1，所以乘起來會比原本的 5/6 小。",
+              "feedbackRetry": "找出後面那個「乘數」比 1 小的真分數喔！"
+            },
+            {
+              "prompt": "計算分數除以整數「3/4 ÷ 2」，下列哪一個結果是正確的？",
+              "options": [
+                "6/4",
+                "3/2",
+                "3/8",
+                "2/4"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "太棒了！除以 2 等於乘以 1/2，3/4 × 1/2 ＝ 3/8。",
+              "feedbackRetry": "分數除以整數是「分母乘以該整數」，不是把分子變大喔！"
+            }
+          ]
         }
       ]
     },
@@ -380,7 +432,33 @@
             "feedbackCorrect": "答對了！正方體體積＝4 × 4 × 4 = 64 立方公分。",
             "feedbackRetry": "正方體的長、寬、高都是 4 公分，要先算一層 4 × 4 = 16，再乘以 4 層喔！"
           },
-          "factGroundingSourceId": "115-s2/g5/math#u3"
+          "factGroundingSourceId": "115-s2/g5/math#u3",
+          "warmupChecks": [
+            {
+              "prompt": "一個正方體的每條邊長都是 4 公分，它的體積是多少立方公分？",
+              "options": [
+                "16 立方公分",
+                "48 立方公分",
+                "96 立方公分",
+                "64 立方公分"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！正方體體積＝4 × 4 × 4 = 64 立方公分。",
+              "feedbackRetry": "正方體的長、寬、高都是 4 公分，要先算一層 4 × 4 = 16，再乘以 4 層喔！"
+            },
+            {
+              "prompt": "一個長 5 公分、寬 4 公分、高 6 公分的長方體，它的體積是多少立方公分？",
+              "options": [
+                "15 立方公分",
+                "20 立方公分",
+                "54 立方公分",
+                "120 立方公分"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！長方體體積 ＝ 長 × 寬 × 高 ＝ 5 × 4 × 6 ＝ 120 立方公分。",
+              "feedbackRetry": "體積要把長、寬、高三個數字全部相乘，不是相加或漏乘高度喔！"
+            }
+          ]
         }
       ]
     },
@@ -482,7 +560,33 @@
             "feedbackCorrect": "答對了！2.5 有 1 位小數，0.03 有 2 位小數，共 3 位小數；25 × 3 ＝ 75，故為 0.075。",
             "feedbackRetry": "把被乘數的 1 位小數與乘數的 2 位小數加起來，積應該有幾位小數？"
           },
-          "factGroundingSourceId": "115-s2/g5/math#u4"
+          "factGroundingSourceId": "115-s2/g5/math#u4",
+          "warmupChecks": [
+            {
+              "prompt": "估算小數乘法「2.5 × 0.03」的結果中，積一共有幾位小數？",
+              "options": [
+                "3 位（0.075）",
+                "2 位（0.75）",
+                "1 位（7.5）",
+                "4 位（0.0075）"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！2.5 有 1 位小數，0.03 有 2 位小數，共 3 位小數；25 × 3 ＝ 75，故為 0.075。",
+              "feedbackRetry": "把被乘數的 1 位小數與乘數的 2 位小數加起來，積應該有幾位小數？"
+            },
+            {
+              "prompt": "估算「1.25 × 0.4」的積（保留完整數值前），原本應該有幾位小數？",
+              "options": [
+                "3 位小數",
+                "2 位小數",
+                "1 位小數",
+                "4 位小數"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！1.25 有 2 位小數，0.4 有 1 位小數，2 ＋ 1 ＝ 3 位小數（0.500 ＝ 0.5）。",
+              "feedbackRetry": "小數乘法要先把被乘數與乘數的小數位數「相加」喔！"
+            }
+          ]
         }
       ]
     },
@@ -606,7 +710,33 @@
             "feedbackCorrect": "答對了！2.5 × 10000 = 25000 平方公尺。",
             "feedbackRetry": "1 公頃是 100 公畝，也就是 100 × 100 = 10000 平方公尺喔！"
           },
-          "factGroundingSourceId": "115-s2/g5/math#u5"
+          "factGroundingSourceId": "115-s2/g5/math#u5",
+          "warmupChecks": [
+            {
+              "prompt": "一座公園的面積是 2.5 公頃，相當於多少平方公尺？",
+              "options": [
+                "2500 平方公尺",
+                "25000 平方公尺",
+                "250 平方公尺",
+                "250000 平方公尺"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！2.5 × 10000 = 25000 平方公尺。",
+              "feedbackRetry": "1 公頃是 100 公畝，也就是 100 × 100 = 10000 平方公尺喔！"
+            },
+            {
+              "prompt": "把「350 公畝」與「4 公頃」比較大小（1 公頃 ＝ 100 公畝），哪一個面積比較大？",
+              "options": [
+                "一樣大",
+                "4 公頃比較大",
+                "350 公畝比較大",
+                "無法比較"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "完全正確！4 公頃 ＝ 400 公畝 ＞ 350 公畝，先換成同單位再比最準確。",
+              "feedbackRetry": "不同單位不能直接比數字喔！1 公頃等於 100 公畝，先換算看看。"
+            }
+          ]
         }
       ]
     },
@@ -713,7 +843,33 @@
             "feedbackCorrect": "答對了！4 日加上 32 小時（1 日 8 小時），合計 5 日 8 小時。",
             "feedbackRetry": "8 小時 × 4 = 32 小時，滿 24 小時進位 1 日，還剩幾小時呢？"
           },
-          "factGroundingSourceId": "115-s2/g5/math#u6"
+          "factGroundingSourceId": "115-s2/g5/math#u6",
+          "warmupChecks": [
+            {
+              "prompt": "衛星繞行一圈需要 1 日 8 小時，繞行 4 圈一共需要幾日幾小時？",
+              "options": [
+                "4 日 8 小時",
+                "5 日 4 小時",
+                "5 日 8 小時",
+                "6 日 2 小時"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！4 日加上 32 小時（1 日 8 小時），合計 5 日 8 小時。",
+              "feedbackRetry": "8 小時 × 4 = 32 小時，滿 24 小時進位 1 日，還剩幾小時呢？"
+            },
+            {
+              "prompt": "把「125 分鐘」換算成「幾小時幾分鐘」，正確的答案是多少？",
+              "options": [
+                "1 小時 25 分鐘",
+                "2 小時 25 分鐘",
+                "2 小時 5 分鐘",
+                "1 小時 55 分鐘"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！125 ÷ 60 ＝ 2 餘 5，所以是 2 小時 5 分鐘。",
+              "feedbackRetry": "1 小時是 60 分鐘不是 100 分鐘，試試用 125 除以 60 喔！"
+            }
+          ]
         }
       ]
     },
@@ -873,7 +1029,33 @@
             "feedbackCorrect": "答對了！4500 ÷ 1000 = 4.5 公升。",
             "feedbackRetry": "1 公升等於 1000 立方公分，把 4500 除以 1000 看看！"
           },
-          "factGroundingSourceId": "115-s2/g5/math#u7"
+          "factGroundingSourceId": "115-s2/g5/math#u7",
+          "warmupChecks": [
+            {
+              "prompt": "一個內部容積是 4500 立方公分的水壺，最多可以裝幾公升的水？",
+              "options": [
+                "0.45 公升",
+                "45 公升",
+                "450 公升",
+                "4.5 公升"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！4500 ÷ 1000 = 4.5 公升。",
+              "feedbackRetry": "1 公升等於 1000 立方公分，把 4500 除以 1000 看看！"
+            },
+            {
+              "prompt": "底面積 100 cm² 的水槽原來水深 10 cm，放入石頭後水位升到 14 cm，石頭的體積是多少 cm³？",
+              "options": [
+                "1400 cm³",
+                "1000 cm³",
+                "2400 cm³",
+                "400 cm³"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "太棒了！水位上升 14 − 10 ＝ 4 cm，石頭體積 ＝ 100 × 4 ＝ 400 cm³。",
+              "feedbackRetry": "只能用「上升的高度」乘底面積，不能直接拿 14 cm 去乘喔！"
+            }
+          ]
         }
       ]
     },
@@ -980,7 +1162,33 @@
             "feedbackCorrect": "答對了！14 ÷ 40 = 0.35 = 35%。",
             "feedbackRetry": "先算 14 除以 40 得到小數，再往右移兩位寫成百分率喔！"
           },
-          "factGroundingSourceId": "115-s2/g5/math#u8"
+          "factGroundingSourceId": "115-s2/g5/math#u8",
+          "warmupChecks": [
+            {
+              "prompt": "全班有 40 位學生，其中 14 位參加合唱團，參加合唱團的人數佔全班的百分率是多少？",
+              "options": [
+                "35%",
+                "26%",
+                "40%",
+                "14%"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！14 ÷ 40 = 0.35 = 35%。",
+              "feedbackRetry": "先算 14 除以 40 得到小數，再往右移兩位寫成百分率喔！"
+            },
+            {
+              "prompt": "成本 800 元的玩具「加二成五」作為定價，定價應該是多少元？",
+              "options": [
+                "1000 元",
+                "200 元",
+                "825 元",
+                "960 元"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！800 × 0.25 ＝ 200 元（加價金額），加上成本 800 元得定價 1000 元。",
+              "feedbackRetry": "「加二成五」要再加上原本的成本 800 元，200 元只是多加的價錢喔！"
+            }
+          ]
         }
       ]
     },
@@ -1102,7 +1310,33 @@
             "feedbackCorrect": "答對了！1 個正方形面積是 3 × 3 = 9，6 個面合計 9 × 6 = 54 平方公分。",
             "feedbackRetry": "注意 3 × 3 × 3 = 27 是「體積」喔！表面積要先算 1 個面的面積（3 × 3），再乘上 6 個面！"
           },
-          "factGroundingSourceId": "115-s2/g5/math#u9"
+          "factGroundingSourceId": "115-s2/g5/math#u9",
+          "warmupChecks": [
+            {
+              "prompt": "邊長為 3 公分的正方體，它的表面積是多少平方公分？",
+              "options": [
+                "36 平方公分",
+                "54 平方公分",
+                "27 平方公分",
+                "72 平方公分"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！1 個正方形面積是 3 × 3 = 9，6 個面合計 9 × 6 = 54 平方公分。",
+              "feedbackRetry": "注意 3 × 3 × 3 = 27 是「體積」喔！表面積要先算 1 個面的面積（3 × 3），再乘上 6 個面！"
+            },
+            {
+              "prompt": "一個長 5 cm、寬 3 cm、高 2 cm 的長方體，它的「表面積」是多少 cm²？",
+              "options": [
+                "30 cm²",
+                "62 cm²",
+                "31 cm²",
+                "46 cm²"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！三組面面積和為 (5×3 ＋ 5×2 ＋ 3×2) × 2 ＝ (15 ＋ 10 ＋ 6) × 2 ＝ 62 cm²。",
+              "feedbackRetry": "31 只是三個面的面積，長方體有 6 個面，別忘了要乘以 2 喔！"
+            }
+          ]
         }
       ]
     },
@@ -1234,7 +1468,33 @@
             "feedbackCorrect": "答對了！正方形有 2 條對邊中點連線與 2 條對角線，共 4 條對稱軸。",
             "feedbackRetry": "長方形沿對角線對折不會重合只有 2 條，想想看四邊等長又四個直角的正方形有幾條！"
           },
-          "factGroundingSourceId": "115-s2/g5/math#u10"
+          "factGroundingSourceId": "115-s2/g5/math#u10",
+          "warmupChecks": [
+            {
+              "prompt": "下列哪一個平面幾何圖形「剛好有 4 條」對稱軸？",
+              "options": [
+                "正三角形",
+                "長方形（長寬不等）",
+                "正方形",
+                "一般平行四邊形"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！正方形有 2 條對邊中點連線與 2 條對角線，共 4 條對稱軸。",
+              "feedbackRetry": "長方形沿對角線對折不會重合只有 2 條，想想看四邊等長又四個直角的正方形有幾條！"
+            },
+            {
+              "prompt": "關於長方形的「對稱軸」，下列哪一個敘述是正確的？",
+              "options": [
+                "兩條對角線都是長方形的對稱軸",
+                "長方形一共有 4 條不同的對稱軸",
+                "長方形只有 2 條垂直平分的對稱軸",
+                "長方形完全沒有任何一條對稱軸"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "完全正確！長方形對著對角線折並不會完全重合，只有水平和垂直 2 條對稱軸。",
+              "feedbackRetry": "拿一張長方形紙沿著對角線折折看，角和角其實不會重合喔！"
+            }
+          ]
         }
       ]
     }

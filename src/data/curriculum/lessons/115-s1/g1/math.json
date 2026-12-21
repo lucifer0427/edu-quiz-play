@@ -108,7 +108,33 @@
             "feedbackCorrect": "答對了！從 6 再往下數 1 個就是 7 塊。",
             "feedbackRetry": "伸出手指頭，從 6 接著往下數 1 個看看喔！"
           },
-          "factGroundingSourceId": "115-s1/g1/math#u1"
+          "factGroundingSourceId": "115-s1/g1/math#u1",
+          "warmupChecks": [
+            {
+              "prompt": "桌上原本有 6 塊積木，再多放 1 塊上去，現在一共有幾塊積木？",
+              "options": [
+                "5 塊",
+                "6 塊",
+                "7 塊",
+                "8 塊"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！從 6 再往下數 1 個就是 7 塊。",
+              "feedbackRetry": "伸出手指頭，從 6 接著往下數 1 個看看喔！"
+            },
+            {
+              "prompt": "數一數桌上散落的圓片，怎樣數才不容易重複數到或漏數一個？",
+              "options": [
+                "數一個就做個記號或撥到一邊",
+                "眼睛快速掃過去用猜的就好",
+                "同一個圓片可以故意多數兩次",
+                "跳過邊邊的圓片不要去數它"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！每數一個就做記號或撥到旁邊，一個對一個最準確。",
+              "feedbackRetry": "想一想，數一個就撥到一邊或打勾，才不會重複數或漏掉喔！"
+            }
+          ]
         }
       ]
     },
@@ -214,7 +240,33 @@
             "feedbackCorrect": "沒錯！直尺的邊邊平又直，畫直線最方便。",
             "feedbackRetry": "想一想，鉛筆盒裡哪一個工具的邊緣最直呢？"
           },
-          "factGroundingSourceId": "115-s1/g1/math#u2"
+          "factGroundingSourceId": "115-s1/g1/math#u2",
+          "warmupChecks": [
+            {
+              "prompt": "想在白紙上畫出一條直直的線，用哪一種工具幫忙最好？",
+              "options": [
+                "直尺",
+                "彈珠",
+                "橡皮擦",
+                "膠水"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "沒錯！直尺的邊邊平又直，畫直線最方便。",
+              "feedbackRetry": "想一想，鉛筆盒裡哪一個工具的邊緣最直呢？"
+            },
+            {
+              "prompt": "要把兩枝鉛筆比長短，哪一種擺放方法才公平又正確？",
+              "options": [
+                "一枝放前面、一枝放後面看尾巴",
+                "把兩枝鉛筆的一端對齊在同一條線",
+                "兩枝鉛筆交叉疊在一起隨便看",
+                "只用眼睛猜哪一枝看起來比較粗"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "太棒了！比長短一定要先把一端對齊，再看另一端哪枝伸得更長。",
+              "feedbackRetry": "如果沒有把一端對齊，放得比較前面的就會被誤以為比較長喔！"
+            }
+          ]
         }
       ]
     },
@@ -320,7 +372,33 @@
             "feedbackCorrect": "好棒！10、9、8、7、6，倒數順序完全正確！",
             "feedbackRetry": "像火箭倒數一樣慢慢唸：10、9、8、下一個是幾呢？"
           },
-          "factGroundingSourceId": "115-s1/g1/math#u3"
+          "factGroundingSourceId": "115-s1/g1/math#u3",
+          "warmupChecks": [
+            {
+              "prompt": "從 10 開始倒著數：「10、9、8、□、6」，格子裡要填幾？",
+              "options": [
+                "5",
+                "4",
+                "9",
+                "7"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "好棒！10、9、8、7、6，倒數順序完全正確！",
+              "feedbackRetry": "像火箭倒數一樣慢慢唸：10、9、8、下一個是幾呢？"
+            },
+            {
+              "prompt": "數字卡從 1 排到 10，「第 4 張」和「第 6 張」之間夾著幾張卡片？",
+              "options": [
+                "3 張",
+                "2 張",
+                "1 張",
+                "4 張"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！第 4 張和第 6 張之間只夾著第 5 張，共 1 張卡片。",
+              "feedbackRetry": "記得不要把第 4 張和第 6 張自己算進去，從第 5 張開始數數看！"
+            }
+          ]
         }
       ]
     },
@@ -416,7 +494,33 @@
             "feedbackCorrect": "太棒了！6 和 4 是 10 的好朋友，合起來剛好 10 顆！",
             "feedbackRetry": "伸出 10 根手指頭，彎下 6 根，數數看還剩幾根喔！"
           },
-          "factGroundingSourceId": "115-s1/g1/math#u4"
+          "factGroundingSourceId": "115-s1/g1/math#u4",
+          "warmupChecks": [
+            {
+              "prompt": "10 顆小番茄分成兩盤，一盤放了 6 顆，另一盤要放幾顆？",
+              "options": [
+                "4 顆",
+                "3 顆",
+                "5 顆",
+                "6 顆"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！6 和 4 是 10 的好朋友，合起來剛好 10 顆！",
+              "feedbackRetry": "伸出 10 根手指頭，彎下 6 根，數數看還剩幾根喔！"
+            },
+            {
+              "prompt": "把 6 顆草莓分成兩盤，其中一盤放了 2 顆，另一盤應該放幾顆？",
+              "options": [
+                "8 顆",
+                "6 顆",
+                "2 顆",
+                "4 顆"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！6 可以分成 2 和 4，不能把 6 和 2 加成 8 喔。",
+              "feedbackRetry": "總共只有 6 顆草莓，不是要再多加 2 顆，想想 2 和幾合起來是 6？"
+            }
+          ]
         }
       ]
     },
@@ -522,7 +626,33 @@
             "feedbackCorrect": "答對了！皮球整個表面都是圓圓滑滑的，最容易四處滾動。",
             "feedbackRetry": "摸摸看哪一樣東西沒有平平的面，站不住呢？"
           },
-          "factGroundingSourceId": "115-s1/g1/math#u5"
+          "factGroundingSourceId": "115-s1/g1/math#u5",
+          "warmupChecks": [
+            {
+              "prompt": "下面哪一種東西放在地板上，輕輕推一下最容易往四面八方滾走？",
+              "options": [
+                "課本",
+                "皮球",
+                "面紙盒",
+                "積木方盒"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！皮球整個表面都是圓圓滑滑的，最容易四處滾動。",
+              "feedbackRetry": "摸摸看哪一樣東西沒有平平的面，站不住呢？"
+            },
+            {
+              "prompt": "把一個圓罐直直立在白紙上，沿著底部描一圈，會畫出什麼形狀？",
+              "options": [
+                "正方形",
+                "圓形",
+                "三角形",
+                "長方形"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！圓罐的底面是圓的，描一圈就會得到圓形。",
+              "feedbackRetry": "雖然橫著看圓罐長長的，但底面是圓圓平平的喔！"
+            }
+          ]
         }
       ]
     },
@@ -633,7 +763,33 @@
             "feedbackCorrect": "答對了！19 再多 1 個就進到 20 囉！",
             "feedbackRetry": "想一想，數完十九之後就變成二十幾了喔！"
           },
-          "factGroundingSourceId": "115-s1/g1/math#u6"
+          "factGroundingSourceId": "115-s1/g1/math#u6",
+          "warmupChecks": [
+            {
+              "prompt": "從 18 開始往後數：「18、19、□、21」，格子裡要填哪一個數字？",
+              "options": [
+                "17",
+                "22",
+                "20",
+                "23"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！19 再多 1 個就進到 20 囉！",
+              "feedbackRetry": "想一想，數完十九之後就變成二十幾了喔！"
+            },
+            {
+              "prompt": "貼紙 10 張裝成 1 包。桌上有 2 包貼紙和 4 張散開的貼紙，一共有幾張？",
+              "options": [
+                "6 張",
+                "14 張",
+                "24 張",
+                "42 張"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！2 包是 20 張，加上 4 張散開的，一共是 24 張。",
+              "feedbackRetry": "1 包是 10 張，所以 2 包是 20 張，不是 2 張喔！"
+            }
+          ]
         }
       ]
     },
@@ -739,7 +895,33 @@
             "feedbackCorrect": "答對了！把原本的 3 輛和新增的 6 輛合起來：3 ＋ 6 ＝ 9（輛）。",
             "feedbackRetry": "先記住較大的 6 輛，再往上多數 3 個：7、8，接著是多少？"
           },
-          "factGroundingSourceId": "115-s1/g1/math#u7"
+          "factGroundingSourceId": "115-s1/g1/math#u7",
+          "warmupChecks": [
+            {
+              "prompt": "停車場原來有 3 輛紅色汽車，又開進 6 輛藍色汽車，現在共有幾輛車？",
+              "options": [
+                "8 輛",
+                "10 輛",
+                "3 輛",
+                "9 輛"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！把原本的 3 輛和新增的 6 輛合起來：3 ＋ 6 ＝ 9（輛）。",
+              "feedbackRetry": "先記住較大的 6 輛，再往上多數 3 個：7、8，接著是多少？"
+            },
+            {
+              "prompt": "盒裡原本有 6 顆糖果，媽媽又放進 2 顆，數數看現在一共有幾顆？",
+              "options": [
+                "4 顆",
+                "6 顆",
+                "7 顆",
+                "8 顆"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "太棒了！原本有 6 顆，再往後數 7、8，一共有 8 顆。",
+              "feedbackRetry": "放進來會變多，從原本的 6 顆接著往後數 2 個看看！"
+            }
+          ]
         }
       ]
     },
@@ -846,7 +1028,33 @@
             "feedbackCorrect": "答對了！比較兩者相差多少要用減法：9 － 4 ＝ 5（枝）。",
             "feedbackRetry": "問誰比誰多幾個時要用減法，算算看 9 拿掉 4 還剩下幾呢？"
           },
-          "factGroundingSourceId": "115-s1/g1/math#u8"
+          "factGroundingSourceId": "115-s1/g1/math#u8",
+          "warmupChecks": [
+            {
+              "prompt": "筆筒裡有 9 枝鉛筆與 4 塊橡皮擦，鉛筆比橡皮擦多幾枝？",
+              "options": [
+                "5 枝",
+                "4 枝",
+                "6 枝",
+                "13 枝"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！比較兩者相差多少要用減法：9 － 4 ＝ 5（枝）。",
+              "feedbackRetry": "問誰比誰多幾個時要用減法，算算看 9 拿掉 4 還剩下幾呢？"
+            },
+            {
+              "prompt": "盤子裡有 10 塊餅乾，小華拿走 3 塊吃掉，還剩下幾塊餅乾？",
+              "options": [
+                "13 塊",
+                "10 塊",
+                "7 塊",
+                "6 塊"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！拿走會變少，要用減法 10 − 3 ＝ 7 塊。",
+              "feedbackRetry": "看清楚題目是「拿走」變少，不是又放進去，要用減法喔！"
+            }
+          ]
         }
       ]
     },
@@ -952,7 +1160,33 @@
             "feedbackCorrect": "完全正確！整點時長針會指在最上面的 12！",
             "feedbackRetry": "想一想，時鐘最頂端的那個數字是幾呢？"
           },
-          "factGroundingSourceId": "115-s1/g1/math#u9"
+          "factGroundingSourceId": "115-s1/g1/math#u9",
+          "warmupChecks": [
+            {
+              "prompt": "到了整點（例如 3 點鐘）的時候，時鐘上的「長針」會指著數字幾？",
+              "options": [
+                "6",
+                "12",
+                "3",
+                "9"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "完全正確！整點時長針會指在最上面的 12！",
+              "feedbackRetry": "想一想，時鐘最頂端的那個數字是幾呢？"
+            },
+            {
+              "prompt": "時鐘的長針指著 6，短針剛好在 12 和 1 的正中間，現在是幾點半？",
+              "options": [
+                "12 點半",
+                "1 點半",
+                "6 點鐘",
+                "12 點鐘"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！短針還沒走到 1，所以現在是 12 點半。",
+              "feedbackRetry": "短針雖然靠近 1，但還沒超過 1 喔，要看短針走過的那個數字！"
+            }
+          ]
         }
       ]
     }

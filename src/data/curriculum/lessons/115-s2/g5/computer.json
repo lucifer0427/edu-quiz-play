@@ -109,7 +109,33 @@
             "feedbackCorrect": "答對了！SVG（可縮放向量圖形）是 Inkscape 的標準向量格式，可保留物件結構且放大不模糊。",
             "feedbackRetry": "想一想，Inkscape 屬於「向量繪圖軟體」，它的專屬向量格式縮寫是哪三個英文字母？"
           },
-          "factGroundingSourceId": "115-s2/g5/computer#u1"
+          "factGroundingSourceId": "115-s2/g5/computer#u1",
+          "warmupChecks": [
+            {
+              "prompt": "將 Inkscape 設計的「創意輪船」存檔上傳至雲端教室，希望下次打開還能單獨修改每個零件且放大不失真，應存成哪一種格式？",
+              "options": [
+                "TXT",
+                "MP3",
+                "XLSX",
+                "SVG"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！SVG（可縮放向量圖形）是 Inkscape 的標準向量格式，可保留物件結構且放大不模糊。",
+              "feedbackRetry": "想一想，Inkscape 屬於「向量繪圖軟體」，它的專屬向量格式縮寫是哪三個英文字母？"
+            },
+            {
+              "prompt": "想在自己家裡電腦安裝 Inkscape 練習繪圖，以下哪一個取得與使用習慣最安全？",
+              "options": [
+                "從不明論壇搜尋並下載免費破解版軟體，安裝後使用",
+                "前往官方網站下載正版自由軟體，用完確實登出雲端",
+                "急著下課時直接關掉螢幕電源，帳號不用特地登出",
+                "把別人分享的壓縮檔直接打開執行，不必管檔案來源"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！Inkscape 本身就是免費自由軟體，從官網下載最安全，用完公用電腦也要記得登出。",
+              "feedbackRetry": "注意資安！來路不明的「破解版」常常夾帶病毒或惡意程式，自由軟體去官網下載就好囉。"
+            }
+          ]
         }
       ]
     },
@@ -216,7 +242,33 @@
             "feedbackCorrect": "答對了！路徑運算「交集」會只留下兩個圖形共同重疊的交會區域。",
             "feedbackRetry": "想一想數學集合概念：兩個圈圈「共同重疊」的地方叫做什麼呢？"
           },
-          "factGroundingSourceId": "115-s2/g5/computer#u2"
+          "factGroundingSourceId": "115-s2/g5/computer#u2",
+          "warmupChecks": [
+            {
+              "prompt": "在 Inkscape 中有大圓與小圓部分重疊，如果想「只保留兩者共同重疊的那一塊區域」，應該使用哪一種路徑運算？",
+              "options": [
+                "交集",
+                "減去",
+                "群組",
+                "相加"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！路徑運算「交集」會只留下兩個圖形共同重疊的交會區域。",
+              "feedbackRetry": "想一想數學集合概念：兩個圈圈「共同重疊」的地方叫做什麼呢？"
+            },
+            {
+              "prompt": "在 Inkscape 縮放剛畫好的「海星」向量圖形時，怎樣操作才不會把海星不小心壓扁或拉長？",
+              "options": [
+                "取消鎖定長寬比例，隨意拖曳海星的左右邊控點",
+                "用手動複製貼上幾百次，慢慢拼出大一號的海星",
+                "先鎖定長寬比例（或按住 Ctrl 鍵）再拖曳角落控點",
+                "直接刪除海星重畫，不調整任何既有圖形的大小"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！鎖定長寬比例能確保圖形放大或縮小後依然維持原本的形狀。",
+              "feedbackRetry": "想一想：如果沒有鎖定長寬比例，拖曳時很容易把漂亮的圖形壓扁喔！"
+            }
+          ]
         }
       ]
     },
@@ -323,7 +375,33 @@
             "feedbackCorrect": "答對了！鎖定背景圖層可防止誤移，調整物件圖層上下排序則能讓小魚顯示在水草上方。",
             "feedbackRetry": "把背景「鎖起來」才不會動到，再把小魚那層「往上移」到水草前面喔！"
           },
-          "factGroundingSourceId": "115-s2/g5/computer#u3"
+          "factGroundingSourceId": "115-s2/g5/computer#u3",
+          "warmupChecks": [
+            {
+              "prompt": "在 Inkscape 編輯多層海底故事畫面時，為了避免滑鼠一直誤點拖歪背景，同時讓主角小魚顯示在水草前面，應該使用哪兩項圖層功能？",
+              "options": [
+                "全部刪除與重新開機",
+                "圖層鎖定與圖層上下排序",
+                "文字旋轉與調大字距",
+                "匯出 MP3 與取消群組"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！鎖定背景圖層可防止誤移，調整物件圖層上下排序則能讓小魚顯示在水草上方。",
+              "feedbackRetry": "把背景「鎖起來」才不會動到，再把小魚那層「往上移」到水草前面喔！"
+            },
+            {
+              "prompt": "小明把用 Inkscape 畫好的「海底奇幻故事」交到沒安裝 Inkscape 的教室電腦展示，怎樣做既守法又打得開？",
+              "options": [
+                "直接盜用網路圖片並擦掉作者名字，再只存 SVG 檔",
+                "只把 SVG 原始檔放進隨身碟，期待電腦自動播放圖片",
+                "在網路上隨便抓一張類似的插畫，當成自己的作品交差",
+                "使用合法授權或自繪素材，並額外匯出 PNG 通用圖片檔"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！保留 SVG 方便日後修改，另外匯出 PNG 則能在任何電腦直接展示，同時尊重著作權。",
+              "feedbackRetry": "兩個重點：不可以盜用圖片擦掉署名；沒裝繪圖軟體的電腦通常需要匯出成 PNG 等通用圖檔喔！"
+            }
+          ]
         }
       ]
     },
@@ -430,7 +508,33 @@
             "feedbackCorrect": "答對了！X 與 Y 軸控制工作平面上的前後左右，Z 軸則控制垂直上下的高度與厚度。",
             "feedbackRetry": "平面有 X 軸和 Y 軸，3D 空間多出來的垂直上下方向是哪一個英文字母呢？"
           },
-          "factGroundingSourceId": "115-s2/g5/computer#u4"
+          "factGroundingSourceId": "115-s2/g5/computer#u4",
+          "warmupChecks": [
+            {
+              "prompt": "在 Tinkercad 的三維空間中，藍色方格底面稱為「工作平面」，如果要把物件往上抬高或調整立體厚度，應該沿著哪一個座標軸調整？",
+              "options": [
+                "圖層軸",
+                "濾鏡軸",
+                "Z 軸",
+                "翻轉軸"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！X 與 Y 軸控制工作平面上的前後左右，Z 軸則控制垂直上下的高度與厚度。",
+              "feedbackRetry": "平面有 X 軸和 Y 軸，3D 空間多出來的垂直上下方向是哪一個英文字母呢？"
+            },
+            {
+              "prompt": "小安在 Tinkercad 幫筆筒挖孔洞並加上立體名牌後，要怎麼確認「杯底沒被挖穿」且「名牌沒有懸空」？",
+              "options": [
+                "多旋轉視角從側面與底部檢查，並確認孔洞已適當抬高",
+                "只盯著正前方角度看，覺得位置差不多就直接存檔列印",
+                "把孔洞一路拉到比工作平面還低，才能讓杯底變得更厚",
+                "隨便把名牌縮小並往上飄，不需與筆筒表面保持接觸"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！3D 建模一定要轉動視角檢查各個面，確認孔洞高度保留杯底、名牌有貼合本體。",
+              "feedbackRetry": "只從單一角度看 3D 物件很容易有視覺錯覺！必須怎麼做才能發現零件有沒有懸空或挖穿？"
+            }
+          ]
         }
       ]
     }

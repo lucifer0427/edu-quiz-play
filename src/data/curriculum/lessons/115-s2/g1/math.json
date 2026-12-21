@@ -108,7 +108,33 @@
             "feedbackCorrect": "答對了！20、25、30、35、40！",
             "feedbackRetry": "從 30 再往後多數 5 個數看看喔！"
           },
-          "factGroundingSourceId": "115-s2/g1/math#u1"
+          "factGroundingSourceId": "115-s2/g1/math#u1",
+          "warmupChecks": [
+            {
+              "prompt": "玩 5 個一數的遊戲：「20、25、30、□、40」，格子裡要填多少？",
+              "options": [
+                "35",
+                "32",
+                "36",
+                "31"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！20、25、30、35、40！",
+              "feedbackRetry": "從 30 再往後多數 5 個數看看喔！"
+            },
+            {
+              "prompt": "積木 10 個接成 1 條。桌上有 4 條長積木和 3 個單顆積木，一共有幾個？",
+              "options": [
+                "7 個",
+                "34 個",
+                "43 個",
+                "53 個"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！4 條是 40 個，加上 3 個單顆積木，一共是 43 個。",
+              "feedbackRetry": "每一條積木代表 10 個，4 條是 40，不能直接用 4 ＋ 3 喔！"
+            }
+          ]
         }
       ]
     },
@@ -209,7 +235,33 @@
             "feedbackCorrect": "答對了！5 拆成 2 和 3 後，已經用掉了 2 幫 8 湊成 10，剩下 3，所以 10 ＋ 3 ＝ 13。",
             "feedbackRetry": "5 已經拿走 2 幫 8 湊成 10 了，還剩下幾沒有加到呢？"
           },
-          "factGroundingSourceId": "115-s2/g1/math#u2"
+          "factGroundingSourceId": "115-s2/g1/math#u2",
+          "warmupChecks": [
+            {
+              "prompt": "小美用「湊十法」計算 8 ＋ 5：她先把 5 分成 2 和 3，讓 8 ＋ 2 ＝ 10，接著 10 再加上幾？",
+              "options": [
+                "加上 5，答案是 15",
+                "加上 3，答案是 13",
+                "加上 2，答案是 12",
+                "加上 8，答案是 18"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！5 拆成 2 和 3 後，已經用掉了 2 幫 8 湊成 10，剩下 3，所以 10 ＋ 3 ＝ 13。",
+              "feedbackRetry": "5 已經拿走 2 幫 8 湊成 10 了，還剩下幾沒有加到呢？"
+            },
+            {
+              "prompt": "用「湊十法」計算 9 ＋ 6，把 6 分成 1 和 5，讓 9 ＋ 1 ＝ 10，最後答案是多少？",
+              "options": [
+                "14",
+                "15",
+                "16",
+                "17"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "太棒了！6 借出 1 給 9 之後剩下 5，10 ＋ 5 ＝ 15。",
+              "feedbackRetry": "別忘了 6 已經拿走 1 給 9 湊成 10，所以剩下 5 而不是 6 喔！"
+            }
+          ]
         }
       ]
     },
@@ -315,7 +367,33 @@
             "feedbackCorrect": "答對了！正方形四條邊一樣長且有 4 個方方正正的角，圍起來既對稱又整齊。",
             "feedbackRetry": "數數看四條一樣長的邊和四個端正的角，會組成哪一種圖形？"
           },
-          "factGroundingSourceId": "115-s2/g1/math#u3"
+          "factGroundingSourceId": "115-s2/g1/math#u3",
+          "warmupChecks": [
+            {
+              "prompt": "用四根一樣長的小吸管圍起來，哪一種形狀一定會有四個一樣直挺挺的直角？",
+              "options": [
+                "圓形",
+                "三角形",
+                "正方形",
+                "橢圓形"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！正方形四條邊一樣長且有 4 個方方正正的角，圍起來既對稱又整齊。",
+              "feedbackRetry": "數數看四條一樣長的邊和四個端正的角，會組成哪一種圖形？"
+            },
+            {
+              "prompt": "看分類統計表：蘋果 5 個、香蕉 3 根、橘子 7 顆。哪一種水果的數量最多？",
+              "options": [
+                "數量都一樣多",
+                "香蕉最多（3 根）",
+                "蘋果最多（5 個）",
+                "橘子最多（7 顆）"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！比較三個數字 7 ＞ 5 ＞ 3，所以橘子最多。",
+              "feedbackRetry": "要比較數字的大小來判斷最多喔，不是選自己最喜歡吃的水果！"
+            }
+          ]
         }
       ]
     },
@@ -416,7 +494,33 @@
             "feedbackCorrect": "答對了！10 - 8 = 2，2 + 4 = 6！",
             "feedbackRetry": "把 14 分成 10 和 4，先算 10 - 8 剩 2，再加上 4 喔！"
           },
-          "factGroundingSourceId": "115-s2/g1/math#u4"
+          "factGroundingSourceId": "115-s2/g1/math#u4",
+          "warmupChecks": [
+            {
+              "prompt": "算一算：14 - 8 = ？",
+              "options": [
+                "4",
+                "5",
+                "7",
+                "6"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！10 - 8 = 2，2 + 4 = 6！",
+              "feedbackRetry": "把 14 分成 10 和 4，先算 10 - 8 剩 2，再加上 4 喔！"
+            },
+            {
+              "prompt": "用「破十法」算 15 − 7：先把 15 分成 10 和 5，算完 10 − 7 ＝ 3 後，下一步怎麼算？",
+              "options": [
+                "3 ＋ 5 ＝ 8",
+                "5 − 3 ＝ 2",
+                "10 ＋ 5 ＝ 15",
+                "3 ＋ 7 ＝ 10"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！別忘了把原本個位的 5 加回來：3 ＋ 5 ＝ 8。",
+              "feedbackRetry": "算完 10 − 7 ＝ 3 之後，要把原本分出來的 5 再加回去喔！"
+            }
+          ]
         }
       ]
     },
@@ -522,7 +626,33 @@
             "feedbackCorrect": "答對了！藍繩子就是桌子的寬度，它比書櫃寬，所以桌子比較寬！",
             "feedbackRetry": "把藍繩子想像成就是桌子，拿去跟書櫃比比看誰寬喔！"
           },
-          "factGroundingSourceId": "115-s2/g1/math#u5"
+          "factGroundingSourceId": "115-s2/g1/math#u5",
+          "warmupChecks": [
+            {
+              "prompt": "一條藍繩子和桌子一樣寬，這條藍繩子又比書櫃寬一點。桌子和書櫃哪一個比較寬？",
+              "options": [
+                "桌子比較寬",
+                "書櫃比較寬",
+                "兩樣一樣寬",
+                "無法比較寬窄"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！藍繩子就是桌子的寬度，它比書櫃寬，所以桌子比較寬！",
+              "feedbackRetry": "把藍繩子想像成就是桌子，拿去跟書櫃比比看誰寬喔！"
+            },
+            {
+              "prompt": "把一條 5 個迴紋針長的紅繩和一條 4 個迴紋針長的黃繩「接起來」，總長是幾個迴紋針？",
+              "options": [
+                "1 個",
+                "4 個",
+                "5 個",
+                "9 個"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！「接起來」會變長，要用加法 5 ＋ 4 ＝ 9 個。",
+              "feedbackRetry": "看清楚題目是「接起來」，不是比長短相減喔！"
+            }
+          ]
         }
       ]
     },
@@ -628,7 +758,33 @@
             "feedbackCorrect": "答對了！十位寫 6、個位寫 9，就是 69！",
             "feedbackRetry": "把代表十的 6 寫在左邊、代表一的 9 寫在右邊喔！"
           },
-          "factGroundingSourceId": "115-s2/g1/math#u6"
+          "factGroundingSourceId": "115-s2/g1/math#u6",
+          "warmupChecks": [
+            {
+              "prompt": "6 個十和 9 個一合起來寫成哪一個數字？",
+              "options": [
+                "69",
+                "96",
+                "60",
+                "15"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！十位寫 6、個位寫 9，就是 69！",
+              "feedbackRetry": "把代表十的 6 寫在左邊、代表一的 9 寫在右邊喔！"
+            },
+            {
+              "prompt": "在百數表上（每橫排 10 個數），從 56 往「正下方」移 1 格會到哪一個數字？",
+              "options": [
+                "57",
+                "66",
+                "55",
+                "46"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "太棒了！在百數表上往下移 1 格會多 10，56 ＋ 10 ＝ 66。",
+              "feedbackRetry": "往右才是加 1，往「正下方」一格代表多一個十，也就是加 10 喔！"
+            }
+          ]
         }
       ]
     },
@@ -728,7 +884,33 @@
             "feedbackCorrect": "答對了！3 枚 10 元共有 30 元，減掉水價 20 元後：30 － 20 ＝ 10（元）。",
             "feedbackRetry": "先算 3 枚 10 元共有幾元（10、20、30），再扣掉買水的 20 元喔！"
           },
-          "factGroundingSourceId": "115-s2/g1/math#u7"
+          "factGroundingSourceId": "115-s2/g1/math#u7",
+          "warmupChecks": [
+            {
+              "prompt": "自動販賣機一瓶水賣 20 元，小琪手上有 3 枚 10 元硬幣，付錢後還剩多少元？",
+              "options": [
+                "剩 20 元",
+                "剩 10 元",
+                "剩 5 元",
+                "剛好不夠 10 元"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！3 枚 10 元共有 30 元，減掉水價 20 元後：30 － 20 ＝ 10（元）。",
+              "feedbackRetry": "先算 3 枚 10 元共有幾元（10、20、30），再扣掉買水的 20 元喔！"
+            },
+            {
+              "prompt": "錢包裡有 1 枚 50 元、2 枚 10 元和 3 枚 1 元硬幣，一共有多少元？",
+              "options": [
+                "6 元",
+                "55 元",
+                "73 元",
+                "63 元"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！50 ＋ 20 ＋ 3 ＝ 73 元，要看幣值不能只數硬幣個數。",
+              "feedbackRetry": "每種硬幣的面額不一樣，50 元硬幣不是 1 元，不能直接算 1＋2＋3 喔！"
+            }
+          ]
         }
       ]
     },
@@ -828,7 +1010,33 @@
             "feedbackCorrect": "答對了！4 + 3 = 7，20 + 10 = 30，合起來是 37！",
             "feedbackRetry": "先把 1 元和 1 元加起來（4+3），再把 10 元和 10 元加起來（20+10）喔！"
           },
-          "factGroundingSourceId": "115-s2/g1/math#u8"
+          "factGroundingSourceId": "115-s2/g1/math#u8",
+          "warmupChecks": [
+            {
+              "prompt": "算一算：24 + 13 = ？",
+              "options": [
+                "27",
+                "36",
+                "37",
+                "47"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！4 + 3 = 7，20 + 10 = 30，合起來是 37！",
+              "feedbackRetry": "先把 1 元和 1 元加起來（4+3），再把 10 元和 10 元加起來（20+10）喔！"
+            },
+            {
+              "prompt": "計算減法「42 − 18」時，正確的答案是多少？",
+              "options": [
+                "36",
+                "34",
+                "26",
+                "24"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！個位 2 不夠減 8 向十位借 1，12 − 8 ＝ 4，十位 3 − 1 ＝ 2，得 24。",
+              "feedbackRetry": "個位 2 不夠減 8 時不能倒過來算 8 − 2，借位後十位的 4 會變 3 喔！"
+            }
+          ]
         }
       ]
     },
@@ -924,7 +1132,33 @@
             "feedbackCorrect": "答對了！一週星期六的下一天就是星期日，昨天是星期六代表今天是星期日。",
             "feedbackRetry": "從星期六往後再過一天來到今天，星期六隔天是星期幾呢？"
           },
-          "factGroundingSourceId": "115-s2/g1/math#u9"
+          "factGroundingSourceId": "115-s2/g1/math#u9",
+          "warmupChecks": [
+            {
+              "prompt": "如果「昨天」是星期六，請問「今天」是星期幾呢？",
+              "options": [
+                "星期五",
+                "星期一",
+                "星期四",
+                "星期日"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！一週星期六的下一天就是星期日，昨天是星期六代表今天是星期日。",
+              "feedbackRetry": "從星期六往後再過一天來到今天，星期六隔天是星期幾呢？"
+            },
+            {
+              "prompt": "月曆上 4 月 6 日是星期一，那麼「下一個星期一」是 4 月幾日？",
+              "options": [
+                "4 月 13 日",
+                "4 月 7 日",
+                "4 月 12 日",
+                "4 月 14 日"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！一星期有 7 天，6 ＋ 7 ＝ 13，所以下一個星期一是 4 月 13 日。",
+              "feedbackRetry": "4 月 7 日只是隔天星期二，要加 7 天才會再遇到星期一喔！"
+            }
+          ]
         }
       ]
     }

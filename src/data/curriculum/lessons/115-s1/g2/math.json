@@ -105,7 +105,33 @@
             "feedbackCorrect": "答對了！145 和 154 百位都是 1，十位 5 比 4 大，所以 154 最大。",
             "feedbackRetry": "先比三位數，百位都是 1 時，再比十位誰比較大喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/math#u1"
+          "factGroundingSourceId": "115-s1/g2/math#u1",
+          "warmupChecks": [
+            {
+              "prompt": "把「145、154、99」三個數比大小，哪一個數最大？",
+              "options": [
+                "154",
+                "145",
+                "99",
+                "三個一樣大"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！145 和 154 百位都是 1，十位 5 比 4 大，所以 154 最大。",
+              "feedbackRetry": "先比三位數，百位都是 1 時，再比十位誰比較大喔！"
+            },
+            {
+              "prompt": "「1 個百和 8 個一」合起來寫成三位數，正確的寫法是哪一個？",
+              "options": [
+                "18",
+                "108",
+                "180",
+                "801"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！十位沒有數字要補 0，寫作 108。",
+              "feedbackRetry": "百位是 1、個位是 8，十位空著的時候一定要補 0 喔！"
+            }
+          ]
         }
       ]
     },
@@ -214,7 +240,33 @@
             "feedbackCorrect": "沒錯！25 + 15 = 40，40 比 38 大，所以填「＞」。",
             "feedbackRetry": "先把 25 + 15 算出來，再看看比 38 大還是小喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/math#u2"
+          "factGroundingSourceId": "115-s1/g2/math#u2",
+          "warmupChecks": [
+            {
+              "prompt": "比較「25 + 15」和「38」的大小，中間要填哪一個符號？",
+              "options": [
+                "＜",
+                "＞",
+                "＝",
+                "無法比較"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "沒錯！25 + 15 = 40，40 比 38 大，所以填「＞」。",
+              "feedbackRetry": "先把 25 + 15 算出來，再看看比 38 大還是小喔！"
+            },
+            {
+              "prompt": "計算直式減法「42 − 16」時，下列哪一個答案才正確？",
+              "options": [
+                "36",
+                "34",
+                "26",
+                "24"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "太棒了！個位不夠減向十位借 1，12 − 6 ＝ 6，十位剩 3 − 1 ＝ 2，答案是 26。",
+              "feedbackRetry": "不能直接用 6 − 2 喔！借 1 給個位後，十位的 4 會變成 3。"
+            }
+          ]
         }
       ]
     },
@@ -323,7 +375,33 @@
             "feedbackCorrect": "答對了！6 + 9 = 15 公分。",
             "feedbackRetry": "兩條接在一起要變長，用加法 6 + 9 算算看！"
           },
-          "factGroundingSourceId": "115-s1/g2/math#u3"
+          "factGroundingSourceId": "115-s1/g2/math#u3",
+          "warmupChecks": [
+            {
+              "prompt": "把 6 公分長的紙條和 9 公分長的紙條接在一起，共長幾公分？",
+              "options": [
+                "3 公分",
+                "14 公分",
+                "15 公分",
+                "16 公分"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！6 + 9 = 15 公分。",
+              "feedbackRetry": "兩條接在一起要變長，用加法 6 + 9 算算看！"
+            },
+            {
+              "prompt": "把迴紋針左端對齊直尺的刻度 3，右端剛好對齊刻度 8，這根迴紋針長幾公分？",
+              "options": [
+                "3 公分",
+                "8 公分",
+                "11 公分",
+                "5 公分"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！沒有從 0 開始量，要用終點減起點：8 − 3 ＝ 5 公分。",
+              "feedbackRetry": "起點在刻度 3 不是 0 喔！要先減掉前面的 3 公分。"
+            }
+          ]
         }
       ]
     },
@@ -430,7 +508,33 @@
             "feedbackCorrect": "很棒！30 - 12 = 18，18 + 12 剛好等於 30。",
             "feedbackRetry": "用全部的 30 減掉 12 算算看喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/math#u4"
+          "factGroundingSourceId": "115-s1/g2/math#u4",
+          "warmupChecks": [
+            {
+              "prompt": "算式「□ + 12 = 30」裡，空格中的數是多少？",
+              "options": [
+                "42",
+                "28",
+                "22",
+                "18"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "很棒！30 - 12 = 18，18 + 12 剛好等於 30。",
+              "feedbackRetry": "用全部的 30 減掉 12 算算看喔！"
+            },
+            {
+              "prompt": "箱子裡原來有 24 顆球，再放進幾顆後，箱子裡剛好有 40 顆球？",
+              "options": [
+                "16 顆",
+                "24 顆",
+                "26 顆",
+                "64 顆"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！24 ＋ □ ＝ 40，所以 □ ＝ 40 − 24 ＝ 16 顆。",
+              "feedbackRetry": "40 顆是最後總共的數量，要用 40 減掉原本的 24 喔！"
+            }
+          ]
         }
       ]
     },
@@ -532,7 +636,33 @@
             "feedbackCorrect": "答對了！甲水壺的水倒完還裝不滿乙水壺，代表乙水壺比較大。",
             "feedbackRetry": "乙水壺還有空間沒裝滿，誰能裝的水比較多呢？"
           },
-          "factGroundingSourceId": "115-s1/g2/math#u5"
+          "factGroundingSourceId": "115-s1/g2/math#u5",
+          "warmupChecks": [
+            {
+              "prompt": "甲水壺裝滿水倒進空的乙水壺，乙水壺還沒裝滿，甲水壺已經倒光了。哪一個容量比較大？",
+              "options": [
+                "乙水壺比較大",
+                "甲水壺比較大",
+                "兩個一樣大",
+                "無法比較大小"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！甲水壺的水倒完還裝不滿乙水壺，代表乙水壺比較大。",
+              "feedbackRetry": "乙水壺還有空間沒裝滿，誰能裝的水比較多呢？"
+            },
+            {
+              "prompt": "用「同一個大小」的小杯子裝水，甲壺可倒滿 6 杯，乙壺可倒滿 4 杯，哪一壺容量較大？",
+              "options": [
+                "兩壺容量一樣大",
+                "甲水壺容量較大",
+                "乙水壺容量較大",
+                "杯數少的一定大"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "完全正確！用相同的杯子量，裝得杯數越多，容量就越大。",
+              "feedbackRetry": "比容量要用同一個杯子，能倒出 6 杯的比 4 杯裝得更多喔！"
+            }
+          ]
         }
       ]
     },
@@ -634,7 +764,33 @@
             "feedbackCorrect": "太棒了！一共花了 15 + 20 = 35 元，50 - 35 = 15 元。",
             "feedbackRetry": "先算 15 + 20 一共花幾元，再用 50 元減掉它喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/math#u6"
+          "factGroundingSourceId": "115-s1/g2/math#u6",
+          "warmupChecks": [
+            {
+              "prompt": "小美有 50 元，買了 15 元的橡皮擦和 20 元的直尺，還剩下幾元？",
+              "options": [
+                "35 元",
+                "15 元",
+                "25 元",
+                "30 元"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "太棒了！一共花了 15 + 20 = 35 元，50 - 35 = 15 元。",
+              "feedbackRetry": "先算 15 + 20 一共花幾元，再用 50 元減掉它喔！"
+            },
+            {
+              "prompt": "小安存了 16 元，星期一又存 24 元，星期二再存 18 元，他一共存了多少元？",
+              "options": [
+                "40 元",
+                "48 元",
+                "58 元",
+                "68 元"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！先算 16 ＋ 24 ＝ 40，再算 40 ＋ 18 ＝ 58 元。",
+              "feedbackRetry": "別忘了還要加上星期二存的 18 元，三個數都要加完喔！"
+            }
+          ]
         }
       ]
     },
@@ -741,7 +897,33 @@
             "feedbackCorrect": "答對了！4 × 5 = 20 隻腳。",
             "feedbackRetry": "是 5 張桌子，每張 4 隻腳，用四五多少來算喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/math#u7"
+          "factGroundingSourceId": "115-s1/g2/math#u7",
+          "warmupChecks": [
+            {
+              "prompt": "一張桌子有 4 隻腳，5 張桌子一共有幾隻腳？",
+              "options": [
+                "9 隻",
+                "16 隻",
+                "20 隻",
+                "24 隻"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！4 × 5 = 20 隻腳。",
+              "feedbackRetry": "是 5 張桌子，每張 4 隻腳，用四五多少來算喔！"
+            },
+            {
+              "prompt": "每個人有 2 條手臂，7 個人一共有幾條手臂？",
+              "options": [
+                "9 條",
+                "12 條",
+                "16 條",
+                "14 條"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！7 個 2 用乘法算：2 × 7 ＝ 14 條。",
+              "feedbackRetry": "這裡是 7 個人、每人 2 條，要用乘法不是直接把 2 和 7 相加喔！"
+            }
+          ]
         }
       ]
     },
@@ -870,7 +1052,33 @@
             "feedbackCorrect": "答對了！短針走過 8 是 8 點，長針指 3 是 5 × 3 = 15 分，所以是 8 點 15 分。",
             "feedbackRetry": "長針走 1 大格是 5 分鐘，指在 3 要 5 個 5 個數 3 次喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/math#u8"
+          "factGroundingSourceId": "115-s1/g2/math#u8",
+          "warmupChecks": [
+            {
+              "prompt": "鐘面上短針在 8 和 9 之間，長針指著數字 3，現在是幾點幾分？",
+              "options": [
+                "9 點 03 分",
+                "8 點 03 分",
+                "9 點 15 分",
+                "8 點 15 分"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！短針走過 8 是 8 點，長針指 3 是 5 × 3 = 15 分，所以是 8 點 15 分。",
+              "feedbackRetry": "長針走 1 大格是 5 分鐘，指在 3 要 5 個 5 個數 3 次喔！"
+            },
+            {
+              "prompt": "現在是下午 3 時 45 分，再過 20 分鐘後會是下午幾時幾分？",
+              "options": [
+                "下午 4 時 05 分",
+                "下午 3 時 65 分",
+                "下午 3 時 25 分",
+                "下午 4 時 15 分"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！45 ＋ 20 ＝ 65 分，滿 60 分進位成 1 小時，所以是 4 時 05 分。",
+              "feedbackRetry": "分鐘滿 60 要進位到下一個整點，65 分就是 1 時 05 分喔！"
+            }
+          ]
         }
       ]
     },
@@ -977,7 +1185,33 @@
             "feedbackCorrect": "答對了！9 × 4 = 36 張椅子。",
             "feedbackRetry": "背背看 9 的乘法口訣：九四多少呢？"
           },
-          "factGroundingSourceId": "115-s1/g2/math#u9"
+          "factGroundingSourceId": "115-s1/g2/math#u9",
+          "warmupChecks": [
+            {
+              "prompt": "一排座位有 9 張椅子，4 排座位一共有幾張椅子？",
+              "options": [
+                "36 張",
+                "13 張",
+                "45 張",
+                "27 張"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！9 × 4 = 36 張椅子。",
+              "feedbackRetry": "背背看 9 的乘法口訣：九四多少呢？"
+            },
+            {
+              "prompt": "一星期有 7 天，夏令營一共舉行 6 星期，總共有多少天？",
+              "options": [
+                "13 天",
+                "35 天",
+                "42 天",
+                "49 天"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "完全正確！一星期 7 天，7 × 6 ＝ 42 天。",
+              "feedbackRetry": "記得一星期有 7 天，再想想九九乘法 7 × 6 是多少呢？"
+            }
+          ]
         }
       ]
     },
@@ -1085,7 +1319,33 @@
             "feedbackCorrect": "答對了！小貼紙蓋不住卡片，卡片還有多出來，所以卡片的面比較大。",
             "feedbackRetry": "想一想，誰被蓋住了、誰還有多出來露在外面呢？"
           },
-          "factGroundingSourceId": "115-s1/g2/math#u10"
+          "factGroundingSourceId": "115-s1/g2/math#u10",
+          "warmupChecks": [
+            {
+              "prompt": "把小貼紙直接疊在卡片上，卡片的四周都露在外面，這表示什麼？",
+              "options": [
+                "小貼紙的面比較大",
+                "卡片的面比較大",
+                "兩個面一樣大",
+                "無法比較大小"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！小貼紙蓋不住卡片，卡片還有多出來，所以卡片的面比較大。",
+              "feedbackRetry": "想一想，誰被蓋住了、誰還有多出來露在外面呢？"
+            },
+            {
+              "prompt": "用同樣大小的色紙去鋪滿桌面來比面積大小，下面哪一種做法才正確？",
+              "options": [
+                "色紙一張一張重疊鋪放比較省紙",
+                "用兩種不同大小的色紙混在一起鋪",
+                "色紙中間故意留空隙再數有幾張",
+                "色紙不重疊且不留空隙地整齊排滿"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！用一樣大的色紙，不重疊、不留縫隙地鋪滿，數張數最準確。",
+              "feedbackRetry": "如果重疊、留縫隙或用不同大小的紙片，數出來的張數就不準喔！"
+            }
+          ]
         }
       ]
     }
