@@ -113,7 +113,33 @@
             "feedbackCorrect": "答對了！小燕子從高空看下來，發現到處五顏六色像彩虹！",
             "feedbackRetry": "誰會在高高的天空中飛翔、俯瞰整個大地呢？"
           },
-          "factGroundingSourceId": "115-s2/g2/mandarin#u1"
+          "factGroundingSourceId": "115-s2/g2/mandarin#u1",
+          "warmupChecks": [
+            {
+              "prompt": "在課文《春天的顏色》裡，飛到高空中看到「春天的顏色像彩虹」的是誰？",
+              "options": [
+                "小燕子",
+                "小青蛙",
+                "小田鼠",
+                "小兔子"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！小燕子從高空看下來，發現到處五顏六色像彩虹！",
+              "feedbackRetry": "誰會在高高的天空中飛翔、俯瞰整個大地呢？"
+            },
+            {
+              "prompt": "寫春天觀察句時，想學《春天的顏色》寫得更有畫面，下面哪一句表達最具體？",
+              "options": [
+                "小白兔說春天是白色的。",
+                "我覺得春天顏色很多很好看。",
+                "春天就像一條漂亮的彩帶。",
+                "小白兔看到雪白的梨花開滿樹。"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "畫面好生動！直接寫出「雪白的梨花開滿樹」，讀者馬上就能在腦海裡看見春天。",
+              "feedbackRetry": "找找看哪一句不只有說顏色，還寫出了「看見什麼具體的景物」呢？"
+            }
+          ]
         }
       ]
     },
@@ -207,7 +233,7 @@
           "sceneId": "115-s2-g2-mandarin-u1-l2-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "暖身一題，準備幫媽媽做花衣裳！",
+          "narrationText": "先來完成一題暖身小挑戰，分清楚「時候」和「然後」的用字，我們就準備幫媽媽做一件花衣裳囉！",
           "cognitiveChunks": [
             "時候(候) vs 以後(後)"
           ],
@@ -223,7 +249,33 @@
             "feedbackCorrect": "答對了！「最後」表示順序在最後面，要用「後」！",
             "feedbackRetry": "「最後」是和「最前」相對的順序，選沒有小豎的字喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/mandarin#u1"
+          "factGroundingSourceId": "115-s2/g2/mandarin#u1",
+          "warmupChecks": [
+            {
+              "prompt": "「這是我最（　）一次忘記帶水壺了！」空格裡要填哪一個字？",
+              "options": [
+                "候",
+                "後",
+                "厚",
+                "吼"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！「最後」表示順序在最後面，要用「後」！",
+              "feedbackRetry": "「最後」是和「最前」相對的順序，選沒有小豎的字喔！"
+            },
+            {
+              "prompt": "分辨「候」和「後」，下面哪一句話裡的兩個字都寫得完全正確？",
+              "options": [
+                "下課的時後，我然候去操場玩。",
+                "下課的時候，我先洗手然後吃點心。",
+                "吃點心的時候，我然候收好餐袋。",
+                "先洗手然候吃點心，晚時後回家。"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！時間的「時候」用「候」，順序在後面的「然後」用「後」，完全沒寫反！",
+              "feedbackRetry": "慢慢檢查一次：代表時間段的「時候」寫「候」，表示接下來的「然後」寫「後」。"
+            }
+          ]
         }
       ]
     },
@@ -336,7 +388,33 @@
             "feedbackCorrect": "答對了！下面有「犬」的是「突然」的「突」！",
             "feedbackRetry": "「空」是「穴＋工」，「突然」下面是一隻「犬」喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/mandarin#u1"
+          "factGroundingSourceId": "115-s2/g2/mandarin#u1",
+          "warmupChecks": [
+            {
+              "prompt": "「天氣（　）然變冷了！」空格裡應填哪一個字？",
+              "options": [
+                "穴",
+                "空",
+                "突",
+                "究"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！下面有「犬」的是「突然」的「突」！",
+              "feedbackRetry": "「空」是「穴＋工」，「突然」下面是一隻「犬」喔！"
+            },
+            {
+              "prompt": "把「弟弟把花朵畫在紙上」改寫成「被字句」，哪一句才沒有把主角交換錯？",
+              "options": [
+                "弟弟被花朵畫在紙上了。",
+                "紙張被弟弟畫在花朵上了。",
+                "花朵被弟弟畫在紙上了。",
+                "弟弟把紙張被畫在花朵上。"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "轉換得真棒！被畫的是「花朵」，動手畫的是「弟弟」，寫成「花朵被弟弟畫在紙上」。",
+              "feedbackRetry": "先想一想「誰被畫了？」喔！應該是被畫的東西放在「被」的前面。"
+            }
+          ]
         }
       ]
     },
@@ -406,7 +484,7 @@
           "sceneId": "115-s2-g2-mandarin-u2-l4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "分辨「晴」和「睛」",
-          "narrationText": "兩個字右邊都是「青」，只要看左邊一橫或兩橫就不會寫錯！",
+          "narrationText": "「晴」和「睛」右邊都是「青」，只要看左邊是「日」一橫還是「目」兩橫，就再也不會寫錯囉！",
           "cognitiveChunks": [
             "日（一橫）＋青 → 晴（太陽出來了）",
             "成語與表達歸納：「眼睛；晴」；因為睡覺時要把眼睛閉起來；給爸爸一個擁抱",
@@ -430,7 +508,7 @@
           "sceneId": "115-s2-g2-mandarin-u2-l4-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "暖身一題，看看你分得出「日」和「目」了沒！",
+          "narrationText": "先來試試暖身小練習，數清楚「日」和「目」中間有幾橫，看看你能不能馬上分辨「晴」和「睛」！",
           "cognitiveChunks": [
             "日(一橫) vs 目(兩橫)",
             "成語與表達歸納：「一件外套」"
@@ -447,7 +525,33 @@
             "feedbackCorrect": "答對了！眼睛要用兩橫目部的「睛」！",
             "feedbackRetry": "眼睛是「目」部（裡面有兩橫），再選一次喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/mandarin#u2"
+          "factGroundingSourceId": "115-s2/g2/mandarin#u2",
+          "warmupChecks": [
+            {
+              "prompt": "「每天早睡早起，保護好眼（　）。」空格裡應該填哪一個字？",
+              "options": [
+                "晴",
+                "請",
+                "清",
+                "睛"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！眼睛要用兩橫目部的「睛」！",
+              "feedbackRetry": "眼睛是「目」部（裡面有兩橫），再選一次喔！"
+            },
+            {
+              "prompt": "分辨「晴」和「睛」，下面哪一句話裡的兩個字都寫得完全正確？",
+              "options": [
+                "晴朗的早上，我要保護好眼睛。",
+                "睛朗的早上，我要保護好眼晴。",
+                "晴朗的早上，我要保護好眼晴。",
+                "睛朗的早上，我要保護好眼睛。"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！天氣放晴有太陽用「日」部（晴），眼睛要看東西用「目」部（睛）。",
+              "feedbackRetry": "看左邊的部首：天氣和太陽有關用「晴」，看東西的眼睛用「睛」喔！"
+            }
+          ]
         }
       ]
     },
@@ -542,7 +646,7 @@
           "sceneId": "115-s2-g2-mandarin-u2-l5-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "暖身一題，準備寫家人的小日記！",
+          "narrationText": "先來完成一題暖身小挑戰，認清大口部「囗」的查字方法，我們就準備開始寫家人的溫暖小日記囉！",
           "cognitiveChunks": [
             "小嘴巴「口」vs 大圍牆「囗」",
             "成語與表達歸納：「一輪明月」"
@@ -559,7 +663,33 @@
             "feedbackCorrect": "答對了！「園」的大框框把「袁」包在裡面，是「囗」部！",
             "feedbackRetry": "「園」外面是大大的圍牆把裡面包起來，不是小嘴巴「口」喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/mandarin#u2"
+          "factGroundingSourceId": "115-s2/g2/mandarin#u2",
+          "warmupChecks": [
+            {
+              "prompt": "「我們要守護美麗的家（　）。」如果填入「園」字，它的部首是哪一個？",
+              "options": [
+                "囗部",
+                "土部",
+                "口部",
+                "木部"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！「園」的大框框把「袁」包在裡面，是「囗」部！",
+              "feedbackRetry": "「園」外面是大大的圍牆把裡面包起來，不是小嘴巴「口」喔！"
+            },
+            {
+              "prompt": "查字典找「國」和「園」兩個字時，應該先去哪一個部首下面找？",
+              "options": [
+                "口部（小小的口字）",
+                "玉部（裡面的玉字）",
+                "元部（裡面的元字）",
+                "囗部（外面的大口）"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！「國」和「園」外面都有一圈圍起來的框框，它們都是大口部「囗」。",
+              "feedbackRetry": "仔細觀察「國」和「園」的最外圍，是不是都被一個大大的方框包住了呢？"
+            }
+          ]
         }
       ]
     },
@@ -653,7 +783,7 @@
           "sceneId": "115-s2-g2-mandarin-u2-l6-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "暖身一題，準備和愛笑的大樹見面！",
+          "narrationText": "先來試一題暖身小練習，把破音字「教」的讀音念正確，我們就準備出發和愛笑的大樹打招呼囉！",
           "cognitiveChunks": [
             "……終於……＝努力或等待後的結果",
             "成語與表達歸納：「一顆珍珠」"
@@ -670,7 +800,33 @@
             "feedbackCorrect": "答對了！「終於」表現出等了好久，太陽公公總算出來了！",
             "feedbackRetry": "等雨停等了好久，總算放晴了，要用哪一個詞？"
           },
-          "factGroundingSourceId": "115-s2/g2/mandarin#u2"
+          "factGroundingSourceId": "115-s2/g2/mandarin#u2",
+          "warmupChecks": [
+            {
+              "prompt": "「下了一整天的雨，太陽公公（　）露出了笑臉。」空格裡填哪個詞最適合？",
+              "options": [
+                "因為",
+                "終於",
+                "雖然",
+                "但是"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！「終於」表現出等了好久，太陽公公總算出來了！",
+              "feedbackRetry": "等雨停等了好久，總算放晴了，要用哪一個詞？"
+            },
+            {
+              "prompt": "「教」是一個破音字，下面哪一個詞語裡的「教」要念第一聲「ㄐㄧㄠ」？",
+              "options": [
+                "教室",
+                "教書",
+                "教師",
+                "教育"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "念得真準！「教書、教人」表示「指導別人」的動作，念一聲「ㄐㄧㄠ」。",
+              "feedbackRetry": "把四個詞都大聲念一次喔！只有表示「把知識教給別人」的詞念第一聲。"
+            }
+          ]
         }
       ]
     },
@@ -781,7 +937,33 @@
             "feedbackCorrect": "答對了！心裡珍惜要用豎心旁的「惜」（愛惜）！",
             "feedbackRetry": "「愛惜」是發自內心的珍惜，選「忄（心）」部首的字喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/mandarin#u3"
+          "factGroundingSourceId": "115-s2/g2/mandarin#u3",
+          "warmupChecks": [
+            {
+              "prompt": "「我們要（　）水資源，不要浪費水。」空格裡要填哪一個字？",
+              "options": [
+                "借",
+                "錯",
+                "惜",
+                "措"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！心裡珍惜要用豎心旁的「惜」（愛惜）！",
+              "feedbackRetry": "「愛惜」是發自內心的珍惜，選「忄（心）」部首的字喔！"
+            },
+            {
+              "prompt": "寫詞語「愛惜」和「借書」時，下面哪一項字形與讀音的說明最正確？",
+              "options": [
+                "「愛惜」用「借」，兩字都念 ㄒㄧˊ",
+                "「愛惜」用「惜」，「惜」念 ㄐㄧㄝˋ",
+                "「愛惜」用「惜」，兩字字義不同",
+                "「愛惜」和「借書」可以互相調換"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "分辨得很清楚！「惜」是心部、念 ㄒㄧˊ（珍惜），「借」是人部、念 ㄐㄧㄝˋ（借用）。",
+              "feedbackRetry": "比比看左邊的部首：「惜」有豎心旁「忄」，代表心裡珍惜；「借」是人字旁「亻」。"
+            }
+          ]
         }
       ]
     },
@@ -851,7 +1033,7 @@
           "sceneId": "115-s2-g2-mandarin-u3-l8-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "分辨「鴨」和「鴉」",
-          "narrationText": "兩個字都有「鳥」，只要記住左邊是「甲」還是「牙」！",
+          "narrationText": "「鴨」和「鴉」右邊都有「鳥」，只要記住左邊是「甲」還是「牙」，寫國字時就不會再搞混囉！",
           "cognitiveChunks": [
             "甲＋鳥 → 鴨（鴨子）",
             "成語與表達歸納：「這個消息很快ㄔㄨㄢˊ遍了整個村子。」；配合人物個性；如果明天不下雨，我們就沒去遠足。",
@@ -875,7 +1057,7 @@
           "sceneId": "115-s2-g2-mandarin-u3-l8-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "暖身一題，準備走進奇想故事《黃狗生蛋》！",
+          "narrationText": "先來試試暖身小挑戰，辨認「鴉」和「鴨」的字形線索，準備一起走進奇想故事《黃狗生蛋》囉！",
           "cognitiveChunks": [
             "「傳說」念 ㄔㄨㄢˊ；「自傳」念 ㄓㄨㄢˋ",
             "成語與表達歸納：下"
@@ -892,7 +1074,33 @@
             "feedbackCorrect": "答對了！「流傳」念 ㄔㄨㄢˊ！",
             "feedbackRetry": "「流傳」表示傳遞下來，要念 ㄔㄨㄢˊ 喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/mandarin#u3"
+          "factGroundingSourceId": "115-s2/g2/mandarin#u3",
+          "warmupChecks": [
+            {
+              "prompt": "「這是一個流（　）很久的民間故事。」括號裡的「傳」要怎麼念？",
+              "options": [
+                "ㄓㄨㄢˇ",
+                "ㄓㄨㄢˋ",
+                "ㄔㄨㄢˋ",
+                "ㄔㄨㄢˊ"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！「流傳」念 ㄔㄨㄢˊ！",
+              "feedbackRetry": "「流傳」表示傳遞下來，要念 ㄔㄨㄢˊ 喔！"
+            },
+            {
+              "prompt": "分辨「鴉」和「鴨」，下面哪一句話裡兩種鳥的名字都寫對了？",
+              "options": [
+                "黑色的烏鴉飛過，白鴨在水裡游。",
+                "黑色的烏鴨飛過，白鴉在水裡游。",
+                "黑色的烏鴉飛過，白鴉在水裡游。",
+                "黑色的烏鴨飛過，白鴨在水裡游。"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太厲害了！烏鴉的「鴉」左邊是「牙」，水裡鴨子的「鴨」左邊是「甲」，全對！",
+              "feedbackRetry": "用小口訣記一記：「烏鴉」左邊是牙齒的「牙」，「小鴨」左邊是「甲」喔！"
+            }
+          ]
         }
       ]
     },
@@ -962,7 +1170,7 @@
           "sceneId": "115-s2-g2-mandarin-u3-l9-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "用「遠、中、近」描寫風景",
-          "narrationText": "眼睛像照相機一樣，從遠處慢慢拉近，景物就能寫得超清楚！",
+          "narrationText": "描寫風景時，眼睛就像一台照相機，從遠處慢慢拉近到近處，景物的順序就能寫得非常清楚又好看！",
           "cognitiveChunks": [
             "遠景：天空、高山",
             "成語與表達歸納：畫在「馬良」的旁邊或下方；「弟弟跟；銀著媽媽去跟；銀行領錢。」；「海島；鳥上住著許多可愛的野島；鳥。」",
@@ -986,7 +1194,7 @@
           "sceneId": "115-s2-g2-mandarin-u3-l9-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "暖身一題，準備和神筆馬良一起去冒險！",
+          "narrationText": "先來完成一題暖身小練習，掌握從遠到近的觀察順序，準備和神筆馬良一起展開神奇的大冒險囉！",
           "cognitiveChunks": [
             "島(山) vs 鳥(灬)",
             "成語與表達歸納：細"
@@ -1003,7 +1211,33 @@
             "feedbackCorrect": "答對了！綠島底下是「山」，小鳥底下是四點！",
             "feedbackRetry": "「綠島」是海裡的山（島），「小鳥」才是鳥部喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/mandarin#u3"
+          "factGroundingSourceId": "115-s2/g2/mandarin#u3",
+          "warmupChecks": [
+            {
+              "prompt": "「綠（　）上飛來了一群美麗的小（　）。」空格依序應填：",
+              "options": [
+                "島；鳥",
+                "鳥；島",
+                "島；島",
+                "鳥；鳥"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！綠島底下是「山」，小鳥底下是四點！",
+              "feedbackRetry": "「綠島」是海裡的山（島），「小鳥」才是鳥部喔！"
+            },
+            {
+              "prompt": "小凱想用「由遠到近」的順序寫公園風景，下面哪一句排得最清楚？",
+              "options": [
+                "腳邊有小草，遠處有高山，草地有小花。",
+                "遠處有青山，中段有湖水，近處有小花。",
+                "近處有小花，遠處有青山，中間有小鳥。",
+                "遠處有青山，腳邊有螞蟻，空中白雲飄。"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "像電影鏡頭一樣順暢！從遠處青山 → 中段湖水 → 近處小花，層次非常清楚。",
+              "feedbackRetry": "檢查一下三個景物的距離，哪一句是一路「從最遠慢慢拉到最近」沒有亂跳呢？"
+            }
+          ]
         }
       ]
     },
@@ -1074,7 +1308,7 @@
           "sceneId": "115-s2-g2-mandarin-u4-l10-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "檢查邀請訊息少寫了什麼",
-          "narrationText": "送出邀請卡前，用「時間、地點、活動」三關卡檢查一遍！",
+          "narrationText": "在送出邀請卡以前，記得用「時間、地點、活動」這三個小關卡檢查一遍，好朋友才知道什麼時候來！",
           "cognitiveChunks": [
             "1. 時間（何時）",
             "成語與表達歸納：美好、正面的意思，如優良、善良；培養喜愛閱讀；「大灰狼；朗」",
@@ -1098,7 +1332,7 @@
           "sceneId": "115-s2-g2-mandarin-u4-l10-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "暖身一題，準備接受小熊的邀請！",
+          "narrationText": "先來試一題暖身小挑戰，把邀請卡的重點和生字記清楚，我們就準備開心地接受小熊的邀請囉！",
           "cognitiveChunks": [
             "良＋偏旁＝浪、朗、狼、娘",
             "成語與表達歸納：暗"
@@ -1115,7 +1349,33 @@
             "feedbackCorrect": "答對了！海水拍打是「氵」部首的「海浪」！",
             "feedbackRetry": "海浪和水有關，要選三點水「氵」的字喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/mandarin#u4"
+          "factGroundingSourceId": "115-s2/g2/mandarin#u4",
+          "warmupChecks": [
+            {
+              "prompt": "「海（　）拍打在沙灘上。」空格裡要填哪一個「良」家族的字？",
+              "options": [
+                "朗",
+                "浪",
+                "狼",
+                "娘"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！海水拍打是「氵」部首的「海浪」！",
+              "feedbackRetry": "海浪和水有關，要選三點水「氵」的字喔！"
+            },
+            {
+              "prompt": "小熊寫了一張生日會邀請卡：「星期六下午來我家吃蛋糕！」還缺少哪一項重要資訊？",
+              "options": [
+                "活動內容（要來做什麼）",
+                "邀請日期（星期幾來的）",
+                "精確的時間點與門牌地點",
+                "生日卡片上喜歡的卡通圖"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "很細心喔！邀請卡一定要寫清楚「幾點幾分」和「確切地點」，朋友才不會迷路或遲到。",
+              "feedbackRetry": "用「時間、地點、活動」三關卡檢查一遍，看看朋友收到卡片後會不會不知道幾點到呢？"
+            }
+          ]
         }
       ]
     },
@@ -1185,7 +1445,7 @@
           "sceneId": "115-s2-g2-mandarin-u4-l11-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "區分「專名號」與「書名號《 》」",
-          "narrationText": "兩個都是標示名稱的好幫手，但保護的對象不一樣喔！",
+          "narrationText": "引號和書名號都是標示重點的好幫手，但保護的對象不一樣喔！書名才用書名號《》，對話用引號。",
           "cognitiveChunks": [
             "人名、地名 → 專名號（直線）",
             "成語與表達歸納：「更進一層」；主要母音的右上方；誠實主動告訴圖書館老師或館員處理",
@@ -1209,7 +1469,7 @@
           "sceneId": "115-s2-g2-mandarin-u4-l11-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "暖身一題，準備走進小讀者樂園！",
+          "narrationText": "先來完成一題暖身小練習，記住書名號的正確用法，我們就準備開開心心走進小讀者樂園囉！",
           "cognitiveChunks": [
             "書名用《 》"
           ],
@@ -1225,7 +1485,33 @@
             "feedbackCorrect": "答對了！《十萬個為什麼》是書名，要用書名號《 》！",
             "feedbackRetry": "把書的名稱框起來的符號是哪一個呢？"
           },
-          "factGroundingSourceId": "115-s2/g2/mandarin#u4"
+          "factGroundingSourceId": "115-s2/g2/mandarin#u4",
+          "warmupChecks": [
+            {
+              "prompt": "「這本（　）十萬個為什麼（　）非常有趣！」括號裡應該用哪一種標點符號？",
+              "options": [
+                "……刪節號",
+                "？問號",
+                "《 》書名號",
+                "：冒號"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！《十萬個為什麼》是書名，要用書名號《 》！",
+              "feedbackRetry": "把書的名稱框起來的符號是哪一個呢？"
+            },
+            {
+              "prompt": "下面哪一句話正確使用了書名號《》，沒有誤加在人名或地名上？",
+              "options": [
+                "我今天和《小明》一起去公園玩。",
+                "周末爸爸帶我去《臺北》看展覽。",
+                "老師在課堂推薦《小王子》這本書。",
+                "媽媽買了一杯很好喝的《珍珠奶茶》。"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "完全正確！書名號《》專門用來標示書名或作品名稱，不會用在人名或地名上喔！",
+              "feedbackRetry": "想一想，四個選項裡哪一個括起來的才是真正的「一本書的名稱」呢？"
+            }
+          ]
         }
       ]
     },
@@ -1336,7 +1622,33 @@
             "feedbackCorrect": "答對了！專心傾聽、邊聽邊想並在適當時機發問最有禮貌！",
             "feedbackRetry": "尊重分享的人，要先專心聽完再適時舉手提問喔！"
           },
-          "factGroundingSourceId": "115-s2/g2/mandarin#u4"
+          "factGroundingSourceId": "115-s2/g2/mandarin#u4",
+          "warmupChecks": [
+            {
+              "prompt": "邊聽同學分享好書心得時，下面哪一種表現最棒？",
+              "options": [
+                "低頭寫自己的功課不聽",
+                "一直插嘴打斷同學",
+                "轉頭和旁邊聊天",
+                "邊聽邊思考，等同學講完適時舉手提問"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！專心傾聽、邊聽邊想並在適當時機發問最有禮貌！",
+              "feedbackRetry": "尊重分享的人，要先專心聽完再適時舉手提問喔！"
+            },
+            {
+              "prompt": "讀完《巨人山》，如果同學說「是因為村莊先變溫暖，巨人山才長出來的」，哪裡不對？",
+              "options": [
+                "故事裡根本沒有提到村莊和山",
+                "把故事的先後因果關係說顛倒了",
+                "應該說巨人山其實是一座大城堡",
+                "忘記說出巨人山的名字是哪三個字"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "讀懂重點囉！要照著故事裡真正發生的先後順序，才不會把原因和結果搞反。",
+              "feedbackRetry": "再回想一下課文情節，究竟是先有什麼事件，才帶來後來的變化呢？"
+            }
+          ]
         }
       ]
     },
@@ -1407,7 +1719,7 @@
           "sceneId": "115-s2-g2-mandarin-u5-l1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "用三步驟讀懂閱讀階梯",
-          "narrationText": "遇到較長的故事篇章時，按照這三步驟就能輕鬆抓出全篇重點！",
+          "narrationText": "遇到比較長的故事篇章時，別急著一口氣念完，按照這三個閱讀步驟就能輕鬆抓出全篇的重點喔！",
           "cognitiveChunks": [
             "1. 看標題預測",
             "成語與表達歸納：貝部，因為古代把貝殼當錢幣使用；圈出重複出現的關鍵詞；對照故事內容",
@@ -1431,7 +1743,7 @@
           "sceneId": "115-s2-g2-mandarin-u5-l1-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "最後一題暖身，準備走進江奶奶的雜貨店！",
+          "narrationText": "最後一題的暖身小挑戰來囉！邊讀邊想段落之間的關係，我們就準備走進江奶奶的雜貨店找驚喜！",
           "cognitiveChunks": [
             "標題預測＋語境推論＋故事結構",
             "成語與表達歸納：北"
@@ -1448,7 +1760,33 @@
             "feedbackCorrect": "答對了！古代用貝殼當錢幣，所以和錢財貨物有關的字多是「貝」部！",
             "feedbackRetry": "古代用貝殼當作錢來買賣東西，想想看是哪一個部首呢？"
           },
-          "factGroundingSourceId": "115-s2/g2/mandarin#u5"
+          "factGroundingSourceId": "115-s2/g2/mandarin#u5",
+          "warmupChecks": [
+            {
+              "prompt": "「貨、買、賣」這三個和買東西有關的字，都有哪一個共同的部首？",
+              "options": [
+                "貝部",
+                "木部",
+                "水部",
+                "土部"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！古代用貝殼當錢幣，所以和錢財貨物有關的字多是「貝」部！",
+              "feedbackRetry": "古代用貝殼當作錢來買賣東西，想想看是哪一個部首呢？"
+            },
+            {
+              "prompt": "閱讀較長的故事《江奶奶的雜貨店》時，怎樣做最能抓出全篇的重點？",
+              "options": [
+                "急著一口氣念完，不用管段落",
+                "只挑自己喜歡的對話句子來讀",
+                "把書本倒過來翻，先看最後一頁",
+                "先分段讀懂，再想前後因果關係"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "非常棒的閱讀策略！先分段掌握每段意思，再把前後因果串起來，重點就一目瞭然囉！",
+              "feedbackRetry": "遇到長文章時別急著念完，先想想哪個方法能幫我們把段落和劇情串在一起？"
+            }
+          ]
         }
       ]
     }

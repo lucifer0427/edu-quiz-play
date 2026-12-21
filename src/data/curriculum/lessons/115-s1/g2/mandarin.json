@@ -98,7 +98,7 @@
           "sceneId": "115-s1-g2-mandarin-u1-l0-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "先暖身一題，看看你記住查字典的方法了沒！",
+          "narrationText": "先來做暖身小練習，看看你是不是已經記住查字典的步驟了，答對就能輕鬆展開新學期的挑戰喔！",
           "cognitiveChunks": [
             "會念用注音，不會念用部首",
             "成語與表達歸納：「咦問號（？）我的橡皮擦怎麼不見了？」"
@@ -115,7 +115,33 @@
             "feedbackCorrect": "答對了！不會念時要用「部首查字法」（已部）。",
             "feedbackRetry": "因為還不知道怎麼念，所以要用字形的「部首查字法」喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/mandarin#u1"
+          "factGroundingSourceId": "115-s1/g2/mandarin#u1",
+          "warmupChecks": [
+            {
+              "prompt": "看到一個完全不會念的國字「巷」，應該先用哪一種方法查字典？",
+              "options": [
+                "部首查字法",
+                "注音符號查字法",
+                "隨便猜測",
+                "只看頁碼一頁頁亂翻"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！不會念時要用「部首查字法」（已部）。",
+              "feedbackRetry": "因為還不知道怎麼念，所以要用字形的「部首查字法」喔！"
+            },
+            {
+              "prompt": "查「部首檢字法」字典時，如果一個字有 10 畫、部首是 3 畫，接下來要去哪一欄找？",
+              "options": [
+                "去部首欄找 10 畫，再看剩餘 3 畫",
+                "去部首欄找 3 畫，再找剩餘 7 畫",
+                "去部首欄找 3 畫，再找總共 10 畫",
+                "去部首欄找 7 畫，再找剩餘 3 畫"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "太棒了！用「總筆畫減去部首筆畫」，10 減 3 等於 7 畫，去剩餘 7 畫那欄找就對了！",
+              "feedbackRetry": "小心別把部首筆畫又算進去喔！記得用「全部筆畫 − 部首筆畫」來查。"
+            }
+          ]
         }
       ]
     },
@@ -185,7 +211,7 @@
           "sceneId": "115-s1-g2-mandarin-u1-l1-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "多音字「為」的讀音判斷",
-          "narrationText": "看到「為」不要急著念，先看它在詞語裡的意思！",
+          "narrationText": "看到破音字「為」不要急著念，先讀讀整個詞語的意思，再決定要念二聲「ㄨㄟˊ」還是四聲「ㄨㄟˋ」喔！",
           "cognitiveChunks": [
             "變成、當作 → ㄨㄟˊ（成為）",
             "成語與表達歸納：二聲 ㄨㄟˊ；「知行合一」；亮晶晶、整整齊齊",
@@ -226,7 +252,33 @@
             "feedbackCorrect": "答對了！牽手要用手部的「拉」。",
             "feedbackRetry": "牽手是用「手」做的動作，選「扌」部首的字喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/mandarin#u1"
+          "factGroundingSourceId": "115-s1/g2/mandarin#u1",
+          "warmupChecks": [
+            {
+              "prompt": "「請大家＿＿好手，排隊去操場。」空格裡要填哪一個字？",
+              "options": [
+                "位",
+                "拉",
+                "立",
+                "坐"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！牽手要用手部的「拉」。",
+              "feedbackRetry": "牽手是用「手」做的動作，選「扌」部首的字喔！"
+            },
+            {
+              "prompt": "分辨破音字「為」的讀音，下面哪一個詞語裡的「為」應該念二聲「ㄨㄟˊ」？",
+              "options": [
+                "成為",
+                "為什麼",
+                "為了",
+                "因為"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！「成為」的「為」是「變成」的意思，念二聲「ㄨㄟˊ」；其他三個都念四聲「ㄨㄟˋ」。",
+              "feedbackRetry": "一個一個大聲念念看：「成為、為什麼、為了、因為」，哪一個念二聲呢？"
+            }
+          ]
         }
       ]
     },
@@ -296,7 +348,7 @@
           "sceneId": "115-s1-g2-mandarin-u1-l2-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "語境判斷「圓」或「園」",
-          "narrationText": "讀句子時想一想：它是在說「形狀」還是「地方」？",
+          "narrationText": "遇到同音字「圓」和「園」時，先讀懂句子想一想：它是在說「圓圓的形狀」還是「一個地方」呢？",
           "cognitiveChunks": [
             "說形狀 → 圓",
             "成語與表達歸納：「我們享受動手做的快樂時光，下一次要做什麼呢？」；囗部；接觀察到的樣子或像什麼東西",
@@ -320,7 +372,7 @@
           "sceneId": "115-s1-g2-mandarin-u1-l2-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "暖身一題，準備挑戰土司城堡哥布林！",
+          "narrationText": "先來試試暖身小題，把「圓」和「園」分清楚，我們就準備好一起挑戰土司城堡哥布林囉！",
           "cognitiveChunks": [
             "圓＝形狀，園＝地方",
             "成語與表達歸納：排好隊伍等待升旗的同學"
@@ -337,7 +389,33 @@
             "feedbackCorrect": "答對了！校園是學校裡的地方，要用「園」。",
             "feedbackRetry": "「校園」是指學校的地方，要選地方用的「園」喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/mandarin#u1"
+          "factGroundingSourceId": "115-s1/g2/mandarin#u1",
+          "warmupChecks": [
+            {
+              "prompt": "「學校的校（　）裡有一棵大榕樹。」空格應填哪一個字？",
+              "options": [
+                "圓",
+                "元",
+                "園",
+                "原"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！校園是學校裡的地方，要用「園」。",
+              "feedbackRetry": "「校園」是指學校的地方，要選地方用的「園」喔！"
+            },
+            {
+              "prompt": "同音字「圓」和「園」都念 ㄩㄢˊ，下面哪一句話裡兩個字都用對了？",
+              "options": [
+                "公園裡的圓球滾進了公圓裡面",
+                "媽媽買了園園的蘋果帶去校圓",
+                "花園裡有一個又大又圓的西瓜",
+                "校圓的操場上畫了三個大園圈"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "火眼金睛！地方用「園」（花園、校園），形狀用「圓」（圓形、圓球），完全正確！",
+              "feedbackRetry": "記住小口訣：指「地方」選「園」，指「形狀」選「圓」，再檢查一次句子喔！"
+            }
+          ]
         }
       ]
     },
@@ -408,7 +486,7 @@
           "sceneId": "115-s1-g2-mandarin-u1-l3-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "分辨逗號「，」和頓號「、」",
-          "narrationText": "寫句子列舉好幾樣東西時，千萬別全用逗號，要用頓號喔！",
+          "narrationText": "寫句子列舉好幾樣並列的事物時，中間記得要用頓號「、」輕輕隔開，不要每一格都放逗號喔！",
           "cognitiveChunks": [
             "並列同類詞語 → 用頓號「、」",
             "成語與表達歸納：甜甜的微笑、輕輕的走過；「請問這條小巷要往哪裡走問號『？』」；「細心觀察」",
@@ -449,7 +527,33 @@
             "feedbackCorrect": "答對了！讚美小巷好美要用驚嘆號「！」。",
             "feedbackRetry": "這不是問問題，是在讚美喔，要用哪一個符號？"
           },
-          "factGroundingSourceId": "115-s1/g2/mandarin#u1"
+          "factGroundingSourceId": "115-s1/g2/mandarin#u1",
+          "warmupChecks": [
+            {
+              "prompt": "「這條小巷真是太美了（　）」句尾應該用哪一個符號？",
+              "options": [
+                "；",
+                "？",
+                "、",
+                "！"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！讚美小巷好美要用驚嘆號「！」。",
+              "feedbackRetry": "這不是問問題，是在讚美喔，要用哪一個符號？"
+            },
+            {
+              "prompt": "「早餐我想吃包子（ ）饅頭和豆漿。」括號裡列舉並列的食物，最適合用哪個標點？",
+              "options": [
+                "句號「。」",
+                "問號「？」",
+                "驚嘆號「！」",
+                "頓號「、」"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！並列的詞語「包子、饅頭」中間要用頓號「、」來停頓區分喔！",
+              "feedbackRetry": "想想看，這裡是在列舉好幾樣平行的食物名稱，句子還沒結束喔！"
+            }
+          ]
         }
       ]
     },
@@ -519,7 +623,7 @@
           "sceneId": "115-s1-g2-mandarin-u2-l4-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "分辨近義詞「力氣」和「力量」",
-          "narrationText": "「力氣」和「力量」意思很近，但搭配的句子不太一樣喔！",
+          "narrationText": "「力氣」和「力量」意思很相近，但搭配的句子不同喔！搬重物常說「力氣」，大家合作就說「力量」。",
           "cognitiveChunks": [
             "身體用力搬東西 → 力氣",
             "成語與表達歸納：奇」是「大＋可；『大家同心協力，終於贏得拔河比賽！』；『語氣轉折』",
@@ -543,7 +647,7 @@
           "sceneId": "115-s1-g2-mandarin-u2-l4-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "暖身一題，準備在運動會拿金牌！",
+          "narrationText": "先來完成一題暖身挑戰，仔細看清楚字形和詞語搭配，準備在運動會裡穩穩拿下一面金牌喔！",
           "cognitiveChunks": [
             "「可」部件家族字",
             "成語與表達歸納：眼睛彎彎、很開心的笑容"
@@ -560,7 +664,33 @@
             "feedbackCorrect": "答對了！「校」是木＋交，沒有「可」部件。",
             "feedbackRetry": "看看右邊，「河」和「歌」裡面都有「可」喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/mandarin#u2"
+          "factGroundingSourceId": "115-s1/g2/mandarin#u2",
+          "warmupChecks": [
+            {
+              "prompt": "下面哪一個字裡面「沒有」藏著「可」部件？",
+              "options": [
+                "校",
+                "河",
+                "歌",
+                "哥"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！「校」是木＋交，沒有「可」部件。",
+              "feedbackRetry": "看看右邊，「河」和「歌」裡面都有「可」喔！"
+            },
+            {
+              "prompt": "「弟弟（ ）很大，一下就搬起紙箱；全班合作就能發揮更大的（ ）。」依序應填？",
+              "options": [
+                "力氣、力量",
+                "力量、力氣",
+                "力氣、力氣",
+                "力量、力量"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "選得真準！搬東西用身體的勁兒叫「力氣」，大家團結產生的影響叫「力量」。",
+              "feedbackRetry": "試著念進句子裡比比看，哪一組詞語搭配得最自然、最貼切呢？"
+            }
+          ]
         }
       ]
     },
@@ -630,7 +760,7 @@
           "sceneId": "115-s1-g2-mandarin-u2-l5-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "用部首分辨「吹」和「次」",
-          "narrationText": "兩個字右邊都是「欠」，只要看左邊就能 100% 選對！",
+          "narrationText": "「次」和「吹」右邊都是「欠」，只要看清楚左邊是「冫」還是「口」，就能輕輕鬆鬆選對不寫錯！",
           "cognitiveChunks": [
             "左邊是「口」→ 吹（用嘴）",
             "成語與表達歸納：欣賞並包容個別差異；划船；用認識的國字去複習",
@@ -654,7 +784,7 @@
           "sceneId": "115-s1-g2-mandarin-u2-l5-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "先試一題暖身，準備划竹籃船出發！",
+          "narrationText": "先來試一題暖身小挑戰，記住寫作的先後順序和字形線索，我們就準備划竹籃船開心出發囉！",
           "cognitiveChunks": [
             "順敘法＝照時間順序"
           ],
@@ -670,7 +800,33 @@
             "feedbackCorrect": "答對了！按照時間先後順序寫就是「順敘法」。",
             "feedbackRetry": "「順」著時間順序寫下去，是哪一個「敘法」呢？"
           },
-          "factGroundingSourceId": "115-s1/g2/mandarin#u2"
+          "factGroundingSourceId": "115-s1/g2/mandarin#u2",
+          "warmupChecks": [
+            {
+              "prompt": "按照「早上出發 → 中午划船 → 晚上回家」的順序寫文章，叫做什麼寫作法？",
+              "options": [
+                "比較法",
+                "順敘法",
+                "猜謎法",
+                "倒敘法"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！按照時間先後順序寫就是「順敘法」。",
+              "feedbackRetry": "「順」著時間順序寫下去，是哪一個「敘法」呢？"
+            },
+            {
+              "prompt": "「次」和「吹」長得很像，下面哪一句話裡的兩個字都寫得完全正確？",
+              "options": [
+                "風一吹，我這吹終於放高風箏了",
+                "這一次風吹起來時，風箏飛好高",
+                "這吹大風一吹，樹葉就飄滿地面",
+                "我下一吹還要來這裡吹海風散步"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "觀察得真仔細！用嘴巴吹氣要配「口」（吹），次數順序用兩點水（次）。",
+              "feedbackRetry": "看左邊的部首喔！跟嘴巴吹風有關的是「口」部的「吹」，次數是「次」。"
+            }
+          ]
         }
       ]
     },
@@ -740,7 +896,7 @@
           "sceneId": "115-s1-g2-mandarin-u2-l6-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "用上下文推想詞義",
-          "narrationText": "遇到新詞不用慌，看看它前後的字就能猜出意思！",
+          "narrationText": "閱讀時遇到不認識的新詞不用慌張，只要仔細看看它前後的字句，就能順著語意猜出意思喔！",
           "cognitiveChunks": [
             "找線索詞",
             "成語與表達歸納：看橘紅色的柿子；對他人的關心；還",
@@ -781,7 +937,33 @@
             "feedbackCorrect": "答對了！柿和事同音，代表「事事如意」！",
             "feedbackRetry": "大聲念出「ㄕˋ ㄕˋ 如意」，是哪一個成語呢？"
           },
-          "factGroundingSourceId": "115-s1/g2/mandarin#u2"
+          "factGroundingSourceId": "115-s1/g2/mandarin#u2",
+          "warmupChecks": [
+            {
+              "prompt": "送給長輩柿餅時說「柿柿如意」，是在祝福對方什麼？",
+              "options": [
+                "早點睡覺",
+                "長高長胖",
+                "事事如意",
+                "快跑回家"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！柿和事同音，代表「事事如意」！",
+              "feedbackRetry": "大聲念出「ㄕˋ ㄕˋ 如意」，是哪一個成語呢？"
+            },
+            {
+              "prompt": "讀到「小鎮裡飄著陣陣香甜的氣息，大家忙著曬柿餅。」這裡「氣息」最接近什麼意思？",
+              "options": [
+                "生氣時的表情",
+                "跑步後的喘氣",
+                "飄在空中的味道",
+                "書本裡的插圖"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "很會利用上下文喔！前面說「香甜的」，後面說「曬柿餅」，所以是指飄在空中的香味。",
+              "feedbackRetry": "看一看「氣息」前面的詞「香甜的」，可以猜出它是指什麼感覺呢？"
+            }
+          ]
         }
       ]
     },
@@ -851,7 +1033,7 @@
           "sceneId": "115-s1-g2-mandarin-u3-l7-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "分辨「衤」部和「礻」部",
-          "narrationText": "這兩個偏旁長得超級像，只差一點點，用口訣記就不會錯！",
+          "narrationText": "「礻」和「衤」長得超級像，只差旁邊的一小點！用「神明一點、衣服兩點」的小口訣來記就不容易寫錯。",
           "cognitiveChunks": [
             "衤（兩點）＝衣部（穿衣服）",
             "成語與表達歸納：「預測方法」；˙ㄕㄤ或 ㄔㄤˊ；「服裝穿著」",
@@ -892,7 +1074,33 @@
             "feedbackCorrect": "答對了！裙子是衣服，左邊是兩點的衤部！",
             "feedbackRetry": "找找看哪一個是穿在身上的衣服喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/mandarin#u3"
+          "factGroundingSourceId": "115-s1/g2/mandarin#u3",
+          "warmupChecks": [
+            {
+              "prompt": "下面哪一個字左邊是「兩點」的「衤（衣部）」？",
+              "options": [
+                "神",
+                "禮",
+                "祝",
+                "裙"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！裙子是衣服，左邊是兩點的衤部！",
+              "feedbackRetry": "找找看哪一個是穿在身上的衣服喔！"
+            },
+            {
+              "prompt": "「衤（衣部）」和「礻（示部）」只差一點，下面哪一組兩個字都是兩點的「衤」？",
+              "options": [
+                "神、福",
+                "禮、裙",
+                "祝、社",
+                "裙、褲"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "記得很清楚！「裙子、褲子」都和衣服有關，左邊都是兩點的衣部「衤」喔！",
+              "feedbackRetry": "想一想哪一組的東西是可以「穿在身上的衣服」呢？"
+            }
+          ]
         }
       ]
     },
@@ -986,7 +1194,7 @@
           "sceneId": "115-s1-g2-mandarin-u3-l8-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "暖身一題，看看你識破小熊的小聰明了沒！",
+          "narrationText": "先來做一題暖身挑戰，仔細讀懂句子裡的引號與順序，看看你是不是識破小熊的小聰明了！",
           "cognitiveChunks": [
             "鹽溶於水變輕；棉花吸水變重",
             "成語與表達歸納：好好愛護使用；先讀懂段落大意，再從前後文推測陌生詞語的意思；朗讀時把所有句子連在一起念，不管標點與停頓",
@@ -1004,7 +1212,33 @@
             "feedbackCorrect": "答對了！引號在這裡提醒我們它是反話（弄巧成拙）！（完整重點：小熊只是在耍小聰明偷懶，結果弄巧成拙）",
             "feedbackRetry": "小熊後來背棉花差點沉下去，所以這裡的「聰明」是反話喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/mandarin#u3"
+          "factGroundingSourceId": "115-s1/g2/mandarin#u3",
+          "warmupChecks": [
+            {
+              "prompt": "《「聰明」的小熊》裡，「聰明」加上引號是在告訴讀者什麼？",
+              "options": [
+                "小熊只是在耍小聰明偷懶",
+                "小熊忘記自己的名字",
+                "小熊是全森林最厲害的博士",
+                "小熊搬進了森林裡的新家"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！引號在這裡提醒我們它是反話（弄巧成拙）！（完整重點：小熊只是在耍小聰明偷懶，結果弄巧成拙）",
+              "feedbackRetry": "小熊後來背棉花差點沉下去，所以這裡的「聰明」是反話喔！"
+            },
+            {
+              "prompt": "想用「為了……我們要……」說出合理的目的與做法，下面哪一句順序最正確？",
+              "options": [
+                "為了身體健康，我們要多吃蔬果。",
+                "為了多吃蔬果，我們要身體健康。",
+                "身體健康為了，我們要多吃蔬果。",
+                "我們要為了，多吃蔬果身體健康。"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！「為了」後面放想要達成的目的，「我們要」後面放具體的做法，順序很清楚！",
+              "feedbackRetry": "想一想哪一個是「我們想要達成的目標」，要放在「為了」後面喔！"
+            }
+          ]
         }
       ]
     },
@@ -1074,7 +1308,7 @@
           "sceneId": "115-s1-g2-mandarin-u3-l9-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "「部」和「陪」左右位置記憶法",
-          "narrationText": "「立＋口」遇到「阝」，放在左邊還是右邊意思大不同！",
+          "narrationText": "「立＋口」遇到耳朵旁「阝」時，放在左邊是「陪」，放在右邊是「部」，位置不同意思差很多喔！",
           "cognitiveChunks": [
             "阝在左邊 → 陪（陪伴朋友）",
             "成語與表達歸納：用來記住大象把船壓下去的深度；「化整為零」；小貓咪輕輕地跳上木板",
@@ -1098,7 +1332,7 @@
           "sceneId": "115-s1-g2-mandarin-u3-l9-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "暖身一題，看看你能不能分清「部」和「陪」！",
+          "narrationText": "先來試試暖身小練習，看清楚「阝」放在左邊還是右邊，看看你能不能馬上分清「部」和「陪」！",
           "cognitiveChunks": [
             "左陪(陪伴)、右部(全部)",
             "成語與表達歸納：ㄕ"
@@ -1115,7 +1349,33 @@
             "feedbackCorrect": "答對了！陪在身邊要用阝在左邊的「陪」！",
             "feedbackRetry": "「陪」伴在左邊，「部」分在右邊，再選選看！"
           },
-          "factGroundingSourceId": "115-s1/g2/mandarin#u3"
+          "factGroundingSourceId": "115-s1/g2/mandarin#u3",
+          "warmupChecks": [
+            {
+              "prompt": "「媽媽（　）我去圖書館看書。」空格裡要填哪一個字？",
+              "options": [
+                "部",
+                "陪",
+                "音",
+                "剖"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！陪在身邊要用阝在左邊的「陪」！",
+              "feedbackRetry": "「陪」伴在左邊，「部」分在右邊，再選選看！"
+            },
+            {
+              "prompt": "「部」和「陪」的零件幾乎一樣，下面哪一組詞語的用字完全正確？",
+              "options": [
+                "全部、陪伴",
+                "全陪、部伴",
+                "全陪、陪伴",
+                "全部、部伴"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！「阝」在右邊是「全部」的「部」，「阝」在左邊是「陪伴」的「陪」。",
+              "feedbackRetry": "仔細看耳朵旁「阝」的位置喔！「陪」在左邊，「部」在右邊。"
+            }
+          ]
         }
       ]
     },
@@ -1209,7 +1469,7 @@
           "sceneId": "115-s1-g2-mandarin-u4-l10-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "先暖身一題，準備寫信祝賀新年！",
+          "narrationText": "先來完成一題暖身挑戰，把連接詞和標點符號用對，我們就準備開心寫一張卡片祝賀新年囉！",
           "cognitiveChunks": [
             "雖然……但是……",
             "成語與表達歸納：ㄥ"
@@ -1226,7 +1486,33 @@
             "feedbackCorrect": "答對了！外面冷、屋裡暖是相反轉折，要用「雖然……但是……」。",
             "feedbackRetry": "「外面很冷」和「屋裡很溫暖」有轉折意思喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/mandarin#u4"
+          "factGroundingSourceId": "115-s1/g2/mandarin#u4",
+          "warmupChecks": [
+            {
+              "prompt": "「（　）外面刮著冷風，（　）屋子裡卻充滿過年的歡笑聲。」應填入哪一組連接詞？",
+              "options": [
+                "因為……所以……",
+                "除了……也……",
+                "雖然……但是……",
+                "不但……而且……"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！外面冷、屋裡暖是相反轉折，要用「雖然……但是……」。",
+              "feedbackRetry": "「外面很冷」和「屋裡很溫暖」有轉折意思喔！"
+            },
+            {
+              "prompt": "在國語作文裡，如果想用刪節號表示話還沒說完，下面哪一種寫法最符合標準？",
+              "options": [
+                "三個黑點「...」，佔一格",
+                "四個圓點「....」，佔一格",
+                "六個圓點「……」，佔兩格",
+                "兩條長線「——」，佔三格"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "標準答案！國語標準的刪節號是六個點「……」，寫在格子裡要佔滿兩格喔！",
+              "feedbackRetry": "記住國語標點小規則：刪節號不是英文的三個點，要寫滿兩格共有幾個點呢？"
+            }
+          ]
         }
       ]
     },
@@ -1337,7 +1623,33 @@
             "feedbackCorrect": "答對了！「腿」是身體的部位，屬於肉部（⺼）！",
             "feedbackRetry": "找找看哪一個字是身體的部位喔！"
           },
-          "factGroundingSourceId": "115-s1/g2/mandarin#u4"
+          "factGroundingSourceId": "115-s1/g2/mandarin#u4",
+          "warmupChecks": [
+            {
+              "prompt": "下面哪一個字在查字典時，應該去「肉部」找？",
+              "options": [
+                "期",
+                "朗",
+                "朝",
+                "腿"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！「腿」是身體的部位，屬於肉部（⺼）！",
+              "feedbackRetry": "找找看哪一個字是身體的部位喔！"
+            },
+            {
+              "prompt": "查字典時，「肚、腳、臉」這些和身體有關的字，應該先翻到哪一個部首去找？",
+              "options": [
+                "月部，因為左邊看起來像月亮",
+                "木部，因為它們長得都很高大",
+                "口部，因為都跟吃飯嘴巴有關",
+                "肉部，因為左邊的月代表身體"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "非常正確！「月」放在字旁常常是「肉部（肉月旁）」，代表和身體部位有關喔！",
+              "feedbackRetry": "別被長相騙囉！「肚、腳、臉」都是身體的部位，要去哪個部首找呢？"
+            }
+          ]
         }
       ]
     },
@@ -1407,7 +1719,7 @@
           "sceneId": "115-s1-g2-mandarin-u4-l12-s2",
           "componentType": "WORKED_EXAMPLE_SPLIT",
           "title": "「冫、氵、灬」三兄弟分辨",
-          "narrationText": "點點長得很像，只要數清楚點數跟位置，就能馬上認出它們！",
+          "narrationText": "兩點水「冫」、三點水「氵」和四點「灬」長得很像，只要數清楚點數和位置，就能馬上認出部首！",
           "cognitiveChunks": [
             "兩點在左「冫」→ 冰冷",
             "成語與表達歸納：冬天躲在熱騰騰的湯圓裡；冷；感受作者對冬天的喜愛之情",
@@ -1431,7 +1743,7 @@
           "sceneId": "115-s1-g2-mandarin-u4-l12-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "最後一課暖身題，挑戰冬日暖爐小飛龍！",
+          "narrationText": "最後一課的暖身小挑戰來囉！用雪亮眼睛分辨部首點數，準備一起挑戰可愛的冬日暖爐小飛龍！",
           "cognitiveChunks": [
             "冫＝冰部，灬＝火部"
           ],
@@ -1447,7 +1759,33 @@
             "feedbackCorrect": "答對了！四點「灬」代表火苗，是火部喔！",
             "feedbackRetry": "煮飯要用火加熱，所以底下的四點「灬」代表哪一個部首呢？"
           },
-          "factGroundingSourceId": "115-s1/g2/mandarin#u4"
+          "factGroundingSourceId": "115-s1/g2/mandarin#u4",
+          "warmupChecks": [
+            {
+              "prompt": "「煮飯」的「煮」下面有四點「灬」，請問它是哪一個部首？",
+              "options": [
+                "火部",
+                "水部",
+                "冰部",
+                "心部"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！四點「灬」代表火苗，是火部喔！",
+              "feedbackRetry": "煮飯要用火加熱，所以底下的四點「灬」代表哪一個部首呢？"
+            },
+            {
+              "prompt": "分辨兩點水「冫」和三點水「氵」，下面哪一組詞語的用字完全正確？",
+              "options": [
+                "冷凍、冰塊（兩點水）",
+                "河水、冷凍（全是三點）",
+                "冷塊、河冰（全是兩點）",
+                "沐浴、冰水（都是三點）"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "眼睛很銳利！「冷、凍、冰」都跟低溫結冰有關，左邊都是兩點水「冫」。",
+              "feedbackRetry": "數數看左邊有幾點：「冷、冰、凍」左邊是兩點水「冫」喔！"
+            }
+          ]
         }
       ]
     },
@@ -1541,7 +1879,7 @@
           "sceneId": "115-s1-g2-mandarin-u5-l1-s3",
           "componentType": "WARMUP_CHECK",
           "title": "進場前暖身確認",
-          "narrationText": "暖身一題，準備爬上二上閱讀階梯！",
+          "narrationText": "先來試一題暖身小練習，學會邊讀邊預測故事發展，我們就準備一步一步爬上二上的閱讀階梯囉！",
           "cognitiveChunks": [
             "預測＝猜接下來；推論＝找線索",
             "成語與表達歸納：ㄒㄧㄝˇ"
@@ -1558,7 +1896,33 @@
             "feedbackCorrect": "答對了！這就是超好用的「預測方法」！",
             "feedbackRetry": "「預」先猜「測」故事的發展，是哪一個方法呢？"
           },
-          "factGroundingSourceId": "115-s1/g2/mandarin#u5"
+          "factGroundingSourceId": "115-s1/g2/mandarin#u5",
+          "warmupChecks": [
+            {
+              "prompt": "翻到下一頁前，先根據標題和插圖猜猜故事會怎麼發展，這叫做什麼方法？",
+              "options": [
+                "默寫方法",
+                "預測方法",
+                "計算方法",
+                "抄寫方法"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！這就是超好用的「預測方法」！",
+              "feedbackRetry": "「預」先猜「測」故事的發展，是哪一個方法呢？"
+            },
+            {
+              "prompt": "讀完一篇故事後，同學問你「為什麼覺得主角很開心？」，哪一種回答最有說服力？",
+              "options": [
+                "我就覺得他應該很開心吧。",
+                "從他跳起來拍手可以看出來。",
+                "不知道，封面顏色看起來亮。",
+                "因為我自己平常也很喜歡笑。"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "讀得很細心！能從課文裡的動作或對話舉出線索，回答就很有根據又清楚。",
+              "feedbackRetry": "想想看，要怎麼說才能讓別人相信你的判斷是從故事裡找到的線索呢？"
+            }
+          ]
         }
       ]
     }

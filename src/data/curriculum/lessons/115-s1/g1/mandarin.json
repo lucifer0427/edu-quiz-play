@@ -100,7 +100,33 @@
             "feedbackCorrect": "太棒了！有時間「下課時」、主角「我和同學」、動作「跑步」，句子既清楚又完整！",
             "feedbackRetry": "想一想：完整的句子要有「誰」和「做什麼事」才聽得懂喔！"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u1"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u1",
+          "warmupChecks": [
+            {
+              "prompt": "下課時，想用完整又清楚的句子告訴同學自己喜歡跑步，哪一句說得最完整？",
+              "options": [
+                "下課時，我喜歡和同學一起在操場跑步。",
+                "喜歡操場玩",
+                "操場跑步。",
+                "我喜歡跑步在操場下課"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！有時間「下課時」、主角「我和同學」、動作「跑步」，句子既清楚又完整！",
+              "feedbackRetry": "想一想：完整的句子要有「誰」和「做什麼事」才聽得懂喔！"
+            },
+            {
+              "prompt": "念到「一二三」和「一個、第一」時，哪一組數字和聲調的說法最正確？",
+              "options": [
+                "單數念「ㄧ」，二月念「ㄦˋ」",
+                "單數念「ㄦˋ」，二月念「ㄧ」",
+                "單數和二月全部都要念成第四聲",
+                "二月要念成輕聲，才不會太用力"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！數字「一」單念是第一聲「ㄧ」，「二」在二月、十二裡都念第四聲「ㄦˋ」。",
+              "feedbackRetry": "再念一次「一、二」和「二月」喔！注意每個字的聲調都不一樣。"
+            }
+          ]
         }
       ]
     },
@@ -198,7 +224,33 @@
             "feedbackCorrect": "答對了！「大家」是指全體同學或很多人在一起，寫作「大」！",
             "feedbackRetry": "念念看「大家」和「大人」常用哪個字表示全體呢？"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u1"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u1",
+          "warmupChecks": [
+            {
+              "prompt": "「（ ）家一起排隊去洗手」，括號裡最適合填入哪一個國字？",
+              "options": [
+                "人",
+                "大",
+                "小",
+                "回"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！「大家」是指全體同學或很多人在一起，寫作「大」！",
+              "feedbackRetry": "念念看「大家」和「大人」常用哪個字表示全體呢？"
+            },
+            {
+              "prompt": "小朋友想在句子後面加上標點，哪一句的句尾最適合放問號「？」？",
+              "options": [
+                "我今天早上吃了麵包",
+                "操場上的小花真可愛",
+                "你喜歡哪一本故事書",
+                "我們排隊去洗手吧"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「你喜歡哪一本故事書」是在向別人提問，句尾要用問號「？」。",
+              "feedbackRetry": "想一想，哪一句是在問別人問題，等著對方回答呢？"
+            }
+          ]
         }
       ]
     },
@@ -296,7 +348,33 @@
             "feedbackCorrect": "完全正確！小動物用「隻」，植物開出的花用「朵」！",
             "feedbackRetry": "大聲念念看：「一隻小羊」和「一顆／一朵花」，哪一個聽起來最順耳？"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u1"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u1",
+          "warmupChecks": [
+            {
+              "prompt": "形容草地上有一頭羊和一盆花，哪一組量詞說法最正確？",
+              "options": [
+                "一張小羊、一本花朵",
+                "一枝小羊、一條花朵",
+                "一隻小羊、一朵花朵",
+                "一顆小羊、一台花朵"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "完全正確！小動物用「隻」，植物開出的花用「朵」！",
+              "feedbackRetry": "大聲念念看：「一隻小羊」和「一顆／一朵花」，哪一個聽起來最順耳？"
+            },
+            {
+              "prompt": "「我口渴了想喝（ ），也想吃甜甜的（ ）果」，兩個括號都要填同一個字，應填哪一個？",
+              "options": [
+                "「木」字，念起來比較順口",
+                "「火」字，代表味道熱呼呼",
+                "「土」字，代表從泥土長出",
+                "「水」字，喝水和水果都合"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "太棒了！放進兩個空格裡，「喝水」和「水果」都完全通順正確！",
+              "feedbackRetry": "把每個字同時放進「喝（ ）」和「（ ）果」裡面念念看喔！"
+            }
+          ]
         }
       ]
     },
@@ -393,7 +471,33 @@
             "feedbackCorrect": "太棒了！「生日」就是出生的日子，用「日」才正確！",
             "feedbackRetry": "找一找哪個詞跟時間、日子有關係喔！"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u1"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u1",
+          "warmupChecks": [
+            {
+              "prompt": "下面哪一個詞語用的「日」字完全正確？",
+              "options": [
+                "目出東方",
+                "星白",
+                "白記",
+                "生日快樂"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "太棒了！「生日」就是出生的日子，用「日」才正確！",
+              "feedbackRetry": "找一找哪個詞跟時間、日子有關係喔！"
+            },
+            {
+              "prompt": "「日」和「目」長得很像，下面哪一組詞語的用字完全正確？",
+              "options": [
+                "日出、目期、日子",
+                "目出、日記、生日",
+                "生日、目標、節日",
+                "目出、節日、題日"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "很仔細喔！「日」只有一橫（生日、節日），「目」有兩橫（目標），都沒有寫錯。",
+              "feedbackRetry": "數一數中間有幾橫：太陽的「日」是一橫，眼睛的「目」是兩橫喔！"
+            }
+          ]
         }
       ]
     },
@@ -490,7 +594,33 @@
             "feedbackCorrect": "答對了！用手（ㄕㄡˇ）撐傘把傘打開，不會淋濕！",
             "feedbackRetry": "想想看哪個字代表拿東西的身體部位，念念它的注音！"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u2"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u2",
+          "warmupChecks": [
+            {
+              "prompt": "下雨天想拿雨傘時，主要會用到身體的哪個部位？配對正確注音是哪一組？",
+              "options": [
+                "手（ㄕㄡˇ）",
+                "耳（ㄦˇ）",
+                "口（ㄎㄡˇ）",
+                "足（ㄗㄨˊ）"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！用手（ㄕㄡˇ）撐傘把傘打開，不會淋濕！",
+              "feedbackRetry": "想想看哪個字代表拿東西的身體部位，念念它的注音！"
+            },
+            {
+              "prompt": "請檢查下面哪一句話裡，把「口」和「日」都用對了？",
+              "options": [
+                "請不要在門日大聲喊叫",
+                "早上抬頭看見大大的口",
+                "今天是晴朗又溫暖的口",
+                "請不要在門口開口大喊"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "答對了！「口」中間是空的（門口、開口），和「日」完全不會混在一起！",
+              "feedbackRetry": "看清楚字中間有沒有多一橫喔！「門口、開口」的「口」中間是空空的。"
+            }
+          ]
         }
       ]
     },
@@ -587,7 +717,33 @@
             "feedbackCorrect": "太聰明了！「花」和「草」都有草字頭「艹」，都是大自然裡的植物！",
             "feedbackRetry": "找找看哪兩個字頭上長著兩根小芽「艹」吧！"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u2"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u2",
+          "warmupChecks": [
+            {
+              "prompt": "看到字的最上方有「艹」這個部件，下面哪一組兩個字都最有可能是植物？",
+              "options": [
+                "水、冰",
+                "花、草",
+                "打、拍",
+                "河、海"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "太聰明了！「花」和「草」都有草字頭「艹」，都是大自然裡的植物！",
+              "feedbackRetry": "找找看哪兩個字頭上長著兩根小芽「艹」吧！"
+            },
+            {
+              "prompt": "小美想寫「草地上的小花真香」，檢查「草」和「花」時，下面哪個提醒最正確？",
+              "options": [
+                "「草」和「花」上面都要寫「艹」",
+                "「草」要寫「艹」，「花」不用寫",
+                "「花」要寫「艹」，「草」不用寫",
+                "兩個字上面都可以改成寫「竹」"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "說得真好！「花」和「草」都是植物，最上面都有草字頭「艹」，少寫就會變成別的字。",
+              "feedbackRetry": "想一想植物家族的小祕密，字的最上方通常會戴著什麼帽子呢？"
+            }
+          ]
         }
       ]
     },
@@ -685,7 +841,33 @@
             "feedbackCorrect": "答對了！大家輪流當值日生，就能把教室照顧得乾乾淨淨！",
             "feedbackRetry": "這課的題目就提到了這個每天在教室輪流服務的名稱喔！"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u2"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u2",
+          "warmupChecks": [
+            {
+              "prompt": "班上輪流整理教室、幫老師擦黑板的小幫手叫做什麼呢？",
+              "options": [
+                "公車司機",
+                "運動員",
+                "值日生",
+                "消防員"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！大家輪流當值日生，就能把教室照顧得乾乾淨淨！",
+              "feedbackRetry": "這課的題目就提到了這個每天在教室輪流服務的名稱喔！"
+            },
+            {
+              "prompt": "關於「吃飯」的「吃」字，下面哪一項讀音與寫法的說明最正確？",
+              "options": [
+                "左邊是「日」部，念作 ㄘ",
+                "左邊是「口」部，念作 ㄔ",
+                "左邊是「言」部，念作 ㄔ",
+                "左邊是「口」部，念作 ㄘ"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "非常正確！「吃」用嘴巴吃，所以左邊是「口」部，讀音是捲舌的「ㄔ」。",
+              "feedbackRetry": "輕輕念「吃飯」喔！舌頭有捲起來，而且吃東西會用到嘴巴「口」。"
+            }
+          ]
         }
       ]
     },
@@ -782,7 +964,33 @@
             "feedbackCorrect": "完全正確！「門」左右兩邊就像打開進出的大門！",
             "feedbackRetry": "看看哪個字的形狀方方正正，像教室前後的進出口吧！"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u2"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u2",
+          "warmupChecks": [
+            {
+              "prompt": "哪一個字看起來就像左右兩扇合起來的大門呢？",
+              "options": [
+                "水",
+                "羊",
+                "山",
+                "門"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！「門」左右兩邊就像打開進出的大門！",
+              "feedbackRetry": "看看哪個字的形狀方方正正，像教室前後的進出口吧！"
+            },
+            {
+              "prompt": "下面哪一組「國字與注音」的配對，平舌音和捲舌音都標示正確？",
+              "options": [
+                "走路的「走」念作 ㄗㄡˇ",
+                "走路的「走」念作 ㄓㄡˇ",
+                "走路的「走」念作 ㄘㄡˇ",
+                "走路的「走」念作 ㄔㄡˇ"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！「走」是平舌音「ㄗㄡˇ」，念的時候舌尖不要捲起來喔！",
+              "feedbackRetry": "再念一次「走路」喔！注意是平舌音還是捲舌音。"
+            }
+          ]
         }
       ]
     },
@@ -880,7 +1088,33 @@
             "feedbackCorrect": "太強了！手在眼睛上方就是「看」，眼睛的「目」裡面有兩橫喔！",
             "feedbackRetry": "想想看和用眼睛「觀察」有關的是哪個動作字！"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u2"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u2",
+          "warmupChecks": [
+            {
+              "prompt": "把「手」放在「目」上方往遠處望去，組起來是哪一個字？",
+              "options": [
+                "看",
+                "聽",
+                "說",
+                "走"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太強了！手在眼睛上方就是「看」，眼睛的「目」裡面有兩橫喔！",
+              "feedbackRetry": "想想看和用眼睛「觀察」有關的是哪個動作字！"
+            },
+            {
+              "prompt": "想寫「看書」的「看」字，下面哪一個寫法檢查重點才正確？",
+              "options": [
+                "下面寫「日」，中間只有一橫",
+                "上面寫「木」，下面再寫「口」",
+                "下面寫「目」，中間要有兩橫",
+                "下面寫「白」，上面加一小點"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "太棒了！「看」是用眼睛看，所以「手」的下面要配兩橫的「目」喔！",
+              "feedbackRetry": "「看」要用眼睛，想一想代表眼睛的「目」中間有幾橫呢？"
+            }
+          ]
         }
       ]
     },
@@ -977,7 +1211,33 @@
             "feedbackCorrect": "完全正確！「大」下面多一點才是「太」，太陽的太一定要記得這一點！",
             "feedbackRetry": "找一找字形為「大」下面有一小點的字喔！"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u3"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u3",
+          "warmupChecks": [
+            {
+              "prompt": "下面哪一個詞語裡的「太」字寫法與意思都正確？",
+              "options": [
+                "犬陽公公",
+                "太陽公公（太字有一點）",
+                "大陽公公（沒加點）",
+                "天陽公公（頂上多一橫）"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "完全正確！「大」下面多一點才是「太」，太陽的太一定要記得這一點！",
+              "feedbackRetry": "找一找字形為「大」下面有一小點的字喔！"
+            },
+            {
+              "prompt": "小宇寫作業時不小心把「太」少寫了下面那一點，下面哪一句話才沒有錯字？",
+              "options": [
+                "早上大陽公公慢慢升起來",
+                "我們在操場上玩得大開心",
+                "今天的天氣真好，太熱鬧",
+                "天空有一朵很大很大的雲"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "火眼金睛！只有「很大很大的雲」用對了「大」；「太陽、太開心」都要多那一點寫成「太」。",
+              "feedbackRetry": "把每個詞都念念看：「太陽、太開心」的「太」下面有沒有那一點呢？"
+            }
+          ]
         }
       ]
     },
@@ -1074,7 +1334,33 @@
             "feedbackCorrect": "答對了！「說」字左邊是言字旁「訁」，說話、講故事都離不開它！",
             "feedbackRetry": "看看三個字裡哪一個左邊帶着小小的「言」字旁呢？"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u4"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u4",
+          "warmupChecks": [
+            {
+              "prompt": "觀察部首小祕密：哪一個字的左邊有「言字旁（訁）」，代表和說話有關？",
+              "options": [
+                "雲",
+                "走",
+                "說",
+                "打"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「說」字左邊是言字旁「訁」，說話、講故事都離不開它！",
+              "feedbackRetry": "看看三個字裡哪一個左邊帶着小小的「言」字旁呢？"
+            },
+            {
+              "prompt": "寫「說話」的「說」字時，怎樣記住它的左右兩邊才不會寫錯？",
+              "options": [
+                "左邊是「忄」，右邊是「兌」",
+                "左邊是「訁」，右邊是「兌」",
+                "左邊是「訁」，右邊是「兄」",
+                "左邊是「氵」，右邊是「兌」"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "記得很清楚！說話和語言有關，所以左邊是言字旁「訁」，右邊是「兌」。",
+              "feedbackRetry": "想一想「說話」是開口用語言表達，左邊應該配哪一個偏旁呢？"
+            }
+          ]
         }
       ]
     },
@@ -1171,7 +1457,33 @@
             "feedbackCorrect": "念得很準！「陪」念作 ㄆㄟˊ（第二聲），代表在身旁一起玩！",
             "feedbackRetry": "大聲念出「陪我玩」的「陪」，聽聽聲母是 ㄅ、ㄆ 還是 ㄇ？"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u4"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u4",
+          "warmupChecks": [
+            {
+              "prompt": "讀讀詞語「陪伴」，字首「陪」的正確注音是哪一個？",
+              "options": [
+                "ㄅㄟˋ",
+                "ㄆㄟˋ",
+                "ㄇㄟˊ",
+                "ㄆㄟˊ"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "念得很準！「陪」念作 ㄆㄟˊ（第二聲），代表在身旁一起玩！",
+              "feedbackRetry": "大聲念出「陪我玩」的「陪」，聽聽聲母是 ㄅ、ㄆ 還是 ㄇ？"
+            },
+            {
+              "prompt": "念課文《大風吹》時，「吹」的正確注音以及「回」的寫法重點是什麼？",
+              "options": [
+                "「吹」念 ㄔㄨㄟ，「回」要封口",
+                "「吹」念 ㄘㄨㄟ，「回」要封口",
+                "「吹」念 ㄔㄨㄟ，「回」不封口",
+                "「吹」念 ㄘㄨㄟ，「回」不封口"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！「吹」要捲舌念「ㄔㄨㄟ」，寫「回」字最後一橫要記得把底邊封口。",
+              "feedbackRetry": "先慢慢念「大風吹」聽聽有沒有捲舌，再看看「回」字的下面有沒有關起來。"
+            }
+          ]
         }
       ]
     },
@@ -1268,7 +1580,33 @@
             "feedbackCorrect": "完全正確！綠色念作 ㄌㄩˋ，發音時嘴唇要圓圓嘟起來念「ㄩ」！",
             "feedbackRetry": "念念看「綠茶、綠色」的第一個字，嘴唇要扁扁的「ㄨ」還是圓圓的「ㄩ」？"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u4"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u4",
+          "warmupChecks": [
+            {
+              "prompt": "草地和樹葉常常是什麼顏色？哪一組字音配對最正確？",
+              "options": [
+                "綠（ㄌㄩˋ）",
+                "綠（ㄌㄨˋ）",
+                "香（ㄒㄧㄤ）色",
+                "綠（ㄋㄩˋ）"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全正確！綠色念作 ㄌㄩˋ，發音時嘴唇要圓圓嘟起來念「ㄩ」！",
+              "feedbackRetry": "念念看「綠茶、綠色」的第一個字，嘴唇要扁扁的「ㄨ」還是圓圓的「ㄩ」？"
+            },
+            {
+              "prompt": "分辨「綠色」和「馬路」的讀音，下面哪一組注音配對完全正確？",
+              "options": [
+                "綠 ㄌㄨˋ、路 ㄌㄩˋ",
+                "綠 ㄌㄩˋ、路 ㄌㄨˋ",
+                "綠 ㄌㄨˋ、路 ㄌㄨˋ",
+                "綠 ㄌㄩˋ、路 ㄌㄩˋ"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "超厲害！念「綠 ㄌㄩˋ」時嘴巴要嘟圓，念「路 ㄌㄨˋ」時韻母是 ㄨ。",
+              "feedbackRetry": "對著鏡子念「綠色」和「馬路」，看看哪一個字嘴巴有嘟成圓圓的「ㄩ」音喔！"
+            }
+          ]
         }
       ]
     },
@@ -1366,7 +1704,33 @@
             "feedbackCorrect": "答對了！自己整理好書包（ㄕㄨ ㄅㄠ），上學就不會忘東忘西！",
             "feedbackRetry": "看看選項裡哪一個可以裝下課本和鉛筆盒！"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u4"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u4",
+          "warmupChecks": [
+            {
+              "prompt": "每天上學裝課本和聯絡簿背在背上的是哪一樣物品？",
+              "options": [
+                "水壺",
+                "書包",
+                "花盆",
+                "餐桌"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！自己整理好書包（ㄕㄨ ㄅㄠ），上學就不會忘東忘西！",
+              "feedbackRetry": "看看選項裡哪一個可以裝下課本和鉛筆盒！"
+            },
+            {
+              "prompt": "練習寫「書包」的「書」字時，下面哪一個筆畫細節提醒最正確？",
+              "options": [
+                "中間的直豎不用貫穿下面的「曰」",
+                "「書」的最下面寫成「目」就可以",
+                "中間的直豎要一路貫穿到最下面",
+                "「書」字最上面必須加上草字頭"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「書」中間那一豎像書脊一樣穩穩貫穿下來，寫起來才會端正。",
+              "feedbackRetry": "在空中用手指寫一次「書」，看中間直豎有沒有一直連到下面的「曰」裡面喔！"
+            }
+          ]
         }
       ]
     },
@@ -1464,7 +1828,33 @@
             "feedbackCorrect": "非常有禮貌！說出「請問……」，老師和同學都會很開心幫忙解答！",
             "feedbackRetry": "想一想這一課的課名就是哪兩個有禮貌的字呢？"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u5"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u5",
+          "warmupChecks": [
+            {
+              "prompt": "想有禮貌地向老師請教問題，句子開頭加上哪兩個字最合適？",
+              "options": [
+                "隨便問一下",
+                "喂，告訴我",
+                "請問老師，",
+                "趕快講給我聽"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "非常有禮貌！說出「請問……」，老師和同學都會很開心幫忙解答！",
+              "feedbackRetry": "想一想這一課的課名就是哪兩個有禮貌的字呢？"
+            },
+            {
+              "prompt": "念到「請問，那棵樹高不高？」時，哪一組字音完全正確？",
+              "options": [
+                "請 ㄑㄧㄥˇ、樹 ㄕㄨˋ",
+                "請 ㄑㄧㄣˇ、樹 ㄙㄨˋ",
+                "請 ㄑㄧㄥˇ、樹 ㄙㄨˋ",
+                "請 ㄑㄧㄣˇ、樹 ㄕㄨˋ"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "念得真準確！「請」是 ㄑㄧㄥˇ，「樹」要捲舌念 ㄕㄨˋ，非常清楚！",
+              "feedbackRetry": "再念一次「請問」和「大樹」，注意「請」的尾音和「樹」的捲舌音喔！"
+            }
+          ]
         }
       ]
     },
@@ -1560,7 +1950,33 @@
             "feedbackCorrect": "完全正確！小魚在「水」裡移動，當然要用三點水「氵」的「游」！",
             "feedbackRetry": "找找看哪一個字左邊藏著跟水有關的三點水「氵」喔！"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u5"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u5",
+          "warmupChecks": [
+            {
+              "prompt": "看到「小魚在水裡快活地□□」時，最適合填哪一個帶有三點水的字？",
+              "options": [
+                "飛（飛翔）",
+                "跑（跑步）",
+                "跳（跳高）",
+                "游（游泳）"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "完全正確！小魚在「水」裡移動，當然要用三點水「氵」的「游」！",
+              "feedbackRetry": "找找看哪一個字左邊藏著跟水有關的三點水「氵」喔！"
+            },
+            {
+              "prompt": "在「弟弟每天去泳池（ ）泳」這句話中，關於「游」字的說法哪一項正確？",
+              "options": [
+                "不用三點水，念作 ㄧㄡˇ",
+                "左邊是「氵」，念作 ㄧㄡˊ",
+                "左邊是「訁」，念作 ㄧㄡˊ",
+                "左邊是「氵」，念作 ㄧㄠˊ"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！游泳都在水裡進行，所以「游」有「氵」，正確注音是第二聲「ㄧㄡˊ」。",
+              "feedbackRetry": "想一想游泳跟什麼有關？再把「游泳」念一遍聽聽看聲調。"
+            }
+          ]
         }
       ]
     },
@@ -1658,7 +2074,33 @@
             "feedbackCorrect": "太棒了！溜滑梯和盪秋千都是好玩的遊戲，讀起來要開朗有精神！",
             "feedbackRetry": "盪高高看到天空和雲朵時，心裡通常是開心還是生氣呢？"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u5"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u5",
+          "warmupChecks": [
+            {
+              "prompt": "「秋千越盪越高，好像快碰到雲朵！」這句話最適合用什麼語氣讀出來？",
+              "options": [
+                "驚奇又開心的語氣",
+                "生氣難過的語氣",
+                "小聲害怕的語氣",
+                "疲倦想睡的語氣"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "太棒了！溜滑梯和盪秋千都是好玩的遊戲，讀起來要開朗有精神！",
+              "feedbackRetry": "盪高高看到天空和雲朵時，心裡通常是開心還是生氣呢？"
+            },
+            {
+              "prompt": "「一週裡星期二後面是星期（ ），三角形有（ ）條邊」，兩格共同填哪個字？",
+              "options": [
+                "二",
+                "兩",
+                "三",
+                "四"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "答對了！「星期三」和「三條邊」兩個括號都能填「三」，完全唯一成立！",
+              "feedbackRetry": "把四個選項分別代進兩個括號裡念念看，哪一個字兩句都合呢？"
+            }
+          ]
         }
       ]
     },
@@ -1761,7 +2203,33 @@
             "feedbackCorrect": "答對了！聲音遇到山壁反彈回來，就是自然界好玩的回音現象！",
             "feedbackRetry": "課文題目《回音》的「回」就是彈回來的意思喔！"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u5"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u5",
+          "warmupChecks": [
+            {
+              "prompt": "為什麼對著空曠的山谷大喊「哈囉」，過一下子會聽到自己的聲音再傳回來？",
+              "options": [
+                "因為風太大把字吹散了",
+                "因為聲音傳出去撞到山壁反彈回來（回音）",
+                "因為山裡有隱形的朋友在學我說話",
+                "因為地面會自己發出聲音"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "答對了！聲音遇到山壁反彈回來，就是自然界好玩的回音現象！",
+              "feedbackRetry": "課文題目《回音》的「回」就是彈回來的意思喔！"
+            },
+            {
+              "prompt": "分辨「小鳥」和「多少」的讀音，下面哪一組配對完全正確？",
+              "options": [
+                "小 ㄒㄧㄠˇ、少 ㄒㄧㄠˇ",
+                "小 ㄕㄠˇ、少 ㄒㄧㄠˇ",
+                "小 ㄒㄧㄠˇ、少 ㄕㄠˇ",
+                "小 ㄕㄠˇ、少 ㄕㄠˇ"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "完全正確！「小」念作 ㄒㄧㄠˇ，「少」要捲舌念作 ㄕㄠˇ，兩個字音不一樣。",
+              "feedbackRetry": "慢慢念「小鳥」和「多少」，聽聽看哪一個字有捲舌音喔！"
+            }
+          ]
         }
       ]
     },
@@ -1814,7 +2282,7 @@
           "componentType": "TOPIC_SIGNAL_BOX",
           "title": "第貳單元統整活動二：水與（重點 2）",
           "topicSignalTitle": "第貳單元統整活動二：水與的關鍵觀念整理",
-          "narrationText": "「火」單獨寫可組成火車、小火龍，放在字底則可能變成「灬」。",
+          "narrationText": "「火」單獨寫可以組成火車和小火龍，放在字底時常常變成四點「灬」，代表和火或加熱有關喔！",
           "cognitiveChunks": [
             "「火」單獨寫可組成火車、小火龍，放在字底則可能變成「灬」",
             "成語與表達歸納：彎；空；假",
@@ -1863,7 +2331,33 @@
             "feedbackCorrect": "猜得太準了！「游」字左邊有三點水「氵」，一看就知道跟水有關！",
             "feedbackRetry": "找字左邊有三個點點「氵」的字就對囉！"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u5"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u5",
+          "warmupChecks": [
+            {
+              "prompt": "下面哪一個字最可能跟「水」有關係？",
+              "options": [
+                "樹",
+                "燒",
+                "游",
+                "桌"
+              ],
+              "answerIndex": 2,
+              "feedbackCorrect": "猜得太準了！「游」字左邊有三點水「氵」，一看就知道跟水有關！",
+              "feedbackRetry": "找字左邊有三個點點「氵」的字就對囉！"
+            },
+            {
+              "prompt": "寫「火車」的「火」字時，哪一個筆順才能讓字站得最穩最漂亮？",
+              "options": [
+                "先寫中間的撇捺，最後才點兩點",
+                "先點左點和右撇，再寫中間撇捺",
+                "從下面往上畫，再隨便加上兩點",
+                "先畫最右邊的捺，再補左邊的點"
+              ],
+              "answerIndex": 1,
+              "feedbackCorrect": "寫得真漂亮！「火」字先寫左邊小點和右邊小撇，再寫中間的「人」，字就會很平衡。",
+              "feedbackRetry": "伸出手指在空中寫一次「火」，記得先點兩邊再寫中間的撇和捺喔！"
+            }
+          ]
         }
       ]
     },
@@ -1961,7 +2455,33 @@
             "feedbackCorrect": "好棒！「日」和「月」一起發光，就是「明」亮！",
             "feedbackRetry": "左邊是「日」、右邊是「月」，把它們靠在一起看看是哪個字！"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u6"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u6",
+          "warmupChecks": [
+            {
+              "prompt": "把「日」和「月」拼在左右兩邊，變成「明亮、明天」的哪一個字？",
+              "options": [
+                "早",
+                "晴",
+                "朋",
+                "明"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "好棒！「日」和「月」一起發光，就是「明」亮！",
+              "feedbackRetry": "左邊是「日」、右邊是「月」，把它們靠在一起看看是哪個字！"
+            },
+            {
+              "prompt": "分辨字形：「日」和「月」長得不太一樣，下面哪一項說法才正確？",
+              "options": [
+                "「月」左邊是一直豎，像太陽方方",
+                "「日」裡面是空的，沒有任何橫畫",
+                "「日」左邊是一撇，像彎彎的月亮",
+                "「月」左邊是一撇，裡面有兩小橫"
+              ],
+              "answerIndex": 3,
+              "feedbackCorrect": "觀察得真仔細！「月」左邊有一撇、裡面兩橫；「日」則是方方的，裡面一橫。",
+              "feedbackRetry": "把「日」和「月」寫在一起比一比，看看哪一個字的左邊有一撇呢？"
+            }
+          ]
         }
       ]
     },
@@ -2059,7 +2579,33 @@
             "feedbackCorrect": "完全通關！句意完整加上正確標點，別人一看就懂你的想法！（完整重點：確認句子裡有誰做什麼，最後加上句號「。」）",
             "feedbackRetry": "想一想完整的一句話結束時，應該補上什麼？"
           },
-          "factGroundingSourceId": "115-s1/g1/mandarin#u6"
+          "factGroundingSourceId": "115-s1/g1/mandarin#u6",
+          "warmupChecks": [
+            {
+              "prompt": "讀到同學的筆記「我愛看書」，怎樣檢查這句話已經完整準備好了？",
+              "options": [
+                "確認句子裡有誰做什麼",
+                "不用管標點符號直接交卷",
+                "把字全部連在一起不用空格或標點",
+                "把句子寫得越長越好不用分段"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "完全通關！句意完整加上正確標點，別人一看就懂你的想法！（完整重點：確認句子裡有誰做什麼，最後加上句號「。」）",
+              "feedbackRetry": "想一想完整的一句話結束時，應該補上什麼？"
+            },
+            {
+              "prompt": "寫「天空」的「天」字時，上面兩條橫線的長短怎麼寫才標準？",
+              "options": [
+                "上面一橫短，下面一橫長",
+                "上面一橫長，下面一橫短",
+                "兩條橫線一定要完全一樣長",
+                "只要寫出「大」，不用加一橫"
+              ],
+              "answerIndex": 0,
+              "feedbackCorrect": "答對了！「天」字是上橫短、下橫長，寫起來才會端正又有精神！",
+              "feedbackRetry": "看看課本裡的「天」字，最上面那一橫比較短還是下面那一橫比較短呢？"
+            }
+          ]
         }
       ]
     }
