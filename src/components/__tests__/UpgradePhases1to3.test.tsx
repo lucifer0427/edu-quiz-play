@@ -2,13 +2,15 @@ import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { LessonScript } from '../../types/lesson';
-import type { Question, Stage } from '../../types/quiz';
+import type { PlayerProgress, Question, Stage } from '../../types/quiz';
 import { shuffleQuestionOptions } from '../../utils/questionUtils';
+import { resolveAudioUrl, speakText } from '../../utils/speech';
 import { LessonDiagram } from '../lesson-diagrams/LessonDiagram';
 import { Spatial2DFallback } from '../lesson-diagrams/Spatial2DFallback';
 import { LessonPlayer } from '../LessonPlayer';
 import { QuestionVisual } from '../QuestionVisual';
 import { WorkedExampleSplit } from '../WorkedExampleSplit';
+import { WrongBook } from '../WrongBook';
 
 describe('Phases 1-3 upgrade features', () => {
   it('QuestionVisual renders angle_protractor, bar_line_chart, and circuit_lever_mini SVGs', () => {
@@ -213,5 +215,86 @@ describe('Phases 1-3 upgrade features', () => {
     expect(screen.getByText(/暖身第二題/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /\. 6$/ }));
     expect(screen.getByText(/第二題也答對/)).toBeInTheDocument();
+  });
+
+  it('WrongBook renders distractorNotes for non-correct options when revealed', () => {
+    const progress = {
+      nickname: '小勇者',
+      avatarId: 'knight',
+      xp: 0,
+      coins: 0,
+      streak: 0,
+      stageStars: {},
+      ownedItems: [],
+      customStages: [],
+      wrongQuestionIds: ['wb-dn-1'],
+      wrongQuestionSnapshots: {
+        'wb-dn-1': {
+          id: 'wb-dn-1',
+          prompt: '1/2 + 1/4 等於多少？',
+          options: ['3/4', '2/6', '1/6', '2/4'],
+          answerIndex: 0,
+          explanation: '先通分為 2/4 + 1/4 = 3/4。',
+          subjectId: 'math',
+          stageTitle: '分數加減',
+          distractorNotes: {
+            0: '不應顯示正解索引的診斷文字',
+            1: '把分母與分子直接相加是不正確的，須先通分。',
+          },
+        },
+      },
+      wrongQuestionStats: {},
+      lessonCompletions: {},
+      totalCorrect: 0,
+      totalAnswered: 0,
+      bestCombo: 0,
+      soundEnabled: false,
+    } as unknown as PlayerProgress;
+
+    render(
+      <WrongBook
+        progress={progress}
+        onStartWrongReview={vi.fn()}
+        onRemoveWrongId={vi.fn()}
+      />,
+    );
+
+    expect(screen.queryByText(/常見迷思診斷/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /查看答案與解析/ }));
+    expect(screen.getByText(/常見迷思診斷/)).toBeInTheDocument();
+    expect(screen.getByText(/把分母與分子直接相加是不正確的/)).toBeInTheDocument();
+    expect(screen.queryByText(/不應顯示正解索引的診斷文字/)).not.toBeInTheDocument();
+  });
+
+  it('resolveAudioUrl handles root base, GH Pages base, and external URLs', () => {
+    expect(resolveAudioUrl('audio/minnan/test.mp3', '/')).toBe('/audio/minnan/test.mp3');
+    expect(resolveAudioUrl('/audio/minnan/test.mp3', '/')).toBe('/audio/minnan/test.mp3');
+    expect(resolveAudioUrl('audio/hakka/test.mp3', '/edu-quiz-play/')).toBe(
+      '/edu-quiz-play/audio/hakka/test.mp3',
+    );
+    expect(resolveAudioUrl('/audio/hakka/test.mp3', '/edu-quiz-play')).toBe(
+      '/edu-quiz-play/audio/hakka/test.mp3',
+    );
+    expect(resolveAudioUrl('https://sutian.moe.edu.tw/a.mp3', '/edu-quiz-play/')).toBe(
+      'https://sutian.moe.edu.tw/a.mp3',
+    );
+  });
+
+  it('speakText does not fall back to synthesis when disableSynthesisFallback is true', async () => {
+    const speakSpy = vi.fn();
+    const cancelSpy = vi.fn();
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: { speak: speakSpy, cancel: cancelSpy, getVoices: () => [] },
+    });
+
+    const onEnd = vi.fn();
+    speakText('測試本土語', 'zh-TW', {
+      audioUrl: undefined,
+      disableSynthesisFallback: true,
+      onEnd,
+    });
+    expect(speakSpy).not.toHaveBeenCalled();
+    expect(onEnd).toHaveBeenCalledTimes(1);
   });
 });

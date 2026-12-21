@@ -73,7 +73,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到百位是 5 就先讓千位 4 進位成 5，再進位成 70000（連鎖進位是錯的）。",
             "selfExplanationPrompt": "想一想：用四捨五入法取概數到千位後約是 7000 的整數，最大與最小分別是多少？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "看到百位是 5 就先讓千位 4 進位成 5，再進位成 70000（連鎖進位是錯的）",
+                "沿用上一題的運算順序，沒有依本題「第1章 概數」的條件重新列式計算",
+                "因為 4 小於 5 要捨去，千位以後全部補 0，得到 60000"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：因為 4 小於 5 要捨去，千位以後全部補 0，得到 60000。"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u1"
         },
@@ -206,7 +216,17 @@
             ],
             "commonErrorContrast": "常見錯誤：算 72 ÷ 9 × 2 時先算後面的 9 × 2 = 18，誤算出 72 ÷ 18 = 4。",
             "selfExplanationPrompt": "想一想：計算「640 - 158 - 142」時，為什麼括號裡面要變成「158 + 142」？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "簡算 37 × 14 + 63 × 14 = (37 + 63) × 14 = 100 × 14 = 1400",
+                "算 72 ÷ 9 × 2 時先算後面的 9 × 2 = 18，誤算出 72 ÷ 18 = 4",
+                "直接把「第2章 四則運算」的兩個已知條件相加，不再核對題目所問的單位與數量"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：簡算 37 × 14 + 63 × 14 = (37 + 63) × 14 = 100 × 14 = 1400。"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u2"
         },
@@ -341,7 +361,17 @@
             ],
             "commonErrorContrast": "常見錯誤：誤以為平行四邊形的四個角一定都是 90 度直角。",
             "selfExplanationPrompt": "想一想：用三角板和直尺畫平行線時，為什麼直尺要按住不動讓三角板沿著邊平移？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "誤以為平行四邊形的四個角一定都是 90 度直角",
+                "若只有一雙對邊平行，則是「梯形」",
+                "忽略前一步整理的算式關係，只憑直覺估計一個接近的數值作為結論"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：若只有一雙對邊平行，則是「梯形」。"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u3"
         },
@@ -499,7 +529,17 @@
             ],
             "commonErrorContrast": "常見錯誤：算 5 - 2 又 3/7 時直接用 5 - 2 = 3，寫成錯誤的 3 又 3/7 或 3 又 4/7。",
             "selfExplanationPrompt": "想一想：計算 2 又 5/8 + 1 又 7/8 時，分數部分加起來變成 12/8，要怎麼進位？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "算 5 - 2 又 3/7 時直接用 5 - 2 = 3，寫成錯誤的 3 又 3/7 或 3 又 4/7",
+                "把中間步驟得到的數值直接當作最終答案，沒有完成最後一步合併或換算",
+                "計算 7/4 × 3 = 21/4，再化成帶分數 5 又 1/4"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：計算 7/4 × 3 = 21/4，再化成帶分數 5 又 1/4。"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u4",
           "visualSpec": {
@@ -656,7 +696,17 @@
             ],
             "commonErrorContrast": "常見錯誤：只數看得到的積木表面，漏算了被上層積木蓋住的底層積木。",
             "selfExplanationPrompt": "想一想：拼出一個每邊長 3 公分的實心大正方體，為什麼需要 27 個而不是 9 個小積木？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "確認單位寫成「立方公分」，不要和面積的平方公分搞混",
+                "只數看得到的積木表面，漏算了被上層積木蓋住的底層積木",
+                "沿用上一題的運算順序，沒有依本題「第5章 形體的大小」的條件重新列式計算"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：確認單位寫成「立方公分」，不要和面積的平方公分搞混。"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u5"
         },
@@ -809,7 +859,17 @@
             ],
             "commonErrorContrast": "常見錯誤：先把 980 的 0 畫掉變成 98，再點兩位小數點變成錯誤的 0.98。",
             "selfExplanationPrompt": "想一想：計算 1.25 × 12 時，125 × 12 = 1500，點完兩位小數點後變成多少？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "先把 980 的 0 畫掉變成 98，再點兩位小數點變成錯誤的 0.98",
+                "0.36 × 24 是 36 × 24 = 864 往左點兩位小數點，直接得到 8.64",
+                "直接把「第6章 小數乘法」的兩個已知條件相加，不再核對題目所問的單位與數量"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：0.36 × 24 是 36 × 24 = 864 往左點兩位小數點，直接得到 8.64。"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u6"
         },
@@ -943,7 +1003,17 @@
             ],
             "commonErrorContrast": "常見錯誤：把 1 平方公尺誤以為是 100 平方公分（忘了 100 公分 × 100 公分 = 10000 平方公分）。",
             "selfExplanationPrompt": "想一想：把 6 平方公尺換算成平方公分時，要在 6 後面補幾個 0？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "把 1 平方公尺誤以為是 100 平方公分（忘了 100 公分 × 100 公分 = 10000 平方公分）",
+                "忽略前一步整理的算式關係，只憑直覺估計一個接近的數值作為結論",
+                "相減得剩下草坪面積 108 - 16 = 92"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：相減得剩下草坪面積 108 - 16 = 92。"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u7",
           "visualSpec": {
@@ -1105,7 +1175,17 @@
             ],
             "commonErrorContrast": "常見錯誤：算 1/2 + 3/8 時直接把分子 1+3、分母 2+8 寫成 4/10，或把 3/4 直接寫成 0.34。",
             "selfExplanationPrompt": "想一想：把「2/5」換成小數時，要把分母 5 乘以多少變成 10？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "把 3/4 分子分母同乘以 25 變成 75/100，記作小數 0.75",
+                "算 1/2 + 3/8 時直接把分子 1+3、分母 2+8 寫成 4/10，或把 3/4 直接寫成 0.34",
+                "把中間步驟得到的數值直接當作最終答案，沒有完成最後一步合併或換算"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：把 3/4 分子分母同乘以 25 變成 75/100，記作小數 0.75。"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u8",
           "visualSpec": {
@@ -1261,7 +1341,17 @@
             ],
             "commonErrorContrast": "常見錯誤：借 1 小時時誤當成借 100 分（100 進位），或忘記把下午時刻先加 12 換成 24 時制。",
             "selfExplanationPrompt": "想一想：從 8 月 3 日 21 時 20 分到 8 月 4 日 6 時 10 分，到半夜 24 時這段經過了多久？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "借 1 小時時誤當成借 100 分（100 進位），或忘記把下午時刻先加 12 換成 24 時制",
+                "相減得 13 - 9 = 4 小時，75 - 40 = 35 分鐘，共 4 小時 35 分鐘",
+                "沿用上一題的運算順序，沒有依本題「第9章 時間的計算」的條件重新列式計算"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：相減得 13 - 9 = 4 小時，75 - 40 = 35 分鐘，共 4 小時 35 分鐘。"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u9",
           "visualSpec": {
@@ -1413,7 +1503,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到 27 ÷ 4 = 6 餘 3，誤看成商 6 而沒有看餘數 3；或以為「奇數 + 奇數」也是奇數。",
             "selfExplanationPrompt": "想一想：如果數列是「2、5、10、17、26、□」，相鄰兩數的差依序是 +3、+5、+7、+9，下一個要加幾？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "看到 27 ÷ 4 = 6 餘 3，誤看成商 6 而沒有看餘數 3",
+                "直接把「第10章 規律」的兩個已知條件相加，不再核對題目所問的單位與數量",
+                "用 3 × 5 = 15 驗證，可知「奇數 × 奇數」結果一定是奇數"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：用 3 × 5 = 15 驗證，可知「奇數 × 奇數」結果一定是奇數。"
+            }
           },
           "factGroundingSourceId": "115-s2/g4/math#u10"
         },

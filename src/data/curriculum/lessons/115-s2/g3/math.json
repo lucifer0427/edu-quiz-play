@@ -67,7 +67,17 @@
             ],
             "commonErrorContrast": "常見錯誤：十位忘記寫 0 補位，直接把答案寫成 13。",
             "selfExplanationPrompt": "想一想：如果題目問「148 顆氣球每箱裝 8 顆，全部裝完至少要幾個箱子」，餘數 4 顆怎麼辦？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "十位忘記寫 0 補位，直接把答案寫成 13",
+                "把中間步驟得到的數值直接當作最終答案，沒有完成最後一步合併或換算",
+                "把個位 8 放下來成 18，18 ÷ 6 = 3，答案是 103"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：把個位 8 放下來成 18，18 ÷ 6 = 3，答案是 103。"
+            }
           },
           "factGroundingSourceId": "115-s2/g3/math#u1"
         },
@@ -203,7 +213,17 @@
             ],
             "commonErrorContrast": "常見錯誤：把 3 公升 60 毫升直接寫成 360 毫升，忘了百位要補 0。",
             "selfExplanationPrompt": "想一想：5280 毫升改寫成幾公升幾毫升時，千位的 5 代表什麼單位？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "1200 - 650 = 550 毫升，3 - 1 = 2 公升，剩 2 公升 550 毫升",
+                "把 3 公升 60 毫升直接寫成 360 毫升，忘了百位要補 0",
+                "沿用上一題的運算順序，沒有依本題「第2章 公升與毫升」的條件重新列式計算"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：1200 - 650 = 550 毫升，3 - 1 = 2 公升，剩 2 公升 550 毫升。"
+            }
           },
           "factGroundingSourceId": "115-s2/g3/math#u2"
         },
@@ -335,7 +355,17 @@
             ],
             "commonErrorContrast": "常見錯誤：做分數加法時把分母也加起來（例如把 2/10 + 5/10 錯算成 7/20）。",
             "selfExplanationPrompt": "想一想：3/7 + 4/7 算出來是 7/7，這個數也可以直接寫成哪一個整數？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "做分數加法時把分母也加起來（例如把 2/10 + 5/10 錯算成 7/20）",
+                "盤子上還剩下 4/6 個披薩",
+                "直接把「第3章 分數與加減」的兩個已知條件相加，不再核對題目所問的單位與數量"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：盤子上還剩下 4/6 個披薩。"
+            }
           },
           "factGroundingSourceId": "115-s2/g3/math#u3",
           "visualSpec": {
@@ -490,7 +520,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到直徑 10 公分就直接把圓規張開 10 公分，結果畫出直徑 20 公分的大圓。",
             "selfExplanationPrompt": "想一想：甲圓半徑 6 公分、乙圓直徑 10 公分，哪一個圓比較大？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "看到直徑 10 公分就直接把圓規張開 10 公分，結果畫出直徑 20 公分的大圓",
+                "忽略前一步整理的算式關係，只憑直覺估計一個接近的數值作為結論",
+                "算出 10 ÷ 2 = 5 公分，圓規兩腳張開 5 公分"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：算出 10 ÷ 2 = 5 公分，圓規兩腳張開 5 公分。"
+            }
           },
           "factGroundingSourceId": "115-s2/g3/math#u4"
         },
@@ -639,7 +679,17 @@
             ],
             "commonErrorContrast": "常見錯誤：先算 350 × 5 = 1750 元後只減掉 1 個 60 元，忘了每件都便宜 60 元。",
             "selfExplanationPrompt": "想一想：如果這題先算 60 × 5 = 300 元，再用 1750 - 300，結果是不是也一樣是 1450 元？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "再算買 5 件一共要幾元：290 × 5 = 1450 元",
+                "先算 350 × 5 = 1750 元後只減掉 1 個 60 元，忘了每件都便宜 60 元",
+                "把中間步驟得到的數值直接當作最終答案，沒有完成最後一步合併或換算"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：再算買 5 件一共要幾元：290 × 5 = 1450 元。"
+            }
           },
           "factGroundingSourceId": "115-s2/g3/math#u5"
         },
@@ -775,7 +825,17 @@
             ],
             "commonErrorContrast": "常見錯誤：沒有把 3 寫成 3.0，直接用 7 - 3 寫成 0.4 或 2.7。",
             "selfExplanationPrompt": "想一想：2.6 + 1.8 時，十分位 6 + 8 = 14 個 0.1，為什麼要往個位進 1？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "沒有把 3 寫成 3.0，直接用 7 - 3 寫成 0.4 或 2.7",
+                "十分位 10 - 7 = 3，個位剩 2 - 0 = 2，點上小數點得 2.3",
+                "沿用上一題的運算順序，沒有依本題「第6章 一位小數」的條件重新列式計算"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：十分位 10 - 7 = 3，個位剩 2 - 0 = 2，點上小數點得 2.3。"
+            }
           },
           "factGroundingSourceId": "115-s2/g3/math#u6"
         },
@@ -907,7 +967,17 @@
             ],
             "commonErrorContrast": "常見錯誤：借 1 小時卻只當成 100 分鐘或 10 分鐘來減。",
             "selfExplanationPrompt": "想一想：3 分 25 秒換算成秒時，為什麼不是 325 秒？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "借 1 小時卻只當成 100 分鐘或 10 分鐘來減",
+                "直接把「第7章 時間」的兩個已知條件相加，不再核對題目所問的單位與數量",
+                "70 - 30 = 40 分，13 - 9 = 4 時，共經過 4 小時 40 分鐘"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：70 - 30 = 40 分，13 - 9 = 4 時，共經過 4 小時 40 分鐘。"
+            }
           },
           "factGroundingSourceId": "115-s2/g3/math#u7",
           "visualSpec": {
@@ -1061,7 +1131,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到除以 6 就直接把 19 除以 6，或看到 144 ÷ ( ) = 8 就拿 144 去乘 8。",
             "selfExplanationPrompt": "想一想：計算 215 ÷ 6 = 35 …… 5 後，要怎麼列式驗算才對？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "把算出的數字代回原算式檢查一次，確認完全正確",
+                "看到除以 6 就直接把 19 除以 6，或看到 144 ÷ ( ) = 8 就拿 144 去乘 8",
+                "忽略前一步整理的算式關係，只憑直覺估計一個接近的數值作為結論"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：把算出的數字代回原算式檢查一次，確認完全正確。"
+            }
           },
           "factGroundingSourceId": "115-s2/g3/math#u8"
         },
@@ -1195,7 +1275,17 @@
             ],
             "commonErrorContrast": "常見錯誤：把半格也直接當成 1 整格加上去（錯算成 20），或把面積單位寫成「公分」而不是「平方公分」。",
             "selfExplanationPrompt": "想一想：把甲（15 平方公分）和乙（12 平方公分）兩張貼紙「不重疊」拼在一起，總面積會變嗎？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "把半格也直接當成 1 整格加上去（錯算成 20），或把面積單位寫成「公分」而不是「平方公分」",
+                "得到面積是 17 平方公分",
+                "把中間步驟得到的數值直接當作最終答案，沒有完成最後一步合併或換算"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：得到面積是 17 平方公分。"
+            }
           },
           "factGroundingSourceId": "115-s2/g3/math#u9"
         },

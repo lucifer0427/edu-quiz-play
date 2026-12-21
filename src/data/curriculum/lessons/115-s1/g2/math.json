@@ -80,7 +80,17 @@
             ],
             "commonErrorContrast": "常見錯誤：忘記十位要補 0，把 1 個百和 8 個一直接寫成 18 或 180。",
             "selfExplanationPrompt": "想一想：如果撲滿裡再多放 2 個 10 元，108 元會變成多少元？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "8 個 1 元，個位寫 8，合起來是 108 元",
+                "忘記十位要補 0，把 1 個百和 8 個一直接寫成 18 或 180",
+                "忽略前一步整理的算式關係，只憑直覺估計一個接近的數值作為結論"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：8 個 1 元，個位寫 8，合起來是 108 元。"
+            }
           },
           "factGroundingSourceId": "115-s1/g2/math#u1"
         },
@@ -216,7 +226,17 @@
             ],
             "commonErrorContrast": "常見錯誤：個位 2 減 6 算成 6 減 2 得 4，或是借了 1 卻忘記把十位的 4 改成 3。",
             "selfExplanationPrompt": "想一想：用 26 + 16 算算看，會不會剛好變回 42 呢？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "個位 2 減 6 算成 6 減 2 得 4，或是借了 1 卻忘記把十位的 4 改成 3",
+                "十位剩 3，3 - 1 = 2，答案是 26 枝",
+                "把中間步驟得到的數值直接當作最終答案，沒有完成最後一步合併或換算"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：十位剩 3，3 - 1 = 2，答案是 26 枝。"
+            }
           },
           "factGroundingSourceId": "115-s1/g2/math#u2"
         },
@@ -350,7 +370,17 @@
             ],
             "commonErrorContrast": "常見錯誤：沒有減掉前面的 3，直接看終點刻度就回答 8 公分。",
             "selfExplanationPrompt": "想一想：如果鉛筆從刻度 2 量到刻度 10，它長幾公分？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "沒有減掉前面的 3，直接看終點刻度就回答 8 公分",
+                "沿用上一題的運算順序，沒有依本題「第3章 認識公分」的條件重新列式計算",
+                "每一大格是 1 公分，所以長 5 公分"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：每一大格是 1 公分，所以長 5 公分。"
+            }
           },
           "factGroundingSourceId": "115-s1/g2/math#u3"
         },
@@ -484,7 +514,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到「放進」就以為要用加法，算成 24 + 40 = 64 顆。",
             "selfExplanationPrompt": "想一想：如果原本不知道有幾顆，吃掉 14 顆剩 28 顆，該怎麼算原本有幾顆？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "驗算 24 + 16 = 40，答案是 16 顆",
+                "看到「放進」就以為要用加法，算成 24 + 40 = 64 顆",
+                "直接把「第4章 加減應用」的兩個已知條件相加，不再核對題目所問的單位與數量"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：驗算 24 + 16 = 40，答案是 16 顆。"
+            }
           },
           "factGroundingSourceId": "115-s1/g2/math#u4"
         },
@@ -612,7 +652,17 @@
             ],
             "commonErrorContrast": "常見錯誤：以為杯數比較少的水壺容量比較大，或是用兩個不同大小的杯子來比。",
             "selfExplanationPrompt": "想一想：如果把大寶特瓶倒滿水後倒進玻璃杯，玻璃杯滿了寶特瓶還有剩，誰比較大？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "以為杯數比較少的水壺容量比較大，或是用兩個不同大小的杯子來比",
+                "8 杯比 5 杯多，所以藍水壺容量比較大",
+                "忽略前一步整理的算式關係，只憑直覺估計一個接近的數值作為結論"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：8 杯比 5 杯多，所以藍水壺容量比較大。"
+            }
           },
           "factGroundingSourceId": "115-s1/g2/math#u5"
         },
@@ -740,7 +790,17 @@
             ],
             "commonErrorContrast": "常見錯誤：只算了前兩個數 16 + 24 = 40 就以為算完了，忘記加上第三個數 18。",
             "selfExplanationPrompt": "想一想：如果先算 24 + 18 = 42，再加上 16，結果一樣是 58 嗎？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "只算了前兩個數 16 + 24 = 40 就以為算完了，忘記加上第三個數 18",
+                "把中間步驟得到的數值直接當作最終答案，沒有完成最後一步合併或換算",
+                "一共有 58 顆水果"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：一共有 58 顆水果。"
+            }
           },
           "factGroundingSourceId": "115-s1/g2/math#u6"
         },
@@ -873,7 +933,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到 2 和 7 就直接相加，錯算成 2 + 7 = 9 條。",
             "selfExplanationPrompt": "想一想：如果 1 個蛋糕切 8 塊，4 個蛋糕要寫成 8 × 4 還是 8 + 4？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "背口訣「二七十四」，答案是 14 條",
+                "看到 2 和 7 就直接相加，錯算成 2 + 7 = 9 條",
+                "沿用上一題的運算順序，沒有依本題「第7章 乘法（一）」的條件重新列式計算"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：背口訣「二七十四」，答案是 14 條。"
+            }
           },
           "factGroundingSourceId": "115-s1/g2/math#u7"
         },
@@ -1006,7 +1076,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到 45 和 05 就直接相減 45 - 5 = 40，忘記 60 分會進位到下一個整點。",
             "selfExplanationPrompt": "想一想：如果長針從數字 2 走到數字 5，經過了幾分鐘？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "看到 45 和 05 就直接相減 45 - 5 = 40，忘記 60 分會進位到下一個整點",
+                "每大格 5 分鐘，5 × 4 = 20 分鐘",
+                "直接把「第8章 時間」的兩個已知條件相加，不再核對題目所問的單位與數量"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：每大格 5 分鐘，5 × 4 = 20 分鐘。"
+            }
           },
           "factGroundingSourceId": "115-s1/g2/math#u8",
           "visualSpec": {
@@ -1161,7 +1241,17 @@
             ],
             "commonErrorContrast": "常見錯誤：忘記一星期是 7 天，或是把 7 × 6 記成 7 × 5 = 35。",
             "selfExplanationPrompt": "想一想：如果買 9 盒鉛筆，每盒 6 枝，算式要寫成什麼？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "忘記一星期是 7 天，或是把 7 × 6 記成 7 × 5 = 35",
+                "忽略前一步整理的算式關係，只憑直覺估計一個接近的數值作為結論",
+                "背口訣「七六四十二」，共有 42 天"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：背口訣「七六四十二」，共有 42 天。"
+            }
           },
           "factGroundingSourceId": "115-s1/g2/math#u9"
         },
@@ -1295,7 +1385,17 @@
             ],
             "commonErrorContrast": "常見錯誤：鋪的時候把色紙疊在一起，或用兩種不同大小的紙片來比張數。",
             "selfExplanationPrompt": "想一想：如果兩張圖畫都用一樣大的方格紙鋪滿，而且都是 15 張，誰比較大？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "鋪比較多張的甲桌，面比較大",
+                "鋪的時候把色紙疊在一起，或用兩種不同大小的紙片來比張數",
+                "把中間步驟得到的數值直接當作最終答案，沒有完成最後一步合併或換算"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：鋪比較多張的甲桌，面比較大。"
+            }
           },
           "factGroundingSourceId": "115-s1/g2/math#u10"
         },

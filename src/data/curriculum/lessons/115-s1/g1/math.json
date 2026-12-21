@@ -72,7 +72,17 @@
             ],
             "commonErrorContrast": "常見錯誤：眼睛看太快，手指沒有對好圈圈，容易重複數或漏數一個。",
             "selfExplanationPrompt": "想一想：如果盤子裡空空的，一個圈圈也沒有，要寫成數字幾？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "最後停在 7，所以一共有 7 個圈圈",
+                "眼睛看太快，手指沒有對好圈圈，容易重複數或漏數一個",
+                "直接把「10以內的數」的兩個已知條件相加，不再核對題目所問的單位與數量"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：最後停在 7，所以一共有 7 個圈圈。"
+            }
           },
           "factGroundingSourceId": "115-s1/g1/math#u1"
         },
@@ -204,7 +214,17 @@
             ],
             "commonErrorContrast": "常見錯誤：沒有把一端對齊就看另一端，伸出去的其實只是放得比較前面，不是比較長。",
             "selfExplanationPrompt": "想一想：用什麼文具可以幫我們在紙上畫出又平又直的線？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "沒有把一端對齊就看另一端，伸出去的其實只是放得比較前面，不是比較長",
+                "看右邊哪一枝伸出去比較多，那一枝就比較長",
+                "忽略前一步整理的算式關係，只憑直覺估計一個接近的數值作為結論"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：看右邊哪一枝伸出去比較多，那一枝就比較長。"
+            }
           },
           "factGroundingSourceId": "115-s1/g1/math#u2"
         },
@@ -336,7 +356,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到 6 和 4 就忘記從第 5 張開始數，誤把第 4 張也算進去。",
             "selfExplanationPrompt": "想一想：一個布丁配一支湯匙，有 7 個布丁和 5 支湯匙，誰不夠？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "看到 6 和 4 就忘記從第 5 張開始數，誤把第 4 張也算進去",
+                "把中間步驟得到的數值直接當作最終答案，沒有完成最後一步合併或換算",
+                "數一數，後面還有 2 張椅子"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：數一數，後面還有 2 張椅子。"
+            }
           },
           "factGroundingSourceId": "115-s1/g1/math#u3"
         },
@@ -458,7 +488,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到 6 和 2 就把兩個數合起來變成 8，忘了總共只有 6 顆草莓。",
             "selfExplanationPrompt": "想一想：左手 5 顆糖、右手 5 顆糖，合起來一共有幾顆？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "數一數還立著的手指，剩下 4 根，所以妹妹分到 4 顆",
+                "看到 6 和 2 就把兩個數合起來變成 8，忘了總共只有 6 顆草莓",
+                "沿用上一題的運算順序，沒有依本題「分與合」的條件重新列式計算"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：數一數還立著的手指，剩下 4 根，所以妹妹分到 4 顆。"
+            }
           },
           "factGroundingSourceId": "115-s1/g1/math#u4"
         },
@@ -590,7 +630,17 @@
             ],
             "commonErrorContrast": "常見錯誤：以為圓罐橫著看長長的，描底面時就會變成正方形或長方形。",
             "selfExplanationPrompt": "想一想：如果改拿六面一樣大的正方體方盒來描，會描出什麼圖形？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "以為圓罐橫著看長長的，描底面時就會變成正方形或長方形",
+                "拿開圓罐後，紙上會出現一個圓形",
+                "直接把「方盒、圓罐、球」的兩個已知條件相加，不再核對題目所問的單位與數量"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：拿開圓罐後，紙上會出現一個圓形。"
+            }
           },
           "factGroundingSourceId": "115-s1/g1/math#u5"
         },
@@ -727,7 +777,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到 2 包和 4 張，沒有先算 2 包是 20 張，直接把 2 和 4 相加變成 6。",
             "selfExplanationPrompt": "想一想：27 是由幾個十和幾個一合起來的呢？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "看到 2 包和 4 張，沒有先算 2 包是 20 張，直接把 2 和 4 相加變成 6",
+                "忽略前一步整理的算式關係，只憑直覺估計一個接近的數值作為結論",
+                "2 個十和 4 個一合起來是 24 張"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：2 個十和 4 個一合起來是 24 張。"
+            }
           },
           "factGroundingSourceId": "115-s1/g1/math#u6"
         },
@@ -859,7 +919,17 @@
             ],
             "commonErrorContrast": "常見錯誤：忘記把原本的 6 算進去，或者倒著往前數成減法。",
             "selfExplanationPrompt": "想一想：花瓶裡原來有 5 朵花，今天一朵也沒放進去（+ 0），現在有幾朵花？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "得到 6 + 3 = 9，現在有 9 顆彈珠",
+                "忘記把原本的 6 算進去，或者倒著往前數成減法",
+                "把中間步驟得到的數值直接當作最終答案，沒有完成最後一步合併或換算"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：得到 6 + 3 = 9，現在有 9 顆彈珠。"
+            }
           },
           "factGroundingSourceId": "115-s1/g1/math#u7"
         },
@@ -992,7 +1062,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到兩個數字就寫成 10 + 3 = 13，沒有看清楚是「拿走」變少。",
             "selfExplanationPrompt": "想一想：荷葉上有 6 隻青蛙，6 隻全部跳走，還剩幾隻？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "看到兩個數字就寫成 10 + 3 = 13，沒有看清楚是「拿走」變少",
+                "10 減 3 等於 7，所以還剩下 7 顆橘子",
+                "沿用上一題的運算順序，沒有依本題「10以內的減法」的條件重新列式計算"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：10 減 3 等於 7，所以還剩下 7 顆橘子。"
+            }
           },
           "factGroundingSourceId": "115-s1/g1/math#u8"
         },
@@ -1124,7 +1204,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到短針靠近 1，就誤讀成 1 點半；其實短針還沒走到 1，還是 12 點半。",
             "selfExplanationPrompt": "想一想：下午放學長針指 6、短針在 4 和 5 中間，是幾點呢？",
-            "keepStepCardVisible": true
+            "keepStepCardVisible": true,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "看到短針靠近 1，就誤讀成 1 點半",
+                "直接把「幾點鐘」的兩個已知條件相加，不再核對題目所問的單位與數量",
+                "合起來唸作「12 點半」"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：合起來唸作「12 點半」。"
+            }
           },
           "factGroundingSourceId": "115-s1/g1/math#u9"
         },

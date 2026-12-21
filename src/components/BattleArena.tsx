@@ -338,6 +338,7 @@ export function BattleArena({
       slowMode: speechSlowMode,
       audioUrl: currentQuestion.audioUrl,
       bilingual: !isLocalLang,
+      disableSynthesisFallback: isLocalLang,
     });
   }, [
     autoReadQuestion,
@@ -1346,7 +1347,8 @@ export function BattleArena({
 
             {canPlayQuestionAudio &&
               (stage.subjectId === 'english' ||
-                currentQuestion.subjectId === 'english') && (
+                currentQuestion.subjectId === 'english' ||
+                Boolean(currentQuestion.audioUrl)) && (
                 <button
                   type="button"
                   onClick={() => {
@@ -1360,7 +1362,7 @@ export function BattleArena({
                       ? 'border-violet-400 bg-violet-100 text-violet-900'
                       : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-violet-50'
                   }`}
-                  title="切換英語聽力測驗模式（隱藏文字只聽發音）"
+                  title="切換聽力測驗模式（隱藏文字只聽發音）"
                 >
                   <Headphones className="h-3.5 w-3.5" />
                   <span>{listeningMode ? '聽力模式中' : '聽力模式'}</span>
@@ -1392,6 +1394,7 @@ export function BattleArena({
                           slowMode: speechSlowMode,
                           audioUrl: currentQuestion.audioUrl,
                           bilingual: !isLocalLang,
+                          disableSynthesisFallback: isLocalLang,
                         });
                       }}
                       className={

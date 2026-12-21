@@ -73,7 +73,17 @@
             ],
             "commonErrorContrast": "常見錯誤：沒有先乘除後加減（例如 0.75 + 0.5 × 1.6 誤先算 0.75 + 0.5），或看到「全部的 2/5」直接減 2/5 公尺。",
             "selfExplanationPrompt": "想一想：如果算式裡有 1/3，為什麼通常要把小數換成分數來算比較準確？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "沒有先乘除後加減（例如 0.75 + 0.5 × 1.6 誤先算 0.75 + 0.5）",
+                "除以 1/4 等於乘以 4：1/2 × 4 = 2",
+                "把中間步驟得到的數值直接當作最終答案，沒有完成最後一步合併或換算"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：除以 1/4 等於乘以 4：1/2 × 4 = 2。"
+            }
           },
           "factGroundingSourceId": "115-s2/g6/math#u1",
           "visualSpec": {
@@ -229,7 +239,17 @@
             ],
             "commonErrorContrast": "常見錯誤：在追趕問題中誤把兩人速率相加（60 + 90），或忘記先算弟弟先走 5 分鐘拉開的 300 公尺。",
             "selfExplanationPrompt": "想一想：在相同距離下，如果下山花的時間是上山的 2/3，下山的速率是上山的幾倍？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "在追趕問題中誤把兩人速率相加（60 + 90），或忘記先算弟弟先走 5 分鐘拉開的 300 公尺",
+                "沿用上一題的運算順序，沒有依本題「速率的應用」的條件重新列式計算",
+                "追趕時間 = 300 ÷ 30 = 10 分鐘"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：追趕時間 = 300 ÷ 30 = 10 分鐘。"
+            }
           },
           "factGroundingSourceId": "115-s2/g6/math#u2"
         },
@@ -359,7 +379,17 @@
             ],
             "commonErrorContrast": "常見錯誤：算側面長方形時誤把「底面積」乘以柱高，或表面積忘記加「2 個」底面。",
             "selfExplanationPrompt": "想一想：無論是三角柱、四角柱還是圓柱，側面積展開後的長方形長邊都一定等於什麼？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "算展開長方形側面積（直徑 × 3.14 × 高）：(4 × 3.14) × 5 = 62.8，加上 2 個底面：62.8 + 12.56 × 2 = 87.92 cm²",
+                "算側面長方形時誤把「底面積」乘以柱高，或表面積忘記加「2 個」底面",
+                "直接把「柱體體積與表面積」的兩個已知條件相加，不再核對題目所問的單位與數量"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：算展開長方形側面積（直徑 × 3.14 × 高）：(4 × 3.14) × 5 = 62.8，加上 2 個底面：62.8 + 12.56 × 2 = 87.92 cm²。"
+            }
           },
           "factGroundingSourceId": "115-s2/g6/math#u3",
           "visualSpec": {
@@ -509,7 +539,17 @@
             ],
             "commonErrorContrast": "常見錯誤：看到 1400 元和 0.75 倍就直接相乘（1400 × 0.75），沒看清 1400 元是兩件合起來的「母子和」。",
             "selfExplanationPrompt": "想一想：如果甲數是乙數的 4 倍，交換基準量改以甲數為 1 時，乙數會是甲數的幾倍？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "看到 1400 元和 0.75 倍就直接相乘（1400 × 0.75），沒看清 1400 元是兩件合起來的「母子和」",
+                "反求基準量（衣服）：1400 ÷ 1.75 = 800 元",
+                "忽略前一步整理的算式關係，只憑直覺估計一個接近的數值作為結論"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：反求基準量（衣服）：1400 ÷ 1.75 = 800 元。"
+            }
           },
           "factGroundingSourceId": "115-s2/g6/math#u4"
         },
@@ -641,7 +681,17 @@
             ],
             "commonErrorContrast": "常見錯誤：算出 12 ÷ 2 = 6 後，忘記自己一開始假設的是「雞」，誤把 6 當成雞的數量。",
             "selfExplanationPrompt": "想一想：如果題目問「3 種主餐搭 4 種飲料有幾種點法」，為什麼要用乘法而不是加法？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "算出 12 ÷ 2 = 6 後，忘記自己一開始假設的是「雞」，誤把 6 當成雞的數量",
+                "把中間步驟得到的數值直接當作最終答案，沒有完成最後一步合併或換算",
+                "每把 1 隻雞換成兔子多 4 - 2 = 2 隻腳，所以兔子有 12 ÷ 2 = 6 隻"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：每把 1 隻雞換成兔子多 4 - 2 = 2 隻腳，所以兔子有 12 ÷ 2 = 6 隻。"
+            }
           },
           "factGroundingSourceId": "115-s2/g6/math#u5"
         },
@@ -769,7 +819,17 @@
             ],
             "commonErrorContrast": "常見錯誤：直接把百分率數字當成度數（例如 25% 誤畫成 25°），忘記整個圓是 360° 而不是 100°。",
             "selfExplanationPrompt": "想一想：如果抽獎圓形圖中安慰獎佔 50%、頭獎佔 5%，閉眼抽籤最可能抽到哪一個？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "若製作圓形百分圖遇四捨五入總和為 99% 或 101%，應調整占比最大的項目使總和剛好為 100%",
+                "直接把百分率數字當成度數（例如 25% 誤畫成 25°），忘記整個圓是 360° 而不是 100°",
+                "沿用上一題的運算順序，沒有依本題「圓形圖」的條件重新列式計算"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：若製作圓形百分圖遇四捨五入總和為 99% 或 101%，應調整占比最大的項目使總和剛好為 100%。"
+            }
           },
           "factGroundingSourceId": "115-s2/g6/math#u6"
         },

@@ -764,10 +764,41 @@ export function WrongBook({
                 </div>
 
                 {revealedIds.has(q.id) && (
-                  <div className="mt-2.5 rounded-xl bg-amber-50 px-3.5 py-2.5 text-sm font-medium text-amber-900">
-                    <span className="font-black">小老師解析：</span>
-                    {q.explanation}
-                  </div>
+                  <>
+                    <div className="mt-2.5 rounded-xl bg-amber-50 px-3.5 py-2.5 text-sm font-medium text-amber-900">
+                      <span className="font-black">小老師解析：</span>
+                      {q.explanation}
+                    </div>
+                    {q.distractorNotes &&
+                      Object.entries(q.distractorNotes).some(
+                        ([k, v]) => Number(k) !== q.answerIndex && Boolean(v?.trim()),
+                      ) && (
+                        <div className="mt-2 rounded-xl border border-rose-200 bg-rose-50/80 px-3.5 py-2.5 text-xs font-medium text-rose-900">
+                          <div className="mb-1 font-black text-rose-800">
+                            🎯 常見迷思診斷
+                          </div>
+                          <ul className="space-y-1">
+                            {Object.entries(q.distractorNotes)
+                              .filter(
+                                ([k, v]) =>
+                                  Number(k) !== q.answerIndex && Boolean(v?.trim()),
+                              )
+                              .map(([k, v]) => {
+                                const optIdx = Number(k);
+                                const optText = q.options[optIdx];
+                                return (
+                                  <li key={k} className="leading-relaxed">
+                                    <span className="font-black">
+                                      「{optText ?? `選項 ${optIdx + 1}`}」
+                                    </span>
+                                    ：{v}
+                                  </li>
+                                );
+                              })}
+                          </ul>
+                        </div>
+                      )}
+                  </>
                 )}
 
                 {onSetWrongReasonTag && (

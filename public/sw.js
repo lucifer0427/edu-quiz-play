@@ -1,4 +1,4 @@
-const CACHE_NAME = 'edu-quiz-play-v18';
+const CACHE_NAME = 'edu-quiz-play-v19';
 const APP_SHELL = [
   './',
   './index.html',

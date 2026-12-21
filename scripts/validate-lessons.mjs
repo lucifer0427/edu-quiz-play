@@ -644,6 +644,58 @@ export function validateLessonPack(
               `${sceneWhere} 違反低年級護欄：AGE_6_8_LOWER 必須為 keepStepCardVisible: true`,
             );
           }
+          if (we.interactiveLastStep !== undefined) {
+            const ils = we.interactiveLastStep;
+            const ilsWhere = `${sceneWhere} workedExampleData.interactiveLastStep`;
+            if (!ils || typeof ils !== 'object') {
+              errors.push(`${ilsWhere} 必須為物件`);
+            } else {
+              if (typeof ils.prompt !== 'string' || ils.prompt.trim() === '') {
+                errors.push(`${ilsWhere}.prompt 不可為空`);
+              } else {
+                checkQuoteAndTruncation(ils.prompt, `${ilsWhere}.prompt`, errors);
+                checkRawMarkdown(ils.prompt, `${ilsWhere}.prompt`, errors);
+              }
+              if (typeof ils.feedback !== 'string' || ils.feedback.trim() === '') {
+                errors.push(`${ilsWhere}.feedback 不可為空`);
+              } else {
+                checkQuoteAndTruncation(ils.feedback, `${ilsWhere}.feedback`, errors);
+                checkRawMarkdown(ils.feedback, `${ilsWhere}.feedback`, errors);
+              }
+              if (!Array.isArray(ils.options) || ils.options.length !== 3) {
+                errors.push(`${ilsWhere}.options 必須為 3 個選項`);
+              } else {
+                const seenOpts = new Set();
+                ils.options.forEach((opt, optIdx) => {
+                  if (typeof opt !== 'string' || opt.trim() === '') {
+                    errors.push(`${ilsWhere}.options[${optIdx}] 不可為空`);
+                    return;
+                  }
+                  const trimmed = opt.trim();
+                  if (seenOpts.has(trimmed)) {
+                    errors.push(`${ilsWhere}.options[${optIdx}] 與其他選項重複`);
+                  }
+                  seenOpts.add(trimmed);
+                  checkQuoteAndTruncation(trimmed, `${ilsWhere}.options[${optIdx}]`, errors);
+                  checkRawMarkdown(trimmed, `${ilsWhere}.options[${optIdx}]`, errors);
+                  if (
+                    trimmed.includes('不核對條件，直接') ||
+                    trimmed.includes('跳過單位與關鍵字檢查直接作答')
+                  ) {
+                    errors.push(`${ilsWhere}.options[${optIdx}] 含舊版模板干擾項`);
+                  }
+                });
+              }
+              if (
+                !Number.isInteger(ils.answerIndex) ||
+                ils.answerIndex < 0 ||
+                !Array.isArray(ils.options) ||
+                ils.answerIndex >= ils.options.length
+              ) {
+                errors.push(`${ilsWhere}.answerIndex 必須落於選項索引範圍內`);
+              }
+            }
+          }
         }
       }
 

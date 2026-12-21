@@ -5,6 +5,7 @@ export interface SpeakOptions {
   slowMode?: boolean;
   audioUrl?: string;
   bilingual?: boolean;
+  disableSynthesisFallback?: boolean;
   onEnd?: () => void;
 }
 
@@ -279,6 +280,24 @@ function speakWithSynthesis(
   speakSegment(0);
 }
 
+/**
+ * 解析站內音檔路徑，自動拼接 Vite BASE_URL（相容 GitHub Pages `/edu-quiz-play/` 與 Workers `/`）。
+ * 外部 URL（http/https/data/blob）原樣回傳。
+ */
+export function resolveAudioUrl(
+  rawUrl: string,
+  baseUrl: string = import.meta.env?.BASE_URL ?? '/',
+): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return '';
+  if (/^(https?:|data:|blob:)/i.test(trimmed)) {
+    return trimmed;
+  }
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  const relative = trimmed.replace(/^\/+/, '');
+  return `${normalizedBase}${relative}`;
+}
+
 export function speakText(
   text: string,
   lang = 'zh-TW',
@@ -290,7 +309,8 @@ export function speakText(
   const audioUrl = options?.audioUrl?.trim();
   if (audioUrl && typeof Audio !== 'undefined') {
     try {
-      const audio = new Audio(audioUrl);
+      const resolvedUrl = resolveAudioUrl(audioUrl);
+      const audio = new Audio(resolvedUrl);
       audio.playbackRate = options?.slowMode ? 0.85 : 1.0;
       activeAudio = audio;
       let fellBack = false;
@@ -302,6 +322,10 @@ export function speakText(
           activeAudio = null;
         }
         if (sessionId !== speechSessionId) return;
+        if (options?.disableSynthesisFallback) {
+          options?.onEnd?.();
+          return;
+        }
         speakWithSynthesis(text, lang, sessionId, options);
       };
 
@@ -324,7 +348,20 @@ export function speakText(
       return;
     } catch {
       activeAudio = null;
+      if (options?.disableSynthesisFallback) {
+        if (sessionId === speechSessionId) {
+          options?.onEnd?.();
+        }
+        return;
+      }
     }
+  }
+
+  if (options?.disableSynthesisFallback) {
+    if (sessionId === speechSessionId) {
+      options?.onEnd?.();
+    }
+    return;
   }
 
   speakWithSynthesis(text, lang, sessionId, options);

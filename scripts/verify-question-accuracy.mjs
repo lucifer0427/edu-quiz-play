@@ -434,6 +434,50 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
       if (q.speechLang === 'en-US' && /[\u4e00-\u9fff]/.test(String(q.speechText ?? ''))) {
         errors.push(`英語題 speechText 含中文卻錯標 speechLang="en-US"：${rel} (${q.id})`);
       }
+      // distractorNotes 完整性守門
+      if (q.distractorNotes !== undefined) {
+        if (!q.distractorNotes || typeof q.distractorNotes !== 'object' || Array.isArray(q.distractorNotes)) {
+          errors.push(`distractorNotes 格式無效：${rel} (${q.id})`);
+        } else {
+          for (const [key, val] of Object.entries(q.distractorNotes)) {
+            if (!['0', '1', '2', '3'].includes(key)) {
+              errors.push(`distractorNotes 含非法 key「${key}」：${rel} (${q.id})`);
+            } else if (Number(key) === ansIdx) {
+              errors.push(`distractorNotes 不可指向正解索引 ${key}：${rel} (${q.id})`);
+            }
+            const noteStr = String(val ?? '').trim();
+            if (noteStr.length < 8) {
+              errors.push(`distractorNotes[${key}] 內容過短（<8 字）：${rel} (${q.id})`);
+            }
+            if (SIMPLIFIED_CHAR_RE.test(noteStr)) {
+              errors.push(`distractorNotes[${key}] 夾雜簡體字：${rel} (${q.id})`);
+            }
+            if (noteStr.includes('undefined') || noteStr.includes('NaN') || noteStr.includes('\uFFFD')) {
+              errors.push(`distractorNotes[${key}] 含非法字元或佔位符：${rel} (${q.id})`);
+            }
+          }
+        }
+      }
+      // audioUrl 與本土語聽力題守門
+      const qSubj = q.subjectId || stage.subjectId || pack.subjectId;
+      if (q.audioUrl) {
+        const rawAudio = String(q.audioUrl).trim();
+        if (!/^(https?:|data:|blob:)/.test(rawAudio)) {
+          const audioRel = rawAudio.replace(/^\/+/, '');
+          const audioPath = path.join(ROOT, 'public', audioRel);
+          if (!fs.existsSync(audioPath)) {
+            errors.push(`audioUrl 指向不存在的檔案「${rawAudio}」：${rel} (${q.id})`);
+          } else {
+            const stat = fs.statSync(audioPath);
+            if (stat.size <= 1024) {
+              errors.push(`audioUrl 音檔過小（${stat.size} bytes ≤ 1024）：${rel} (${q.id})`);
+            }
+          }
+        }
+      }
+      if ((qSubj === 'minnan' || qSubj === 'hakka') && q.isListeningQuestion === true && !String(q.audioUrl || '').trim()) {
+        errors.push(`本土語聽力題缺少真實音檔 audioUrl：${rel} (${q.id})`);
+      }
       // P0-1 守門：無讀音限定之「語詞配對練習」開放數字槽含 ≥2 個數字選項
       if (
         String(q.prompt ?? '').includes('語詞配對練習') &&

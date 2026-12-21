@@ -103,7 +103,17 @@
             ],
             "commonErrorContrast": "常見錯誤：乘法時少補一個 0，或除法時把被除數全部的 0 都劃掉，忘了只能劃掉「相同個數」的 0。",
             "selfExplanationPrompt": "想一想：把十分位的 0.1 除以 10，會變成哪一個位值？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "乘法時少補一個 0，或除法時把被除數全部的 0 都劃掉，忘了只能劃掉「相同個數」的 0",
+                "除法同時劃掉 3 個 0，變成 7200 ÷ 9 = 800",
+                "忽略前一步整理的算式關係，只憑直覺估計一個接近的數值作為結論"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：除法同時劃掉 3 個 0，變成 7200 ÷ 9 = 800。"
+            }
           },
           "factGroundingSourceId": "115-s2/g5/math#u1"
         },
@@ -237,7 +247,17 @@
             ],
             "commonErrorContrast": "常見錯誤：算 3/4 ÷ 2 時誤把分子 3 乘以 2 得到 6/4，忘了除以整數是「分母變大（乘以倒數）」。",
             "selfExplanationPrompt": "想一想：不直接算出來，5/6 × 3/4 和 5/6 哪一個比較大？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "算 3/4 ÷ 2 時誤把分子 3 乘以 2 得到 6/4，忘了除以整數是「分母變大（乘以倒數）」",
+                "把中間步驟得到的數值直接當作最終答案，沒有完成最後一步合併或換算",
+                "分數除以整數改寫為乘法：3/4 ÷ 2 = 3/4 × 1/2 = 3/8"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：分數除以整數改寫為乘法：3/4 ÷ 2 = 3/4 × 1/2 = 3/8。"
+            }
           },
           "factGroundingSourceId": "115-s2/g5/math#u2",
           "visualSpec": {
@@ -379,7 +399,17 @@
             ],
             "commonErrorContrast": "常見錯誤：把長、寬、高直接相加 5 + 4 + 6 = 15，或只算底面積 5 × 4 卻忘了乘上高度。",
             "selfExplanationPrompt": "想一想：把正方體的每條邊長都變成原來的 2 倍，體積會變成原來的幾倍？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "再乘以層數（高 6 cm）：20 × 6 = 120 立方公分",
+                "把長、寬、高直接相加 5 + 4 + 6 = 15，或只算底面積 5 × 4 卻忘了乘上高度",
+                "沿用上一題的運算順序，沒有依本題「第3章 長方體與正方體的體積」的條件重新列式計算"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：再乘以層數（高 6 cm）：20 × 6 = 120 立方公分。"
+            }
           },
           "factGroundingSourceId": "115-s2/g5/math#u3",
           "visualSpec": {
@@ -536,7 +566,17 @@
             ],
             "commonErrorContrast": "常見錯誤：小數乘法對齊小數點後就忘記把兩邊的小數位數相加，或取概數到第一位卻忘了看第二位數字。",
             "selfExplanationPrompt": "想一想：0.840 最後面的 0 為什麼可以省略不寫？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "小數乘法對齊小數點後就忘記把兩邊的小數位數相加，或取概數到第一位卻忘了看第二位數字",
+                "取到小數第一位看第二位「5」，進位得約 2.9",
+                "直接把「第4章 小數」的兩個已知條件相加，不再核對題目所問的單位與數量"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：取到小數第一位看第二位「5」，進位得約 2.9。"
+            }
           },
           "factGroundingSourceId": "115-s2/g5/math#u4"
         },
@@ -686,7 +726,17 @@
             ],
             "commonErrorContrast": "常見錯誤：只看數字 350 最大就誤選 350 公畝，忘了不同單位不能直接比數字。",
             "selfExplanationPrompt": "想一想：3.45 公噸等於多少公斤？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "只看數字 350 最大就誤選 350 公畝，忘了不同單位不能直接比數字",
+                "忽略前一步整理的算式關係，只憑直覺估計一個接近的數值作為結論",
+                "比較大小：5 公頃 > 4 公頃 > 3.5 公頃，所以 0.05 平方公里最大"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：比較大小：5 公頃 > 4 公頃 > 3.5 公頃，所以 0.05 平方公里最大。"
+            }
           },
           "factGroundingSourceId": "115-s2/g5/math#u5"
         },
@@ -819,7 +869,17 @@
             ],
             "commonErrorContrast": "常見錯誤：把 125 分鐘誤當作 1 小時 25 分鐘（用了 100 進位），或把 32 小時誤進位成 1 日 2 小時。",
             "selfExplanationPrompt": "想一想：32 小時換算成幾日幾小時，要除以 24 還是 60？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "加進小時：5 + 2 = 7 小時 5 分鐘",
+                "把 125 分鐘誤當作 1 小時 25 分鐘（用了 100 進位），或把 32 小時誤進位成 1 日 2 小時",
+                "把中間步驟得到的數值直接當作最終答案，沒有完成最後一步合併或換算"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：加進小時：5 + 2 = 7 小時 5 分鐘。"
+            }
           },
           "factGroundingSourceId": "115-s2/g5/math#u6"
         },
@@ -976,7 +1036,17 @@
             ],
             "commonErrorContrast": "常見錯誤：直接用放入後的水位高度 14 cm 去乘以底面積，忘了要先減掉原本的水位 10 cm。",
             "selfExplanationPrompt": "想一想：如果水杯原本已經裝滿水，放進鋼珠後溢出 65 毫升的水，鋼珠體積是多少立方公分？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "直接用放入後的水位高度 14 cm 去乘以底面積，忘了要先減掉原本的水位 10 cm",
+                "相乘得上升水體積＝石頭體積：300 × 4 = 1200 立方公分",
+                "沿用上一題的運算順序，沒有依本題「第7章 容積」的條件重新列式計算"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：相乘得上升水體積＝石頭體積：300 × 4 = 1200 立方公分。"
+            }
           },
           "factGroundingSourceId": "115-s2/g5/math#u7",
           "visualSpec": {
@@ -1138,7 +1208,17 @@
             ],
             "commonErrorContrast": "常見錯誤：只算出 800 × 0.25 = 200 元就當成定價，忘了「加二成五」還要加上原本的成本 800 元。",
             "selfExplanationPrompt": "想一想：原價 1000 元的書包特價 850 元，相當於打了幾折？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "只算出 800 × 0.25 = 200 元就當成定價，忘了「加二成五」還要加上原本的成本 800 元",
+                "直接把「第8章 比率與百分率」的兩個已知條件相加，不再核對題目所問的單位與數量",
+                "加上原本成本：800 + 200 = 1000 元"
+              ],
+              "answerIndex": 2,
+              "feedback": "正確！最後一步就是：加上原本成本：800 + 200 = 1000 元。"
+            }
           },
           "factGroundingSourceId": "115-s2/g5/math#u8"
         },
@@ -1257,7 +1337,17 @@
             ],
             "commonErrorContrast": "常見錯誤：只算出三種長方形面積（15 + 10 + 6 = 31）就忘了乘以 2，或直接拿 5 × 3 × 2 = 30 當成表面積。",
             "selfExplanationPrompt": "想一想：如果正方體 6 個面都一模一樣，表面積只要先算 1 個面再乘以多少？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "三組面各有一對（共 6 面）：(15 + 10 + 6) × 2 = 31 × 2 = 62 平方公分",
+                "只算出三種長方形面積（15 + 10 + 6 = 31）就忘了乘以 2",
+                "忽略前一步整理的算式關係，只憑直覺估計一個接近的數值作為結論"
+              ],
+              "answerIndex": 0,
+              "feedback": "正確！最後一步就是：三組面各有一對（共 6 面）：(15 + 10 + 6) × 2 = 31 × 2 = 62 平方公分。"
+            }
           },
           "factGroundingSourceId": "115-s2/g5/math#u9",
           "visualSpec": {
@@ -1420,7 +1510,17 @@
             ],
             "commonErrorContrast": "常見錯誤：直接把左半邊的圖形向右「平移」過去，或誤以為長方形的對角線也是對稱軸。",
             "selfExplanationPrompt": "想一想：標準大寫英文字母 A、F、G、Z 中，哪一個是線對稱圖形？",
-            "keepStepCardVisible": false
+            "keepStepCardVisible": false,
+            "interactiveLastStep": {
+              "prompt": "依照前兩步的列式與整理，最後一步正確的做法與結果是？",
+              "options": [
+                "直接把左半邊的圖形向右「平移」過去，或誤以為長方形的對角線也是對稱軸",
+                "依照原本頂點的連接順序，把對稱點連起來",
+                "把中間步驟得到的數值直接當作最終答案，沒有完成最後一步合併或換算"
+              ],
+              "answerIndex": 1,
+              "feedback": "正確！最後一步就是：依照原本頂點的連接順序，把對稱點連起來。"
+            }
           },
           "factGroundingSourceId": "115-s2/g5/math#u10"
         },
