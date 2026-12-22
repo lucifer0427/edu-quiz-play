@@ -329,6 +329,11 @@ export function validateLessonPack(
             } else {
               seenLessonChunks.add(normChunk);
             }
+            if (/[→、：；…]$/.test(normChunk) || /\.\.\.$/.test(normChunk)) {
+              errors.push(
+                `${sceneWhere} cognitiveChunks[${idx}] 以未完標點或省略號結尾：「${normChunk}」`,
+              );
+            }
           }
           checkSeductiveTokens(chunk, `${sceneWhere} chunk`, errors);
         });
@@ -1044,6 +1049,8 @@ function main() {
   const seenLessonIds = new Set();
   let totalLessons = 0;
   let totalScenes = 0;
+  const warmupDist = [0, 0, 0, 0];
+  let warmup4OptTotal = 0;
 
   for (const filePath of files) {
     const relPath = path.relative(ROOT, filePath).replace(/\\/g, '/');
@@ -1068,9 +1075,35 @@ function main() {
     if (Array.isArray(pack.lessons)) {
       totalLessons += pack.lessons.length;
       for (const l of pack.lessons) {
-        if (Array.isArray(l.scenes)) totalScenes += l.scenes.length;
+        if (Array.isArray(l.scenes)) {
+          totalScenes += l.scenes.length;
+          for (const sc of l.scenes) {
+            if (
+              sc.componentType === 'WARMUP_CHECK' &&
+              sc.warmupCheck &&
+              Array.isArray(sc.warmupCheck.options) &&
+              sc.warmupCheck.options.length === 4 &&
+              sc.warmupCheck.answerIndex >= 0 &&
+              sc.warmupCheck.answerIndex <= 3
+            ) {
+              warmupDist[sc.warmupCheck.answerIndex] += 1;
+              warmup4OptTotal += 1;
+            }
+          }
+        }
       }
     }
+  }
+
+  if (warmup4OptTotal >= 100) {
+    warmupDist.forEach((cnt, idx) => {
+      const ratio = cnt / warmup4OptTotal;
+      if (ratio < 0.22 || ratio > 0.28) {
+        allErrors.push(
+          `暖身題 4 選 1 答案分布失衡：選項 ${['A', 'B', 'C', 'D'][idx]} 占比 ${(ratio * 100).toFixed(1)}% (${cnt}/${warmup4OptTotal})，超出 22%–28% 範圍`,
+        );
+      }
+    });
   }
 
   if (allErrors.length > 0) {

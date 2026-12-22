@@ -112,11 +112,11 @@
             "prompt": "從 999 再加 1 變成「1,000」時，英文怎麼說？",
             "options": [
               "one hundred",
-              "nine hundred and ninety",
+              "one thousand",
               "ten thousand",
-              "one thousand"
+              "nine hundred and ninety"
             ],
-            "answerIndex": 3,
+            "answerIndex": 1,
             "feedbackCorrect": "答對了！1,000 就是 one thousand。",
             "feedbackRetry": "「百」是 hundred，「千」則是 thousand 喔！"
           },
@@ -256,12 +256,12 @@
           "warmupCheck": {
             "prompt": "同學問你：\"What's wrong?\" 如果你跑步跌倒「腿痛」，該怎麼回答？",
             "options": [
-              "My leg hurts.",
-              "What day is today?",
               "Yes, I am fine.",
+              "What day is today?",
+              "My leg hurts.",
               "I like running."
             ],
-            "answerIndex": 0,
+            "answerIndex": 2,
             "feedbackCorrect": "答對了！用「My leg hurts.」清楚表達腿痛！",
             "feedbackRetry": "找一個包含「leg（腿）」和「hurts（痛）」的句子喔！"
           },
@@ -402,11 +402,11 @@
             "prompt": "想問「Tom 有沒有牙痛（a toothache）？」時，哪一個英文問句完全正確？",
             "options": [
               "Do Tom has a toothache?",
-              "Does Tom have a toothache?",
+              "Is Tom have a toothache?",
               "Does Tom has a toothache?",
-              "Is Tom have a toothache?"
+              "Does Tom have a toothache?"
             ],
-            "answerIndex": 1,
+            "answerIndex": 3,
             "feedbackCorrect": "完全正確！Does 開頭後面的動詞必須還原為原形 have！",
             "feedbackRetry": "Tom 是單數第三人稱，助動詞要用 Does，而且後面動詞要變回原形 have 喔！"
           },
@@ -545,12 +545,12 @@
           "warmupCheck": {
             "prompt": "請選出開頭皆為「ch」音組（與 chair 同音）的一組單字：",
             "options": [
-              "sheep, shirt, fish",
-              "whale, wheel, white",
               "cheese, chin, chicken",
+              "whale, wheel, white",
+              "sheep, shirt, fish",
               "sing, ring, wing"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！cheese, chin, chicken 都以 ch 開頭。",
             "feedbackRetry": "找三個單字字首都是 ch 的那一組喔！"
           },
@@ -690,11 +690,11 @@
             "prompt": "在「rice, chicken, sandwich, fish」四個食物單字中，哪一個字尾含有「sh」音組？",
             "options": [
               "rice",
-              "chicken",
+              "fish",
               "sandwich",
-              "fish"
+              "chicken"
             ],
-            "answerIndex": 3,
+            "answerIndex": 1,
             "feedbackCorrect": "答對了！fish 字尾是 sh，sandwich 字尾則是 ch。",
             "feedbackRetry": "注意看四個單字的最後兩個字母，哪一個是 sh 呢？"
           },
@@ -833,12 +833,12 @@
           "warmupCheck": {
             "prompt": "下列哪一個句子最正確地描述了「The Dragon Boat Festival（端午節）」的傳統活動？",
             "options": [
-              "People watch dragon boat races and eat rice dumplings.",
-              "People go trick-or-treating.",
               "People look for Easter eggs.",
+              "People go trick-or-treating.",
+              "People watch dragon boat races and eat rice dumplings.",
               "People decorate Christmas trees."
             ],
-            "answerIndex": 0,
+            "answerIndex": 2,
             "feedbackCorrect": "答對了！端午節看龍舟賽（dragon boat races）和吃粽子（rice dumplings）。",
             "feedbackRetry": "找找看哪一句有出現 dragon boat（龍舟）和 rice dumplings（粽子）！"
           },
@@ -938,8 +938,8 @@
           "title": "期末文法與 Phonics 總檢查",
           "narrationText": "答題前檢查問句與答句是否對應（吃什麼 vs. 誰的東西），以及單複數代名詞（It's vs. They are）是否一致。",
           "cognitiveChunks": [
-            "What would you like? 配 I'd like...",
-            "Whose ... are these? 配 They are...",
+            "What would you like? 配 I'd like ___.",
+            "Whose ... are these? 配 They are ___.",
             "whale / white 同屬 wh 音組"
           ],
           "workedExampleData": {
@@ -979,11 +979,11 @@
             "prompt": "下面哪一組兩個單字「含有相同的子音拼讀音組」？",
             "options": [
               "shop / chair",
-              "whale / white",
+              "sing / think",
               "photo / thumb",
-              "sing / think"
+              "whale / white"
             ],
-            "answerIndex": 1,
+            "answerIndex": 3,
             "feedbackCorrect": "太棒了！whale 和 white 都以 wh 開頭，屬於同一組拼讀規則！",
             "feedbackRetry": "仔細看兩個字開頭或結尾的雙字母組合是不是完全一樣喔！"
           },

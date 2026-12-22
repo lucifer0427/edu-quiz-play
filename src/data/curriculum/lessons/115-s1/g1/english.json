@@ -22,7 +22,7 @@
           "cognitiveChunks": [
             "字母順序：A、B、C",
             "打招呼說 Hello!，再見說 Goodbye!",
-            "自我介紹說 I am ..."
+            "自我介紹說 I am ___."
           ],
           "analogyAnchor": "大寫字母像爸爸媽媽高高大大的，小寫字母像小朋友小小可愛的，兩個是一對好朋友。",
           "visualSpec": {
@@ -255,12 +255,12 @@
           "warmupCheck": {
             "prompt": "走路不小心輕輕撞到同學時，要用哪一句英文說「對不起」？",
             "options": [
-              "I'm sorry.",
               "Thank you!",
+              "I'm sorry.",
               "Please.",
               "Hello!"
             ],
-            "answerIndex": 0,
+            "answerIndex": 1,
             "feedbackCorrect": "好棒！不小心撞到別人時說「I'm sorry.」很有禮貌喔！",
             "feedbackRetry": "想一想，哪一句裡面有 sorry 這個道歉的字呢？"
           },
@@ -383,11 +383,11 @@
             "prompt": "接在「D, E, F」後面的三個大寫字母是哪一組？",
             "options": [
               "A, B, C",
-              "G, H, I",
               "J, K, L",
+              "G, H, I",
               "M, N, O"
             ],
-            "answerIndex": 1,
+            "answerIndex": 2,
             "feedbackCorrect": "答對了！D, E, F 後面就是 G, H, I！",
             "feedbackRetry": "從 A 開始唱一遍到 F，接下來三個字母是誰呢？"
           },
@@ -527,11 +527,11 @@
             "prompt": "當「收納小管家」要把桌上的「書本」收整齊，「書本」的英文怎麼說？",
             "options": [
               "bag",
-              "book",
+              "stop",
               "pencil",
-              "stop"
+              "book"
             ],
-            "answerIndex": 1,
+            "answerIndex": 3,
             "feedbackCorrect": "答對了！book 就是書本！",
             "feedbackRetry": "想一想，開頭是 b、中間有兩個 oo 的那個單字喔！"
           },

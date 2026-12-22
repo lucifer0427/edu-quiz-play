@@ -1857,6 +1857,13 @@ export function generateG1S2U8AddSub2Digits(count = 6): Question[] {
       const b = randomInt(6, Math.min(39, 98 - a));
       const ans = a + b;
       const built = buildNumericOptions(ans, [ans + 10, Math.max(10, ans - 10), ans + 1], '', 10, 99);
+      const needsCarry = (a % 10) + (b % 10) >= 10;
+      const carryExp = needsCarry
+        ? `個位 ${a % 10} + ${b % 10} = ${(a % 10) + (b % 10)} 滿 10 進 1 到十位，十位 ${Math.floor(a / 10)} + ${Math.floor(b / 10)} + 1 = ${Math.floor(ans / 10)}，所以 ${a} + ${b} = ${ans}。`
+        : `個位 ${a % 10} + ${b % 10} = ${(a % 10) + (b % 10)}，十位 ${Math.floor(a / 10)} + ${Math.floor(b / 10)} = ${Math.floor(ans / 10)}，合起來 ${a} + ${b} = ${ans}。`;
+      const carryHint = needsCarry
+        ? '先算個位加個位，滿 10 記得要進位到十位喔！'
+        : '個位和個位相加、十位和十位相加，不需進位！';
       questions.push(
         makeQuestion(
           'g1s2-u8',
@@ -1864,8 +1871,8 @@ export function generateG1S2U8AddSub2Digits(count = 6): Question[] {
           i,
           `算算看：${a} + ${b} = ？`,
           built,
-          `個位和個位相加，十位和十位相加（滿 10 個一就換成 1 個十），${a} + ${b} = ${ans}。`,
-          '先算個位加個位，滿 10 記得要進位到十位喔！',
+          carryExp,
+          carryHint,
           `算算看，${a} 加 ${b} 等於多少？`,
         ),
       );
@@ -1874,6 +1881,13 @@ export function generateG1S2U8AddSub2Digits(count = 6): Question[] {
       const b = randomInt(8, a - 12);
       const ans = a - b;
       const built = buildNumericOptions(ans, [ans + 10, Math.max(1, ans - 10), ans + 1], '', 1, 99);
+      const needsBorrow = (a % 10) < (b % 10);
+      const borrowExp = needsBorrow
+        ? `個位 ${a % 10} 不夠減 ${b % 10}，從十位借 1 個十換成 10 個一再減，${a} - ${b} = ${ans}。`
+        : `個位 ${a % 10} - ${b % 10} = ${ans % 10}，十位 ${Math.floor(a / 10)} - ${Math.floor(b / 10)} = ${Math.floor(ans / 10)}，合起來 ${a} - ${b} = ${ans}。`;
+      const borrowHint = needsBorrow
+        ? '個位不夠減的時候，記得把 1 個十元換成 10 個一元再減！'
+        : '個位可以直接減，記得再把十位減十位喔！';
       questions.push(
         makeQuestion(
           'g1s2-u8',
@@ -1881,8 +1895,8 @@ export function generateG1S2U8AddSub2Digits(count = 6): Question[] {
           i,
           `算算看：${a} - ${b} = ？`,
           built,
-          `個位減個位，十位減十位（個位不夠減時，從十位借 1 個十換成 10 個一），${a} - ${b} = ${ans}。`,
-          '個位不夠減的時候，記得把 1 個十元換成 10 個一元再減！',
+          borrowExp,
+          borrowHint,
           `算算看，${a} 減 ${b} 等於多少？`,
         ),
       );

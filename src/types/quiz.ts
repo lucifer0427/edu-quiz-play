@@ -124,6 +124,8 @@ export interface Question {
   speechLang?: string;
   imageUrl?: string;
   audioUrl?: string;
+  /** 作答完成後於解析區播放之教育部本土語真人示範原音（作答前不播放以免洩題） */
+  answerAudioUrl?: string;
   visualDiagram?: VisualDiagramSpec;
   tags?: string[];
   subjectId?: SubjectId;

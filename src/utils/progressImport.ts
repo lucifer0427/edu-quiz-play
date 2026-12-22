@@ -189,6 +189,18 @@ export function validateImportedQuestion(
   ) {
     out.imageUrl = q.imageUrl.trim();
   }
+  if (
+    typeof q.audioUrl === 'string' &&
+    /^(audio\/|\.?\/|https:\/\/)/.test(q.audioUrl.trim())
+  ) {
+    out.audioUrl = q.audioUrl.trim();
+  }
+  if (
+    typeof q.answerAudioUrl === 'string' &&
+    /^(audio\/|\.?\/|https:\/\/)/.test(q.answerAudioUrl.trim())
+  ) {
+    out.answerAudioUrl = q.answerAudioUrl.trim();
+  }
   const visualDiagram = validateVisualDiagram(q.visualDiagram);
   if (visualDiagram) out.visualDiagram = visualDiagram;
   if (Array.isArray(q.tags)) {

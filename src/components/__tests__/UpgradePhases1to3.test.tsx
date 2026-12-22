@@ -297,4 +297,50 @@ describe('Phases 1-3 upgrade features', () => {
     expect(speakSpy).not.toHaveBeenCalled();
     expect(onEnd).toHaveBeenCalledTimes(1);
   });
+
+  it('WrongBook auto-refreshes stale wrongQuestionSnapshots from live curriculum pack', async () => {
+    const progress = {
+      nickname: '小勇者',
+      avatarId: 'knight',
+      xp: 0,
+      coins: 0,
+      streak: 0,
+      stageStars: {},
+      ownedItems: [],
+      customStages: [],
+      wrongQuestionIds: ['115-s1-g1-mandarin-u1-l1-q2'],
+      wrongQuestionSnapshots: {
+        '115-s1-g1-mandarin-u1-l1-q2': {
+          id: '115-s1-g1-mandarin-u1-l1-q2',
+          prompt: '舊版已過期快取題幹文字',
+          options: ['ㄦˋ', 'ㄧ', 'ㄙㄢ', 'ㄖㄣˊ'],
+          answerIndex: 1,
+          explanation: '舊版解析',
+          subjectId: 'mandarin',
+          sourceGrade: 1,
+          sourceSemester: 1,
+        },
+      },
+      wrongQuestionStats: {},
+      lessonCompletions: {},
+      totalCorrect: 0,
+      totalAnswered: 0,
+      bestCombo: 0,
+      soundEnabled: false,
+    } as unknown as PlayerProgress;
+
+    render(
+      <WrongBook
+        progress={progress}
+        onStartWrongReview={vi.fn()}
+        onRemoveWrongId={vi.fn()}
+      />,
+    );
+
+    const refreshed = await screen.findAllByText(
+      /國字「一」（如：一個、第一）的正確注音是哪一個/,
+    );
+    expect(refreshed.length).toBeGreaterThan(0);
+    expect(screen.queryByText(/舊版已過期快取題幹文字/)).not.toBeInTheDocument();
+  });
 });

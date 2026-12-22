@@ -113,11 +113,11 @@
             "prompt": "數字「19」與「20」的正確英文拼法分別是哪一組？",
             "options": [
               "ninety / twenteen",
-              "nine / twelve",
               "nineteen / twenty",
+              "nine / twelve",
               "nineteen / twenteen"
             ],
-            "answerIndex": 2,
+            "answerIndex": 1,
             "feedbackCorrect": "答對了！19 是 nineteen，20 是 twenty。",
             "feedbackRetry": "19 字尾是 -teen，到了 20 要換成 twenty 喔！"
           },
@@ -252,17 +252,17 @@
           "title": "進場前暖身確認",
           "narrationText": "問天氣時要說 How's the weather?，回答時記得用 It's 開頭再接天氣形容詞喔！先做這題暖身確認主詞和單字，再進場挑戰吧！",
           "cognitiveChunks": [
-            "問天氣用 How's the weather?，回答用 It's ..."
+            "問天氣用 How's the weather?，回答用 It's ___."
           ],
           "warmupCheck": {
             "prompt": "當同學問你 \"How's the weather?\"，外面正在下雨時要怎麼回答？",
             "options": [
               "I'm rainy.",
               "It's sunny.",
-              "Yes, I am.",
-              "It's rainy."
+              "It's rainy.",
+              "Yes, I am."
             ],
-            "answerIndex": 3,
+            "answerIndex": 2,
             "feedbackCorrect": "答對了！回答天氣用 It's，下雨天是 rainy，合起來是 It's rainy.",
             "feedbackRetry": "記得描述天氣要用「It's」開頭，rain（雨）變成 rainy 喔！"
           },
@@ -402,12 +402,12 @@
           "warmupCheck": {
             "prompt": "當同學問你 \"Are you thirsty?\"，如果你真的很渴，要怎麼回答？",
             "options": [
-              "Yes, I am.",
+              "Yes, it is.",
               "Yes, you are.",
               "No, I'm not.",
-              "Yes, it is."
+              "Yes, I am."
             ],
-            "answerIndex": 0,
+            "answerIndex": 3,
             "feedbackCorrect": "完全正確！對方問 you，自己回答時要用 Yes, I am.。",
             "feedbackRetry": "別人問你「Are you ...?」，回答時主詞要換成「我（I）」喔！"
           },
@@ -455,8 +455,8 @@
           "title": "統整比較：天氣問答 vs. 感覺問答",
           "narrationText": "Review 1 把前兩個單元串起來：大熱天時常會口渴（It's hot and sunny! I'm thirsty.）。把「天氣用 It」和「感覺用 I」分清楚就不會混亂。",
           "cognitiveChunks": [
-            "天氣：How's the weather? → It's ...",
-            "感覺：Are you ...? → Yes, I am. / I'm ...",
+            "天氣：How's the weather? → It's ___.",
+            "感覺：Are you ...? → Yes, I am. / I'm ___.",
             "數字 16–20 與子音 s-/z-, b-/p-, c-/g-"
           ],
           "analogyAnchor": "天氣是外在環境，主詞派「It」當代表；感覺是自己的心情或身體狀況，主詞派「I」當代表。",
@@ -548,12 +548,12 @@
           "warmupCheck": {
             "prompt": "想表達「天氣多雲」和「我很開心」，下列哪一組句子完全正確？",
             "options": [
-              "I'm cloudy. / It's happy.",
               "It's cloudy. / I'm happy.",
+              "I'm cloudy. / It's happy.",
               "They're cloudy. / You're happy.",
               "It's happy. / I'm cloudy."
             ],
-            "answerIndex": 1,
+            "answerIndex": 0,
             "feedbackCorrect": "完全正確！天氣用 It's cloudy.，自己的感覺用 I'm happy.。",
             "feedbackRetry": "記得「天氣用 It、感覺用 I」，檢查看看有沒有對調喔！"
           },
@@ -601,7 +601,7 @@
           "title": "單數「這個」vs. 複數「這些」食物水果",
           "narrationText": "指著近處一個食物問「What's this? / It's a/an ...」；指著近處兩個以上時，要換成複數句型「What are these? / They're ...」。",
           "cognitiveChunks": [
-            "單數近物：this → It's a/an ...",
+            "單數近物：this → It's a/an ___.",
             "複數近物：these → They're ... + 名詞加 s",
             "疑問句：Are these ...? → Yes, they are."
           ],
@@ -695,11 +695,11 @@
             "prompt": "想表達「這些是葡萄」，下列哪一個英文句子完全正確？",
             "options": [
               "This is grapes.",
-              "These are a grapes.",
               "These are grapes.",
+              "These are a grapes.",
               "It's grapes."
             ],
-            "answerIndex": 2,
+            "answerIndex": 1,
             "feedbackCorrect": "答對了！複數指示代名詞 These 搭配 are 和複數名詞 grapes。",
             "feedbackRetry": "複數「這些」要用 These are，而且不可加上單數的 a 喔！"
           },
@@ -841,10 +841,10 @@
             "options": [
               "No, I am.",
               "Yes, it is.",
-              "Yes, I don't.",
-              "No, thank you."
+              "No, thank you.",
+              "Yes, I don't."
             ],
-            "answerIndex": 3,
+            "answerIndex": 2,
             "feedbackCorrect": "完全正確！禮貌婉拒別人提供的食物或飲料時，說 No, thank you.。",
             "feedbackRetry": "拒絕別人的好意時要加上感謝，是「No, thank you.」喔！"
           },
@@ -984,12 +984,12 @@
           "warmupCheck": {
             "prompt": "為什麼問「你餓了嗎？」說 \"Are you hungry?\"，問「你想要一些水嗎？」卻說 \"Do you want some water?\"？",
             "options": [
-              "因為 hungry 是形容詞配 Are",
+              "因為早上用 Are，下午用 Do",
               "因為只有水才需要用 Do",
               "兩者可以隨便交換使用",
-              "因為早上用 Are，下午用 Do"
+              "因為 hungry 是形容詞配 Are"
             ],
-            "answerIndex": 0,
+            "answerIndex": 3,
             "feedbackCorrect": "完全正確！抓到這個詞性規則，英文疑問句就再也不會用錯囉！",
             "feedbackRetry": "比較看看兩個句子裡關鍵字「hungry（形容詞）」和「want（動詞）」的詞性差異喔！"
           },

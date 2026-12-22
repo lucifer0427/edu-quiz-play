@@ -111,12 +111,12 @@
           "warmupCheck": {
             "prompt": "下面哪一組英文字母的大小寫配對「完全正確」？",
             "options": [
-              "G - g",
-              "M - w",
               "P - q",
+              "M - w",
+              "G - g",
               "B - d"
             ],
-            "answerIndex": 0,
+            "answerIndex": 2,
             "feedbackCorrect": "答對了！G 的小寫就是 g。",
             "feedbackRetry": "注意 b/d 和 p/q 是不同的字母喔，M 的小寫則是 m 不是 w。"
           },
@@ -239,11 +239,11 @@
             "prompt": "想知道新朋友今年幾歲，應該用哪一句英文提問？",
             "options": [
               "What color is it?",
-              "How old are you?",
+              "Happy birthday!",
               "Thank you!",
-              "Happy birthday!"
+              "How old are you?"
             ],
-            "answerIndex": 1,
+            "answerIndex": 3,
             "feedbackCorrect": "答對了！用「How old are you?」詢問對方幾歲。",
             "feedbackRetry": "問年齡的句子裡會有「old（幾歲）」這個字喔！"
           },
@@ -382,12 +382,12 @@
           "warmupCheck": {
             "prompt": "快到午餐時間肚子好餓，下面哪一句英文表示「我肚子餓了」？",
             "options": [
-              "I am happy.",
-              "I am eight.",
               "I am hungry.",
+              "I am eight.",
+              "I am happy.",
               "I am fine."
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "答對了！hungry 就是「肚子餓的」。",
             "feedbackRetry": "happy 是開心、eight 是八歲、fine 是很好，哪一個才是「餓了」呢？"
           },
@@ -527,11 +527,11 @@
             "prompt": "同學問你「How are you?」時，下面哪一個回答最有禮貌且正確？",
             "options": [
               "I am ten.",
-              "Happy birthday!",
+              "I am fine, thank you.",
               "It is a ball.",
-              "I am fine, thank you."
+              "Happy birthday!"
             ],
-            "answerIndex": 3,
+            "answerIndex": 1,
             "feedbackCorrect": "答對了！回答「I am fine, thank you.」既禮貌又道地。",
             "feedbackRetry": "「How are you?」是在問你好不好，不是問幾歲喔！"
           },
@@ -581,7 +581,7 @@
           "cognitiveChunks": [
             "ball（球）、doll（洋娃娃）",
             "kite（風箏）、robot（機器人）",
-            "問：What is this? 答：It is a ..."
+            "問：What is this? 答：It is a ___."
           ],
           "analogyAnchor": "在玩具店看到沒見過的新玩具，指著它問「What is this?」，店員就會用「It is a ...」介紹給你。",
           "visualSpec": {
@@ -670,12 +670,12 @@
           "warmupCheck": {
             "prompt": "天氣晴朗微風吹來，適合去公園放飛天空的玩具「風箏」英文是什麼？",
             "options": [
-              "kite",
-              "doll",
               "car",
+              "doll",
+              "kite",
               "ball"
             ],
-            "answerIndex": 0,
+            "answerIndex": 2,
             "feedbackCorrect": "答對了！kite 就是風箏。",
             "feedbackRetry": "ball 是球、doll 是洋娃娃、car 是車子，剩下一種就是風箏喔！"
           },
@@ -815,11 +815,11 @@
             "prompt": "晴朗天空的「藍色」和向日葵的「黃色」，英文分別是哪一組？",
             "options": [
               "red and green",
-              "blue and yellow",
+              "green and blue",
               "black and white",
-              "green and blue"
+              "blue and yellow"
             ],
-            "answerIndex": 1,
+            "answerIndex": 3,
             "feedbackCorrect": "答對了！blue 是藍色、yellow 是黃色。",
             "feedbackRetry": "red 和 green 是聖誕節常見的紅和綠喔，再找找藍色與黃色！"
           },
@@ -869,7 +869,7 @@
           "cognitiveChunks": [
             "字母尾段順序：U, V, W, X, Y, Z",
             "四大主題：數字、情緒、玩具、顏色",
-            "問物答 It is ...、問歲答 I am ..."
+            "問物答 It is ...、問歲答 I am ___."
           ],
           "analogyAnchor": "把單字放進「數字盒、情緒盒、玩具盒、顏色盒」四個收納箱，考前複習一下就全部找得到。",
           "visualSpec": {
@@ -958,12 +958,12 @@
           "warmupCheck": {
             "prompt": "下面哪一組英文單字全部都屬於「常見顏色（Colors）」？",
             "options": [
-              "ball, doll, kite, car",
-              "happy, sad, angry, tired",
               "red, blue, yellow, green",
+              "happy, sad, angry, tired",
+              "ball, doll, kite, car",
               "six, seven, eight, nine"
             ],
-            "answerIndex": 2,
+            "answerIndex": 0,
             "feedbackCorrect": "太棒了！red, blue, yellow, green 都是顏色單字，準備好挑戰 Review 2 了！",
             "feedbackRetry": "第一組是玩具、第三組是情緒、第四組是數字喔，哪一組才是顏色呢？"
           },

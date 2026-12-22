@@ -1729,7 +1729,39 @@ export function BattleArena({
                     const isLocalLang =
                       stage.subjectId === 'hakka' ||
                       stage.subjectId === 'minnan';
-                    if (isLocalLang && !currentQuestion.audioUrl) {
+                    const demoAudioUrl =
+                      currentQuestion.audioUrl || currentQuestion.answerAudioUrl;
+                    if (isLocalLang && demoAudioUrl) {
+                      return (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            speakText(
+                              currentQuestion.answerSpeechText ||
+                                currentQuestion.explanation,
+                              stage.subjectId === 'hakka' ||
+                                stage.subjectId === 'minnan'
+                                ? 'zh-TW'
+                                : currentQuestion.speechLang || 'zh-TW',
+                              {
+                                grade: stageGrade,
+                                slowMode: speechSlowMode,
+                                audioUrl: demoAudioUrl,
+                              },
+                            )
+                          }
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-violet-300 bg-white px-3 py-1.5 text-xs font-black text-violet-800 shadow-2xs hover:bg-violet-50"
+                        >
+                          <Volume2 className="h-3.5 w-3.5" />
+                          <span>
+                            {currentQuestion.audioUrl
+                              ? '🔊 聽教育部真人原音'
+                              : '🔊 聽核心詞原音'}
+                          </span>
+                        </button>
+                      );
+                    }
+                    if (isLocalLang && !demoAudioUrl) {
                       const dictUrl =
                         stage.subjectId === 'hakka'
                           ? 'https://hakka.dict.edu.tw/'
@@ -1762,7 +1794,7 @@ export function BattleArena({
                           speakText(postSpeech.text, postSpeech.lang, {
                             grade: stageGrade,
                             slowMode: speechSlowMode,
-                            audioUrl: currentQuestion.audioUrl,
+                            audioUrl: demoAudioUrl,
                           })
                         }
                         className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-violet-300 bg-white px-3 py-1.5 text-xs font-black text-violet-800 shadow-2xs hover:bg-violet-50"

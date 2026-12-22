@@ -703,15 +703,67 @@ for (const [tail, count] of distractorTailCounts.entries()) {
 const DANGLING_OPT_END_RE =
   /(?:不僅|而且|但是|因為|所以|如果|或是|以及|怎麼花|未經正當法律程序|為了|透過)$/;
 const DANGLING_NOT_ONLY_RE = /^不僅/;
-const FACTUAL_REGRESSION_RE = /(高雄山界|花蓮礁溪溫泉)/;
+const FACTUAL_REGRESSION_RE =
+  /(高雄山界|花蓮礁溪溫泉|花蓮礁溪|嘉南大圳[^。！？]*濁水溪|二十歲選舉罷免創制複決)/;
 for (const file of walkJsonFiles(PACKS_DIR)) {
   const pack = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const isComputerPack = path.basename(file) === 'computer.json';
+  const isMathPack = path.basename(file) === 'math.json';
   for (const stage of pack.stages || []) {
     for (const q of stage.questions || []) {
       const exp = String(q.explanation ?? '');
       const opts = Array.isArray(q.options) ? q.options : [];
       if (FACTUAL_REGRESSION_RE.test(`${q.prompt ?? ''}${opts.join('')}${exp}`)) {
-        errors.push(`[${q.id}] 偵測到已修正之地理事實回歸（高雄山界／花蓮礁溪溫泉）`);
+        errors.push(`[${q.id}] 偵測到已修正之事實錯誤回歸`);
+      }
+      if (typeof q.passage === 'string' && /(?:連結前幕原理|前幕)/.test(q.passage)) {
+        errors.push(`[${q.id}] passage 殘留微課程內部用語（前幕）`);
+      }
+      if (typeof q.answerAudioUrl === 'string' && q.answerAudioUrl.trim() !== '') {
+        const audioAbs = path.join(ROOT, 'public', q.answerAudioUrl.trim().replace(/^\//, ''));
+        if (!fs.existsSync(audioAbs) || fs.statSync(audioAbs).size <= 1024) {
+          errors.push(`[${q.id}] answerAudioUrl 指向不存在或損毀音檔：${q.answerAudioUrl}`);
+        }
+      }
+      for (const rawOpt of opts) {
+        const o = String(rawOpt ?? '').trim();
+        if (o.endsWith('→')) {
+          errors.push(`[${q.id}] 選項以未完成箭頭「→」結尾：「${o}」`);
+        }
+        if (o.length > 1 && /[：；]$/.test(o)) {
+          errors.push(`[${q.id}] 選項以未完成標點結尾：「${o}」`);
+        }
+        if (!isComputerPack && /(?<!…)…$/.test(o)) {
+          errors.push(`[${q.id}] 選項以單一截斷省略號「…」結尾：「${o}」`);
+        }
+      }
+      if (q.distractorNotes && typeof q.distractorNotes === 'object') {
+        for (const [noteIdx, rawNote] of Object.entries(q.distractorNotes)) {
+          const note = String(rawNote ?? '');
+          if (/(?<!…)…(?!…)/.test(note)) {
+            errors.push(`[${q.id}] distractorNotes[${noteIdx}] 含單一截斷省略號「…」`);
+          }
+          if (isMathPack) {
+            if (
+              pack.grade <= 2 &&
+              /(?:量角器|銳角|鈍角|對稱軸|先乘除後加減|面積是乘積|通分)/.test(note)
+            ) {
+              errors.push(`[${q.id}] 低年級數學 distractorNotes[${noteIdx}] 含超綱術語`);
+            } else if (pack.grade === 3 && /(?:量角器|對稱軸|通分)/.test(note)) {
+              errors.push(`[${q.id}] 三年級數學 distractorNotes[${noteIdx}] 含超綱術語`);
+            }
+          }
+        }
+      }
+      if (isMathPack && exp.includes('個位不夠減時，從十位借 1')) {
+        const subM = String(q.prompt ?? '').match(/(\d+)\s*[-－−]\s*(\d+)/);
+        if (subM) {
+          const a = Number(subM[1]);
+          const b = Number(subM[2]);
+          if (a >= b && a < 1000 && a % 10 >= b % 10) {
+            errors.push(`[${q.id}] 減法題 ${a}-${b} 無須借位卻寫「個位不夠減時，從十位借 1」`);
+          }
+        }
       }
       if (exp.includes('（完整重點：')) {
         const ans = String(opts[q.answerIndex] ?? '').trim();
@@ -723,6 +775,13 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
         }
       }
     }
+  }
+}
+for (const file of walkJsonFiles(LESSONS_DIR)) {
+  const rel = path.relative(ROOT, file).replace(/\\/g, '/');
+  const raw = fs.readFileSync(file, 'utf8');
+  if (FACTUAL_REGRESSION_RE.test(raw)) {
+    errors.push(`微課程偵測到已修正之事實錯誤回歸：${rel}`);
   }
 }
 

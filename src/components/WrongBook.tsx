@@ -11,6 +11,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { loadQuizPack } from '../data/curriculum/loader';
 import { BUILTIN_STAGES } from '../data/quizzes';
 import { SUBJECT_META, SUBJECT_ORDER } from '../data/subjects';
 import type {
@@ -161,6 +162,98 @@ export function WrongBook({
     }
   }, [subjectFilter, focusFilter, reviewCap]);
 
+  const [liveQuestionMap, setLiveQuestionMap] = useState<Map<string, Question>>(
+    () => new Map(),
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    const needed = new Map<
+      string,
+      { semester: Semester; grade: Grade; subjectId: Exclude<SubjectId, 'custom'> }
+    >();
+    const targetIds = new Set<string>();
+
+    for (const id of progress.wrongQuestionIds) {
+      const snap = progress.wrongQuestionSnapshots?.[id];
+      const idMatch = /^115-s([12])-g([1-6])-([a-z-]+)-/.exec(id);
+      const semester = snap?.sourceSemester ?? (idMatch ? (Number(idMatch[1]) as Semester) : undefined);
+      const grade = snap?.sourceGrade ?? (idMatch ? (Number(idMatch[2]) as Grade) : undefined);
+      const rawSubject = snap?.subjectId ?? (idMatch ? idMatch[3] : undefined);
+      if (
+        (semester === 1 || semester === 2) &&
+        grade &&
+        grade >= 1 &&
+        grade <= 6 &&
+        rawSubject &&
+        rawSubject !== 'custom'
+      ) {
+        const subjectId = rawSubject as Exclude<SubjectId, 'custom'>;
+        const key = `115-s${semester}-g${grade}-${subjectId}`;
+        needed.set(key, { semester, grade, subjectId });
+        targetIds.add(id);
+      }
+    }
+
+    if (needed.size === 0) return;
+
+    Promise.all(
+      [...needed.values()].map(async ({ semester, grade, subjectId }) => {
+        try {
+          const pack = await loadQuizPack(115, semester, grade, subjectId);
+          return { pack, semester, grade, subjectId };
+        } catch {
+          return { pack: null, semester, grade, subjectId };
+        }
+      }),
+    ).then((results) => {
+      if (cancelled) return;
+      const next = new Map<string, Question>();
+      for (const { pack, semester, grade, subjectId } of results) {
+        if (!pack) continue;
+        for (const st of pack.stages ?? []) {
+          for (const q of st.questions ?? []) {
+            if (targetIds.has(q.id)) {
+              next.set(q.id, {
+                ...q,
+                subjectId: q.subjectId ?? subjectId,
+                stageTitle: q.stageTitle ?? st.title,
+                sourceGrade: q.sourceGrade ?? grade,
+                sourceSemester: q.sourceSemester ?? semester,
+                sourceStageId: q.sourceStageId ?? st.id,
+              });
+            }
+          }
+        }
+      }
+      if (next.size > 0) {
+        setLiveQuestionMap((prev) => {
+          let changed = next.size !== prev.size;
+          if (!changed) {
+            for (const [k, v] of next) {
+              const old = prev.get(k);
+              if (
+                !old ||
+                old.prompt !== v.prompt ||
+                old.explanation !== v.explanation ||
+                old.audioUrl !== v.audioUrl ||
+                old.answerAudioUrl !== v.answerAudioUrl
+              ) {
+                changed = true;
+                break;
+              }
+            }
+          }
+          return changed ? next : prev;
+        });
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [progress.wrongQuestionIds, progress.wrongQuestionSnapshots]);
+
   const wrongItems = useMemo(() => {
     const now = new Date();
     const fallbackLookup = new Map<
@@ -181,7 +274,18 @@ export function WrongBook({
     for (const id of progress.wrongQuestionIds) {
       const snap = progress.wrongQuestionSnapshots?.[id];
       const fallback = fallbackLookup.get(id);
-      const question = snap ?? fallback?.question;
+      const live = liveQuestionMap.get(id);
+      const question = live
+        ? {
+            ...snap,
+            ...live,
+            subjectId: snap?.subjectId ?? live.subjectId ?? fallback?.subjectId,
+            stageTitle: snap?.stageTitle ?? live.stageTitle ?? fallback?.stageTitle,
+            sourceGrade: snap?.sourceGrade ?? live.sourceGrade,
+            sourceSemester: snap?.sourceSemester ?? live.sourceSemester,
+            sourceStageId: snap?.sourceStageId ?? live.sourceStageId,
+          }
+        : snap ?? fallback?.question;
       if (!question) continue;
 
       const card = progress.fsrsCards?.[id];
@@ -192,11 +296,11 @@ export function WrongBook({
 
       items.push({
         question,
-        subjectId: snap?.subjectId ?? fallback?.subjectId ?? 'custom',
-        stageTitle: snap?.stageTitle ?? fallback?.stageTitle,
-        sourceGrade: snap?.sourceGrade,
-        sourceSemester: snap?.sourceSemester,
-        sourceStageId: snap?.sourceStageId,
+        subjectId: snap?.subjectId ?? live?.subjectId ?? fallback?.subjectId ?? 'custom',
+        stageTitle: snap?.stageTitle ?? live?.stageTitle ?? fallback?.stageTitle,
+        sourceGrade: snap?.sourceGrade ?? live?.sourceGrade,
+        sourceSemester: snap?.sourceSemester ?? live?.sourceSemester,
+        sourceStageId: snap?.sourceStageId ?? live?.sourceStageId,
         card,
         mistakeCount,
         reasonTag: progress.wrongReasonTags?.[id],
@@ -217,6 +321,7 @@ export function WrongBook({
 
     return items;
   }, [
+    liveQuestionMap,
     progress.customStages,
     progress.fsrsCards,
     progress.wrongMistakeCounts,
@@ -669,31 +774,51 @@ export function WrongBook({
                         <span>回看微課</span>
                       </button>
                     )}
-                    {speechAvailable && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const preSpeech = resolvePreAnswerSpeech(q, subjectId);
-                          const itemGrade =
-                            item.sourceGrade ?? progress.selectedGrade ?? 5;
-                          const slowMode =
-                            progress.speechRateMode === 'slow' || itemGrade <= 2;
-                          const isLocalLang =
-                            subjectId === 'hakka' || subjectId === 'minnan';
-                          speakText(preSpeech.text, preSpeech.lang, {
-                            grade: itemGrade,
-                            slowMode,
-                            audioUrl: q.audioUrl,
-                            bilingual: !isLocalLang,
-                          });
-                        }}
-                        className="min-h-[40px] min-w-[40px] rounded-xl bg-violet-50 p-2 text-violet-600 hover:bg-violet-100"
-                        title="朗讀題目"
-                        aria-label="朗讀題目"
-                      >
-                        <Volume2 className="h-4 w-4" />
-                      </button>
-                    )}
+                    {(speechAvailable || Boolean(q.audioUrl)) && (() => {
+                      const isLocalLang =
+                        subjectId === 'hakka' || subjectId === 'minnan';
+                      const isMandarinFallback = isLocalLang && !q.audioUrl;
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const preSpeech = resolvePreAnswerSpeech(q, subjectId);
+                            const itemGrade =
+                              item.sourceGrade ?? progress.selectedGrade ?? 5;
+                            const slowMode =
+                              progress.speechRateMode === 'slow' || itemGrade <= 2;
+                            speakText(preSpeech.text, preSpeech.lang, {
+                              grade: itemGrade,
+                              slowMode,
+                              audioUrl: q.audioUrl,
+                              bilingual: !isLocalLang,
+                            });
+                          }}
+                          className={`inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-1 rounded-xl px-2.5 py-2 text-xs font-black ${
+                            isMandarinFallback
+                              ? 'border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
+                              : 'bg-violet-50 text-violet-600 hover:bg-violet-100'
+                          }`}
+                          title={
+                            isMandarinFallback
+                              ? '華語讀題（非母語原音）'
+                              : q.audioUrl
+                                ? '播放母語原音'
+                                : '朗讀題目'
+                          }
+                          aria-label={
+                            isMandarinFallback
+                              ? '華語讀題（非母語原音）'
+                              : q.audioUrl
+                                ? '播放母語原音'
+                                : '朗讀題目'
+                          }
+                        >
+                          <Volume2 className="h-4 w-4" />
+                          {isMandarinFallback && <span>華語讀題</span>}
+                        </button>
+                      );
+                    })()}
                     {isMastered ? (
                       <button
                         type="button"
@@ -768,6 +893,65 @@ export function WrongBook({
                     <div className="mt-2.5 rounded-xl bg-amber-50 px-3.5 py-2.5 text-sm font-medium text-amber-900">
                       <span className="font-black">小老師解析：</span>
                       {q.explanation}
+                      {(() => {
+                        const demoAudioUrl = q.answerAudioUrl || q.audioUrl;
+                        const isLocalLang =
+                          subjectId === 'hakka' || subjectId === 'minnan';
+                        if (isLocalLang && demoAudioUrl) {
+                          return (
+                            <div className="mt-2">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const itemGrade =
+                                    item.sourceGrade ?? progress.selectedGrade ?? 5;
+                                  const slowMode =
+                                    progress.speechRateMode === 'slow' ||
+                                    itemGrade <= 2;
+                                  speakText(
+                                    q.answerSpeechText || q.explanation,
+                                    'zh-TW',
+                                    {
+                                      grade: itemGrade,
+                                      slowMode,
+                                      audioUrl: demoAudioUrl,
+                                    },
+                                  );
+                                }}
+                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-violet-300 bg-white px-3 py-1.5 text-xs font-black text-violet-800 hover:bg-violet-50"
+                              >
+                                <Volume2 className="h-3.5 w-3.5" />
+                                <span>
+                                  {q.audioUrl ? '🔊 原音示範' : '🔊 核心詞原音'}
+                                </span>
+                              </button>
+                            </div>
+                          );
+                        }
+                        if (isLocalLang && !demoAudioUrl) {
+                          const dictUrl =
+                            subjectId === 'hakka'
+                              ? 'https://hakka.dict.edu.tw/'
+                              : 'https://sutian.moe.edu.tw/';
+                          return (
+                            <div className="mt-2">
+                              <a
+                                href={dictUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-xs font-black text-amber-800 hover:bg-amber-50"
+                              >
+                                <span>
+                                  {subjectId === 'hakka'
+                                    ? '📖 查教育部客語辭典發音'
+                                    : '📖 查教育部臺語辭典發音'}
+                                </span>
+                              </a>
+                            </div>
+                          );
+                        }
+                        return null;
+                      })()}
                     </div>
                     {q.distractorNotes &&
                       Object.entries(q.distractorNotes).some(
