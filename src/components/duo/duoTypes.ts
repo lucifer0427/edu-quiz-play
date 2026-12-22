@@ -27,6 +27,7 @@ export interface PlayerState {
   score: number;
   combo: number;
   feedback: 'correct' | 'wrong' | null;
+  pickedIdx?: number | null;
 }
 
 export interface SpeedRoundState {

@@ -101,4 +101,35 @@ const clockSkewStats = getTodayStudyStats(
 assert.equal(clockSkewStats.streakDays, 3);
 assert.equal(getTodayStudyStats(DEFAULT_PROGRESS, day1).graceAvailable, false);
 
-console.log('每日學習任務與連續打卡測試通過（日期切換 / 連續天數 / 單日保護與斷簽重置 / JSON 還原）');
+// Stale persisted studyStreakDays must reconcile against dailyHistory gaps
+const dec22 = new Date(2026, 11, 22, 16, 0, 0);
+const reconciledStats = getTodayStudyStats(
+  {
+    ...DEFAULT_PROGRESS,
+    studyStreakDays: 2,
+    lastStudyDate: '2026-12-22',
+    dailyActivity: {
+      date: '2026-12-22',
+      answeredCount: 79,
+      lessonsCompleted: 0,
+      reviewsCompleted: 0,
+    },
+    dailyHistory: {
+      '2026-12-22': { answered: 79, correct: 70 },
+    },
+  },
+  dec22,
+);
+assert.equal(reconciledStats.streakDays, 1);
+assert.equal(reconciledStats.graceUsedInStreak, false);
+
+// Lesson-only day records studied=true in dailyHistory so consecutive streak survives
+let lessonProgress = { ...DEFAULT_PROGRESS };
+Object.assign(
+  lessonProgress,
+  recordDailyStudyActivity(lessonProgress, { lessonCompleted: true }, day1),
+);
+assert.equal(lessonProgress.dailyHistory?.['2026-11-20']?.studied, true);
+assert.equal(getTodayStudyStats(lessonProgress, day2).streakDays, 1);
+
+console.log('每日學習任務與連續打卡測試通過（日期切換 / 連續天數 / 歷史對帳 / 單日保護與斷簽重置 / JSON 還原）');

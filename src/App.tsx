@@ -1482,6 +1482,11 @@ export function App() {
             onAwardCoins={handleAwardCoins}
             onClose={() => {
               setDuoOpen(false);
+              setActiveBattle(null);
+              setActiveLesson(null);
+              if (activeMockExam?.submitted) {
+                setActiveMockExam(null);
+              }
               setActiveTab('map');
             }}
           />

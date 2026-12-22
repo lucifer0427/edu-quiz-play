@@ -833,13 +833,13 @@
           "warmupCheck": {
             "prompt": "下列哪一個句子最正確地描述了「The Dragon Boat Festival（端午節）」的傳統活動？",
             "options": [
-              "People look for Easter eggs.",
+              "Watch boat races, eat zongzi.",
               "People go trick-or-treating.",
-              "People watch dragon boat races and eat rice dumplings.",
-              "People decorate Christmas trees."
+              "People look for Easter eggs.",
+              "People decorate X-mas trees."
             ],
-            "answerIndex": 2,
-            "feedbackCorrect": "答對了！端午節看龍舟賽（dragon boat races）和吃粽子（rice dumplings）。",
+            "answerIndex": 0,
+            "feedbackCorrect": "答對了！端午節看龍舟賽（dragon boat races）和吃粽子（rice dumplings）。 （完整句子：People watch dragon boat races and eat rice dumplings.）",
             "feedbackRetry": "找找看哪一句有出現 dragon boat（龍舟）和 rice dumplings（粽子）！"
           },
           "factGroundingSourceId": "115-s2/g5/english#u5",
@@ -847,13 +847,13 @@
             {
               "prompt": "下列哪一個句子最正確地描述了「The Dragon Boat Festival（端午節）」的傳統活動？",
               "options": [
-                "People watch dragon boat races and eat rice dumplings.",
+                "Watch boat races, eat zongzi.",
                 "People go trick-or-treating.",
                 "People look for Easter eggs.",
-                "People decorate Christmas trees."
+                "People decorate X-mas trees."
               ],
               "answerIndex": 0,
-              "feedbackCorrect": "答對了！端午節看龍舟賽（dragon boat races）和吃粽子（rice dumplings）。",
+              "feedbackCorrect": "答對了！端午節看龍舟賽（dragon boat races）和吃粽子（rice dumplings）。 （完整句子：People watch dragon boat races and eat rice dumplings.）",
               "feedbackRetry": "找找看哪一句有出現 dragon boat（龍舟）和 rice dumplings（粽子）！"
             },
             {
@@ -1004,10 +1004,10 @@
             {
               "prompt": "服務生問你：\"What would you like for dinner?\" 哪一個回答最合乎情境？",
               "options": [
-                "I'd like some noodles, please.",
-                "It's Amy's cap.",
-                "Yes, I do.",
-                "It's under the table."
+                "I want noodles, please.",
+                "Yes, it is Amy's cap.",
+                "Yes, I like it a lot.",
+                "It is under the table."
               ],
               "answerIndex": 0,
               "feedbackCorrect": "答對了！點餐問晚餐想吃什麼，回答 I'd like + 食物最自然。",

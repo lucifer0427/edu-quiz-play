@@ -17,6 +17,8 @@ interface DuoSetupPanelProps {
   gradeB: Grade;
   nameA: string;
   nameB: string;
+  nameErrorA?: string | null;
+  nameErrorB?: string | null;
   loading: boolean;
   onChangeMode: (mode: DuoMode) => void;
   onChangeSubject: (subject: DuoSubject) => void;
@@ -37,6 +39,8 @@ export function DuoSetupPanel({
   gradeB,
   nameA,
   nameB,
+  nameErrorA,
+  nameErrorB,
   loading,
   onChangeMode,
   onChangeSubject,
@@ -139,7 +143,7 @@ export function DuoSetupPanel({
                       onChangeNameA(pf.nickname);
                       if (pf.defaultGrade) onChangeGradeA(pf.defaultGrade);
                     }}
-                    className="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-bold text-sky-700 shadow-xs hover:bg-sky-100"
+                    className="rounded-md bg-white px-2 py-1 text-xs font-bold text-sky-700 shadow-xs hover:bg-sky-100"
                   >
                     {pf.nickname}
                   </button>
@@ -153,8 +157,16 @@ export function DuoSetupPanel({
             onChange={(e) => onChangeNameA(e.target.value)}
             maxLength={10}
             aria-label="玩家 A 暱稱"
-            className="mb-2 w-full rounded-xl border border-sky-200 bg-white px-3 py-1.5 text-sm font-bold text-slate-800"
+            aria-invalid={Boolean(nameErrorA)}
+            className={`w-full rounded-xl border bg-white px-3 py-1.5 text-sm font-bold text-slate-800 ${
+              nameErrorA ? 'border-rose-400 ring-2 ring-rose-200' : 'border-sky-200'
+            } ${nameErrorA ? 'mb-1' : 'mb-2'}`}
           />
+          {nameErrorA && (
+            <p role="alert" className="mb-2 text-xs font-black text-rose-600">
+              {nameErrorA}
+            </p>
+          )}
           <div className="flex items-center gap-1">
             {DUO_GRADES.map((g) => (
               <button
@@ -188,7 +200,7 @@ export function DuoSetupPanel({
                       onChangeNameB(pf.nickname);
                       if (pf.defaultGrade) onChangeGradeB(pf.defaultGrade);
                     }}
-                    className="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 shadow-xs hover:bg-emerald-100"
+                    className="rounded-md bg-white px-2 py-1 text-xs font-bold text-emerald-700 shadow-xs hover:bg-emerald-100"
                   >
                     {pf.nickname}
                   </button>
@@ -202,8 +214,16 @@ export function DuoSetupPanel({
             onChange={(e) => onChangeNameB(e.target.value)}
             maxLength={10}
             aria-label="玩家 B 暱稱"
-            className="mb-2 w-full rounded-xl border border-emerald-200 bg-white px-3 py-1.5 text-sm font-bold text-slate-800"
+            aria-invalid={Boolean(nameErrorB)}
+            className={`w-full rounded-xl border bg-white px-3 py-1.5 text-sm font-bold text-slate-800 ${
+              nameErrorB ? 'border-rose-400 ring-2 ring-rose-200' : 'border-emerald-200'
+            } ${nameErrorB ? 'mb-1' : 'mb-2'}`}
           />
+          {nameErrorB && (
+            <p role="alert" className="mb-2 text-xs font-black text-rose-600">
+              {nameErrorB}
+            </p>
+          )}
           <div className="flex items-center gap-1">
             {DUO_GRADES.map((g) => (
               <button

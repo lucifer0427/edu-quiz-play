@@ -111,7 +111,27 @@ export function WorldMap({
   const viewMode: MapViewMode = progress.selectedView ?? 'curriculum';
   const activeGrade: Grade = progress.selectedGrade ?? 5;
   const activeSemester: Semester = progress.selectedSemester ?? 1;
-  const [offlineCacheKey, setOfflineCacheKey] = useState<string | null>(null);
+  const swCacheVersion =
+    typeof __SW_VERSION__ !== 'undefined' ? __SW_VERSION__ : 'v22';
+  const [offlineCachedKeys, setOfflineCachedKeys] = useState<Set<string>>(
+    () => {
+      try {
+        const raw = window.localStorage.getItem(
+          'edu_offline_cached_grades_v1',
+        );
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw) as { version?: unknown; keys?: unknown };
+        if (parsed.version !== swCacheVersion || !Array.isArray(parsed.keys)) {
+          return new Set();
+        }
+        return new Set(
+          parsed.keys.filter((k): k is string => typeof k === 'string'),
+        );
+      } catch {
+        return new Set();
+      }
+    },
+  );
   const [offlineCaching, setOfflineCaching] = useState(false);
   const [spellingModal, setSpellingModal] = useState<{
     title: string;
@@ -604,13 +624,28 @@ export function WorldMap({
                         ]),
                       ),
                     );
-                    setOfflineCacheKey(key);
+                    setOfflineCachedKeys((prev) => {
+                      const next = new Set(prev);
+                      next.add(key);
+                      try {
+                        window.localStorage.setItem(
+                          'edu_offline_cached_grades_v1',
+                          JSON.stringify({
+                            version: swCacheVersion,
+                            keys: Array.from(next),
+                          }),
+                        );
+                      } catch {
+                        // Ignore storage quota/privacy failures
+                      }
+                      return next;
+                    });
                   } finally {
                     setOfflineCaching(false);
                   }
                 }}
                 className={`inline-flex min-h-[40px] items-center gap-1 rounded-full border px-3.5 py-2 text-xs font-black transition ${
-                  offlineCacheKey === `${catalog.academicYear}-g${activeGrade}`
+                  offlineCachedKeys.has(`${catalog.academicYear}-g${activeGrade}`)
                     ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
                     : 'border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100'
                 }`}
@@ -620,8 +655,9 @@ export function WorldMap({
                 <span>
                   {offlineCaching
                     ? '下載離線教材中...'
-                    : offlineCacheKey ===
-                        `${catalog.academicYear}-g${activeGrade}`
+                    : offlineCachedKeys.has(
+                          `${catalog.academicYear}-g${activeGrade}`,
+                        )
                       ? `✓ ${activeGrade} 年級教材已離線快取`
                       : `下載 ${activeGrade} 年級離線教材`}
                 </span>

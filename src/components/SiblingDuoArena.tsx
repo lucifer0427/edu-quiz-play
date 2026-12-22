@@ -51,6 +51,8 @@ export function SiblingDuoArena({
   const [gradeB, setGradeB] = useState<Grade>(defaultGradeB);
   const [nameA, setNameA] = useState(defaultNameA);
   const [nameB, setNameB] = useState(defaultNameB);
+  const [nameErrorA, setNameErrorA] = useState<string | null>(null);
+  const [nameErrorB, setNameErrorB] = useState<string | null>(null);
 
   const [questionsA, setQuestionsA] = useState<Question[]>([]);
   const [questionsB, setQuestionsB] = useState<Question[]>([]);
@@ -61,12 +63,14 @@ export function SiblingDuoArena({
     score: 0,
     combo: 0,
     feedback: null,
+    pickedIdx: null,
   });
   const [playerB, setPlayerB] = useState<PlayerState>({
     index: 0,
     score: 0,
     combo: 0,
     feedback: null,
+    pickedIdx: null,
   });
   const [bossHp, setBossHp] = useState(100);
 
@@ -102,6 +106,8 @@ export function SiblingDuoArena({
       clearTimers();
       roundFinishedRef.current = false;
       bossHpRef.current = 100;
+      setNameErrorA(null);
+      setNameErrorB(null);
       setPhase('setup');
       return () => clearTimers();
     }
@@ -120,6 +126,15 @@ export function SiblingDuoArena({
   }, [open, clearTimers]);
 
   const startDuoGame = useCallback(async () => {
+    const cleanA = nameA.trim();
+    const cleanB = nameB.trim();
+    if (!cleanA || !cleanB) {
+      setNameErrorA(cleanA ? null : '請輸入玩家 A 的暱稱！');
+      setNameErrorB(cleanB ? null : '請輸入玩家 B 的暱稱！');
+      return;
+    }
+    setNameErrorA(null);
+    setNameErrorB(null);
     playTap();
     clearTimers();
     const seq = ++startSeqRef.current;
@@ -159,8 +174,8 @@ export function SiblingDuoArena({
           qB.length > 0 ? qB : buildFallbackMathQuestions!(gradeB, 12),
         );
       }
-      setPlayerA({ index: 0, score: 0, combo: 0, feedback: null });
-      setPlayerB({ index: 0, score: 0, combo: 0, feedback: null });
+      setPlayerA({ index: 0, score: 0, combo: 0, feedback: null, pickedIdx: null });
+      setPlayerB({ index: 0, score: 0, combo: 0, feedback: null, pickedIdx: null });
       setBossHp(100);
       setSpeedState({
         questionIndex: 0,
@@ -177,7 +192,7 @@ export function SiblingDuoArena({
         setLoading(false);
       }
     }
-  }, [clearTimers, duoMode, gradeA, gradeB, questionLoader, subject]);
+  }, [clearTimers, duoMode, gradeA, gradeB, nameA, nameB, questionLoader, subject]);
 
   const advanceSpeedRound = useCallback(
     (nextScoreA: number, nextScoreB: number, curIdx: number) => {
@@ -200,6 +215,9 @@ export function SiblingDuoArena({
       }
 
       const t = window.setTimeout(() => {
+        if (document.activeElement instanceof HTMLElement) {
+          document.activeElement.blur();
+        }
         setSpeedState({
           questionIndex: nextIdx,
           timeLeft: SPEED_ROUND_SECONDS,
@@ -417,6 +435,7 @@ export function SiblingDuoArena({
       score: nextScore,
       combo: nextCombo,
       feedback: isCorrect ? 'correct' : 'wrong',
+      pickedIdx: optIdx,
     });
 
     if (duoMode === 'coop' && isCorrect) {
@@ -450,10 +469,14 @@ export function SiblingDuoArena({
     }
 
     const advanceTimer = window.setTimeout(() => {
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
       setter((curr) => ({
         ...curr,
         index: curr.index + 1,
         feedback: null,
+        pickedIdx: null,
       }));
     }, 550);
     timersRef.current.push(advanceTimer);
@@ -520,14 +543,22 @@ export function SiblingDuoArena({
             gradeB={gradeB}
             nameA={nameA}
             nameB={nameB}
+            nameErrorA={nameErrorA}
+            nameErrorB={nameErrorB}
             loading={loading}
             onChangeMode={setDuoMode}
             onChangeSubject={setSubject}
             onChangeFlipTop={setFlipTop}
             onChangeGradeA={setGradeA}
             onChangeGradeB={setGradeB}
-            onChangeNameA={setNameA}
-            onChangeNameB={setNameB}
+            onChangeNameA={(v) => {
+              setNameA(v);
+              if (nameErrorA) setNameErrorA(null);
+            }}
+            onChangeNameB={(v) => {
+              setNameB(v);
+              if (nameErrorB) setNameErrorB(null);
+            }}
             onStart={startDuoGame}
           />
         )}
@@ -658,6 +689,13 @@ export function SiblingDuoArena({
             scoreA={playerA.score}
             scoreB={playerB.score}
             onReplay={startDuoGame}
+            onBackToLobby={() => {
+              playTap();
+              clearTimers();
+              roundFinishedRef.current = false;
+              bossHpRef.current = 100;
+              setPhase('setup');
+            }}
             onClose={onClose}
           />
         )}

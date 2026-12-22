@@ -58,6 +58,30 @@ describe('Audit V2 Fixes', () => {
     expect(onUnlockAvatar).toHaveBeenCalledTimes(1);
   });
 
+  it('HeroShop shows role=alert and blocks blank nickname submission', () => {
+    const onUpdateNickname = vi.fn();
+    render(
+      <HeroShop
+        progress={createBaseProgress()}
+        onSelectAvatar={vi.fn()}
+        onUnlockAvatar={vi.fn()}
+        onUpdateNickname={onUpdateNickname}
+      />,
+    );
+
+    const input = screen.getByLabelText('冒險者暱稱：');
+    fireEvent.change(input, { target: { value: '   ' } });
+    fireEvent.click(screen.getByRole('button', { name: '儲存暱稱' }));
+
+    expect(onUpdateNickname).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent('請輸入至少 1 個字的冒險者暱稱喔！');
+
+    fireEvent.change(input, { target: { value: '小勇者' } });
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '儲存暱稱' }));
+    expect(onUpdateNickname).toHaveBeenCalledWith('小勇者');
+  });
+
   it('ParentWeeklyReportModal validates today date, infers missing snapshot subjects without defaulting to mandarin, and closes on backdrop click', async () => {
     const onClose = vi.fn();
     const origClipboard = navigator.clipboard;

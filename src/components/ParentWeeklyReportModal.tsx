@@ -380,6 +380,11 @@ export default function ParentWeeklyReportModal({
             </div>
             <div className="mt-0.5 text-xs font-bold text-slate-500">
               今日已答 {stats.todayStats.answeredToday} 題
+              {stats.todayStats.graceUsedInStreak && (
+                <span className="mt-0.5 block text-xs font-bold text-amber-700">
+                  含本週 1 次請假保護
+                </span>
+              )}
             </div>
           </div>
 

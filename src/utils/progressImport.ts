@@ -436,6 +436,11 @@ export function normalizeProgress(
       typeof parsed.streakGraceUsedWeek === 'string'
         ? parsed.streakGraceUsedWeek
         : undefined,
+    streakGraceDate:
+      typeof parsed.streakGraceDate === 'string' &&
+      /^\d{4}-\d{2}-\d{2}$/.test(parsed.streakGraceDate)
+        ? parsed.streakGraceDate
+        : undefined,
     unlockedAvatarIds,
     stageStars,
     wrongQuestionIds,
@@ -725,6 +730,45 @@ export function normalizeProgress(
               0,
             ),
           }
+        : undefined,
+    dailyHistory:
+      parsed.dailyHistory &&
+      typeof parsed.dailyHistory === 'object' &&
+      !Array.isArray(parsed.dailyHistory)
+        ? (() => {
+            const entries: Array<
+              [string, { answered: number; correct: number; studied?: boolean }]
+            > = [];
+            for (const [k, v] of Object.entries(parsed.dailyHistory)) {
+              if (
+                !isSafeObjectKey(k) ||
+                !/^\d{4}-\d{2}-\d{2}$/.test(k) ||
+                !v ||
+                typeof v !== 'object' ||
+                Array.isArray(v)
+              ) {
+                continue;
+              }
+              const rec = v as {
+                answered?: unknown;
+                correct?: unknown;
+                studied?: unknown;
+              };
+              const entry: {
+                answered: number;
+                correct: number;
+                studied?: boolean;
+              } = {
+                answered: nonNegativeInt(rec.answered, 0),
+                correct: nonNegativeInt(rec.correct, 0),
+              };
+              if (rec.studied === true) {
+                entry.studied = true;
+              }
+              entries.push([k, entry]);
+            }
+            return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+          })()
         : undefined,
   };
 }

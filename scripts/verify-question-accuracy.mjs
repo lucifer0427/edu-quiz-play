@@ -738,6 +738,18 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
         }
       }
       if (q.distractorNotes && typeof q.distractorNotes === 'object') {
+        if (opts.length === 4) {
+          if (String(q.answerIndex) in q.distractorNotes) {
+            errors.push(`[${q.id}] distractorNotes 誤含正確答案索引 ${q.answerIndex}`);
+          }
+          for (let i = 0; i < 4; i++) {
+            if (i === q.answerIndex) continue;
+            const val = q.distractorNotes[String(i)];
+            if (typeof val !== 'string' || !val.trim()) {
+              errors.push(`[${q.id}] distractorNotes 缺少干擾選項 ${i} 的解析`);
+            }
+          }
+        }
         for (const [noteIdx, rawNote] of Object.entries(q.distractorNotes)) {
           const note = String(rawNote ?? '');
           if (/(?<!…)…(?!…)/.test(note)) {
@@ -753,6 +765,13 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
               errors.push(`[${q.id}] 三年級數學 distractorNotes[${noteIdx}] 含超綱術語`);
             }
           }
+        }
+      }
+      {
+        const ans = String(opts[q.answerIndex] ?? '').trim();
+        const idiomM = exp.match(/「([^」]{2,6})」的意思是「([^」]+)」/);
+        if (idiomM && idiomM[2].startsWith(ans) && idiomM[2].length > ans.length + 2) {
+          errors.push(`[${q.id}] 成語正確選項遭截斷：「${ans}」（完整釋義：「${idiomM[2]}」）`);
         }
       }
       if (isMathPack && exp.includes('個位不夠減時，從十位借 1')) {

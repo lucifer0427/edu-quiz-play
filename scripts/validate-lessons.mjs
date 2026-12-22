@@ -720,35 +720,58 @@ export function validateLessonPack(
       }
 
       if (scene.componentType === 'WARMUP_CHECK') {
+        if (
+          scene.sceneId === 's3-warmup' &&
+          typeof scene.narrationText === 'string' &&
+          /運用「[^」]{25,60}」判斷這題/.test(scene.narrationText)
+        ) {
+          errors.push(`${sceneWhere} s3-warmup narrationText 含過長或疑似截斷引號片段`);
+        }
         const wc = scene.warmupCheck;
         if (!wc || typeof wc !== 'object') {
           errors.push(`${sceneWhere} WARMUP_CHECK 缺少 warmupCheck`);
         } else {
-          const normP = String(wc.prompt ?? '')
-            .trim()
-            .toLowerCase()
-            .replace(/[\s，。？！、；：「」『』（）()《》〈〉,.?!;:'"~～—─…]/g, '');
-          if (normP && getStagePromptIndex().get(lesson.stageId)?.has(normP)) {
-            errors.push(`${sceneWhere} warmupCheck 題目與所屬關卡靜態題重複`);
-          }
-          if (
-            !Array.isArray(wc.options) ||
-            wc.options.length < 3 ||
-            wc.options.length > 4
-          ) {
-            errors.push(`${sceneWhere} warmupCheck.options 必須為 3–4 個選項`);
-          } else {
-            const norm = wc.options.map((o) => String(o).trim());
-            if (norm.some((o) => !o) || new Set(norm).size !== norm.length) {
-              errors.push(`${sceneWhere} warmupCheck.options 不可為空或重複`);
+          const allWarmups = Array.isArray(scene.warmupChecks) && scene.warmupChecks.length > 0
+            ? scene.warmupChecks
+            : [wc];
+          for (const [wIdx, item] of allWarmups.entries()) {
+            if (!item || typeof item !== 'object') continue;
+            const normP = String(item.prompt ?? '')
+              .trim()
+              .toLowerCase()
+              .replace(/[\s，。？！、；：「」『』（）()《》〈〉,.?!;:'"~～—─…]/g, '');
+            if (wIdx === 0 && normP && getStagePromptIndex().get(lesson.stageId)?.has(normP)) {
+              errors.push(`${sceneWhere} warmupCheck 題目與所屬關卡靜態題重複`);
             }
             if (
-              typeof wc.answerIndex !== 'number' ||
-              !Number.isInteger(wc.answerIndex) ||
-              wc.answerIndex < 0 ||
-              wc.answerIndex >= wc.options.length
+              !Array.isArray(item.options) ||
+              item.options.length < 3 ||
+              item.options.length > 4
             ) {
-              errors.push(`${sceneWhere} warmupCheck.answerIndex 無效`);
+              errors.push(`${sceneWhere} warmup[${wIdx}].options 必須為 3–4 個選項`);
+            } else {
+              const norm = item.options.map((o) => String(o).trim());
+              if (norm.some((o) => !o) || new Set(norm).size !== norm.length) {
+                errors.push(`${sceneWhere} warmup[${wIdx}].options 不可為空或重複`);
+              }
+              if (
+                typeof item.answerIndex !== 'number' ||
+                !Number.isInteger(item.answerIndex) ||
+                item.answerIndex < 0 ||
+                item.answerIndex >= item.options.length
+              ) {
+                errors.push(`${sceneWhere} warmup[${wIdx}].answerIndex 無效`);
+              } else if (pack.subjectId !== 'math') {
+                const ansLen = norm[item.answerIndex].length;
+                const others = norm.filter((_, i) => i !== item.answerIndex);
+                const avgOther =
+                  others.reduce((sum, s) => sum + s.length, 0) / others.length;
+                if (ansLen >= avgOther * 1.45 && ansLen - avgOther >= 8) {
+                  errors.push(
+                    `${sceneWhere} warmup[${wIdx}] 選項長度偏差過大（正解 ${ansLen} 字 vs 其他平均 ${avgOther.toFixed(1)} 字）`,
+                  );
+                }
+              }
             }
           }
         }

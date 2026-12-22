@@ -293,8 +293,16 @@ export function LessonPlayer({
     }
   };
 
+  useEffect(() => {
+    try {
+      window.scrollTo?.({ top: 0, behavior: 'auto' });
+    } catch {
+      // Ignore in environments without scrollTo support
+    }
+  }, [lesson.lessonId, sceneIndex]);
+
   return (
-    <div className="mx-auto max-w-3xl space-y-5 px-4 py-6">
+    <div className="mx-auto max-w-3xl scroll-mt-24 space-y-5 px-4 py-6 sm:scroll-mt-28">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sky-200 bg-white px-4 py-3 shadow-xs">
         <button
           type="button"

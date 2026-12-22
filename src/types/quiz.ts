@@ -306,8 +306,12 @@ export interface PlayerProgress {
   studyStreakDays?: number;
   lastStudyDate?: string;
   streakGraceUsedWeek?: string;
+  streakGraceDate?: string;
   dailyActivity?: DailyStudyActivity;
-  dailyHistory?: Record<string, { answered: number; correct: number }>;
+  dailyHistory?: Record<
+    string,
+    { answered: number; correct: number; studied?: boolean }
+  >;
 }
 
 export interface LocalProfileMeta {

@@ -177,5 +177,103 @@ describe('SiblingDuoArena gameplay & duoQuestionLoader', () => {
 
     expect(onAwardCoins).toHaveBeenCalledWith(30);
     expect(screen.getByText('恭喜 小明 獲勝！')).toBeInTheDocument();
+
+    // Return to lobby button resets to setup phase
+    fireEvent.click(screen.getByRole('button', { name: '回對戰大廳' }));
+    expect(screen.getByRole('button', { name: '開始雙人對戰！' })).toBeInTheDocument();
+  });
+
+  it('blocks starting when nickname is blank and renders role=alert', async () => {
+    const loader = vi.fn(async () => makeMockQuestions(4));
+    render(
+      <SiblingDuoArena
+        open
+        defaultNameA="哥哥"
+        defaultNameB="妹妹"
+        questionLoader={loader}
+        onAwardCoins={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+
+    const inputA = screen.getByDisplayValue('哥哥');
+    fireEvent.change(inputA, { target: { value: '   ' } });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: '開始雙人對戰！' }));
+    });
+
+    expect(loader).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent('請輸入玩家 A 的暱稱！');
+
+    fireEvent.change(inputA, { target: { value: '阿明' } });
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('clears answer highlight classes and blurs focus when advancing to Q2 in Coop and Speed modes', async () => {
+    vi.useFakeTimers();
+    const mockQs = makeMockQuestions(4);
+    const loader = vi.fn(async () => mockQs);
+
+    const { unmount } = render(
+      <SiblingDuoArena
+        open
+        defaultNameA="大寶"
+        defaultNameB="二寶"
+        questionLoader={loader}
+        onAwardCoins={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: '開始雙人對戰！' }));
+    });
+
+    const panelA = screen.getByTestId('duo-panel-A');
+    const wrongBtn = within(panelA).getByText('3').closest('button')!;
+    wrongBtn.focus();
+    fireEvent.click(wrongBtn);
+    expect(wrongBtn.className).toContain('bg-rose-50');
+
+    act(() => {
+      vi.advanceTimersByTime(600);
+    });
+
+    const nextButtons = within(screen.getByTestId('duo-panel-A')).getAllByRole('button');
+    for (const btn of nextButtons) {
+      expect(btn.className).not.toMatch(/bg-(emerald|violet|amber|rose)-/);
+    }
+    expect(document.activeElement).not.toBe(wrongBtn);
+    unmount();
+
+    render(
+      <SiblingDuoArena
+        open
+        defaultNameA="大寶"
+        defaultNameB="二寶"
+        questionLoader={loader}
+        onAwardCoins={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+    fireEvent.click(screen.getByText('同題即時搶答'));
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: '開始即時搶答賽！' }));
+    });
+
+    const speedA = screen.getByTestId('speed-panel-A');
+    const rightBtn = within(speedA).getByText('2').closest('button')!;
+    rightBtn.focus();
+    fireEvent.click(rightBtn);
+    expect(rightBtn.className).toContain('bg-emerald-100');
+
+    act(() => {
+      vi.advanceTimersByTime(950);
+    });
+
+    const nextSpeedButtons = within(screen.getByTestId('speed-panel-A')).getAllByRole('button');
+    for (const btn of nextSpeedButtons) {
+      expect(btn.className).not.toMatch(/bg-(emerald|violet|amber|rose)-/);
+    }
   });
 });

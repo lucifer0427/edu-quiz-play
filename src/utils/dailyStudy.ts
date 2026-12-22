@@ -39,6 +39,96 @@ function getDaysBetweenDateKeys(fromKey: string, toKey: string): number {
   return Math.round((toUtc - fromUtc) / 86_400_000);
 }
 
+function isDayActive(
+  rec: { answered: number; correct: number; studied?: boolean } | undefined,
+): boolean {
+  if (!rec) return false;
+  return rec.answered > 0 || Boolean(rec.studied);
+}
+
+function computeStreakFromHistory(
+  progress: PlayerProgress,
+  todayKey: string,
+  yesterdayKey: string,
+  currentWeekKey: string,
+): { streakDays: number; graceUsedInStreak: boolean } {
+  const history = progress.dailyHistory;
+  const lastDate = progress.lastStudyDate;
+  const rawStreak = progress.studyStreakDays ?? 0;
+  const daysSinceLast = lastDate
+    ? getDaysBetweenDateKeys(lastDate, todayKey)
+    : Number.POSITIVE_INFINITY;
+
+  if (!history || Object.keys(history).length === 0 || daysSinceLast < 0) {
+    const canUseGrace =
+      daysSinceLast === 2 &&
+      rawStreak > 0 &&
+      progress.streakGraceUsedWeek !== currentWeekKey;
+    const streakDays =
+      lastDate === todayKey ||
+      lastDate === yesterdayKey ||
+      daysSinceLast < 0 ||
+      canUseGrace
+        ? rawStreak
+        : 0;
+    return {
+      streakDays,
+      graceUsedInStreak:
+        Boolean(progress.streakGraceDate) &&
+        progress.streakGraceUsedWeek === currentWeekKey &&
+        streakDays > 0,
+    };
+  }
+
+  const dayMinus2Key = getPreviousDateKey(yesterdayKey);
+  const canUseGraceForToday = progress.streakGraceUsedWeek !== currentWeekKey;
+
+  let cursor: string | null = null;
+  if (isDayActive(history[todayKey])) {
+    cursor = todayKey;
+  } else if (isDayActive(history[yesterdayKey])) {
+    cursor = yesterdayKey;
+  } else if (
+    daysSinceLast === 2 &&
+    canUseGraceForToday &&
+    isDayActive(history[dayMinus2Key])
+  ) {
+    cursor = dayMinus2Key;
+  }
+
+  if (!cursor) {
+    return { streakDays: 0, graceUsedInStreak: false };
+  }
+
+  let streakDays = 0;
+  let graceUsedInStreak = false;
+  let graceAllowedKey = progress.streakGraceDate;
+
+  while (cursor) {
+    if (isDayActive(history[cursor])) {
+      streakDays += 1;
+      cursor = getPreviousDateKey(cursor);
+    } else if (
+      graceAllowedKey &&
+      cursor === graceAllowedKey &&
+      isDayActive(history[getPreviousDateKey(cursor)])
+    ) {
+      graceUsedInStreak = true;
+      graceAllowedKey = undefined;
+      cursor = getPreviousDateKey(cursor);
+    } else {
+      break;
+    }
+  }
+
+  // Do not artificially cap streaks longer than the 14-day rolling dailyHistory window
+  if (streakDays >= MAX_DAILY_HISTORY_DAYS && rawStreak > streakDays) {
+    streakDays = rawStreak;
+  }
+
+  return { streakDays, graceUsedInStreak };
+}
+
 export function getTodayStudyStats(
   progress: PlayerProgress,
   now: Date = new Date(),
@@ -53,6 +143,7 @@ export function getTodayStudyStats(
   streakDays: number;
   studiedToday: boolean;
   graceAvailable: boolean;
+  graceUsedInStreak: boolean;
 } {
   const todayKey = getLocalDateKey(now);
   const yesterdayKey = getPreviousDateKey(todayKey);
@@ -73,22 +164,12 @@ export function getTodayStudyStats(
   const goalReached = answeredToday >= goal;
 
   const lastDate = progress.lastStudyDate;
-  const rawStreak = progress.studyStreakDays ?? 0;
-  const daysSinceLast = lastDate
-    ? getDaysBetweenDateKeys(lastDate, todayKey)
-    : Number.POSITIVE_INFINITY;
-  const canUseGrace =
-    daysSinceLast === 2 &&
-    rawStreak > 0 &&
-    progress.streakGraceUsedWeek !== currentWeekKey;
-
-  const streakDays =
-    lastDate === todayKey ||
-    lastDate === yesterdayKey ||
-    daysSinceLast < 0 ||
-    canUseGrace
-      ? rawStreak
-      : 0;
+  const { streakDays, graceUsedInStreak } = computeStreakFromHistory(
+    progress,
+    todayKey,
+    yesterdayKey,
+    currentWeekKey,
+  );
 
   return {
     todayKey,
@@ -102,6 +183,7 @@ export function getTodayStudyStats(
     studiedToday: lastDate === todayKey,
     graceAvailable:
       streakDays > 0 && progress.streakGraceUsedWeek !== currentWeekKey,
+    graceUsedInStreak,
   };
 }
 
@@ -125,18 +207,24 @@ export interface WeeklyHistorySummary {
   answeredDelta: number;
 }
 
+type DailyHistoryEntry = { answered: number; correct: number; studied?: boolean };
+
 function pruneDailyHistory(
-  history: Record<string, { answered: number; correct: number }>,
+  history: Record<string, DailyHistoryEntry>,
   todayKey: string,
-): Record<string, { answered: number; correct: number }> {
-  const pruned: Record<string, { answered: number; correct: number }> = {};
+): Record<string, DailyHistoryEntry> {
+  const pruned: Record<string, DailyHistoryEntry> = {};
   for (const [k, v] of Object.entries(history)) {
     const age = getDaysBetweenDateKeys(k, todayKey);
     if (age >= -1 && age < MAX_DAILY_HISTORY_DAYS && v && typeof v.answered === 'number') {
-      pruned[k] = {
+      const entry: DailyHistoryEntry = {
         answered: Math.max(0, Math.floor(v.answered)),
         correct: Math.max(0, Math.floor(v.correct ?? 0)),
       };
+      if (v.studied) {
+        entry.studied = true;
+      }
+      pruned[k] = entry;
     }
   }
   return pruned;
@@ -224,6 +312,7 @@ export function recordDailyStudyActivity(
   | 'lastStudyDate'
   | 'studyStreakDays'
   | 'streakGraceUsedWeek'
+  | 'streakGraceDate'
 > {
   const todayKey = getLocalDateKey(now);
   const yesterdayKey = getPreviousDateKey(todayKey);
@@ -262,48 +351,99 @@ export function recordDailyStudyActivity(
 
   const prevHistory = pruneDailyHistory(progress.dailyHistory ?? {}, todayKey);
   const prevDayRec = prevHistory[todayKey] ?? { answered: 0, correct: 0 };
-  const nextHistory =
-    addedAnswered > 0
-      ? {
-          ...prevHistory,
-          [todayKey]: {
-            answered:
-              Math.max(prevDayRec.answered, prevActivity.answeredCount) +
-              addedAnswered,
-            correct: prevDayRec.correct + addedCorrect,
-          },
-        }
-      : prevHistory;
+  const nextHistory: Record<string, DailyHistoryEntry> = didStudy
+    ? {
+        ...prevHistory,
+        [todayKey]: {
+          answered:
+            addedAnswered > 0
+              ? Math.max(prevDayRec.answered, prevActivity.answeredCount) +
+                addedAnswered
+              : prevDayRec.answered,
+          correct: prevDayRec.correct + addedCorrect,
+          ...(prevDayRec.studied || addedLessons > 0 || addedReviews > 0
+            ? { studied: true }
+            : {}),
+        },
+      }
+    : prevHistory;
 
   if (!didStudy) {
+    const reconciled = computeStreakFromHistory(
+      progress,
+      todayKey,
+      yesterdayKey,
+      currentWeekKey,
+    );
     return {
       dailyActivity: nextActivity,
       dailyHistory: nextHistory,
       lastStudyDate: progress.lastStudyDate,
-      studyStreakDays: progress.studyStreakDays ?? 0,
+      studyStreakDays: reconciled.streakDays,
       streakGraceUsedWeek: progress.streakGraceUsedWeek,
+      streakGraceDate: progress.streakGraceDate,
     };
   }
 
-  let nextStreak = progress.studyStreakDays ?? 0;
   let nextGraceWeek = progress.streakGraceUsedWeek;
+  let nextGraceDate = progress.streakGraceDate;
   const daysSinceLast = progress.lastStudyDate
     ? getDaysBetweenDateKeys(progress.lastStudyDate, todayKey)
     : Number.POSITIVE_INFINITY;
+  const prevReconciled = computeStreakFromHistory(
+    progress,
+    todayKey,
+    yesterdayKey,
+    currentWeekKey,
+  );
 
-  if (progress.lastStudyDate === todayKey || daysSinceLast < 0) {
-    nextStreak = Math.max(1, nextStreak);
-  } else if (progress.lastStudyDate === yesterdayKey) {
-    nextStreak = Math.max(1, nextStreak) + 1;
-  } else if (
-    daysSinceLast === 2 &&
-    nextStreak > 0 &&
-    progress.streakGraceUsedWeek !== currentWeekKey
-  ) {
-    nextStreak = nextStreak + 1;
-    nextGraceWeek = currentWeekKey;
+  let nextStreak = prevReconciled.streakDays;
+  if (daysSinceLast < 0) {
+    nextStreak = Math.max(1, progress.studyStreakDays ?? 0);
   } else {
-    nextStreak = 1;
+    if (
+      daysSinceLast === 2 &&
+      prevReconciled.streakDays > 0 &&
+      progress.streakGraceUsedWeek !== currentWeekKey
+    ) {
+      nextGraceWeek = currentWeekKey;
+      nextGraceDate = yesterdayKey;
+    } else if (
+      daysSinceLast > 2 ||
+      (daysSinceLast === 2 && progress.streakGraceUsedWeek === currentWeekKey)
+    ) {
+      nextGraceDate = undefined;
+    }
+
+    if (Object.keys(prevHistory).length === 0) {
+      if (progress.lastStudyDate === todayKey) {
+        nextStreak = Math.max(1, prevReconciled.streakDays);
+      } else if (progress.lastStudyDate === yesterdayKey) {
+        nextStreak = Math.max(1, prevReconciled.streakDays) + 1;
+      } else if (
+        daysSinceLast === 2 &&
+        prevReconciled.streakDays > 0 &&
+        progress.streakGraceUsedWeek !== currentWeekKey
+      ) {
+        nextStreak = prevReconciled.streakDays + 1;
+      } else {
+        nextStreak = 1;
+      }
+    } else {
+      const reconciledAfter = computeStreakFromHistory(
+        {
+          ...progress,
+          dailyHistory: nextHistory,
+          lastStudyDate: todayKey,
+          streakGraceUsedWeek: nextGraceWeek,
+          streakGraceDate: nextGraceDate,
+        },
+        todayKey,
+        yesterdayKey,
+        currentWeekKey,
+      );
+      nextStreak = Math.max(1, reconciledAfter.streakDays);
+    }
   }
 
   return {
@@ -315,5 +455,6 @@ export function recordDailyStudyActivity(
         : todayKey,
     studyStreakDays: nextStreak,
     streakGraceUsedWeek: nextGraceWeek,
+    streakGraceDate: nextGraceDate,
   };
 }

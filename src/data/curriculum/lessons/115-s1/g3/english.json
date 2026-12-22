@@ -526,12 +526,12 @@
           "warmupCheck": {
             "prompt": "同學問你「How are you?」時，下面哪一個回答最有禮貌且正確？",
             "options": [
-              "I am ten.",
-              "I am fine, thank you.",
-              "It is a ball.",
-              "Happy birthday!"
+              "I am ten years old.",
+              "Happy birthday to you!",
+              "It is a red ball.",
+              "I am fine, thank you."
             ],
-            "answerIndex": 1,
+            "answerIndex": 3,
             "feedbackCorrect": "答對了！回答「I am fine, thank you.」既禮貌又道地。",
             "feedbackRetry": "「How are you?」是在問你好不好，不是問幾歲喔！"
           },
@@ -540,9 +540,9 @@
             {
               "prompt": "同學問你「How are you?」時，下面哪一個回答最有禮貌且正確？",
               "options": [
-                "I am ten.",
-                "Happy birthday!",
-                "It is a ball.",
+                "I am ten years old.",
+                "Happy birthday to you!",
+                "It is a red ball.",
                 "I am fine, thank you."
               ],
               "answerIndex": 3,

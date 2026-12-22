@@ -59,8 +59,10 @@ export function HeroShop({
   onImportProgress,
 }: HeroShopProps) {
   const [nameInput, setNameInput] = useState(progress.nickname);
+  const [nameError, setNameError] = useState<string | null>(null);
   const [savedNotice, setSavedNotice] = useState(false);
   const [newRewardTitle, setNewRewardTitle] = useState('');
+  const [newRewardError, setNewRewardError] = useState<string | null>(null);
   const [newRewardCost, setNewRewardCost] = useState(300);
   const [parentModeUnlocked, setParentModeUnlocked] = useState(false);
   const [parentGateOpen, setParentGateOpen] = useState(false);
@@ -105,6 +107,7 @@ export function HeroShop({
 
   useEffect(() => {
     setNameInput(progress.nickname);
+    setNameError(null);
     setParentModeUnlocked(false);
   }, [progress.nickname]);
 
@@ -115,7 +118,12 @@ export function HeroShop({
   const handleSaveName = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = nameInput.trim();
-    if (!trimmed) return;
+    if (!trimmed) {
+      setSavedNotice(false);
+      setNameError('請輸入至少 1 個字的冒險者暱稱喔！');
+      return;
+    }
+    setNameError(null);
     playTap();
     onUpdateNickname(trimmed.slice(0, 12));
     setSavedNotice(true);
@@ -156,16 +164,27 @@ export function HeroShop({
             type="text"
             maxLength={12}
             value={nameInput}
-            onChange={(e) => setNameInput(e.target.value)}
+            onChange={(e) => {
+              setNameInput(e.target.value);
+              if (nameError) setNameError(null);
+            }}
+            aria-invalid={Boolean(nameError)}
             placeholder="輸入你的名字"
-            className="rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-amber-400 focus:outline-none"
+            className={`rounded-xl border bg-white px-3 py-1.5 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-amber-400 focus:outline-none ${
+              nameError ? 'border-rose-400 ring-2 ring-rose-200' : 'border-amber-300'
+            }`}
           />
           <button
             type="submit"
-            className="rounded-xl bg-amber-400 px-4 py-1.5 text-sm font-black text-slate-900 hover:bg-amber-300"
+            className="min-h-[40px] rounded-xl bg-amber-400 px-4 py-1.5 text-sm font-black text-slate-900 hover:bg-amber-300"
           >
             儲存暱稱
           </button>
+          {nameError && (
+            <span role="alert" className="text-xs font-black text-rose-600">
+              {nameError}
+            </span>
+          )}
           {savedNotice && (
             <span className="text-xs font-black text-emerald-600">
               ✓ 已更新暱稱！
@@ -444,7 +463,11 @@ export function HeroShop({
                 onSubmit={(e) => {
                   e.preventDefault();
                   const trimmed = newRewardTitle.trim();
-                  if (!trimmed) return;
+                  if (!trimmed) {
+                    setNewRewardError('請輸入獎勵名稱喔！');
+                    return;
+                  }
+                  setNewRewardError(null);
                   playTap();
                   onUpdateFamilyRewards([
                     ...familyRewards,
@@ -465,9 +488,17 @@ export function HeroShop({
                 <input
                   type="text"
                   value={newRewardTitle}
-                  onChange={(e) => setNewRewardTitle(e.target.value)}
+                  onChange={(e) => {
+                    setNewRewardTitle(e.target.value);
+                    if (newRewardError) setNewRewardError(null);
+                  }}
+                  aria-invalid={Boolean(newRewardError)}
                   placeholder="例如：週末去吃冰淇淋"
-                  className="w-48 rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-bold text-slate-800 focus:border-emerald-400 focus:outline-none"
+                  className={`w-48 rounded-xl border bg-white px-3 py-1.5 font-bold text-slate-800 focus:border-emerald-400 focus:outline-none ${
+                    newRewardError
+                      ? 'border-rose-400 ring-2 ring-rose-200'
+                      : 'border-slate-300'
+                  }`}
                 />
                 <input
                   type="number"
@@ -481,11 +512,16 @@ export function HeroShop({
                 <span className="font-bold text-slate-500">金幣</span>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 font-black text-white hover:bg-emerald-500"
+                  className="inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 font-black text-white hover:bg-emerald-500"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>新增</span>
                 </button>
+                {newRewardError && (
+                  <span role="alert" className="w-full text-xs font-black text-rose-600">
+                    {newRewardError}
+                  </span>
+                )}
               </form>
 
               {onUpdateParentPin && (
