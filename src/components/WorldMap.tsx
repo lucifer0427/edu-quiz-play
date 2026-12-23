@@ -90,6 +90,16 @@ const GRADE_LABELS: Record<Grade, string> = {
   6: '六年級',
 };
 
+function formatPublisherBadge(publisher?: string): string {
+  if (!publisher) return '';
+  if (/學校自編|校本|彈性/.test(publisher)) return '校本彈性';
+  if (publisher.includes('康軒')) return '康軒版';
+  if (publisher.includes('翰林')) return '翰林版';
+  if (publisher.includes('南一')) return '南一版';
+  if (publisher.includes('真平')) return '真平版';
+  return publisher;
+}
+
 export function WorldMap({
   progress,
   profiles,
@@ -209,6 +219,17 @@ export function WorldMap({
   const catalogLoading = !gradeCatalog.loaded || gradeCatalog.grade !== activeGrade;
   const gradeEntries =
     gradeCatalog.grade === activeGrade ? gradeCatalog.entries : [];
+
+  const semesterPublisherBySubject = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const entry of gradeEntries) {
+      if (entry.semester === activeSemester) {
+        const badge = formatPublisherBadge(entry.publisher);
+        if (badge) map.set(entry.subjectId, badge);
+      }
+    }
+    return map;
+  }, [gradeEntries, activeSemester]);
 
   const [packState, setPackState] = useState<{
     key: string;
@@ -735,6 +756,9 @@ export function WorldMap({
                 </button>
               ))}
             </div>
+            <p className="text-xs font-medium text-slate-500">
+              目前單元順序依 115 學年對應版本編排，若學校版本不同，可直接依單元名稱挑選對應關卡。
+            </p>
 
             {onUpdatePreferences &&
               activeGrade <= 2 &&
@@ -787,6 +811,7 @@ export function WorldMap({
                   const meta = SUBJECT_META[subjectId];
                   const Icon = meta.icon;
                   const isSelected = activeCurriculumSubject === subjectId;
+                  const publisherBadge = semesterPublisherBySubject.get(subjectId);
                   const ready = hasQuizPack(
                     catalog.academicYear,
                     activeSemester,
@@ -807,11 +832,22 @@ export function WorldMap({
                           : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                       }`}
                     >
-                      <Icon className="h-3.5 w-3.5" />
+                      <Icon className="h-3.5 w-3.5 shrink-0" />
                       <span>{meta.shortName}</span>
+                      {publisherBadge && (
+                        <span
+                          className={`rounded-md px-1.5 py-0.5 text-xs leading-none font-bold ${
+                            isSelected
+                              ? 'bg-white/25 text-white'
+                              : 'bg-white text-slate-600'
+                          }`}
+                        >
+                          {publisherBadge}
+                        </span>
+                      )}
                       {ready && (
                         <span
-                          className={`h-2 w-2 rounded-full ${
+                          className={`h-2 w-2 shrink-0 rounded-full ${
                             isSelected ? 'bg-white' : 'bg-emerald-500'
                           }`}
                           title="已有可挑戰題庫"
@@ -830,6 +866,7 @@ export function WorldMap({
                   const meta = SUBJECT_META[subjectId];
                   const Icon = meta.icon;
                   const isSelected = activeCurriculumSubject === subjectId;
+                  const publisherBadge = semesterPublisherBySubject.get(subjectId);
                   const ready = hasQuizPack(
                     catalog.academicYear,
                     activeSemester,
@@ -850,11 +887,22 @@ export function WorldMap({
                           : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                       }`}
                     >
-                      <Icon className="h-3.5 w-3.5" />
+                      <Icon className="h-3.5 w-3.5 shrink-0" />
                       <span>{meta.shortName}</span>
+                      {publisherBadge && (
+                        <span
+                          className={`rounded-md px-1.5 py-0.5 text-xs leading-none font-bold ${
+                            isSelected
+                              ? 'bg-white/25 text-white'
+                              : 'bg-white text-slate-600'
+                          }`}
+                        >
+                          {publisherBadge}
+                        </span>
+                      )}
                       {ready && (
                         <span
-                          className={`h-2 w-2 rounded-full ${
+                          className={`h-2 w-2 shrink-0 rounded-full ${
                             isSelected ? 'bg-white' : 'bg-emerald-500'
                           }`}
                           title="已有可挑戰題庫"

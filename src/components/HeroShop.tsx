@@ -3,6 +3,7 @@ import {
   Check,
   Coins,
   Copy,
+  Download,
   Edit3,
   Eye,
   Gift,
@@ -23,7 +24,9 @@ import {
 } from '../utils/progressImport';
 import { playTap, playUnlock } from '../utils/sound';
 import {
+  exportProgressJson,
   getActiveProfileId,
+  getBackupReminderStatus,
   getLevelFromXp,
   listProfiles,
   loadProgress,
@@ -43,6 +46,8 @@ interface HeroShopProps {
   onToggleEyeCare?: () => void;
   onUpdateDefaultGrade?: (grade: Grade | undefined) => void;
   onImportProgress?: (imported: PlayerProgress) => void;
+  onExportBackup?: () => void;
+  onMarkExported?: () => void;
 }
 
 export function HeroShop({
@@ -57,6 +62,8 @@ export function HeroShop({
   onToggleEyeCare,
   onUpdateDefaultGrade,
   onImportProgress,
+  onExportBackup,
+  onMarkExported,
 }: HeroShopProps) {
   const [nameInput, setNameInput] = useState(progress.nickname);
   const [nameError, setNameError] = useState<string | null>(null);
@@ -714,37 +721,61 @@ export function HeroShop({
                 </div>
               )}
 
-              {/* 跨裝置同步碼 */}
+              {/* 跨裝置同步碼與本機備份 */}
               {onImportProgress && (
                 <div className="space-y-2 rounded-2xl bg-slate-50 p-3 text-xs">
+                  {getBackupReminderStatus(progress).shouldRemind && (
+                    <div className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 font-bold text-amber-900">
+                      已累積 {progress.totalAnswered} 題學習紀錄，建議下載一份備份檔或保存同步碼，避免資料遺失。
+                    </div>
+                  )}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-black text-slate-700">
                       📲 跨裝置同步碼（平板 ↔ 手機快速轉移目前檔案進度）
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playTap();
-                        const code = encodeProgressSyncCode(progress);
-                        setSyncCodeInput(code);
-                        if (navigator.clipboard?.writeText) {
-                          navigator.clipboard
-                            .writeText(code)
-                            .then(() => {
-                              setSyncNotice('已產生並複製同步碼！可貼到另一台裝置匯入。');
-                            })
-                            .catch(() => {
-                              setSyncNotice('已產生同步碼，請手動全選複製下方文字。');
-                            });
-                        } else {
-                          setSyncNotice('已產生同步碼，請手動全選複製下方文字。');
-                        }
-                      }}
-                      className="inline-flex items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 font-black text-white hover:bg-indigo-500"
-                    >
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>產生並複製同步碼</span>
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playTap();
+                          if (onExportBackup) {
+                            onExportBackup();
+                          } else {
+                            exportProgressJson(progress);
+                          }
+                          setSyncNotice('✓ 已下載學習紀錄 JSON 備份檔！');
+                        }}
+                        className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-sky-300 bg-sky-50 px-3 py-1.5 font-black text-sky-800 hover:bg-sky-100"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        <span>下載 JSON 備份檔</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playTap();
+                          const code = encodeProgressSyncCode(progress);
+                          setSyncCodeInput(code);
+                          onMarkExported?.();
+                          if (navigator.clipboard?.writeText) {
+                            navigator.clipboard
+                              .writeText(code)
+                              .then(() => {
+                                setSyncNotice('已產生並複製同步碼！可貼到另一台裝置匯入。');
+                              })
+                              .catch(() => {
+                                setSyncNotice('已產生同步碼，請手動全選複製下方文字。');
+                              });
+                          } else {
+                            setSyncNotice('已產生同步碼，請手動全選複製下方文字。');
+                          }
+                        }}
+                        className="inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 font-black text-white hover:bg-indigo-500"
+                      >
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>產生並複製同步碼</span>
+                      </button>
+                    </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <input

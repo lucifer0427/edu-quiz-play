@@ -572,6 +572,11 @@ export function normalizeProgress(
         : undefined,
     eyeCareEnabled:
       typeof parsed.eyeCareEnabled === 'boolean' ? parsed.eyeCareEnabled : true,
+    lastExportedAt:
+      typeof parsed.lastExportedAt === 'string' &&
+      !Number.isNaN(Date.parse(parsed.lastExportedAt))
+        ? parsed.lastExportedAt
+        : undefined,
     customHanziLists: Array.isArray(parsed.customHanziLists)
       ? parsed.customHanziLists
           .filter(

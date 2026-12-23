@@ -54,7 +54,11 @@ import { recordDailyStudyActivity } from './utils/dailyStudy';
 import { reviewFsrsCard } from './utils/fsrs';
 import { resolveLessonForStage } from './utils/lessonSynthesizer';
 import { playTap, playUnlock, setSoundEnabled } from './utils/sound';
-import { decodeCustomStageFromHash } from './utils/storage';
+import {
+  decodeCustomStageFromHash,
+  exportProgressJson,
+  markProfileExported,
+} from './utils/storage';
 
 export function App() {
   const {
@@ -829,6 +833,22 @@ export function App() {
     }));
   }, []);
 
+  const handleMarkExported = useCallback(
+    (exportedAt: string = new Date().toISOString()) => {
+      markProfileExported(activeProfileId, exportedAt);
+      setProgress((prev) => ({
+        ...prev,
+        lastExportedAt: exportedAt,
+      }));
+    },
+    [activeProfileId, setProgress],
+  );
+
+  const handleExportBackup = useCallback(() => {
+    const exportedAt = exportProgressJson(progress);
+    handleMarkExported(exportedAt);
+  }, [progress, handleMarkExported]);
+
   const handlePracticeStageHanzi = useCallback((stage: Stage) => {
     playTap();
     const combinedText = [
@@ -1385,6 +1405,8 @@ export function App() {
                 onToggleEyeCare={handleToggleEyeCare}
                 onUpdateDefaultGrade={handleUpdateDefaultGrade}
                 onImportProgress={handleImportProgress}
+                onExportBackup={handleExportBackup}
+                onMarkExported={handleMarkExported}
               />
             </Suspense>
           ) : (
@@ -1402,6 +1424,7 @@ export function App() {
                 onDeleteCustomStage={handleDeleteCustomStage}
                 onImportProgress={handleImportProgress}
                 onUpdateParentPin={handleUpdateParentPin}
+                onExportBackup={handleExportBackup}
                 onStartStage={(stage) =>
                   setActiveBattle({ stage, mode: 'stage' })
                 }
@@ -1449,6 +1472,8 @@ export function App() {
           <ParentWeeklyReportModal
             open={weeklyReportOpen}
             progress={progress}
+            profileMeta={profiles.find((p) => p.id === activeProfileId)}
+            onExportBackup={handleExportBackup}
             onClose={() => setWeeklyReportOpen(false)}
             onGoToWrongBook={() => {
               setActiveBattle(null);

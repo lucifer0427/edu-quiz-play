@@ -73,6 +73,11 @@ function readProfileIndex(): StoredProfileIndex {
     selectedAvatarId: defaultProgress.selectedAvatarId,
     defaultGrade: defaultProgress.defaultGrade,
     createdAt: new Date(0).toISOString(),
+    lastExportedAt:
+      typeof defaultProgress.lastExportedAt === 'string' &&
+      !Number.isNaN(Date.parse(defaultProgress.lastExportedAt))
+        ? defaultProgress.lastExportedAt
+        : undefined,
   };
 
   try {
@@ -120,6 +125,11 @@ function readProfileIndex(): StoredProfileIndex {
             typeof item.createdAt === 'string'
               ? item.createdAt
               : new Date().toISOString(),
+          lastExportedAt:
+            typeof item.lastExportedAt === 'string' &&
+            !Number.isNaN(Date.parse(item.lastExportedAt))
+              ? item.lastExportedAt
+              : undefined,
         });
       }
     }
@@ -219,6 +229,7 @@ export function syncActiveProfileMeta(
           nickname: progress.nickname,
           selectedAvatarId: progress.selectedAvatarId,
           defaultGrade: progress.defaultGrade,
+          lastExportedAt: progress.lastExportedAt ?? profile.lastExportedAt,
         }
       : profile,
   );
@@ -227,6 +238,63 @@ export function syncActiveProfileMeta(
     profiles: nextProfiles,
   });
   return nextProfiles;
+}
+
+export const BACKUP_REMINDER_MIN_ANSWERED = 30;
+export const BACKUP_REMINDER_INTERVAL_DAYS = 14;
+
+export function markProfileExported(
+  profileId?: string,
+  exportedAt: string = new Date().toISOString(),
+): { exportedAt: string; profiles: LocalProfileMeta[] } {
+  const index = readProfileIndex();
+  const targetId = profileId ?? index.activeProfileId;
+  const nextProfiles = index.profiles.map((profile) =>
+    profile.id === targetId
+      ? {
+          ...profile,
+          lastExportedAt: exportedAt,
+        }
+      : profile,
+  );
+  writeProfileIndex({
+    activeProfileId: index.activeProfileId,
+    profiles: nextProfiles,
+  });
+  return { exportedAt, profiles: nextProfiles };
+}
+
+export function getBackupReminderStatus(
+  progress: PlayerProgress,
+  profileMeta?: Pick<LocalProfileMeta, 'lastExportedAt'>,
+  now: Date = new Date(),
+): {
+  shouldRemind: boolean;
+  daysSinceExport: number | null;
+  lastExportedAt?: string;
+} {
+  const candidates = [progress.lastExportedAt, profileMeta?.lastExportedAt].filter(
+    (ts): ts is string => typeof ts === 'string' && !Number.isNaN(Date.parse(ts)),
+  );
+  const latestExport = candidates.sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  const daysSinceExport = latestExport
+    ? Math.max(0, Math.floor((now.getTime() - Date.parse(latestExport)) / 86_400_000))
+    : null;
+
+  if ((progress.totalAnswered ?? 0) <= BACKUP_REMINDER_MIN_ANSWERED) {
+    return {
+      shouldRemind: false,
+      daysSinceExport,
+      lastExportedAt: latestExport,
+    };
+  }
+
+  return {
+    shouldRemind:
+      daysSinceExport === null || daysSinceExport >= BACKUP_REMINDER_INTERVAL_DAYS,
+    daysSinceExport,
+    lastExportedAt: latestExport,
+  };
 }
 
 export function switchProfile(profileId: string): {
@@ -375,7 +443,8 @@ export function getLevelFromXp(xp: number): {
   };
 }
 
-export function exportProgressJson(progress: PlayerProgress): void {
+export function exportProgressJson(progress: PlayerProgress): string {
+  const exportedAt = new Date().toISOString();
   const levelInfo = getLevelFromXp(progress.xp);
   const accuracy =
     progress.totalAnswered > 0
@@ -383,7 +452,7 @@ export function exportProgressJson(progress: PlayerProgress): void {
       : 0;
 
   const payload = {
-    exportedAt: new Date().toISOString(),
+    exportedAt,
     app: '知識大冒險 EduQuiz Play',
     summary: {
       nickname: progress.nickname,
@@ -396,7 +465,10 @@ export function exportProgressJson(progress: PlayerProgress): void {
       totalAnswered: progress.totalAnswered,
       wrongCount: progress.wrongQuestionIds.length,
     },
-    progress,
+    progress: {
+      ...progress,
+      lastExportedAt: exportedAt,
+    },
   };
 
   const blob = new Blob([JSON.stringify(payload, null, 2)], {
@@ -411,6 +483,7 @@ export function exportProgressJson(progress: PlayerProgress): void {
   link.click();
   document.body.removeChild(link);
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return exportedAt;
 }
 
 const VALID_SHARED_MONSTERS = new Set<MonsterId>([

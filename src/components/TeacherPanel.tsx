@@ -34,6 +34,7 @@ interface TeacherPanelProps {
   onImportProgress: (imported: PlayerProgress) => void;
   onStartStage: (stage: Stage) => void;
   onUpdateParentPin?: (pin: string | undefined) => void;
+  onExportBackup?: () => void;
 }
 
 const MONSTER_CHOICES: Array<{ id: MonsterId; label: string }> = [
@@ -52,6 +53,7 @@ export function TeacherPanel({
   onImportProgress,
   onStartStage,
   onUpdateParentPin,
+  onExportBackup,
 }: TeacherPanelProps) {
   const [title, setTitle] = useState('本週班級挑戰賽');
   const [description, setDescription] = useState(
@@ -330,7 +332,11 @@ export function TeacherPanel({
               type="button"
               onClick={() => {
                 playTap();
-                exportProgressJson(progress);
+                if (onExportBackup) {
+                  onExportBackup();
+                } else {
+                  exportProgressJson(progress);
+                }
               }}
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-sky-300 bg-sky-50 px-3.5 py-2 text-xs font-black text-sky-700 hover:bg-sky-100"
             >

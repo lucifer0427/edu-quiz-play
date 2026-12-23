@@ -7,6 +7,7 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  Download,
   Flame,
   Printer,
   Sparkles,
@@ -15,14 +16,18 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { SUBJECT_META } from '../data/subjects';
-import type { PlayerProgress, SubjectId } from '../types/quiz';
+import type { LocalProfileMeta, PlayerProgress, SubjectId } from '../types/quiz';
 import {
   getLocalDateKey,
   getTodayStudyStats,
   getWeeklyHistorySummary,
 } from '../utils/dailyStudy';
 import { countDueWrongQuestions, getMasteryStage } from '../utils/fsrs';
-import { getLevelFromXp } from '../utils/storage';
+import {
+  exportProgressJson,
+  getBackupReminderStatus,
+  getLevelFromXp,
+} from '../utils/storage';
 
 const KNOWN_SUBJECT_IDS = new Set<string>(Object.keys(SUBJECT_META));
 
@@ -46,7 +51,9 @@ export interface WeakUnitJumpTarget {
 interface ParentWeeklyReportModalProps {
   open: boolean;
   progress: PlayerProgress;
+  profileMeta?: LocalProfileMeta;
   onClose: () => void;
+  onExportBackup?: () => void;
   onGoToWrongBook?: () => void;
   onJumpToWeakUnit?: (target: WeakUnitJumpTarget) => void;
 }
@@ -54,13 +61,27 @@ interface ParentWeeklyReportModalProps {
 export default function ParentWeeklyReportModal({
   open,
   progress,
+  profileMeta,
   onClose,
+  onExportBackup,
   onGoToWrongBook,
   onJumpToWeakUnit,
 }: ParentWeeklyReportModalProps) {
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>(
     'idle',
   );
+  const [exportedJustNow, setExportedJustNow] = useState(false);
+
+  const backupReminder = useMemo(
+    () => getBackupReminderStatus(progress, profileMeta),
+    [progress, profileMeta],
+  );
+
+  useEffect(() => {
+    if (!open) {
+      setExportedJustNow(false);
+    }
+  }, [open]);
 
   // Escape 鍵關閉 + 開啟時鎖定底層背景捲動
   useEffect(() => {
@@ -345,6 +366,46 @@ export default function ParentWeeklyReportModal({
             </button>
           </div>
         </div>
+
+        {/* 定期備份提醒 */}
+        {(backupReminder.shouldRemind || exportedJustNow) && (
+          <div
+            className={`mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-xs font-bold print:hidden ${
+              exportedJustNow
+                ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+                : 'border-amber-300 bg-amber-50 text-amber-900'
+            }`}
+          >
+            {exportedJustNow ? (
+              <span>✓ 已下載學習紀錄備份檔！建議妥善保存以便日後一鍵還原。</span>
+            ) : (
+              <>
+                <span className="leading-relaxed">
+                  已累積 {progress.totalAnswered} 題學習紀錄
+                  {backupReminder.daysSinceExport !== null
+                    ? `（距上次備份已過 ${backupReminder.daysSinceExport} 天）`
+                    : ''}
+                  ，建議下載一份備份檔，換平板或清除瀏覽器資料時可一鍵還原。
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (onExportBackup) {
+                      onExportBackup();
+                    } else {
+                      exportProgressJson(progress);
+                    }
+                    setExportedJustNow(true);
+                  }}
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-black text-white shadow-2xs hover:bg-amber-600"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>一鍵下載備份檔</span>
+                </button>
+              </>
+            )}
+          </div>
+        )}
 
         {/* 白話陪讀處方 */}
         <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-indigo-200 bg-indigo-50/70 px-4 py-3 text-xs font-bold text-indigo-900 sm:text-sm">

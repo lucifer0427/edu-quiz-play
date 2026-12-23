@@ -312,6 +312,7 @@ export interface PlayerProgress {
     string,
     { answered: number; correct: number; studied?: boolean }
   >;
+  lastExportedAt?: string;
 }
 
 export interface LocalProfileMeta {
@@ -320,6 +321,7 @@ export interface LocalProfileMeta {
   selectedAvatarId: string;
   defaultGrade?: Grade;
   createdAt: string;
+  lastExportedAt?: string;
 }
 
 export type ActiveTab = 'map' | 'exam' | 'wrong' | 'hanzi' | 'shop' | 'teacher';
