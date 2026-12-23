@@ -16,7 +16,7 @@ try {
   // ignore if git metadata unavailable
 }
 
-let swVersion = 'v21';
+let swVersion = 'v23';
 try {
   const swContent = fs.readFileSync(new URL('./public/sw.js', import.meta.url), 'utf8');
   const match = swContent.match(/const\s+CACHE_NAME\s*=\s*['"]edu-quiz-play-(v\d+)['"]/);

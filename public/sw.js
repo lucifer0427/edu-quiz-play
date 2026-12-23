@@ -1,4 +1,4 @@
-const CACHE_NAME = 'edu-quiz-play-v22';
+const CACHE_NAME = 'edu-quiz-play-v23';
 const APP_SHELL = [
   './',
   './index.html',
@@ -133,6 +133,29 @@ self.addEventListener('fetch', (event) => {
 
   // Hashed Vite assets under /assets/ can safely use cache-first
   if (url.pathname.includes('/assets/')) {
+    event.respondWith(
+      caches.match(request).then(
+        (cached) =>
+          cached ||
+          fetch(request)
+            .then((response) => {
+              if (response.ok) {
+                const copy = response.clone();
+                caches
+                  .open(CACHE_NAME)
+                  .then((cache) => cache.put(request, copy))
+                  .catch(() => undefined);
+              }
+              return response;
+            })
+            .catch(() => caches.match(request)),
+      ),
+    );
+    return;
+  }
+
+  // Static local-language MP3 audio files under /audio/ use cache-first for instant replay and offline playback
+  if (url.pathname.includes('/audio/')) {
     event.respondWith(
       caches.match(request).then(
         (cached) =>

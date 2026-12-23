@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PlayerProgress, Stage } from '../../types/quiz';
 import { DailyMissionCard } from '../DailyMissionCard';
@@ -65,10 +65,27 @@ function createSampleCustomStage(): Stage {
 }
 
 function solveCurrentChallenge() {
-  const expr = screen.getByText(/\d+ × \d+ = \?/);
-  const match = expr.textContent?.match(/(\d+) × (\d+)/);
-  if (!match) throw new Error('Multiplication challenge not found');
-  return String(Number(match[1]) * Number(match[2]));
+  const expr = screen.getByText(/(\d+ × \d+(?: - \d+)?)\s*=\s*\?/);
+  const twoStep = expr.textContent?.match(/(\d+) × (\d+) - (\d+)/);
+  if (twoStep) {
+    return String(Number(twoStep[1]) * Number(twoStep[2]) - Number(twoStep[3]));
+  }
+  const mul = expr.textContent?.match(/(\d+) × (\d+)/);
+  if (!mul) throw new Error('Adult math challenge not found');
+  return String(Number(mul[1]) * Number(mul[2]));
+}
+
+function holdUnlockButton(label = '長按 2 秒確認解鎖', ms = 2100) {
+  vi.useFakeTimers();
+  try {
+    const btn = screen.getByRole('button', { name: label });
+    act(() => {
+      fireEvent.pointerDown(btn);
+      vi.advanceTimersByTime(ms);
+    });
+  } finally {
+    vi.useRealTimers();
+  }
 }
 
 describe('Audit V4 Fixes', () => {
@@ -99,7 +116,7 @@ describe('Audit V4 Fixes', () => {
     // Wrong answer must not delete
     const input = screen.getByPlaceholderText('輸入計算結果');
     fireEvent.change(input, { target: { value: '1' } });
-    fireEvent.click(screen.getByRole('button', { name: '確認解鎖' }));
+    holdUnlockButton();
     expect(screen.getByText(/答案不對喔/)).toBeInTheDocument();
     expect(onDeleteCustomStage).not.toHaveBeenCalled();
 
@@ -107,13 +124,13 @@ describe('Audit V4 Fixes', () => {
     fireEvent.click(screen.getByRole('button', { name: '關閉家長驗證' }));
     expect(onDeleteCustomStage).not.toHaveBeenCalled();
 
-    // Correct multiplication answer unlocks deletion
+    // Correct adult math answer + 2s hold unlocks deletion
     fireEvent.click(screen.getByRole('button', { name: '刪除關卡 老師的英文小測驗' }));
     const correctAnswer = solveCurrentChallenge();
     fireEvent.change(screen.getByPlaceholderText('輸入計算結果'), {
       target: { value: correctAnswer },
     });
-    fireEvent.click(screen.getByRole('button', { name: '確認解鎖' }));
+    holdUnlockButton();
     expect(onDeleteCustomStage).toHaveBeenCalledWith('custom-v4-1');
 
     // PIN mode
@@ -168,7 +185,7 @@ describe('Audit V4 Fixes', () => {
     fireEvent.change(screen.getByPlaceholderText('輸入計算結果'), {
       target: { value: correctAnswer },
     });
-    fireEvent.click(screen.getByRole('button', { name: '確認解鎖' }));
+    holdUnlockButton();
 
     expect(onImportProgress).toHaveBeenCalledTimes(1);
     expect(screen.getByText(/已成功還原「備份小勇者」的學習紀錄/)).toBeInTheDocument();

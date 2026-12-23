@@ -459,6 +459,11 @@ export function HeroShop({
 
           {parentModeUnlocked && onUpdateFamilyRewards && (
             <div className="space-y-2">
+              {!progress.parentPin && (
+                <div className="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-bold leading-relaxed text-amber-900">
+                  建議設定 4 位數家長密碼，避免高年級孩子自行計算解鎖。
+                </div>
+              )}
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -929,6 +934,7 @@ export function HeroShop({
       <ParentGateModal
         open={parentGateOpen}
         savedPin={progress.parentPin}
+        onResetPin={onUpdateParentPin ? () => onUpdateParentPin(undefined) : undefined}
         onSuccess={() => {
           setParentGateOpen(false);
           setParentModeUnlocked(true);

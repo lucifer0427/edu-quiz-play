@@ -123,7 +123,7 @@ describe('Audit V3 Fixes', () => {
     expect(window.sessionStorage.getItem('edu-quiz-mock-draft-mock-v3-draft-stage')).toBeNull();
   });
 
-  it('ParentGateModal renders 2-digit x 2-digit multiplication challenge', () => {
+  it('ParentGateModal renders dynamic adult math challenge (3-digit x 2-digit or 2-step mixed)', () => {
     render(
       <ParentGateModal
         open={true}
@@ -132,11 +132,18 @@ describe('Audit V3 Fixes', () => {
       />,
     );
 
-    const expr = screen.getByText(/\d+ × \d+ = \?/);
-    const match = expr.textContent?.match(/(\d+) × (\d+)/);
-    expect(match).not.toBeNull();
-    expect(Number(match?.[1])).toBeGreaterThanOrEqual(10);
-    expect(Number(match?.[2])).toBeGreaterThanOrEqual(10);
+    const expr = screen.getByText(/(\d+ × \d+(?: - \d+)?)\s*=\s*\?/);
+    const twoStepMatch = expr.textContent?.match(/(\d+) × (\d+) - (\d+)/);
+    const mulMatch = expr.textContent?.match(/(\d+) × (\d+)\s*=\s*\?/);
+    if (twoStepMatch) {
+      expect(Number(twoStepMatch[1])).toBeGreaterThanOrEqual(24);
+      expect(Number(twoStepMatch[2])).toBeGreaterThanOrEqual(13);
+      expect(Number(twoStepMatch[3])).toBeGreaterThanOrEqual(45);
+    } else {
+      expect(mulMatch).not.toBeNull();
+      expect(Number(mulMatch?.[1])).toBeGreaterThanOrEqual(100);
+      expect(Number(mulMatch?.[2])).toBeGreaterThanOrEqual(13);
+    }
   });
 
   it('buildHintLevels never outputs math-specific equation prompts for non-math questions', () => {

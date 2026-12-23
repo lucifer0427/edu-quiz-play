@@ -112,7 +112,7 @@ export function WorldMap({
   const activeGrade: Grade = progress.selectedGrade ?? 5;
   const activeSemester: Semester = progress.selectedSemester ?? 1;
   const swCacheVersion =
-    typeof __SW_VERSION__ !== 'undefined' ? __SW_VERSION__ : 'v22';
+    typeof __SW_VERSION__ !== 'undefined' ? __SW_VERSION__ : 'v23';
   const [offlineCachedKeys, setOfflineCachedKeys] = useState<Set<string>>(
     () => {
       try {

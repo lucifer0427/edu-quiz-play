@@ -38,6 +38,14 @@ const HARDCODED_POSITION_RE = /(選項\s*[A-D1-4]|第\s*[1-4一二三四]\s*個�
 const TAIWAN_LOCALIZATION_RE =
   /(平版電腦|抛|却|冰激凌|酸奶|軟件|視頻|(?<!影)音頻(?!道))/;
 
+// P0 distractorNotes 品質守門正則：禁止同義反覆與非加減／非小數題誤套直式模板
+const DISTRACTOR_TAUTOLOGY_RE = /(?:正解(?:應)?為|出現)正確答案/;
+const VERT_COL_NOTE_RE = /個位對個位|十位對十位/;
+const ADD_SUB_PROMPT_RE =
+  /[+＋\-－]|加|減|合起來|相差|共花|共付|總共|一共|剩下|還剩|多幾|少幾|多多少|少多少|直式/;
+const DEC_ALIGN_NOTE_RE = /小數點對齊/;
+const HAS_DECIMAL_RE = /\d+\.\d+|小數/;
+
 function hasBrokenGrammar(opt) {
   const s = String(opt ?? '').trim();
   if (BROKEN_GRAMMAR_RE.test(s)) return true;
@@ -231,6 +239,21 @@ function auditQuestion(q, subjectId) {
     flags.push('F13_TAIWAN_LOCALIZATION');
   }
 
+  // F14 & F15: distractorNotes 禁止同義反覆與非加減／非小數題誤套直式模板
+  const distractorNotes = q.distractorNotes && typeof q.distractorNotes === 'object' ? Object.values(q.distractorNotes) : [];
+  if (distractorNotes.some((n) => typeof n === 'string' && DISTRACTOR_TAUTOLOGY_RE.test(n))) {
+    flags.push('F14_DISTRACTOR_TAUTOLOGY');
+  }
+  const hasVertMismatch =
+    !ADD_SUB_PROMPT_RE.test(prompt) &&
+    distractorNotes.some((n) => typeof n === 'string' && VERT_COL_NOTE_RE.test(n));
+  const hasDecMismatch =
+    !HAS_DECIMAL_RE.test(`${prompt} ${options.join(' ')}`) &&
+    distractorNotes.some((n) => typeof n === 'string' && DEC_ALIGN_NOTE_RE.test(n));
+  if (hasVertMismatch || hasDecMismatch) {
+    flags.push('F15_MATH_TEMPLATE_MISMATCH');
+  }
+
   return flags;
 }
 
@@ -364,6 +387,8 @@ for (const file of files) {
         flags.includes('F11_ZHUYIN_STEM_LEAK') ||
         flags.includes('F12_HARDCODED_POSITION') ||
         flags.includes('F13_TAIWAN_LOCALIZATION') ||
+        flags.includes('F14_DISTRACTOR_TAUTOLOGY') ||
+        flags.includes('F15_MATH_TEMPLATE_MISMATCH') ||
         flags.length >= 2;
 
       if (flags.length > 0) {
@@ -400,7 +425,9 @@ const p0SystemCount =
   (ruleCounts.F10_BROKEN_GRAMMAR || 0) +
   (ruleCounts.F11_ZHUYIN_STEM_LEAK || 0) +
   (ruleCounts.F12_HARDCODED_POSITION || 0) +
-  (ruleCounts.F13_TAIWAN_LOCALIZATION || 0);
+  (ruleCounts.F13_TAIWAN_LOCALIZATION || 0) +
+  (ruleCounts.F14_DISTRACTOR_TAUTOLOGY || 0) +
+  (ruleCounts.F15_MATH_TEMPLATE_MISMATCH || 0);
 
 const LENGTH_ASYMMETRY_LIMIT = 35.0;
 
@@ -419,6 +446,8 @@ if (FLAG_REPORT || FLAG_BLIND) {
     'F11_ZHUYIN_STEM_LEAK',
     'F12_HARDCODED_POSITION',
     'F13_TAIWAN_LOCALIZATION',
+    'F14_DISTRACTOR_TAUTOLOGY',
+    'F15_MATH_TEMPLATE_MISMATCH',
     'F1_LENGTH_RATIO',
     'F2_TONE_ASYMMETRY',
     'F3_STRUCTURAL_UNIQUE',

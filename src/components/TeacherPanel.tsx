@@ -33,6 +33,7 @@ interface TeacherPanelProps {
   onDeleteCustomStage: (stageId: string) => void;
   onImportProgress: (imported: PlayerProgress) => void;
   onStartStage: (stage: Stage) => void;
+  onUpdateParentPin?: (pin: string | undefined) => void;
 }
 
 const MONSTER_CHOICES: Array<{ id: MonsterId; label: string }> = [
@@ -50,6 +51,7 @@ export function TeacherPanel({
   onDeleteCustomStage,
   onImportProgress,
   onStartStage,
+  onUpdateParentPin,
 }: TeacherPanelProps) {
   const [title, setTitle] = useState('本週班級挑戰賽');
   const [description, setDescription] = useState(
@@ -297,6 +299,11 @@ export function TeacherPanel({
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-6">
+      {!progress.parentPin && (
+        <div className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-bold leading-relaxed text-amber-900">
+          建議至「英雄商店 → 家長管理區」設定 4 位數家長密碼，避免高年級孩子自行計算解鎖。
+        </div>
+      )}
       <section className="rounded-3xl border-2 border-amber-200 bg-white p-6 shadow-xs">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
@@ -556,6 +563,7 @@ export function TeacherPanel({
       <ParentGateModal
         open={Boolean(pendingGateAction)}
         savedPin={progress.parentPin}
+        onResetPin={onUpdateParentPin ? () => onUpdateParentPin(undefined) : undefined}
         description={
           pendingGateAction?.type === 'import-progress'
             ? `即將以「${pendingGateAction.progress.nickname}」的備份（XP ${pendingGateAction.progress.xp}、錯題 ${pendingGateAction.progress.wrongQuestionIds.length} 題）覆蓋目前學習紀錄，請由家長驗證後確認。`

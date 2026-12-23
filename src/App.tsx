@@ -1401,6 +1401,7 @@ export function App() {
                 onAddCustomStage={handleAddCustomStage}
                 onDeleteCustomStage={handleDeleteCustomStage}
                 onImportProgress={handleImportProgress}
+                onUpdateParentPin={handleUpdateParentPin}
                 onStartStage={(stage) =>
                   setActiveBattle({ stage, mode: 'stage' })
                 }
