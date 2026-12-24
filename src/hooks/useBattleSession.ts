@@ -1,0 +1,391 @@
+import confetti from 'canvas-confetti';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  buildBattleResult,
+  computeBattleProgress,
+  computeNormalHit,
+  insertRetryQuestion,
+  isNumericAnswerQuestion,
+  toInitialQueue,
+  type BattleQueueItem,
+} from '../components/battle/battleTypes';
+import type { BattleResult } from '../components/BattleSummary';
+import type { BattleMode, Question, QuestionAttemptOutcome, Stage, WorkedExampleData } from '../types/quiz';
+import { isDynamicStage, resolveStageQuestionsAsync } from '../utils/generators/registry';
+import { playCorrect, playCrit, playDefeat, playTap, playVictory, playWrong } from '../utils/sound';
+import { stopSpeech } from '../utils/speech';
+import { buildHintLevels, buildWorkedExampleFromQuestion, pickEliminatedOptionIndices } from '../utils/workedExample';
+import { useBattleEffects } from './useBattleEffects';
+import { useBattleKeyboard } from './useBattleKeyboard';
+
+interface UseBattleSessionParams {
+  stage: Stage;
+  currentXp: number;
+  previousStars?: number;
+  isWrongReviewMode: boolean;
+  battleMode?: BattleMode;
+  focusMode: boolean;
+  isOverlayOpen: boolean;
+  conceptDrawerOpen: boolean;
+  onCloseConceptDrawer: () => void;
+  onResetConceptDrawer: () => void;
+  onFinishBattle: (result: BattleResult) => void;
+}
+
+export function useBattleSession({
+  stage,
+  currentXp,
+  previousStars,
+  isWrongReviewMode,
+  battleMode,
+  focusMode,
+  isOverlayOpen,
+  conceptDrawerOpen,
+  onCloseConceptDrawer,
+  onResetConceptDrawer,
+  onFinishBattle,
+}: UseBattleSessionParams) {
+  const effectiveBattleMode: BattleMode = battleMode ?? (isWrongReviewMode ? 'wrong-review' : 'stage');
+  const isWrongReview = effectiveBattleMode === 'wrong-review';
+  const allowHeartElimination = effectiveBattleMode === 'stage';
+  const isDynamic = isDynamicStage(stage);
+
+  const effects = useBattleEffects(focusMode);
+  const { isMountedRef, isNextLocked, clearReadLock, startReadLock, triggerHitAnimation, triggerHurtAnimation, resetVisualEffects } = effects;
+
+  const [queue, setQueue] = useState<BattleQueueItem[]>(() => (isDynamic ? [] : toInitialQueue(stage.questions)));
+  const [baseQuestionCount, setBaseQuestionCount] = useState<number>(() => (isDynamic ? 6 : stage.questions.length));
+  const [isLoadingQuestions, setIsLoadingQuestions] = useState(isDynamic);
+  const maxMonsterHp = useMemo(() => Math.max(stage.monsterHp, baseQuestionCount * 20), [stage.monsterHp, baseQuestionCount]);
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [hearts, setHearts] = useState(3);
+  const [monsterHp, setMonsterHp] = useState(() => Math.max(stage.monsterHp, (isDynamic ? 6 : stage.questions.length) * 20));
+  const [combo, setCombo] = useState(0);
+  const [maxCombo, setMaxCombo] = useState(0);
+  const [selectedOption, setSelectedOption] = useState<number | null>(null);
+  const [hintLevel, setHintLevel] = useState<0 | 1 | 2 | 3>(0);
+  const [manualEliminatedIndices, setManualEliminatedIndices] = useState<number[]>([]);
+  const [activeScaffold, setActiveScaffold] = useState<WorkedExampleData | null>(null);
+  const [correctCount, setCorrectCount] = useState(0);
+  const [wrongQuestions, setWrongQuestions] = useState<Question[]>([]);
+  const [solvedWrongIds, setSolvedWrongIds] = useState<string[]>([]);
+  const [repairedIds, setRepairedIds] = useState<string[]>([]);
+  const [attemptOutcomes, setAttemptOutcomes] = useState<QuestionAttemptOutcome[]>([]);
+  const [finishedResult, setFinishedResult] = useState<BattleResult | null>(null);
+  const [scratchpadOpen, setScratchpadOpen] = useState(false);
+  const [numericFillMode, setNumericFillMode] = useState(false);
+  const [numericInput, setNumericInput] = useState('');
+  const [listeningMode, setListeningMode] = useState(false);
+  const [listeningRevealed, setListeningRevealed] = useState(false);
+  const [initialXp, setInitialXp] = useState(currentXp);
+  const [initialPrevStars, setInitialPrevStars] = useState(previousStars);
+
+  const latestCurrentXpRef = useRef(currentXp);
+  latestCurrentXpRef.current = currentXp;
+  const latestPrevStarsRef = useRef(previousStars);
+  latestPrevStarsRef.current = previousStars;
+  const initialPrevStarsRef = useRef(previousStars);
+  const requestSeqRef = useRef(0);
+  const queuedRetryIdsRef = useRef<Set<string>>(new Set());
+  const questionStartRef = useRef<number>(Date.now());
+  const hintUsedRef = useRef<boolean>(false);
+  const consecutiveWrongRef = useRef<number>(0);
+  const pendingScaffoldRef = useRef<WorkedExampleData | null>(null);
+  const onResetConceptDrawerRef = useRef(onResetConceptDrawer);
+  onResetConceptDrawerRef.current = onResetConceptDrawer;
+
+  const currentItem = queue[currentIndex];
+  const currentQuestion = currentItem?.question;
+  const stageGrade = stage.curriculum?.grade;
+  const isLowerGrade = stageGrade !== undefined && stageGrade <= 2;
+  const visibleOptionEntries = useMemo(
+    () => (currentQuestion ? currentQuestion.options.map((option, origIndex) => ({ option, origIndex })) : []),
+    [currentQuestion],
+  );
+  const manualEliminatedSet = useMemo(() => new Set(manualEliminatedIndices), [manualEliminatedIndices]);
+  const hintLevels = useMemo(() => (currentQuestion ? buildHintLevels(currentQuestion) : null), [currentQuestion]);
+  const hasInterleavedQuestions = useMemo(
+    () => queue.some((item) => item.question.interleavingOriginTag === 'PREVIOUS_UNIT_REVIEW'),
+    [queue],
+  );
+  const interleavedReviewCount = useMemo(
+    () => queue.filter((item) => !item.isRetry && item.question.interleavingOriginTag === 'PREVIOUS_UNIT_REVIEW').length,
+    [queue],
+  );
+
+  const resetRoundState = useCallback(() => {
+    setInitialXp(latestCurrentXpRef.current);
+    setInitialPrevStars(latestPrevStarsRef.current);
+    initialPrevStarsRef.current = latestPrevStarsRef.current;
+    queuedRetryIdsRef.current.clear();
+    resetVisualEffects();
+    stopSpeech();
+    setCurrentIndex(0);
+    setHearts(3);
+    setCombo(0);
+    setMaxCombo(0);
+    setSelectedOption(null);
+    setListeningRevealed(false);
+    setCorrectCount(0);
+    setWrongQuestions([]);
+    setSolvedWrongIds([]);
+    setFinishedResult(null);
+    setRepairedIds([]);
+    setAttemptOutcomes([]);
+    setHintLevel(0);
+    setManualEliminatedIndices([]);
+    setActiveScaffold(null);
+    onResetConceptDrawerRef.current();
+    setNumericInput('');
+    setScratchpadOpen(false);
+    consecutiveWrongRef.current = 0;
+    pendingScaffoldRef.current = null;
+    hintUsedRef.current = false;
+    questionStartRef.current = Date.now();
+  }, [resetVisualEffects]);
+
+  const applyLoadedQuestions = useCallback((nextQuestions: Question[]) => {
+    setQueue(toInitialQueue(nextQuestions));
+    setBaseQuestionCount(nextQuestions.length);
+    setMonsterHp(Math.max(stage.monsterHp, nextQuestions.length * 20));
+    setIsLoadingQuestions(false);
+    questionStartRef.current = Date.now();
+  }, [stage.monsterHp]);
+
+  useEffect(() => {
+    const seq = ++requestSeqRef.current;
+    resetRoundState();
+    if (!isDynamicStage(stage)) {
+      applyLoadedQuestions(stage.questions);
+      return;
+    }
+    let cancelled = false;
+    setIsLoadingQuestions(true);
+    void resolveStageQuestionsAsync(stage, 6, {
+      enableInterleaving: true,
+      prevStars: latestPrevStarsRef.current,
+      isReviewMode: isWrongReview,
+    })
+      .then((nextQuestions) => {
+        if (!cancelled && requestSeqRef.current === seq) applyLoadedQuestions(nextQuestions);
+      })
+      .catch(() => {
+        if (!cancelled && requestSeqRef.current === seq) applyLoadedQuestions(stage.questions);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [applyLoadedQuestions, isWrongReview, resetRoundState, stage]);
+
+  const recordMathAnswerStreak = useCallback((isCorrect: boolean, question: Question) => {
+    if (isCorrect) {
+      consecutiveWrongRef.current = 0;
+      pendingScaffoldRef.current = null;
+      setActiveScaffold(null);
+      return;
+    }
+    const nextWrongStreak = consecutiveWrongRef.current + 1;
+    consecutiveWrongRef.current = nextWrongStreak;
+    if (nextWrongStreak >= 2 && (stage.subjectId === 'math' || question.subjectId === 'math')) {
+      pendingScaffoldRef.current = buildWorkedExampleFromQuestion(question, stage.curriculum?.grade);
+      setActiveScaffold(null);
+    }
+  }, [stage.curriculum?.grade, stage.subjectId]);
+
+  const handleSelectOption = useCallback((optionIndex: number) => {
+    if (selectedOption !== null || finishedResult || !currentItem) return;
+    const question = currentItem.question;
+    const responseTimeMs = Math.max(0, Date.now() - questionStartRef.current);
+    const usedHint = hintUsedRef.current;
+    const isCorrect = optionIndex === question.answerIndex;
+
+    setSelectedOption(optionIndex);
+    recordMathAnswerStreak(isCorrect, question);
+
+    if (currentItem.isRetry) {
+      if (isCorrect) {
+        const baseDmg = Math.ceil(maxMonsterHp / Math.max(1, baseQuestionCount));
+        const isLastQuestion = currentIndex >= queue.length - 1;
+        setMonsterHp((prev) => (isLastQuestion ? 0 : Math.max(1, prev - baseDmg)));
+        setRepairedIds((prev) => (prev.includes(currentItem.originId) ? prev : [...prev, currentItem.originId]));
+        setAttemptOutcomes((prev) =>
+          prev.map((item) => (item.question.id === currentItem.originId ? { ...item, repairedInRound: true } : item)),
+        );
+        triggerHitAnimation(`修復 -${baseDmg}!`, false);
+        playCorrect(1);
+      } else {
+        triggerHurtAnimation();
+        playWrong();
+        startReadLock();
+      }
+      return;
+    }
+
+    setAttemptOutcomes((prev) => [...prev, { question, wasCorrect: isCorrect, usedHint, responseTimeMs }]);
+    if (isCorrect) {
+      const nextCombo = combo + 1;
+      const isCrit = nextCombo >= 3;
+      const { targetHpAfter, damage } = computeNormalHit(queue.length, currentIndex, monsterHp, maxMonsterHp);
+      setCombo(nextCombo);
+      setMaxCombo((prev) => Math.max(prev, nextCombo));
+      setCorrectCount((prev) => prev + 1);
+      setMonsterHp(targetHpAfter);
+      triggerHitAnimation(isCrit ? `CRIT -${damage}!` : `-${damage}`, isCrit);
+      if (isWrongReview) {
+        setSolvedWrongIds((prev) => (prev.includes(question.id) ? prev : [...prev, question.id]));
+      }
+      if (isCrit) playCrit();
+      else playCorrect(nextCombo);
+    } else {
+      const nextHearts = allowHeartElimination ? Math.max(0, hearts - 1) : hearts;
+      setCombo(0);
+      if (allowHeartElimination) setHearts(nextHearts);
+      setWrongQuestions((prev) => [...prev, question]);
+      triggerHurtAnimation();
+      playWrong();
+      startReadLock();
+      if ((nextHearts > 0 || !allowHeartElimination) && !queuedRetryIdsRef.current.has(currentItem.originId)) {
+        queuedRetryIdsRef.current.add(currentItem.originId);
+        setQueue((prev) => insertRetryQuestion(prev, currentIndex, question, currentItem.originId));
+      }
+    }
+  }, [
+    allowHeartElimination, baseQuestionCount, combo, currentIndex, currentItem, finishedResult,
+    hearts, isWrongReview, maxMonsterHp, monsterHp, queue.length, recordMathAnswerStreak,
+    selectedOption, startReadLock, triggerHitAnimation, triggerHurtAnimation,
+  ]);
+
+  const finalizeBattle = useCallback(() => {
+    clearReadLock();
+    stopSpeech();
+    const { result, survived, stars } = buildBattleResult({
+      stage, baseQuestionCount, correctCount, hearts, maxCombo, allowHeartElimination,
+      isWrongReview, effectiveBattleMode, isDynamic, initialPrevStars: initialPrevStarsRef.current,
+      wrongQuestions, solvedWrongIds, attemptOutcomes, repairedCount: repairedIds.length,
+    });
+    setFinishedResult(result);
+    onFinishBattle(result);
+    if (survived) {
+      setMonsterHp(0);
+      playVictory();
+      if (!focusMode) {
+        void confetti({ particleCount: stars === 3 ? 110 : 65, spread: 75, origin: { y: 0.6 }, disableForReducedMotion: true });
+      }
+    } else {
+      playDefeat();
+    }
+  }, [
+    allowHeartElimination, attemptOutcomes, baseQuestionCount, clearReadLock, correctCount,
+    effectiveBattleMode, focusMode, hearts, isDynamic, isWrongReview, maxCombo,
+    onFinishBattle, repairedIds.length, solvedWrongIds, stage, wrongQuestions,
+  ]);
+
+  const handleNext = useCallback(() => {
+    if (isNextLocked) return;
+    playTap();
+    stopSpeech();
+    clearReadLock();
+    if ((allowHeartElimination && hearts <= 0) || currentIndex >= queue.length - 1) {
+      finalizeBattle();
+      return;
+    }
+    if (pendingScaffoldRef.current) {
+      setActiveScaffold(pendingScaffoldRef.current);
+      pendingScaffoldRef.current = null;
+    }
+    setCurrentIndex((prev) => prev + 1);
+    setSelectedOption(null);
+    setHintLevel(0);
+    setManualEliminatedIndices([]);
+    setNumericInput('');
+    setListeningRevealed(false);
+    hintUsedRef.current = false;
+    questionStartRef.current = Date.now();
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [allowHeartElimination, clearReadLock, currentIndex, finalizeBattle, hearts, isNextLocked, queue.length]);
+
+  const isNumericFillActive = Boolean(numericFillMode && isNumericAnswerQuestion(stage.subjectId, currentQuestion));
+
+  const handleSubmitNumericInput = useCallback(() => {
+    const trimmed = numericInput.trim();
+    if (!currentQuestion || trimmed === '' || trimmed === '-') return;
+    const target = Number(currentQuestion.options[currentQuestion.answerIndex]?.trim());
+    const userVal = Number(trimmed);
+    if (!Number.isFinite(userVal)) return;
+    if (userVal === target) {
+      handleSelectOption(currentQuestion.answerIndex);
+    } else {
+      const wrongIdx = currentQuestion.options.findIndex((_, i) => i !== currentQuestion.answerIndex);
+      handleSelectOption(wrongIdx >= 0 ? wrongIdx : 0);
+    }
+  }, [currentQuestion, handleSelectOption, numericInput]);
+
+  useBattleKeyboard({
+    isOverlayOpen, hasFinishedResult: Boolean(finishedResult), isLoadingQuestions,
+    conceptDrawerOpen, selectedOption, isNumericFillActive, isNextLocked,
+    visibleOptionEntries, manualEliminatedSet, onCloseConceptDrawer,
+    onNumericInputChange: setNumericInput, onSubmitNumericInput: handleSubmitNumericInput,
+    onSelectOption: handleSelectOption, onNext: handleNext,
+  });
+
+  const handleRetry = useCallback(async () => {
+    playTap();
+    const seq = ++requestSeqRef.current;
+    resetRoundState();
+    if (!isDynamicStage(stage)) {
+      applyLoadedQuestions(stage.questions);
+      return;
+    }
+    setIsLoadingQuestions(true);
+    try {
+      const nextQuestions = await resolveStageQuestionsAsync(stage, 6, {
+        enableInterleaving: true,
+        prevStars: latestPrevStarsRef.current,
+        isReviewMode: isWrongReview,
+      });
+      if (isMountedRef.current && requestSeqRef.current === seq) applyLoadedQuestions(nextQuestions);
+    } catch {
+      if (isMountedRef.current && requestSeqRef.current === seq) applyLoadedQuestions(stage.questions);
+    }
+  }, [applyLoadedQuestions, isMountedRef, isWrongReview, resetRoundState, stage]);
+
+  const handleEliminateOptions = useCallback(() => {
+    if (!currentQuestion) return;
+    playTap();
+    hintUsedRef.current = true;
+    setManualEliminatedIndices(pickEliminatedOptionIndices(currentQuestion, isLowerGrade ? 1 : 2));
+  }, [currentQuestion, isLowerGrade]);
+
+  const handleRevealNextHint = useCallback(() => {
+    playTap();
+    hintUsedRef.current = true;
+    setHintLevel((prev) => (prev < 3 ? ((prev + 1) as 0 | 1 | 2 | 3) : 3));
+  }, []);
+
+  const hpPercent = Math.round((monsterHp / maxMonsterHp) * 100);
+  const { currentBaseNumber, progressPercent } = computeBattleProgress(
+    queue, currentIndex, baseQuestionCount, selectedOption,
+  );
+
+  return {
+    effectiveBattleMode, isWrongReview, allowHeartElimination, queue, baseQuestionCount,
+    isLoadingQuestions, maxMonsterHp, currentIndex, hearts, monsterHp, combo, maxCombo,
+    selectedOption, hintLevel, manualEliminatedIndices, manualEliminatedSet,
+    activeScaffold, setActiveScaffold, wrongQuestions, attemptOutcomes,
+    readLockRemainingMs: effects.readLockRemainingMs, monsterHit: effects.monsterHit,
+    floatingDmg: effects.floatingDmg, finishedResult, scratchpadOpen, setScratchpadOpen,
+    numericFillMode, setNumericFillMode, numericInput, setNumericInput,
+    listeningMode, setListeningMode, listeningRevealed, setListeningRevealed,
+    initialXp, initialPrevStars, currentItem, currentQuestion, stageGrade, isLowerGrade,
+    visibleOptionEntries, hintLevels, hasInterleavedQuestions, interleavedReviewCount,
+    isNextLocked, isNumericFillActive, hpPercent, currentBaseNumber, progressPercent,
+    isAnswered: selectedOption !== null,
+    isAnswerCorrect: currentQuestion ? selectedOption === currentQuestion.answerIndex : false,
+    heroAnimClass: effects.heroAnimClass, monsterAnimClass: effects.monsterAnimClass,
+    isMountedRef, clearReadLock, handleSelectOption, handleNext,
+    handleSubmitNumericInput, handleRetry, handleEliminateOptions, handleRevealNextHint,
+  };
+}
