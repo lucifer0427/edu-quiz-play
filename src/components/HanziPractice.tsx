@@ -1,10 +1,13 @@
 import HanziWriter from 'hanzi-writer';
 import {
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Eraser,
   Eye,
   PenTool,
   RotateCcw,
+  Search,
   Sparkles,
   Volume2,
 } from 'lucide-react';
@@ -30,11 +33,31 @@ type PracticeStage = 'demo' | 'trace' | 'blind' | 'dictation';
 
 const GRADES: Grade[] = [1, 2, 3, 4, 5, 6];
 const CANVAS_SIZE = 280;
+const PAGE_SIZE = 24;
+
+const GRADE_PUBLISHER_LABEL: Partial<Record<Grade, string>> = {
+  1: '翰林',
+  2: '康軒',
+  3: '康軒',
+};
 
 /** 臺灣教育部標準筆順與開源字庫（Make Me a Hanzi）較常有筆順差異的常用國字 */
 export const TW_STROKE_DIFF_CHARS = new Set([
+  // 既有 19 字
   '火', '田', '羊', '重', '門', '高', '鳥', '方', '必', '萬',
   '成', '為', '骨', '乃', '及', '裡', '過', '進', '遠',
+  // 先撇後橫（臺）vs 先橫後撇（陸）
+  '右', '有', '友', '布', '灰',
+  // 中豎先寫（臺）vs 先橫後豎（陸）
+  '由', '男', '思', '界', '里', '理', '野', '量', '果', '課',
+  '魚', '畫', '黑', '黃', '電', '雷', '細', '留',
+  // 點橫點（臺）vs 點點橫（陸）
+  '母', '每', '海', '梅', '舟', '船',
+  // 馬／鳥／門／方／成／乃／及 延伸高頻字
+  '馬', '媽', '嗎', '島', '鴨', '鴉', '問', '間', '開', '關',
+  '閃', '聞', '放', '房', '城', '奶', '級', '吸',
+  // 其他常見筆順差異字
+  '出', '長', '張', '發', '寫', '亮', '滑', '這', '道',
 ]);
 
 export function HanziPractice({
@@ -50,6 +73,11 @@ export function HanziPractice({
   const [customChars, setCustomChars] = useState<string[]>(
     () => initialChars ?? [],
   );
+  const [semesterFilter, setSemesterFilter] = useState<'all' | 1 | 2>('all');
+  const [lessonFilter, setLessonFilter] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [onlyUnpracticed, setOnlyUnpracticed] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [stageMode, setStageMode] = useState<PracticeStage>('demo');
   const [fallbackCanvas, setFallbackCanvas] = useState(false);
@@ -71,6 +99,7 @@ export function HanziPractice({
     if (initialChars && initialChars.length > 0) {
       setCustomChars(initialChars);
       setSelectedIndex(0);
+      setCurrentPage(1);
       setStageMode('demo');
     }
   }, [initialChars]);
@@ -96,23 +125,108 @@ export function HanziPractice({
     return map;
   }, []);
 
+  const isCustomMode = customChars.length > 0;
+  const gradeEntries = useMemo(
+    () => GRADE_HANZI_VOCAB[grade] ?? GRADE_HANZI_VOCAB[1],
+    [grade],
+  );
+
+  const hasSemesterMeta = useMemo(
+    () => gradeEntries.some((entry) => entry.semester === 1 || entry.semester === 2),
+    [gradeEntries],
+  );
+
+  const availableLessons = useMemo(() => {
+    const lessons: string[] = [];
+    const seen = new Set<string>();
+    for (const entry of gradeEntries) {
+      if (semesterFilter !== 'all' && entry.semester !== semesterFilter) continue;
+      if (entry.lesson && !seen.has(entry.lesson)) {
+        seen.add(entry.lesson);
+        lessons.push(entry.lesson);
+      }
+    }
+    return lessons;
+  }, [gradeEntries, semesterFilter]);
+
+  const isCharPracticed = useCallback(
+    (char: string) =>
+      (progress.practicedHanzi?.[char]?.count ?? 0) > 0 ||
+      completedInSession.includes(char),
+    [completedInSession, progress.practicedHanzi],
+  );
+
   const wordList = useMemo(() => {
-    if (customChars.length > 0) {
+    if (isCustomMode) {
       return customChars.map((char) => {
         const known = zhuyinLookup.get(char);
         return {
           char,
           zhuyin: known?.zhuyin,
           word: initialTitle ? `${initialTitle}生字` : known?.word ?? '自訂聯絡簿生字',
+          semester: undefined as 1 | 2 | undefined,
+          lesson: undefined as string | undefined,
         };
       });
     }
-    return GRADE_HANZI_VOCAB[grade] ?? GRADE_HANZI_VOCAB[1];
-  }, [customChars, grade, initialTitle, zhuyinLookup]);
+    const query = searchQuery.trim();
+    return gradeEntries.filter((entry) => {
+      if (semesterFilter !== 'all' && entry.semester !== semesterFilter) {
+        return false;
+      }
+      if (lessonFilter !== 'all' && entry.lesson !== lessonFilter) {
+        return false;
+      }
+      if (onlyUnpracticed && isCharPracticed(entry.char)) {
+        return false;
+      }
+      if (query.length > 0) {
+        const inChar = entry.char.includes(query);
+        const inWord = entry.word.includes(query);
+        const inLesson = entry.lesson?.includes(query) ?? false;
+        if (!inChar && !inWord && !inLesson) return false;
+      }
+      return true;
+    });
+  }, [
+    customChars,
+    gradeEntries,
+    initialTitle,
+    isCharPracticed,
+    isCustomMode,
+    lessonFilter,
+    onlyUnpracticed,
+    searchQuery,
+    semesterFilter,
+    zhuyinLookup,
+  ]);
 
-  const activeEntry = wordList[selectedIndex] ?? wordList[0];
-  const activeChar = activeEntry?.char ?? '一';
-  const practicedCount = progress.practicedHanzi?.[activeChar]?.count ?? 0;
+  const totalPages = isCustomMode
+    ? 1
+    : Math.max(1, Math.ceil(wordList.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const pageStart = isCustomMode ? 0 : (safePage - 1) * PAGE_SIZE;
+  const visibleWordList = useMemo(
+    () => (isCustomMode ? wordList : wordList.slice(pageStart, pageStart + PAGE_SIZE)),
+    [isCustomMode, pageStart, wordList],
+  );
+
+  const safeSelectedIndex =
+    wordList.length > 0 ? Math.min(selectedIndex, wordList.length - 1) : -1;
+  const activeEntry = safeSelectedIndex >= 0 ? wordList[safeSelectedIndex] : undefined;
+  const activeChar = activeEntry?.char ?? '';
+  const practicedCount = activeChar
+    ? (progress.practicedHanzi?.[activeChar]?.count ?? 0)
+    : 0;
+
+  const resetGradeFilters = useCallback(() => {
+    setSemesterFilter('all');
+    setLessonFilter('all');
+    setSearchQuery('');
+    setOnlyUnpracticed(false);
+    setCurrentPage(1);
+    setSelectedIndex(0);
+  }, []);
 
   const speakCurrentChar = useCallback(() => {
     if (!speechAvailable || !activeEntry) return;
@@ -171,6 +285,11 @@ export function HanziPractice({
     drawnDistanceRef.current = 0;
     lastDrawPointRef.current = null;
     clearFallbackCanvas();
+
+    if (!activeChar) {
+      setStatusMessage('目前篩選條件下沒有符合的國字，請調整條件或重設篩選！');
+      return;
+    }
 
     if (stageMode === 'demo') {
       setStatusMessage('👀 看一看筆順怎麼寫，也可以點「聽字音與造詞」聽發音喔！');
@@ -386,16 +505,17 @@ export function HanziPractice({
                   playTap();
                   setCustomChars([]);
                   setGrade(g);
-                  setSelectedIndex(0);
+                  resetGradeFilters();
                   setStageMode('demo');
                 }}
                 className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-black transition ${
-                  customChars.length === 0 && grade === g
+                  !isCustomMode && grade === g
                     ? 'bg-amber-400 text-slate-900 shadow-2xs'
                     : 'bg-slate-100 text-slate-600 hover:bg-amber-100'
                 }`}
               >
                 {g} 年級
+                {GRADE_PUBLISHER_LABEL[g] ? `（${GRADE_PUBLISHER_LABEL[g]}）` : ''}
               </button>
             ))}
           </div>
@@ -418,7 +538,7 @@ export function HanziPractice({
             >
               自訂練字
             </button>
-            {customChars.length > 0 && (
+            {isCustomMode && (
               <>
                 {onSaveCustomList && (
                   <button
@@ -428,7 +548,7 @@ export function HanziPractice({
                       const label = `聯絡簿 ${new Date().getMonth() + 1}/${new Date().getDate()}（${customChars.slice(0, 3).join('')}）`;
                       onSaveCustomList(label, customChars);
                     }}
-                    className="rounded-xl bg-emerald-500 px-2.5 py-1.5 text-xs font-black text-white hover:bg-emerald-400"
+                    className="min-h-[40px] rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-black text-white hover:bg-emerald-400"
                   >
                     儲存生字單
                   </button>
@@ -439,9 +559,9 @@ export function HanziPractice({
                     playTap();
                     setCustomChars([]);
                     setCustomInput('');
-                    setSelectedIndex(0);
+                    resetGradeFilters();
                   }}
-                  className="rounded-xl bg-slate-100 px-2.5 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-200"
+                  className="min-h-[40px] rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-200"
                 >
                   恢復年級字庫
                 </button>
@@ -458,7 +578,7 @@ export function HanziPractice({
             {(progress.customHanziLists as CustomHanziList[]).map((list) => (
               <div
                 key={list.id}
-                className="inline-flex items-center gap-1 rounded-xl border border-sky-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700"
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-sky-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700"
               >
                 <button
                   type="button"
@@ -466,9 +586,10 @@ export function HanziPractice({
                     playTap();
                     setCustomChars(list.chars);
                     setSelectedIndex(0);
+                    setCurrentPage(1);
                     setStageMode('demo');
                   }}
-                  className="hover:text-sky-600"
+                  className="min-h-[36px] hover:text-sky-600"
                 >
                   {list.title} ({list.chars.length}字)
                 </button>
@@ -480,7 +601,7 @@ export function HanziPractice({
                       playTap();
                       onDeleteCustomList(list.id);
                     }}
-                    className="ml-1 text-slate-400 hover:text-rose-500"
+                    className="ml-1 min-h-[36px] min-w-[28px] text-slate-400 hover:text-rose-500"
                   >
                     ×
                   </button>
@@ -490,49 +611,207 @@ export function HanziPractice({
           </div>
         )}
 
-        {/* 選字列 */}
-        <div className="flex flex-wrap gap-2 pt-1">
-          {wordList.map((item, idx) => {
-            const isSelected = idx === selectedIndex;
-            const practiced =
-              (progress.practicedHanzi?.[item.char]?.count ?? 0) > 0 ||
-              completedInSession.includes(item.char);
-            const hideCharInQuiz =
-              (stageMode === 'dictation' || stageMode === 'blind') &&
-              !dictationPassed.includes(item.char) &&
-              !(isSelected && dictationRevealed);
-            return (
+        {/* 年級字庫篩選列（聯絡簿自訂模式下隱藏，保持精簡） */}
+        {!isCustomMode && (
+          <div className="flex flex-col gap-3 rounded-2xl border border-slate-100 bg-slate-50/80 p-3 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-2">
+              {hasSemesterMeta && (
+                <div className="inline-flex rounded-xl border border-slate-200 bg-white p-0.5">
+                  {(
+                    [
+                      { value: 'all', label: '全部' },
+                      { value: 1, label: '上學期' },
+                      { value: 2, label: '下學期' },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      key={String(opt.value)}
+                      type="button"
+                      aria-pressed={semesterFilter === opt.value}
+                      onClick={() => {
+                        playTap();
+                        setSemesterFilter(opt.value);
+                        setLessonFilter('all');
+                        setCurrentPage(1);
+                        setSelectedIndex(0);
+                      }}
+                      className={`min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-black transition ${
+                        semesterFilter === opt.value
+                          ? 'bg-sky-500 text-white shadow-2xs'
+                          : 'text-slate-600 hover:bg-slate-100'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {availableLessons.length > 0 && (
+                <select
+                  aria-label="篩選課次"
+                  value={lessonFilter}
+                  onChange={(e) => {
+                    playTap();
+                    setLessonFilter(e.target.value);
+                    setCurrentPage(1);
+                    setSelectedIndex(0);
+                  }}
+                  className="min-h-[40px] max-w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 focus:border-sky-400 focus:outline-none lg:max-w-[220px]"
+                >
+                  <option value="all">全部課次（{availableLessons.length} 課）</option>
+                  {availableLessons.map((lesson) => (
+                    <option key={lesson} value={lesson}>
+                      {lesson}
+                    </option>
+                  ))}
+                </select>
+              )}
+
               <button
-                key={`${item.char}-${idx}`}
                 type="button"
+                aria-pressed={onlyUnpracticed}
                 onClick={() => {
                   playTap();
-                  setSelectedIndex(idx);
-                  if (stageMode !== 'dictation' && stageMode !== 'blind') {
-                    setStageMode('demo');
-                  }
+                  setOnlyUnpracticed((prev) => !prev);
+                  setCurrentPage(1);
+                  setSelectedIndex(0);
                 }}
-                className={`relative flex h-11 min-w-[2.75rem] items-center justify-center rounded-2xl border-2 px-1.5 font-black transition ${
-                  hideCharInQuiz ? 'text-xs' : 'text-xl'
-                } ${
-                  isSelected
-                    ? 'border-sky-500 bg-sky-50 text-sky-900 shadow-xs'
-                    : practiced
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
-                      : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
+                className={`min-h-[40px] rounded-xl border px-3 py-1.5 text-xs font-black transition ${
+                  onlyUnpracticed
+                    ? 'border-emerald-500 bg-emerald-500 text-white shadow-2xs'
+                    : 'border-slate-300 bg-white text-slate-700 hover:bg-emerald-50'
                 }`}
               >
-                {hideCharInQuiz ? `#${idx + 1}` : item.char}
-                {practiced && (
-                  <CheckCircle2 className="absolute -top-1.5 -right-1.5 h-4 w-4 rounded-full bg-white text-emerald-500" />
-                )}
+                僅看尚未練過
               </button>
-            );
-          })}
-        </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative flex-1 lg:w-52 lg:flex-none">
+                <Search
+                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setCurrentPage(1);
+                    setSelectedIndex(0);
+                  }}
+                  placeholder="搜尋國字或造詞..."
+                  aria-label="搜尋國字或造詞"
+                  className="min-h-[40px] w-full rounded-xl border border-slate-300 bg-white py-1.5 pr-3 pl-9 text-xs font-bold text-slate-800 focus:border-sky-400 focus:outline-none"
+                />
+              </div>
+              <span className="inline-flex min-h-[40px] items-center rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-black text-slate-600">
+                符合 {wordList.length} / {gradeEntries.length} 字
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* 選字列 */}
+        {visibleWordList.length > 0 ? (
+          <div className="space-y-3 pt-1">
+            <div className="flex flex-wrap gap-2">
+              {visibleWordList.map((item, idx) => {
+                const globalIdx = isCustomMode ? idx : pageStart + idx;
+                const isSelected = globalIdx === safeSelectedIndex;
+                const practiced = isCharPracticed(item.char);
+                const hideCharInQuiz =
+                  (stageMode === 'dictation' || stageMode === 'blind') &&
+                  !dictationPassed.includes(item.char) &&
+                  !(isSelected && dictationRevealed);
+                return (
+                  <button
+                    key={`${item.char}-${globalIdx}`}
+                    type="button"
+                    onClick={() => {
+                      playTap();
+                      setSelectedIndex(globalIdx);
+                      if (stageMode !== 'dictation' && stageMode !== 'blind') {
+                        setStageMode('demo');
+                      }
+                    }}
+                    className={`relative flex h-11 min-w-[2.75rem] items-center justify-center rounded-2xl border-2 px-1.5 font-black transition ${
+                      hideCharInQuiz ? 'text-xs' : 'text-xl'
+                    } ${
+                      isSelected
+                        ? 'border-sky-500 bg-sky-50 text-sky-900 shadow-xs'
+                        : practiced
+                          ? 'border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
+                          : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
+                    }`}
+                  >
+                    {hideCharInQuiz ? `#${globalIdx + 1}` : item.char}
+                    {practiced && (
+                      <CheckCircle2 className="absolute -top-1.5 -right-1.5 h-4 w-4 rounded-full bg-white text-emerald-500" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {!isCustomMode && totalPages > 1 && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                <button
+                  type="button"
+                  disabled={safePage <= 1}
+                  onClick={() => {
+                    playTap();
+                    const nextPage = Math.max(1, safePage - 1);
+                    setCurrentPage(nextPage);
+                    setSelectedIndex((nextPage - 1) * PAGE_SIZE);
+                  }}
+                  className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-black text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                  <span>上一頁</span>
+                </button>
+                <span className="text-xs font-black text-slate-600">
+                  第 {safePage} / {totalPages} 頁（共 {wordList.length} 字）
+                </span>
+                <button
+                  type="button"
+                  disabled={safePage >= totalPages}
+                  onClick={() => {
+                    playTap();
+                    const nextPage = Math.min(totalPages, safePage + 1);
+                    setCurrentPage(nextPage);
+                    setSelectedIndex((nextPage - 1) * PAGE_SIZE);
+                  }}
+                  className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-black text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                >
+                  <span>下一頁</span>
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-amber-300 bg-amber-50/50 px-4 py-8 text-center">
+            <p className="text-sm font-black text-slate-700">
+              目前篩選條件下沒有符合的國字喔！
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                resetGradeFilters();
+              }}
+              className="min-h-[40px] rounded-xl bg-amber-400 px-4 py-2 text-xs font-black text-slate-900 shadow-2xs hover:bg-amber-300"
+            >
+              重設篩選條件
+            </button>
+          </div>
+        )}
       </section>
 
       {/* 主手寫區 */}
+      {activeEntry && (
       <section className="grid gap-6 rounded-3xl border-2 border-sky-200 bg-white p-5 shadow-sm sm:grid-cols-[320px_1fr] sm:p-7">
         <div className="flex flex-col items-center space-y-3">
           {/* 田字格手寫區（鎖定 touch-action: none 防誤觸捲動） */}
@@ -752,6 +1031,19 @@ export function HanziPractice({
                       ? activeEntry.word.replaceAll(activeChar, '（　）')
                       : activeEntry.word}
                   </span>
+                  {activeEntry.lesson && (
+                    <span className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-600">
+                      {activeEntry.semester === 1
+                        ? '上學期・'
+                        : activeEntry.semester === 2
+                          ? '下學期・'
+                          : ''}
+                      {(stageMode === 'dictation' || stageMode === 'blind') &&
+                      !dictationRevealed
+                        ? activeEntry.lesson.replaceAll(activeChar, '（　）')
+                        : activeEntry.lesson}
+                    </span>
+                  )}
                 </div>
                 <p className="mt-1 text-xs font-bold text-slate-500">
                   已練習 {practicedCount} 次
@@ -764,7 +1056,7 @@ export function HanziPractice({
                 <button
                   type="button"
                   onClick={speakCurrentChar}
-                  className="inline-flex items-center gap-1.5 rounded-2xl border border-violet-200 bg-violet-50 px-4 py-2 text-xs font-black text-violet-700 hover:bg-violet-100"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl border border-violet-200 bg-violet-50 px-4 py-2 text-xs font-black text-violet-700 hover:bg-violet-100"
                 >
                   <Volume2 className="h-4 w-4" />
                   <span>聽字音與造詞</span>
@@ -780,7 +1072,7 @@ export function HanziPractice({
                   playTap();
                   setStageMode('demo');
                 }}
-                className={`flex items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2.5 text-xs font-black transition sm:text-sm ${
+                className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2.5 text-xs font-black transition sm:text-sm ${
                   stageMode === 'demo'
                     ? 'border-sky-500 bg-sky-50 text-sky-900 shadow-xs'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
@@ -795,7 +1087,7 @@ export function HanziPractice({
                   playTap();
                   setStageMode('trace');
                 }}
-                className={`flex items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2.5 text-xs font-black transition sm:text-sm ${
+                className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2.5 text-xs font-black transition sm:text-sm ${
                   stageMode === 'trace'
                     ? 'border-amber-500 bg-amber-50 text-amber-900 shadow-xs'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
@@ -810,7 +1102,7 @@ export function HanziPractice({
                   playTap();
                   setStageMode('blind');
                 }}
-                className={`flex items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2.5 text-xs font-black transition sm:text-sm ${
+                className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2.5 text-xs font-black transition sm:text-sm ${
                   stageMode === 'blind'
                     ? 'border-emerald-500 bg-emerald-50 text-emerald-900 shadow-xs'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
@@ -825,7 +1117,7 @@ export function HanziPractice({
                   playTap();
                   setStageMode('dictation');
                 }}
-                className={`flex items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2.5 text-xs font-black transition sm:text-sm ${
+                className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2.5 text-xs font-black transition sm:text-sm ${
                   stageMode === 'dictation'
                     ? 'border-violet-500 bg-violet-50 text-violet-900 shadow-xs'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
@@ -844,31 +1136,38 @@ export function HanziPractice({
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
             <button
               type="button"
-              disabled={selectedIndex <= 0}
+              disabled={safeSelectedIndex <= 0}
               onClick={() => {
                 playTap();
-                setSelectedIndex((prev) => Math.max(0, prev - 1));
+                const nextIdx = Math.max(0, safeSelectedIndex - 1);
+                setSelectedIndex(nextIdx);
+                if (!isCustomMode) {
+                  setCurrentPage(Math.floor(nextIdx / PAGE_SIZE) + 1);
+                }
               }}
-              className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-black text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+              className="min-h-[40px] rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-black text-slate-700 hover:bg-slate-50 disabled:opacity-40"
             >
               ← 上一個字
             </button>
             <button
               type="button"
-              disabled={selectedIndex >= wordList.length - 1}
+              disabled={safeSelectedIndex >= wordList.length - 1}
               onClick={() => {
                 playTap();
-                setSelectedIndex((prev) =>
-                  Math.min(wordList.length - 1, prev + 1),
-                );
+                const nextIdx = Math.min(wordList.length - 1, safeSelectedIndex + 1);
+                setSelectedIndex(nextIdx);
+                if (!isCustomMode) {
+                  setCurrentPage(Math.floor(nextIdx / PAGE_SIZE) + 1);
+                }
               }}
-              className="btn-3d rounded-xl bg-amber-400 px-5 py-2 text-xs font-black text-slate-900 shadow-[0_3px_0_#d97706] hover:bg-amber-300 disabled:opacity-40"
+              className="btn-3d min-h-[44px] rounded-xl bg-amber-400 px-5 py-2 text-xs font-black text-slate-900 shadow-[0_3px_0_#d97706] hover:bg-amber-300 disabled:opacity-40"
             >
               下一個字 →
             </button>
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }
