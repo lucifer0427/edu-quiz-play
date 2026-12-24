@@ -572,6 +572,12 @@ export function normalizeProgress(
         : undefined,
     eyeCareEnabled:
       typeof parsed.eyeCareEnabled === 'boolean' ? parsed.eyeCareEnabled : true,
+    showZhuyin:
+      typeof parsed.showZhuyin === 'boolean' ? parsed.showZhuyin : undefined,
+    lowerGradeSimpleHome:
+      typeof parsed.lowerGradeSimpleHome === 'boolean'
+        ? parsed.lowerGradeSimpleHome
+        : undefined,
     lastExportedAt:
       typeof parsed.lastExportedAt === 'string' &&
       !Number.isNaN(Date.parse(parsed.lastExportedAt))

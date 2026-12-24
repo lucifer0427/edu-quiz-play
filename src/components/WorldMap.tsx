@@ -56,6 +56,10 @@ interface WorldMapProps {
   onGoWrongBook: () => void;
   onGoExamReview?: () => void;
   onGoHanzi?: () => void;
+  onGoShop?: () => void;
+  onOpenDuoMode?: () => void;
+  onOpenMathTools?: () => void;
+  onOpenWeeklyReport?: () => void;
   onOpenCertificate?: () => void;
   onGoTeacher: () => void;
   onUpdateDailyGoal?: (goal: number) => void;
@@ -67,6 +71,8 @@ interface WorldMapProps {
         | 'speechRateMode'
         | 'autoReadQuestion'
         | 'lowerGradeNudgeDismissed'
+        | 'showZhuyin'
+        | 'lowerGradeSimpleHome'
       >
     >,
   ) => void;
@@ -109,6 +115,10 @@ export function WorldMap({
   onGoWrongBook,
   onGoExamReview,
   onGoHanzi,
+  onGoShop,
+  onOpenDuoMode,
+  onOpenMathTools,
+  onOpenWeeklyReport,
   onOpenCertificate,
   onGoTeacher,
   onUpdateDailyGoal,
@@ -121,6 +131,13 @@ export function WorldMap({
   const viewMode: MapViewMode = progress.selectedView ?? 'curriculum';
   const activeGrade: Grade = progress.selectedGrade ?? 5;
   const activeSemester: Semester = progress.selectedSemester ?? 1;
+  const [toolsDrawerOpen, setToolsDrawerOpen] = useState(false);
+  const [localSimpleHome, setLocalSimpleHome] = useState<boolean | undefined>(
+    undefined,
+  );
+  const isLowerGrade = activeGrade <= 2;
+  const effectiveSimpleHome =
+    isLowerGrade && (localSimpleHome ?? progress.lowerGradeSimpleHome !== false);
   const swCacheVersion =
     typeof __SW_VERSION__ !== 'undefined' ? __SW_VERSION__ : 'v23';
   const [offlineCachedKeys, setOfflineCachedKeys] = useState<Set<string>>(
@@ -493,109 +510,339 @@ export function WorldMap({
         </div>
       </section>
 
-      <DailyMissionCard
-        todayStats={todayStats}
-        activeGradeLabel={GRADE_LABELS[activeGrade]}
-        activeSemester={activeSemester}
-        subjectShortName={curriculumMeta.shortName}
-        dueWrongCount={dueWrongCount}
-        totalWrongCount={progress.wrongQuestionIds.length}
-        recommendedNext={recommendedNext}
-        isLoadingStages={packLoading}
-        examSprint={examSprint}
-        onStartStage={onStartStage}
-        onStartLesson={onStartLesson}
-        onGoWrongBook={onGoWrongBook}
-        onGoExamReview={onGoExamReview}
-        onGoHanzi={onGoHanzi}
-        onOpenCertificate={onOpenCertificate}
-        onUpdateDailyGoal={onUpdateDailyGoal}
-      />
-
-      {profiles && profiles.length >= 2 && (
-        <section className="rounded-3xl border-2 border-emerald-200 bg-gradient-to-r from-emerald-50/70 to-teal-50/70 p-4 shadow-xs sm:p-5">
+      {effectiveSimpleHome ? (
+        <section
+          aria-label="低年級專注首頁"
+          className="space-y-4 rounded-3xl border-2 border-sky-200 bg-white p-5 shadow-xs"
+        >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Users className="h-5 w-5 text-emerald-700" />
-              <h3 className="text-sm font-black text-slate-800 sm:text-base">
-                家庭努力牆（不比分數、比堅持！大家一起加油）
+            <div>
+              <h3 className="text-lg font-black text-slate-800 sm:text-xl">
+                🌟 {GRADE_LABELS[activeGrade]}專注首頁
               </h3>
+              <p className="mt-0.5 text-xs font-bold text-slate-500">
+                今日進度 {todayStats.answeredToday}/{todayStats.goal} 題 · 連續 {todayStats.streakDays} 天，選一個大按鈕就能開始！
+              </p>
             </div>
-            <span className="rounded-full bg-white px-3 py-0.5 text-xs font-black text-emerald-800">
-              共 {profiles.length} 位家庭成員
-            </span>
-          </div>
-          <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            {profiles.map((prof) => {
-              const profProgress = loadProgress(prof.id);
-              const profStats = getTodayStudyStats(profProgress);
-              const lessonCount = profProgress.completedLessonIds?.length ?? 0;
-              const hanziCount = Object.keys(
-                profProgress.practicedHanzi ?? {},
-              ).length;
-              return (
-                <div
-                  key={prof.id}
-                  className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-white px-3.5 py-2.5 shadow-2xs"
-                >
-                  <HeroSprite avatarId={prof.selectedAvatarId} size={40} />
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-black text-slate-800">
-                      {prof.nickname}
-                    </div>
-                    <div className="mt-0.5 flex flex-wrap gap-x-2.5 text-xs font-bold text-slate-500">
-                      <span>🔥 連續 {profStats.streakDays} 天</span>
-                      <span>
-                        📝 今日 {profStats.answeredToday}/{profStats.goal} 題
-                      </span>
-                      <span>📖 {lessonCount} 堂課</span>
-                      {hanziCount > 0 && <span>✍️ {hanziCount} 字</span>}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      <section className="space-y-4 rounded-3xl border-2 border-amber-200 bg-white p-4 shadow-xs sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-2xl bg-amber-50 p-1">
             <button
               type="button"
               onClick={() => {
                 playTap();
-                onUpdateMapFilter({ selectedView: 'classic' });
+                if (onUpdatePreferences) {
+                  onUpdatePreferences({ lowerGradeSimpleHome: false });
+                } else {
+                  setLocalSimpleHome(false);
+                }
               }}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-black transition ${
-                viewMode === 'classic'
-                  ? 'bg-amber-400 text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className="min-h-[40px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-black text-slate-600 hover:bg-slate-100"
             >
-              <Compass className="h-4 w-4" />
-              <span>綜合冒險</span>
+              切換完整首頁
             </button>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                if (recommendedNext) {
+                  if (onStartLesson && !recommendedNext.lessonCompleted) {
+                    onStartLesson(recommendedNext.lesson, recommendedNext.stage);
+                  } else {
+                    onStartStage(recommendedNext.stage);
+                  }
+                } else {
+                  onUpdateMapFilter({ selectedView: 'curriculum' });
+                  document
+                    .getElementById('curriculum-stage-section')
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }}
+              className="btn-3d flex min-h-[76px] flex-col items-start justify-center rounded-2xl border-2 border-amber-400 bg-amber-300 px-5 py-4 text-left text-slate-900 shadow-[0_4px_0_#d97706] hover:bg-amber-200"
+            >
+              <span className="text-base font-black sm:text-lg">🎯 今日任務</span>
+              <span className="mt-0.5 text-xs font-bold text-amber-950">
+                {recommendedNext
+                  ? `${curriculumMeta.shortName}・${recommendedNext.lessonCompleted ? '直接挑戰' : '先學觀念'}`
+                  : '跟著推薦開始學習'}
+              </span>
+            </button>
+
             <button
               type="button"
               onClick={() => {
                 playTap();
                 onUpdateMapFilter({ selectedView: 'curriculum' });
+                document
+                  .getElementById('curriculum-stage-section')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-black transition ${
-                viewMode === 'curriculum'
-                  ? 'bg-amber-400 text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className="btn-3d flex min-h-[76px] flex-col items-start justify-center rounded-2xl border-2 border-sky-400 bg-sky-500 px-5 py-4 text-left text-white shadow-[0_4px_0_#0284c7] hover:bg-sky-400"
             >
-              <Layers className="h-4 w-4" />
-              <span>{catalog.academicYear} 課綱地圖</span>
+              <span className="text-base font-black sm:text-lg">🗺️ 開始闖關</span>
+              <span className="mt-0.5 text-xs font-bold text-sky-100">
+                挑選科目與單元關卡
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                onGoWrongBook();
+              }}
+              className="btn-3d flex min-h-[76px] flex-col items-start justify-center rounded-2xl border-2 border-rose-300 bg-rose-500 px-5 py-4 text-left text-white shadow-[0_4px_0_#be123c] hover:bg-rose-400"
+            >
+              <span className="text-base font-black sm:text-lg">📖 錯題本</span>
+              <span className="mt-0.5 text-xs font-bold text-rose-100">
+                {dueWrongCount > 0
+                  ? `今天有 ${dueWrongCount} 題待複習`
+                  : `目前共 ${progress.wrongQuestionIds.length} 題紀錄`}
+              </span>
             </button>
           </div>
 
+          <div className="space-y-3 border-t border-slate-100 pt-3">
+            <button
+              type="button"
+              aria-expanded={toolsDrawerOpen}
+              onClick={() => {
+                playTap();
+                setToolsDrawerOpen((prev) => !prev);
+              }}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-black text-slate-700 hover:bg-slate-100"
+            >
+              <span>{toolsDrawerOpen ? '收合更多工具 ▲' : '🧰 更多工具 ▼'}</span>
+            </button>
+
+            {toolsDrawerOpen && (
+              <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
+                  {onGoHanzi && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playTap();
+                        onGoHanzi();
+                      }}
+                      className="min-h-[44px] rounded-xl border border-amber-200 bg-white px-3 py-2 text-xs font-black text-slate-700 hover:bg-amber-50"
+                    >
+                      ✍️ 國字筆順
+                    </button>
+                  )}
+                  {onGoExamReview && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playTap();
+                        onGoExamReview();
+                      }}
+                      className="min-h-[44px] rounded-xl border border-indigo-200 bg-white px-3 py-2 text-xs font-black text-slate-700 hover:bg-indigo-50"
+                    >
+                      📋 考前複習
+                    </button>
+                  )}
+                  {onOpenMathTools && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playTap();
+                        onOpenMathTools();
+                      }}
+                      className="min-h-[44px] rounded-xl border border-sky-200 bg-white px-3 py-2 text-xs font-black text-slate-700 hover:bg-sky-50"
+                    >
+                      📐 數學教具
+                    </button>
+                  )}
+                  {onOpenDuoMode && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playTap();
+                        onOpenDuoMode();
+                      }}
+                      className="min-h-[44px] rounded-xl border border-violet-200 bg-white px-3 py-2 text-xs font-black text-slate-700 hover:bg-violet-50"
+                    >
+                      ⚔️ 雙人對戰
+                    </button>
+                  )}
+                  {onGoShop && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playTap();
+                        onGoShop();
+                      }}
+                      className="min-h-[44px] rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs font-black text-slate-700 hover:bg-emerald-50"
+                    >
+                      🛍️ 英雄商店
+                    </button>
+                  )}
+                </div>
+                <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-2.5">
+                  <span className="text-xs font-bold text-slate-500">
+                    家長與老師工具：
+                  </span>
+                  {onOpenWeeklyReport && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playTap();
+                        onOpenWeeklyReport();
+                      }}
+                      className="min-h-[40px] rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-black text-amber-900 hover:bg-amber-100"
+                    >
+                      📊 家長週報
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playTap();
+                      onGoTeacher();
+                    }}
+                    className="min-h-[40px] rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-black text-slate-700 hover:bg-slate-100"
+                  >
+                    🔒 老師出題
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      ) : (
+        <>
+          <DailyMissionCard
+            todayStats={todayStats}
+            activeGradeLabel={GRADE_LABELS[activeGrade]}
+            activeSemester={activeSemester}
+            subjectShortName={curriculumMeta.shortName}
+            dueWrongCount={dueWrongCount}
+            totalWrongCount={progress.wrongQuestionIds.length}
+            recommendedNext={recommendedNext}
+            isLoadingStages={packLoading}
+            examSprint={examSprint}
+            onStartStage={onStartStage}
+            onStartLesson={onStartLesson}
+            onGoWrongBook={onGoWrongBook}
+            onGoExamReview={onGoExamReview}
+            onGoHanzi={onGoHanzi}
+            onOpenCertificate={onOpenCertificate}
+            onUpdateDailyGoal={onUpdateDailyGoal}
+          />
+
+          {profiles && profiles.length >= 2 && (
+            <section className="rounded-3xl border-2 border-emerald-200 bg-gradient-to-r from-emerald-50/70 to-teal-50/70 p-4 shadow-xs sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Users className="h-5 w-5 text-emerald-700" />
+                  <h3 className="text-sm font-black text-slate-800 sm:text-base">
+                    家庭努力牆（不比分數、比堅持！大家一起加油）
+                  </h3>
+                </div>
+                <span className="rounded-full bg-white px-3 py-0.5 text-xs font-black text-emerald-800">
+                  共 {profiles.length} 位家庭成員
+                </span>
+              </div>
+              <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {profiles.map((prof) => {
+                  const profProgress = loadProgress(prof.id);
+                  const profStats = getTodayStudyStats(profProgress);
+                  const lessonCount = profProgress.completedLessonIds?.length ?? 0;
+                  const hanziCount = Object.keys(
+                    profProgress.practicedHanzi ?? {},
+                  ).length;
+                  return (
+                    <div
+                      key={prof.id}
+                      className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-white px-3.5 py-2.5 shadow-2xs"
+                    >
+                      <HeroSprite avatarId={prof.selectedAvatarId} size={40} />
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate text-sm font-black text-slate-800">
+                          {prof.nickname}
+                        </div>
+                        <div className="mt-0.5 flex flex-wrap gap-x-2.5 text-xs font-bold text-slate-500">
+                          <span>🔥 連續 {profStats.streakDays} 天</span>
+                          <span>
+                            📝 今日 {profStats.answeredToday}/{profStats.goal} 題
+                          </span>
+                          <span>📖 {lessonCount} 堂課</span>
+                          {hanziCount > 0 && <span>✍️ {hanziCount} 字</span>}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+        </>
+      )}
+
+      <section
+        id="curriculum-stage-section"
+        className="space-y-4 rounded-3xl border-2 border-amber-200 bg-white p-4 shadow-xs sm:p-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          {!effectiveSimpleHome ? (
+            <div className="inline-flex rounded-2xl bg-amber-50 p-1">
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  onUpdateMapFilter({ selectedView: 'classic' });
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-black transition ${
+                  viewMode === 'classic'
+                    ? 'bg-amber-400 text-slate-900 shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Compass className="h-4 w-4" />
+                <span>綜合冒險</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  onUpdateMapFilter({ selectedView: 'curriculum' });
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-black transition ${
+                  viewMode === 'curriculum'
+                    ? 'bg-amber-400 text-slate-900 shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Layers className="h-4 w-4" />
+                <span>{catalog.academicYear} 課綱地圖</span>
+              </button>
+            </div>
+          ) : (
+            <div className="inline-flex items-center gap-1.5 text-sm font-black text-slate-800">
+              <Layers className="h-4 w-4 text-amber-600" />
+              <span>選擇年級、學期與科目</span>
+            </div>
+          )}
+
           {viewMode === 'curriculum' && (
             <div className="flex flex-wrap items-center gap-2">
+              {isLowerGrade && !effectiveSimpleHome && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTap();
+                    if (onUpdatePreferences) {
+                      onUpdatePreferences({ lowerGradeSimpleHome: true });
+                    } else {
+                      setLocalSimpleHome(true);
+                    }
+                  }}
+                  className="min-h-[40px] rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-black text-sky-800 hover:bg-sky-100"
+                >
+                  🌟 切回低年級專注首頁
+                </button>
+              )}
               <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
                 {([1, 2] as Semester[]).map((sem) => (
                   <button
@@ -615,10 +862,12 @@ export function WorldMap({
                   </button>
                 ))}
               </div>
-              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
-                115 學年度（108 課綱）· {catalog.school} · 共 {gradeSubjects.length} 科
-              </span>
-              <button
+              {!effectiveSimpleHome && (
+                <>
+                  <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
+                    115 學年度（108 課綱）· {catalog.school} · 共 {gradeSubjects.length} 科
+                  </span>
+                  <button
                 type="button"
                 disabled={offlineCaching}
                 onClick={async () => {
@@ -683,6 +932,8 @@ export function WorldMap({
                       : `下載 ${activeGrade} 年級離線教材`}
                 </span>
               </button>
+                </>
+              )}
             </div>
           )}
         </div>

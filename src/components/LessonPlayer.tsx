@@ -20,7 +20,9 @@ import {
   stopSpeech,
 } from '../utils/speech';
 import { shuffleOptionsWithIndex } from '../utils/questionUtils';
+import { shouldSuppressZhuyinForQuestion } from '../utils/zhuyinRuby';
 import { LessonDiagram } from './lesson-diagrams/LessonDiagram';
+import { RubyText } from './RubyText';
 import { WorkedExampleSplit } from './WorkedExampleSplit';
 
 const Spatial3DScene = lazy(
@@ -34,8 +36,10 @@ export interface LessonPlayerProps {
   focusMode?: boolean;
   speechSlowMode?: boolean;
   autoReadQuestion?: boolean;
+  showZhuyin?: boolean;
   onToggleSpeechSlow?: () => void;
   onToggleAutoRead?: () => void;
+  onToggleZhuyin?: () => void;
   onCompleteAndStartQuiz: () => void;
   onCompleteAndExit: () => void;
   onSkipToQuizWithoutReward?: () => void;
@@ -56,13 +60,27 @@ export function LessonPlayer({
   alreadyCompleted,
   speechSlowMode = false,
   autoReadQuestion = false,
+  showZhuyin,
   onToggleSpeechSlow,
   onToggleAutoRead,
+  onToggleZhuyin,
   onCompleteAndStartQuiz,
   onCompleteAndExit,
   onSkipToQuizWithoutReward,
   onExit,
 }: LessonPlayerProps) {
+  const [localZhuyin, setLocalZhuyin] = useState(
+    () => (stage.curriculum?.grade ?? 5) === 1,
+  );
+  const effectiveShowZhuyin = showZhuyin ?? localZhuyin;
+  const handleToggleZhuyinClick = () => {
+    playTap();
+    if (onToggleZhuyin) {
+      onToggleZhuyin();
+    } else {
+      setLocalZhuyin((prev) => !prev);
+    }
+  };
   const [sceneIndex, setSceneIndex] = useState(0);
   const [warmupSelected, setWarmupSelected] = useState<number | null>(null);
   const [warmupStepIndex, setWarmupStepIndex] = useState<number>(0);
@@ -333,6 +351,19 @@ export function LessonPlayer({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleToggleZhuyinClick}
+            aria-pressed={effectiveShowZhuyin}
+            title="切換微課程螢幕注音標註"
+            className={`inline-flex min-h-[44px] items-center gap-1 rounded-xl border px-3 py-2 text-xs font-black transition ${
+              effectiveShowZhuyin
+                ? 'border-amber-400 bg-amber-100 text-amber-900'
+                : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            <span>{effectiveShowZhuyin ? '注音：開' : '注音：關'}</span>
+          </button>
           {speechAvailable && (
             <>
               <button
@@ -406,7 +437,7 @@ export function LessonPlayer({
               <span>{stage.title} · 先學觀念微課程</span>
             </div>
             <h2 className="mt-1.5 text-xl font-black text-slate-800 sm:text-2xl">
-              {currentScene.title}
+              <RubyText text={currentScene.title} enabled={effectiveShowZhuyin} />
             </h2>
           </div>
 
@@ -467,7 +498,10 @@ export function LessonPlayer({
                   isLowerGrade ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
                 }`}
               >
-                {currentScene.narrationText}
+                <RubyText
+                  text={currentScene.narrationText}
+                  enabled={effectiveShowZhuyin}
+                />
               </p>
             </div>
 
@@ -476,13 +510,18 @@ export function LessonPlayer({
                 <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                 <div>
                   <span className="font-black text-amber-800">💡 生活想像一下：</span>
-                  <span>{currentScene.analogyAnchor}</span>
+                  <span>
+                    <RubyText
+                      text={currentScene.analogyAnchor}
+                      enabled={effectiveShowZhuyin}
+                    />
+                  </span>
                 </div>
               </div>
             )}
 
             <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-black text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-slate-500">
                 <span>📌 核心規則（點一張可朗讀並記住）：</span>
                 <span className="rounded-full bg-sky-100 px-2 py-0.5 text-sky-800">
                   已掌握{' '}
@@ -534,9 +573,11 @@ export function LessonPlayer({
                             checked ? 'text-emerald-600' : 'text-sky-600'
                           }`}
                         />
-                        <span>{chunk}</span>
+                        <span>
+                          <RubyText text={chunk} enabled={effectiveShowZhuyin} />
+                        </span>
                       </span>
-                      <span className="shrink-0 text-[10px] font-black opacity-80">
+                      <span className="shrink-0 text-xs font-black opacity-80">
                         {checked ? '✓ 懂了' : '點讀'}
                       </span>
                     </button>
@@ -699,8 +740,20 @@ export function LessonPlayer({
             {activeWarmup && (
               <div className="space-y-3 rounded-2xl border-2 border-amber-200 bg-amber-50/40 p-4">
                 <div className="text-base font-black text-slate-800 sm:text-lg">
-                  {activeWarmup.prompt}
+                  <RubyText
+                    text={activeWarmup.prompt}
+                    enabled={
+                      effectiveShowZhuyin &&
+                      !shouldSuppressZhuyinForQuestion(activeWarmup)
+                    }
+                  />
                 </div>
+                {effectiveShowZhuyin &&
+                  shouldSuppressZhuyinForQuestion(activeWarmup) && (
+                    <p className="inline-flex rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-900">
+                      本題測驗讀音，已自動暫停注音標註
+                    </p>
+                  )}
 
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   {activeWarmup.options.map((opt, idx) => {
@@ -725,7 +778,14 @@ export function LessonPlayer({
                         className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border-2 px-4 py-3 text-left text-sm font-black transition ${cls}`}
                       >
                         <span>
-                          {idx + 1}. {opt}
+                          {idx + 1}.{' '}
+                          <RubyText
+                            text={opt}
+                            enabled={
+                              effectiveShowZhuyin &&
+                              !shouldSuppressZhuyinForQuestion(activeWarmup)
+                            }
+                          />
                         </span>
                         {isEliminated && !isPicked && (
                           <span className="shrink-0 rounded-md bg-slate-200 px-1.5 py-0.5 text-xs font-black text-slate-600 no-underline">

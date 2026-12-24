@@ -142,3 +142,22 @@
 .btn-3d:active:not(:disabled) {
   transform: translateY(3px);
 }
+
+.zhuyin-ruby-wrap {
+  line-height: 2.25;
+}
+
+.zhuyin-ruby {
+  ruby-position: over;
+  ruby-align: center;
+}
+
+.zhuyin-ruby rt {
+  font-size: 0.52em;
+  line-height: 1.1;
+  font-weight: 700;
+  color: currentColor;
+  opacity: 0.82;
+  letter-spacing: 0;
+  user-select: none;
+}

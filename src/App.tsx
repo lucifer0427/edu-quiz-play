@@ -253,6 +253,14 @@ export function App() {
     }));
   }, []);
 
+  const handleToggleZhuyin = useCallback((currentEffective: boolean) => {
+    playTap();
+    setProgress((prev) => ({
+      ...prev,
+      showZhuyin: !currentEffective,
+    }));
+  }, []);
+
   const handleUpdatePreferences = useCallback(
     (
       patch: Partial<
@@ -262,6 +270,8 @@ export function App() {
           | 'speechRateMode'
           | 'autoReadQuestion'
           | 'lowerGradeNudgeDismissed'
+          | 'showZhuyin'
+          | 'lowerGradeSimpleHome'
         >
       >,
     ) => {
@@ -1191,10 +1201,28 @@ export function App() {
                 focusMode={Boolean(progress.focusMode)}
                 speechSlowMode={progress.speechRateMode === 'slow'}
                 autoReadQuestion={Boolean(progress.autoReadQuestion)}
+                showZhuyin={
+                  progress.showZhuyin !== undefined
+                    ? progress.showZhuyin
+                    : (activeBattle.stage.curriculum?.grade ??
+                        progress.selectedGrade ??
+                        5) === 1
+                }
                 isOverlayOpen={isOverlayOpen}
                 onToggleFocusMode={handleToggleFocusMode}
                 onToggleSpeechSlow={handleToggleSpeechSlow}
                 onToggleAutoRead={handleToggleAutoRead}
+                onToggleZhuyin={() => {
+                  const g =
+                    activeBattle.stage.curriculum?.grade ??
+                    progress.selectedGrade ??
+                    5;
+                  const eff =
+                    progress.showZhuyin !== undefined
+                      ? progress.showZhuyin
+                      : g === 1;
+                  handleToggleZhuyin(eff);
+                }}
                 onReviewLesson={
                   activeBattle.stage.subjectId !== 'custom'
                     ? () => {
@@ -1234,8 +1262,26 @@ export function App() {
                 focusMode={Boolean(progress.focusMode)}
                 speechSlowMode={progress.speechRateMode === 'slow'}
                 autoReadQuestion={Boolean(progress.autoReadQuestion)}
+                showZhuyin={
+                  progress.showZhuyin !== undefined
+                    ? progress.showZhuyin
+                    : (activeLesson.stage.curriculum?.grade ??
+                        progress.selectedGrade ??
+                        5) === 1
+                }
                 onToggleSpeechSlow={handleToggleSpeechSlow}
                 onToggleAutoRead={handleToggleAutoRead}
+                onToggleZhuyin={() => {
+                  const g =
+                    activeLesson.stage.curriculum?.grade ??
+                    progress.selectedGrade ??
+                    5;
+                  const eff =
+                    progress.showZhuyin !== undefined
+                      ? progress.showZhuyin
+                      : g === 1;
+                  handleToggleZhuyin(eff);
+                }}
                 onCompleteAndStartQuiz={() => {
                   markLessonCompleted(activeLesson.lesson.lessonId);
                   const targetStage = activeLesson.stage;
@@ -1279,6 +1325,22 @@ export function App() {
                 playTap();
                 setHanziContext(null);
                 setActiveTab('hanzi');
+              }}
+              onGoShop={() => {
+                playTap();
+                setActiveTab('shop');
+              }}
+              onOpenDuoMode={() => {
+                playTap();
+                setDuoOpen(true);
+              }}
+              onOpenMathTools={() => {
+                playTap();
+                setMathToolsOpen(true);
+              }}
+              onOpenWeeklyReport={() => {
+                playTap();
+                setWeeklyReportOpen(true);
               }}
               onOpenCertificate={() =>
                 setCertificateState({

@@ -287,6 +287,8 @@ export interface PlayerProgress {
   speechRateMode?: 'normal' | 'slow';
   autoReadQuestion?: boolean;
   lowerGradeNudgeDismissed?: boolean;
+  showZhuyin?: boolean;
+  lowerGradeSimpleHome?: boolean;
   fsrsCards?: Record<string, FsrsCardState>;
   completedLessonIds?: string[];
   practicedHanzi?: Record<string, HanziPracticeRecord>;

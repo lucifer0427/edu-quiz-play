@@ -47,10 +47,12 @@ import {
   pickEliminatedOptionIndices,
 } from '../utils/workedExample';
 import { BattleSummary, type BattleResult } from './BattleSummary';
+import { shouldSuppressZhuyinForQuestion } from '../utils/zhuyinRuby';
 import { HeroSprite, MonsterSprite } from './GameSprites';
 import { LessonDiagram } from './lesson-diagrams/LessonDiagram';
 import { MathScratchpad } from './MathScratchpad';
 import { QuestionVisual } from './QuestionVisual';
+import { RubyText } from './RubyText';
 import { WorkedExampleSplit } from './WorkedExampleSplit';
 
 export type { BattleResult };
@@ -65,10 +67,12 @@ interface BattleArenaProps {
   focusMode?: boolean;
   speechSlowMode?: boolean;
   autoReadQuestion?: boolean;
+  showZhuyin?: boolean;
   isOverlayOpen?: boolean;
   onToggleFocusMode?: () => void;
   onToggleSpeechSlow?: () => void;
   onToggleAutoRead?: () => void;
+  onToggleZhuyin?: () => void;
   onReviewLesson?: () => void;
   onOpenCertificate?: () => void;
   onFinishBattle: (result: BattleResult) => void;
@@ -137,16 +141,30 @@ export function BattleArena({
   focusMode = false,
   speechSlowMode = false,
   autoReadQuestion = false,
+  showZhuyin,
   isOverlayOpen = false,
   onToggleFocusMode,
   onToggleSpeechSlow,
   onToggleAutoRead,
+  onToggleZhuyin,
   onReviewLesson,
   onOpenCertificate,
   onFinishBattle,
   onRetreatWithWrongs,
   onExit,
 }: BattleArenaProps) {
+  const [localZhuyin, setLocalZhuyin] = useState(
+    () => (stage.curriculum?.grade ?? 5) === 1,
+  );
+  const effectiveShowZhuyin = showZhuyin ?? localZhuyin;
+  const handleToggleZhuyinClick = () => {
+    playTap();
+    if (onToggleZhuyin) {
+      onToggleZhuyin();
+    } else {
+      setLocalZhuyin((prev) => !prev);
+    }
+  };
   const effectiveBattleMode: BattleMode =
     battleMode ?? (isWrongReviewMode ? 'wrong-review' : 'stage');
   const isWrongReview = effectiveBattleMode === 'wrong-review';
@@ -1098,7 +1116,20 @@ export function BattleArena({
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleToggleZhuyinClick}
+            aria-pressed={effectiveShowZhuyin}
+            title="切換題目與選項螢幕注音標註"
+            className={`inline-flex min-h-[40px] items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-black transition ${
+              effectiveShowZhuyin
+                ? 'border-amber-400 bg-amber-100 text-amber-900'
+                : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            <span>{effectiveShowZhuyin ? '注音：開' : '注音：關'}</span>
+          </button>
           {onToggleFocusMode && (
             <button
               type="button"
@@ -1294,9 +1325,23 @@ export function BattleArena({
               </div>
             </div>
           ) : (
-            <h2 className="text-xl leading-snug font-black text-slate-800 sm:text-2xl">
-              {currentQuestion.prompt}
-            </h2>
+            <div className="space-y-2">
+              <h2 className="text-xl leading-snug font-black text-slate-800 sm:text-2xl">
+                <RubyText
+                  text={currentQuestion.prompt}
+                  enabled={
+                    effectiveShowZhuyin &&
+                    !shouldSuppressZhuyinForQuestion(currentQuestion)
+                  }
+                />
+              </h2>
+              {effectiveShowZhuyin &&
+                shouldSuppressZhuyinForQuestion(currentQuestion) && (
+                  <p className="inline-flex rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-900">
+                    本題測驗讀音，已自動暫停注音標註
+                  </p>
+                )}
+            </div>
           )}
 
           <div className="flex max-w-full flex-wrap items-center gap-2">
@@ -1542,7 +1587,13 @@ export function BattleArena({
         {currentQuestion.passage && (
           <div className="mt-3 whitespace-pre-line rounded-2xl border border-sky-200 bg-sky-50/70 p-4 text-sm leading-relaxed font-medium text-slate-800">
             <div className="mb-1 text-xs font-black text-sky-800">📖 閱讀材料／情境資料</div>
-            {currentQuestion.passage}
+            <RubyText
+              text={currentQuestion.passage}
+              enabled={
+                effectiveShowZhuyin &&
+                !shouldSuppressZhuyinForQuestion(currentQuestion)
+              }
+            />
           </div>
         )}
 
@@ -1673,7 +1724,15 @@ export function BattleArena({
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/80 text-sm font-black text-slate-800">
                     {OPTION_LABELS[visIdx]}
                   </span>
-                  <span className="flex-1">{option}</span>
+                  <span className="flex-1">
+                    <RubyText
+                      text={option}
+                      enabled={
+                        effectiveShowZhuyin &&
+                        !shouldSuppressZhuyinForQuestion(currentQuestion)
+                      }
+                    />
+                  </span>
                 </button>
               );
             })}
