@@ -164,6 +164,21 @@ describe('P1 Wave 2: MOE Zhuyin Ruby & Low-Grade Focus Home', () => {
     expect(joinPair('把線拉長成圓形')).toEqual(
       expect.arrayContaining(['拉:ㄌㄚ', '長:ㄔㄤˊ']),
     );
+    expect(joinPair('鸚鵡站在橋樑上')).toEqual(
+      expect.arrayContaining(['鸚:ㄧㄥ', '鵡:ㄨˇ', '樑:ㄌㄧㄤˊ']),
+    );
+    expect(joinPair('用力把球丟出去')).toEqual(
+      expect.arrayContaining(['力:ㄌㄧˋ', '把:ㄅㄚˇ', '丟:ㄉㄧㄡ']),
+    );
+    expect(joinPair('雨過天晴看上下文')).toEqual(
+      expect.arrayContaining(['過:ㄍㄨㄛˋ', '天:ㄊㄧㄢ', '看:ㄎㄢˋ', '上:ㄕㄤˋ']),
+    );
+    expect(joinPair('玉米和蝸牛')).toEqual(
+      expect.arrayContaining(['玉:ㄩˋ', '米:ㄇㄧˇ', '蝸:ㄨㄛ']),
+    );
+    expect(joinPair('胖嘟嘟的咳嗽')).toEqual(
+      expect.arrayContaining(['胖:ㄆㄤˋ', '咳:ㄎㄜˊ', '嗽:ㄙㄡˋ']),
+    );
     expect(joinPair('ABC 123')).toEqual([]);
 
     // Do not double-annotate characters already followed by inline zhuyin
