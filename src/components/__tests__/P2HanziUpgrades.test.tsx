@@ -18,31 +18,18 @@ const VALID_ZHUYIN_RE = /^(?:˙[ㄅ-ㄩ]+|[ㄅ-ㄩ]+[ˊˇˋ]?)$/;
  */
 const ALLOWED_MOE_HETERONYMS: Record<string, string> = {
   個: 'ㄍㄜˋ', // dict 首音 ˙ㄍㄜ；個人、每個 讀 ㄍㄜˋ
-  夫: 'ㄈㄨ', // dict 首音 ㄈㄨˊ；農夫、漁夫 讀 ㄈㄨ
-  場: 'ㄔㄤˇ', // dict 首音 ㄔㄤˊ；球場、廣場 讀 ㄔㄤˇ
-  鉛: 'ㄑㄧㄢ', // dict 首音 ㄧㄢˊ（舊讀）；臺灣教育部現代標準音 ㄑㄧㄢ
-  裳: '˙ㄕㄤ', // dict 首音 ㄔㄤˊ；衣裳、花衣裳 讀 ˙ㄕㄤ
-  父: 'ㄈㄨˋ', // dict 首音 ㄈㄨˇ；父親、祖父 讀 ㄈㄨˋ
-  鳥: 'ㄋㄧㄠˇ', // dict 首音 ㄉㄧㄠˇ（古音）；小鳥、野鳥 讀 ㄋㄧㄠˇ
   教: 'ㄐㄧㄠˋ', // dict 首音 ㄐㄧㄠ；教室、教師 讀 ㄐㄧㄠˋ
-  鵲: 'ㄑㄩㄝˋ', // dict 首音 ㄑㄧㄠˇ；喜鵲、鵲橋 讀 ㄑㄩㄝˋ
   還: 'ㄏㄨㄢˊ', // dict 首音 ㄏㄞˊ；歸還、借還 讀 ㄏㄨㄢˊ
   興: 'ㄒㄧㄥˋ', // dict 首音 ㄒㄧㄥ；高興、興趣 讀 ㄒㄧㄥˋ
-  燕: 'ㄧㄢˋ', // dict 首音 ㄧㄢ；燕子、海燕 讀 ㄧㄢˋ
   漂: 'ㄆㄧㄠ', // dict 首音 ㄆㄧㄠˋ；漂流、漂浮 讀 ㄆㄧㄠ
   應: 'ㄧㄥˋ', // dict 首音 ㄧㄥ；回應、反應 讀 ㄧㄥˋ
   樂: 'ㄩㄝˋ', // dict 首音 ㄌㄜˋ；音樂、樂器 讀 ㄩㄝˋ
   種: 'ㄓㄨㄥˋ', // dict 首音 ㄓㄨㄥˇ；種樹、種花 讀 ㄓㄨㄥˋ
   曲: 'ㄑㄩ', // dict 首音 ㄑㄩˇ；彎曲、曲折 讀 ㄑㄩ
-  榜: 'ㄅㄤˇ', // dict 首音 ㄅㄥˋ；榜樣、排行榜 讀 ㄅㄤˇ
   傍: 'ㄅㄤˋ', // dict 首音 ㄆㄤˊ；依傍、依山傍水 讀 ㄅㄤˋ
   調: 'ㄉㄧㄠˋ', // dict 首音 ㄊㄧㄠˊ；聲調、曲調 讀 ㄉㄧㄠˋ
   傳: 'ㄓㄨㄢˋ', // dict 首音 ㄔㄨㄢˊ；傳記、自傳 讀 ㄓㄨㄢˋ
-  創: 'ㄔㄨㄤˋ', // dict 首音 ㄔㄨㄤ；創造、創新 讀 ㄔㄨㄤˋ
-  摘: 'ㄓㄞ', // dict 首音 ㄊㄧˋ；摘要、摘錄 讀 ㄓㄞ
-  怯: 'ㄑㄧㄝˋ', // dict 首音 ㄑㄩㄝˋ；膽怯、怯場 讀 ㄑㄧㄝˋ
   熟: 'ㄕㄨˊ', // dict 首音 ㄕㄡˊ；熟悉、成熟 讀 ㄕㄨˊ
-  秘: 'ㄇㄧˋ', // dict 首音 ㄅㄧˋ；秘密、奧秘 讀 ㄇㄧˋ
 };
 
 function createBaseProgress(overrides: Partial<PlayerProgress> = {}): PlayerProgress {
@@ -260,5 +247,83 @@ describe('P2-2: HanziPractice filtering, search, unpracticed toggle, and paginat
     expect(screen.queryByRole('button', { name: '下一頁' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: '火' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '山' })).toBeInTheDocument();
+  });
+
+  it('shows clickable 跨冊復現 badges, jumps cleanly to target grade/semester, and hides before reveal in blind/dictation modes', () => {
+    render(
+      <HanziPractice
+        progress={createBaseProgress({ selectedGrade: 1 })}
+        onCompleteHanzi={vi.fn()}
+      />,
+    );
+
+    // 定位一年級「村」（位於第 2 頁，或直接以搜尋找到後清除搜尋）
+    const g1CunIdx = GRADE_HANZI_VOCAB[1].findIndex((e) => e.char === '村');
+    const g1CunPage = Math.floor(g1CunIdx / 24) + 1;
+    for (let p = 1; p < g1CunPage; p++) {
+      fireEvent.click(screen.getByRole('button', { name: '下一頁' }));
+    }
+    fireEvent.click(screen.getByRole('button', { name: '村' }));
+
+    expect(screen.getByText('跨冊復現：')).toBeInTheDocument();
+    const jumpBtn = screen.getByRole('button', {
+      name: '跳至 二上・第十二課 我愛冬天 練習「村」',
+    });
+    expect(jumpBtn).toBeInTheDocument();
+
+    // 空白盲寫與聽寫小考揭曉前隱藏跨冊復現徽章，避免洩題
+    fireEvent.click(screen.getByRole('button', { name: '3. 空白盲寫' }));
+    expect(screen.queryByText('跨冊復現：')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '4. 聽寫小考' }));
+    expect(screen.queryByText('跨冊復現：')).not.toBeInTheDocument();
+
+    // 切回看筆順後點擊跨冊徽章跳轉至二年級上學期（保留全部課次）
+    fireEvent.click(screen.getByRole('button', { name: '1. 看筆順' }));
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: '跳至 二上・第十二課 我愛冬天 練習「村」',
+      }),
+    );
+
+    expect(screen.getByRole('button', { name: '上學期' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByRole('combobox', { name: '篩選課次' })).toHaveValue('all');
+    expect(
+      screen.getByText('上學期・第十二課 我愛冬天'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '村' })).toBeInTheDocument();
+  });
+
+  it('shows 課本出處 badges in custom list mode and jumps to textbook bank on click', () => {
+    render(
+      <HanziPractice
+        progress={createBaseProgress({ selectedGrade: 1 })}
+        initialChars={['陪']}
+        onCompleteHanzi={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText('課本出處：')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: '跳至 一上・第二課 大風吹 練習「陪」' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: '跳至 二上・第九課 大象有多重？ 練習「陪」' }),
+    ).toBeInTheDocument();
+    const g3JumpBtn = screen.getByRole('button', {
+      name: '跳至 三下・第一課 許願 練習「陪」',
+    });
+    expect(g3JumpBtn).toBeInTheDocument();
+
+    fireEvent.click(g3JumpBtn);
+    expect(screen.getByRole('button', { name: '下學期' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByRole('combobox', { name: '篩選課次' })).toHaveValue('all');
+    expect(screen.getByText('下學期・第一課 許願')).toBeInTheDocument();
+    expect(screen.getByRole('searchbox', { name: '搜尋國字或造詞' })).toBeInTheDocument();
   });
 });

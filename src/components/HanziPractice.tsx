@@ -41,6 +41,31 @@ const GRADE_PUBLISHER_LABEL: Partial<Record<Grade, string>> = {
   3: '康軒',
 };
 
+const GRADE_SHORT: Record<Grade, string> = {
+  1: '一',
+  2: '二',
+  3: '三',
+  4: '四',
+  5: '五',
+  6: '六',
+};
+
+interface HanziOccurrence {
+  grade: Grade;
+  semester?: 1 | 2;
+  lesson?: string;
+}
+
+function formatOccurrenceLabel(occ: HanziOccurrence): string {
+  const semPrefix =
+    occ.semester === 1
+      ? `${GRADE_SHORT[occ.grade]}上`
+      : occ.semester === 2
+        ? `${GRADE_SHORT[occ.grade]}下`
+        : `${occ.grade}年級`;
+  return occ.lesson ? `${semPrefix}・${occ.lesson}` : semPrefix;
+}
+
 /** 臺灣教育部標準筆順與開源字庫（Make Me a Hanzi）較常有筆順差異的常用國字 */
 export const TW_STROKE_DIFF_CHARS = new Set([
   // 既有 19 字
@@ -120,6 +145,22 @@ export function HanziPractice({
         if (!map.has(entry.char)) {
           map.set(entry.char, { zhuyin: entry.zhuyin, word: entry.word });
         }
+      }
+    }
+    return map;
+  }, []);
+
+  const charOccurrencesMap = useMemo(() => {
+    const map = new Map<string, HanziOccurrence[]>();
+    for (const g of GRADES) {
+      for (const entry of GRADE_HANZI_VOCAB[g] ?? []) {
+        const list = map.get(entry.char) ?? [];
+        list.push({
+          grade: g,
+          semester: entry.semester,
+          lesson: entry.lesson,
+        });
+        map.set(entry.char, list);
       }
     }
     return map;
@@ -227,6 +268,40 @@ export function HanziPractice({
     setCurrentPage(1);
     setSelectedIndex(0);
   }, []);
+
+  const hideAnswerInQuiz =
+    (stageMode === 'dictation' || stageMode === 'blind') && !dictationRevealed;
+
+  const provenanceOccurrences = useMemo(() => {
+    if (!activeChar || hideAnswerInQuiz) return [];
+    const all = charOccurrencesMap.get(activeChar) ?? [];
+    return isCustomMode ? all : all.filter((o) => o.grade !== grade);
+  }, [activeChar, charOccurrencesMap, grade, hideAnswerInQuiz, isCustomMode]);
+
+  const handleJumpToOccurrence = useCallback(
+    (occ: HanziOccurrence) => {
+      playTap();
+      setCustomChars([]);
+      setCustomInput('');
+      setGrade(occ.grade);
+      const nextSemester = occ.semester ?? 'all';
+      setSemesterFilter(nextSemester);
+      setLessonFilter('all');
+      setSearchQuery('');
+      setOnlyUnpracticed(false);
+      const targetEntries = (GRADE_HANZI_VOCAB[occ.grade] ?? []).filter((entry) =>
+        occ.semester ? entry.semester === occ.semester : true,
+      );
+      const targetIdx = Math.max(
+        0,
+        targetEntries.findIndex((entry) => entry.char === activeChar),
+      );
+      setSelectedIndex(targetIdx);
+      setCurrentPage(Math.floor(targetIdx / PAGE_SIZE) + 1);
+      setStageMode('demo');
+    },
+    [activeChar],
+  );
 
   const speakCurrentChar = useCallback(() => {
     if (!speechAvailable || !activeEntry) return;
@@ -1045,6 +1120,27 @@ export function HanziPractice({
                     </span>
                   )}
                 </div>
+                {provenanceOccurrences.length > 0 && (
+                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                    <span className="text-xs font-bold text-indigo-700">
+                      {isCustomMode ? '課本出處：' : '跨冊復現：'}
+                    </span>
+                    {provenanceOccurrences.map((occ) => {
+                      const label = formatOccurrenceLabel(occ);
+                      return (
+                        <button
+                          key={`${occ.grade}-${occ.semester ?? 'all'}-${occ.lesson ?? 'none'}`}
+                          type="button"
+                          onClick={() => handleJumpToOccurrence(occ)}
+                          aria-label={`跳至 ${label} 練習「${activeChar}」`}
+                          className="inline-flex min-h-[40px] items-center rounded-xl border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-800 transition hover:border-indigo-300 hover:bg-indigo-100"
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
                 <p className="mt-1 text-xs font-bold text-slate-500">
                   已練習 {practicedCount} 次
                   {dictationPassed.length > 0 &&
