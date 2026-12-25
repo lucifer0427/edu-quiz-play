@@ -1,4 +1,8 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import {
+  isChunkLoadError,
+  tryRecoverFromChunkError,
+} from '../utils/chunkRecovery';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -27,6 +31,9 @@ export class ErrorBoundary extends Component<
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error('ErrorBoundary caught UI error:', error, info);
+    if (isChunkLoadError(error)) {
+      tryRecoverFromChunkError();
+    }
   }
 
   render() {
