@@ -36,7 +36,7 @@ const BROKEN_GRAMMAR_RE =
 const ZHUYIN_ONLY_RE = /^[\u3105-\u3129ˊˇˋ˙]+$/;
 const HARDCODED_POSITION_RE = /(選項\s*[A-D1-4]|第\s*[1-4一二三四]\s*個選項)/;
 const TAIWAN_LOCALIZATION_RE =
-  /(平版電腦|抛|却|冰激凌|酸奶|軟件|視頻|(?<!影)音頻(?!道))/;
+  /(平版電腦|抛|却|冰激凌|酸奶|軟件|視頻|鼠標|屏幕|(?<!影)音頻(?!道))/;
 
 // P0 distractorNotes 品質守門正則：禁止同義反覆與非加減／非小數題誤套直式模板
 const DISTRACTOR_TAUTOLOGY_RE = /(?:正解(?:應)?為|出現)正確答案/;
