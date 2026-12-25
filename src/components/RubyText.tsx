@@ -52,6 +52,18 @@ export function RubyText({ text, enabled, className }: RubyTextProps) {
           </ruby>
         ) : (
           seg.text
+            .split(/([，。、：；！？「」『』（）《》〈〉【】]+)/)
+            .map((part, pIdx) =>
+              part ? (
+                pIdx % 2 === 1 ? (
+                  <span key={`${idx}-${pIdx}`} className="zhuyin-punct">
+                    {part}
+                  </span>
+                ) : (
+                  <span key={`${idx}-${pIdx}`}>{part}</span>
+                )
+              ) : null,
+            )
         ),
       )}
     </span>

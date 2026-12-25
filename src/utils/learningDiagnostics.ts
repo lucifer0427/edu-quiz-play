@@ -35,11 +35,26 @@ export interface SubjectDiagnosticReport {
 }
 
 const CURRICULUM_CODE_RE = /^[A-Za-z]-\d+-\d+$|^[a-z]-[IVX]+-\d+$/i;
+const INTERNAL_META_TAG_RE =
+  /^(?:g[1-6]|mandarin|math|english|science|social|life|health|art|integrated|hakka|minnan|informatics)$/i;
+
+const TAG_DISPLAY_LABELS: Record<string, string> = {
+  'reading-passage': '閱讀理解',
+  'experiment-passage': '實驗探究',
+  listening: '聽力理解',
+};
+
+export function formatKnowledgeTagLabel(tag: string): string {
+  const trimmed = tag.trim();
+  return TAG_DISPLAY_LABELS[trimmed.toLowerCase()] ?? trimmed;
+}
 
 export function isReadableKnowledgeTag(tag: string): boolean {
   const trimmed = tag.trim();
   if (!trimmed) return false;
-  return !CURRICULUM_CODE_RE.test(trimmed);
+  if (CURRICULUM_CODE_RE.test(trimmed)) return false;
+  if (INTERNAL_META_TAG_RE.test(trimmed)) return false;
+  return true;
 }
 
 export function buildSubjectDiagnostics(
@@ -110,10 +125,11 @@ export function buildSubjectDiagnostics(
       const rawTags = Array.isArray(q.tags) ? q.tags : [];
       const readableTags = rawTags.filter(isReadableKnowledgeTag);
       const effectiveTags = readableTags.length > 0 ? readableTags : rawTags;
+      const normalizedTags = new Set(
+        effectiveTags.map(formatKnowledgeTagLabel).filter(Boolean),
+      );
 
-      for (const rawTag of effectiveTags) {
-        const tag = rawTag.trim();
-        if (!tag) continue;
+      for (const tag of normalizedTags) {
         const entry = tagMap.get(tag) ?? {
           totalQuestions: 0,
           wrongCount: 0,

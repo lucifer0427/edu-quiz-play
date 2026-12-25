@@ -313,6 +313,7 @@ export function AppViewRouter({
       <WorldMap
         progress={progress}
         profiles={profiles}
+        activeProfileId={activeProfileId}
         onStartStage={(stage) => {
           playTap();
           onSetActiveBattle({ stage, mode: 'stage' });

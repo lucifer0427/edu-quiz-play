@@ -1457,7 +1457,7 @@ export function ExamReview({
                 {diagnostics.tagSummaries.slice(0, 8).map((item) => (
                   <span
                     key={item.tag}
-                    className={`rounded-lg border px-2 py-0.5 text-[11px] font-black ${
+                    className={`rounded-lg border px-2 py-0.5 text-xs font-black ${
                       item.status === 'weak'
                         ? 'border-rose-300 bg-rose-50 text-rose-800'
                         : item.status === 'mastered'

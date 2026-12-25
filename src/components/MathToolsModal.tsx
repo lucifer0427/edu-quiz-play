@@ -372,7 +372,7 @@ export function MathToolsModal({
                   x1="100"
                   y1="100"
                   x2="100"
-                  y2="32"
+                  y2="42"
                   stroke="#0284c7"
                   strokeWidth="4.5"
                   strokeLinecap="round"

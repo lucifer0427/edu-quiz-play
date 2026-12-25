@@ -1,14 +1,20 @@
 import { Users } from 'lucide-react';
-import type { LocalProfileMeta } from '../../types/quiz';
+import type { LocalProfileMeta, PlayerProgress } from '../../types/quiz';
 import { getTodayStudyStats } from '../../utils/dailyStudy';
 import { loadProgress } from '../../utils/storage';
 import { HeroSprite } from '../GameSprites';
 
 interface FamilyEffortWallProps {
   profiles: LocalProfileMeta[];
+  activeProfileId?: string;
+  activeProgress?: PlayerProgress;
 }
 
-export function FamilyEffortWall({ profiles }: FamilyEffortWallProps) {
+export function FamilyEffortWall({
+  profiles,
+  activeProfileId,
+  activeProgress,
+}: FamilyEffortWallProps) {
   if (profiles.length < 2) return null;
 
   return (
@@ -26,7 +32,10 @@ export function FamilyEffortWall({ profiles }: FamilyEffortWallProps) {
       </div>
       <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         {profiles.map((prof) => {
-          const profProgress = loadProgress(prof.id);
+          const profProgress =
+            activeProfileId && activeProgress && prof.id === activeProfileId
+              ? activeProgress
+              : loadProgress(prof.id);
           const profStats = getTodayStudyStats(profProgress);
           const lessonCount = profProgress.completedLessonIds?.length ?? 0;
           const hanziCount = Object.keys(

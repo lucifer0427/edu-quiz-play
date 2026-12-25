@@ -21,6 +21,7 @@ const EnglishSpellingModal = lazy(() => import('./EnglishSpellingModal'));
 interface WorldMapProps {
   progress: PlayerProgress;
   profiles?: LocalProfileMeta[];
+  activeProfileId?: string;
   onStartStage: (stage: Stage) => void;
   onStartLesson?: (lesson: LessonScript, stage: Stage) => void;
   onPracticeHanzi?: (stage: Stage) => void;
@@ -60,6 +61,7 @@ interface WorldMapProps {
 export function WorldMap({
   progress,
   profiles,
+  activeProfileId,
   onStartStage,
   onStartLesson,
   onPracticeHanzi,
@@ -176,7 +178,11 @@ export function WorldMap({
             onUpdateDailyGoal={onUpdateDailyGoal}
           />
           {profiles && profiles.length >= 2 && (
-            <FamilyEffortWall profiles={profiles} />
+            <FamilyEffortWall
+              profiles={profiles}
+              activeProfileId={activeProfileId}
+              activeProgress={progress}
+            />
           )}
         </>
       )}
