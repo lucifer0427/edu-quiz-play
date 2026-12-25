@@ -1,11 +1,13 @@
 import { AlertTriangle, CheckCircle2, ChevronRight, HelpCircle, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { WorkedExampleData } from '../types/quiz';
+import { RubyText } from './RubyText';
 
 interface WorkedExampleSplitProps {
   data: WorkedExampleData;
   compact?: boolean;
   title?: string;
+  showZhuyin?: boolean;
   activeStepIndex?: number;
   onActiveStepChange?: (idx: number) => void;
   onSpeakStep?: (stepText: string) => void;
@@ -16,6 +18,7 @@ export function WorkedExampleSplit({
   data,
   compact = false,
   title = '🧭 解題示範對比卡（先穩住觀念再繼續！）',
+  showZhuyin = false,
   activeStepIndex,
   onActiveStepChange,
   onSpeakStep,
@@ -51,8 +54,13 @@ export function WorkedExampleSplit({
           <div className="text-sm font-black text-sky-900 sm:text-base">
             {title}
           </div>
-          <div className="rounded-xl border border-sky-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 sm:text-sm">
-            題目參考：{data.problemStatement}
+          <div
+            className={`rounded-xl border border-sky-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 sm:text-sm ${
+              showZhuyin ? 'pt-2.5 leading-[2.15]' : ''
+            }`}
+          >
+            題目參考：
+            <RubyText text={data.problemStatement} enabled={showZhuyin} />
           </div>
         </div>
         {onDismiss && (
@@ -86,8 +94,16 @@ export function WorkedExampleSplit({
                     key={idx}
                     className="rounded-xl border-2 border-dashed border-sky-300 bg-sky-50/80 p-3"
                   >
-                    <div className="text-xs font-black text-sky-900 sm:text-sm">
-                      ✍️ 換你完成最後一步：{interactiveLast.prompt}
+                    <div
+                      className={`text-xs font-black text-sky-900 sm:text-sm ${
+                        showZhuyin ? 'leading-[2.15]' : ''
+                      }`}
+                    >
+                      ✍️ 換你完成最後一步：
+                      <RubyText
+                        text={interactiveLast.prompt}
+                        enabled={showZhuyin}
+                      />
                     </div>
                     <div className="mt-2 grid gap-1.5">
                       {interactiveLast.options.map((opt, optIdx) => {
@@ -110,7 +126,7 @@ export function WorkedExampleSplit({
                                 : 'border-sky-200 bg-white text-slate-800 hover:border-sky-400 hover:bg-sky-100/60'
                             }`}
                           >
-                            {opt}
+                            <RubyText text={opt} enabled={showZhuyin} />
                           </button>
                         );
                       })}
@@ -118,7 +134,11 @@ export function WorkedExampleSplit({
                     {lastStepChoice !== null &&
                       lastStepChoice !== interactiveLast.answerIndex && (
                         <div className="mt-2 text-xs font-bold text-rose-700">
-                          再想一下喔！{interactiveLast.feedback}
+                          再想一下喔！
+                          <RubyText
+                            text={interactiveLast.feedback}
+                            enabled={showZhuyin}
+                          />
                         </div>
                       )}
                   </li>
@@ -133,13 +153,15 @@ export function WorkedExampleSplit({
                       onActiveStepChange?.(idx);
                       onSpeakStep?.(step);
                     }}
-                    className={`min-h-[40px] w-full rounded-lg px-2.5 py-1.5 text-left text-xs leading-relaxed font-bold transition sm:text-sm ${
+                    className={`min-h-[40px] w-full rounded-lg px-2.5 py-1.5 text-left text-xs font-bold transition sm:text-sm ${
+                      showZhuyin ? 'leading-[2.15]' : 'leading-relaxed'
+                    } ${
                       isStepActive
                         ? 'bg-emerald-100 text-emerald-950 ring-2 ring-emerald-500'
                         : 'bg-emerald-50/70 text-slate-800 hover:bg-emerald-100/70'
                     }`}
                   >
-                    {step}
+                    <RubyText text={step} enabled={showZhuyin} />
                   </button>
                 </li>
               );
@@ -148,7 +170,8 @@ export function WorkedExampleSplit({
 
           {interactiveLast && lastStepSolved && (
             <div className="mt-2 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-black text-emerald-800">
-              ✓ 完成步驟演練！{interactiveLast.feedback}
+              ✓ 完成步驟演練！
+              <RubyText text={interactiveLast.feedback} enabled={showZhuyin} />
             </div>
           )}
 
@@ -176,8 +199,12 @@ export function WorkedExampleSplit({
               <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
               <span>❌ 容易踩的雷（避錯提醒）</span>
             </div>
-            <p className="rounded-lg bg-white/90 px-3 py-2 text-xs leading-relaxed font-bold text-rose-900 sm:text-sm">
-              {data.commonErrorContrast}
+            <p
+              className={`rounded-lg bg-white/90 px-3 py-2 text-xs font-bold text-rose-900 sm:text-sm ${
+                showZhuyin ? 'pt-3 leading-[2.15]' : 'leading-relaxed'
+              }`}
+            >
+              <RubyText text={data.commonErrorContrast} enabled={showZhuyin} />
             </p>
           </div>
           <button
@@ -199,7 +226,9 @@ export function WorkedExampleSplit({
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-indigo-50/90 px-3.5 py-2 text-xs font-bold text-indigo-900">
           <div className="flex items-start gap-2">
             <HelpCircle className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
-            <span>{data.selfExplanationPrompt}</span>
+            <span className={showZhuyin ? 'leading-[2.15]' : ''}>
+              <RubyText text={data.selfExplanationPrompt} enabled={showZhuyin} />
+            </span>
           </div>
           <button
             type="button"

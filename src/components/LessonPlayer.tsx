@@ -602,8 +602,15 @@ export function LessonPlayer({
 
         {currentScene.componentType === 'WORKED_EXAMPLE_SPLIT' && (
           <div className="space-y-4">
-            <p className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-relaxed font-bold text-slate-800 sm:text-base">
-              {currentScene.narrationText}
+            <p
+              className={`rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-800 sm:text-base ${
+                effectiveShowZhuyin ? 'leading-[2.15]' : 'leading-relaxed'
+              }`}
+            >
+              <RubyText
+                text={currentScene.narrationText}
+                enabled={effectiveShowZhuyin}
+              />
             </p>
 
             {currentScene.visualSpec && (
@@ -618,6 +625,7 @@ export function LessonPlayer({
             {currentScene.workedExampleData && (
               <WorkedExampleSplit
                 data={currentScene.workedExampleData}
+                showZhuyin={effectiveShowZhuyin}
                 title={
                   currentScene.visualSpec
                     ? '正反示範對比（點步驟可同步亮起上方圖解）'
@@ -661,7 +669,7 @@ export function LessonPlayer({
                     }`}
                   >
                     {checked ? '✓ 已懂：' : '✓ '}
-                    {chunk}
+                    <RubyText text={chunk} enabled={effectiveShowZhuyin} />
                   </button>
                 );
               })}

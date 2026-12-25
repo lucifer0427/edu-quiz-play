@@ -50,6 +50,31 @@ const TIME_60_NOTE_RE = /時分秒為\s*60\s*進位/;
 const TIME_CONTEXT_RE = /(時|分|秒|鐘|點|時間|速率|時速|分速|秒速)/;
 const GCD_LCM_NOTE_RE = /混淆最大公因數與最小公倍數/;
 const GCD_LCM_CONTEXT_RE = /(最大公因數|最小公倍數)/;
+const DIFF_UNIT_NOTE_RE = /不同單位不能直接加減/;
+const ADD_SUB_UNIT_RE =
+  /([+＋\-－]|合起來|總共|一共|共重|共長|共花|相差|剩下|還剩|多幾|少幾|多多少|少多少|加減|加起來|減去)/;
+const AREA_PERIM_NOTE_RE = /混淆(?:了)?周長與面積/;
+const AREA_PERIM_CONTEXT_RE = /(周長|面積|平方公分|平方公尺|表面積|公畝|公頃)/;
+const UNIT_TOKENS = [
+  '平方公里', '公頃', '公畝', '平方公尺', '平方公分',
+  '立方公尺', '立方公分', '公里', '公尺', '公分', '毫米',
+  '公噸', '公斤', '公克', '公升', '毫升',
+  '小時', '分鐘', '秒鐘', '星期', '日', '時', '分', '秒', '年', '月',
+];
+
+function countDistinctUnits(text) {
+  const found = new Set();
+  for (const u of UNIT_TOKENS) {
+    if (!text.includes(u)) continue;
+    if (u === '時' && found.has('小時')) continue;
+    if (u === '分' && (found.has('分鐘') || found.has('公分') || found.has('平方公分') || found.has('立方公分'))) continue;
+    if (u === '秒' && found.has('秒鐘')) continue;
+    if (u === '公尺' && (found.has('平方公尺') || found.has('立方公尺'))) continue;
+    if (u === '公分' && (found.has('平方公分') || found.has('立方公分'))) continue;
+    found.add(u);
+  }
+  return found.size;
+}
 
 function hasBrokenGrammar(opt) {
   const s = String(opt ?? '').trim();
@@ -261,7 +286,20 @@ function auditQuestion(q, subjectId) {
   const hasGcdLcmMismatch =
     !GCD_LCM_CONTEXT_RE.test(`${prompt} ${explanation}`) &&
     distractorNotes.some((n) => typeof n === 'string' && GCD_LCM_NOTE_RE.test(n));
-  if (hasVertMismatch || hasDecMismatch || hasTimeMismatch || hasGcdLcmMismatch) {
+  const hasDiffUnitMismatch =
+    !(countDistinctUnits(prompt) >= 2 && ADD_SUB_UNIT_RE.test(prompt)) &&
+    distractorNotes.some((n) => typeof n === 'string' && DIFF_UNIT_NOTE_RE.test(n));
+  const hasAreaPerimMismatch =
+    !AREA_PERIM_CONTEXT_RE.test(prompt) &&
+    distractorNotes.some((n) => typeof n === 'string' && AREA_PERIM_NOTE_RE.test(n));
+  if (
+    hasVertMismatch ||
+    hasDecMismatch ||
+    hasTimeMismatch ||
+    hasGcdLcmMismatch ||
+    hasDiffUnitMismatch ||
+    hasAreaPerimMismatch
+  ) {
     flags.push('F15_MATH_TEMPLATE_MISMATCH');
   }
 

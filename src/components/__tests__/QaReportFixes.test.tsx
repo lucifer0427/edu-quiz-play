@@ -182,4 +182,27 @@ describe('QA Report Regression Fixes (QA-01, QA-03, QA-04)', () => {
     expect(hintBox).toHaveClass('pt-4', 'leading-[2.15]');
     expect(container.querySelector('h2')).toHaveClass('pt-1', 'leading-[2.15]');
   });
+
+  it('NEXT-03: LessonPlayer renders Zhuyin ruby annotations inside WorkedExampleSplit when showZhuyin is true', async () => {
+    const { container } = render(
+      <LessonPlayer
+        lesson={makeWorkedExampleLesson(false)}
+        stage={baseStage}
+        alreadyCompleted={false}
+        showZhuyin={true}
+        onCompleteAndStartQuiz={vi.fn()}
+        onCompleteAndExit={vi.fn()}
+        onExit={vi.fn()}
+      />,
+    );
+
+    const { waitFor } = await import('@testing-library/react');
+    await waitFor(() => {
+      const rubyCount = container.querySelectorAll('ruby.zhuyin-ruby').length;
+      expect(rubyCount).toBeGreaterThan(10);
+    });
+
+    const weCard = container.querySelector('div.border-sky-300');
+    expect(weCard?.querySelectorAll('ruby.zhuyin-ruby').length).toBeGreaterThan(5);
+  });
 });
