@@ -153,17 +153,16 @@
 }
 
 .zhuyin-ruby rt {
-  font-size: 0.52em;
+  font-size: 0.48em;
   line-height: 1.1;
   font-weight: 700;
   color: currentColor;
   opacity: 0.82;
-  letter-spacing: 0;
+  letter-spacing: -0.02em;
   user-select: none;
 }
 
 .zhuyin-punct {
-  font-feature-settings: "halt" 1;
-  letter-spacing: -0.08em;
-  margin-inline: -0.08em;
+  letter-spacing: 0;
+  margin-inline: 0.04em;
 }

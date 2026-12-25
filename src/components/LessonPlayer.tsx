@@ -436,7 +436,11 @@ export function LessonPlayer({
               <BookOpen className="h-3.5 w-3.5" />
               <span>{stage.title} · 先學觀念微課程</span>
             </div>
-            <h2 className="mt-1.5 text-xl font-black text-slate-800 sm:text-2xl">
+            <h2
+              className={`mt-1.5 text-xl font-black text-slate-800 sm:text-2xl ${
+                effectiveShowZhuyin ? 'pt-1 leading-[2.15]' : ''
+              }`}
+            >
               <RubyText text={currentScene.title} enabled={effectiveShowZhuyin} />
             </h2>
           </div>
@@ -494,7 +498,9 @@ export function LessonPlayer({
 
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
               <p
-                className={`leading-relaxed font-bold text-slate-800 ${
+                className={`font-bold text-slate-800 ${
+                  effectiveShowZhuyin ? 'leading-[2.15]' : 'leading-relaxed'
+                } ${
                   isLowerGrade ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
                 }`}
               >
@@ -506,7 +512,13 @@ export function LessonPlayer({
             </div>
 
             {currentScene.analogyAnchor && (
-              <div className="flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-xs leading-relaxed font-bold text-amber-950 sm:text-sm">
+              <div
+                className={`flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/90 px-4 text-xs font-bold text-amber-950 sm:text-sm ${
+                  effectiveShowZhuyin
+                    ? 'pt-4 pb-3 leading-[2.15]'
+                    : 'py-3 leading-relaxed'
+                }`}
+              >
                 <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                 <div>
                   <span className="font-black text-amber-800">💡 生活想像一下：</span>
@@ -606,7 +618,11 @@ export function LessonPlayer({
             {currentScene.workedExampleData && (
               <WorkedExampleSplit
                 data={currentScene.workedExampleData}
-                title="正反示範對比（點步驟可同步亮起上方圖解）"
+                title={
+                  currentScene.visualSpec
+                    ? '正反示範對比（點步驟可同步亮起上方圖解）'
+                    : '正反示範對比'
+                }
                 activeStepIndex={workedExampleActiveStep}
                 onActiveStepChange={(stepIdx) => {
                   playTap();

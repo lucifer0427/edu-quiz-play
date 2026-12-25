@@ -210,7 +210,13 @@ export function BattleQuestionCard({
           </div>
         ) : (
           <div className="space-y-2">
-            <h2 className="text-xl leading-snug font-black text-slate-800 sm:text-2xl">
+            <h2
+              className={`text-xl font-black text-slate-800 sm:text-2xl ${
+                effectiveShowZhuyin && !suppressZhuyin
+                  ? 'leading-[2.15]'
+                  : 'leading-snug'
+              }`}
+            >
               <RubyText
                 text={currentQuestion.prompt}
                 enabled={effectiveShowZhuyin && !suppressZhuyin}

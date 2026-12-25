@@ -232,7 +232,9 @@ export function WrongBookHeader({
             {Array.from({ length: Math.min(12, gardenCounts.seeds) }).map((_, i) => (
               <span key={`g-${i}`} title="剛播下的種子">🌱</span>
             ))}
-            {totalWrongCount > 36 && (
+            {(gardenCounts.trees > 12 ||
+              gardenCounts.sprouts > 12 ||
+              gardenCounts.seeds > 12) && (
               <span className="self-center text-xs font-black text-slate-500">
                 ⋯等共 {totalWrongCount} 株
               </span>

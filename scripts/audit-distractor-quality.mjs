@@ -38,13 +38,18 @@ const HARDCODED_POSITION_RE = /(選項\s*[A-D1-4]|第\s*[1-4一二三四]\s*個�
 const TAIWAN_LOCALIZATION_RE =
   /(平版電腦|抛|却|冰激凌|酸奶|軟件|視頻|鼠標|屏幕|(?<!影)音頻(?!道))/;
 
-// P0 distractorNotes 品質守門正則：禁止同義反覆與非加減／非小數題誤套直式模板
-const DISTRACTOR_TAUTOLOGY_RE = /(?:正解(?:應)?為|出現)正確答案/;
+// P0 distractorNotes 品質守門正則：禁止同義反覆與非加減／非小數／非時間／非公因數公倍數題誤套模板
+const DISTRACTOR_TAUTOLOGY_RE =
+  /(?:(?:正解|正確(?:敘述|結果|搭配)?)(?:應)?(?:為|是)|(?:應為|應選|是否為|出現))正確答案|正確答案應是正確敘述/;
 const VERT_COL_NOTE_RE = /個位對個位|十位對十位/;
 const ADD_SUB_PROMPT_RE =
   /[+＋\-－]|加|減|合起來|相差|共花|共付|總共|一共|剩下|還剩|多幾|少幾|多多少|少多少|直式/;
 const DEC_ALIGN_NOTE_RE = /小數點對齊/;
 const HAS_DECIMAL_RE = /\d+\.\d+|小數/;
+const TIME_60_NOTE_RE = /時分秒為\s*60\s*進位/;
+const TIME_CONTEXT_RE = /(時|分|秒|鐘|點|時間|速率|時速|分速|秒速)/;
+const GCD_LCM_NOTE_RE = /混淆最大公因數與最小公倍數/;
+const GCD_LCM_CONTEXT_RE = /(最大公因數|最小公倍數)/;
 
 function hasBrokenGrammar(opt) {
   const s = String(opt ?? '').trim();
@@ -250,7 +255,13 @@ function auditQuestion(q, subjectId) {
   const hasDecMismatch =
     !HAS_DECIMAL_RE.test(`${prompt} ${options.join(' ')}`) &&
     distractorNotes.some((n) => typeof n === 'string' && DEC_ALIGN_NOTE_RE.test(n));
-  if (hasVertMismatch || hasDecMismatch) {
+  const hasTimeMismatch =
+    !TIME_CONTEXT_RE.test(`${prompt} ${options.join(' ')}`) &&
+    distractorNotes.some((n) => typeof n === 'string' && TIME_60_NOTE_RE.test(n));
+  const hasGcdLcmMismatch =
+    !GCD_LCM_CONTEXT_RE.test(`${prompt} ${explanation}`) &&
+    distractorNotes.some((n) => typeof n === 'string' && GCD_LCM_NOTE_RE.test(n));
+  if (hasVertMismatch || hasDecMismatch || hasTimeMismatch || hasGcdLcmMismatch) {
     flags.push('F15_MATH_TEMPLATE_MISMATCH');
   }
 
