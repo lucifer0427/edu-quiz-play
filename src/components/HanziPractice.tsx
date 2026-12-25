@@ -39,6 +39,9 @@ const GRADE_PUBLISHER_LABEL: Partial<Record<Grade, string>> = {
   1: '翰林',
   2: '康軒',
   3: '康軒',
+  4: '康軒',
+  5: '康軒',
+  6: '南一',
 };
 
 const GRADE_SHORT: Record<Grade, string> = {

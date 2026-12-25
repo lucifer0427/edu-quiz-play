@@ -8,7 +8,7 @@ import { HanziPractice, TW_STROKE_DIFF_CHARS } from '../HanziPractice';
 
 // 與 scripts/verify-question-accuracy.mjs 一致的簡體字檢查規則
 const SIMPLIFIED_CHAR_RE =
-  /[双学点东进隐为体国发实对关时这们经动过还样机现种当从头开问声车书电马鱼鸟龙鸡风飞饭饮馆岁气门间闻铁银铜钱锅钟乐习买亚产亲亿仅优会伟传伤伦侦侧侨俭债倾储儿兑党兰兴养兽写军农决况冻净减凑凭凯击凿刘则刚创删剂剑剧劝办务励劲劳势勋区医华协单卖卫厂厅历厉压厌厕厢厦厨县参变叙叠号叹吓吗吨听启呐呕员呛呜哑哗响唤啮啸喷]/;
+  /[双学点东进隐为体国发实对关时这们经动过还样机现种当从头开问声车书电马鱼鸟龙鸡风飞饭饮馆岁气门间闻铁银铜钱锅钟乐习买亚产亲亿仅优会伟传伤伦侦侧侨俭债倾储儿兑党兰兴养兽写军农决况冻净减凑凭凯击凿刘则刚创删剂剑剧劝办务励劲劳势勋区医华协单卖卫厂厅历厉压厌厕厢厦厨县参变叙叠号叹吓吗吨听启呐呕员呛呜哑哗响唤啮啸喷丢]/;
 const VALID_ZHUYIN_RE = /^(?:˙[ㄅ-ㄩ]+|[ㄅ-ㄩ]+[ˊˇˋ]?)$/;
 
 /**
@@ -26,7 +26,6 @@ const ALLOWED_MOE_HETERONYMS: Record<string, string> = {
   樂: 'ㄩㄝˋ', // dict 首音 ㄌㄜˋ；音樂、樂器 讀 ㄩㄝˋ
   種: 'ㄓㄨㄥˋ', // dict 首音 ㄓㄨㄥˇ；種樹、種花 讀 ㄓㄨㄥˋ
   曲: 'ㄑㄩ', // dict 首音 ㄑㄩˇ；彎曲、曲折 讀 ㄑㄩ
-  傍: 'ㄅㄤˋ', // dict 首音 ㄆㄤˊ；依傍、依山傍水 讀 ㄅㄤˋ
   調: 'ㄉㄧㄠˋ', // dict 首音 ㄊㄧㄠˊ；聲調、曲調 讀 ㄉㄧㄠˋ
   傳: 'ㄓㄨㄢˋ', // dict 首音 ㄔㄨㄢˊ；傳記、自傳 讀 ㄓㄨㄢˋ
   熟: 'ㄕㄨˊ', // dict 首音 ㄕㄡˊ；熟悉、成熟 讀 ㄕㄨˊ
@@ -116,11 +115,12 @@ describe('P2-2: GRADE_HANZI_VOCAB curriculum integrity', () => {
           ).toBe(true);
         }
 
-        // G1-G3 必須具備學期與課次標籤
-        if (grade <= 3) {
-          expect([1, 2]).toContain(entry.semester);
-          expect(entry.lesson?.trim().length ?? 0).toBeGreaterThan(0);
-        }
+        // G1-G6 必須具備學期與課次標籤
+        expect([1, 2], `G${grade} missing semester for ${entry.char}`).toContain(entry.semester);
+        expect(
+          entry.lesson?.trim().length ?? 0,
+          `G${grade} missing lesson for ${entry.char}`,
+        ).toBeGreaterThan(0);
       }
     }
   });
@@ -325,5 +325,39 @@ describe('P2-2: HanziPractice filtering, search, unpracticed toggle, and paginat
     expect(screen.getByRole('combobox', { name: '篩選課次' })).toHaveValue('all');
     expect(screen.getByText('下學期・第一課 許願')).toBeInTheDocument();
     expect(screen.getByRole('searchbox', { name: '搜尋國字或造詞' })).toBeInTheDocument();
+  });
+
+  it('displays G4-G6 publisher labels and detailed semester/lesson cross-grade badges for 推', () => {
+    render(
+      <HanziPractice
+        progress={createBaseProgress({ selectedGrade: 1 })}
+        onCompleteHanzi={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByRole('button', { name: '4 年級（康軒）' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '5 年級（康軒）' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '6 年級（南一）' })).toBeInTheDocument();
+
+    // 定位一年級「推」並驗證顯示詳細的五年級學期與課次
+    const g1TuiIdx = GRADE_HANZI_VOCAB[1].findIndex((e) => e.char === '推');
+    const g1TuiPage = Math.floor(g1TuiIdx / 24) + 1;
+    for (let p = 1; p < g1TuiPage; p++) {
+      fireEvent.click(screen.getByRole('button', { name: '下一頁' }));
+    }
+    fireEvent.click(screen.getByRole('button', { name: '推' }));
+
+    const g5JumpBtn = screen.getByRole('button', {
+      name: '跳至 五上・學習地圖二 練習「推」',
+    });
+    expect(g5JumpBtn).toBeInTheDocument();
+    fireEvent.click(g5JumpBtn);
+
+    expect(screen.getByRole('button', { name: '上學期' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByText('上學期・學習地圖二')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '推' })).toBeInTheDocument();
   });
 });
