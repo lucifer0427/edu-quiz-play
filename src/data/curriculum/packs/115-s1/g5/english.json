@@ -567,23 +567,23 @@
         },
         {
           "id": "115-s1-g5-english-u1-q7",
-          "prompt": "一星期有七天，週末放假的第一天「星期六」的英文是哪一個？",
+          "prompt": "上課日的最後一天、明天就準備放週末了，請問「星期五」的英文單字是哪一個？",
           "options": [
-            "Saturday",
-            "baseball",
-            "Tuesday",
-            "badminton"
+            "Friday",
+            "Monday",
+            "Sunday",
+            "August"
           ],
           "answerIndex": 0,
-          "explanation": "Saturday 是星期六；Sunday 是星期日，Tuesday 是星期二，Friday 是星期五。",
-          "hint": "開頭是 Sat- 的那一天就是星期六喔！",
-          "speechText": "一星期有七天，週末放假的第一天「星期六」的英文是哪一個？",
+          "explanation": "「星期五」英文是 Friday；Monday 是星期一，Sunday 是星期日，August 是八月。",
+          "hint": "這個星期名稱開頭是 Fr-，字尾一樣是 -day，排在星期四後面喔！",
+          "speechText": "上課日的最後一天、明天就準備放週末了，請問「星期五」的英文單字是哪一個？",
           "speechLang": "zh-TW",
           "tags": [
             "Days of the Week",
             "Unit 1"
           ],
-          "answerSpeechText": "Saturday"
+          "answerSpeechText": "Today is Friday."
         },
         {
           "id": "115-s1-g5-english-u1-q8",
@@ -1049,23 +1049,23 @@
         },
         {
           "id": "115-s1-g5-english-u2-q10",
-          "prompt": "同學問：「Do you have music class on Thursday?」如果你星期四「有」音樂課，最標準的簡答是哪一句？",
+          "prompt": "看到英文課表上寫著「math class」，它指的是下列哪一堂科目？",
           "options": [
-            "Yes, I am.",
-            "No, I do.",
-            "Yes, I have.",
-            "Yes, I do."
+            "美術課",
+            "音樂課",
+            "數學課",
+            "英語課"
           ],
-          "answerIndex": 3,
-          "explanation": "用助動詞 Do 開頭的疑問句「Do you have...?」，肯定簡答時也要用 do 回應：Yes, I do.",
-          "hint": "問句用「Do」開頭問你，肯定簡答要回答「Yes, I ...」呢？",
-          "speechText": "同學問：「Do you have music class on Thursday?」如果你星期四「有」音樂課，最標準的簡答是哪一句？",
+          "answerIndex": 2,
+          "explanation": "math 是「數學」，math class 就是「數學課」；art 是美術，music 是音樂，English 是英語。",
+          "hint": "這堂課最常和數字、分數以及面積計算題打交道喔！",
+          "speechText": "看到英文課表上寫著「math class」，它指的是下列哪一堂科目？",
           "speechLang": "zh-TW",
           "tags": [
             "Sentence Pattern",
             "Unit 2"
           ],
-          "answerSpeechText": "Yes, I do."
+          "answerSpeechText": "I have math class on Tuesday."
         },
         {
           "id": "115-s1-g5-english-u2-q11",
@@ -1168,17 +1168,17 @@
         },
         {
           "id": "115-s1-g5-english-u2-q16",
-          "prompt": "\"Our school concert is ___ Saturday.\" Which preposition pairs with days of the week?",
+          "prompt": "\"Lucy ___ art class on Friday morning.\" Which verb correctly completes this sentence?",
           "options": [
-            "in",
-            "on",
-            "at",
-            "for"
+            "have",
+            "having",
+            "to have",
+            "has"
           ],
-          "answerIndex": 1,
-          "explanation": "記住英文時間介系詞口訣：「年／月／季節用 in，特定星期或具體某一天用 on，精準時刻幾點幾分用 at」，因此星期前面用 on！",
-          "hint": "星期幾前面要用 in, on 還是 at？",
-          "speechText": "\"Our school concert is ___ Saturday.\" Which preposition pairs with days of the week?",
+          "answerIndex": 3,
+          "explanation": "主詞 Lucy 為第三人稱單數，現在簡單式動詞 have 必須改為 has。",
+          "hint": "主詞是第三人稱單數 Lucy，現在簡單式的「有」要怎麼變化呢？",
+          "speechText": "\"Lucy ___ art class on Friday morning.\" Which verb correctly completes this sentence?",
           "speechLang": "en-US",
           "tags": [
             "Unit 2 Do You Have PE Class on Monday?",
@@ -2353,23 +2353,22 @@
         },
         {
           "id": "115-s1-g5-english-u5-q12",
-          "prompt": "Classroom Check: \"There ___ some juice in the glass.\" Which be-verb matches the uncountable noun \"juice\"?",
+          "prompt": "Zoo Math: \"There are six adult kangaroos and six baby kangaroos. In total, there are ___ kangaroos.\"",
           "options": [
-            "is",
-            "are",
-            "were",
-            "am"
+            "eleven",
+            "twelve",
+            "twenty",
+            "fifteen"
           ],
-          "answerIndex": 0,
-          "explanation": "juice 是不可數名詞，搭配單數 be 動詞 is。",
-          "hint": "果汁是可數還是不可數名詞呢？",
-          "speechText": "Classroom Check: \"There ___ some juice in the glass.\" Which be-verb matches the uncountable noun \"juice\"?",
+          "answerIndex": 1,
+          "explanation": "6 加 6 等於 12，英文拼寫為 twelve；eleven 是 11，twenty 是 20，fifteen 是 15。",
+          "hint": "把六隻大袋鼠和六隻小袋鼠加起來，英文數字十二怎麼拼呢？",
+          "speechText": "Zoo Math: \"There are six adult kangaroos and six baby kangaroos. In total, there are ___ kangaroos.\"",
           "speechLang": "en-US",
           "tags": [
             "Unit 4 How Many Koalas Are There? & Festival Christmas",
             "英語應用"
-          ],
-          "isListeningQuestion": true
+          ]
         },
         {
           "id": "115-s1-g5-english-u5-q13",
@@ -2453,23 +2452,23 @@
         },
         {
           "id": "115-s1-g5-english-u5-q17",
-          "prompt": "在動物園看到一群無尾熊，你想問「有多少隻無尾熊？」，應該用哪一句？",
+          "prompt": "耶誕節客廳裡放著一棵掛滿彩球、鈴鐺與星星燈飾的「耶誕樹」，它的英文名稱是哪一個？",
           "options": [
-            "How many koalas are there?",
-            "How much koalas are there?",
-            "How old koalas are there?",
-            "How long koalas are there?"
+            "Christmas gift",
+            "Christmas card",
+            "Christmas tree",
+            "Christmas bell"
           ],
-          "answerIndex": 0,
-          "explanation": "詢問可數名詞的數量要使用「How many + 複數名詞 + are there?」。",
-          "hint": "可數名詞問數量要用 many 還是 much？",
-          "speechText": "在動物園看到一群無尾熊，你想問「有多少隻無尾熊？」，應該用哪一句？",
+          "answerIndex": 2,
+          "explanation": "「耶誕樹」的英文是 Christmas tree；gift 是禮物，card 是卡片，bell 是鈴鐺。",
+          "hint": "這個節慶裝飾最後一個單字代表「樹」，前面加上耶誕節的英文喔！",
+          "speechText": "耶誕節客廳裡放著一棵掛滿彩球、鈴鐺與星星燈飾的「耶誕樹」，它的英文名稱是哪一個？",
           "speechLang": "zh-TW",
           "tags": [
             "Animals",
             "句型文法"
           ],
-          "answerSpeechText": "How many koalas are there?"
+          "answerSpeechText": "We decorate the Christmas tree."
         },
         {
           "id": "115-s1-g5-english-u5-q18",
@@ -2493,43 +2492,43 @@
         },
         {
           "id": "115-s1-g5-english-u5-q19",
-          "prompt": "十二月二十五日耶誕節（Christmas）當天，下列哪一句英語問候最貼切？",
+          "prompt": "動物園裡黑白相間、不會飛卻非常擅長游泳的「企鵝」，英文單字是哪一個？",
           "options": [
-            "Happy Dragon Boat!",
-            "Happy Moon Festival!",
-            "Merry Christmas!",
-            "Happy Teachers Day!"
+            "dolphin",
+            "giraffe",
+            "penguin",
+            "cheetah"
           ],
           "answerIndex": 2,
-          "explanation": "耶誕節最經典的英語祝福是「Merry Christmas!」。",
-          "hint": "想想耶誕節最常聽到的節慶招呼語。",
-          "speechText": "十二月二十五日耶誕節（Christmas）當天，下列哪一句英語問候最貼切？",
+          "explanation": "「企鵝」的英文是 penguin；dolphin 是海豚，giraffe 是長頸鹿，cheetah 是獵豹。",
+          "hint": "這種鳥類住在寒冷地區，英文單字以字母 p 開頭喔！",
+          "speechText": "動物園裡黑白相間、不會飛卻非常擅長游泳的「企鵝」，英文單字是哪一個？",
           "speechLang": "zh-TW",
           "tags": [
             "Christmas",
             "節慶文化"
           ],
-          "answerSpeechText": "Merry Christmas!"
+          "answerSpeechText": "Look at the penguin!"
         },
         {
           "id": "115-s1-g5-english-u5-q20",
-          "prompt": "下列哪一個單字包含長母音 /uː/（與 blue、juice 同音組）？",
+          "prompt": "在長母音 u_e、ue、ui 拼讀練習裡，下列哪一個單字的 ui 組合發長母音 /uː/（與 juice 同音組）？",
           "options": [
-            "cup",
-            "sun",
-            "bus",
-            "glue"
+            "fruit",
+            "build",
+            "quick",
+            "quiet"
           ],
-          "answerIndex": 3,
-          "explanation": "glue 的 ue 組合發長母音 /uː/；cup、sun、bus 皆發短母音 /ʌ/。",
-          "hint": "找出字母組合是 ue 的單字。",
-          "speechText": "下列哪一個單字包含長母音 /uː/（與 blue、juice 同音組）？",
+          "answerIndex": 0,
+          "explanation": "fruit（水果）的 ui 發長母音 /uː/，與 juice 相同；build 發短音 /ɪ/，quick 發 /wɪ/，quiet 發雙母音 /waɪ/。",
+          "hint": "想一想「水果」的英文單字，裡面的 ui 讀起來和 juice 一樣長喔！",
+          "speechText": "在長母音 u_e、ue、ui 拼讀練習裡，下列哪一個單字的 ui 組合發長母音 /uː/（與 juice 同音組）？",
           "speechLang": "zh-TW",
           "tags": [
             "Phonics u_e/ue/ui",
             "字母拼讀"
           ],
-          "answerSpeechText": "glue"
+          "answerSpeechText": "fruit, juice"
         }
       ]
     },
