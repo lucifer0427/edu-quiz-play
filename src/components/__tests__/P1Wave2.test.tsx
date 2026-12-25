@@ -109,8 +109,61 @@ describe('P1 Wave 2: MOE Zhuyin Ruby & Low-Grade Focus Home', () => {
     expect(joinPair('縫補')).toContain('縫:ㄈㄥˊ');
     expect(joinPair('裂縫')).toContain('縫:ㄈㄥˋ');
     expect(joinPair('數數')).toEqual(['數:ㄕㄨˇ', '數:ㄕㄨˋ']);
+    expect(joinPair('一個一個點著數才不會漏掉')).toEqual(
+      expect.arrayContaining(['點:ㄉㄧㄢˇ', '著:˙ㄓㄜ', '數:ㄕㄨˇ']),
+    );
+    expect(joinPair('數數看，有幾顆糖果？')).toEqual(
+      expect.arrayContaining(['數:ㄕㄨˇ', '數:ㄕㄨˇ', '看:ㄎㄢˋ']),
+    );
+    expect(joinPair('接著數')).toEqual(['接:ㄐㄧㄝ', '著:˙ㄓㄜ', '數:ㄕㄨˇ']);
+    expect(joinPair('倒著數')).toEqual(['倒:ㄉㄠˋ', '著:˙ㄓㄜ', '數:ㄕㄨˇ']);
+    expect(joinPair('阿婆摸著孫子的頭')).toEqual(
+      expect.arrayContaining(['摸:ㄇㄛ', '著:˙ㄓㄜ']),
+    );
+    expect(joinPair('跟著數字歌')).toEqual(
+      expect.arrayContaining(['跟:ㄍㄣ', '著:˙ㄓㄜ', '數:ㄕㄨˋ', '字:ㄗˋ']),
+    );
     expect(joinPair('一個')).toEqual(['一:ㄧ', '個:˙ㄍㄜ']);
     expect(joinPair('不要')).toEqual(['不:ㄅㄨˋ', '要:ㄧㄠˋ']);
+    expect(joinPair('小鳥有六隻，共有幾顆糖果？')).toEqual(
+      expect.arrayContaining(['鳥:ㄋㄧㄠˇ', '六:ㄌㄧㄡˋ', '幾:ㄐㄧˇ']),
+    );
+    expect(joinPair('吹泡泡')).toEqual(['吹:ㄔㄨㄟ', '泡:ㄆㄠˋ', '泡:ㄆㄠˋ']);
+    expect(joinPair('它們最重要的是每天都要和同學一起玩')).toEqual(
+      expect.arrayContaining(['它:ㄊㄚ', '的:˙ㄉㄜ', '都:ㄉㄡ', '和:ㄏㄢˋ']),
+    );
+    expect(joinPair('看起來穿著制服的姊姊騎車去坐公車')).toEqual(
+      expect.arrayContaining([
+        '看:ㄎㄢˋ',
+        '穿:ㄔㄨㄢ',
+        '著:˙ㄓㄜ',
+        '姊:ㄐㄧㄝˇ',
+        '騎:ㄑㄧˊ',
+        '公:ㄍㄨㄥ',
+        '車:ㄔㄜ',
+      ]),
+    );
+    expect(joinPair('暖暖的生日快樂歌')).toEqual(
+      expect.arrayContaining(['暖:ㄋㄨㄢˇ', '樂:ㄌㄜˋ']),
+    );
+    expect(joinPair('五百零九')).toEqual(
+      expect.arrayContaining(['五:ㄨˇ', '百:ㄅㄞˇ']),
+    );
+    expect(joinPair('客家傳統深色長袖')).toEqual(
+      expect.arrayContaining(['傳:ㄔㄨㄢˊ', '長:ㄔㄤˊ']),
+    );
+    expect(
+      joinPair('閉著眼睛看著書本戴著手套').filter((p) => p.startsWith('著:')),
+    ).toEqual(['著:˙ㄓㄜ', '著:˙ㄓㄜ', '著:˙ㄓㄜ']);
+    expect(joinPair('雙腳怎麼著地')).toEqual(
+      expect.arrayContaining(['怎:ㄗㄣˇ', '麼:˙ㄇㄜ', '著:ㄓㄨㄛˊ', '地:ㄉㄧˋ']),
+    );
+    expect(joinPair('輕輕點著地')).toEqual(
+      expect.arrayContaining(['點:ㄉㄧㄢˇ', '著:˙ㄓㄜ', '地:ㄉㄧˋ']),
+    );
+    expect(joinPair('把線拉長成圓形')).toEqual(
+      expect.arrayContaining(['拉:ㄌㄚ', '長:ㄔㄤˊ']),
+    );
     expect(joinPair('ABC 123')).toEqual([]);
 
     // Do not double-annotate characters already followed by inline zhuyin
