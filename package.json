@@ -20,8 +20,16 @@
     "test:accuracy": "node scripts/verify-question-accuracy.mjs",
     "audit:distractor": "node scripts/audit-distractor-quality.mjs --report --blind-guess",
     "audit:distractor:strict": "node scripts/audit-distractor-quality.mjs --strict",
+    "audit:zhuyin": "node scripts/audit-zhuyin-hanzi.mjs",
+    "audit:assets": "node scripts/audit-orphan-assets.mjs",
+    "audit:explainers": "node scripts/validate-explainers.mjs",
+    "check:ids": "node scripts/check-question-ids.mjs",
+    "check:deploy:workers": "node scripts/check-deploy-safety.mjs --target=workers",
+    "deploy:workers": "npm run build && npm run check:deploy:workers && npx wrangler deploy",
     "test:ui": "vitest run",
-    "build": "node scripts/sync-curriculum.mjs && node scripts/verify-question-accuracy.mjs && node scripts/audit-distractor-quality.mjs --strict && node scripts/validate-lessons.mjs && node scripts/test-generators.mjs && node scripts/test-fsrs.mjs && node scripts/test-interleaving.mjs && node scripts/test-phase3-4.mjs && node scripts/test-lesson-synthesizer.mjs && node scripts/test-daily-study.mjs && npx vitest run && tsc --noEmit && vite build",
+    "test:e2e": "playwright test",
+    "qa:full": "npm run build && npm run check:ids && npm run test:e2e",
+    "build": "node scripts/sync-curriculum.mjs && node scripts/verify-question-accuracy.mjs && node scripts/audit-distractor-quality.mjs --strict && node scripts/validate-lessons.mjs && node scripts/audit-zhuyin-hanzi.mjs && node scripts/audit-orphan-assets.mjs && node scripts/validate-explainers.mjs && node scripts/test-generators.mjs && node scripts/test-fsrs.mjs && node scripts/test-interleaving.mjs && node scripts/test-phase3-4.mjs && node scripts/test-lesson-synthesizer.mjs && node scripts/test-daily-study.mjs && npx vitest run && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -34,6 +42,7 @@
     "ts-fsrs": "^6.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.0.9",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",

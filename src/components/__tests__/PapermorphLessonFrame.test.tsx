@@ -1,0 +1,188 @@
+import '@testing-library/jest-dom/vitest';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  findInteractiveExplainer,
+  getAllInteractiveExplainers,
+} from '../../data/curriculum/papermorphManifest';
+import type { LessonScript } from '../../types/lesson';
+import type { Stage } from '../../types/quiz';
+import { LessonPlayer } from '../LessonPlayer';
+
+const G6_MATH_STAGE: Stage = {
+  id: '115-s1-g6-math-u7',
+  subjectId: 'math',
+  title: '第七單元 圓面積與扇形面積',
+  description: '圓面積公式推導與扇形面積計算',
+  difficulty: 'medium',
+  monsterId: 'mathCube',
+  monsterName: '圓面積守衛',
+  monsterHp: 80,
+  questions: [],
+};
+
+const G6_MATH_LESSON: LessonScript = {
+  schemaVersion: '2026.1',
+  lessonId: 'lesson-115-s1-g6-math-u7',
+  stageId: '115-s1-g6-math-u7',
+  title: '第七單元 圓面積與扇形面積',
+  ageBand: 'AGE_9_12_UPPER',
+  subject: 'MATH',
+  scenes: [
+    {
+      sceneId: 's1',
+      componentType: 'ANCHOR_SCENE',
+      title: '備援卡片第一幕',
+      narrationText: '圓面積等於半徑乘以半徑乘以 3.14。',
+      cognitiveChunks: ['半徑 × 半徑 × 3.14'],
+      factGroundingSourceId: '115-s1/g6/math#u7',
+    },
+  ],
+};
+
+afterEach(() => {
+  cleanup();
+});
+
+function dispatchFromIframe(
+  iframe: HTMLIFrameElement,
+  type: string,
+  payload: Record<string, unknown> = {},
+  origin = window.location.origin,
+) {
+  act(() => {
+    window.dispatchEvent(
+      new MessageEvent('message', {
+        origin,
+        source: iframe.contentWindow,
+        data: { source: 'edu-explainer', type, payload },
+      }),
+    );
+  });
+}
+
+describe('Papermorph pure-HTML explainer integration', () => {
+  it('manifest registers both Grade 6 pilot units', () => {
+    const all = getAllInteractiveExplainers();
+    expect(all.length).toBeGreaterThanOrEqual(2);
+    expect(findInteractiveExplainer('115-s1-g6-math-u7')?.slug).toBe(
+      'g6-math-circle-area',
+    );
+    expect(findInteractiveExplainer('115-s1-g6-science-u2-l2')?.slug).toBe(
+      'g6-science-heat-transfer',
+    );
+    expect(findInteractiveExplainer('non-existent-stage')).toBeNull();
+  });
+
+  it('mounts iframe by default for mapped stages and supports toggling to card view', () => {
+    render(
+      <LessonPlayer
+        lesson={G6_MATH_LESSON}
+        stage={G6_MATH_STAGE}
+        alreadyCompleted={false}
+        onCompleteAndStartQuiz={vi.fn()}
+        onCompleteAndExit={vi.fn()}
+        onExit={vi.fn()}
+      />,
+    );
+
+    const iframe = screen.getByTitle(/圓面積與扇形面積 互動解說/) as HTMLIFrameElement;
+    expect(iframe).toBeInTheDocument();
+    expect(iframe.getAttribute('src')).toContain(
+      'papermorph/g6-math-circle-area/index.html',
+    );
+    expect(iframe.getAttribute('sandbox')).toBe('allow-scripts allow-same-origin');
+
+    // 手動切回簡潔卡片版
+    fireEvent.click(screen.getByRole('button', { name: '切回簡潔卡片版' }));
+    expect(screen.getByText('備援卡片第一幕')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '切回互動解說版' })).toBeInTheDocument();
+
+    // 切回互動解說版
+    fireEvent.click(screen.getByRole('button', { name: '切回互動解說版' }));
+    expect(screen.getByTitle(/圓面積與扇形面積 互動解說/)).toBeInTheDocument();
+  });
+
+  it('enforces origin validation and bridges READY, REQUEST_ZHUYIN, and quiz callbacks', async () => {
+    const onStartQuiz = vi.fn();
+    const onSkip = vi.fn();
+    render(
+      <LessonPlayer
+        lesson={G6_MATH_LESSON}
+        stage={G6_MATH_STAGE}
+        alreadyCompleted={false}
+        showZhuyin
+        onCompleteAndStartQuiz={onStartQuiz}
+        onCompleteAndExit={vi.fn()}
+        onSkipToQuizWithoutReward={onSkip}
+        onExit={vi.fn()}
+      />,
+    );
+
+    const iframe = screen.getByTitle(/圓面積與扇形面積 互動解說/) as HTMLIFrameElement;
+    const postSpy = vi.spyOn(iframe.contentWindow!, 'postMessage');
+
+    // 跨來源訊息必須被攔截忽略
+    dispatchFromIframe(iframe, 'REQUEST_START_QUIZ', {}, 'https://evil.example');
+    expect(onStartQuiz).not.toHaveBeenCalled();
+
+    // 合法同源 READY → 送出 INIT_PREFS
+    dispatchFromIframe(iframe, 'READY', { slug: 'g6-math-circle-area', totalBeats: 5 });
+    expect(postSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        source: 'edu-quiz-play',
+        type: 'INIT_PREFS',
+        payload: expect.objectContaining({ showZhuyin: true, alreadyCompleted: false }),
+      }),
+      window.location.origin,
+    );
+
+    // 合法 REQUEST_ZHUYIN → 回傳包含注音的 ZHUYIN_DATA
+    dispatchFromIframe(iframe, 'REQUEST_ZHUYIN', {
+      requestId: 'zy-test-1',
+      textsByKey: { 圓面積: '圓面積' },
+    });
+    await waitFor(() => {
+      expect(postSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          source: 'edu-quiz-play',
+          type: 'ZHUYIN_DATA',
+          payload: expect.objectContaining({
+            requestId: 'zy-test-1',
+            segmentsByKey: expect.objectContaining({
+              圓面積: expect.arrayContaining([
+                expect.objectContaining({ text: '圓', zhuyin: expect.any(String) }),
+              ]),
+            }),
+          }),
+        }),
+        window.location.origin,
+      );
+    });
+
+    // 過關與跳過回呼
+    dispatchFromIframe(iframe, 'REQUEST_SKIP_TO_QUIZ', {});
+    expect(onSkip).toHaveBeenCalledTimes(1);
+    dispatchFromIframe(iframe, 'REQUEST_START_QUIZ', {});
+    expect(onStartQuiz).toHaveBeenCalledTimes(1);
+  });
+
+  it('automatically falls back to card view on RUNTIME_ERROR message', () => {
+    render(
+      <LessonPlayer
+        lesson={G6_MATH_LESSON}
+        stage={G6_MATH_STAGE}
+        alreadyCompleted={false}
+        onCompleteAndStartQuiz={vi.fn()}
+        onCompleteAndExit={vi.fn()}
+        onExit={vi.fn()}
+      />,
+    );
+
+    const iframe = screen.getByTitle(/圓面積與扇形面積 互動解說/) as HTMLIFrameElement;
+    dispatchFromIframe(iframe, 'RUNTIME_ERROR', { message: 'boom' });
+
+    expect(screen.getByText(/互動解說發生暫時錯誤/)).toBeInTheDocument();
+    expect(screen.getByText('備援卡片第一幕')).toBeInTheDocument();
+  });
+});

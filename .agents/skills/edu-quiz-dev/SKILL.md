@@ -50,9 +50,10 @@ description: >-
 ## 3. 標準開發與部署流程
 
 1. **定位與最小修改**：先閱讀目標模組與相關測試，確認不破壞既有 `id`、Schema 與響應式斷點。
-2. **執行完整驗證**：依 `edu-quiz-test` 執行 `npm run build`，確認全部靜態稽核、100 次動態壓測、單元測試、UI 測試與編譯打包全數 0 錯誤。
-3. **自我審查**：依 `edu-quiz-review` 檢視 `git diff` 是否符合所有紅線。
-4. **雙站台部署（僅於使用者要求部署時）**：
+2. **修 Bug 必補護欄**：凡修復任何 P1／P2 問題，須同步新增對應回歸測試（Vitest／Playwright）或靜態規則（`scripts/`），並準備說明「為何既有測試未攔截」。
+3. **依變更類型執行驗證**：對齊 `edu-quiz-test` 變更觸發矩陣——至少跑通 `npm run build`（15 道靜態稽核、100 次動態壓測、Vitest、`tsc`、`vite build`）；改動題庫加跑 `npm run check:ids` 與 `npm run audit:distractor`；改動 UI／CSS／互動解說（製作規範見 `edu-quiz-explainer`）加跑 `npm run test:e2e`；改動 PWA／部署設定加跑 `npm run check:deploy:workers`。
+4. **自我審查**：依 `edu-quiz-review` 五大維度與防復發審查條款檢視 `git diff`。
+5. **雙站台部署（僅於使用者要求部署時）**：
    - **GitHub Pages**：推送至 `main` 後由 `.github/workflows/deploy.yml` 自動帶入 `VITE_BASE_PATH=/edu-quiz-play/` 建置並部署。
-   - **Cloudflare Workers**：確認最後一次 `npm run build` **未帶入 `VITE_BASE_PATH`**，再執行 `npx wrangler deploy`。
-5. **回報格式**：明確列出「修改的檔案清單」、「異動的題號（若無則標註無）」、「執行的驗證指令與實測通過數據」。
+   - **Cloudflare Workers**：優先使用 **`npm run deploy:workers`**（會依序執行無子路徑 `npm run build`、`npm run check:deploy:workers` 確認零 `/edu-quiz-play/` 污染後再 `npx wrangler deploy`）。
+6. **回報格式**：明確列出「修改的檔案清單」、「異動的題號（若無則標註無）」、「執行的驗證指令與實測通過數據」，若為 Bug 修復須另附防復發說明。

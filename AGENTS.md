@@ -43,22 +43,27 @@
 
 ## 3. 交付前強制測試驗證流程（Definition of Done）
 
-完成任何程式碼或題庫修改後，必須執行 `npm run build`（已串接課綱同步、題庫與簡體字稽核、微課程雙層護欄、動態出題器 100 次壓測、核心單元測試、`vitest run`、`tsc --noEmit` 與 `vite build`）並全數通過才可交付：
+完成任何程式碼或題庫修改後，必須執行 `npm run build`（已串接課綱同步、題庫與簡體字稽核、誘答防猜嚴格護欄、微課程雙層護欄、注音字典與生字庫稽核、靜態音檔孤兒稽核、純 HTML 互動解說稽核、動態出題器 100 次壓測、核心單元測試、`vitest run`、`tsc --noEmit` 與 `vite build` 共 15 道檢查）並全數通過，同時依 `edu-quiz-test` 變更觸發矩陣加跑對應門禁：
 
 | 驗證項目 | 對應腳本／指令 | 檢查範圍 | 通過標準 |
 | --- | --- | --- | --- |
-| 1. 建置編譯與單元測試 | `npx vitest run`、`tsc --noEmit`、`vite build` | 全站 TypeScript 型別、UI 流程測試與打包 | 0 編譯錯誤、0 斷裂匯入、UI 測試全數通過 |
-| 2. 靜態題庫與微課程完整性 | `scripts/sync-curriculum.mjs`、`scripts/verify-question-accuracy.mjs`、`scripts/validate-lessons.mjs` | 全數靜態題庫與微課程全文（含 `warmupCheck` 與 `speechText`） | 0 缺欄、0 重複 `id`、0 重複選項、0 無效 `answerIndex`、0 亂碼（`U+FFFD`）、0 殘留標記（`undefined`／`NaN`／`TODO`） |
-| 3. 內容規則自動檢核 | `scripts/verify-question-accuracy.mjs` | 數學連等式／負數／除法餘數／百分率四捨五入、國語洩題、題幹數量詞、教育部錯別字與簡體字 | 全數 0 錯誤 |
+| 1. 建置編譯與單元測試 | `npx vitest run`、`tsc --noEmit`、`vite build` | 全站 TypeScript 型別、UI 流程與回歸測試、打包 | 0 編譯錯誤、0 斷裂匯入、UI 測試全數通過 |
+| 2. 靜態題庫與微課程完整性 | `scripts/sync-curriculum.mjs`、`scripts/verify-question-accuracy.mjs`、`scripts/audit-distractor-quality.mjs --strict`、`scripts/validate-lessons.mjs` | 全數靜態題庫、誘答防猜護欄與微課程全文（含 `warmupCheck` 與 `speechText`） | 0 缺欄、0 重複 `id`、0 重複選項、0 無效 `answerIndex`、0 亂碼（`U+FFFD`）、0 殘留標記（`undefined`／`NaN`／`TODO`） |
+| 3. 內容、注音、音檔與互動解說稽核 | `scripts/verify-question-accuracy.mjs`、`scripts/audit-zhuyin-hanzi.mjs`、`scripts/audit-orphan-assets.mjs`、`scripts/validate-explainers.mjs` | 數學連等式／負數／餘數／百分率、國語洩題、簡體字、`zhuyinDict.json`、`hanziVocab.ts`、`public/audio/` 與 `public/papermorph/`（零 inline `<script>`、零 `innerHTML`、相對路徑與體積預算） | 全數 0 錯誤、0 孤兒音檔、0 遺失音檔 |
 | 4. 動態數學壓測 | `scripts/test-generators.mjs` | 全部 114 個註冊出題器（含 111 支動態單元函式）各執行 ≥ 100 次 | 0 執行期例外、0 重複選項、0 負數、0 除法餘數與四捨五入誤差 |
+| 5. 既有題目 `id` 鎖定（改題庫必跑） | `npm run check:ids` | 比對 `git diff` 確認未刪除或改名既有靜態題 `id` | 0 既有 `id` 遺失 |
+| 6. 真實瀏覽器多視口巡檢（改 UI／互動解說必跑） | `npm run test:e2e`（獨立 Workflow：`.github/workflows/e2e.yml`） | 5 視口（`1440×900`～`360×740`）、0 Console／404 錯誤、0 水平溢出、注音開啟 `<rt>` 零裁切、互動解說與離線 503 自動降級、核心流程與持久化 | 全數 passed |
 
-完成後須於回覆中明確列出：**修改的檔案清單**、**異動的題號**、**執行的驗證指令與實測通過數據**。
+- **防復發護欄規範**：修復任何 P1／P2 Bug 時，交付審查必須說明「為何既有測試未攔截」並同步補上回歸測試（Vitest／Playwright）或靜態規則，否則不得結案。
+- **總驗收指令**：重大改版或發版前請執行 `npm run qa:full`（`npm run build && npm run check:ids && npm run test:e2e`）。
+
+完成後須於回覆中明確列出：**修改的檔案清單**、**異動的題號**、**執行的驗證指令與實測通過數據**（若為 Bug 修復須另附防復發說明）。
 
 ## 4. 雙站台部署防呆規範
 
 本專案採雙站台靜態部署，修改上線時須遵守：
 - **GitHub Pages（子路徑 `/edu-quiz-play/`）**：推送至 `main` 後由 `.github/workflows/deploy.yml` 自動帶入 `VITE_BASE_PATH=/edu-quiz-play/` 執行完整 `npm run build` 並部署至 `https://lucifer0427.github.io/edu-quiz-play/`。
-- **Cloudflare Workers（根路徑 `/`）**：透過 `wrangler.jsonc` 部署 `./dist` 至 `https://edu-quiz-play.terry-lee-0427.workers.dev`。執行 `npx wrangler deploy` 前，**務必確認最後一次 `npm run build` 未帶入 `VITE_BASE_PATH`**，避免將 `/edu-quiz-play/` 子路徑打包誤部署至 Workers 根路徑。
+- **Cloudflare Workers（根路徑 `/`）**：透過 `wrangler.jsonc` 部署 `./dist` 至 `https://edu-quiz-play.terry-lee-0427.workers.dev`。請優先執行 **`npm run deploy:workers`**（自動執行無子路徑 `npm run build`、`npm run check:deploy:workers` 確認 `dist/index.html` 無 `/edu-quiz-play/` 污染並核對 `public/sw.js` `CACHE_NAME` 版本，再執行 `npx wrangler deploy`）。
 
 ## 5. 專案專屬 Skills（`.agents/skills/`）
 
@@ -66,8 +71,9 @@
 
 | Skill 名稱 | 路徑 | 適用情境 |
 | --- | --- | --- |
-| **`edu-quiz-dev`** | `.agents/skills/edu-quiz-dev/SKILL.md` | **開發**：功能實作、Bug 修復、動態數學出題器開發、題庫與微課程編修、響應式 UI 調整與雙站台部署 |
-| **`edu-quiz-review`** | `.agents/skills/edu-quiz-review/SKILL.md` | **審查**：程式碼／PR Review、題庫與微課程品質稽核、跨裝置與學童無障礙檢視（P1／P2／P3 分級） |
-| **`edu-quiz-test`** | `.agents/skills/edu-quiz-test/SKILL.md` | **測試**：完整 `npm run build` 驗證流程、動態數學 100 次壓測、題庫與簡體字稽核、Vitest UI 測試與五視口跨裝置複測 |
+| **`edu-quiz-dev`** | `.agents/skills/edu-quiz-dev/SKILL.md` | **開發**：功能實作、Bug 修復（含必補護欄）、動態數學出題器開發、題庫與微課程編修、響應式 UI 調整與雙站台安全部署 |
+| **`edu-quiz-explainer`** | `.agents/skills/edu-quiz-explainer/SKILL.md` | **互動解說製作**：以 `public/papermorph/lib/` 開發純 HTML／SVG 步進解說頁（零 MP3／影片、4 大教學積木、即時注音連動與嚴格 CSP） |
+| **`edu-quiz-review`** | `.agents/skills/edu-quiz-review/SKILL.md` | **審查**：五大維度程式碼／PR Review、題庫與注音資產稽核、PWA／雙站台安全與防復發審查條款（P1／P2／P3 分級） |
+| **`edu-quiz-test`** | `.agents/skills/edu-quiz-test/SKILL.md` | **測試**：15 道 `npm run build` 驗證流程、變更觸發矩陣、題目 `id` 鎖定、注音／音檔／互動解說稽核、Vitest UI 測試與 Playwright 五視口 E2E 巡檢 |
 | **`curriculum-content-collector`** | `.agents/skills/curriculum-content-collector/SKILL.md` | **課綱蒐集**：證據優先蒐集並結構化各年級、科目與出版社版本之課綱目次與教材素材 |
 | **`edu-quiz-unguessable`** | `.agents/skills/edu-quiz-unguessable/SKILL.md` | **防猜題重塑**：偵測與重寫可猜破綻（字數／語氣／荒謬干擾項／語音與提示洩題）、執行盲猜基準驗證（全站 ≤28%、單科 ≤30%） |

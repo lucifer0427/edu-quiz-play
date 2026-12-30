@@ -244,7 +244,7 @@ export function DailyMissionCard({
                   onClick={() =>
                     onStartLesson(recommendedNext.lesson, recommendedNext.stage)
                   }
-                  className="btn-3d inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-sky-500 px-3.5 py-2 text-xs font-black text-white shadow-[0_2px_0_#0284c7] hover:bg-sky-400"
+                  className="btn-3d inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-sky-500 px-3.5 py-2 text-xs font-black text-white shadow-[0_2px_0_#0284c7] hover:bg-sky-400"
                 >
                   <BookOpen className="h-3.5 w-3.5" />
                   <span>先學觀念</span>
@@ -253,7 +253,7 @@ export function DailyMissionCard({
               <button
                 type="button"
                 onClick={() => onStartStage(recommendedNext.stage)}
-                className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-amber-300 bg-amber-300/80 px-3.5 py-2 text-xs font-black text-slate-900 hover:bg-amber-300"
+                className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-amber-300 bg-amber-300/80 px-3.5 py-2 text-xs font-black text-slate-900 hover:bg-amber-300"
               >
                 <Play className="h-3.5 w-3.5 fill-slate-900" />
                 <span>

@@ -21,7 +21,9 @@ import {
 } from '../utils/speech';
 import { shuffleOptionsWithIndex } from '../utils/questionUtils';
 import { shouldSuppressZhuyinForQuestion } from '../utils/zhuyinRuby';
+import { findInteractiveExplainer } from '../data/curriculum/papermorphManifest';
 import { LessonDiagram } from './lesson-diagrams/LessonDiagram';
+import { PapermorphLessonFrame } from './PapermorphLessonFrame';
 import { RubyText } from './RubyText';
 import { WorkedExampleSplit } from './WorkedExampleSplit';
 
@@ -91,6 +93,10 @@ export function LessonPlayer({
   const [tutorHelpOpen, setTutorHelpOpen] = useState(false);
   const [workedExampleActiveStep, setWorkedExampleActiveStep] =
     useState<number>(0);
+  const interactiveExplainer = findInteractiveExplainer(stage.id);
+  const [useCardFallback, setUseCardFallback] = useState(false);
+  const [fallbackNotice, setFallbackNotice] = useState<string | null>(null);
+  const isInteractiveMode = Boolean(interactiveExplainer && !useCardFallback);
   const speechAvailable = isSpeechSupported();
 
   const scenes = lesson.scenes;
@@ -161,6 +167,8 @@ export function LessonPlayer({
     setCheckedChunks({});
     setTutorHelpOpen(false);
     setWorkedExampleActiveStep(0);
+    setUseCardFallback(false);
+    setFallbackNotice(null);
     return () => {
       stopSpeech();
     };
@@ -168,6 +176,7 @@ export function LessonPlayer({
 
   useEffect(() => {
     if (
+      isInteractiveMode ||
       !autoReadQuestion ||
       !speechAvailable ||
       !currentScene ||
@@ -187,6 +196,7 @@ export function LessonPlayer({
   }, [
     autoReadQuestion,
     currentScene,
+    isInteractiveMode,
     isLocalLanguage,
     sceneIndex,
     speechAvailable,
@@ -335,22 +345,38 @@ export function LessonPlayer({
           <span>返回地圖</span>
         </button>
 
-        <div className="flex items-center gap-2.5">
-          <span className="rounded-lg bg-sky-50 px-2 py-0.5 text-xs font-black text-sky-700">
-            {sceneStageLabel}
-          </span>
-          <span className="text-xs font-black text-slate-700 sm:text-sm">
-            第 {sceneIndex + 1} / {scenes.length} 幕
-          </span>
-          <div className="h-2.5 w-24 overflow-hidden rounded-full bg-slate-100 sm:w-36">
-            <div
-              className="h-full rounded-full bg-sky-500 transition-all duration-300"
-              style={{ width: `${progressPercent}%` }}
-            />
+        {!isInteractiveMode && (
+          <div className="flex items-center gap-2.5">
+            <span className="rounded-lg bg-sky-50 px-2 py-0.5 text-xs font-black text-sky-700">
+              {sceneStageLabel}
+            </span>
+            <span className="text-xs font-black text-slate-700 sm:text-sm">
+              第 {sceneIndex + 1} / {scenes.length} 幕
+            </span>
+            <div className="h-2.5 w-24 overflow-hidden rounded-full bg-slate-100 sm:w-36">
+              <div
+                className="h-full rounded-full bg-sky-500 transition-all duration-300"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-2">
+          {interactiveExplainer && (
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                stopSpeech();
+                setFallbackNotice(null);
+                setUseCardFallback((prev) => !prev);
+              }}
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-sky-300 bg-sky-50 px-3 py-2 text-xs font-black text-sky-800 transition hover:bg-sky-100"
+            >
+              <span>{useCardFallback ? '切回互動解說版' : '切回簡潔卡片版'}</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={handleToggleZhuyinClick}
@@ -366,30 +392,32 @@ export function LessonPlayer({
           </button>
           {speechAvailable && (
             <>
-              <button
-                type="button"
-                onClick={() => {
-                  const speechContent =
-                    currentScene.componentType === 'WORKED_EXAMPLE_SPLIT' &&
-                    currentScene.workedExampleData?.problemStatement
-                      ? `${currentScene.narrationText}。例題：${currentScene.workedExampleData.problemStatement}`
-                      : currentScene.narrationText;
-                  speakLessonText(speechContent);
-                }}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-black text-violet-700 hover:bg-violet-100"
-                title={
-                  stage.subjectId === 'minnan' || stage.subjectId === 'hakka'
-                    ? '目前為華語朗讀導讀內容，本土語發音請搭配課本或音檔練習'
-                    : '朗讀本幕內容'
-                }
-              >
-                <Volume2 className="h-4 w-4" />
-                <span>
-                  {stage.subjectId === 'minnan' || stage.subjectId === 'hakka'
-                    ? '華語朗讀本幕'
-                    : '朗讀本幕'}
-                </span>
-              </button>
+              {!isInteractiveMode && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const speechContent =
+                      currentScene.componentType === 'WORKED_EXAMPLE_SPLIT' &&
+                      currentScene.workedExampleData?.problemStatement
+                        ? `${currentScene.narrationText}。例題：${currentScene.workedExampleData.problemStatement}`
+                        : currentScene.narrationText;
+                    speakLessonText(speechContent);
+                  }}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-black text-violet-700 hover:bg-violet-100"
+                  title={
+                    stage.subjectId === 'minnan' || stage.subjectId === 'hakka'
+                      ? '目前為華語朗讀導讀內容，本土語發音請搭配課本或音檔練習'
+                      : '朗讀本幕內容'
+                  }
+                >
+                  <Volume2 className="h-4 w-4" />
+                  <span>
+                    {stage.subjectId === 'minnan' || stage.subjectId === 'hakka'
+                      ? '華語朗讀本幕'
+                      : '朗讀本幕'}
+                  </span>
+                </button>
+              )}
               {onToggleSpeechSlow && (
                 <button
                   type="button"
@@ -407,7 +435,7 @@ export function LessonPlayer({
                   {speechSlowMode ? '慢速' : '標準'}
                 </button>
               )}
-              {onToggleAutoRead && (
+              {!isInteractiveMode && onToggleAutoRead && (
                 <button
                   type="button"
                   onClick={() => {
@@ -429,6 +457,32 @@ export function LessonPlayer({
         </div>
       </div>
 
+      {fallbackNotice && (
+        <div
+          role="status"
+          className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-black text-amber-900 sm:text-sm"
+        >
+          {fallbackNotice}
+        </div>
+      )}
+
+      {interactiveExplainer && !useCardFallback ? (
+        <PapermorphLessonFrame
+          entry={interactiveExplainer}
+          alreadyCompleted={alreadyCompleted}
+          showZhuyin={effectiveShowZhuyin}
+          speechSlowMode={speechSlowMode}
+          onSpeakText={(text) => speakLessonText(text)}
+          onStopSpeech={() => stopSpeech()}
+          onCompleteAndStartQuiz={onCompleteAndStartQuiz}
+          onCompleteAndExit={onCompleteAndExit}
+          onSkipToQuizWithoutReward={onSkipToQuizWithoutReward}
+          onFallbackToCard={(reason) => {
+            setFallbackNotice(reason);
+            setUseCardFallback(true);
+          }}
+        />
+      ) : (
       <article className="space-y-5 rounded-3xl border-2 border-sky-200 bg-white p-5 shadow-sm sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
           <div>
@@ -991,6 +1045,7 @@ export function LessonPlayer({
           )}
         </div>
       </article>
+      )}
     </div>
   );
 }

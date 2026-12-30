@@ -1,4 +1,4 @@
-const CACHE_NAME = 'edu-quiz-play-v25';
+const CACHE_NAME = 'edu-quiz-play-v27';
 const APP_SHELL = [
   './',
   './index.html',
@@ -112,6 +112,36 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (url.origin !== self.location.origin) return;
+
+  // Interactive HTML explainers under /papermorph/: network-first with cache fallback;
+  // NEVER fall back to ./index.html when offline to avoid nested SPA-in-iframe.
+  if (url.pathname.includes('/papermorph/')) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches
+              .open(CACHE_NAME)
+              .then((cache) => cache.put(request, copy))
+              .catch(() => undefined);
+          }
+          return response;
+        })
+        .catch(() =>
+          caches.match(request).then(
+            (cached) =>
+              cached ||
+              new Response('Offline explainer unavailable', {
+                status: 503,
+                statusText: 'Service Unavailable',
+                headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+              }),
+          ),
+        ),
+    );
+    return;
+  }
 
   if (request.mode === 'navigate') {
     event.respondWith(

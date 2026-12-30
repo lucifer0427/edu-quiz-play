@@ -1,0 +1,441 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const VIEWPORTS = [
+  { name: 'desktop-1440x900', width: 1440, height: 900 },
+  { name: 'tablet-landscape-1024x768', width: 1024, height: 768 },
+  { name: 'tablet-portrait-768x1024', width: 768, height: 1024 },
+  { name: 'mobile-390x844', width: 390, height: 844 },
+  { name: 'mobile-small-360x740', width: 360, height: 740 },
+] as const;
+
+interface PageHealthTracker {
+  errors: string[];
+  dispose: () => void;
+}
+
+function attachHealthTracker(page: Page, baseOrigin: string): PageHealthTracker {
+  const errors: string[] = [];
+
+  const onPageError = (err: Error) => {
+    errors.push(`[pageerror] ${err.message}`);
+  };
+  const onConsole = (msg: import('@playwright/test').ConsoleMessage) => {
+    if (msg.type() === 'error') {
+      const text = msg.text();
+      // 忽略沙盒離線封鎖外部字型/CDN 的錯誤，嚴格攔截同源錯誤
+      const locUrl = msg.location().url || '';
+      if (locUrl && !locUrl.startsWith(baseOrigin)) return;
+      errors.push(`[console.error] ${text}`);
+    }
+  };
+  const onResponse = (res: import('@playwright/test').Response) => {
+    const url = res.url();
+    if (url.startsWith(baseOrigin) && res.status() >= 400) {
+      errors.push(`[http ${res.status()}] ${url}`);
+    }
+  };
+
+  page.on('pageerror', onPageError);
+  page.on('console', onConsole);
+  page.on('response', onResponse);
+
+  return {
+    errors,
+    dispose: () => {
+      page.off('pageerror', onPageError);
+      page.off('console', onConsole);
+      page.off('response', onResponse);
+    },
+  };
+}
+
+async function assertNoHorizontalOverflow(page: Page, label: string) {
+  const metrics = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  expect(
+    metrics.scrollWidth,
+    `${label}: horizontal overflow detected (scrollWidth=${metrics.scrollWidth} > innerWidth=${metrics.innerWidth})`,
+  ).toBeLessThanOrEqual(metrics.innerWidth + 1);
+}
+
+async function assertCoreTouchTargets(page: Page, label: string) {
+  const violations = await page.evaluate(() => {
+    const ctaTexts = ['先學觀念', '直接測驗', '開始挑戰', '朗讀本幕', '注音：開', '注音：關'];
+    const issues: string[] = [];
+    const buttons = Array.from(document.querySelectorAll('button'));
+    for (const btn of buttons) {
+      const rect = btn.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) continue;
+      const style = window.getComputedStyle(btn);
+      if (style.display === 'none' || style.visibility === 'hidden') continue;
+      const text = (btn.innerText || btn.getAttribute('aria-label') || '').trim();
+      const isCoreCta = ctaTexts.some((t) => text.includes(t));
+      if (isCoreCta && rect.height < 42) {
+        issues.push(`core CTA "${text}" height=${Math.round(rect.height)}px (< 44px target)`);
+      }
+    }
+    return issues;
+  });
+  expect(violations, `${label}: touch target issues -> ${violations.join('; ')}`).toEqual([]);
+}
+
+async function assertNoZhuyinClipping(page: Page, label: string) {
+  const result = await page.evaluate(() => {
+    const rubies = Array.from(document.querySelectorAll('ruby'));
+    const issues: string[] = [];
+    for (const ruby of rubies) {
+      const rt = ruby.querySelector('rt');
+      if (!rt) continue;
+      const rtRect = rt.getBoundingClientRect();
+      if (rtRect.width === 0 || rtRect.height === 0) continue;
+
+      // 找到最近的 overflow 裁切祖先容器
+      let parent: HTMLElement | null = ruby.parentElement;
+      while (parent && parent !== document.body) {
+        const style = window.getComputedStyle(parent);
+        const clipsY =
+          style.overflowY === 'hidden' ||
+          style.overflowY === 'clip';
+        const clipsX =
+          style.overflowX === 'hidden' ||
+          style.overflowX === 'clip';
+        if (clipsY || clipsX) {
+          const pRect = parent.getBoundingClientRect();
+          if (clipsY && rtRect.top < pRect.top - 2) {
+            issues.push(
+              `rt "${rt.textContent}" top clipped (${Math.round(rtRect.top)} < ${Math.round(pRect.top)}) in ${parent.tagName}.${parent.className}`,
+            );
+          }
+          if (clipsX && rtRect.right > pRect.right + 2) {
+            issues.push(
+              `rt "${rt.textContent}" right clipped (${Math.round(rtRect.right)} > ${Math.round(pRect.right)}) in ${parent.tagName}.${parent.className}`,
+            );
+          }
+          break;
+        }
+        parent = parent.parentElement;
+      }
+    }
+    return { rubyCount: rubies.length, issues };
+  });
+
+  expect(result.rubyCount, `${label}: expected <ruby> tags when Zhuyin is ON`).toBeGreaterThan(0);
+  expect(result.issues, `${label}: Zhuyin clipping -> ${result.issues.slice(0, 5).join('; ')}`).toEqual([]);
+}
+
+async function waitForHomeReady(page: Page) {
+  await expect(page.getByRole('heading', { name: '知識大冒險' })).toBeVisible();
+  // 等待課程卡片載入完成（避免在骨架屏狀態即結束檢查）
+  await expect(
+    page.getByRole('button', { name: /先學觀念|開始挑戰/ }).first(),
+  ).toBeVisible();
+}
+
+test.describe('EduQuiz Play QA Guardrails', () => {
+  test('1. 五視口版面紅線與健康度檢查（0 Console/404 錯誤、0 水平溢出、核心按鈕觸控達標）', async ({
+    page,
+    baseURL,
+  }) => {
+    const origin = new URL(baseURL ?? 'http://127.0.0.1:4173').origin;
+    const tracker = attachHealthTracker(page, origin);
+
+    try {
+      for (const vp of VIEWPORTS) {
+        await page.setViewportSize({ width: vp.width, height: vp.height });
+        await page.goto('/', { waitUntil: 'domcontentloaded' });
+        await waitForHomeReady(page);
+        await assertNoHorizontalOverflow(page, vp.name);
+        await assertCoreTouchTargets(page, vp.name);
+      }
+      expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
+    } finally {
+      tracker.dispose();
+    }
+  });
+
+  test('2. 核心學習閉環、注音開啟防裁切、主要模組煙霧巡檢與重整持久化', async ({
+    page,
+    baseURL,
+  }) => {
+    const origin = new URL(baseURL ?? 'http://127.0.0.1:4173').origin;
+    const tracker = attachHealthTracker(page, origin);
+
+    try {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      await waitForHomeReady(page);
+
+      // 切換年級確認資料即時載入且不閃現錯誤
+      const g3Btn = page.getByRole('button', { name: /三年級/ }).first();
+      if (await g3Btn.isVisible().catch(() => false)) {
+        await g3Btn.click();
+        await waitForHomeReady(page);
+      }
+
+      // 進入微課程：實測開啟／關閉注音並檢查 <rt> 不裁切
+      await page.getByRole('button', { name: /先學觀念/ }).first().click();
+      await expect(page.getByRole('button', { name: '下一幕' })).toBeVisible();
+
+      const zhuyinOffBtn = page.getByRole('button', { name: '注音：關' });
+      if (await zhuyinOffBtn.isVisible().catch(() => false)) {
+        await zhuyinOffBtn.click();
+      }
+      await expect(page.getByRole('button', { name: '注音：開' })).toBeVisible();
+      await assertNoZhuyinClipping(page, 'LessonPlayer desktop Zhuyin ON');
+      await assertNoHorizontalOverflow(page, 'LessonPlayer desktop Zhuyin ON');
+
+      // 平板直向（768px）複測注音開啟狀態
+      await page.setViewportSize({ width: 768, height: 1024 });
+      await assertNoZhuyinClipping(page, 'LessonPlayer 768x1024 Zhuyin ON');
+      await assertNoHorizontalOverflow(page, 'LessonPlayer 768x1024 Zhuyin ON');
+      await page.setViewportSize({ width: 1280, height: 800 });
+
+      // 切換下一幕確認步驟／示範題渲染正常
+      await page.getByRole('button', { name: '下一幕' }).click();
+      await assertNoHorizontalOverflow(page, 'LessonPlayer scene 2');
+      await page.getByRole('button', { name: '返回地圖' }).click();
+      await waitForHomeReady(page);
+
+      // 進入闖關答題並撤退，確認互動回饋正常
+      const quizBtn = page.getByRole('button', { name: /直接測驗|開始挑戰/ }).first();
+      await quizBtn.click();
+      await expect(page.getByRole('button', { name: '撤退' })).toBeVisible();
+      const firstOption = page.locator('section button.btn-3d').first();
+      await expect(firstOption).toBeVisible();
+      await firstOption.click();
+      await expect(page.getByText(/答對|答錯|解析|下一題|再試/).first()).toBeVisible();
+
+      await page.getByRole('button', { name: '撤退' }).click();
+      const confirmRetreat = page.getByRole('button', { name: '確定撤退' });
+      if (await confirmRetreat.isVisible().catch(() => false)) {
+        await confirmRetreat.click();
+      }
+      await waitForHomeReady(page);
+
+      // 核心模組煙霧巡檢：錯題本、考前複習、手寫國字、英雄商店、老師出題、雙人對戰
+      await page.getByRole('button', { name: /錯題本/ }).first().click();
+      await expect(page.getByText(/記憶樹錯題本/)).toBeVisible();
+      await assertNoHorizontalOverflow(page, 'WrongBook');
+
+      await page.getByRole('button', { name: /考前複習/ }).first().click();
+      await expect(page.getByText(/模擬測驗|考前複習/).first()).toBeVisible();
+      await assertNoHorizontalOverflow(page, 'ExamReview');
+
+      await page.getByRole('button', { name: /手寫國字/ }).first().click();
+      await expect(page.getByText(/平板手寫國字練字坊/)).toBeVisible();
+      await assertNoHorizontalOverflow(page, 'HanziPractice');
+
+      await page.getByRole('button', { name: /英雄商店/ }).first().click();
+      await expect(page.getByText(/家長管理鎖|家庭獎勵兌換券/).first()).toBeVisible();
+      await assertNoHorizontalOverflow(page, 'HeroShop');
+
+      await page.getByRole('button', { name: /老師出題/ }).first().click();
+      await expect(page.getByText(/老師與家長出題專區/)).toBeVisible();
+      await expect(page.getByText(/匯入還原 JSON/)).toBeVisible();
+      await assertNoHorizontalOverflow(page, 'TeacherPanel');
+
+      await page.getByRole('button', { name: /對戰模式/ }).first().click();
+      await expect(page.getByText(/雙人對戰模式/)).toBeVisible();
+      await assertNoHorizontalOverflow(page, 'SiblingDuoArena');
+
+      // 確認 localStorage 進度存在且重新整理後無錯誤、狀態保留
+      const storageKeys = await page.evaluate(() => Object.keys(window.localStorage));
+      expect(storageKeys.length, 'Expected persisted state in localStorage').toBeGreaterThan(0);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await waitForHomeReady(page);
+      const storageKeysAfter = await page.evaluate(() => Object.keys(window.localStorage));
+      expect(storageKeysAfter.length).toBeGreaterThan(0);
+
+      expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
+    } finally {
+      tracker.dispose();
+    }
+  });
+
+  test('3. 純 HTML 互動解說（六上數學＋六上自然）：三視口、注音同步防裁切、分類解鎖測驗與卡片版切換', async ({
+    page,
+    baseURL,
+  }) => {
+    const origin = new URL(baseURL ?? 'http://127.0.0.1:4173').origin;
+    const tracker = attachHealthTracker(page, origin);
+
+    try {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      await waitForHomeReady(page);
+
+      // 切換至六年級・上學期・數學（限定 main 內避免誤點頂部「數學教具」）
+      const main = page.locator('main');
+      await main.getByRole('button', { name: /六年級/ }).first().click();
+      await main.getByRole('button', { name: '上學期' }).first().click();
+      await main.getByRole('button', { name: /^數學/ }).first().click();
+      await waitForHomeReady(page);
+
+      // 開啟六上數學「第七單元 圓面積與扇形面積」互動解說
+      const mathHeading = main.getByRole('heading', { name: /圓面積與扇形面積/ }).first();
+      await expect(mathHeading).toBeVisible();
+      const mathCard = mathHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      await mathCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
+
+      const mathFrame = page.frameLocator('iframe[title*="圓面積與扇形面積"]');
+      await expect(mathFrame.getByRole('button', { name: /2\. 切拼實驗/ })).toBeVisible();
+
+      // 互動操作：切到切拼實驗並點 32 等分
+      await mathFrame.getByRole('button', { name: /2\. 切拼實驗/ }).click();
+      await mathFrame.getByRole('button', { name: '32 等分' }).click();
+      await expect(mathFrame.getByText(/目前切 32 等分/)).toBeVisible();
+
+      // 外框開啟注音：驗證 iframe 內動態渲染 <ruby>/<rt> 且零裁切
+      await page.getByRole('button', { name: '注音：關' }).click();
+      await expect(page.getByRole('button', { name: '注音：開' })).toBeVisible();
+      const mathIframeHandle = await page.locator('iframe[title*="圓面積與扇形面積"]').elementHandle();
+      const mathContentFrame = await mathIframeHandle?.contentFrame();
+      expect(mathContentFrame).not.toBeNull();
+      await mathContentFrame!.waitForSelector('ruby rt');
+
+      const rtClipIssues = await mathContentFrame!.evaluate(() => {
+        const rubies = Array.from(document.querySelectorAll('ruby'));
+        const issues: string[] = [];
+        for (const ruby of rubies) {
+          const rt = ruby.querySelector('rt');
+          if (!rt) continue;
+          const rtRect = rt.getBoundingClientRect();
+          if (rtRect.width === 0 || rtRect.height === 0) continue;
+          let parent: HTMLElement | null = ruby.parentElement;
+          while (parent && parent !== document.body) {
+            const st = window.getComputedStyle(parent);
+            if (st.overflowY === 'hidden' || st.overflowY === 'clip') {
+              const pRect = parent.getBoundingClientRect();
+              if (rtRect.top < pRect.top - 2) {
+                issues.push(`rt "${rt.textContent}" top clipped`);
+              }
+              break;
+            }
+            parent = parent.parentElement;
+          }
+        }
+        return issues;
+      });
+      expect(rtClipIssues).toEqual([]);
+
+      for (const vp of [
+        { name: 'explainer-1280x800', width: 1280, height: 800 },
+        { name: 'explainer-768x1024', width: 768, height: 1024 },
+        { name: 'explainer-390x844', width: 390, height: 844 },
+      ]) {
+        await page.setViewportSize({ width: vp.width, height: vp.height });
+        await assertNoHorizontalOverflow(page, vp.name);
+        const innerOverflow = await mathContentFrame!.evaluate(() => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+        }));
+        expect(
+          innerOverflow.scrollWidth,
+          `${vp.name} iframe horizontal overflow`,
+        ).toBeLessThanOrEqual(innerOverflow.innerWidth + 1);
+      }
+
+      // 驗證手動切回簡潔卡片版與切回互動解說版
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.getByRole('button', { name: '切回簡潔卡片版' }).click();
+      await expect(page.getByRole('button', { name: '切回互動解說版' })).toBeVisible();
+      await expect(page.getByRole('button', { name: '下一幕' })).toBeVisible();
+      await page.getByRole('button', { name: '切回互動解說版' }).click();
+      await expect(mathFrame.getByRole('heading', { name: /圓面積與扇形面積/ })).toBeVisible();
+
+      // 返回地圖切換自然科，開啟「2.熱的傳播方式」
+      await page.getByRole('button', { name: '返回地圖' }).click();
+      await waitForHomeReady(page);
+      await main.getByRole('button', { name: /^自然/ }).first().click();
+      await waitForHomeReady(page);
+
+      const sciHeading = main.getByRole('heading', { name: /熱的傳播方式/ }).first();
+      await expect(sciHeading).toBeVisible();
+      const sciCard = sciHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      await sciCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
+
+      const sciFrame = page.frameLocator('iframe[title*="熱的傳播方式"]');
+      await expect(sciFrame.getByRole('button', { name: /2\. 熱對流/ })).toBeVisible();
+      await sciFrame.getByRole('button', { name: /2\. 熱對流/ }).click();
+      await sciFrame.getByRole('radio', { name: /加熱試管頂部/ }).click();
+      await expect(sciFrame.getByText(/冰塊不融/)).toBeVisible();
+
+      // 進入第 5 拍 6 題生活分類挑戰，全對解鎖並一鍵進入實戰驗證
+      await sciFrame.getByRole('button', { name: /5\. 生活分類挑戰/ }).click();
+      const pairs: Array<[string, string]> = [
+        ['h1', 'conduction'],
+        ['h2', 'convection'],
+        ['h3', 'radiation'],
+        ['h4', 'radiation'],
+        ['h5', 'convection'],
+        ['h6', 'conduction'],
+      ];
+      for (const [itemId, catId] of pairs) {
+        await sciFrame.locator(`[data-item-id="${itemId}"]`).click();
+        await sciFrame.locator(`[data-bucket-btn="${catId}"]`).click();
+      }
+
+      const startQuizBtn = sciFrame.getByRole('button', { name: /完成學習，進入實戰驗證/ });
+      await expect(startQuizBtn).toBeVisible();
+      await startQuizBtn.click();
+      await expect(page.getByRole('button', { name: '撤退' })).toBeVisible();
+
+      expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
+    } finally {
+      tracker.dispose();
+    }
+  });
+
+  test('4. 離線 503 自動降級：互動解說無法載入時自動切回簡潔卡片版且不發生站中站', async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    const origin = new URL(baseURL ?? 'http://127.0.0.1:4173').origin;
+    const errors: string[] = [];
+    let sawExplainer503 = false;
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('response', (res) => {
+      const url = res.url();
+      if (url.includes('/papermorph/g6-math-circle-area/index.html') && res.status() === 503) {
+        sawExplainer503 = true;
+        return;
+      }
+      if (url.startsWith(origin) && res.status() >= 400) {
+        errors.push(`[http ${res.status()}] ${url}`);
+      }
+    });
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await waitForHomeReady(page);
+    await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
+
+    const routePattern = '**/papermorph/g6-math-circle-area/index.html';
+    await context.route(routePattern, (route) =>
+      route.abort('internetdisconnected'),
+    );
+
+    try {
+      const main = page.locator('main');
+      await main.getByRole('button', { name: /六年級/ }).first().click();
+      await main.getByRole('button', { name: '上學期' }).first().click();
+      await main.getByRole('button', { name: /^數學/ }).first().click();
+      await waitForHomeReady(page);
+
+      const mathHeading = main.getByRole('heading', { name: /圓面積與扇形面積/ }).first();
+      const mathCard = mathHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      await mathCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
+
+      await expect(page.getByText(/已自動切回簡潔卡片版/)).toBeVisible();
+      await expect(page.getByRole('button', { name: '下一幕' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: '知識大冒險' })).toHaveCount(1);
+      expect(sawExplainer503).toBe(true);
+      expect(errors).toEqual([]);
+    } finally {
+      await context.unroute(routePattern);
+    }
+  });
+});
