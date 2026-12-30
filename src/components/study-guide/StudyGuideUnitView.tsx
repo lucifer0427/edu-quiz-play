@@ -319,21 +319,26 @@ export function StudyGuideUnitView({
         {/* 頁尾確認與學習閉環導流 */}
         {!compact && (
           <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.06)]">
-            <button
-              type="button"
-              onClick={() => {
-                playTap();
-                onMarkRead(unit.unitId);
-              }}
-              className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-black transition ${
-                isRead
-                  ? 'border border-emerald-300 bg-emerald-50 text-emerald-800'
-                  : 'bg-emerald-700 text-white hover:bg-emerald-600'
-              }`}
-            >
-              <CheckCircle2 className="h-4 w-4" />
-              <span>{isRead ? '已完成閱讀（精熟度 +25%）' : '我已讀懂本單元重點 (+5 XP)'}</span>
-            </button>
+            <div className="flex flex-col gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  onMarkRead(unit.unitId);
+                }}
+                className={`inline-flex min-h-[44px] w-fit items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-black transition ${
+                  isRead
+                    ? 'border border-emerald-300 bg-emerald-50 text-emerald-800'
+                    : 'bg-emerald-700 text-white hover:bg-emerald-600'
+                }`}
+              >
+                <CheckCircle2 className="h-4 w-4" />
+                <span>{isRead ? '已完成本單元重點閱讀' : '我已讀懂本單元重點 (+5 XP)'}</span>
+              </button>
+              <p className="text-xs font-bold text-slate-500">
+                精熟里程碑：讀重點 25% → 練習／微課 60% → 達 3 星且清完到期錯題 100%
+              </p>
+            </div>
 
             <div className="flex flex-wrap items-center gap-2">
               {onStartLesson && (

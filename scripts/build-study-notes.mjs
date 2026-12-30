@@ -183,25 +183,89 @@ function inferExamScope(idx, total) {
   return idx < Math.ceil(total / 2) ? 'midterm' : 'final';
 }
 
+const BULLET_PREFIX_RE =
+  /^(?:核心抓重點|核心觀念與應用|核心觀念|重點整理|避錯提醒|記住口訣|關鍵規則|解題關鍵|本課重點|關鍵詞)：\s*/;
+
+function normalizeBulletKey(text) {
+  return String(text || '')
+    .trim()
+    .replace(BULLET_PREFIX_RE, '')
+    .replace(/\s+/g, '')
+    .replace(/[。！；，,.!;:]+$/, '');
+}
+
+function clampBulletCleanly(text, maxLen = 72) {
+  const clean = String(text || '').trim();
+  if (clean.length <= maxLen) return clean;
+  let depthSingle = 0;
+  let depthDouble = 0;
+  let depthParen = 0;
+  let depthBook = 0;
+  let bestSent = -1;
+  let bestClause = -1;
+  for (let i = 0; i < Math.min(clean.length, maxLen); i++) {
+    const ch = clean[i];
+    if (ch === '「') depthSingle++;
+    else if (ch === '」') depthSingle = Math.max(0, depthSingle - 1);
+    else if (ch === '『') depthDouble++;
+    else if (ch === '』') depthDouble = Math.max(0, depthDouble - 1);
+    else if (ch === '（') depthParen++;
+    else if (ch === '）') depthParen = Math.max(0, depthParen - 1);
+    else if (ch === '《') depthBook++;
+    else if (ch === '》') depthBook = Math.max(0, depthBook - 1);
+    if (depthSingle === 0 && depthDouble === 0 && depthParen === 0 && depthBook === 0 && i >= 18) {
+      if ('。！？'.includes(ch)) bestSent = i;
+      else if ('；，'.includes(ch)) bestClause = i;
+    }
+  }
+  let cut = bestSent !== -1 ? clean.slice(0, bestSent + 1) : bestClause !== -1 ? clean.slice(0, bestClause) : clean.slice(0, maxLen);
+  for (const [open, close] of [
+    ['「', '」'],
+    ['『', '』'],
+    ['（', '）'],
+    ['《', '》'],
+  ]) {
+    while (cut.split(open).length > cut.split(close).length) {
+      const idx = cut.lastIndexOf(open);
+      cut = idx > 0 ? cut.slice(0, idx) : cut.replace(open, '');
+    }
+  }
+  cut = cut
+    .replace(/[，、；：──]+$/, '')
+    .replace(/(?:的|地|得|把|將|被|與|和|或|及|且|並|而|但|卻|讓|使|對|向|能|就|在|於|是|有)+$/, '')
+    .trim();
+  return cut && !/[。！？]$/.test(cut) ? `${cut}。` : cut;
+}
+
 function synthesizeUnit(lesson, stage, meta, idx, total) {
   const unitId = lesson.stageId;
   const scenes = Array.isArray(lesson.scenes) ? lesson.scenes : [];
   const tags = cleanTags(stage?.questions);
 
-  // Collect TL;DR bullets from cognitiveChunks (3-5 concise bullets)
+  // Collect TL;DR bullets from cognitiveChunks (3-5 concise, non-duplicate bullets)
   const chunkPool = [];
-  const seenChunk = new Set();
+  const chunkKeys = [];
   for (const s of scenes) {
     for (const c of s.cognitiveChunks || []) {
       const trimmed = String(c || '').trim();
-      if (trimmed.length >= 4 && !seenChunk.has(trimmed)) {
-        seenChunk.add(trimmed);
-        chunkPool.push(trimmed);
+      const key = normalizeBulletKey(trimmed);
+      if (trimmed.length < 4 || key.length < 4) continue;
+      const dupIdx = chunkKeys.findIndex(
+        (existing) => existing === key || existing.includes(key) || key.includes(existing),
+      );
+      if (dupIdx !== -1) {
+        if (key.length > chunkKeys[dupIdx].length && trimmed.length <= 76) {
+          chunkPool[dupIdx] = trimmed;
+          chunkKeys[dupIdx] = key;
+        }
+        continue;
       }
+      chunkPool.push(trimmed);
+      chunkKeys.push(key);
     }
   }
   if (chunkPool.length === 0 && scenes[0]?.narrationText) {
-    chunkPool.push(String(scenes[0].narrationText).slice(0, 60));
+    chunkPool.push(clampBulletCleanly(scenes[0].narrationText, 72));
   }
   const tldrBullets = chunkPool.slice(0, 5).map((line) => buildClozeSegments(line));
 
@@ -244,12 +308,39 @@ function synthesizeUnit(lesson, stage, meta, idx, total) {
   // Card 3: Subject-adaptive cheat sheet / comparison / formula / vocab table
   const topicScene = scenes.find((s) => s.componentType === 'TOPIC_SIGNAL_BOX');
   if (meta.subjectId === 'math' || meta.subjectId === 'science' || meta.subjectId === 'social') {
+    const findTopLevelSep = (text) => {
+      let dSingle = 0;
+      let dDouble = 0;
+      let dParen = 0;
+      let dBook = 0;
+      for (let k = 0; k < text.length; k++) {
+        const ch = text[k];
+        if (ch === '「') dSingle++;
+        else if (ch === '」') dSingle = Math.max(0, dSingle - 1);
+        else if (ch === '『') dDouble++;
+        else if (ch === '』') dDouble = Math.max(0, dDouble - 1);
+        else if (ch === '（') dParen++;
+        else if (ch === '）') dParen = Math.max(0, dParen - 1);
+        else if (ch === '《') dBook++;
+        else if (ch === '》') dBook = Math.max(0, dBook - 1);
+        else if (
+          dSingle === 0 &&
+          dDouble === 0 &&
+          dParen === 0 &&
+          dBook === 0 &&
+          '＝=:：'.includes(ch)
+        ) {
+          return k;
+        }
+      }
+      return -1;
+    };
     const rows = chunkPool.slice(0, 4).map((line, i) => {
-      const splitEq = line.split(/[＝=:：]/);
-      if (splitEq.length >= 2) {
+      const sepIdx = findTopLevelSep(line);
+      if (sepIdx > 0 && sepIdx < line.length - 1) {
         return [
-          [{ text: splitEq[0].trim() }],
-          buildClozeSegments(splitEq.slice(1).join('：').trim()),
+          [{ text: line.slice(0, sepIdx).trim() }],
+          buildClozeSegments(line.slice(sepIdx + 1).trim()),
         ];
       }
       return [

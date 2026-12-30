@@ -168,6 +168,9 @@ export function CurriculumStageList({
                 lesson={lesson}
                 isCuratedLesson={isCurated}
                 lessonCompleted={lessonCompleted}
+                studyGuideRead={Boolean(
+                  progress.readStudyGuideUnitIds?.includes(stage.id),
+                )}
                 mastery={mastery}
                 onStartStage={onStartStage}
                 onStartLesson={onStartLesson}
@@ -237,6 +240,9 @@ export function CurriculumStageList({
                     lesson={lesson}
                     isCuratedLesson={isCurated}
                     lessonCompleted={lessonCompleted}
+                    studyGuideRead={Boolean(
+                      progress.readStudyGuideUnitIds?.includes(stage.id),
+                    )}
                     mastery={mastery}
                     onStartStage={onStartStage}
                     onStartLesson={onStartLesson}

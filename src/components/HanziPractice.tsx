@@ -181,16 +181,85 @@ export function HanziPractice({
   );
 
   const availableLessons = useMemo(() => {
-    const lessons: string[] = [];
+    const parseOrder = (lesson: string): number => {
+      const zhMap: Record<string, number> = {
+        零: 0,
+        〇: 0,
+        一: 1,
+        二: 2,
+        兩: 2,
+        三: 3,
+        四: 4,
+        五: 5,
+        六: 6,
+        七: 7,
+        八: 8,
+        九: 9,
+      };
+      const parseNum = (raw: string): number => {
+        if (/^\d+$/.test(raw)) return Number(raw);
+        if (raw === '十') return 10;
+        const tenIdx = raw.indexOf('十');
+        if (tenIdx !== -1) {
+          const tensPart = raw.slice(0, tenIdx);
+          const onesPart = raw.slice(tenIdx + 1);
+          const tens = tensPart ? (zhMap[tensPart] ?? 1) : 1;
+          const ones = onesPart ? (zhMap[onesPart] ?? 0) : 0;
+          return tens * 10 + ones;
+        }
+        return zhMap[raw] ?? 99;
+      };
+      const mainM = lesson.match(/第([一二三四五六七八九十兩\d]+)[課單回]/);
+      if (mainM) return parseNum(mainM[1]);
+      const reviewM = lesson.match(/統整活動([一二三四五六七八九十兩\d]*)/);
+      if (reviewM) return 100 + (reviewM[1] ? parseNum(reviewM[1]) : 99);
+      const mapM = lesson.match(/學習地圖([一二三四五六七八九十兩\d]*)/);
+      if (mapM) return 120 + (mapM[1] ? parseNum(mapM[1]) : 99);
+      const langM = lesson.match(/語文天地([一二三四五六七八九十兩\d]*)/);
+      if (langM) return 130 + (langM[1] ? parseNum(langM[1]) : 99);
+      if (/來閱讀/.test(lesson)) return 150;
+      if (/課程統整/.test(lesson)) return 180;
+      return 999;
+    };
+
+    const items: Array<{
+      key: string;
+      semester: 1 | 2 | undefined;
+      lesson: string;
+      label: string;
+      order: number;
+      origIdx: number;
+    }> = [];
     const seen = new Set<string>();
-    for (const entry of gradeEntries) {
-      if (semesterFilter !== 'all' && entry.semester !== semesterFilter) continue;
-      if (entry.lesson && !seen.has(entry.lesson)) {
-        seen.add(entry.lesson);
-        lessons.push(entry.lesson);
-      }
-    }
-    return lessons;
+    gradeEntries.forEach((entry, origIdx) => {
+      if (semesterFilter !== 'all' && entry.semester !== semesterFilter) return;
+      if (!entry.lesson) return;
+      const key =
+        semesterFilter === 'all'
+          ? `${entry.semester ?? 0}|${entry.lesson}`
+          : entry.lesson;
+      if (seen.has(key)) return;
+      seen.add(key);
+      const label =
+        semesterFilter === 'all' && entry.semester
+          ? `[${entry.semester === 1 ? '上' : '下'}] ${entry.lesson}`
+          : entry.lesson;
+      items.push({
+        key,
+        semester: entry.semester,
+        lesson: entry.lesson,
+        label,
+        order: parseOrder(entry.lesson),
+        origIdx,
+      });
+    });
+    items.sort((a, b) => {
+      const semDiff = (a.semester ?? 9) - (b.semester ?? 9);
+      if (semDiff !== 0) return semDiff;
+      if (a.order !== b.order) return a.order - b.order;
+      return a.origIdx - b.origIdx;
+    });
+    return items;
   }, [gradeEntries, semesterFilter]);
 
   const isCharPracticed = useCallback(
@@ -218,8 +287,11 @@ export function HanziPractice({
       if (semesterFilter !== 'all' && entry.semester !== semesterFilter) {
         return false;
       }
-      if (lessonFilter !== 'all' && entry.lesson !== lessonFilter) {
-        return false;
+      if (lessonFilter !== 'all') {
+        const entryKey = `${entry.semester ?? 0}|${entry.lesson ?? ''}`;
+        if (entryKey !== lessonFilter && entry.lesson !== lessonFilter) {
+          return false;
+        }
       }
       if (onlyUnpracticed && isCharPracticed(entry.char)) {
         return false;
@@ -738,9 +810,9 @@ export function HanziPractice({
                   className="min-h-[40px] max-w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 focus:border-sky-400 focus:outline-none lg:max-w-[220px]"
                 >
                   <option value="all">全部課次（{availableLessons.length} 課）</option>
-                  {availableLessons.map((lesson) => (
-                    <option key={lesson} value={lesson}>
-                      {lesson}
+                  {availableLessons.map((item) => (
+                    <option key={item.key} value={item.key}>
+                      {item.label}
                     </option>
                   ))}
                 </select>

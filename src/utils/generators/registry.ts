@@ -338,7 +338,7 @@ function loadGeneratorGroup(
   return pending;
 }
 
-const DEFAULT_DYNAMIC_COUNT = 6;
+export const DEFAULT_DYNAMIC_COUNT = 6;
 const GRADE_LABELS = ['', '一', '二', '三', '四', '五', '六'];
 
 /**

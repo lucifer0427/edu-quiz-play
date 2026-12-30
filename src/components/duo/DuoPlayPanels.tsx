@@ -291,7 +291,7 @@ export function DuoFinishedCard({
           className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-2xl bg-amber-500 px-3 py-3 text-sm font-black text-white hover:bg-amber-600"
         >
           <RotateCcw className="h-4 w-4" />
-          再玩一局
+          再玩一局（同模式）
         </button>
         {onBackToLobby && (
           <button
@@ -299,7 +299,7 @@ export function DuoFinishedCard({
             onClick={onBackToLobby}
             className="min-h-[44px] flex-1 rounded-2xl border-2 border-violet-200 bg-violet-50 px-3 py-3 text-sm font-black text-violet-800 hover:bg-violet-100"
           >
-            回對戰大廳
+            回大廳換模式
           </button>
         )}
         <button

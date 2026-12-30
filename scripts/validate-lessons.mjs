@@ -182,13 +182,17 @@ function checkNestedQuotes(text, where, errors) {
 function checkQuoteAndTruncation(text, where, errors) {
   if (typeof text !== 'string' || !text) return;
   checkNestedQuotes(text, where, errors);
+  if (text.split('（').length !== text.split('）').length) {
+    errors.push(`${where} 含未閉合全形括號（）`);
+  }
   if (/「元[：:\s]/.test(text)) {
     errors.push(`${where} 含單元標題過度裁切殘字「元…」`);
   }
   if (
     /(?:運用|把握|避開|別落入|別誤踩)「[^」]{6,}(?:(?<!是[空對錯好壞大小長短真假])[的有是與在會將或把被從對、：，→]|誤以為|以為|覺得)」/.test(
       text,
-    )
+    ) ||
+    /「[^」]{8,}──[^」]{0,3}」/.test(text)
   ) {
     errors.push(`${where} 含硬截斷不完整引號片段`);
   }
@@ -322,12 +326,20 @@ export function validateLessonPack(
             errors.push(`${sceneWhere} cognitiveChunks[${idx}] 不可為空`);
           } else {
             const normChunk = chunk.trim();
-            if (seenLessonChunks.has(normChunk)) {
+            const dedupeKey = normChunk
+              .replace(
+                /^(?:核心抓重點|核心觀念與應用|核心觀念|重點整理|避錯提醒|記住口訣|關鍵規則|解題關鍵|本課重點|關鍵詞)：\s*/,
+                '',
+              )
+              .replace(/\s+/g, '')
+              .replace(/[。！；，,.!;:]+$/, '');
+            if (seenLessonChunks.has(normChunk) || (dedupeKey.length >= 6 && seenLessonChunks.has(dedupeKey))) {
               errors.push(
                 `${sceneWhere} cognitiveChunks[${idx}] 與同微課程其他幕次重複（請保留首次出現或改寫專屬提醒）`,
               );
             } else {
               seenLessonChunks.add(normChunk);
+              if (dedupeKey.length >= 6) seenLessonChunks.add(dedupeKey);
             }
             if (/[→、：；…]$/.test(normChunk) || /\.\.\.$/.test(normChunk)) {
               errors.push(

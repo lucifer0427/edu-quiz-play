@@ -26,7 +26,11 @@ const NEGATIVE_EXTREME_RE =
 
 // 荒謬搞笑黑名單（用於 F4 與盲猜評分）
 const ABSURD_RE =
-  /(飛向月球|去月球|外星人|南極買冰塊|鋪設冰塊|360\s*度(?:轉身|翻滾|旋轉跳)|路邊野貓|跟貓咪|一萬年|一百萬年|一億年|恐龍一起|無人深海底|傾倒大型建築廢土|把國界海岸全部築起高牆|倒立寫|跳起來翻跟斗|變成超人|魔法棒|咒語變出|吃掉課本|把書燒掉|把電腦砸|把手機丟海裡|太陽從西邊出來|地球是方的|把老師鎖在門外|太空船|太空隕石|飛碟|燒成灰|剪成碎片|全部倒進馬桶|長出兩條腿|森林兔子|一萬倍|一百倍|一億倍|變出十座城堡|變成百萬富翁|把.{0,12}踢到(?:馬路|草叢|屋頂|樓梯|走廊|床底|沙發|觀眾席)|電擊一秒|再活一百年|丟進熱水中煮軟|揉爛丟進水溝|倒進水溝比賽|全部倒進水溝|膠帶封死.*不准.*吸氣|北極熊冬眠|放在倉庫發霉|拆光光|像豆腐乾一樣方正|銀行帳戶.*十萬元|跳舞派對|高分貝煙火派對|移居月球|外太空超人|拔起泥土飛上天|石牆.*飛上天|氣球.*飛上天|填平(?:大海|海洋|海岸線|所有河川|所有河道|自然溪流|河川行水區|河川原本的行水區)|改騎高鐵|淡甜泉水|一年上一次課|回家睡大覺|罵另一方是壞蛋|改建為大型垃圾場|每隔[一二兩三四五六七八九十\d]+天|每逢星期[一二三四五六日天]|自我有性生殖|北冰洋與南極|唱歌體操|十級大颱風|變成空氣蒸發|倒流淹沒|更換高度與形狀|消失休假|假裝休假|發射雷射|發出雷射光|變成黃金|天然牛奶|水銀磚牆|鋼鐵外殼|香甜蜂蜜水|強酸腐蝕融化車頂|飛向阿根廷|訂購餅乾補給軍隊|變成外太空站|飄在外太空|飛上外太空|飛進外太空|抽光成外太空|外太空的宇宙風|百萬條.*白鼠|超級大颱風的電風扇|燒沸整個大海|磨碎.*變成食鹽|零下兩百度|天狗.*啃掉|麵粉纖維血管|國際名星|塑料垃圾瞬間|魚.*長出翅膀|且長出翅膀|自己長出五百元|白色羊毛與塑膠棉絮|聲音速度比外太空更快|徹底取消休假日和公園|自動變成彩色果汁|自動變成一顆有五個角|自動變成了一整盤美味煎蛋|自動變成冰棒|自動變成一條好香的白麵包|全體放寒假|自動變成注音符號|自己煮飯、開車去上班|自動變成彩色照片|自動變成滿分|變成草莓果汁色|飛到太空去|電風扇要洗澡|去便所裡面看電視)/;
+  /(飛向月球|去月球|外星人|南極買冰塊|鋪設冰塊|360\s*度(?:轉身|翻滾|旋轉跳)|路邊野貓|跟貓咪|一萬年|一百萬年|一億年|恐龍一起|無人深海底|傾倒大型建築廢土|把國界海岸全部築起高牆|倒立寫|跳起來翻跟斗|變成超人|魔法棒|咒語變出|吃掉課本|把書燒掉|把電腦砸|把手機丟海裡|太陽從西邊出來|地球是方的|把老師鎖在門外|太空船|太空隕石|飛碟|燒成灰|剪成碎片|全部倒進馬桶|長出兩條腿|森林兔子|一萬倍|一百倍|一億倍|變出十座城堡|變成百萬富翁|把.{0,12}踢到(?:馬路|草叢|屋頂|樓梯|走廊|床底|沙發|觀眾席)|電擊一秒|再活一百年|丟進熱水中煮軟|揉爛丟進水溝|倒進水溝比賽|全部倒進水溝|膠帶封死.*不准.*吸氣|北極熊冬眠|放在倉庫發霉|拆光光|像豆腐乾一樣方正|銀行帳戶.*十萬元|跳舞派對|高分貝煙火派對|移居月球|外太空超人|拔起泥土飛上天|石牆.*飛上天|氣球.*飛上天|填平(?:大海|海洋|海岸線|所有河川|所有河道|自然溪流|河川行水區|河川原本的行水區)|改騎高鐵|淡甜泉水|一年上一次課|回家睡大覺|罵另一方是壞蛋|改建為大型垃圾場|每隔[一二兩三四五六七八九十\d]+天|每逢星期[一二三四五六日天]|自我有性生殖|北冰洋與南極|唱歌體操|十級大颱風|變成空氣蒸發|倒流淹沒|更換高度與形狀|消失休假|假裝休假|發射雷射|發出雷射光|變成黃金|天然牛奶|水銀磚牆|鋼鐵外殼|香甜蜂蜜水|強酸腐蝕融化車頂|飛向阿根廷|訂購餅乾補給軍隊|變成外太空站|飄在外太空|飛上外太空|飛進外太空|抽光成外太空|外太空的宇宙風|百萬條.*白鼠|超級大颱風的電風扇|燒沸整個大海|磨碎.*變成食鹽|零下兩百度|天狗.*啃掉|麵粉纖維血管|國際名星|塑料垃圾瞬間|魚.*長出翅膀|且長出翅膀|自己長出五百元|白色羊毛與塑膠棉絮|聲音速度比外太空更快|徹底取消休假日和公園|自動變成彩色果汁|自動變成一顆有五個角|自動變成了一整盤美味煎蛋|自動變成冰棒|自動變成一條好香的白麵包|全體放寒假|自動變成注音符號|自己煮飯、開車去上班|自動變成彩色照片|自動變成滿分|變成草莓果汁色|飛到太空去|電風扇要洗澡|去便所裡面看電視|用炸藥炸毀|送大批新鮮冰棒|打高爾夫球|稻米根本不喝水|多買十臺電風扇|拿起掃把過去教訓|寒暑假去工廠打工|阻擋救護車|改建為統一的停車場|長出翅膀飛起來|全部改說日語並穿和服|完全禁止全世界使用|關燈的被窩裡一直玩|可怕魔法毒藥|所有鳥類會改吃石頭|全部送去火星|垂直飛行的超能力|不用吃飯也不用睡覺的超能力|游回荷蘭去|全城剛好所有人的喉嚨|全國最大規模的活火山岩漿)/;
+
+// P0 模板化空洞 distractorNotes 守門（F16）
+const GENERIC_DISTRACTOR_NOTE_RE =
+  /(?:容易把不同時期或地區的特色混淆|的史地事實或社會規範不符，請再確認時間背景與因果關係|容易發生抄錯數字或漏步驟|與題目條件不符，列式前先圈出|重新點數或寫出簡單的加減算式|未先理解題意就直接選|與課本核心概念不符|建議回顧課文重點再確認正確敘述)/;
 
 // 反機械替換語病黑名單（用於 F10 守門）
 const BROKEN_GRAMMAR_RE =
@@ -93,10 +97,32 @@ const DANGLING_SUBORD_RE = /^(?:不管|無論|只要|凡是|哪怕|雖然|儘管
 
 function hasTruncatedAnswer(q, ans, others) {
   const exp = String(q.explanation ?? '');
+  const trimmedAns = String(ans ?? '').trim();
+  const otherAvg = others.length ? others.reduce((s, o) => s + String(o ?? '').trim().length, 0) / others.length : 0;
+  const allOpts = [trimmedAns, ...others.map((o) => String(o ?? '').trim())];
+
+  // 0a. 純【標籤】截斷正解（其他選項均為長敘述）
+  if (/^【[^】]{2,24}】$/.test(trimmedAns) && otherAvg >= 18) {
+    return true;
+  }
+  // 0b. 未附（完整重點：）標籤的半截正解（解析直接以正解──／：／；接續說明）
+  if (
+    trimmedAns &&
+    trimmedAns.length <= otherAvg * 0.5 &&
+    otherAvg >= 18 &&
+    (exp.startsWith(`${trimmedAns}──`) || exp.startsWith(`${trimmedAns}：`) || exp.startsWith(`${trimmedAns}；`))
+  ) {
+    return true;
+  }
+  // 0c. 多項「＝」配對分號項目數不一致（如三項漏一項）
+  const eqCounts = allOpts.map((o) => (o.includes('＝') || o.includes('=') ? (o.match(/；/g) || []).length + 1 : 0));
+  if (eqCounts.every((c) => c >= 2) && new Set(eqCounts).size > 1) {
+    return true;
+  }
+
   const m = exp.match(FULL_NOTE_RE);
   if (!m) return false;
   const full = m[1].trim();
-  const trimmedAns = String(ans ?? '').trim();
   if (!trimmedAns || !full) return false;
 
   // 1. 斷尾截斷於明顯未完結的虛詞／連詞／副詞
@@ -302,6 +328,9 @@ function auditQuestion(q, subjectId) {
   ) {
     flags.push('F15_MATH_TEMPLATE_MISMATCH');
   }
+  if (distractorNotes.some((n) => typeof n === 'string' && GENERIC_DISTRACTOR_NOTE_RE.test(n))) {
+    flags.push('F16_GENERIC_DISTRACTOR_NOTE');
+  }
 
   return flags;
 }
@@ -439,6 +468,7 @@ for (const file of files) {
         flags.includes('F13_TAIWAN_LOCALIZATION') ||
         flags.includes('F14_DISTRACTOR_TAUTOLOGY') ||
         flags.includes('F15_MATH_TEMPLATE_MISMATCH') ||
+        flags.includes('F16_GENERIC_DISTRACTOR_NOTE') ||
         flags.length >= 2;
 
       if (flags.length > 0) {
@@ -478,7 +508,8 @@ const p0SystemCount =
   (ruleCounts.F12_HARDCODED_POSITION || 0) +
   (ruleCounts.F13_TAIWAN_LOCALIZATION || 0) +
   (ruleCounts.F14_DISTRACTOR_TAUTOLOGY || 0) +
-  (ruleCounts.F15_MATH_TEMPLATE_MISMATCH || 0);
+  (ruleCounts.F15_MATH_TEMPLATE_MISMATCH || 0) +
+  (ruleCounts.F16_GENERIC_DISTRACTOR_NOTE || 0);
 
 const LENGTH_ASYMMETRY_LIMIT = 35.0;
 
@@ -499,6 +530,7 @@ if (FLAG_REPORT || FLAG_BLIND) {
     'F13_TAIWAN_LOCALIZATION',
     'F14_DISTRACTOR_TAUTOLOGY',
     'F15_MATH_TEMPLATE_MISMATCH',
+    'F16_GENERIC_DISTRACTOR_NOTE',
     'F1_LENGTH_RATIO',
     'F2_TONE_ASYMMETRY',
     'F3_STRUCTURAL_UNIQUE',

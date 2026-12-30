@@ -30,7 +30,7 @@ export function BattleStageVisual({
   floatingDmg,
 }: BattleStageVisualProps) {
   return (
-    <section className="relative overflow-hidden rounded-3xl border-2 border-sky-200 bg-gradient-to-b from-sky-100 via-sky-50 to-emerald-100 p-5 shadow-sm">
+    <section className="relative rounded-3xl border-2 border-sky-200 bg-gradient-to-b from-sky-100 via-sky-50 to-emerald-100 p-5 shadow-sm">
       <div className="grid grid-cols-2 items-center gap-4">
         <div className="flex flex-col items-center">
           <div className={heroAnimClass}>
@@ -45,7 +45,7 @@ export function BattleStageVisual({
           {!focusMode && floatingDmg && (
             <div
               key={floatingDmg.id}
-              className={`animate-float-up pointer-events-none absolute -top-2 z-10 text-2xl font-black drop-shadow-sm ${
+              className={`animate-float-up pointer-events-none absolute -top-1 z-20 whitespace-nowrap text-2xl font-black drop-shadow-sm ${
                 floatingDmg.isCrit ? 'text-amber-500' : 'text-rose-600'
               }`}
             >

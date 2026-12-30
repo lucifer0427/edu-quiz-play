@@ -206,13 +206,16 @@ function buildCognitiveChunks(
         const firstSentence = (() => {
           let dSingle = 0;
           let dDouble = 0;
+          let dParen = 0;
           for (let i = 0; i < exp.length; i++) {
             const ch = exp[i];
             if (ch === '「') dSingle++;
             else if (ch === '」') dSingle = Math.max(0, dSingle - 1);
             else if (ch === '『') dDouble++;
             else if (ch === '』') dDouble = Math.max(0, dDouble - 1);
-            else if (dSingle === 0 && dDouble === 0 && (ch === '。' || ch === '！')) {
+            else if (ch === '（') dParen++;
+            else if (ch === '）') dParen = Math.max(0, dParen - 1);
+            else if (dSingle === 0 && dDouble === 0 && dParen === 0 && (ch === '。' || ch === '！')) {
               return exp.slice(0, i + 1).trim();
             }
           }
@@ -220,20 +223,44 @@ function buildCognitiveChunks(
         })();
         let shortExp = firstSentence;
         if (firstSentence.length > 72) {
-          let prefix = firstSentence.slice(0, 70);
+          let dSingle = 0;
+          let dDouble = 0;
+          let dParen = 0;
+          let dBook = 0;
+          let bestClause = -1;
+          for (let i = 0; i < 70; i++) {
+            const ch = firstSentence[i];
+            if (ch === '「') dSingle++;
+            else if (ch === '」') dSingle = Math.max(0, dSingle - 1);
+            else if (ch === '『') dDouble++;
+            else if (ch === '』') dDouble = Math.max(0, dDouble - 1);
+            else if (ch === '（') dParen++;
+            else if (ch === '）') dParen = Math.max(0, dParen - 1);
+            else if (ch === '《') dBook++;
+            else if (ch === '》') dBook = Math.max(0, dBook - 1);
+            if (dSingle === 0 && dDouble === 0 && dParen === 0 && dBook === 0 && i >= 18 && '；，'.includes(ch)) {
+              bestClause = i;
+            }
+          }
+          let prefix = bestClause !== -1 ? firstSentence.slice(0, bestClause) : firstSentence.slice(0, 70);
           for (const [open, close] of [
             ['「', '」'],
             ['『', '』'],
             ['（', '）'],
+            ['《', '》'],
           ] as const) {
             while (prefix.split(open).length > prefix.split(close).length) {
               const idx = prefix.lastIndexOf(open);
               prefix = idx > 0 ? prefix.slice(0, idx) : prefix.replace(open, '');
             }
           }
-          shortExp = `${prefix.replace(/[，、。；：]+$/, '')}。`;
+          prefix = prefix
+            .replace(/[，、。；：──]+$/, '')
+            .replace(/(?:的|地|得|把|將|被|與|和|或|及|且|並|而|但|卻|讓|使|對|向|能|就|在|於|是|有)+$/, '')
+            .trim();
+          shortExp = prefix ? `${prefix}。` : '';
         }
-        if (!chunks.includes(shortExp)) {
+        if (shortExp && !chunks.includes(shortExp)) {
           chunks.push(shortExp);
         }
       }

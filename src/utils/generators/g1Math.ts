@@ -140,7 +140,7 @@ export function generateG1S1U1Numbers10(count = 6): Question[] {
     const mode = i % 4;
     if (mode === 0) {
       const item = pickRandom(countItems);
-      const n = randomInt(1, 10);
+      const n = randomInt(2, 10);
       const icons = Array.from({ length: n }, () => item.icon).join(' ');
       const built = buildNumericOptions(n, [n + 1, n - 1, n + 2], ` ${item.unit}`, 1, 10);
       questions.push(

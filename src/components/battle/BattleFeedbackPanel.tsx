@@ -79,14 +79,40 @@ export function BattleFeedbackPanel({
       );
     }
     if (isLocalLangStage && !demoAudioUrl) {
+      const promptTermMatch = String(currentQuestion.prompt ?? '').match(
+        /「([^」]{1,12})」/,
+      );
+      const rawPromptTerm = promptTermMatch
+        ? promptTermMatch[1].replace(/（[^）]*）|\([^)]*\)/g, '').trim()
+        : '';
+      const answerCandidate = String(
+        currentQuestion.options[currentQuestion.answerIndex] ?? '',
+      ).trim();
+      const validCjkTerm = (val: string) =>
+        val.length >= 1 &&
+        val.length <= 8 &&
+        /^[\u3400-\u9fff\u{20000}-\u{2ffff}]+$/u.test(val);
+      const lookupTerm = validCjkTerm(rawPromptTerm)
+        ? rawPromptTerm
+        : validCjkTerm(answerCandidate)
+          ? answerCandidate
+          : null;
       const dictUrl =
         stageSubjectId === 'hakka'
-          ? 'https://hakka.dict.edu.tw/'
-          : 'https://sutian.moe.edu.tw/';
+          ? lookupTerm
+            ? `https://hakka.dict.edu.tw/hakkadict/search.html?keyword=${encodeURIComponent(lookupTerm)}`
+            : 'https://hakka.dict.edu.tw/'
+          : lookupTerm
+            ? `https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&tsha=${encodeURIComponent(lookupTerm)}`
+            : 'https://sutian.moe.edu.tw/';
       const dictLabel =
         stageSubjectId === 'hakka'
-          ? '📖 查教育部客語辭典發音'
-          : '📖 查教育部臺語辭典發音';
+          ? lookupTerm
+            ? `📖 查「${lookupTerm}」教育部客語辭典發音`
+            : '📖 查教育部客語辭典發音'
+          : lookupTerm
+            ? `📖 查「${lookupTerm}」教育部臺語辭典發音`
+            : '📖 查教育部臺語辭典發音';
       return (
         <a
           href={dictUrl}

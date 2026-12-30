@@ -102,7 +102,7 @@ export function buildSubjectDiagnostics(
       totalQuestions += 1;
       const card = fsrsCards?.[q.id];
       const isWrong = wrongSet.has(q.id);
-      const due = card ? isCardDue(card, now) : isWrong;
+      const due = isWrong && isCardDue(card, now);
       const mastery = card ? getMasteryStage(card) : null;
       const isMastered = mastery?.level === 'mastered';
       const isGrowing = mastery?.level === 'growing';

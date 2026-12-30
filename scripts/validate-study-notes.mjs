@@ -53,11 +53,37 @@ function checkText(label, val) {
   }
 }
 
+const BULLET_PREFIX_RE =
+  /^(?:核心抓重點|核心觀念與應用|核心觀念|重點整理|避錯提醒|記住口訣|關鍵規則|解題關鍵|本課重點|關鍵詞)：\s*/;
+
+function normalizeBulletKey(val) {
+  return String(val ?? '')
+    .trim()
+    .replace(BULLET_PREFIX_RE, '')
+    .replace(/\s+/g, '')
+    .replace(/[。！；，,.!;:]+$/, '');
+}
+
+function checkBalancedPairs(label, val) {
+  const s = String(val ?? '');
+  for (const [open, close, name] of [
+    ['「', '」', '單引號「」'],
+    ['『', '』', '雙引號『』'],
+    ['（', '）', '全形括號（）'],
+  ]) {
+    if (s.split(open).length !== s.split(close).length) {
+      errors.push(`成對標點未閉合（${name}）於 ${label}：${s.slice(0, 80)}`);
+    }
+  }
+}
+
 function checkClozeArray(label, segs) {
   if (!Array.isArray(segs) || segs.length === 0) {
     errors.push(`ClozeSegment 陣列為空：${label}`);
     return;
   }
+  const joined = segs.map((seg) => String(seg.text ?? '')).join('');
+  checkBalancedPairs(label, joined);
   let totalLen = 0;
   let clozeLen = 0;
   for (const seg of segs) {
@@ -112,7 +138,19 @@ for (const lf of lessonFiles) {
     if (!Array.isArray(u.tldrBullets) || u.tldrBullets.length === 0) {
       errors.push(`tldrBullets 為空：${u.unitId}`);
     } else {
-      u.tldrBullets.forEach((b, i) => checkClozeArray(`${u.unitId}.tldr[${i}]`, b));
+      const seenBulletKeys = new Set();
+      u.tldrBullets.forEach((b, i) => {
+        checkClozeArray(`${u.unitId}.tldr[${i}]`, b);
+        const joined = (b || []).map((seg) => String(seg.text ?? '')).join('');
+        const key = normalizeBulletKey(joined);
+        if (key.length >= 6) {
+          if (seenBulletKeys.has(key)) {
+            errors.push(`重複 tldrBullets（含前綴正規化）：${u.unitId}.tldr[${i}] -> "${joined.slice(0, 60)}"`);
+          } else {
+            seenBulletKeys.add(key);
+          }
+        }
+      });
     }
 
     if (!Array.isArray(u.cards) || u.cards.length === 0) {

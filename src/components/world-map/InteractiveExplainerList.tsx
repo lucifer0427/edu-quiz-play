@@ -10,6 +10,7 @@ import { SUBJECT_META } from '../../data/subjects';
 import type { LessonPack, LessonScript } from '../../types/lesson';
 import type { PlayerProgress, QuizPack, Stage } from '../../types/quiz';
 import { resolveLessonForStage } from '../../utils/lessonSynthesizer';
+import { computeUnitMastery } from '../../utils/mastery';
 import { playTap } from '../../utils/sound';
 import { StageCard } from '../StageCard';
 import { GRADE_LABELS } from './worldMapConstants';
@@ -180,6 +181,11 @@ export function InteractiveExplainerList({
             const lessonCompleted = Boolean(
               progress.completedLessonIds?.includes(lesson.lessonId),
             );
+            const mastery = computeUnitMastery(
+              stage.id,
+              lesson.lessonId,
+              progress,
+            );
             return (
               <StageCard
                 key={stage.id}
@@ -188,6 +194,10 @@ export function InteractiveExplainerList({
                 lesson={lesson}
                 isCuratedLesson={isCurated}
                 lessonCompleted={lessonCompleted}
+                studyGuideRead={Boolean(
+                  progress.readStudyGuideUnitIds?.includes(stage.id),
+                )}
+                mastery={mastery}
                 gradeContextLabel={`${GRADE_LABELS[entry.grade]}${semLabel}學期 · ${subjShort}`}
                 onStartStage={onStartStage}
                 onStartLesson={onStartLesson}

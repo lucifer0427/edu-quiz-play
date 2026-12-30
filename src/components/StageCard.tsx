@@ -26,6 +26,7 @@ export interface StageCardProps {
   lesson?: LessonScript | null;
   isCuratedLesson?: boolean;
   lessonCompleted?: boolean;
+  studyGuideRead?: boolean;
   mastery?: UnitMasteryResult;
   gradeContextLabel?: string;
   onStartStage: (stage: Stage) => void;
@@ -41,6 +42,7 @@ export function StageCard({
   lesson,
   isCuratedLesson = false,
   lessonCompleted = false,
+  studyGuideRead = false,
   mastery,
   gradeContextLabel,
   onStartStage,
@@ -112,7 +114,7 @@ export function StageCard({
                 </span>
               )}
               <span className="rounded-md bg-[var(--surface-subtle,#f3f0e8)] px-2 py-0.5 text-xs font-bold text-slate-600 tabular-nums">
-                {questionCount} 題
+                {dynamic ? `每回 ${questionCount} 題` : `${questionCount} 題`}
               </span>
               {hasInteractiveExplainer && (
                 <span
@@ -158,9 +160,19 @@ export function StageCard({
                 {stage.monsterName}
               </span>
             </div>
-            <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${masteryBadgeClass}`}>
-              {masteryLabel} · {masteryScore}%
-            </span>
+            <div className="flex flex-wrap items-center justify-end gap-1.5">
+              {studyGuideRead && (
+                <span className="rounded-md bg-teal-50 px-2 py-0.5 text-xs font-bold text-teal-800">
+                  ✓ 已讀重點
+                </span>
+              )}
+              <span
+                title="精熟里程碑：讀重點 25% → 練習／微課 60% → 達 3 星且清完到期錯題 100%"
+                className={`rounded-md px-2 py-0.5 text-xs font-bold ${masteryBadgeClass}`}
+              >
+                {masteryLabel} · {masteryScore}%
+              </span>
+            </div>
           </div>
           <div
             className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100"

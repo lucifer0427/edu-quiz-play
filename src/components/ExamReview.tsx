@@ -489,7 +489,32 @@ export function ExamReview({
       const wrongCount = wrongQuestions.length;
       const needsAttention = wrongCount > 0 || stars < 3;
 
-      const keyPointsSet = new Set<string>();
+      const keyPointsList: string[] = [];
+      const normalizedKeyPoints: string[] = [];
+      const addUniqueKeyPoint = (raw: string) => {
+        const trimmed = raw.trim();
+        if (!trimmed) return;
+        const normBody = trimmed
+          .replace(
+            /^(?:核心抓重點|核心觀念與應用|核心觀念|重點整理|避錯提醒|記住口訣|關鍵規則|解題關鍵)：\s*/,
+            '',
+          )
+          .replace(/\s+/g, '')
+          .replace(/[。！；，,.!;:]+$/, '');
+        if (!normBody) return;
+        const existingIdx = normalizedKeyPoints.findIndex(
+          (k) => k === normBody || k.includes(normBody) || normBody.includes(k),
+        );
+        if (existingIdx !== -1) {
+          if (normBody.length > normalizedKeyPoints[existingIdx].length) {
+            keyPointsList[existingIdx] = trimmed;
+            normalizedKeyPoints[existingIdx] = normBody;
+          }
+          return;
+        }
+        keyPointsList.push(trimmed);
+        normalizedKeyPoints.push(normBody);
+      };
       const analogiesSet = new Set<string>();
       const workedExamples: WorkedExampleData[] = [];
       const commonErrorsSet = new Set<string>();
@@ -502,8 +527,7 @@ export function ExamReview({
             scene.componentType === 'SPATIAL_3D_SCENE'
           ) {
             for (const chunk of scene.cognitiveChunks ?? []) {
-              const trimmed = chunk.trim();
-              if (trimmed) keyPointsSet.add(trimmed);
+              addUniqueKeyPoint(chunk);
             }
           }
           if (scene.analogyAnchor?.trim()) {
@@ -518,11 +542,10 @@ export function ExamReview({
             }
           }
         }
-        if (keyPointsSet.size === 0) {
+        if (keyPointsList.length === 0) {
           for (const scene of lesson.scenes) {
             for (const chunk of scene.cognitiveChunks ?? []) {
-              const trimmed = chunk.trim();
-              if (trimmed) keyPointsSet.add(trimmed);
+              addUniqueKeyPoint(chunk);
             }
           }
         }
@@ -536,7 +559,7 @@ export function ExamReview({
         wrongCount,
         wrongQuestions,
         needsAttention,
-        keyPoints: Array.from(keyPointsSet),
+        keyPoints: keyPointsList,
         analogies: Array.from(analogiesSet),
         workedExamples,
         commonErrors: Array.from(commonErrorsSet),
@@ -1442,40 +1465,46 @@ export function ExamReview({
                   🌿 穩固中 {diagnostics.growingCount} 題
                 </span>
                 <span className="rounded-full bg-rose-100 px-2.5 py-1 text-rose-800">
-                  🔔 待複習錯題 {diagnostics.wrongCount} 題
-                  {diagnostics.dueCount !== diagnostics.wrongCount &&
+                  🔔 本範圍待複習錯題 {diagnostics.wrongCount} 題
+                  {diagnostics.dueCount > 0 &&
+                    diagnostics.dueCount !== diagnostics.wrongCount &&
                     `（今日到期 ${diagnostics.dueCount} 題）`}
                 </span>
               </div>
             </div>
 
             {diagnostics.tagSummaries.length > 0 && (
-              <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                <span className="text-xs font-black text-slate-600">
-                  核心知識點狀態：
-                </span>
-                {diagnostics.tagSummaries.slice(0, 8).map((item) => (
-                  <span
-                    key={item.tag}
-                    className={`rounded-lg border px-2 py-0.5 text-xs font-black ${
-                      item.status === 'weak'
-                        ? 'border-rose-300 bg-rose-50 text-rose-800'
-                        : item.status === 'mastered'
-                          ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                          : item.status === 'growing'
-                            ? 'border-sky-300 bg-sky-50 text-sky-800'
-                            : 'border-slate-200 bg-white text-slate-600'
-                    }`}
-                  >
-                    {item.status === 'weak'
-                      ? '⚠ '
-                      : item.status === 'mastered'
-                        ? '✓ '
-                        : ''}
-                    {item.tag}
-                    {item.dueCount > 0 ? ` (${item.dueCount}待複習)` : ''}
+              <div className="mt-3 space-y-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-xs font-black text-slate-600">
+                    核心知識點狀態：
                   </span>
-                ))}
+                  {diagnostics.tagSummaries.slice(0, 8).map((item) => (
+                    <span
+                      key={item.tag}
+                      className={`rounded-lg border px-2 py-0.5 text-xs font-black ${
+                        item.status === 'weak'
+                          ? 'border-rose-300 bg-rose-50 text-rose-800'
+                          : item.status === 'mastered'
+                            ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                            : item.status === 'growing'
+                              ? 'border-sky-300 bg-sky-50 text-sky-800'
+                              : 'border-slate-200 bg-white text-slate-600'
+                      }`}
+                    >
+                      {item.status === 'weak'
+                        ? '⚠ '
+                        : item.status === 'mastered'
+                          ? '✓ '
+                          : ''}
+                      {item.tag}
+                      {item.dueCount > 0 ? ` (${item.dueCount}待複習)` : ''}
+                    </span>
+                  ))}
+                </div>
+                <p className="text-xs font-bold text-slate-500">
+                  單題可同時屬於多個知識標籤，括號數字為該標籤關聯之待複習錯題數。
+                </p>
               </div>
             )}
           </div>

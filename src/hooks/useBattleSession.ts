@@ -11,7 +11,7 @@ import {
 } from '../components/battle/battleTypes';
 import type { BattleResult } from '../components/BattleSummary';
 import type { BattleMode, Question, QuestionAttemptOutcome, Stage, WorkedExampleData } from '../types/quiz';
-import { isDynamicStage, resolveStageQuestionsAsync } from '../utils/generators/registry';
+import { DEFAULT_DYNAMIC_COUNT, isDynamicStage, resolveStageQuestionsAsync } from '../utils/generators/registry';
 import { playCorrect, playCrit, playDefeat, playTap, playVictory, playWrong } from '../utils/sound';
 import { stopSpeech } from '../utils/speech';
 import { buildHintLevels, buildWorkedExampleFromQuestion, pickEliminatedOptionIndices } from '../utils/workedExample';
@@ -54,13 +54,13 @@ export function useBattleSession({
   const { isMountedRef, isNextLocked, clearReadLock, startReadLock, triggerHitAnimation, triggerHurtAnimation, resetVisualEffects } = effects;
 
   const [queue, setQueue] = useState<BattleQueueItem[]>(() => (isDynamic ? [] : toInitialQueue(stage.questions)));
-  const [baseQuestionCount, setBaseQuestionCount] = useState<number>(() => (isDynamic ? 6 : stage.questions.length));
+  const [baseQuestionCount, setBaseQuestionCount] = useState<number>(() => (isDynamic ? DEFAULT_DYNAMIC_COUNT : stage.questions.length));
   const [isLoadingQuestions, setIsLoadingQuestions] = useState(isDynamic);
   const maxMonsterHp = useMemo(() => Math.max(stage.monsterHp, baseQuestionCount * 20), [stage.monsterHp, baseQuestionCount]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [hearts, setHearts] = useState(3);
-  const [monsterHp, setMonsterHp] = useState(() => Math.max(stage.monsterHp, (isDynamic ? 6 : stage.questions.length) * 20));
+  const [monsterHp, setMonsterHp] = useState(() => Math.max(stage.monsterHp, (isDynamic ? DEFAULT_DYNAMIC_COUNT : stage.questions.length) * 20));
   const [combo, setCombo] = useState(0);
   const [maxCombo, setMaxCombo] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
@@ -162,7 +162,7 @@ export function useBattleSession({
     }
     let cancelled = false;
     setIsLoadingQuestions(true);
-    void resolveStageQuestionsAsync(stage, 6, {
+    void resolveStageQuestionsAsync(stage, DEFAULT_DYNAMIC_COUNT, {
       enableInterleaving: true,
       prevStars: latestPrevStarsRef.current,
       isReviewMode: isWrongReview,

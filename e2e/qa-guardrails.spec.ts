@@ -3,7 +3,9 @@ import { expect, test, type Page } from '@playwright/test';
 const VIEWPORTS = [
   { name: 'desktop-1440x900', width: 1440, height: 900 },
   { name: 'tablet-landscape-1024x768', width: 1024, height: 768 },
+  { name: 'ipad-portrait-834x1194', width: 834, height: 1194 },
   { name: 'tablet-portrait-768x1024', width: 768, height: 1024 },
+  { name: 'mobile-500x844', width: 500, height: 844 },
   { name: 'mobile-390x844', width: 390, height: 844 },
   { name: 'mobile-small-360x740', width: 360, height: 740 },
 ] as const;
@@ -763,6 +765,75 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       const refFrame = page.frameLocator('iframe[src*="papermorph/universal/"]');
       await expect(refFrame.getByText(/折射/).first()).toBeVisible();
       await expect(refFrame.getByText(/反射角/).first()).toHaveCount(0);
+
+      expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
+    } finally {
+      tracker.dispose();
+    }
+  });
+
+  test('9. 複測與稽核回歸驗證：G1 數學每回 6 題一致、生字練字坊課次自然排序與雙人對戰離開確認', async ({
+    page,
+    baseURL,
+  }) => {
+    const origin = new URL(baseURL ?? 'http://127.0.0.1:4173').origin;
+    const tracker = attachHealthTracker(page, origin);
+
+    try {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      await waitForHomeReady(page);
+      const main = page.locator('main');
+
+      // 1) 一上數學動態關卡顯示「每回 6 題」，進關顯示「第 1 / 6 題」
+      await main.getByRole('button', { name: '一年級' }).click();
+      await main.getByRole('button', { name: '上學期' }).click();
+      await main.getByRole('button', { name: /^數學/ }).first().click();
+      const g1MathHeading = main.getByRole('heading', { name: /10以內的數|10 以內的數/ }).first();
+      await expect(g1MathHeading).toBeVisible();
+      const g1MathCard = g1MathHeading.locator('xpath=ancestor::article[1]').first();
+      await expect(g1MathCard.getByText('每回 6 題')).toBeVisible();
+      await g1MathCard.getByRole('button', { name: /直接測驗|開始挑戰/ }).first().click();
+      await expect(page.getByText(/第\s*1\s*\/\s*6\s*題/)).toBeVisible();
+
+      // 撤退回地圖 → 工具箱 → 平板手寫國字練字坊：驗證五年級課次 [上] 全在前、[下] 全在後且依序排列
+      await page.getByRole('button', { name: '撤退' }).click();
+      const confirmRetreat = page.getByRole('button', { name: '確定撤退' });
+      if (await confirmRetreat.isVisible().catch(() => false)) {
+        await confirmRetreat.click();
+      }
+      await waitForHomeReady(page);
+      await page.getByRole('button', { name: '工具箱' }).first().click();
+      await page.getByRole('button', { name: '開始練字' }).first().click();
+      await expect(page.getByText(/平板手寫國字練字坊/)).toBeVisible();
+      await page.getByRole('button', { name: /5\s*年級/ }).click();
+      const lessonSelect = page.getByRole('combobox', { name: '篩選課次' });
+      const labels = await lessonSelect.locator('option').allTextContents();
+      const bodyLabels = labels.slice(1);
+      const firstS2 = bodyLabels.findIndex((l) => l.startsWith('[下]'));
+      const lastS1 = bodyLabels.reduce((acc, l, idx) => (l.startsWith('[上]') ? idx : acc), -1);
+      expect(firstS2).toBeGreaterThan(lastS1);
+      expect(bodyLabels[0]).toMatch(/^\[上\] 第一課/);
+
+      // 2) 工具箱 → 雙人同機對戰：進入對戰後按「離開對戰模式」出現確認框，按「繼續對戰」維持對戰
+      await page.getByRole('button', { name: '返回工具箱' }).click();
+      await page.getByRole('button', { name: '進入對戰' }).first().click();
+      const duoDialog = page.getByRole('dialog', { name: '雙人同機對戰大廳' });
+      await expect(duoDialog).toBeVisible();
+      await duoDialog.getByRole('button', { name: '開始雙人對戰！' }).click();
+      await expect(duoDialog.getByTestId('duo-panel-A')).toBeVisible();
+
+      await duoDialog.getByRole('button', { name: '離開對戰模式' }).click();
+      const confirmDialog = page.getByRole('alertdialog');
+      await expect(confirmDialog).toBeVisible();
+      await confirmDialog.getByRole('button', { name: '繼續對戰' }).click();
+      await expect(confirmDialog).toBeHidden();
+      await expect(duoDialog.getByTestId('duo-panel-A')).toBeVisible();
+
+      // 確定離開可正常關閉
+      await duoDialog.getByRole('button', { name: '離開對戰模式' }).click();
+      await page.getByRole('alertdialog').getByRole('button', { name: '確定離開' }).click();
+      await expect(duoDialog).toBeHidden();
 
       expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
     } finally {

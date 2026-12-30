@@ -179,7 +179,7 @@ describe('SiblingDuoArena gameplay & duoQuestionLoader', () => {
     expect(screen.getByText('恭喜 小明 獲勝！')).toBeInTheDocument();
 
     // Return to lobby button resets to setup phase
-    fireEvent.click(screen.getByRole('button', { name: '回對戰大廳' }));
+    fireEvent.click(screen.getByRole('button', { name: '回大廳換模式' }));
     expect(screen.getByRole('button', { name: '開始雙人對戰！' })).toBeInTheDocument();
   });
 

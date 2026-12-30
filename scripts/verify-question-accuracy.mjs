@@ -430,6 +430,14 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
           errors.push(`選項 ${optIdx} 成對標點未閉合（${optPunctIssues.join('、')}）：${rel} (${q.id})`);
         }
       });
+      const expPunctIssues = findUnbalancedPunctuation(q.explanation);
+      if (expPunctIssues.length > 0) {
+        errors.push(`解析成對標點未閉合（${expPunctIssues.join('、')}）：${rel} (${q.id})`);
+      }
+      const dupSuppMatches = String(q.explanation ?? '').match(/（(?:原補充|完整重點)：/g) || [];
+      if (dupSuppMatches.length > 1) {
+        errors.push(`解析含重複補充區塊（${dupSuppMatches.length} 次）：${rel} (${q.id})`);
+      }
       // P0-3 守門：speechLang 標為 en-US 但 speechText 含中文字元
       if (q.speechLang === 'en-US' && /[\u4e00-\u9fff]/.test(String(q.speechText ?? ''))) {
         errors.push(`英語題 speechText 含中文卻錯標 speechLang="en-US"：${rel} (${q.id})`);

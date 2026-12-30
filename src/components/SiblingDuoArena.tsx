@@ -53,6 +53,7 @@ export function SiblingDuoArena({
   const [nameB, setNameB] = useState(defaultNameB);
   const [nameErrorA, setNameErrorA] = useState<string | null>(null);
   const [nameErrorB, setNameErrorB] = useState<string | null>(null);
+  const [leaveConfirmOpen, setLeaveConfirmOpen] = useState(false);
 
   const [questionsA, setQuestionsA] = useState<Question[]>([]);
   const [questionsB, setQuestionsB] = useState<Question[]>([]);
@@ -89,6 +90,10 @@ export function SiblingDuoArena({
   const bossHpRef = useRef(100);
   const openRef = useRef(open);
   openRef.current = open;
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+  const leaveConfirmRef = useRef(leaveConfirmOpen);
+  leaveConfirmRef.current = leaveConfirmOpen;
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const startSeqRef = useRef(0);
@@ -101,6 +106,22 @@ export function SiblingDuoArena({
     timersRef.current = [];
   }, []);
 
+  const handleRequestClose = useCallback(() => {
+    playTap();
+    if (phaseRef.current === 'playing') {
+      setLeaveConfirmOpen(true);
+    } else {
+      setLeaveConfirmOpen(false);
+      onCloseRef.current();
+    }
+  }, []);
+
+  useEffect(() => {
+    if (phase !== 'playing') {
+      setLeaveConfirmOpen(false);
+    }
+  }, [phase]);
+
   useEffect(() => {
     if (!open) {
       clearTimers();
@@ -108,6 +129,7 @@ export function SiblingDuoArena({
       bossHpRef.current = 100;
       setNameErrorA(null);
       setNameErrorB(null);
+      setLeaveConfirmOpen(false);
       setPhase('setup');
       return () => clearTimers();
     }
@@ -115,7 +137,13 @@ export function SiblingDuoArena({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         playTap();
-        onCloseRef.current();
+        if (leaveConfirmRef.current) {
+          setLeaveConfirmOpen(false);
+        } else if (phaseRef.current === 'playing') {
+          setLeaveConfirmOpen(true);
+        } else {
+          onCloseRef.current();
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -499,11 +527,8 @@ export function SiblingDuoArena({
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => {
-                playTap();
-                onClose();
-              }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-black text-slate-700 shadow-sm hover:bg-slate-100"
+              onClick={handleRequestClose}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-black text-slate-700 shadow-sm hover:bg-slate-100"
             >
               <ArrowLeft className="h-4 w-4" />
               離開對戰模式
@@ -700,6 +725,54 @@ export function SiblingDuoArena({
           />
         )}
       </div>
+
+      {leaveConfirmOpen && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 p-4"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="duo-leave-confirm-title"
+          aria-describedby="duo-leave-confirm-desc"
+        >
+          <div className="w-full max-w-sm rounded-3xl border-2 border-amber-300 bg-white p-6 text-center shadow-2xl">
+            <h2
+              id="duo-leave-confirm-title"
+              className="text-lg font-black text-slate-800"
+            >
+              確定要離開對戰嗎？
+            </h2>
+            <p
+              id="duo-leave-confirm-desc"
+              className="mt-2 text-sm font-bold text-slate-600"
+            >
+              這局對戰還沒結束，離開後本局分數與進度不會保留喔。
+            </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  setLeaveConfirmOpen(false);
+                }}
+                className="min-h-[44px] flex-1 rounded-2xl bg-amber-500 px-4 py-2.5 text-sm font-black text-white shadow-sm hover:bg-amber-600"
+              >
+                繼續對戰
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  setLeaveConfirmOpen(false);
+                  onClose();
+                }}
+                className="min-h-[44px] flex-1 rounded-2xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-black text-slate-700 hover:bg-slate-100"
+              >
+                確定離開
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
