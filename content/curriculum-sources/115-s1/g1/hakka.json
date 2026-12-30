@@ -43,12 +43,28 @@
         "publisher": "康軒",
         "book_series": "第1冊"
       }
+    },
+    {
+      "id": "src-3",
+      "source_tier": "tier2",
+      "source_title": "教育部教育大市集：康軒一上客語第一單元歡喜來讀書第一課大家來上課（桃園市立霄裡國小 曾美玲）",
+      "source_url": "https://market.cloud.edu.tw/resources/web/1812325",
+      "local_file": null,
+      "retrieved_at": "2026-12-30T13:00:00+08:00",
+      "matched_metadata": {
+        "academic_year": null,
+        "semester": 1,
+        "grade": 1,
+        "subject": "本土語文-客語",
+        "publisher": "康軒",
+        "book_series": "第1冊"
+      }
     }
   ],
   "units": [
     {
       "unit_no": 1,
-      "title": "第一單元（5-1-1課程架構表為圖片，單元標題待補；第1–7週）",
+      "title": "第一單元 歡喜來讀書",
       "lessons": [
         {
           "lesson_no": 1,
@@ -194,10 +210,10 @@
   ],
   "gaps": [
     {
-      "field": "units[*].title",
+      "field": "units[1..2].title",
       "reason": "source_not_found",
-      "detail": "5-1-1 客語一年級課程架構表（PDF p.119）為嵌入圖片未轉出文字，故各課所屬正式單元標題尚未確認，目前依 5-2 教學進度總表（PDF p.540-547）之課次與單元活動分段整理。",
-      "recommended_action": "請核對康軒客語第 1 冊課本目錄或檢視原 PDF p.119 圖片以補齊單元名稱。"
+      "detail": "5-1-1 客語一年級課程架構表（PDF p.119）為嵌入圖片未轉出文字；第一單元已依 src-3（教育部教育大市集）補齊為「歡喜來讀書」，第二、三單元正式標題仍待核對，目前依 5-2 教學進度總表（PDF p.540-547）之課次與單元活動分段整理。",
+      "recommended_action": "請核對康軒客語第 1 冊課本目錄或檢視原 PDF p.119 圖片以補齊第二、三單元名稱，並覆核第一單元名稱是否於 115 版維持一致。"
     },
     {
       "field": "units[*].lessons[*].vocabulary",

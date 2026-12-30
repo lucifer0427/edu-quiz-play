@@ -174,6 +174,9 @@ for (const file of allExplainerFiles) {
     if (ROOT_REL_ATTR_RE.test(content)) {
       errors.push(`禁止硬編碼 / 開頭之絕對資源路徑（須用相對路徑相容雙站台）：${rel}`);
     }
+    if (!/<link\b[^>]*\brel\s*=\s*["']icon["'][^>]*>/i.test(content)) {
+      errors.push(`互動解說 HTML 缺少相對路徑 <link rel="icon">（避免直開產生 /favicon.ico 404）：${rel}`);
+    }
   }
 
   if (file.endsWith('.js') && /\binnerHTML\s*=/.test(content)) {
