@@ -31,6 +31,17 @@ interface InteractiveExplainerManifest {
 const CURRICULUM_STAGE_ID_RE = /^\d{3}-s[12]-g[1-6]-/;
 const GRADE_1_STAGE_ID_RE = /^\d{3}-s[12]-g1-/;
 
+const CLASSIC_ADVENTURE_STAGE_IDS = new Set([
+  'math-add-sub',
+  'math-multiply',
+  'mandarin-idioms',
+  'mandarin-words',
+  'english-animals-fruits',
+  'english-daily',
+  'science-bio',
+  'science-space',
+]);
+
 const typedManifest = manifestData as InteractiveExplainerManifest;
 
 const explainerByStageId = new Map<string, InteractiveExplainerEntry>(
@@ -57,7 +68,10 @@ export function isUniversalExplainerEligible(
   if (stage.subjectId === 'custom') {
     return false;
   }
-  return CURRICULUM_STAGE_ID_RE.test(stage.id);
+  return (
+    CURRICULUM_STAGE_ID_RE.test(stage.id) ||
+    CLASSIC_ADVENTURE_STAGE_IDS.has(stage.id)
+  );
 }
 
 export function resolveInteractiveExplainer(

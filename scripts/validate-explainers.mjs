@@ -347,8 +347,27 @@ if (missingTemplates.length > 0) {
   errors.push(`通用引擎缺少以下 visualSpec.templateId 渲染器：${missingTemplates.join(', ')}`);
 }
 
+// 6. Verify all classic BUILTIN_STAGES in src/data/quizzes.ts are covered by CLASSIC_ADVENTURE_STAGE_IDS
+const quizzesPath = path.join(ROOT, 'src', 'data', 'quizzes.ts');
+const manifestTsPath = path.join(ROOT, 'src', 'data', 'curriculum', 'papermorphManifest.ts');
+let classicStageCount = 0;
+if (fs.existsSync(quizzesPath) && fs.existsSync(manifestTsPath)) {
+  const quizzesSrc = fs.readFileSync(quizzesPath, 'utf8');
+  const manifestTsSrc = fs.readFileSync(manifestTsPath, 'utf8');
+  const classicMatches = quizzesSrc.match(/^\s{4}id:\s*'([^']+)'/gm) ?? [];
+  const classicIds = classicMatches
+    .map((m) => m.match(/'([^']+)'/)?.[1])
+    .filter(Boolean);
+  classicStageCount = classicIds.length;
+  for (const cid of classicIds) {
+    if (!manifestTsSrc.includes(`'${cid}'`)) {
+      errors.push(`綜合冒險關卡缺少通用互動解說支援（請加入 CLASSIC_ADVENTURE_STAGE_IDS）：${cid}`);
+    }
+  }
+}
+
 console.log(
-  `[validate-explainers] flagships=${chapters.length}, universal=${totalLessonsCount} lessons (${usedTemplates.size} templates, ${univBytes} bytes), libJs=${libJsBytes} bytes, scannedFiles=${allExplainerFiles.length}`,
+  `[validate-explainers] flagships=${chapters.length}, universal=${totalLessonsCount} curriculum + ${classicStageCount} classic (${usedTemplates.size} templates, ${univBytes} bytes), libJs=${libJsBytes} bytes, scannedFiles=${allExplainerFiles.length}`,
 );
 
 if (errors.length > 0) {

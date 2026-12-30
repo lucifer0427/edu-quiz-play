@@ -4,7 +4,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   findInteractiveExplainer,
   getAllInteractiveExplainers,
+  resolveInteractiveExplainer,
 } from '../../data/curriculum/papermorphManifest';
+import { BUILTIN_STAGES } from '../../data/quizzes';
 import type { LessonScript } from '../../types/lesson';
 import type { Stage } from '../../types/quiz';
 import { LessonPlayer } from '../LessonPlayer';
@@ -103,6 +105,32 @@ describe('Papermorph pure-HTML explainer integration', () => {
       expect(ch.subjectId).toBeTruthy();
     }
     expect(findInteractiveExplainer('non-existent-stage')).toBeNull();
+  });
+
+  it('resolves all 8 classic adventure stages to Tier 1 universal explainer while excluding custom/synthetic stages', () => {
+    expect(BUILTIN_STAGES).toHaveLength(8);
+    for (const st of BUILTIN_STAGES) {
+      const resolved = resolveInteractiveExplainer(st, {
+        ...G6_MATH_LESSON,
+        lessonId: `lesson-${st.id}`,
+        stageId: st.id,
+        title: st.title,
+      });
+      expect(resolved?.tier).toBe('universal');
+      expect(resolved?.slug).toBe('universal');
+    }
+    const customStage: Stage = {
+      ...BUILTIN_STAGES[0],
+      id: 'custom-stage-1',
+      subjectId: 'custom',
+    };
+    expect(resolveInteractiveExplainer(customStage, G6_MATH_LESSON)).toBeNull();
+    expect(
+      resolveInteractiveExplainer(
+        { ...BUILTIN_STAGES[0], id: 'test-stage-synthetic' },
+        G6_MATH_LESSON,
+      ),
+    ).toBeNull();
   });
 
   it('defaultZhuyin lesson defaults Zhuyin ON without mutating global parent preference', () => {

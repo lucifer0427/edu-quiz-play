@@ -650,6 +650,17 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       // 驗證自動切至卡片模式的 3D 立體觀察
       await expect(page.getByRole('button', { name: '切回互動解說版' })).toBeVisible();
 
+      // 返回地圖切換至「綜合冒險」，驗證舊版 8 關也走 universal 純 HTML 互動解說引擎
+      await page.getByRole('button', { name: '返回地圖' }).click();
+      await waitForHomeReady(page);
+      await main.getByRole('button', { name: '綜合冒險' }).click();
+      const classicHeading = main.getByRole('heading', { name: '加減法草原' }).first();
+      await expect(classicHeading).toBeVisible();
+      const classicCard = classicHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      await expect(classicCard.getByText(/附互動解說/)).toBeVisible();
+      await classicCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
+      await expect(page.locator('iframe[src*="papermorph/universal/"]')).toBeVisible();
+
       expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
     } finally {
       tracker.dispose();
