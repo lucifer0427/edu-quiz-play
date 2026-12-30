@@ -74,13 +74,15 @@ export function StudyGuideHub({
   const [batchPrintMode, setBatchPrintMode] = useState<StudyGuidePrintMode>('full');
   const [includeAnswerKey, setIncludeAnswerKey] = useState(true);
 
+  const [reloadToken, setReloadToken] = useState(0);
   const [packState, setPackState] = useState<{
     key: string;
     notePack: StudyNotePack | null;
     lessonPack: LessonPack | null;
     quizPack: QuizPack | null;
     loading: boolean;
-  }>({ key: '', notePack: null, lessonPack: null, quizPack: null, loading: true });
+    error: boolean;
+  }>({ key: '', notePack: null, lessonPack: null, quizPack: null, loading: true, error: false });
 
   useEffect(() => {
     if (initialUnitId) {
@@ -100,9 +102,9 @@ export function StudyGuideHub({
   useEffect(() => {
     let cancelled = false;
     setPackState((prev) =>
-      prev.key === packKey
+      prev.key === packKey && !prev.error
         ? prev
-        : { key: packKey, notePack: null, lessonPack: null, quizPack: null, loading: true },
+        : { key: packKey, notePack: null, lessonPack: null, quizPack: null, loading: true, error: false },
     );
 
     void Promise.all([
@@ -112,7 +114,7 @@ export function StudyGuideHub({
     ])
       .then(([notePack, lessonPack, quizPack]) => {
         if (!cancelled) {
-          setPackState({ key: packKey, notePack, lessonPack, quizPack, loading: false });
+          setPackState({ key: packKey, notePack, lessonPack, quizPack, loading: false, error: false });
           setSelectedForPrint(new Set());
         }
       })
@@ -124,6 +126,7 @@ export function StudyGuideHub({
             lessonPack: null,
             quizPack: null,
             loading: false,
+            error: true,
           });
         }
       });
@@ -131,7 +134,7 @@ export function StudyGuideHub({
     return () => {
       cancelled = true;
     };
-  }, [catalog.academicYear, grade, packKey, semester, subjectId]);
+  }, [catalog.academicYear, grade, packKey, reloadToken, semester, subjectId]);
 
   const effectiveZhuyin =
     progress.showZhuyin !== undefined ? progress.showZhuyin : grade === 1;
@@ -140,6 +143,7 @@ export function StudyGuideHub({
   const lessonPack = packState.key === packKey ? packState.lessonPack : null;
   const quizPack = packState.key === packKey ? packState.quizPack : null;
   const loading = packState.key !== packKey || packState.loading;
+  const loadError = packState.key === packKey && packState.error;
 
   const visibleUnits = useMemo(() => {
     const list = notePack?.units ?? [];
@@ -366,6 +370,25 @@ export function StudyGuideHub({
               </div>
             ))}
           </div>
+        ) : loadError ? (
+          <div
+            role="alert"
+            className="rounded-2xl border border-rose-200 bg-rose-50/70 p-10 text-center"
+          >
+            <p className="text-sm font-black text-rose-900">
+              重點整理載入失敗，請檢查網路連線或離線快取狀態後再試一次。
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                setReloadToken((t) => t + 1);
+              }}
+              className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-rose-700 px-5 py-2 text-sm font-black text-white hover:bg-rose-800"
+            >
+              重新載入
+            </button>
+          </div>
         ) : visibleUnits.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center text-sm font-bold text-slate-500">
             此篩選條件目前沒有重點整理單元。
@@ -389,7 +412,7 @@ export function StudyGuideHub({
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <label className="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--surface-subtle,#f3f0e8)] px-2 py-1 text-xs font-bold text-slate-700">
+                          <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--surface-subtle,#f3f0e8)] px-2.5 py-1 text-xs font-bold text-slate-700">
                             <input
                               type="checkbox"
                               checked={isChecked}

@@ -74,7 +74,7 @@ export function StudyGuideDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-0 backdrop-blur-xs sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-0 backdrop-blur-xs sm:items-center sm:p-4 print:hidden"
       role="dialog"
       aria-modal="true"
       aria-label="重點與觀念即時回看"

@@ -3,8 +3,10 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { LegalAttributionModal } from '../LegalAttributionModal';
 import { Navbar } from '../Navbar';
+import { ParentCenterModal } from '../ParentCenterModal';
 import { ClozeText } from '../study-guide/blocks/ClozeText';
 import { StudyGuideDrawer } from '../study-guide/StudyGuideDrawer';
+import { StudyGuidePrintSheet } from '../study-guide/StudyGuidePrintSheet';
 import { ToolkitHub } from '../ToolkitHub';
 import type { UnitStudyGuide } from '../../types/studyNote';
 import { computeUnitMastery } from '../../utils/mastery';
@@ -266,5 +268,90 @@ describe('Commercial Upgrade & Copyright Compliance', () => {
         '115-s1-g3-math-u1',
       ]);
     }
+  });
+
+  it('ClozeText printBlank hides answer text from DOM/PDF text layer', () => {
+    const { container } = render(
+      <ClozeText
+        segments={[
+          { text: '正方形有 ' },
+          { text: '4 條邊', cloze: true },
+          { text: ' 一樣長。' },
+        ]}
+        clozeEnabled={false}
+        printBlank={true}
+      />,
+    );
+    expect(container.textContent).not.toContain('4 條邊');
+    expect(container.querySelector('[data-print-blank="true"]')).toBeInTheDocument();
+  });
+
+  it('StudyGuidePrintSheet groups multi-unit blank answer key by unitTitle', () => {
+    const secondGuide: UnitStudyGuide = {
+      ...SAMPLE_GUIDE,
+      unitId: '115-s1-g3-math-u2',
+      title: '第2章 四位數的加減',
+      tldrBullets: [
+        [{ text: '相同位值必須' }, { text: '上下對齊', cloze: true }],
+      ],
+      cards: [],
+    };
+    render(
+      <StudyGuidePrintSheet
+        units={[SAMPLE_GUIDE, secondGuide]}
+        printMode="blank"
+        includeAnswerKey={true}
+        showZhuyin={false}
+      />,
+    );
+    expect(screen.getByText('家長核對解答頁')).toBeInTheDocument();
+    expect(screen.getAllByText('第1章 10000 以內的數').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText('第2章 四位數的加減').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText('上下對齊')).toBeInTheDocument();
+  });
+
+  it('ParentCenterModal requires two-step confirmation before deleting a non-default profile', () => {
+    const onDeleteProfile = vi.fn();
+    render(
+      <ParentCenterModal
+        open={true}
+        progress={DEFAULT_PROGRESS}
+        profiles={[
+          {
+            id: 'default',
+            nickname: '哥哥',
+            selectedAvatarId: 'knight',
+            createdAt: '2026-12-30T00:00:00.000Z',
+          },
+          {
+            id: 'child-2',
+            nickname: '妹妹',
+            selectedAvatarId: 'mage',
+            createdAt: '2026-12-30T00:00:00.000Z',
+          },
+        ]}
+        activeProfileId="default"
+        onClose={vi.fn()}
+        onOpenWeeklyReport={vi.fn()}
+        onOpenTeacherPanel={vi.fn()}
+        onOpenProfileSelector={vi.fn()}
+        onOpenLegalModal={vi.fn()}
+        onSwitchProfile={vi.fn()}
+        onCreateProfile={vi.fn()}
+        onDeleteProfile={onDeleteProfile}
+        onExportBackup={vi.fn()}
+        onToggleFocusMode={vi.fn()}
+        onToggleEyeCare={vi.fn()}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: '刪除 妹妹 檔案' }));
+    expect(onDeleteProfile).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: '取消' }));
+    expect(onDeleteProfile).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: '刪除 妹妹 檔案' }));
+    fireEvent.click(screen.getByRole('button', { name: '確認刪除 妹妹 檔案' }));
+    expect(onDeleteProfile).toHaveBeenCalledWith('child-2');
   });
 });

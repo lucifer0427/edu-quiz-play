@@ -56,9 +56,13 @@ export function ParentCenterModal({
   onToggleEyeCare,
 }: ParentCenterModalProps) {
   const [newProfileName, setNewProfileName] = useState('');
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setConfirmDeleteId(null);
+      return;
+    }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         playTap();
@@ -234,16 +238,38 @@ export function ParentCenterModal({
                         <Check className="h-4 w-4 shrink-0 text-amber-600" />
                       )}
                     </button>
-                    {profile.id !== DEFAULT_PROFILE_ID && (
-                      <button
-                        type="button"
-                        onClick={() => onDeleteProfile(profile.id)}
-                        aria-label={`刪除 ${profile.nickname} 檔案`}
-                        className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-400 hover:bg-rose-100 hover:text-rose-600"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    )}
+                    {profile.id !== DEFAULT_PROFILE_ID &&
+                      (confirmDeleteId === profile.id ? (
+                        <div className="flex shrink-0 items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setConfirmDeleteId(null);
+                              onDeleteProfile(profile.id);
+                            }}
+                            aria-label={`確認刪除 ${profile.nickname} 檔案`}
+                            className="min-h-[40px] rounded-lg bg-rose-600 px-2.5 py-1 text-xs font-black text-white hover:bg-rose-700"
+                          >
+                            確定刪除
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(null)}
+                            className="min-h-[40px] rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600 hover:bg-slate-200"
+                          >
+                            取消
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteId(profile.id)}
+                          aria-label={`刪除 ${profile.nickname} 檔案`}
+                          className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-400 hover:bg-rose-100 hover:text-rose-600"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      ))}
                   </div>
                 );
               })}

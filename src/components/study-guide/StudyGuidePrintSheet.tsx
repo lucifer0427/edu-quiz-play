@@ -207,16 +207,32 @@ export function StudyGuidePrintSheet({
       {isBlank && includeAnswerKey && answerItems.length > 0 && (
         <section className="mt-8 break-before-page border-t-2 border-slate-900 pt-4">
           <h2 className="mb-3 text-base font-black">家長核對解答頁</h2>
-          <ol className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
-            {answerItems.map((item, idx) => (
-              <li key={idx} className="break-inside-avoid">
-                <span className="font-bold">
-                  {idx + 1}. {item.label}：
-                </span>
-                <span>{item.answer}</span>
-              </li>
+          <div className="space-y-4">
+            {Array.from(
+              answerItems.reduce((map, item) => {
+                const list = map.get(item.unitTitle) ?? [];
+                list.push(item);
+                map.set(item.unitTitle, list);
+                return map;
+              }, new Map<string, typeof answerItems>()),
+            ).map(([unitTitle, items]) => (
+              <div key={unitTitle} className="break-inside-avoid">
+                <h3 className="mb-1.5 border-b border-slate-300 pb-0.5 text-xs font-black text-slate-900">
+                  {unitTitle}
+                </h3>
+                <ol className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
+                  {items.map((item, idx) => (
+                    <li key={idx} className="break-inside-avoid">
+                      <span className="font-bold">
+                        {idx + 1}. {item.label}：
+                      </span>
+                      <span>{item.answer}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             ))}
-          </ol>
+          </div>
         </section>
       )}
 

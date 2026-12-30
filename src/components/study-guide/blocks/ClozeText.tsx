@@ -56,10 +56,11 @@ export function ClozeText({
             <span
               key={idx}
               aria-label="填空處"
-              className="mx-1 inline-block border-b-2 border-slate-800 px-1 text-center text-transparent select-none"
+              data-print-blank="true"
+              className="mx-1 inline-block border-b-2 border-slate-800 px-1 text-center select-none"
               style={{ minWidth: `${widthEm}ch` }}
             >
-              {seg.text}
+              {'\u00a0'}
             </span>
           );
         }
