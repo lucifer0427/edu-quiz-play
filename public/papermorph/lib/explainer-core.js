@@ -110,17 +110,34 @@
     shell.appendChild(footerEl);
     root.appendChild(shell);
 
+    var zyScheduled = false;
+    function scheduleZhuyinRefresh() {
+      if (!state.showZhuyin || zyScheduled) return;
+      zyScheduled = true;
+      setTimeout(function () {
+        zyScheduled = false;
+        if (state.showZhuyin) applyZhuyin();
+      }, 0);
+    }
+
     function registerZhuyinText(node, key, plainText) {
       var text = String(plainText || '');
+      registeredNodes = registeredNodes.filter(function (it) {
+        return it.node !== node;
+      });
       registeredNodes.push({ node: node, key: key, text: text });
       if (state.showZhuyin && zhuyinCache[text]) {
         renderSegmentsInto(node, zhuyinCache[text], text);
       } else {
         setPlainText(node, text);
+        if (state.showZhuyin && text.trim()) scheduleZhuyinRefresh();
       }
     }
 
     function applyZhuyin() {
+      registeredNodes = registeredNodes.filter(function (it) {
+        return it.node && it.node.isConnected !== false;
+      });
       if (!state.showZhuyin) {
         for (var i = 0; i < registeredNodes.length; i += 1) {
           var item = registeredNodes[i];

@@ -3,7 +3,7 @@
 > 定位：吸收 [DozenTwelve/Papermorph](https://github.com/DozenTwelve/Papermorph)（MIT 授權）的「節拍動畫＋互動操作」教學方法論，改以自研極簡共用引擎（**零 MP3、零影片、零外部託管**）打造可 100% 離線運作的純 HTML 互動解說頁，強化臺灣國小 108 課綱微課程理解力，同時兼顧雙站台純靜態部署與既有認知負荷防禦原則。
 > 關聯文件：[課程教學模組實作計畫](./lesson-module-plan.md)、[教育品質與評量精準度精進計畫](./pedagogical-refinement-plan.md)、[AGENTS.md](../AGENTS.md)
 > 更新日期：2026-12-30
-> 狀態：雙層混合架構（**通用純 HTML 引擎涵蓋 1,001 課綱＋8 綜合冒險＝1,009 關 100% 覆蓋＋30 個客製旗艦互動單元**、19 種視覺模板與 5 大共用積木）與跨年級「精選旗艦互動」總覽已全數上線（`CACHE_NAME=edu-quiz-play-v36`）
+> 狀態：雙層混合架構（**通用純 HTML 引擎涵蓋 1,001 課綱＋8 綜合冒險＝1,009 關 100% 覆蓋＋30 個客製旗艦互動單元**、19 種視覺模板、15 科學子模式與 5 大共用積木）與跨年級「精選旗艦互動」總覽已全數上線並完成靜態＋VM 冒煙護欄強化（`CACHE_NAME=edu-quiz-play-v37`）
 
 ---
 
@@ -47,9 +47,9 @@ edu-quiz-play（React 19 + Vite SPA，雙站台：GitHub Pages /edu-quiz-play/ &
 │
 └── [製作規範與三層 QA 防線]
       ├── .agents/skills/edu-quiz-explainer/SKILL.md   （單元腳本規劃、5 大積木、注音註冊、CSP 與 QA 規範）
-      ├── scripts/validate-explainers.mjs              （第 15 道靜態防呆、_headers 疊加模擬、100% 模板覆蓋驗證）
+      ├── scripts/validate-explainers.mjs              （第 15 道靜態防呆、_headers 疊加模擬、100% 模板／子模式／形狀覆蓋＋Node VM 冒煙）
       ├── src/components/__tests__/PapermorphLessonFrame.test.tsx  （Vitest 雙層分流／3D／白名單／降級測試）
-      └── e2e/qa-guardrails.spec.ts                    （Playwright 7 支測試涵蓋五視口、旗艦、通用＋3D 交接與 503 降級）
+      └── e2e/qa-guardrails.spec.ts                    （Playwright 8 支測試涵蓋五視口、旗艦、通用＋3D 交接、503 降級與回歸驗證）
 ```
 
 ---
@@ -73,7 +73,7 @@ edu-quiz-play（React 19 + Vite SPA，雙站台：GitHub Pages /edu-quiz-play/ &
 
 ### 3.4 三大生產防呆（必守紅線）
 1. **[`public/_headers`](../public/_headers)**：`/*` 加入 `frame-src 'self'`；`/papermorph/*` 使用 `! X-Frame-Options` 與 `! Content-Security-Policy` detach 語法，確保單一 `SAMEORIGIN` 與 `frame-ancestors 'self'`；全程零 inline `<script>`。
-2. **[`public/sw.js`](../public/sw.js)**：獨立攔截 `/papermorph/`（network-first＋快取），離線未快取回傳 **`503`**（禁止回退 `./index.html`）；目前 `CACHE_NAME` 為 `edu-quiz-play-v35`。
+2. **[`public/sw.js`](../public/sw.js)**：獨立攔截 `/papermorph/`（network-first＋快取），離線未快取回傳 **`503`**（禁止回退 `./index.html`）；目前 `CACHE_NAME` 為 `edu-quiz-play-v37`。
 3. **雙站台子路徑安全**：前端一律查表並以 `${import.meta.env.BASE_URL}papermorph/${slug}/`（`/` 結尾，避免 Workers 307 轉址）載入；解說頁內所有資源一律採相對路徑。
 
 ### 3.5 自動化靜態護欄（`scripts/validate-explainers.mjs`）

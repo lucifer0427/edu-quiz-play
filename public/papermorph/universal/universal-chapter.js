@@ -155,9 +155,32 @@
     var wrap = el('div', { className: 'univ-3d-wrap' });
     var svg = svgEl('svg', { viewBox: '0 0 640 210', role: 'img', 'aria-label': '立體模型預覽' });
     svg.appendChild(svgEl('rect', { x: 14, y: 12, width: 612, height: 186, rx: 16, fill: '#eef2ff', stroke: '#a5b4fc', 'stroke-width': 2 }));
-    svg.appendChild(svgEl('polygon', { points: '320,44 410,88 320,132 230,88', fill: '#818cf8', stroke: '#3730a3', 'stroke-width': 3 }));
-    svg.appendChild(svgEl('polygon', { points: '230,88 320,132 320,180 230,136', fill: '#6366f1', stroke: '#3730a3', 'stroke-width': 3 }));
-    svg.appendChild(svgEl('polygon', { points: '410,88 320,132 320,180 410,136', fill: '#4f46e5', stroke: '#3730a3', 'stroke-width': 3 }));
+    if (modelType === 'EARTH_MOON_SUN') {
+      svg.appendChild(svgEl('circle', { cx: 195, cy: 112, r: 34, fill: '#facc15', stroke: '#d97706', 'stroke-width': 3 }));
+      svg.appendChild(svgEl('ellipse', { cx: 390, cy: 112, rx: 74, ry: 32, fill: 'none', stroke: '#6366f1', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }));
+      svg.appendChild(svgEl('circle', { cx: 390, cy: 112, r: 22, fill: '#38bdf8', stroke: '#0369a1', 'stroke-width': 3 }));
+      svg.appendChild(svgEl('circle', { cx: 462, cy: 112, r: 10, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 2 }));
+    } else if (modelType === 'CYLINDER_UNFOLD') {
+      svg.appendChild(svgEl('ellipse', { cx: 245, cy: 74, rx: 46, ry: 14, fill: '#818cf8', stroke: '#3730a3', 'stroke-width': 2.5 }));
+      svg.appendChild(svgEl('rect', { x: 199, y: 74, width: 92, height: 78, fill: '#6366f1', stroke: '#3730a3', 'stroke-width': 2.5 }));
+      svg.appendChild(svgEl('ellipse', { cx: 245, cy: 152, rx: 46, ry: 14, fill: '#4f46e5', stroke: '#3730a3', 'stroke-width': 2.5 }));
+      svg.appendChild(svgEl('rect', { x: 350, y: 80, width: 138, height: 68, rx: 6, fill: '#c7d2fe', stroke: '#3730a3', 'stroke-width': 2.5 }));
+    } else if (modelType === 'NET_UNFOLD' || modelType === 'PRISM_PYRAMID_NET') {
+      svg.appendChild(svgEl('rect', { x: 250, y: 88, width: 42, height: 42, fill: '#818cf8', stroke: '#3730a3', 'stroke-width': 2.5 }));
+      svg.appendChild(svgEl('rect', { x: 292, y: 88, width: 42, height: 42, fill: '#6366f1', stroke: '#3730a3', 'stroke-width': 2.5 }));
+      svg.appendChild(svgEl('rect', { x: 334, y: 88, width: 42, height: 42, fill: '#818cf8', stroke: '#3730a3', 'stroke-width': 2.5 }));
+      svg.appendChild(svgEl('rect', { x: 376, y: 88, width: 42, height: 42, fill: '#6366f1', stroke: '#3730a3', 'stroke-width': 2.5 }));
+      svg.appendChild(svgEl('rect', { x: 292, y: 46, width: 42, height: 42, fill: '#a5b4fc', stroke: '#3730a3', 'stroke-width': 2.5 }));
+      svg.appendChild(svgEl('rect', { x: 292, y: 130, width: 42, height: 42, fill: '#a5b4fc', stroke: '#3730a3', 'stroke-width': 2.5 }));
+    } else if (modelType === 'ANGLE_SYMMETRY_3D') {
+      svg.appendChild(svgEl('line', { x1: 220, y1: 152, x2: 420, y2: 152, stroke: '#3730a3', 'stroke-width': 5 }));
+      svg.appendChild(svgEl('line', { x1: 220, y1: 152, x2: 360, y2: 58, stroke: '#6366f1', 'stroke-width': 5 }));
+      svg.appendChild(svgEl('path', { d: 'M290 152 A70 70 0 0 0 278 114', fill: 'none', stroke: '#e11d48', 'stroke-width': 4 }));
+    } else {
+      svg.appendChild(svgEl('polygon', { points: '320,44 410,88 320,132 230,88', fill: '#818cf8', stroke: '#3730a3', 'stroke-width': 3 }));
+      svg.appendChild(svgEl('polygon', { points: '230,88 320,132 320,180 230,136', fill: '#6366f1', stroke: '#3730a3', 'stroke-width': 3 }));
+      svg.appendChild(svgEl('polygon', { points: '410,88 320,132 320,180 410,136', fill: '#4f46e5', stroke: '#3730a3', 'stroke-width': 3 }));
+    }
     svg.appendChild(svgEl('text', { x: 320, y: 34, 'text-anchor': 'middle', fill: '#312e81', 'font-size': 15, 'font-weight': 900 }, '3D 立體模型：' + modelType));
     wrap.appendChild(svg);
 
@@ -202,16 +225,22 @@
         if (selectedIdx === idx) {
           cls += idx === q.answerIndex ? ' is-correct' : ' is-wrong';
         }
-        if (eliminatedIdx === idx) {
+        var isElim = eliminatedIdx === idx;
+        if (isElim) {
           cls += ' is-eliminated';
         }
-        var btn = el('button', { type: 'button', className: cls, 'data-warmup-opt': String(idx) });
+        var btn = el('button', {
+          type: 'button',
+          className: cls,
+          disabled: isElim ? 'true' : undefined,
+          'data-warmup-opt': String(idx),
+        });
         btn.appendChild(el('span', { className: 'univ-opt-badge' }, badges[idx] || String(idx + 1)));
         var span = el('span');
         ctx.setZhuyinText(span, 'wc-o-' + qIdx + '-' + idx, String(optText));
         btn.appendChild(span);
         btn.addEventListener('click', function () {
-          if (passedAll) return;
+          if (passedAll || isElim) return;
           selectedIdx = idx;
           if (idx === q.answerIndex) {
             ctx.bridge.sfx.correct();

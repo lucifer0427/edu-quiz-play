@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runExplainerSmokeTest } from './smoke-explainers.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -325,6 +326,9 @@ if (univBytes > MAX_UNIV_BYTES) {
   errors.push(`通用引擎總體積超過上限（${univBytes} bytes > ${MAX_UNIV_BYTES} bytes）`);
 }
 const usedTemplates = new Set();
+const usedSciModes = { light_optics: new Set(), water_states: new Set(), magnet_force: new Set() };
+const usedRectShapes = new Set();
+const sampleSpecsByTemplate = new Map();
 let totalLessonsCount = 0;
 for (const file of walkFiles(LESSONS_DIR)) {
   if (!file.endsWith('.json')) continue;
@@ -332,8 +336,27 @@ for (const file of walkFiles(LESSONS_DIR)) {
   for (const lesson of data.lessons ?? []) {
     totalLessonsCount += 1;
     for (const scene of lesson.scenes ?? []) {
-      const tpl = scene?.visualSpec?.templateId;
-      if (tpl) usedTemplates.add(String(tpl));
+      const vs = scene?.visualSpec;
+      const tpl = vs?.templateId;
+      if (!tpl) continue;
+      const tplKey = String(tpl);
+      usedTemplates.add(tplKey);
+      const modeVal = vs?.params?.mode ? String(vs.params.mode) : '';
+      const shapeVal = vs?.params?.shape ? String(vs.params.shape) : '';
+      if (tplKey in usedSciModes && modeVal) {
+        usedSciModes[tplKey].add(modeVal);
+      }
+      if (tplKey === 'rect_geometry' && shapeVal) {
+        usedRectShapes.add(shapeVal);
+      }
+      const sampleKey = modeVal
+        ? `${tplKey}:${modeVal}`
+        : shapeVal
+          ? `${tplKey}:${shapeVal}`
+          : tplKey;
+      if (!sampleSpecsByTemplate.has(sampleKey)) {
+        sampleSpecsByTemplate.set(sampleKey, { templateId: tplKey, spec: vs });
+      }
     }
   }
 }
@@ -346,6 +369,41 @@ for (const tpl of usedTemplates) {
 if (missingTemplates.length > 0) {
   errors.push(`通用引擎缺少以下 visualSpec.templateId 渲染器：${missingTemplates.join(', ')}`);
 }
+
+// 5b. Verify sub-mode coverage in stage-science.js & shape coverage in stage-math.js & numeric red lines
+const stageSciencePath = path.join(UNIV_DIR, 'stage-science.js');
+const stageMathPath = path.join(UNIV_DIR, 'stage-math.js');
+const stageScienceSrc = fs.existsSync(stageSciencePath) ? fs.readFileSync(stageSciencePath, 'utf8') : '';
+const stageMathSrc = fs.existsSync(stageMathPath) ? fs.readFileSync(stageMathPath, 'utf8') : '';
+const DEFAULT_SCI_MODES = new Set(['states', 'reflection', 'poles']);
+for (const [tplKey, modes] of Object.entries(usedSciModes)) {
+  for (const mode of modes) {
+    if (DEFAULT_SCI_MODES.has(mode)) continue;
+    if (!stageScienceSrc.includes(`mode === '${mode}'`)) {
+      errors.push(`stage-science.js 缺少子模式分支：${tplKey} params.mode="${mode}"`);
+    }
+  }
+}
+for (const shape of usedRectShapes) {
+  if (shape === 'rect') continue;
+  if (!stageMathSrc.includes(`shape === '${shape}'`)) {
+    errors.push(`stage-math.js 缺少幾何形狀分支：rect_geometry params.shape="${shape}"`);
+  }
+}
+if (/Math\.min\(\s*999\s*,\s*Math\.round\(rawVal\)\s*\)/.test(stageMathSrc) || !stageMathSrc.includes('千位')) {
+  errors.push('stage-math.js place_value 不可將數值截斷於 999，須支援四位數與「千位」');
+}
+if (/Math\.min\(\s*denom\s*,\s*Math\.max\(\s*0\s*,\s*Math\.round\(num\(p\.numerator/.test(stageMathSrc)) {
+  errors.push('stage-math.js fraction_bar 不可將 numerator 截斷於 denom，須支援假分數與帶分數');
+}
+
+// 5c. Runtime VM smoke execution across all flagships & all 19 universal templates + sub-modes
+const smokeErrors = runExplainerSmokeTest({
+  root: ROOT,
+  chapters,
+  sampleSpecsByTemplate,
+});
+errors.push(...smokeErrors);
 
 // 6. Verify all classic BUILTIN_STAGES in src/data/quizzes.ts are covered by CLASSIC_ADVENTURE_STAGE_IDS
 const quizzesPath = path.join(ROOT, 'src', 'data', 'quizzes.ts');
@@ -366,8 +424,9 @@ if (fs.existsSync(quizzesPath) && fs.existsSync(manifestTsPath)) {
   }
 }
 
+const totalSciModes = Object.values(usedSciModes).reduce((acc, s) => acc + s.size, 0);
 console.log(
-  `[validate-explainers] flagships=${chapters.length}, universal=${totalLessonsCount} curriculum + ${classicStageCount} classic (${usedTemplates.size} templates, ${univBytes} bytes), libJs=${libJsBytes} bytes, scannedFiles=${allExplainerFiles.length}`,
+  `[validate-explainers] flagships=${chapters.length}, universal=${totalLessonsCount} curriculum + ${classicStageCount} classic (${usedTemplates.size} templates, ${totalSciModes} sci-modes, ${usedRectShapes.size} shapes, ${sampleSpecsByTemplate.size} smoke cases, ${univBytes} bytes), libJs=${libJsBytes} bytes, scannedFiles=${allExplainerFiles.length}`,
 );
 
 if (errors.length > 0) {
@@ -378,5 +437,5 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('✅ 純 HTML 互動解說稽核通過（0 錯誤）');
+console.log('✅ 純 HTML 互動解說稽核與冒煙執行通過（0 錯誤）');
 

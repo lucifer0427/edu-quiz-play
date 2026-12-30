@@ -666,5 +666,80 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       tracker.dispose();
     }
   });
+
+  test('8. Review 修復回歸驗證：假分數 7/5、四位數 2768 千位、光的折射子模式與動態回饋注音', async ({
+    page,
+    baseURL,
+  }) => {
+    const origin = new URL(baseURL ?? 'http://127.0.0.1:4173').origin;
+    const tracker = attachHealthTracker(page, origin);
+
+    try {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      await waitForHomeReady(page);
+      const main = page.locator('main');
+
+      // 1) 四上數學「第4章 假分數與帶分數」：不可截斷成 5/5，須顯示 7/5 與 1又2/5
+      await main.getByRole('button', { name: '四年級' }).click();
+      await main.getByRole('button', { name: '上學期' }).click();
+      await main.getByRole('button', { name: /^數學/ }).first().click();
+      const fracHeading = main.getByRole('heading', { name: /假分數與帶分數/ }).first();
+      await expect(fracHeading).toBeVisible();
+      const fracCard = fracHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      await fracCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
+
+      const fracFrame = page.frameLocator('iframe[src*="papermorph/universal/"]');
+      await expect(fracFrame.getByText(/7\/5（1又2\/5）/).first()).toBeVisible();
+
+      // 驗證動態注音回饋（P2-1）：開啟注音後切到小試身手、點選排除與錯誤回饋
+      await page.getByRole('button', { name: '注音：關' }).click();
+      await expect(page.getByRole('button', { name: '注音：開' })).toBeVisible();
+      await fracFrame.getByRole('button', { name: /小試身手/ }).click();
+      await fracFrame.getByRole('button', { name: /小智老師幫我排除一個選項/ }).click();
+      await expect(fracFrame.locator('button.is-eliminated')).toBeDisabled();
+
+      const wrongOpt = fracFrame.locator('button[data-warmup-opt]:not([disabled])').first();
+      await wrongOpt.click();
+      const fracIframeHandle = await page.locator('iframe[src*="papermorph/universal/"]').elementHandle();
+      const fracContentFrame = await fracIframeHandle?.contentFrame();
+      expect(fracContentFrame).not.toBeNull();
+      await fracContentFrame!.waitForSelector('.univ-feedback ruby rt');
+
+      // 2) 三上數學「第2章 10000 以內的加減」：須顯示 千位 與 2768（不可截斷為 999）
+      await page.getByRole('button', { name: '返回地圖' }).click();
+      await waitForHomeReady(page);
+      await main.getByRole('button', { name: '三年級' }).click();
+      await main.getByRole('button', { name: '上學期' }).click();
+      await main.getByRole('button', { name: /^數學/ }).first().click();
+      const pvHeading = main.getByRole('heading', { name: /10000 以內的加減/ }).first();
+      await expect(pvHeading).toBeVisible();
+      const pvCard = pvHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      await pvCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
+
+      const pvFrame = page.frameLocator('iframe[src*="papermorph/universal/"]');
+      await expect(pvFrame.getByText(/2768 ＝ 2 個千/).first()).toBeVisible();
+      await expect(pvFrame.getByText(/千位：2/).first()).toBeVisible();
+
+      // 3) 五上自然「3.光的折射」：須渲染折射實驗室，不可退回反射角預設
+      await page.getByRole('button', { name: '返回地圖' }).click();
+      await waitForHomeReady(page);
+      await main.getByRole('button', { name: '五年級' }).click();
+      await main.getByRole('button', { name: '上學期' }).click();
+      await main.getByRole('button', { name: /^自然/ }).first().click();
+      const refHeading = main.getByRole('heading', { name: /光的折射/ }).first();
+      await expect(refHeading).toBeVisible();
+      const refCard = refHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      await refCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
+
+      const refFrame = page.frameLocator('iframe[src*="papermorph/universal/"]');
+      await expect(refFrame.getByText(/折射/).first()).toBeVisible();
+      await expect(refFrame.getByText(/反射角/).first()).toHaveCount(0);
+
+      expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
+    } finally {
+      tracker.dispose();
+    }
+  });
 });
 

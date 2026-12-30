@@ -94,66 +94,120 @@
     var p = spec.params || {};
     var svgEl = ctx.primitives.svgAnim.svgEl;
     var clearEl = ctx.primitives.clearEl;
-    var denom = Math.max(2, Math.min(12, Math.round(num(p.denominator, 4))));
-    var numer = Math.max(0, Math.min(denom, Math.round(num(p.numerator, 1))));
+    var denom = Math.max(2, Math.round(num(p.denominator, 4)));
+    var numer = Math.max(0, Math.round(num(p.numerator, 1)));
     var scale = Math.max(1, Math.min(4, Math.round(num(p.scaleFactor, 1))));
+    var isGrid = denom > 12;
 
-    var svg = svgEl('svg', { viewBox: '0 0 640 190', role: 'img', 'aria-label': '分數條圖解' });
+    var svg = svgEl('svg', { viewBox: '0 0 640 205', role: 'img', 'aria-label': '分數條圖解' });
     stageEl.appendChild(svg);
 
     function draw(val) {
       clearEl(svg);
-      var k = Math.max(1, Math.min(6, Math.round(val)));
+      if (isGrid) {
+        var gridDen = Math.min(100, denom);
+        var cols = gridDen === 100 ? 10 : Math.ceil(Math.sqrt(gridDen));
+        var rows = Math.ceil(gridDen / cols);
+        var pct = Math.round((numer / denom) * 1000) / 10;
+        var exactEq = (numer * 100) % denom === 0;
+        svg.appendChild(svgEl('rect', { x: 14, y: 12, width: 612, height: 180, rx: 16, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+        svg.appendChild(svgEl('text', { x: 320, y: 40, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': 17, 'font-weight': 900 },
+          numer + '/' + denom + (exactEq ? ' ＝ ' + pct + '%' : ' ≈ ' + pct + '%')));
+        var cell = Math.min(14, Math.floor(130 / Math.max(rows, cols)));
+        var startX = 320 - (cols * cell) / 2;
+        var startY = 52;
+        var filled = Math.min(gridDen, Math.round((numer / denom) * gridDen));
+        for (var idx = 0; idx < gridDen; idx += 1) {
+          var r = Math.floor(idx / cols);
+          var c = idx % cols;
+          svg.appendChild(svgEl('rect', {
+            x: startX + c * cell,
+            y: startY + r * cell,
+            width: cell - 1,
+            height: cell - 1,
+            fill: idx < filled ? '#38bdf8' : '#e2e8f0',
+          }));
+        }
+        return;
+      }
+
+      var bars = Math.max(1, Math.min(4, Math.ceil(numer / denom)));
+      var k = numer > denom ? 1 : Math.max(1, Math.min(4, Math.round(val)));
       var totalParts = denom * k;
       var filledParts = numer * k;
-      var barW = 540;
+      var barW = bars > 1 ? Math.floor((540 - (bars - 1) * 14) / bars) : 540;
       var x0 = 50;
-      svg.appendChild(svgEl('rect', { x: 14, y: 12, width: 612, height: 166, rx: 16, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
-      svg.appendChild(svgEl('text', { x: 320, y: 46, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': 18, 'font-weight': 900 },
-        numer + '/' + denom + (k > 1 ? ' ＝ ' + filledParts + '/' + totalParts + '（擴分 ×' + k + '）' : '（平分成 ' + denom + ' 份取 ' + numer + ' 份）')));
+      var whole = Math.floor(numer / denom);
+      var rem = numer % denom;
+      var mixed = whole > 0 && rem > 0 ? '（' + whole + '又' + rem + '/' + denom + '）' : (rem === 0 && whole > 0 ? '（＝ ' + whole + '）' : '');
+      svg.appendChild(svgEl('rect', { x: 14, y: 12, width: 612, height: 180, rx: 16, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('text', { x: 320, y: 44, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': 17, 'font-weight': 900 },
+        numer + '/' + denom + mixed + (k > 1 ? ' ＝ ' + filledParts + '/' + totalParts + '（擴分 ×' + k + '）' : '')));
 
-      var w1 = barW / denom;
-      for (var i = 0; i < denom; i += 1) {
-        svg.appendChild(svgEl('rect', {
-          x: x0 + i * w1,
-          y: 66,
-          width: w1,
-          height: 38,
-          fill: i < numer ? '#38bdf8' : '#e2e8f0',
-          stroke: '#ffffff',
-          'stroke-width': 2,
-        }));
+      for (var bIdx = 0; bIdx < bars; bIdx += 1) {
+        var bx = x0 + bIdx * (barW + 14);
+        var w1 = barW / denom;
+        for (var i = 0; i < denom; i += 1) {
+          var partGlobal = bIdx * denom + i;
+          svg.appendChild(svgEl('rect', {
+            x: bx + i * w1,
+            y: 66,
+            width: Math.max(2, w1),
+            height: 40,
+            fill: partGlobal < numer ? '#38bdf8' : '#e2e8f0',
+            stroke: '#ffffff',
+            'stroke-width': 2,
+          }));
+        }
+        if (bars > 1) {
+          svg.appendChild(svgEl('text', { x: bx + barW / 2, y: 126, 'text-anchor': 'middle', fill: '#475569', 'font-size': 13, 'font-weight': 800 }, '第 ' + (bIdx + 1) + ' 條'));
+        }
       }
-      svg.appendChild(svgEl('text', { x: x0, y: 125, fill: '#475569', 'font-size': 13, 'font-weight': 800 }, '原本分數：' + numer + ' / ' + denom));
 
-      var w2 = barW / totalParts;
-      for (var j = 0; j < totalParts; j += 1) {
-        svg.appendChild(svgEl('rect', {
-          x: x0 + j * w2,
-          y: 136,
-          width: w2,
-          height: 28,
-          fill: j < filledParts ? '#f59e0b' : '#e2e8f0',
-          stroke: '#ffffff',
-          'stroke-width': totalParts > 24 ? 0.8 : 1.5,
-        }));
+      if (bars === 1) {
+        svg.appendChild(svgEl('text', { x: x0, y: 128, fill: '#475569', 'font-size': 13, 'font-weight': 800 }, '原本分數：' + numer + ' / ' + denom));
+        var w2 = barW / totalParts;
+        for (var j = 0; j < totalParts; j += 1) {
+          svg.appendChild(svgEl('rect', {
+            x: x0 + j * w2,
+            y: 138,
+            width: Math.max(2, w2),
+            height: 30,
+            fill: j < filledParts ? '#f59e0b' : '#e2e8f0',
+            stroke: '#ffffff',
+            'stroke-width': totalParts > 24 ? 0.8 : 1.5,
+          }));
+        }
+      } else {
+        svg.appendChild(svgEl('text', { x: 320, y: 158, 'text-anchor': 'middle', fill: '#0369a1', 'font-size': 15, 'font-weight': 900 },
+          '每一條平分成 ' + denom + ' 份，共塗滿 ' + numer + ' 份' + mixed));
       }
     }
 
-    ctx.primitives.createSliderLab(controlsEl, {
-      label: (spec.interactiveParam && spec.interactiveParam.label) || '細分等份（等值分數）',
-      min: 1,
-      max: 4,
-      step: 1,
-      initial: scale,
-      format: function (v) { return '× ' + Math.round(v) + ' 倍細分'; },
-      presets: [
-        { label: '原圖', value: 1 },
-        { label: '×2 擴分', value: 2 },
-        { label: '×3 擴分', value: 3 },
-      ],
-      onChange: draw,
-    });
+    if (isGrid) {
+      draw(1);
+      controlsEl.appendChild(ctx.primitives.el('div', { className: 'univ-analogy' },
+        '百格圖共 ' + Math.min(100, denom) + ' 格，塗色表示 ' + numer + '/' + denom + '。'));
+    } else if (numer > denom) {
+      draw(1);
+      controlsEl.appendChild(ctx.primitives.el('div', { className: 'univ-analogy' },
+        '假分數大於 1：分子 ' + numer + ' ＞ 分母 ' + denom + '，所以需要 ' + Math.ceil(numer / denom) + ' 條等分條來表示！'));
+    } else {
+      ctx.primitives.createSliderLab(controlsEl, {
+        label: (spec.interactiveParam && spec.interactiveParam.label) || '細分等份（等值分數）',
+        min: 1,
+        max: 4,
+        step: 1,
+        initial: scale,
+        format: function (v) { return '× ' + Math.round(v) + ' 倍細分'; },
+        presets: [
+          { label: '原圖', value: 1 },
+          { label: '×2 擴分', value: 2 },
+          { label: '×3 擴分', value: 3 },
+        ],
+        onChange: draw,
+      });
+    }
   }
 
   function renderRectGeometry(stageEl, controlsEl, spec, ctx) {
@@ -174,7 +228,7 @@
       var b = Math.max(2, Math.round(bVal));
       var h = height0;
       svg.appendChild(svgEl('rect', { x: 14, y: 12, width: 612, height: 196, rx: 16, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
-      var maxDrawW = 360;
+      var maxDrawW = 340;
       var maxDrawH = 120;
       var px = Math.min(maxDrawW / Math.max(b, 8), maxDrawH / Math.max(h, 5));
       var w = b * px;
@@ -191,6 +245,16 @@
           'stroke-width': 3,
         }));
         areaLabel = '面積 ＝ ' + b + ' × ' + h + ' ÷ 2 ＝ ' + (b * h / 2) + ' 平方' + unit;
+      } else if (shape === 'parallelogram') {
+        var skew = Math.min(44, hh * 0.45);
+        svg.appendChild(svgEl('polygon', {
+          points: (ox + skew) + ',' + oy + ' ' + (ox + w + skew) + ',' + oy + ' ' + (ox + w) + ',' + (oy + hh) + ' ' + ox + ',' + (oy + hh),
+          fill: '#bbf7d0',
+          stroke: '#059669',
+          'stroke-width': 3,
+        }));
+        svg.appendChild(svgEl('line', { x1: ox + skew, y1: oy, x2: ox + skew, y2: oy + hh, stroke: '#e11d48', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
+        areaLabel = '平行四邊形面積 ＝ 底 ' + b + ' × 高 ' + h + ' ＝ ' + (b * h) + ' 平方' + unit;
       } else if (shape === 'trapezoid' && topBase !== null) {
         var tw = Math.min(w - 20, topBase * px);
         svg.appendChild(svgEl('polygon', {
@@ -364,46 +428,68 @@
     var p = spec.params || {};
     var svgEl = ctx.primitives.svgAnim.svgEl;
     var clearEl = ctx.primitives.clearEl;
-    var initial = Math.max(0, Math.round(num(p.value, 148)));
+    var initial = Math.max(0, Math.min(9999, Math.round(num(p.value, 148))));
     var ip = spec.interactiveParam || {};
+    var ipMaxRaw = num(ip.max, Number(p.places) >= 4 || initial >= 1000 ? 9999 : 999);
+    var allowFour = Number(p.places) >= 4 || initial >= 1000 || ipMaxRaw > 999;
+    var sliderMax = Math.min(9999, Math.max(initial, allowFour ? Math.max(1000, ipMaxRaw) : Math.min(999, ipMaxRaw)));
+    var sliderMin = Math.max(0, Math.min(sliderMax, num(ip.min, 0)));
+    var step = num(ip.step, allowFour ? 100 : 10);
+    if (step <= 0) step = allowFour ? 100 : 10;
 
     var svg = svgEl('svg', { viewBox: '0 0 640 205', role: 'img', 'aria-label': '位值積木圖解' });
     stageEl.appendChild(svg);
 
     function draw(rawVal) {
       clearEl(svg);
-      var val = Math.max(0, Math.min(999, Math.round(rawVal)));
-      var hundreds = Math.floor(val / 100);
+      var val = Math.max(0, Math.min(9999, Math.round(rawVal)));
+      var useFour = allowFour || val >= 1000;
+      var thousands = Math.floor(val / 1000);
+      var hundreds = Math.floor((val % 1000) / 100);
       var tens = Math.floor((val % 100) / 10);
       var ones = val % 10;
 
       svg.appendChild(svgEl('rect', { x: 14, y: 12, width: 612, height: 180, rx: 16, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
-      svg.appendChild(svgEl('text', { x: 320, y: 40, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': 18, 'font-weight': 900 },
-        val + ' ＝ ' + hundreds + ' 個百 ＋ ' + tens + ' 個十 ＋ ' + ones + ' 個一'));
+      var summary = useFour
+        ? val + ' ＝ ' + thousands + ' 個千 ＋ ' + hundreds + ' 個百 ＋ ' + tens + ' 個十 ＋ ' + ones + ' 個一'
+        : val + ' ＝ ' + hundreds + ' 個百 ＋ ' + tens + ' 個十 ＋ ' + ones + ' 個一';
+      svg.appendChild(svgEl('text', { x: 320, y: 40, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': useFour ? 17 : 18, 'font-weight': 900 }, summary));
 
-      var cols = [
-        { label: '百位', count: hundreds, color: '#38bdf8', x: 120 },
-        { label: '十位', count: tens, color: '#fbbf24', x: 320 },
-        { label: '個位', count: ones, color: '#34d399', x: 520 },
-      ];
+      var cols = useFour
+        ? [
+          { label: '千位', count: thousands, color: '#a78bfa', x: 98 },
+          { label: '百位', count: hundreds, color: '#38bdf8', x: 246 },
+          { label: '十位', count: tens, color: '#fbbf24', x: 394 },
+          { label: '個位', count: ones, color: '#34d399', x: 542 },
+        ]
+        : [
+          { label: '百位', count: hundreds, color: '#38bdf8', x: 120 },
+          { label: '十位', count: tens, color: '#fbbf24', x: 320 },
+          { label: '個位', count: ones, color: '#34d399', x: 520 },
+        ];
+      var colW = useFour ? 136 : 168;
+      var blockSize = useFour ? 20 : 22;
+      var blockGap = useFour ? 24 : 28;
+      var startOffsetX = useFour ? -58 : -66;
+
       for (var c = 0; c < cols.length; c += 1) {
         var col = cols[c];
-        svg.appendChild(svgEl('rect', { x: col.x - 84, y: 54, width: 168, height: 122, rx: 14, fill: '#ffffff', stroke: '#cbd5e1', 'stroke-width': 2 }));
+        svg.appendChild(svgEl('rect', { x: col.x - colW / 2, y: 54, width: colW, height: 122, rx: 14, fill: '#ffffff', stroke: '#cbd5e1', 'stroke-width': 2 }));
         svg.appendChild(svgEl('text', { x: col.x, y: 78, 'text-anchor': 'middle', fill: '#334155', 'font-size': 14, 'font-weight': 900 }, col.label + '：' + col.count));
         for (var i = 0; i < col.count; i += 1) {
-          var rx = col.x - 66 + (i % 5) * 28;
-          var ry = 94 + Math.floor(i / 5) * 28;
-          svg.appendChild(svgEl('rect', { x: rx, y: ry, width: 22, height: 22, rx: 5, fill: col.color, stroke: '#ffffff', 'stroke-width': 1.5 }));
+          var rx = col.x + startOffsetX + (i % 5) * blockGap;
+          var ry = 94 + Math.floor(i / 5) * blockGap;
+          svg.appendChild(svgEl('rect', { x: rx, y: ry, width: blockSize, height: blockSize, rx: 5, fill: col.color, stroke: '#ffffff', 'stroke-width': 1.5 }));
         }
       }
     }
 
     ctx.primitives.createSliderLab(controlsEl, {
       label: ip.label || '調整數值看積木變化',
-      min: num(ip.min, 0),
-      max: Math.min(999, num(ip.max, 999)),
-      step: num(ip.step, 10) > 0 ? num(ip.step, 10) : 10,
-      initial: Math.min(999, initial),
+      min: sliderMin,
+      max: sliderMax,
+      step: step,
+      initial: initial,
       format: function (v) { return String(Math.round(v)); },
       onChange: draw,
     });
