@@ -128,6 +128,8 @@ CSV 欄位順序（第一列標題可省略）：
 
 ---
 
-## 授權條款
+## 授權條款與著作權聲明
 
-本專案採用 [MIT License](LICENSE) 授權。
+- 本專案之原創程式碼與自編內容採用 [MIT License](LICENSE) 授權。
+- 第三方辭典／本土語音檔（教育部 **CC BY-ND 3.0 TW**，原樣使用禁止改作）、漢字筆順字庫（Make Me a Hanzi / Arphic Public License）與字型（SIL OFL 1.1）詳見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 本平台為獨立開發之學習輔助工具，**非康軒、南一、翰林、何嘉仁或真平官方教材**；若有任何授權或著作權疑慮，請至 [GitHub Issues](https://github.com/lucifer0427/edu-quiz-play/issues) 回報。

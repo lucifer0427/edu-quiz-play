@@ -1,10 +1,15 @@
 import { ArrowLeft } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { loadLessonPack } from '../data/curriculum/lessonLoader';
+import {
+  findStudyGuideForUnit,
+  loadStudyNotePack,
+} from '../data/curriculum/studyNoteLoader';
 import { useBattleSession } from '../hooks/useBattleSession';
 import { useQuestionAudio } from '../hooks/useQuestionAudio';
 import type { LessonScript } from '../types/lesson';
 import type { BattleMode, Question, Stage } from '../types/quiz';
+import type { UnitStudyGuide } from '../types/studyNote';
 import { resolveLessonForStage } from '../utils/lessonSynthesizer';
 import { playTap } from '../utils/sound';
 import { stopSpeech } from '../utils/speech';
@@ -12,8 +17,8 @@ import { BattleSummary, type BattleResult } from './BattleSummary';
 import { BattleQuestionCard } from './battle/BattleQuestionCard';
 import { BattleStageVisual } from './battle/BattleStageVisual';
 import { BattleTopBar } from './battle/BattleTopBar';
-import { ConceptDrawerModal } from './battle/ConceptDrawerModal';
 import { RetreatConfirmModal } from './battle/RetreatConfirmModal';
+import { StudyGuideDrawer } from './study-guide/StudyGuideDrawer';
 
 export type { BattleResult };
 
@@ -80,6 +85,8 @@ export function BattleArena({
   const [conceptDrawerLoading, setConceptDrawerLoading] = useState(false);
   const [conceptDrawerLesson, setConceptDrawerLesson] =
     useState<LessonScript | null>(null);
+  const [conceptDrawerStudyGuide, setConceptDrawerStudyGuide] =
+    useState<UnitStudyGuide | null>(null);
   const [drawerActiveSteps, setDrawerActiveSteps] = useState<
     Record<string, number>
   >({});
@@ -87,6 +94,7 @@ export function BattleArena({
   const resetConceptDrawer = useCallback(() => {
     setConceptDrawerOpen(false);
     setConceptDrawerLesson(null);
+    setConceptDrawerStudyGuide(null);
     setDrawerActiveSteps({});
   }, []);
 
@@ -128,17 +136,26 @@ export function BattleArena({
     setConceptDrawerLoading(true);
     try {
       const ref = stage.curriculum;
-      const pack =
+      const [pack, notePack] =
         ref && stage.subjectId !== 'custom'
-          ? await loadLessonPack(
-              ref.academicYear,
-              ref.semester,
-              ref.grade,
-              stage.subjectId,
-            )
-          : null;
+          ? await Promise.all([
+              loadLessonPack(
+                ref.academicYear,
+                ref.semester,
+                ref.grade,
+                stage.subjectId,
+              ),
+              loadStudyNotePack(
+                ref.academicYear,
+                ref.semester,
+                ref.grade,
+                stage.subjectId,
+              ).catch(() => null),
+            ])
+          : [null, null];
       if (!session.isMountedRef.current) return;
       setConceptDrawerLesson(resolveLessonForStage(pack, stage).lesson);
+      setConceptDrawerStudyGuide(findStudyGuideForUnit(notePack, stage.id));
     } finally {
       if (session.isMountedRef.current) {
         setConceptDrawerLoading(false);
@@ -323,13 +340,25 @@ export function BattleArena({
         onNext={session.handleNext}
       />
 
-      <ConceptDrawerModal
+      <StudyGuideDrawer
         open={conceptDrawerOpen}
         stageTitle={stage.title}
         stageGrade={session.stageGrade}
         loading={conceptDrawerLoading}
+        studyGuide={conceptDrawerStudyGuide}
         lesson={conceptDrawerLesson}
+        highlightNoteId={(() => {
+          const tags = session.currentQuestion?.tags ?? [];
+          if (!conceptDrawerStudyGuide || tags.length === 0) return undefined;
+          const match = conceptDrawerStudyGuide.cards.find(
+            (c) =>
+              c.type === 'trap_contrast' ||
+              (c.linkedQuestionTags ?? []).some((t) => tags.includes(t)),
+          );
+          return match?.noteId;
+        })()}
         activeSteps={drawerActiveSteps}
+        showZhuyin={effectiveShowZhuyin}
         speechAvailable={audio.speechAvailable}
         speechSlowMode={speechSlowMode}
         onActiveStepChange={(sceneId, stepIdx) =>

@@ -14,7 +14,7 @@ import { GRADE_LABELS, GRADES } from './worldMapConstants';
 
 interface CurriculumFilterBarProps {
   academicYear: number;
-  school: string;
+  school?: string;
   viewMode: MapViewMode;
   activeGrade: Grade;
   activeSemester: Semester;
@@ -64,7 +64,6 @@ interface CurriculumFilterBarProps {
 
 export function CurriculumFilterBar({
   academicYear,
-  school,
   viewMode,
   activeGrade,
   activeSemester,
@@ -138,7 +137,7 @@ export function CurriculumFilterBar({
   return (
     <section
       id="curriculum-stage-section"
-      className="space-y-4 rounded-3xl border-2 border-amber-200 bg-white p-4 shadow-xs sm:p-5"
+      className="space-y-4 rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-[var(--surface-card,#ffffff)] p-4 shadow-[0_1px_3px_rgba(15,23,42,0.06)] sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         {!effectiveSimpleHome ? (
@@ -236,7 +235,7 @@ export function CurriculumFilterBar({
               {!effectiveSimpleHome && (
                 <>
                   <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
-                    115 學年度（108 課綱）· {school} · 共 {gradeSubjectsCount} 科
+                    115 學年度國小課綱進度（非出版社官方教材）· 共 {gradeSubjectsCount} 科
                   </span>
                 <button
                   type="button"

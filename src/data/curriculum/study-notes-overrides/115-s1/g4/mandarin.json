@@ -1,0 +1,65 @@
+{
+  "units": [
+    {
+      "unitId": "115-s1-g4-mandarin-u1-l1",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          { "text": "閱讀說明性文章時，可圈出「" },
+          { "text": "先、再、接著、最後", "cloze": true },
+          { "text": "」等順序連接詞。" }
+        ],
+        [
+          { "text": "段落重點通常藏在段首或段末的" },
+          { "text": "中心句", "cloze": true },
+          { "text": "裡。" }
+        ],
+        [
+          { "text": "整理閱讀筆記時，先用自己的話寫出" },
+          { "text": "因果關係", "cloze": true },
+          { "text": "，理解會更牢固。" }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g4-mandarin-u1-l1-ov-vocab",
+          "type": "vocab_table",
+          "title": "說明文結構與常用轉折詞",
+          "tableHeaders": ["寫作功能", "常用詞語", "閱讀檢視提示"],
+          "tableRows": [
+            [
+              [{ "text": "時間／步驟順序" }],
+              [{ "text": "首先、其次、" }, { "text": "最後", "cloze": true }],
+              [{ "text": "依先後畫出流程箭頭" }]
+            ],
+            [
+              [{ "text": "舉例說明" }],
+              [{ "text": "例如、像是、" }, { "text": "譬如", "cloze": true }],
+              [{ "text": "前一句多為抽象概念" }]
+            ]
+          ],
+          "hanziChars": ["流", "水", "路", "順", "序", "結"],
+          "linkedQuestionTags": ["閱讀理解", "連接詞"]
+        },
+        {
+          "noteId": "note-115-s1-g4-mandarin-u1-l1-ov-trap",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：以偏概全找主旨",
+          "trapExample": {
+            "question": "整理一段介紹河流生態與淨水方法的短文主旨。",
+            "wrongApproach": "只把其中一個小例子（例如「鵝卵石能過濾泥沙」）當成整段的大意。",
+            "correctSteps": [
+              "區分「主要觀點」與「補充例子」。",
+              "刪去細節數字與單一物件名稱，保留整段共同主題。",
+              "確認改寫後能涵蓋整段前後句子。"
+            ],
+            "memoryTip": "主旨看整段屋頂，例子只是屋頂下的柱子！"
+          },
+          "linkedQuestionTags": ["主旨", "閱讀策略"]
+        }
+      ],
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}

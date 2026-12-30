@@ -1,0 +1,2241 @@
+{
+  "packId": "115-s1-g5-math",
+  "schemaVersion": "2026.2",
+  "academicYear": 115,
+  "semester": 1,
+  "grade": 5,
+  "subjectId": "math",
+  "publisher": "翰林",
+  "units": [
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g5-math-u1",
+      "title": "第1章 折線圖",
+      "grade": 5,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "折線圖最適合觀察資料隨"
+          },
+          {
+            "text": "時間先後",
+            "cloze": true
+          },
+          {
+            "text": "的上升、下降或持平變化。"
+          }
+        ],
+        [
+          {
+            "text": "線段越"
+          },
+          {
+            "text": "陡峭",
+            "cloze": true
+          },
+          {
+            "text": "，代表兩個相鄰時間點的變化量越"
+          },
+          {
+            "text": "大",
+            "cloze": true
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "橫軸或縱軸省略中間刻度時，要加上"
+          },
+          {
+            "text": "省略記號（波浪線）",
+            "cloze": true
+          },
+          {
+            "text": "，避免誤判高度比例。"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g5-math-u1-ov-compare",
+          "type": "comparison_table",
+          "title": "折線圖 vs 長條圖選用比較表",
+          "tableHeaders": [
+            "圖表類型",
+            "最適合的情境",
+            "判讀關鍵"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "長條圖"
+                }
+              ],
+              [
+                {
+                  "text": "比較不同類別的"
+                },
+                {
+                  "text": "數量多寡",
+                  "cloze": true
+                }
+              ],
+              [
+                {
+                  "text": "看長條高低"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "折線圖"
+                }
+              ],
+              [
+                {
+                  "text": "追蹤連續時間的"
+                },
+                {
+                  "text": "變化趨勢",
+                  "cloze": true
+                }
+              ],
+              [
+                {
+                  "text": "看線段傾斜方向與陡緩"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "折線圖",
+            "統計圖表"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u1-ov-trap",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：省略記號與刻度單位",
+          "trapExample": {
+            "question": "某地早晨氣溫 22°C、中午 28°C，兩點連成很陡的斜線；縱軸每小格代表 1°C。",
+            "wrongApproach": "直接看畫面覺得線很長就亂猜升高十幾度，沒看縱軸一格代表幾度。",
+            "correctSteps": [
+              "先看縱軸單位與每小格間隔（1°C）。",
+              "分別讀出兩個時間點數值：22°C 與 28°C。",
+              "相減得出實際變化：28 − 22 ＝ 6°C。"
+            ],
+            "memoryTip": "讀圖三步驟：看標題 → 查單位與省略線 → 再算差值！"
+          },
+          "linkedQuestionTags": [
+            "省略記號",
+            "折線圖"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u1-c1",
+          "type": "key_takeaways",
+          "title": "何時該用長條圖？何時用折線圖？",
+          "segments": [
+            {
+              "text": "折線圖是用線段把各個時間點的數值連起來，一眼就能看出資料是變多、變少還是保持平穩。 生活比喻：每天記錄體溫或零用錢存了多少，連成一條線就像記錄成長的路線圖。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "D-5-1",
+            "d-III-1",
+            "折線圖",
+            "製作折線圖",
+            "統計圖選擇",
+            "變化量比較"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u1-c2",
+          "type": "visual_diagram",
+          "title": "何時該用長條圖？何時用折線圖？（互動圖表）",
+          "segments": [
+            {
+              "text": "長條圖比各類別大小；折線圖看隨時間變化趨勢"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u1-s1"
+          },
+          "linkedQuestionTags": [
+            "D-5-1",
+            "d-III-1",
+            "折線圖",
+            "製作折線圖",
+            "統計圖選擇",
+            "變化量比較"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u1-c3",
+          "type": "formula_sheet",
+          "title": "為什麼縱軸會有波浪鋸齒線？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "長條圖比各類別大小"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "折線圖看隨時間變化趨勢"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "線段越陡代表變化越多"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "算出每段相鄰數值差"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "D-5-1",
+            "d-III-1",
+            "折線圖",
+            "製作折線圖",
+            "統計圖選擇",
+            "變化量比較"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u1-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：找變化最大的區間",
+          "trapExample": {
+            "question": "1月到4月氣溫依序是 16℃、18℃、21℃、26℃，哪兩月之間上升最多？",
+            "wrongApproach": "看到 4 月溫度最高（26℃），就誤以為 4 月那段變化一定最大，忘了先算相減的差值。",
+            "correctSteps": [
+              "第 1 步：計算 1→2 月差值：18 - 16 = 2℃",
+              "第 2 步：計算 2→3 月差值：21 - 18 = 3℃",
+              "第 3 步：計算 3→4 月差值：26 - 21 = 5℃，所以 3→4 月上升最多"
+            ],
+            "memoryTip": "長條圖比各類別大小"
+          },
+          "linkedQuestionTags": [
+            "D-5-1",
+            "d-III-1",
+            "折線圖",
+            "製作折線圖",
+            "統計圖選擇",
+            "變化量比較"
+          ]
+        }
+      ],
+      "sourceMode": "curated",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g5-math-u2",
+      "title": "第2章 倍數與因數",
+      "grade": 5,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "倍數＝某數 × 正整數（越乘越大）"
+          }
+        ],
+        [
+          {
+            "text": "因數＝能整除某數的正整數（不會超過原數）"
+          }
+        ],
+        [
+          {
+            "text": "1 "
+          },
+          {
+            "text": "是任何正整數的因數"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：倍數＝某數 × 正整數（越乘越大）"
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：因數＝能整除某數的正整數（不會超過原數）"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g5-math-u2-c1",
+          "type": "key_takeaways",
+          "title": "用跳格看倍數，用整除找因數",
+          "segments": [
+            {
+              "text": "從 "
+            },
+            {
+              "text": "0 "
+            },
+            {
+              "text": "開始每次跳一樣的步長，落點就是倍數；反過來能把大數剛好整除的正整數，就是因數。 生活比喻：把 "
+            },
+            {
+              "text": "12 ",
+              "cloze": true
+            },
+            {
+              "text": "顆糖果剛好平分成幾堆沒有剩下，每堆有幾顆或分成幾堆都是 "
+            },
+            {
+              "text": "12 ",
+              "cloze": true
+            },
+            {
+              "text": "的因數。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-5-3",
+            "n-III-3",
+            "倍數",
+            "因數",
+            "倍數判別",
+            "因倍數關係"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u2-c2",
+          "type": "visual_diagram",
+          "title": "用跳格看倍數，用整除找因數（互動圖表）",
+          "segments": [
+            {
+              "text": "倍數＝某數 × 正整數（越乘越大）；因數＝能整除某數的正整數（不會超過原數）"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u2-s1"
+          },
+          "linkedQuestionTags": [
+            "N-5-3",
+            "n-III-3",
+            "倍數",
+            "因數",
+            "倍數判別",
+            "因倍數關係"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u2-c3",
+          "type": "formula_sheet",
+          "title": "第2章 倍數與因數：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "倍數"
+                }
+              ],
+              [
+                {
+                  "text": "某數 × 正整數（越乘越大）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "因數"
+                }
+              ],
+              [
+                {
+                  "text": "能整除某數的正整數（不會超過原數）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "是任何正整數的因數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "倍數：某數 × 正整數（越乘越大）"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-5-3",
+            "n-III-3",
+            "倍數",
+            "因數",
+            "倍數判別",
+            "因倍數關係"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u2-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：成對列舉因數才不會漏掉",
+          "trapExample": {
+            "question": "找出 18 的所有因數，一共有幾個？",
+            "wrongApproach": "只寫出 2、3、6、9，忘記把「1」和「18 自己」也算進因數裡。",
+            "correctSteps": [
+              "第 1 步：1 × 18 = 18（得到因數 1 與 18）",
+              "第 2 步：2 × 9 = 18（得到因數 2 與 9）",
+              "第 3 步：3 × 6 = 18（得到因數 3 與 6）；下一個 4、5 都無法整除，6 已出現過就完成，共 6 個因數"
+            ],
+            "memoryTip": "倍數＝某數 × 正整數（越乘越大）"
+          },
+          "linkedQuestionTags": [
+            "N-5-3",
+            "n-III-3",
+            "倍數",
+            "因數",
+            "倍數判別",
+            "因倍數關係"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g5-math-u3",
+      "title": "第3章 平面圖形",
+      "grade": 5,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "最短兩邊和 > 最長邊才能圍成三角形"
+          }
+        ],
+        [
+          {
+            "text": "三角形 "
+          },
+          {
+            "text": "3 個",
+            "cloze": true
+          },
+          {
+            "text": "內角和＝"
+          },
+          {
+            "text": "180",
+            "cloze": true
+          },
+          {
+            "text": "°"
+          }
+        ],
+        [
+          {
+            "text": "四邊形 "
+          },
+          {
+            "text": "4 個",
+            "cloze": true
+          },
+          {
+            "text": "內角和＝"
+          },
+          {
+            "text": "360",
+            "cloze": true
+          },
+          {
+            "text": "°"
+          }
+        ],
+        [
+          {
+            "text": "平行四邊形對邊等長、對角相等"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：最短兩邊和 > 最長邊才能圍成三角形"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g5-math-u3-c1",
+          "type": "key_takeaways",
+          "title": "三角形的邊長規則與多邊形內角和",
+          "segments": [
+            {
+              "text": "三條線段要能圍成三角形，必須任意兩邊長度的和都大於第三邊；而三角形內角和永遠是 "
+            },
+            {
+              "text": "180",
+              "cloze": true
+            },
+            {
+              "text": "°，四邊形則是 "
+            },
+            {
+              "text": "360",
+              "cloze": true
+            },
+            {
+              "text": "°。 生活比喻：把兩根短吸管接在一起還比長吸管短或一樣長，就永遠沒辦法在上方碰頭變成三角形。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-5-1",
+            "s-III-5",
+            "三角形邊長關係",
+            "三角形內角和",
+            "四邊形性質",
+            "認識多邊形"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u3-c2",
+          "type": "visual_diagram",
+          "title": "三角形的邊長規則與多邊形內角和（互動圖表）",
+          "segments": [
+            {
+              "text": "最短兩邊和 > 最長邊才能圍成三角形；三角形 "
+            },
+            {
+              "text": "3 個",
+              "cloze": true
+            },
+            {
+              "text": "內角和＝"
+            },
+            {
+              "text": "180",
+              "cloze": true
+            },
+            {
+              "text": "°"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u3-s1"
+          },
+          "linkedQuestionTags": [
+            "S-5-1",
+            "s-III-5",
+            "三角形邊長關係",
+            "三角形內角和",
+            "四邊形性質",
+            "認識多邊形"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u3-c3",
+          "type": "formula_sheet",
+          "title": "第3章 平面圖形：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "最短兩邊和 > 最長邊才能圍成三角形"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "三角形 3 個內角和"
+                }
+              ],
+              [
+                {
+                  "text": "180°"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "四邊形 4 個內角和"
+                }
+              ],
+              [
+                {
+                  "text": "360°"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "平行四邊形對邊等長、對角相等"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-5-1",
+            "s-III-5",
+            "三角形邊長關係",
+            "三角形內角和",
+            "四邊形性質",
+            "認識多邊形"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u3-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：快速檢查三邊能不能圍成三角形",
+          "trapExample": {
+            "question": "長度為 4 cm、5 cm、9 cm 的三根木棒，可以圍成三角形嗎？",
+            "wrongApproach": "看到 4 + 5 = 9 剛好相等，就誤以為「兩邊和等於第三邊」也能圍成三角形。",
+            "correctSteps": [
+              "第 1 步：找出最長邊是 9 cm，其餘兩邊為 4 cm 與 5 cm",
+              "第 2 步：計算最短兩邊的和：4 + 5 = 9 cm",
+              "第 3 步：9 沒有大於 9（只會貼平重疊成一條線），所以不能圍成三角形"
+            ],
+            "memoryTip": "最短兩邊和 > 最長邊才能圍成三角形"
+          },
+          "linkedQuestionTags": [
+            "S-5-1",
+            "s-III-5",
+            "三角形邊長關係",
+            "三角形內角和",
+            "四邊形性質",
+            "認識多邊形"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g5-math-u4",
+      "title": "第4章 公倍數與公因數",
+      "grade": 5,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "公倍數＝兩數共同的倍數（有無限多個）"
+          }
+        ],
+        [
+          {
+            "text": "最小公倍數＝公倍數中最小的正整數"
+          }
+        ],
+        [
+          {
+            "text": "最大公因數＝兩數共同因數中最大的一個"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：公倍數＝兩數共同的倍數（有無限多個）"
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：最小公倍數＝"
+          },
+          {
+            "text": "公倍數中最小的正整數",
+            "cloze": true
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g5-math-u4-c1",
+          "type": "key_takeaways",
+          "title": "兩條跳躍線共同踩到的點就是公倍數",
+          "segments": [
+            {
+              "text": "把兩個數的倍數同時畫在數線上，兩種顏色同時落到的位置就是公倍數，最先遇到的那一個就是最小公倍數！ 生活比喻：公車 A 每 "
+            },
+            {
+              "text": "2 分鐘",
+              "cloze": true
+            },
+            {
+              "text": "發車、公車 B 每 "
+            },
+            {
+              "text": "3 分鐘",
+              "cloze": true
+            },
+            {
+              "text": "發車，每 "
+            },
+            {
+              "text": "6 分鐘",
+              "cloze": true
+            },
+            {
+              "text": "就會同時一起出發。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-5-3",
+            "n-III-3",
+            "最大公因數",
+            "最小公倍數",
+            "公因數",
+            "公倍數"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u4-c2",
+          "type": "visual_diagram",
+          "title": "兩條跳躍線共同踩到的點就是公倍數（互動圖表）",
+          "segments": [
+            {
+              "text": "公倍數＝兩數共同的倍數（有無限多個）；最小公倍數＝"
+            },
+            {
+              "text": "公倍數中最小的正整數",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u4-s1"
+          },
+          "linkedQuestionTags": [
+            "N-5-3",
+            "n-III-3",
+            "最大公因數",
+            "最小公倍數",
+            "公因數",
+            "公倍數"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u4-c3",
+          "type": "formula_sheet",
+          "title": "第4章 公倍數與公因數：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "公倍數"
+                }
+              ],
+              [
+                {
+                  "text": "兩數共同的倍數（有無限多個）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "最小公倍數"
+                }
+              ],
+              [
+                {
+                  "text": "公倍數中最小的正整數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "最大公因數"
+                }
+              ],
+              [
+                {
+                  "text": "兩數共同因數中最大的一個"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "公倍數：兩數共同的倍數（有無限多個）"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-5-3",
+            "n-III-3",
+            "最大公因數",
+            "最小公倍數",
+            "公因數",
+            "公倍數"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u4-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：區分應用題要找公因數還是公倍數",
+          "trapExample": {
+            "question": "把 12 顆紅球與 18 顆藍球平分裝進禮盒，每盒兩種球數量各自一樣，最多可裝幾盒？",
+            "wrongApproach": "看到「最多」就去算最小公倍數 36，結果盒子比球還多，忘了平分是要變小。",
+            "correctSteps": [
+              "第 1 步：題目要把球「平分裝盒」，盒數必須同時整除 12 和 18（找公因數）",
+              "第 2 步：12 的因數有 1, 2, 3, 4, 6, 12；18 的因數有 1, 2, 3, 6, 9, 18",
+              "第 3 步：公因數是 1, 2, 3, 6，題目問「最多幾盒」，答案是最大公因數 6 盒"
+            ],
+            "memoryTip": "公倍數＝兩數共同的倍數（有無限多個）"
+          },
+          "linkedQuestionTags": [
+            "N-5-3",
+            "n-III-3",
+            "最大公因數",
+            "最小公倍數",
+            "公因數",
+            "公倍數"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g5-math-u5",
+      "title": "第5章 立體形體",
+      "grade": 5,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "角柱："
+          },
+          {
+            "text": "2 個",
+            "cloze": true
+          },
+          {
+            "text": "平行底面、側面是長方形"
+          }
+        ],
+        [
+          {
+            "text": "角錐："
+          },
+          {
+            "text": "1 個",
+            "cloze": true
+          },
+          {
+            "text": "底面、側面是三角形"
+          }
+        ],
+        [
+          {
+            "text": "圓柱與圓錐底面都是圓形"
+          }
+        ],
+        [
+          {
+            "text": "球體從任何方向看都是圓形"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：角柱："
+          },
+          {
+            "text": "2 個",
+            "cloze": true
+          },
+          {
+            "text": "平行底面、側面是長方形"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g5-math-u5-c1",
+          "type": "key_takeaways",
+          "title": "角柱與角錐的構造差異",
+          "segments": [
+            {
+              "text": "角柱上下有兩個全等且平行的底面，側面是長方形；角錐只有一個底面，側面是三角形且會尖尖地聚在一個頂點。 生活比喻：角柱像上下一樣寬的鉛筆盒，角錐像只有底部坐地、頂端尖尖的金字塔。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-5-6",
+            "s-III-3",
+            "面的垂直與平行",
+            "S-5-7",
+            "角柱構成要素",
+            "角錐構成要素"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u5-c2",
+          "type": "visual_diagram",
+          "title": "角柱與角錐的構造差異（互動圖表）",
+          "segments": [
+            {
+              "text": "角柱："
+            },
+            {
+              "text": "2 個",
+              "cloze": true
+            },
+            {
+              "text": "平行底面、側面是長方形；角錐："
+            },
+            {
+              "text": "1 個",
+              "cloze": true
+            },
+            {
+              "text": "底面、側面是三角形"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u5-s1"
+          },
+          "linkedQuestionTags": [
+            "S-5-6",
+            "s-III-3",
+            "面的垂直與平行",
+            "S-5-7",
+            "角柱構成要素",
+            "角錐構成要素"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u5-c3",
+          "type": "formula_sheet",
+          "title": "第5章 立體形體：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "角柱"
+                }
+              ],
+              [
+                {
+                  "text": "2 個",
+                  "cloze": true
+                },
+                {
+                  "text": "平行底面、側面是長方形"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "角錐"
+                }
+              ],
+              [
+                {
+                  "text": "1 個",
+                  "cloze": true
+                },
+                {
+                  "text": "底面、側面是三角形"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "圓柱與圓錐底面都是圓形"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "球體從任何方向看都是圓形"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-5-6",
+            "s-III-3",
+            "面的垂直與平行",
+            "S-5-7",
+            "角柱構成要素",
+            "角錐構成要素"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u5-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：用底面邊數推算面、頂點與邊",
+          "trapExample": {
+            "question": "五角柱一共有幾個面、幾個頂點、幾條邊？",
+            "wrongApproach": "把角柱當成角錐，忘記算進「上底面」而少算 1 個面或 5 個頂點。",
+            "correctSteps": [
+              "第 1 步：底面是五邊形（n = 5），五角柱有上下 2 個底面 + 5 個側面 = 7 個面",
+              "第 2 步：上底 5 個頂點 + 下底 5 個頂點 = 10 個頂點（2 × 5）",
+              "第 3 步：上底 5 條邊 + 下底 5 條邊 + 5 條側邊 = 15 條邊（3 × 5）"
+            ],
+            "memoryTip": "角柱：2 個平行底面、側面是長方形"
+          },
+          "linkedQuestionTags": [
+            "S-5-6",
+            "s-III-3",
+            "面的垂直與平行",
+            "S-5-7",
+            "角柱構成要素",
+            "角錐構成要素"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g5-math-u6",
+      "title": "第6章 整數四則運算",
+      "grade": 5,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "1"
+          },
+          {
+            "text": ". 先算小括號裡面"
+          }
+        ],
+        [
+          {
+            "text": "2"
+          },
+          {
+            "text": ". 再從左到右算乘與除"
+          }
+        ],
+        [
+          {
+            "text": "3"
+          },
+          {
+            "text": ". 最後從左到右算加與減"
+          }
+        ],
+        [
+          {
+            "text": "分配律：(a + b) × c ="
+          },
+          {
+            "text": "a × c + b × c",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "找出兩邊相同的乘數"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g5-math-u6-c1",
+          "type": "key_takeaways",
+          "title": "三步驟併式順序與分配律",
+          "segments": [
+            {
+              "text": "在四則運算的併式中，永遠遵守"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "先算括號內、再算乘與除、最後算加減",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "；同層級則由左往右計算。 生活比喻：括號就像 VIP 通行證，無論裡面是加還是減，都要讓它先算！"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-5-2",
+            "R-5-1",
+            "n-III-2",
+            "三步驟四則運算",
+            "R-5-2",
+            "r-III-1"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u6-c2",
+          "type": "visual_diagram",
+          "title": "三步驟併式順序與分配律（互動圖表）",
+          "segments": [
+            {
+              "text": "1"
+            },
+            {
+              "text": ". 先算小括號裡面；"
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": ". 再從左到右算乘與除"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u6-s1"
+          },
+          "linkedQuestionTags": [
+            "N-5-2",
+            "R-5-1",
+            "n-III-2",
+            "三步驟四則運算",
+            "R-5-2",
+            "r-III-1"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u6-c3",
+          "type": "formula_sheet",
+          "title": "連續除以兩個數，可以先乘起來再除",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "1"
+                },
+                {
+                  "text": ". 先算小括號裡面"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "2"
+                },
+                {
+                  "text": ". 再從左到右算乘與除"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "3"
+                },
+                {
+                  "text": ". 最後從左到右算加與減"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "分配律"
+                }
+              ],
+              [
+                {
+                  "text": "(a + b) × c ："
+                },
+                {
+                  "text": "a × c + b × c",
+                  "cloze": true
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-5-2",
+            "R-5-1",
+            "n-III-2",
+            "三步驟四則運算",
+            "R-5-2",
+            "r-III-1"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u6-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：用分配律把算式變好算",
+          "trapExample": {
+            "question": "如何快速計算 37 × 6 + 37 × 4？",
+            "wrongApproach": "沒有遵守先乘除後加減而先算 6 + 37，或者提出 37 後忘記把 6 和 4 加上括號。",
+            "correctSteps": [
+              "第 1 步：發現兩項都有共同乘數「37」",
+              "第 2 步：運用分配律合併：37 × (6 + 4)",
+              "第 3 步：先算括號 6 + 4 = 10，最後 37 × 10 = 370"
+            ],
+            "memoryTip": "1. 先算小括號裡面"
+          },
+          "linkedQuestionTags": [
+            "N-5-2",
+            "R-5-1",
+            "n-III-2",
+            "三步驟四則運算",
+            "R-5-2",
+            "r-III-1"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g5-math-u7",
+      "title": "第7章 擴、約分與加減",
+      "grade": 5,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "擴分：分子分母同乘一個不為 "
+          },
+          {
+            "text": "0 "
+          },
+          {
+            "text": "的數"
+          }
+        ],
+        [
+          {
+            "text": "約分：分子分母同除以一個公因數"
+          }
+        ],
+        [
+          {
+            "text": "通分：先擴分成同分母再比大小或加減"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：擴分：分子分母同乘一個不為 "
+          },
+          {
+            "text": "0 "
+          },
+          {
+            "text": "的數"
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：約分：分子分母同除以一個公因數"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g5-math-u7-c1",
+          "type": "key_takeaways",
+          "title": "擴分與約分：切得更細，但總量完全一樣",
+          "segments": [
+            {
+              "text": "把分子和分母同時乘以相同的整數叫做擴分；雖然分成的份數變多，但著色的長度與原來一模一樣！ 生活比喻：半塊大披薩切 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "刀變成兩小塊（"
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "4"
+            },
+            {
+              "text": "），合起來吃的份量還是原本的 "
+            },
+            {
+              "text": "1"
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "2 個",
+              "cloze": true
+            },
+            {
+              "text": "披薩。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-5-4",
+            "n-III-4",
+            "擴分",
+            "約分",
+            "通分與比較",
+            "異分母分數加法"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u7-c2",
+          "type": "visual_diagram",
+          "title": "擴分與約分：切得更細，但總量完全一樣（互動圖表）",
+          "segments": [
+            {
+              "text": "擴分：分子分母同乘一個不為 0 的數；約分："
+            },
+            {
+              "text": "分子分母同除以一個公因數",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u7-s1"
+          },
+          "linkedQuestionTags": [
+            "N-5-4",
+            "n-III-4",
+            "擴分",
+            "約分",
+            "通分與比較",
+            "異分母分數加法"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u7-c3",
+          "type": "formula_sheet",
+          "title": "第7章 擴、約分與加減：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "擴分"
+                }
+              ],
+              [
+                {
+                  "text": "分子分母同乘一個不為 "
+                },
+                {
+                  "text": "0 "
+                },
+                {
+                  "text": "的數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "約分"
+                }
+              ],
+              [
+                {
+                  "text": "分子分母同除以一個公因數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "通分"
+                }
+              ],
+              [
+                {
+                  "text": "先擴分成同分母再比大小或加減"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "擴分：分子分母同乘一個不為 "
+                },
+                {
+                  "text": "0 "
+                },
+                {
+                  "text": "的數"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-5-4",
+            "n-III-4",
+            "擴分",
+            "約分",
+            "通分與比較",
+            "異分母分數加法"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u7-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：異分母分數加減：先通分再加減分子",
+          "trapExample": {
+            "question": "計算 1/2 + 1/3 的正確答案是多少？",
+            "wrongApproach": "忘記通分，直接把分子加分子、分母加分母，寫成錯的 2/5。",
+            "correctSteps": [
+              "第 1 步：2 和 3 的最小公倍數是 6，把分母都通分為 6",
+              "第 2 步：擴分兩分數：1/2 = 3/6，1/3 = 2/6",
+              "第 3 步：同分母相加，分母維持 6，分子 3 + 2 = 5，答案為 5/6"
+            ],
+            "memoryTip": "擴分：分子分母同乘一個不為 0 的數"
+          },
+          "linkedQuestionTags": [
+            "N-5-4",
+            "n-III-4",
+            "擴分",
+            "約分",
+            "通分與比較",
+            "異分母分數加法"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g5-math-u8",
+      "title": "第8章 面積",
+      "grade": 5,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "平行四邊形面積＝"
+          },
+          {
+            "text": "底 × 高",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "三角形面積＝底 × 高 ÷ "
+          },
+          {
+            "text": "2"
+          }
+        ],
+        [
+          {
+            "text": "梯形面積＝(上底 + 下底) × 高 ÷ "
+          },
+          {
+            "text": "2"
+          }
+        ],
+        [
+          {
+            "text": "高必須與底垂直"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：平行四邊形面積＝"
+          },
+          {
+            "text": "底 × 高",
+            "cloze": true
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g5-math-u8-c1",
+          "type": "key_takeaways",
+          "title": "切割拼湊看懂面積公式",
+          "segments": [
+            {
+              "text": "平行四邊形沿高切下三角形補到另一側就變成長方形，所以面積＝底 × 高；而三角形正好是平行四邊形的一半！ 生活比喻：兩張完全一樣的三角形紙板倒過來拼在一起，剛好會變成一個平行四邊形。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-5-2",
+            "s-III-1",
+            "平行四邊形面積",
+            "三角形面積",
+            "梯形面積",
+            "梯形面積反推"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u8-c2",
+          "type": "visual_diagram",
+          "title": "切割拼湊看懂面積公式（互動圖表）",
+          "segments": [
+            {
+              "text": "平行四邊形面積＝底 × 高；三角形面積＝"
+            },
+            {
+              "text": "底 × 高 ÷ 2",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u8-s1"
+          },
+          "linkedQuestionTags": [
+            "S-5-2",
+            "s-III-1",
+            "平行四邊形面積",
+            "三角形面積",
+            "梯形面積",
+            "梯形面積反推"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u8-c3",
+          "type": "formula_sheet",
+          "title": "第8章 面積：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "平行四邊形面積"
+                }
+              ],
+              [
+                {
+                  "text": "底 × 高"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "三角形面積"
+                }
+              ],
+              [
+                {
+                  "text": "底 × 高 ÷ "
+                },
+                {
+                  "text": "2"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "梯形面積"
+                }
+              ],
+              [
+                {
+                  "text": "(上底 + 下底) × 高 ÷ "
+                },
+                {
+                  "text": "2"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "高必須與底垂直"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-5-2",
+            "s-III-1",
+            "平行四邊形面積",
+            "三角形面積",
+            "梯形面積",
+            "梯形面積反推"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u8-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：三角形與梯形別忘了「÷ 2」",
+          "trapExample": {
+            "question": "底為 8 cm、高為 5 cm 的三角形，面積是多少平方公分？",
+            "wrongApproach": "算完 8 × 5 = 40 就直接當成答案，忘記三角形與梯形最後必須除以 2。",
+            "correctSteps": [
+              "第 1 步：確認對應的底是 8 cm、垂直的高是 5 cm",
+              "第 2 步：先乘出同底同高平行四邊形面積：8 × 5 = 40",
+              "第 3 步：三角形是平行四邊形的一半，記得除以 2：40 ÷ 2 = 20 平方公分"
+            ],
+            "memoryTip": "平行四邊形面積＝底 × 高"
+          },
+          "linkedQuestionTags": [
+            "S-5-2",
+            "s-III-1",
+            "平行四邊形面積",
+            "三角形面積",
+            "梯形面積",
+            "梯形面積反推"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g5-math-u9",
+      "title": "第9章 乘以幾分之一",
+      "grade": 5,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "整數相除：a ÷ b ="
+          },
+          {
+            "text": "a/b",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "被除數寫分子、除數寫分母"
+          }
+        ],
+        [
+          {
+            "text": "整數 × 1/n ＝"
+          },
+          {
+            "text": "整數 ÷ n",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：整數相除：a ÷ b ="
+          },
+          {
+            "text": "a/b",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：被除數寫分子、除數寫分母"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g5-math-u9-c1",
+          "type": "key_takeaways",
+          "title": "除法變分數，乘以 1/n 就是除以 n",
+          "segments": [
+            {
+              "text": "把 "
+            },
+            {
+              "text": "3 "
+            },
+            {
+              "text": "塊餅平分給 "
+            },
+            {
+              "text": "4 "
+            },
+            {
+              "text": "人，每人分到 "
+            },
+            {
+              "text": "3 "
+            },
+            {
+              "text": "÷ "
+            },
+            {
+              "text": "4 "
+            },
+            {
+              "text": "= "
+            },
+            {
+              "text": "3"
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "4 "
+            },
+            {
+              "text": "塊；而求 "
+            },
+            {
+              "text": "20 ",
+              "cloze": true
+            },
+            {
+              "text": "顆糖果的 "
+            },
+            {
+              "text": "1"
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "4"
+            },
+            {
+              "text": "，其實就是把 "
+            },
+            {
+              "text": "20 ",
+              "cloze": true
+            },
+            {
+              "text": "平分 "
+            },
+            {
+              "text": "4 "
+            },
+            {
+              "text": "份，即 "
+            },
+            {
+              "text": "20 ",
+              "cloze": true
+            },
+            {
+              "text": "÷ "
+            },
+            {
+              "text": "4"
+            },
+            {
+              "text": "。 生活比喻：拿一半的零用錢（× "
+            },
+            {
+              "text": "1"
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": "）跟把零用錢平分成兩份（÷ "
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": "），拿到手的金額完全一樣。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-5-6",
+            "n-III-6",
+            "分數表示除法",
+            "N-5-5",
+            "整數乘以單位分數",
+            "乘以1/2與除以2"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u9-c2",
+          "type": "visual_diagram",
+          "title": "除法變分數，乘以 1/n 就是除以 n（互動圖表）",
+          "segments": [
+            {
+              "text": "整數相除：a ÷ b = a/b；被除數寫分子、除數寫分母"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u9-s1"
+          },
+          "linkedQuestionTags": [
+            "N-5-6",
+            "n-III-6",
+            "分數表示除法",
+            "N-5-5",
+            "整數乘以單位分數",
+            "乘以1/2與除以2"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u9-c3",
+          "type": "formula_sheet",
+          "title": "第9章 乘以幾分之一：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "整數相除"
+                }
+              ],
+              [
+                {
+                  "text": "a ÷ b ："
+                },
+                {
+                  "text": "a/b",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "被除數寫分子、除數寫分母"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "整數 × 1/n"
+                }
+              ],
+              [
+                {
+                  "text": "整數 ÷ n"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "整數相除：a ÷ b ："
+                },
+                {
+                  "text": "a/b",
+                  "cloze": true
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-5-6",
+            "n-III-6",
+            "分數表示除法",
+            "N-5-5",
+            "整數乘以單位分數",
+            "乘以1/2與除以2"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u9-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：分清楚「誰除以誰」",
+          "trapExample": {
+            "question": "將 3 公尺的彩帶平分給 5 位同學，每人分到幾公尺？20 元的 1/4 是幾元？",
+            "wrongApproach": "看到 3 與 5 隨意擺放，把「3 ÷ 5」寫成反過來的「5/3 公尺」。",
+            "correctSteps": [
+              "第 1 步：被平分的是 3 公尺彩帶，分給 5 人，列式為 3 ÷ 5",
+              "第 2 步：直接改寫為分數表示結果：3/5 公尺",
+              "第 3 步：求 20 的 1/4 倍，就是 20 × 1/4 = 20 ÷ 4 = 5 元"
+            ],
+            "memoryTip": "整數相除：a ÷ b = a/b"
+          },
+          "linkedQuestionTags": [
+            "N-5-6",
+            "n-III-6",
+            "分數表示除法",
+            "N-5-5",
+            "整數乘以單位分數",
+            "乘以1/2與除以2"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g5-math-u10",
+      "title": "第10章 扇形",
+      "grade": 5,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "扇形＝兩條半徑 ＋ 一段圓弧"
+          }
+        ],
+        [
+          {
+            "text": "頂點一定位在圓心上"
+          }
+        ],
+        [
+          {
+            "text": "一個完整的圓＝"
+          },
+          {
+            "text": "360",
+            "cloze": true
+          },
+          {
+            "text": "°"
+          }
+        ],
+        [
+          {
+            "text": "圓心角 ÷ "
+          },
+          {
+            "text": "360",
+            "cloze": true
+          },
+          {
+            "text": "°＝幾分之幾圓"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：扇形＝兩條半徑 ＋ 一段圓弧"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g5-math-u10-c1",
+          "type": "key_takeaways",
+          "title": "扇形的三要素與圓心角",
+          "segments": [
+            {
+              "text": "由圓心出發的兩條半徑，加上圓周上的一段圓弧所圍成的圖形叫做扇形；整個圓的圓心角合起來是 "
+            },
+            {
+              "text": "360",
+              "cloze": true
+            },
+            {
+              "text": "°。 生活比喻：從圓心切下來的一片比薩就是扇形，尖端必須剛好對準圓心才算喔！"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-5-3",
+            "s-III-2",
+            "認識扇形",
+            "圓心角與幾分之幾圓",
+            "幾分之幾圓",
+            "圓心角應用"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u10-c2",
+          "type": "visual_diagram",
+          "title": "扇形的三要素與圓心角（互動圖表）",
+          "segments": [
+            {
+              "text": "扇形＝兩條半徑 ＋ 一段圓弧；頂點一定位在圓心上"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u10-s1"
+          },
+          "linkedQuestionTags": [
+            "S-5-3",
+            "s-III-2",
+            "認識扇形",
+            "圓心角與幾分之幾圓",
+            "幾分之幾圓",
+            "圓心角應用"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u10-c3",
+          "type": "formula_sheet",
+          "title": "第10章 扇形：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "扇形"
+                }
+              ],
+              [
+                {
+                  "text": "兩條半徑 ＋ 一段圓弧"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "頂點一定位在圓心上"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "一個完整的圓"
+                }
+              ],
+              [
+                {
+                  "text": "360°"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "圓心角 ÷ 360°"
+                }
+              ],
+              [
+                {
+                  "text": "幾分之幾圓"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-5-3",
+            "s-III-2",
+            "認識扇形",
+            "圓心角與幾分之幾圓",
+            "幾分之幾圓",
+            "圓心角應用"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u10-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：圓心角與幾分之幾圓互換",
+          "trapExample": {
+            "question": "一個 1/6 圓的扇形，它的圓心角是多少度？",
+            "wrongApproach": "把平角 180° 或直角 90° 當成一整個圓，導致算成 180 ÷ 6 = 30°。",
+            "correctSteps": [
+              "第 1 步：記住一個完整的圓有 360°",
+              "第 2 步：把 360° 平分成 6 等份：360° × 1/6 = 360° ÷ 6",
+              "第 3 步：算出圓心角為 60°"
+            ],
+            "memoryTip": "扇形＝兩條半徑 ＋ 一段圓弧"
+          },
+          "linkedQuestionTags": [
+            "S-5-3",
+            "s-III-2",
+            "認識扇形",
+            "圓心角與幾分之幾圓",
+            "幾分之幾圓",
+            "圓心角應用"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
+import { ChevronDown, ChevronUp, Users } from 'lucide-react';
 import { getAllInteractiveExplainers } from '../data/curriculum/papermorphManifest';
 import { useWorldMapData } from '../hooks/useWorldMapData';
 import type { LessonScript } from '../types/lesson';
@@ -8,12 +9,11 @@ import {
   type SpellingWordItem,
 } from '../utils/englishSpelling';
 import { playTap } from '../utils/sound';
-import { DailyMissionCard } from './DailyMissionCard';
+import { ActionFirstHero } from './world-map/ActionFirstHero';
 import { ClassicStageList } from './world-map/ClassicStageList';
 import { CurriculumFilterBar } from './world-map/CurriculumFilterBar';
 import { CurriculumStageList } from './world-map/CurriculumStageList';
 import { FamilyEffortWall } from './world-map/FamilyEffortWall';
-import { HeroOverviewBanner } from './world-map/HeroOverviewBanner';
 import { InteractiveExplainerList } from './world-map/InteractiveExplainerList';
 import { LowGradeFocusHome } from './world-map/LowGradeFocusHome';
 import { GRADE_LABELS } from './world-map/worldMapConstants';
@@ -26,6 +26,7 @@ interface WorldMapProps {
   activeProfileId?: string;
   onStartStage: (stage: Stage) => void;
   onStartLesson?: (lesson: LessonScript, stage: Stage) => void;
+  onOpenStudyGuide?: (stage: Stage) => void;
   onPracticeHanzi?: (stage: Stage) => void;
   onGoWrongBook: () => void;
   onGoExamReview?: () => void;
@@ -66,6 +67,7 @@ export function WorldMap({
   activeProfileId,
   onStartStage,
   onStartLesson,
+  onOpenStudyGuide,
   onPracticeHanzi,
   onGoWrongBook,
   onGoExamReview,
@@ -76,7 +78,6 @@ export function WorldMap({
   onOpenWeeklyReport,
   onOpenCertificate,
   onGoTeacher,
-  onUpdateDailyGoal,
   onUpdatePreferences,
   onUpdateMapFilter,
 }: WorldMapProps) {
@@ -84,6 +85,7 @@ export function WorldMap({
   const interactiveCount = getAllInteractiveExplainers().length;
   const [interactiveOnly, setInteractiveOnly] = useState(false);
   const [toolsDrawerOpen, setToolsDrawerOpen] = useState(false);
+  const [familyWallExpanded, setFamilyWallExpanded] = useState(false);
   const [localSimpleHome, setLocalSimpleHome] = useState<boolean | undefined>(
     undefined,
   );
@@ -127,22 +129,7 @@ export function WorldMap({
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-6">
-      <HeroOverviewBanner
-        selectedAvatarId={progress.selectedAvatarId}
-        nickname={progress.nickname}
-        focusMode={progress.focusMode}
-        level={data.levelInfo.level}
-        levelTitle={data.levelInfo.title}
-        viewMode={data.viewMode}
-        classicSubjectFilter={data.classicSubjectFilter}
-        curriculumShortName={data.curriculumMeta.shortName}
-        scopedStars={data.scopedStars}
-        maxScopedStars={data.maxScopedStars}
-        accuracy={data.accuracy}
-        totalCorrect={progress.totalCorrect}
-      />
-
+    <div className="mx-auto max-w-6xl space-y-5 px-4 py-5">
       {effectiveSimpleHome ? (
         <LowGradeFocusHome
           activeGrade={data.activeGrade}
@@ -168,37 +155,65 @@ export function WorldMap({
         />
       ) : (
         <>
-          <DailyMissionCard
-            todayStats={data.todayStats}
+          <ActionFirstHero
+            selectedAvatarId={progress.selectedAvatarId}
+            nickname={progress.nickname}
+            focusMode={progress.focusMode}
+            level={data.levelInfo.level}
+            levelTitle={data.levelInfo.title}
             activeGradeLabel={GRADE_LABELS[data.activeGrade]}
             activeSemester={data.activeSemester}
             subjectShortName={data.curriculumMeta.shortName}
+            scopedStars={data.scopedStars}
+            maxScopedStars={data.maxScopedStars}
+            accuracy={data.accuracy}
+            todayStats={data.todayStats}
             dueWrongCount={data.dueWrongCount}
-            totalWrongCount={progress.wrongQuestionIds.length}
             recommendedNext={data.recommendedNext}
-            isLoadingStages={data.packLoading}
             examSprint={data.examSprint}
             onStartStage={onStartStage}
             onStartLesson={onStartLesson}
+            onOpenStudyGuide={onOpenStudyGuide}
             onGoWrongBook={onGoWrongBook}
             onGoExamReview={onGoExamReview}
-            onGoHanzi={onGoHanzi}
             onOpenCertificate={onOpenCertificate}
-            onUpdateDailyGoal={onUpdateDailyGoal}
           />
+
           {profiles && profiles.length >= 2 && (
-            <FamilyEffortWall
-              profiles={profiles}
-              activeProfileId={activeProfileId}
-              activeProgress={progress}
-            />
+            <div className="space-y-2">
+              <button
+                type="button"
+                aria-expanded={familyWallExpanded}
+                onClick={() => {
+                  playTap();
+                  setFamilyWallExpanded((prev) => !prev);
+                }}
+                className="flex min-h-[40px] w-full items-center justify-between rounded-xl border border-[var(--border-subtle,#e5e0d5)] bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:bg-[var(--surface-subtle,#f3f0e8)]/60"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Users className="h-4 w-4 text-emerald-700" />
+                  <span>家庭努力牆（{profiles.length} 位成員）</span>
+                </span>
+                {familyWallExpanded ? (
+                  <ChevronUp className="h-4 w-4 text-slate-500" />
+                ) : (
+                  <ChevronDown className="h-4 w-4 text-slate-500" />
+                )}
+              </button>
+              {familyWallExpanded && (
+                <FamilyEffortWall
+                  profiles={profiles}
+                  activeProfileId={activeProfileId}
+                  activeProgress={progress}
+                />
+              )}
+            </div>
           )}
         </>
       )}
 
       <CurriculumFilterBar
         academicYear={data.catalog.academicYear}
-        school={data.catalog.school}
         viewMode={data.viewMode}
         activeGrade={data.activeGrade}
         activeSemester={data.activeSemester}
@@ -245,6 +260,7 @@ export function WorldMap({
           progress={progress}
           onStartStage={onStartStage}
           onStartLesson={onStartLesson}
+          onOpenStudyGuide={onOpenStudyGuide}
           onGoTeacher={onGoTeacher}
         />
       ) : (
@@ -267,6 +283,7 @@ export function WorldMap({
           onPracticeStageSpelling={handlePracticeStageSpelling}
           onStartStage={onStartStage}
           onStartLesson={onStartLesson}
+          onOpenStudyGuide={onOpenStudyGuide}
           onPracticeHanzi={onPracticeHanzi}
         />
       )}
@@ -279,7 +296,7 @@ export function WorldMap({
               aria-live="polite"
               className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-xs"
             >
-              <div className="flex items-center gap-3 rounded-2xl border-2 border-violet-200 bg-white px-5 py-4 text-sm font-black text-slate-800 shadow-xl">
+              <div className="flex items-center gap-3 rounded-2xl border border-violet-200 bg-white px-5 py-4 text-sm font-black text-slate-800 shadow-xl">
                 <span className="h-5 w-5 animate-spin rounded-full border-2 border-violet-500 border-t-transparent" />
                 <span>載入英語聽音拼字積木中⋯</span>
               </div>

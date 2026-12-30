@@ -12,6 +12,7 @@ import type {
 } from '../../types/quiz';
 import type { SpellingWordItem } from '../../utils/englishSpelling';
 import { resolveLessonForStage } from '../../utils/lessonSynthesizer';
+import { computeUnitMastery } from '../../utils/mastery';
 import { playTap } from '../../utils/sound';
 import { StageCard } from '../StageCard';
 import { GRADE_LABELS } from './worldMapConstants';
@@ -33,6 +34,7 @@ interface CurriculumStageListProps {
   onPracticeStageSpelling: (stage: Stage) => void;
   onStartStage: (stage: Stage) => void;
   onStartLesson?: (lesson: LessonScript, stage: Stage) => void;
+  onOpenStudyGuide?: (stage: Stage) => void;
   onPracticeHanzi?: (stage: Stage) => void;
 }
 
@@ -53,15 +55,16 @@ export function CurriculumStageList({
   onPracticeStageSpelling,
   onStartStage,
   onStartLesson,
+  onOpenStudyGuide,
   onPracticeHanzi,
 }: CurriculumStageListProps) {
   const CurriculumIcon = curriculumMeta.icon;
 
   return (
     <section className="space-y-5">
-      <div
-        className={`rounded-3xl border-2 bg-gradient-to-br p-5 shadow-xs ${curriculumMeta.borderClass} ${curriculumMeta.cardBgClass}`}
-      >
+      <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-[var(--surface-card,#ffffff)] shadow-[0_1px_3px_rgba(15,23,42,0.06)]">
+        <div className={`h-1 w-full ${curriculumMeta.topBarClass}`} />
+        <div className="p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <div
@@ -139,6 +142,7 @@ export function CurriculumStageList({
               )}
           </div>
         </div>
+        </div>
       </div>
 
       {stagesByUnit.unmapped.length > 0 && (
@@ -151,6 +155,11 @@ export function CurriculumStageList({
             const lessonCompleted = Boolean(
               progress.completedLessonIds?.includes(lesson.lessonId),
             );
+            const mastery = computeUnitMastery(
+              stage.id,
+              lesson.lessonId,
+              progress,
+            );
             return (
               <StageCard
                 key={stage.id}
@@ -159,8 +168,10 @@ export function CurriculumStageList({
                 lesson={lesson}
                 isCuratedLesson={isCurated}
                 lessonCompleted={lessonCompleted}
+                mastery={mastery}
                 onStartStage={onStartStage}
                 onStartLesson={onStartLesson}
+                onOpenStudyGuide={onOpenStudyGuide}
                 onPracticeHanzi={onPracticeHanzi}
                 onPracticeSpelling={
                   activeCurriculumSubject === 'english'
@@ -213,6 +224,11 @@ export function CurriculumStageList({
                 const lessonCompleted = Boolean(
                   progress.completedLessonIds?.includes(lesson.lessonId),
                 );
+                const mastery = computeUnitMastery(
+                  stage.id,
+                  lesson.lessonId,
+                  progress,
+                );
                 return (
                   <StageCard
                     key={stage.id}
@@ -221,8 +237,10 @@ export function CurriculumStageList({
                     lesson={lesson}
                     isCuratedLesson={isCurated}
                     lessonCompleted={lessonCompleted}
+                    mastery={mastery}
                     onStartStage={onStartStage}
                     onStartLesson={onStartLesson}
+                    onOpenStudyGuide={onOpenStudyGuide}
                     onPracticeHanzi={onPracticeHanzi}
                     onPracticeSpelling={
                       activeCurriculumSubject === 'english'

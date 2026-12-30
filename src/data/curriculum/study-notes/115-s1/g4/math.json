@@ -1,0 +1,2829 @@
+{
+  "packId": "115-s1-g4-math",
+  "schemaVersion": "2026.2",
+  "academicYear": 115,
+  "semester": 1,
+  "grade": 4,
+  "subjectId": "math",
+  "publisher": "翰林",
+  "units": [
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g4-math-u1",
+      "title": "第1章 一億以內的數",
+      "grade": 4,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "大數讀寫要先以「"
+          },
+          {
+            "text": "四位一節",
+            "cloze": true
+          },
+          {
+            "text": "」分組：個節、萬節、億節。"
+          }
+        ],
+        [
+          {
+            "text": "10 個一萬＝"
+          },
+          {
+            "text": "十萬",
+            "cloze": true
+          },
+          {
+            "text": "；10 個一千萬＝"
+          },
+          {
+            "text": "一億",
+            "cloze": true
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "讀大數時，每一節結尾的 0 "
+          },
+          {
+            "text": "不讀出來",
+            "cloze": true
+          },
+          {
+            "text": "，節中連續的 0 只讀一個零。"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g4-math-u1-ov-formula",
+          "type": "formula_sheet",
+          "title": "萬級與億級分節速查表",
+          "tableHeaders": [
+            "級別名稱",
+            "包含的位值（由左至右）"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "億節"
+                }
+              ],
+              [
+                {
+                  "text": "千億、百億、十億、"
+                },
+                {
+                  "text": "億",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "萬節"
+                }
+              ],
+              [
+                {
+                  "text": "千萬、百萬、十萬、"
+                },
+                {
+                  "text": "萬",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "個節"
+                }
+              ],
+              [
+                {
+                  "text": "千、百、十、"
+                },
+                {
+                  "text": "個",
+                  "cloze": true
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "大數",
+            "位值",
+            "一億以內"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u1-ov-trap",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：跨節補 0",
+          "trapExample": {
+            "question": "把「三百零五萬四百」寫成阿拉伯數字。",
+            "wrongApproach": "只寫出「305」和「400」接在一起，變成少了一位的 305400。",
+            "correctSteps": [
+              "先切分萬節「三百零五」寫成 305。",
+              "確認個節一定要湊滿四位：「四百」補千位 0 寫成 0400。",
+              "合起來就是 3050400。"
+            ],
+            "memoryTip": "遇到「萬」畫一條斜線，萬線右邊一定要剛好 4 位數！"
+          },
+          "linkedQuestionTags": [
+            "補0",
+            "萬節"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u1-c1",
+          "type": "key_takeaways",
+          "title": "四個位數一級，大數讀寫不迷路",
+          "segments": [
+            {
+              "text": "從右邊個位開始，每四位畫一條分隔線分成"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "個級",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "和"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "萬級",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "，就能輕鬆讀寫到一億以內的大數。 生活比喻：把八位數想成兩間四房公寓：右邊住個級四位數，左邊住萬級四位數，中間用「萬」字當門牌分隔。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "n-II-1",
+            "大數讀寫",
+            "位值",
+            "位值化聚",
+            "大數比較",
+            "n-II-2"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u1-c2",
+          "type": "visual_diagram",
+          "title": "四個位數一級，大數讀寫不迷路（互動圖表）",
+          "segments": [
+            {
+              "text": "個級：千、百、十、個；萬級："
+            },
+            {
+              "text": "千萬、百萬、十萬、萬",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u1-s1"
+          },
+          "linkedQuestionTags": [
+            "n-II-1",
+            "大數讀寫",
+            "位值",
+            "位值化聚",
+            "大數比較",
+            "n-II-2"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u1-c3",
+          "type": "formula_sheet",
+          "title": "比位數、比高位，末尾四個 0 可先看成「萬」",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "個級"
+                }
+              ],
+              [
+                {
+                  "text": "千、百、十、個"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "萬級"
+                }
+              ],
+              [
+                {
+                  "text": "千萬、百萬、十萬、萬"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "10 個",
+                  "cloze": true
+                },
+                {
+                  "text": "一千萬就是一億"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "先找「萬」字畫分隔線"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "n-II-1",
+            "大數讀寫",
+            "位值",
+            "位值化聚",
+            "大數比較",
+            "n-II-2"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u1-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：分級寫出大數的正確步驟",
+          "trapExample": {
+            "question": "把「三千零八十萬零五百」寫成阿拉伯數字。",
+            "wrongApproach": "直接寫成 3080500，把個級的「0500」少寫一個 0，變成只有七位數。",
+            "correctSteps": [
+              "第 1 步：圈出「萬」字，前面是「三千零八十」，寫成萬級 3080",
+              "第 2 步：萬字後面是「零五百」，寫成四位數個級 0500",
+              "第 3 步：兩級合併起來，寫作 30800500"
+            ],
+            "memoryTip": "個級：千、百、十、個"
+          },
+          "linkedQuestionTags": [
+            "n-II-1",
+            "大數讀寫",
+            "位值",
+            "位值化聚",
+            "大數比較",
+            "n-II-2"
+          ]
+        }
+      ],
+      "sourceMode": "curated",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g4-math-u2",
+      "title": "第2章 乘法",
+      "grade": 4,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "十位去乘，結果對齊十位"
+          }
+        ],
+        [
+          {
+            "text": "百位去乘，結果對齊百位"
+          }
+        ],
+        [
+          {
+            "text": "末尾 "
+          },
+          {
+            "text": "0 "
+          },
+          {
+            "text": "先拿掉相乘再補回"
+          }
+        ],
+        [
+          {
+            "text": "4 "
+          },
+          {
+            "text": "× "
+          },
+          {
+            "text": "25 ",
+            "cloze": true
+          },
+          {
+            "text": "本身就有 "
+          },
+          {
+            "text": "2 個",
+            "cloze": true
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "0"
+          }
+        ],
+        [
+          {
+            "text": "額外再補 "
+          },
+          {
+            "text": "400 ",
+            "cloze": true
+          },
+          {
+            "text": "與 "
+          },
+          {
+            "text": "250 ",
+            "cloze": true
+          },
+          {
+            "text": "的 "
+          },
+          {
+            "text": "3 個",
+            "cloze": true
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "0"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g4-math-u2-c1",
+          "type": "key_takeaways",
+          "title": "直式對齊與末尾有 0 的乘法規律",
+          "segments": [
+            {
+              "text": "乘以二、三位數時，十位和百位乘出來的部分積要記得對齊各自的位值；整十整百相乘則可先算非零數字再補 "
+            },
+            {
+              "text": "0"
+            },
+            {
+              "text": "。 生活比喻：計算 "
+            },
+            {
+              "text": "240 ",
+              "cloze": true
+            },
+            {
+              "text": "× "
+            },
+            {
+              "text": "3500 ",
+              "cloze": true
+            },
+            {
+              "text": "就像先把後面的 "
+            },
+            {
+              "text": "0 "
+            },
+            {
+              "text": "打包寄放，算完 "
+            },
+            {
+              "text": "24 ",
+              "cloze": true
+            },
+            {
+              "text": "× "
+            },
+            {
+              "text": "35 ",
+              "cloze": true
+            },
+            {
+              "text": "= "
+            },
+            {
+              "text": "840 ",
+              "cloze": true
+            },
+            {
+              "text": "後，再把寄放的 "
+            },
+            {
+              "text": "3 個",
+              "cloze": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "0 "
+            },
+            {
+              "text": "一起領回來。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "n-II-2",
+            "四位數乘一位數",
+            "二位數乘二位數",
+            "三位數乘二位數",
+            "乘以三位數",
+            "乘法規律"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u2-c2",
+          "type": "visual_diagram",
+          "title": "直式對齊與末尾有 0 的乘法規律（互動圖表）",
+          "segments": [
+            {
+              "text": "十位去乘，結果對齊十位；百位去乘，結果對齊百位"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u2-s1"
+          },
+          "linkedQuestionTags": [
+            "n-II-2",
+            "四位數乘一位數",
+            "二位數乘二位數",
+            "三位數乘二位數",
+            "乘以三位數",
+            "乘法規律"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u2-c3",
+          "type": "formula_sheet",
+          "title": "算 315 × 204 時，十位那一行怎麼辦？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "十位去乘，結果對齊十位"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "百位去乘，結果對齊百位"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "末尾 "
+                },
+                {
+                  "text": "0 "
+                },
+                {
+                  "text": "先拿掉相乘再補回"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "4 "
+                },
+                {
+                  "text": "× "
+                },
+                {
+                  "text": "25 ",
+                  "cloze": true
+                },
+                {
+                  "text": "本身就有 "
+                },
+                {
+                  "text": "2 個",
+                  "cloze": true
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "0"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "n-II-2",
+            "四位數乘一位數",
+            "二位數乘二位數",
+            "三位數乘二位數",
+            "乘以三位數",
+            "乘法規律"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u2-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：拆解三位數乘法與末尾補 0 陷阱",
+          "trapExample": {
+            "question": "計算 400 × 250 的積是多少？",
+            "wrongApproach": "看到 4 × 25 = 100，誤以為總共只要湊成 3 個 0 而寫成 1000 或 10000。",
+            "correctSteps": [
+              "第 1 步：先遮住末尾共 3 個 0（400 有 2 個，250 有 1 個）",
+              "第 2 步：計算非零部分 4 × 25 = 100",
+              "第 3 步：在 100 後面補回 3 個 0，得到 100000"
+            ],
+            "memoryTip": "十位去乘，結果對齊十位"
+          },
+          "linkedQuestionTags": [
+            "n-II-2",
+            "四位數乘一位數",
+            "二位數乘二位數",
+            "三位數乘二位數",
+            "乘以三位數",
+            "乘法規律"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g4-math-u3",
+      "title": "第3章 角度",
+      "grade": 4,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "直角 "
+          },
+          {
+            "text": "90 度",
+            "cloze": true
+          },
+          {
+            "text": "、平角 "
+          },
+          {
+            "text": "180 度",
+            "cloze": true
+          },
+          {
+            "text": "、周角 "
+          },
+          {
+            "text": "360 度"
+          }
+        ],
+        [
+          {
+            "text": "銳角小於 "
+          },
+          {
+            "text": "90 度",
+            "cloze": true
+          },
+          {
+            "text": "；鈍角介於 "
+          },
+          {
+            "text": "90 ",
+            "cloze": true
+          },
+          {
+            "text": "與 "
+          },
+          {
+            "text": "180 度",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "時鐘每 "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "大格是 "
+          },
+          {
+            "text": "30 度",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "中心點對準角的頂點"
+          }
+        ],
+        [
+          {
+            "text": "順著 "
+          },
+          {
+            "text": "0 度",
+            "cloze": true
+          },
+          {
+            "text": "線那一圈讀刻度"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g4-math-u3-c1",
+          "type": "key_takeaways",
+          "title": "認識「度」、鐘面旋轉角與角的種類",
+          "segments": [
+            {
+              "text": "把一個圓分成 "
+            },
+            {
+              "text": "360 ",
+              "cloze": true
+            },
+            {
+              "text": "等分，"
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "等分就是 "
+            },
+            {
+              "text": "1 度",
+              "cloze": true
+            },
+            {
+              "text": "。從銳角、直角、鈍角到平角、周角，可以透過時鐘指針旋轉來感受角度大小。 生活比喻：時鐘表面一圈 "
+            },
+            {
+              "text": "360 度",
+              "cloze": true
+            },
+            {
+              "text": "平分成 "
+            },
+            {
+              "text": "12 ",
+              "cloze": true
+            },
+            {
+              "text": "大格，指針每走 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "大格剛好旋轉 "
+            },
+            {
+              "text": "30 度",
+              "cloze": true
+            },
+            {
+              "text": "，走 "
+            },
+            {
+              "text": "3 "
+            },
+            {
+              "text": "大格就是 "
+            },
+            {
+              "text": "90 度",
+              "cloze": true
+            },
+            {
+              "text": "直角。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-4-1",
+            "平角與周角",
+            "認識量角器",
+            "銳角直角鈍角",
+            "S-4-2",
+            "旋轉角"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u3-c2",
+          "type": "visual_diagram",
+          "title": "認識「度」、鐘面旋轉角與角的種類（互動圖表）",
+          "segments": [
+            {
+              "text": "直角 "
+            },
+            {
+              "text": "90 度",
+              "cloze": true
+            },
+            {
+              "text": "、平角 "
+            },
+            {
+              "text": "180 度",
+              "cloze": true
+            },
+            {
+              "text": "、周角 "
+            },
+            {
+              "text": "360 度",
+              "cloze": true
+            },
+            {
+              "text": "；銳角小於 "
+            },
+            {
+              "text": "90 度",
+              "cloze": true
+            },
+            {
+              "text": "；鈍角介於 "
+            },
+            {
+              "text": "90 ",
+              "cloze": true
+            },
+            {
+              "text": "與 "
+            },
+            {
+              "text": "180 度",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u3-s1"
+          },
+          "linkedQuestionTags": [
+            "S-4-1",
+            "平角與周角",
+            "認識量角器",
+            "銳角直角鈍角",
+            "S-4-2",
+            "旋轉角"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u3-c3",
+          "type": "formula_sheet",
+          "title": "旋轉方向相反，轉到的位置也不同",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "直角 "
+                },
+                {
+                  "text": "90 度",
+                  "cloze": true
+                },
+                {
+                  "text": "、平角 "
+                },
+                {
+                  "text": "180 度",
+                  "cloze": true
+                },
+                {
+                  "text": "、周角 "
+                },
+                {
+                  "text": "360 度"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "銳角小於 "
+                },
+                {
+                  "text": "90 度",
+                  "cloze": true
+                },
+                {
+                  "text": "；鈍角介於 "
+                },
+                {
+                  "text": "90 ",
+                  "cloze": true
+                },
+                {
+                  "text": "與 "
+                },
+                {
+                  "text": "180 度",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "時鐘每 "
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "大格是 "
+                },
+                {
+                  "text": "30 度",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "中心點對準角的頂點"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-4-1",
+            "平角與周角",
+            "認識量角器",
+            "銳角直角鈍角",
+            "S-4-2",
+            "旋轉角"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u3-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：用量角器測量與計算旋轉角",
+          "trapExample": {
+            "question": "分針從數字 12 順時針轉到數字 4，一共旋轉了幾度？屬於哪一種角？",
+            "wrongApproach": "量角時看錯內外圈刻度，把 60 度的銳角誤讀成另一圈的 120 度。",
+            "correctSteps": [
+              "第 1 步：從 12 到 4 總共經過 4 個大格",
+              "第 2 步：每大格 30 度，計算 30 × 4 = 120 度",
+              "第 3 步：120 度大於 90 度且小於 180 度，屬於鈍角"
+            ],
+            "memoryTip": "直角 90 度、平角 180 度、周角 360 度"
+          },
+          "linkedQuestionTags": [
+            "S-4-1",
+            "平角與周角",
+            "認識量角器",
+            "銳角直角鈍角",
+            "S-4-2",
+            "旋轉角"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g4-math-u4",
+      "title": "第4章 假分數與帶分數",
+      "grade": 4,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "真分數小於 "
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "（分子 < 分母）"
+          }
+        ],
+        [
+          {
+            "text": "假分數大於或等於 "
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "（分子 ≥ 分母）"
+          }
+        ],
+        [
+          {
+            "text": "帶分數＝整數＋真分數"
+          }
+        ],
+        [
+          {
+            "text": "帶換假：整數 × 分母 ＋ 分子"
+          }
+        ],
+        [
+          {
+            "text": "假換帶：分子 ÷ 分母看商和餘數"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g4-math-u4-c1",
+          "type": "key_takeaways",
+          "title": "真分數、假分數與帶分數的關係",
+          "segments": [
+            {
+              "text": "分子小於分母是真分數；分子大於或等於分母是假分數；由整數與真分數合起來記的是帶分數。 生活比喻：把 "
+            },
+            {
+              "text": "1 個",
+              "cloze": true
+            },
+            {
+              "text": "披薩平分切成 "
+            },
+            {
+              "text": "5 "
+            },
+            {
+              "text": "片：沒拿滿 "
+            },
+            {
+              "text": "1 個",
+              "cloze": true
+            },
+            {
+              "text": "是真分數；拿到剛好 "
+            },
+            {
+              "text": "1 個",
+              "cloze": true
+            },
+            {
+              "text": "以上但不整切開叫假分數；寫成幾整盒又幾片就是帶分數。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-4-5",
+            "真分數與假分數",
+            "帶分數換假分數",
+            "假分數換帶分數",
+            "分數大小比較",
+            "整數換假分數"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u4-c2",
+          "type": "visual_diagram",
+          "title": "真分數、假分數與帶分數的關係（互動圖表）",
+          "segments": [
+            {
+              "text": "真分數小於 "
+            },
+            {
+              "text": "1"
+            },
+            {
+              "text": "（分子 < 分母）；假分數大於或等於 "
+            },
+            {
+              "text": "1"
+            },
+            {
+              "text": "（分子 ≥ 分母）"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u4-s1"
+          },
+          "linkedQuestionTags": [
+            "N-4-5",
+            "真分數與假分數",
+            "帶分數換假分數",
+            "假分數換帶分數",
+            "分數大小比較",
+            "整數換假分數"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u4-c3",
+          "type": "formula_sheet",
+          "title": "先看 0 到 1 之間被平分成幾小格",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "真分數小於 "
+                },
+                {
+                  "text": "1"
+                },
+                {
+                  "text": "（分子 < 分母）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "假分數大於或等於 "
+                },
+                {
+                  "text": "1"
+                },
+                {
+                  "text": "（分子 ≥ 分母）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "帶分數"
+                }
+              ],
+              [
+                {
+                  "text": "整數＋真分數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "帶換假"
+                }
+              ],
+              [
+                {
+                  "text": "整數 × 分母 ＋ 分子"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-4-5",
+            "真分數與假分數",
+            "帶分數換假分數",
+            "假分數換帶分數",
+            "分數大小比較",
+            "整數換假分數"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u4-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：假分數與帶分數互換方法",
+          "trapExample": {
+            "question": "把帶分數「3 又 4/7」化成假分數，再把「23/5」化成帶分數。",
+            "wrongApproach": "把 7/7 當成真分數，忘了分子「等於」分母時也屬於假分數。",
+            "correctSteps": [
+              "第 1 步：3 又 4/7 的分子為 3 × 7 + 4 = 25，化成假分數 25/7",
+              "第 2 步：23/5 用除法 23 ÷ 5 = 4 餘 3",
+              "第 3 步：商 4 當整數、餘數 3 當分子，化成帶分數 4 又 3/5"
+            ],
+            "memoryTip": "真分數小於 1（分子 < 分母）"
+          },
+          "linkedQuestionTags": [
+            "N-4-5",
+            "真分數與假分數",
+            "帶分數換假分數",
+            "假分數換帶分數",
+            "分數大小比較",
+            "整數換假分數"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g4-math-u5",
+      "title": "第5章 公里（含學習加油讚一）",
+      "grade": 4,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "1 公里",
+            "cloze": true
+          },
+          {
+            "text": " ＝ "
+          },
+          {
+            "text": "1000 公尺"
+          }
+        ],
+        [
+          {
+            "text": "學校 "
+          },
+          {
+            "text": "200 公尺",
+            "cloze": true
+          },
+          {
+            "text": "操場跑 "
+          },
+          {
+            "text": "5 "
+          },
+          {
+            "text": "圈 ＝ "
+          },
+          {
+            "text": "1 公里",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "千位數字就是幾公里"
+          }
+        ],
+        [
+          {
+            "text": "公尺部分不足百位要補 "
+          },
+          {
+            "text": "0"
+          }
+        ],
+        [
+          {
+            "text": "加法滿 "
+          },
+          {
+            "text": "1000 公尺",
+            "cloze": true
+          },
+          {
+            "text": "進 "
+          },
+          {
+            "text": "1 公里"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g4-math-u5-c1",
+          "type": "key_takeaways",
+          "title": "認識「公里」與公尺的千進位換算",
+          "segments": [
+            {
+              "text": "測量城市之間或馬拉松等長距離路程時會用到"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "公里",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "。"
+            },
+            {
+              "text": "1 公里",
+              "cloze": true
+            },
+            {
+              "text": "剛好等於 "
+            },
+            {
+              "text": "1000 公尺",
+              "cloze": true
+            },
+            {
+              "text": "。 生活比喻：如果學校操場一圈是 "
+            },
+            {
+              "text": "200 公尺",
+              "cloze": true
+            },
+            {
+              "text": "，沿著操場跑完 "
+            },
+            {
+              "text": "5 "
+            },
+            {
+              "text": "圈的總距離，就剛好是 "
+            },
+            {
+              "text": "1 公里",
+              "cloze": true
+            },
+            {
+              "text": "。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "長度單位",
+            "認識公里",
+            "長度換算",
+            "公里與公尺",
+            "長度比較",
+            "長度加法"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u5-c2",
+          "type": "visual_diagram",
+          "title": "認識「公里」與公尺的千進位換算（互動圖表）",
+          "segments": [
+            {
+              "text": "1 公里",
+              "cloze": true
+            },
+            {
+              "text": " ＝ "
+            },
+            {
+              "text": "1000 公尺",
+              "cloze": true
+            },
+            {
+              "text": "；學校 "
+            },
+            {
+              "text": "200 公尺",
+              "cloze": true
+            },
+            {
+              "text": "操場跑 "
+            },
+            {
+              "text": "5 "
+            },
+            {
+              "text": "圈 ＝ "
+            },
+            {
+              "text": "1 公里"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u5-s1"
+          },
+          "linkedQuestionTags": [
+            "長度單位",
+            "認識公里",
+            "長度換算",
+            "公里與公尺",
+            "長度比較",
+            "長度加法"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u5-c3",
+          "type": "formula_sheet",
+          "title": "什麼時候用公里、公尺、公分？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "1 公里"
+                }
+              ],
+              [
+                {
+                  "text": "1000 公尺"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "學校 200 公尺操場跑 5 圈"
+                }
+              ],
+              [
+                {
+                  "text": "1 公里"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "千位數字就是幾公里"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "公尺部分不足百位要補 "
+                },
+                {
+                  "text": "0"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "長度單位",
+            "認識公里",
+            "長度換算",
+            "公里與公尺",
+            "長度比較",
+            "長度加法"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u5-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：公里與公尺的複名數換算與計算",
+          "trapExample": {
+            "question": "步道全長「4 公里 65 公尺」，換算成公尺是多少？又從 10 公里減去 7 公里 420 公尺是多少？",
+            "wrongApproach": "把 4 公里 65 公尺直接連起來寫成 465 公尺或 40065 公尺，忘了 1 公里只有 1000 公尺。",
+            "correctSteps": [
+              "第 1 步：4 公里 = 4000 公尺，加上 65 公尺等於 4065 公尺",
+              "第 2 步：減法退位：把 10 公里看成 9 公里 1000 公尺",
+              "第 3 步：1000 - 420 = 580 公尺，9 - 7 = 2 公里，剩下 2 公里 580 公尺"
+            ],
+            "memoryTip": "1 公里 ＝ 1000 公尺"
+          },
+          "linkedQuestionTags": [
+            "長度單位",
+            "認識公里",
+            "長度換算",
+            "公里與公尺",
+            "長度比較",
+            "長度加法"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g4-math-u6",
+      "title": "第6章 除法",
+      "grade": 4,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 3,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "同劃掉一樣多的 "
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "，商不變"
+          }
+        ],
+        [
+          {
+            "text": "餘數必須補回劃掉的 "
+          },
+          {
+            "text": "0"
+          }
+        ],
+        [
+          {
+            "text": "商 × 除數 ＋ 餘數 ＝"
+          },
+          {
+            "text": "被除數",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "5400 ",
+            "cloze": true
+          },
+          {
+            "text": "÷ "
+          },
+          {
+            "text": "700 ",
+            "cloze": true
+          },
+          {
+            "text": "先同劃 "
+          },
+          {
+            "text": "2 個"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "0"
+          }
+        ],
+        [
+          {
+            "text": "54 ",
+            "cloze": true
+          },
+          {
+            "text": "÷ "
+          },
+          {
+            "text": "7 "
+          },
+          {
+            "text": "= "
+          },
+          {
+            "text": "7 "
+          },
+          {
+            "text": "餘 "
+          },
+          {
+            "text": "5"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g4-math-u6-c1",
+          "type": "key_takeaways",
+          "title": "多位數除法與末位有 0 的簡化規則",
+          "segments": [
+            {
+              "text": "當被除數和除數末尾都有 "
+            },
+            {
+              "text": "0 "
+            },
+            {
+              "text": "時，可以同時劃掉相同個數的 "
+            },
+            {
+              "text": "0 "
+            },
+            {
+              "text": "來簡化算商，但算完後的"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "餘數",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "一定要把劃掉的 "
+            },
+            {
+              "text": "0 "
+            },
+            {
+              "text": "還給它！ 生活比喻："
+            },
+            {
+              "text": "5400 元",
+              "cloze": true
+            },
+            {
+              "text": "平分給每張 "
+            },
+            {
+              "text": "700 元",
+              "cloze": true
+            },
+            {
+              "text": "，就像拿 "
+            },
+            {
+              "text": "54 ",
+              "cloze": true
+            },
+            {
+              "text": "張百元鈔除以 "
+            },
+            {
+              "text": "7 "
+            },
+            {
+              "text": "張百元鈔：商是 "
+            },
+            {
+              "text": "7 "
+            },
+            {
+              "text": "份不變，但剩下的 "
+            },
+            {
+              "text": "5 "
+            },
+            {
+              "text": "是"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "5 張百元鈔",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "，也就是 "
+            },
+            {
+              "text": "500 元",
+              "cloze": true
+            },
+            {
+              "text": "。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "n-II-3",
+            "除以一位數",
+            "除以二位數",
+            "除以三位數",
+            "末位有0的除法",
+            "多個0的除法"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u6-c2",
+          "type": "visual_diagram",
+          "title": "多位數除法與末位有 0 的簡化規則（互動圖表）",
+          "segments": [
+            {
+              "text": "同劃掉一樣多的 "
+            },
+            {
+              "text": "0"
+            },
+            {
+              "text": "，商不變；餘數必須補回劃掉的 "
+            },
+            {
+              "text": "0"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u6-s1"
+          },
+          "linkedQuestionTags": [
+            "n-II-3",
+            "除以一位數",
+            "除以二位數",
+            "除以三位數",
+            "末位有0的除法",
+            "多個0的除法"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u6-c3",
+          "type": "formula_sheet",
+          "title": "放下下一位數字後還是比除數小，怎麼辦？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "同劃掉一樣多的 "
+                },
+                {
+                  "text": "0"
+                },
+                {
+                  "text": "，商不變"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "餘數必須補回劃掉的 "
+                },
+                {
+                  "text": "0"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "商 × 除數 ＋ 餘數"
+                }
+              ],
+              [
+                {
+                  "text": "被除數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "5400 ",
+                  "cloze": true
+                },
+                {
+                  "text": "÷ "
+                },
+                {
+                  "text": "700 ",
+                  "cloze": true
+                },
+                {
+                  "text": "先同劃 "
+                },
+                {
+                  "text": "2 個"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "0"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "n-II-3",
+            "除以一位數",
+            "除以二位數",
+            "除以三位數",
+            "末位有0的除法",
+            "多個0的除法"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u6-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：末位有 0 的除法驗算示範",
+          "trapExample": {
+            "question": "計算「5400 ÷ 700」的商和餘數分別是多少？",
+            "wrongApproach": "直接寫成「商 7，餘 5」，忘了 700 × 7 + 5 = 4905 並不等於 5400。",
+            "correctSteps": [
+              "第 1 步：被除數與除數同時劃掉 2 個 0，先算 54 ÷ 7 = 7 餘 5",
+              "第 2 步：商維持 7 不變，餘數補回劃掉的 2 個 0 變成 500",
+              "第 3 步：驗算 700 × 7 + 500 = 4900 + 500 = 5400，確認無誤"
+            ],
+            "memoryTip": "同劃掉一樣多的 0，商不變"
+          },
+          "linkedQuestionTags": [
+            "n-II-3",
+            "除以一位數",
+            "除以二位數",
+            "除以三位數",
+            "末位有0的除法",
+            "多個0的除法"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g4-math-u7",
+      "title": "第7章 三角形與全等",
+      "grade": 4,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "依角分：銳角、直角、鈍角三角形"
+          }
+        ],
+        [
+          {
+            "text": "依邊分：正三角形、等腰三角形"
+          }
+        ],
+        [
+          {
+            "text": "全等圖形對應邊與對應角都相等"
+          }
+        ],
+        [
+          {
+            "text": "三角形三個內角和為 "
+          },
+          {
+            "text": "180 度",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "等腰直角三角形兩底角各 "
+          },
+          {
+            "text": "45 度",
+            "cloze": true
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g4-math-u7-c1",
+          "type": "key_takeaways",
+          "title": "三角形的雙重分類與全等圖形",
+          "segments": [
+            {
+              "text": "三角形可以依照"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "角度",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "或"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "邊長",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "來分類；兩個圖形只要經過平移、旋轉或翻轉能完全疊合，就是全等圖形。 生活比喻：全等三角形就像用同一片餅乾模具壓出來的兩塊餅乾，就算其中一塊轉了方向或翻面，大小和形狀依然完全一樣。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-4-7",
+            "三角形分類",
+            "正三角形與等腰三角形",
+            "等腰直角三角形",
+            "S-4-6",
+            "s-II-2"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u7-c2",
+          "type": "visual_diagram",
+          "title": "三角形的雙重分類與全等圖形（互動圖表）",
+          "segments": [
+            {
+              "text": "依角分：銳角、直角、鈍角三角形；依邊分："
+            },
+            {
+              "text": "正三角形、等腰三角形",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u7-s1"
+          },
+          "linkedQuestionTags": [
+            "S-4-7",
+            "三角形分類",
+            "正三角形與等腰三角形",
+            "等腰直角三角形",
+            "S-4-6",
+            "s-II-2"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u7-c3",
+          "type": "formula_sheet",
+          "title": "圖形翻面之後，還是全等圖形嗎？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "依角分"
+                }
+              ],
+              [
+                {
+                  "text": "銳角、直角、鈍角三角形"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "依邊分"
+                }
+              ],
+              [
+                {
+                  "text": "正三角形、等腰三角形"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "全等圖形對應邊與對應角都相等"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "三角形三個內角和為 "
+                },
+                {
+                  "text": "180 度",
+                  "cloze": true
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-4-7",
+            "三角形分類",
+            "正三角形與等腰三角形",
+            "等腰直角三角形",
+            "S-4-6",
+            "s-II-2"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u7-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：等腰三角形角度計算與全等對應",
+          "trapExample": {
+            "question": "一塊「等腰直角三角形」三角板，除了 90 度直角外，另外兩個底角各是多少度？",
+            "wrongApproach": "以為只要看到「兩個銳角」就是銳角三角形，忘了直角和鈍角三角形也都有兩個銳角。",
+            "correctSteps": [
+              "第 1 步：三角形三個內角合起來是 180 度",
+              "第 2 步：扣掉 90 度直角後，剩下 180 - 90 = 90 度",
+              "第 3 步：等腰三角形兩底角相等，90 ÷ 2 = 45 度"
+            ],
+            "memoryTip": "依角分：銳角、直角、鈍角三角形"
+          },
+          "linkedQuestionTags": [
+            "S-4-7",
+            "三角形分類",
+            "正三角形與等腰三角形",
+            "等腰直角三角形",
+            "S-4-6",
+            "s-II-2"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g4-math-u8",
+      "title": "第8章 兩步驟問題與併式",
+      "grade": 4,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "第一優先：括號 ( ) 裡面先算"
+          }
+        ],
+        [
+          {
+            "text": "第二優先：先乘除、後加減"
+          }
+        ],
+        [
+          {
+            "text": "同等級（只有加減或只有乘除）："
+          },
+          {
+            "text": "由左往右",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "先算的部分若優先級較低，要加括號"
+          }
+        ],
+        [
+          {
+            "text": "只有乘除時，切記由左往右算"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g4-math-u8-c1",
+          "type": "key_takeaways",
+          "title": "四則運算的三大順序約定",
+          "segments": [
+            {
+              "text": "把兩步驟問題寫成一個併式時，必須遵守三大運算順序：有括號先算括號內、再算乘與除、最後由左往右算加減。 生活比喻：四則運算就像排隊規則：括號是拿快速通關券的貴賓最先算，乘法除法排第二，最後才由左往右算加減。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "R-4-1",
+            "先乘除後加減",
+            "加減併式",
+            "N-4-3",
+            "乘除由左往右",
+            "連除併式"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u8-c2",
+          "type": "visual_diagram",
+          "title": "四則運算的三大順序約定（互動圖表）",
+          "segments": [
+            {
+              "text": "第一優先：括號 ( ) 裡面先算；第二優先："
+            },
+            {
+              "text": "先乘除、後加減",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u8-s1"
+          },
+          "linkedQuestionTags": [
+            "R-4-1",
+            "先乘除後加減",
+            "加減併式",
+            "N-4-3",
+            "乘除由左往右",
+            "連除併式"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u8-c3",
+          "type": "formula_sheet",
+          "title": "500 - 165 - 85 和 500 - (165 + 85) 一樣嗎？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "第一優先"
+                }
+              ],
+              [
+                {
+                  "text": "括號 ( ) 裡面先算"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "第二優先"
+                }
+              ],
+              [
+                {
+                  "text": "先乘除、後加減"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "同等級（只有加減或只有乘除）"
+                }
+              ],
+              [
+                {
+                  "text": "由左往右"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "先算的部分若優先級較低，要加括號"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "R-4-1",
+            "先乘除後加減",
+            "加減併式",
+            "N-4-3",
+            "乘除由左往右",
+            "連除併式"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u8-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：列併式與判斷何時需要括號",
+          "trapExample": {
+            "question": "一雙襪子原價 45 元，特價每雙便宜 10 元，買 6 雙要付多少元？",
+            "wrongApproach": "少寫括號寫成 45 - 10 × 6，或是算 240 ÷ 6 × 4 時先算後面的 6 × 4。",
+            "correctSteps": [
+              "第 1 步：題目要先算特價後一雙的價錢（45 - 10 = 35 元）",
+              "第 2 步：減法優先級比乘法低，所以要用括號包起來：(45 - 10)",
+              "第 3 步：再乘以 6 雙，寫成 (45 - 10) × 6 = 35 × 6 = 210 元"
+            ],
+            "memoryTip": "第一優先：括號 ( ) 裡面先算"
+          },
+          "linkedQuestionTags": [
+            "R-4-1",
+            "先乘除後加減",
+            "加減併式",
+            "N-4-3",
+            "乘除由左往右",
+            "連除併式"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g4-math-u9",
+      "title": "第9章 二位小數",
+      "grade": 4,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 3,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "小數點後第 "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "位：十分位（"
+          },
+          {
+            "text": "0.1",
+            "cloze": true
+          },
+          {
+            "text": "）"
+          }
+        ],
+        [
+          {
+            "text": "小數點後第 "
+          },
+          {
+            "text": "2 "
+          },
+          {
+            "text": "位：百分位（"
+          },
+          {
+            "text": "0.01",
+            "cloze": true
+          },
+          {
+            "text": "）"
+          }
+        ],
+        [
+          {
+            "text": "1 公分",
+            "cloze": true
+          },
+          {
+            "text": " ＝ "
+          },
+          {
+            "text": "0.01 公尺"
+          }
+        ],
+        [
+          {
+            "text": "直式一定要對齊小數點"
+          }
+        ],
+        [
+          {
+            "text": "整數 "
+          },
+          {
+            "text": "5 "
+          },
+          {
+            "text": "可寫成 "
+          },
+          {
+            "text": "5.00 ",
+            "cloze": true
+          },
+          {
+            "text": "再減"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g4-math-u9-c1",
+          "type": "key_takeaways",
+          "title": "認識百分位與小數點對齊",
+          "segments": [
+            {
+              "text": "把 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "平分成 "
+            },
+            {
+              "text": "100 ",
+              "cloze": true
+            },
+            {
+              "text": "份，"
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "份就是 "
+            },
+            {
+              "text": "0.01",
+              "cloze": true
+            },
+            {
+              "text": "，位在小數點後第二位的位名叫做"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "百分位",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "。"
+            },
+            {
+              "text": "100 個",
+              "cloze": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "0.01 ",
+              "cloze": true
+            },
+            {
+              "text": "等於 "
+            },
+            {
+              "text": "1"
+            },
+            {
+              "text": "。 生活比喻：把 "
+            },
+            {
+              "text": "1 公尺",
+              "cloze": true
+            },
+            {
+              "text": "平分成 "
+            },
+            {
+              "text": "100 公分",
+              "cloze": true
+            },
+            {
+              "text": "，"
+            },
+            {
+              "text": "1 公分",
+              "cloze": true
+            },
+            {
+              "text": "就是 "
+            },
+            {
+              "text": "0.01 公尺",
+              "cloze": true
+            },
+            {
+              "text": "；所以 "
+            },
+            {
+              "text": "3 公尺",
+              "cloze": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "6 公分",
+              "cloze": true
+            },
+            {
+              "text": "要記成 "
+            },
+            {
+              "text": "3.06 公尺",
+              "cloze": true
+            },
+            {
+              "text": "，十分位是 "
+            },
+            {
+              "text": "0"
+            },
+            {
+              "text": "。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-4-7",
+            "認識二位小數",
+            "百分位與化聚",
+            "長度與小數",
+            "N-4-8",
+            "小數比較"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u9-c2",
+          "type": "visual_diagram",
+          "title": "認識百分位與小數點對齊（互動圖表）",
+          "segments": [
+            {
+              "text": "小數點後第 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "位：十分位（"
+            },
+            {
+              "text": "0.1",
+              "cloze": true
+            },
+            {
+              "text": "）；小數點後第 "
+            },
+            {
+              "text": "2 "
+            },
+            {
+              "text": "位：百分位（"
+            },
+            {
+              "text": "0.01",
+              "cloze": true
+            },
+            {
+              "text": "）"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u9-s1"
+          },
+          "linkedQuestionTags": [
+            "N-4-7",
+            "認識二位小數",
+            "百分位與化聚",
+            "長度與小數",
+            "N-4-8",
+            "小數比較"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u9-c3",
+          "type": "formula_sheet",
+          "title": "1.5 和 1.48 哪一個比較大？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "小數點後第 1 位"
+                }
+              ],
+              [
+                {
+                  "text": "十分位（"
+                },
+                {
+                  "text": "0.1",
+                  "cloze": true
+                },
+                {
+                  "text": "）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "小數點後第 2 位"
+                }
+              ],
+              [
+                {
+                  "text": "百分位（"
+                },
+                {
+                  "text": "0.01",
+                  "cloze": true
+                },
+                {
+                  "text": "）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "1 公分"
+                }
+              ],
+              [
+                {
+                  "text": "0.01 公尺"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "直式一定要對齊小數點"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-4-7",
+            "認識二位小數",
+            "百分位與化聚",
+            "長度與小數",
+            "N-4-8",
+            "小數比較"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u9-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：二位小數的加減直式對齊",
+          "trapExample": {
+            "question": "一條緞帶長 5 公尺，用掉 2.36 公尺，還剩下幾公尺？",
+            "wrongApproach": "把 3 公尺 6 公分寫成 3.6 公尺（其實是 3.06），或減法時直接把 36 寫下來變成 3.36。",
+            "correctSteps": [
+              "第 1 步：把整數 5 改寫成 5.00，讓小數點對齊 2.36",
+              "第 2 步：百分位不夠減，從個位 5 借 1，十分位變 9、百分位變 10",
+              "第 3 步：計算 10 - 6 = 4（百分位），9 - 3 = 6（十分位），4 - 2 = 2（個位），答案 2.64 公尺"
+            ],
+            "memoryTip": "小數點後第 1 位：十分位（0.1）"
+          },
+          "linkedQuestionTags": [
+            "N-4-7",
+            "認識二位小數",
+            "百分位與化聚",
+            "長度與小數",
+            "N-4-8",
+            "小數比較"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g4-math-u10",
+      "title": "第10章 統計圖表（含學習加油讚二與數學園地）",
+      "grade": 4,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "長條圖：比較不同類別數量"
+          }
+        ],
+        [
+          {
+            "text": "折線圖：觀察隨時間變化趨勢"
+          }
+        ],
+        [
+          {
+            "text": "完整圖表必備標題、軸名、單位與等距刻度"
+          }
+        ],
+        [
+          {
+            "text": "先看縱軸每 "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "格代表幾單位"
+          }
+        ],
+        [
+          {
+            "text": "半大格＝"
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "大格數量的一半"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g4-math-u10-c1",
+          "type": "key_takeaways",
+          "title": "長條圖比多少，折線圖看趨勢",
+          "segments": [
+            {
+              "text": "長條圖適合比較不同類別項目的數量大小；折線圖則是用線段連接時間點，方便觀察數量的增減趨勢。 生活比喻：想知道班上同學最喜歡哪種運動用長條圖比長短；想知道 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "到 "
+            },
+            {
+              "text": "6 "
+            },
+            {
+              "text": "月氣溫怎麼變化則用折線圖看起伏。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "D-4-1",
+            "d-II-1",
+            "報讀長條圖",
+            "製作長條圖",
+            "報讀折線圖",
+            "長條圖與折線圖"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u10-c2",
+          "type": "visual_diagram",
+          "title": "長條圖比多少，折線圖看趨勢（互動圖表）",
+          "segments": [
+            {
+              "text": "長條圖：比較不同類別數量；折線圖："
+            },
+            {
+              "text": "觀察隨時間變化趨勢",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u10-s1"
+          },
+          "linkedQuestionTags": [
+            "D-4-1",
+            "d-II-1",
+            "報讀長條圖",
+            "製作長條圖",
+            "報讀折線圖",
+            "長條圖與折線圖"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u10-c3",
+          "type": "formula_sheet",
+          "title": "往上、往下、平平的線分別代表什麼？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "長條圖"
+                }
+              ],
+              [
+                {
+                  "text": "比較不同類別數量"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "折線圖"
+                }
+              ],
+              [
+                {
+                  "text": "觀察隨時間變化趨勢"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "完整圖表必備標題、軸名、單位與等距刻度"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "先看縱軸每 "
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "格代表幾單位"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "D-4-1",
+            "d-II-1",
+            "報讀長條圖",
+            "製作長條圖",
+            "報讀折線圖",
+            "長條圖與折線圖"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u10-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：報讀格子刻度與計算折線變化",
+          "trapExample": {
+            "question": "縱軸每 1 大格代表 4 人，躲避球長條高度佔了 3 大格又半大格，共有幾人？",
+            "wrongApproach": "沒看縱軸刻度單位，直接把「3 大格又半格」當成 3.5 人，或把水平線當成數值為 0。",
+            "correctSteps": [
+              "第 1 步：算出 3 大格的人數：4 × 3 = 12 人",
+              "第 2 步：算出半大格的人數：4 ÷ 2 = 2 人",
+              "第 3 步：兩者相加 12 + 2 = 14 人"
+            ],
+            "memoryTip": "長條圖：比較不同類別數量"
+          },
+          "linkedQuestionTags": [
+            "D-4-1",
+            "d-II-1",
+            "報讀長條圖",
+            "製作長條圖",
+            "報讀折線圖",
+            "長條圖與折線圖"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}

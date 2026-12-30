@@ -166,7 +166,7 @@ export function BattleFeedbackPanel({
                 className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-sky-300 bg-white px-3 py-1.5 text-xs font-black text-sky-800 shadow-2xs hover:bg-sky-50"
               >
                 <BookOpen className="h-3.5 w-3.5" />
-                <span>📖 回看本單元觀念圖解</span>
+                <span>查看對應重點與圖解</span>
               </button>
             )}
           </div>

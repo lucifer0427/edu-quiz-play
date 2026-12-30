@@ -217,31 +217,59 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       }
       await waitForHomeReady(page);
 
-      // 核心模組煙霧巡檢：錯題本、考前複習、手寫國字、英雄商店、老師出題、雙人對戰
-      await page.getByRole('button', { name: /錯題本/ }).first().click();
-      await expect(page.getByText(/記憶樹錯題本/)).toBeVisible();
+      // 核心模組煙霧巡檢：重點整理（含 A4 列印模式）、考前與錯題（錯題本＋模擬考）、工具箱（手寫國字、英雄商店、雙人對戰）、家長中心與授權聲明
+      await page.getByRole('button', { name: '重點整理' }).first().click();
+      await expect(page.getByText(/重點整理中心/)).toBeVisible();
+      await assertNoHorizontalOverflow(page, 'StudyGuideHub');
+      await page.getByRole('button', { name: '開啟重點' }).first().click();
+      await expect(page.getByText(/一分鐘核心重點/)).toBeVisible();
+      await assertNoHorizontalOverflow(page, 'StudyGuideUnitView');
+
+      // 驗證 A4 列印版隱藏導覽列並顯示 StudyGuidePrintSheet
+      await page.emulateMedia({ media: 'print' });
+      await expect(page.locator('[data-testid="study-guide-print-sheet"]')).toBeVisible();
+      await page.emulateMedia({ media: 'screen' });
+
+      await page.getByRole('button', { name: /考前與錯題/ }).first().click();
+      await expect(page.getByText(/記憶樹錯題本/).first()).toBeVisible();
       await assertNoHorizontalOverflow(page, 'WrongBook');
 
-      await page.getByRole('button', { name: /考前複習/ }).first().click();
+      await page.getByRole('button', { name: /考前複習與模擬考/ }).first().click();
       await expect(page.getByText(/模擬測驗|考前複習/).first()).toBeVisible();
       await assertNoHorizontalOverflow(page, 'ExamReview');
 
-      await page.getByRole('button', { name: /手寫國字/ }).first().click();
+      await page.getByRole('button', { name: '工具箱' }).first().click();
+      await expect(page.getByText(/學習工具箱/)).toBeVisible();
+      await assertNoHorizontalOverflow(page, 'ToolkitHub');
+
+      await page.getByRole('button', { name: '開始練字' }).first().click();
       await expect(page.getByText(/平板手寫國字練字坊/)).toBeVisible();
       await assertNoHorizontalOverflow(page, 'HanziPractice');
 
-      await page.getByRole('button', { name: /英雄商店/ }).first().click();
+      await page.getByRole('button', { name: '返回工具箱' }).click();
+      await page.getByRole('button', { name: '逛逛商店' }).first().click();
       await expect(page.getByText(/家長管理鎖|家庭獎勵兌換券/).first()).toBeVisible();
       await assertNoHorizontalOverflow(page, 'HeroShop');
 
-      await page.getByRole('button', { name: /老師出題/ }).first().click();
-      await expect(page.getByText(/老師與家長出題專區/)).toBeVisible();
-      await expect(page.getByText(/匯入還原 JSON/)).toBeVisible();
-      await assertNoHorizontalOverflow(page, 'TeacherPanel');
-
-      await page.getByRole('button', { name: /對戰模式/ }).first().click();
-      await expect(page.getByText(/雙人對戰模式/)).toBeVisible();
+      await page.getByRole('button', { name: '返回工具箱' }).click();
+      await page.getByRole('button', { name: '進入對戰' }).first().click();
+      const duoDialog = page.getByRole('dialog', { name: '雙人同機對戰大廳' });
+      await expect(duoDialog).toBeVisible();
       await assertNoHorizontalOverflow(page, 'SiblingDuoArena');
+      await page.keyboard.press('Escape');
+      await expect(duoDialog).toBeHidden();
+
+      // 家長與教師中心（老師出題管理須受 ParentGateModal 保護）＋授權聲明
+      await page.getByRole('button', { name: '開啟家長與教師中心' }).click();
+      await expect(page.getByRole('dialog', { name: '家長與教師中心' })).toBeVisible();
+      await page.getByRole('button', { name: /老師出題管理/ }).click();
+      await expect(page.getByRole('dialog', { name: '家長身份驗證' })).toBeVisible();
+      await page.keyboard.press('Escape');
+
+      await page.getByRole('button', { name: /授權與著作權聲明/ }).click();
+      await expect(page.getByRole('dialog', { name: '授權與著作權聲明' })).toBeVisible();
+      await expect(page.getByText(/CC BY-ND 3.0 TW/).first()).toBeVisible();
+      await page.keyboard.press('Escape');
 
       // 確認 localStorage 進度存在且重新整理後無錯誤、狀態保留
       const storageKeys = await page.evaluate(() => Object.keys(window.localStorage));
@@ -279,7 +307,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       // 開啟六上數學「第七單元 圓面積與扇形面積」互動解說
       const mathHeading = main.getByRole('heading', { name: /圓面積與扇形面積/ }).first();
       await expect(mathHeading).toBeVisible();
-      const mathCard = mathHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      const mathCard = mathHeading.locator('xpath=ancestor::article[1]').first();
       await mathCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
 
       const mathFrame = page.frameLocator('iframe[title*="圓面積與扇形面積"]');
@@ -356,7 +384,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
 
       const sciHeading = main.getByRole('heading', { name: /熱的傳播方式/ }).first();
       await expect(sciHeading).toBeVisible();
-      const sciCard = sciHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      const sciCard = sciHeading.locator('xpath=ancestor::article[1]').first();
       await sciCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
 
       const sciFrame = page.frameLocator('iframe[title*="熱的傳播方式"]');
@@ -436,7 +464,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       await waitForHomeReady(page);
 
       const mathHeading = main.getByRole('heading', { name: /圓面積與扇形面積/ }).first();
-      const mathCard = mathHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      const mathCard = mathHeading.locator('xpath=ancestor::article[1]').first();
       await mathCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
 
       await expect(page.getByText(/已自動切回簡潔卡片版/)).toBeVisible();
@@ -469,7 +497,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       // 開啟五下數學「第8章 比率與百分率」
       const ratioHeading = main.getByRole('heading', { name: /比率與百分率/ }).first();
       await expect(ratioHeading).toBeVisible();
-      const ratioCard = ratioHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      const ratioCard = ratioHeading.locator('xpath=ancestor::article[1]').first();
       await ratioCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
 
       const ratioFrame = page.frameLocator('iframe[title*="比率與百分率"]');
@@ -486,7 +514,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       await main.getByRole('button', { name: /精選旗艦互動/ }).click();
       const emHeading = main.getByRole('heading', { name: /神奇的電磁鐵/ }).first();
       await expect(emHeading).toBeVisible();
-      const emCard = emHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      const emCard = emHeading.locator('xpath=ancestor::article[1]').first();
       await emCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
 
       const emFrame = page.frameLocator('iframe[title*="神奇的電磁鐵"]');
@@ -540,7 +568,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       // 五下社會：開港通商互動地圖熱點探索
       const socHeading = main.getByRole('heading', { name: /開港通商/ }).first();
       await expect(socHeading).toBeVisible();
-      const socCard = socHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      const socCard = socHeading.locator('xpath=ancestor::article[1]').first();
       await socCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
 
       const socFrame = page.frameLocator('iframe[title*="開港通商"]');
@@ -558,7 +586,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       await main.getByRole('button', { name: /精選旗艦互動/ }).click();
       const g1Heading = main.getByRole('heading', { name: /找一找/ }).first();
       await expect(g1Heading).toBeVisible();
-      const g1Card = g1Heading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      const g1Card = g1Heading.locator('xpath=ancestor::article[1]').first();
       await g1Card.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
 
       await expect(page.getByRole('button', { name: '注音：開' })).toBeVisible();
@@ -636,7 +664,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
 
       const angleHeading = main.getByRole('heading', { name: /角與形狀/ }).first();
       await expect(angleHeading).toBeVisible();
-      const angleCard = angleHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      const angleCard = angleHeading.locator('xpath=ancestor::article[1]').first();
       await expect(angleCard.getByText(/附互動解說/)).toBeVisible();
       await angleCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
 
@@ -656,7 +684,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       await main.getByRole('button', { name: '綜合冒險' }).click();
       const classicHeading = main.getByRole('heading', { name: '加減法草原' }).first();
       await expect(classicHeading).toBeVisible();
-      const classicCard = classicHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      const classicCard = classicHeading.locator('xpath=ancestor::article[1]').first();
       await expect(classicCard.getByText(/附互動解說/)).toBeVisible();
       await classicCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
       await expect(page.locator('iframe[src*="papermorph/universal/"]')).toBeVisible();
@@ -686,7 +714,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       await main.getByRole('button', { name: /^數學/ }).first().click();
       const fracHeading = main.getByRole('heading', { name: /假分數與帶分數/ }).first();
       await expect(fracHeading).toBeVisible();
-      const fracCard = fracHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      const fracCard = fracHeading.locator('xpath=ancestor::article[1]').first();
       await fracCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
 
       const fracFrame = page.frameLocator('iframe[src*="papermorph/universal/"]');
@@ -714,7 +742,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       await main.getByRole('button', { name: /^數學/ }).first().click();
       const pvHeading = main.getByRole('heading', { name: /10000 以內的加減/ }).first();
       await expect(pvHeading).toBeVisible();
-      const pvCard = pvHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      const pvCard = pvHeading.locator('xpath=ancestor::article[1]').first();
       await pvCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
 
       const pvFrame = page.frameLocator('iframe[src*="papermorph/universal/"]');
@@ -729,7 +757,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       await main.getByRole('button', { name: /^自然/ }).first().click();
       const refHeading = main.getByRole('heading', { name: /光的折射/ }).first();
       await expect(refHeading).toBeVisible();
-      const refCard = refHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      const refCard = refHeading.locator('xpath=ancestor::article[1]').first();
       await refCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
 
       const refFrame = page.frameLocator('iframe[src*="papermorph/universal/"]');

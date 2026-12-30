@@ -112,6 +112,7 @@ export default function ParentWeeklyReportModal({
     const dueWrongCount = countDueWrongQuestions(progress, now);
     const totalWrongCount = progress.wrongQuestionIds.length;
     const completedLessons = progress.completedLessonIds?.length ?? 0;
+    const studyGuidesRead = progress.readStudyGuideUnitIds?.length ?? 0;
     const practicedHanziCount = Object.keys(progress.practicedHanzi ?? {}).length;
     const masteredStages = Object.values(progress.stageStars).filter(
       (s) => s >= 3,
@@ -213,6 +214,7 @@ export default function ParentWeeklyReportModal({
       dueWrongCount,
       totalWrongCount,
       completedLessons,
+      studyGuidesRead,
       practicedHanziCount,
       masteredStages,
       subjectRows,
@@ -452,13 +454,13 @@ export default function ParentWeeklyReportModal({
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5">
             <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-700">
               <BookOpen className="h-4 w-4" />
-              <span>微課與生字</span>
+              <span>微課、重點與生字</span>
             </div>
             <div className="mt-1.5 text-2xl font-black text-slate-900">
               {stats.completedLessons} 堂
             </div>
             <div className="mt-0.5 text-xs font-bold text-slate-500">
-              已練生字 {stats.practicedHanziCount} 字 · 三星 {stats.masteredStages} 關
+              已讀重點 {stats.studyGuidesRead} 單元 · 生字 {stats.practicedHanziCount} 字 · 三星 {stats.masteredStages} 關
             </div>
           </div>
 

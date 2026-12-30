@@ -1,0 +1,70 @@
+{
+  "units": [
+    {
+      "unitId": "115-s1-g3-mandarin-u1-l1",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          { "text": "觀察國字的「" },
+          { "text": "部件與偏旁", "cloze": true },
+          { "text": "」，常常能推測出字的意思方向。" }
+        ],
+        [
+          { "text": "形近字辨識要先比較" },
+          { "text": "部首、筆畫與讀音", "cloze": true },
+          { "text": "，再放回詞語裡確認。" }
+        ],
+        [
+          { "text": "查字典時，先找" },
+          { "text": "部首", "cloze": true },
+          { "text": "，再數去掉部首後的剩餘筆畫。" }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g3-mandarin-u1-l1-ov-vocab",
+          "type": "vocab_table",
+          "title": "部首聯想與查字策略（原創例字）",
+          "tableHeaders": ["常見部首", "常見語意方向", "日常例字"],
+          "tableRows": [
+            [
+              [{ "text": "氵（水部）" }],
+              [{ "text": "與" }, { "text": "水流、液體", "cloze": true }, { "text": "有關" }],
+              [{ "text": "河、海、洗、湯" }]
+            ],
+            [
+              [{ "text": "木（木部）" }],
+              [{ "text": "與" }, { "text": "樹木、木器", "cloze": true }, { "text": "有關" }],
+              [{ "text": "林、森、桌、橋" }]
+            ],
+            [
+              [{ "text": "心／忄（心部）" }],
+              [{ "text": "與" }, { "text": "心情、想法", "cloze": true }, { "text": "有關" }],
+              [{ "text": "思、想、快、慢" }]
+            ]
+          ],
+          "hanziChars": ["河", "林", "橋", "思", "快", "想"],
+          "linkedQuestionTags": ["部首", "識字"]
+        },
+        {
+          "noteId": "note-115-s1-g3-mandarin-u1-l1-ov-trap",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：部首數筆畫",
+          "trapExample": {
+            "question": "使用部首檢字法查詢「河」字時，應該數幾畫？",
+            "wrongApproach": "把左邊的三點水 3 畫也加進去，誤數成 8 畫。",
+            "correctSteps": [
+              "先找出部首是「氵（水部）」，從三畫區進入。",
+              "去掉左邊三點水，只數右邊「可」的筆畫。",
+              "「可」共有 5 畫，所以到水部五畫就能查到「河」。"
+            ],
+            "memoryTip": "部首查字記口訣：去部首、數剩畫、配詞義！"
+          },
+          "linkedQuestionTags": ["查字典", "部首"]
+        }
+      ],
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}

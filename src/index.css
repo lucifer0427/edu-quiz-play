@@ -1,5 +1,55 @@
 @import "tailwindcss";
 
+:root {
+  /* Surface & Canvas (護眼低飽和暖紙色系) */
+  --surface-canvas: #faf8f4;
+  --surface-card: #ffffff;
+  --surface-subtle: #f3f0e8;
+  --border-subtle: #e5e0d5;
+  --border-strong: #cbd5e1;
+
+  /* Typography Hierarchy (WCAG AAA/AA 高對比) */
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Semantic Status */
+  --brand-primary: #d97706;
+  --brand-primary-hover: #b45309;
+  --status-success: #059669;
+  --status-warning: #d97706;
+  --status-danger: #dc2626;
+
+  /* Subject Identity Accents (學科頂部 4px 識別色條) */
+  --subject-mandarin: #c2410c;
+  --subject-math: #1d4ed8;
+  --subject-science: #047857;
+  --subject-social: #b45309;
+  --subject-english: #6d28d9;
+  --subject-life: #0f766e;
+  --subject-arts: #be185d;
+  --subject-health-pe: #4d7c0f;
+  --subject-integrative: #c2410c;
+  --subject-computer: #4338ca;
+  --subject-minnan: #0f766e;
+  --subject-hakka: #7e22ce;
+  --subject-custom: #d97706;
+
+  /* Grade-band adaptive tokens */
+  --card-radius: 1rem;
+  --body-base-size: 16px;
+}
+
+[data-grade-band='lower'] {
+  --card-radius: 1.25rem;
+  --body-base-size: 18px;
+}
+
+[data-grade-band='upper'] {
+  --card-radius: 0.75rem;
+  --body-base-size: 16px;
+}
+
 @layer base {
   html {
     scroll-padding-top: 7.5rem;
@@ -15,8 +65,8 @@
       -apple-system,
       sans-serif;
     letter-spacing: 0.015em;
-    background-color: #fffbeb;
-    color: #1e293b;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
     padding-bottom: env(safe-area-inset-bottom);
   }
 

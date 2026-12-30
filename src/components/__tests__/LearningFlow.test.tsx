@@ -30,7 +30,8 @@ import { DailyMissionCard } from '../DailyMissionCard';
 import { ErrorBoundary } from '../ErrorBoundary';
 import { EyeCareModal } from '../EyeCareModal';
 import { HeroShop } from '../HeroShop';
-import { Navbar } from '../Navbar';
+import { ParentCenterModal } from '../ParentCenterModal';
+import { ToolkitHub } from '../ToolkitHub';
 import { LessonDiagram } from '../lesson-diagrams/LessonDiagram';
 import { LessonPlayer } from '../LessonPlayer';
 import { MathToolsModal } from '../MathToolsModal';
@@ -635,7 +636,7 @@ describe('Engagement, Hanzi & Deep Teaching Features', () => {
     // Pick wrong option '18'
     fireEvent.click(screen.getByRole('button', { name: /18/ }));
     expect(
-      screen.getByRole('button', { name: /回看本單元觀念圖解/ }),
+      screen.getByRole('button', { name: /查看對應重點與圖解/ }),
     ).toBeInTheDocument();
   });
 
@@ -930,12 +931,12 @@ describe('Engagement, Hanzi & Deep Teaching Features', () => {
     expect(onOpenLesson).toHaveBeenCalledWith('math', '單元一：整數加法');
   });
 
-  it('Navbar profile dropdown uses viewport-safe positioning and submits new child name', () => {
+  it('ParentCenterModal lists profiles and submits new child name', () => {
     const onCreateProfile = vi.fn();
     render(
-      <Navbar
+      <ParentCenterModal
+        open={true}
         progress={{ ...DEFAULT_PROGRESS, nickname: '小二寶' }}
-        activeTab="map"
         profiles={[
           {
             id: 'default',
@@ -946,50 +947,40 @@ describe('Engagement, Hanzi & Deep Teaching Features', () => {
           },
         ]}
         activeProfileId="default"
-        onChangeTab={vi.fn()}
-        onToggleSound={vi.fn()}
-        onToggleFocusMode={vi.fn()}
+        onClose={vi.fn()}
+        onOpenWeeklyReport={vi.fn()}
+        onOpenTeacherPanel={vi.fn()}
+        onOpenProfileSelector={vi.fn()}
+        onOpenLegalModal={vi.fn()}
         onSwitchProfile={vi.fn()}
         onCreateProfile={onCreateProfile}
         onDeleteProfile={vi.fn()}
+        onExportBackup={vi.fn()}
+        onToggleFocusMode={vi.fn()}
+        onToggleEyeCare={vi.fn()}
       />,
     );
 
-    const toggleBtn = screen.getByRole('button', {
-      name: /小二寶/,
-    });
-    fireEvent.click(toggleBtn);
-
-    const menu = screen.getByRole('menu');
-    expect(menu.className).toContain('fixed');
-    expect(menu.className).toContain('inset-x-3');
-    expect(menu.className).toContain('sm:left-0');
-
-    const input = screen.getByPlaceholderText('輸入新學童暱稱（如：妹妹）');
+    expect(screen.getByRole('dialog', { name: '家長與教師中心' })).toBeInTheDocument();
+    const input = screen.getByPlaceholderText('新增學童暱稱（如：妹妹）');
     fireEvent.change(input, { target: { value: '二年級弟弟' } });
     fireEvent.click(screen.getByRole('button', { name: '新增' }));
     expect(onCreateProfile).toHaveBeenCalledWith('二年級弟弟');
   });
 
-  it('Navbar displays prominent 對戰模式 button and SiblingDuoArena supports all subjects and speed duel mode', async () => {
+  it('ToolkitHub opens duo mode and SiblingDuoArena supports all subjects and speed duel mode', async () => {
     const onOpenDuoMode = vi.fn();
     render(
-      <Navbar
-        progress={{ ...DEFAULT_PROGRESS, nickname: '哥哥' }}
-        activeTab="map"
-        profiles={[]}
-        activeProfileId="default"
-        onChangeTab={vi.fn()}
-        onToggleSound={vi.fn()}
-        onToggleFocusMode={vi.fn()}
-        onSwitchProfile={vi.fn()}
-        onCreateProfile={vi.fn()}
-        onDeleteProfile={vi.fn()}
+      <ToolkitHub
+        coins={100}
+        onOpenHanzi={vi.fn()}
+        onOpenMathTools={vi.fn()}
         onOpenDuoMode={onOpenDuoMode}
+        onOpenShop={vi.fn()}
       />,
     );
 
-    const battleBtn = screen.getByRole('button', { name: '對戰模式' });
+    const battleBtn = screen.getByRole('button', { name: '進入對戰' });
     fireEvent.click(battleBtn);
     expect(onOpenDuoMode).toHaveBeenCalledTimes(1);
 

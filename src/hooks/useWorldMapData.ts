@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { formatPublisherBadge } from '../components/world-map/worldMapConstants';
 import { loadLessonPack } from '../data/curriculum/lessonLoader';
+import { loadStudyNotePack } from '../data/curriculum/studyNoteLoader';
 import {
   findCurriculumEntry,
   getCurriculumCatalog,
@@ -343,6 +344,7 @@ export function useWorldMapData(progress: PlayerProgress) {
           gradeSubjects.flatMap((subj) => [
             loadQuizPack(catalog.academicYear, sem, activeGrade, subj),
             loadLessonPack(catalog.academicYear, sem, activeGrade, subj),
+            loadStudyNotePack(catalog.academicYear, sem, activeGrade, subj),
           ]),
         ),
       );

@@ -1,0 +1,73 @@
+{
+  "units": [
+    {
+      "unitId": "115-s1-g3-math-u1",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          { "text": "四位數由左至右依序為" },
+          { "text": "千位、百位、十位、個位", "cloze": true },
+          { "text": "。" }
+        ],
+        [
+          { "text": "每滿 10 個百合成 " },
+          { "text": "1 個千（1000）", "cloze": true },
+          { "text": "，10 個千合起來是 " },
+          { "text": "10000", "cloze": true },
+          { "text": "。" }
+        ],
+        [
+          { "text": "哪一個位值沒有數量，寫數字時一定要" },
+          { "text": "補 0 佔位", "cloze": true },
+          { "text": "，才不會少一位。" }
+        ],
+        [
+          { "text": "排最小四位數時，千位" },
+          { "text": "不能放 0", "cloze": true },
+          { "text": "，通常把 0 放在百位。" }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g3-math-u1-ov-formula",
+          "type": "formula_sheet",
+          "title": "位值換算與讀寫速查表",
+          "tableHeaders": ["位值概念", "標準規則與原創範例"],
+          "tableRows": [
+            [
+              [{ "text": "進位關係" }],
+              [{ "text": "10 個一＝1 個十；10 個百＝" }, { "text": "1 個千", "cloze": true }, { "text": "；10 個千＝1 個萬。" }]
+            ],
+            [
+              [{ "text": "中間有 0 怎麼讀" }],
+              [{ "text": "如 5008，中間連續兩個 0 " }, { "text": "只讀一個零", "cloze": true }, { "text": "，讀作「五千零八」。" }]
+            ],
+            [
+              [{ "text": "比較大小順序" }],
+              [{ "text": "先比位數多寡；位數相同時從最高位" }, { "text": "千位", "cloze": true }, { "text": "往右逐位比較。" }]
+            ]
+          ],
+          "linkedQuestionTags": ["位值", "10000", "比大小"]
+        },
+        {
+          "noteId": "note-115-s1-g3-math-u1-ov-trap",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：缺位補 0 與最小四位數",
+          "trapExample": {
+            "question": "存錢筒有 3 張千元鈔、5 個十元硬幣和 2 個一元硬幣，合起來是多少元？",
+            "wrongApproach": "忘記百位沒有百元硬幣要補 0，直接把看到的數字連寫成三位數 352 元。",
+            "correctSteps": [
+              "先畫出四格位值表：千｜百｜十｜個。",
+              "填入 3 個千、0 個百、5 個十、2 個一。",
+              "合併寫成正確的四位數：3052 元。"
+            ],
+            "memoryTip": "先定位、缺位補 0、再回頭讀一次檢驗位數！"
+          },
+          "linkedQuestionTags": ["補0", "位值"]
+        }
+      ],
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}

@@ -248,11 +248,10 @@ describe('V7 Quality & Trustworthiness Fixes', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: '冒險地圖' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /錯題本/ })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: '英雄商店' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: '老師出題' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: '對戰模式' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '學習地圖' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '重點整理' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /考前與錯題/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '工具箱' })).not.toBeInTheDocument();
   });
 
   it('WrongBook pre-answer TTS reads prompt without leaking speechText answer and honors grade/slowMode', async () => {

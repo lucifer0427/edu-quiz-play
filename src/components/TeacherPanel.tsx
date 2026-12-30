@@ -472,6 +472,10 @@ export function TeacherPanel({
           </form>
         </div>
 
+        <p className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-medium leading-relaxed text-slate-600">
+          著作權提醒：請僅匯入或分享您本人原創、學校授權或符合創用 CC 條款之題庫；請勿上傳受著作權保護之市售參考書、出版社題庫卷或課文全文。
+        </p>
+
         {feedback && (
           <div
             role={feedback.type === 'error' ? 'alert' : 'status'}

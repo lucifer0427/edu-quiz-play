@@ -60,7 +60,7 @@ export function LowGradeFocusHome({
   return (
     <section
       aria-label="低年級專注首頁"
-      className="space-y-4 rounded-3xl border-2 border-sky-200 bg-white p-5 shadow-xs"
+      className="space-y-4 rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-[var(--surface-card,#ffffff)] p-5 shadow-[0_1px_3px_rgba(15,23,42,0.06)]"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>

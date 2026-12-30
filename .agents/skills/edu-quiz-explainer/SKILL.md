@@ -46,4 +46,5 @@ description: >-
 - **嚴禁絕對根路徑**：HTML 內所有 `src=`／`href=` 必須為相對路徑（禁止以 `/` 開頭），以相容 GitHub Pages（`/edu-quiz-play/`）與 Cloudflare Workers（`/`）。
 - **嚴禁簡體字與亂碼**：所有標題、解說、SVG 文字與按鈕一律為臺灣正體中文（0 簡體字、0 `U+FFFD`、0 `TODO`／`FIXME`／`NaN`）。
 - **體積預算**：單章目錄 `<= 300 KB`，共用 `lib/*.js` 總計 `<= 40 KB`（零 MP3、零影片）。
+- **原創視覺與著作權（`edu-quiz-copyright`）**：所有 SVG 與插畫須為 100% 原創幾何繪製，禁止引入受著作權保護之卡通／IP 角色、出版社插圖、課本掃描檔或外部未授權圖庫連結。
 - **注音連動**：檢查點與熱點說明卡內新增的文字節點務必透過 `ctx.setZhuyinText(node, key, text)` 註冊，避免開啟外框「注音：開」時漏標注音。

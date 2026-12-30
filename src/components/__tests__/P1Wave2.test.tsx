@@ -287,7 +287,7 @@ describe('P1 Wave 2: MOE Zhuyin Ruby & Low-Grade Focus Home', () => {
     expect(screen.getByRole('button', { name: /今日任務/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /開始闖關/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /錯題本/ })).toBeInTheDocument();
-    expect(screen.queryByText('今日學習任務')).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: '今日學習建議' })).not.toBeInTheDocument();
 
     const drawerBtn = screen.getByRole('button', { name: /更多工具/ });
     expect(drawerBtn).toHaveAttribute('aria-expanded', 'false');
@@ -298,7 +298,7 @@ describe('P1 Wave 2: MOE Zhuyin Ruby & Low-Grade Focus Home', () => {
     expect(screen.getByRole('button', { name: /老師出題/ })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: '切換完整首頁' }));
-    expect(screen.getByText('今日學習任務')).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: '今日學習建議' })).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: /切回低年級專注首頁/ }),
     ).toBeInTheDocument();

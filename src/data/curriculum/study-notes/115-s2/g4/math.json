@@ -1,0 +1,2768 @@
+{
+  "packId": "115-s2-g4-math",
+  "schemaVersion": "2026.2",
+  "academicYear": 115,
+  "semester": 2,
+  "grade": 4,
+  "subjectId": "math",
+  "publisher": "翰林",
+  "units": [
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g4-math-u1",
+      "title": "第1章 概數",
+      "grade": 4,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "無條件捨去法：指定位數右邊全變 "
+          },
+          {
+            "text": "0"
+          }
+        ],
+        [
+          {
+            "text": "無條件進入法：右邊不全為 "
+          },
+          {
+            "text": "0 "
+          },
+          {
+            "text": "就進 "
+          },
+          {
+            "text": "1"
+          }
+        ],
+        [
+          {
+            "text": "四捨五入法：看右邊鄰居 "
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "–"
+          },
+          {
+            "text": "4 "
+          },
+          {
+            "text": "捨、"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "–"
+          },
+          {
+            "text": "9 "
+          },
+          {
+            "text": "入"
+          }
+        ],
+        [
+          {
+            "text": "取到萬位，只看千位數字"
+          }
+        ],
+        [
+          {
+            "text": "百位、十位、個位不影響判斷"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g4-math-u1-c1",
+          "type": "key_takeaways",
+          "title": "三種取概數方法的生活情境比較",
+          "segments": [
+            {
+              "text": "概數是用近似符號「≈」表示大約的數。無條件捨去法、無條件進入法與四捨五入法各有適合的生活情境，先看目標位數的下一位再決定。 生活比喻：帶千元鈔票去買 "
+            },
+            {
+              "text": "12350 元",
+              "cloze": true
+            },
+            {
+              "text": "的商品要準備 "
+            },
+            {
+              "text": "13000 元",
+              "cloze": true
+            },
+            {
+              "text": "才夠（無條件進入法）；百貨滿千送百只算整千部分（無條件捨去法）。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-4-4",
+            "生活中的概數",
+            "無條件捨去法",
+            "無條件進入法",
+            "四捨五入法",
+            "n-II-4"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u1-c2",
+          "type": "visual_diagram",
+          "title": "三種取概數方法的生活情境比較（互動圖表）",
+          "segments": [
+            {
+              "text": "無條件捨去法：指定位數右邊全變 0；無條件進入法："
+            },
+            {
+              "text": "右邊不全為 0 就進 1",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u1-s1"
+          },
+          "linkedQuestionTags": [
+            "N-4-4",
+            "生活中的概數",
+            "無條件捨去法",
+            "無條件進入法",
+            "四捨五入法",
+            "n-II-4"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u1-c3",
+          "type": "formula_sheet",
+          "title": "人數可以大約，門牌電話號碼可以嗎？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "無條件捨去法"
+                }
+              ],
+              [
+                {
+                  "text": "指定位數右邊全變 "
+                },
+                {
+                  "text": "0"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "無條件進入法"
+                }
+              ],
+              [
+                {
+                  "text": "右邊不全為 "
+                },
+                {
+                  "text": "0 "
+                },
+                {
+                  "text": "就進 "
+                },
+                {
+                  "text": "1"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "四捨五入法"
+                }
+              ],
+              [
+                {
+                  "text": "看右邊鄰居 "
+                },
+                {
+                  "text": "0"
+                },
+                {
+                  "text": "–"
+                },
+                {
+                  "text": "4 "
+                },
+                {
+                  "text": "捨、"
+                },
+                {
+                  "text": "5"
+                },
+                {
+                  "text": "–"
+                },
+                {
+                  "text": "9 "
+                },
+                {
+                  "text": "入"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "取到萬位，只看千位數字"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-4-4",
+            "生活中的概數",
+            "無條件捨去法",
+            "無條件進入法",
+            "四捨五入法",
+            "n-II-4"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u1-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：四捨五入法不可連鎖進位",
+          "trapExample": {
+            "question": "將 64528 用四捨五入法取概數到萬位，結果是多少？",
+            "wrongApproach": "看到百位是 5 就先讓千位 4 進位成 5，再進位成 70000（連鎖進位是錯的）。",
+            "correctSteps": [
+              "第 1 步：圈出目標位數「萬位」的數字 6",
+              "第 2 步：只看右邊相鄰的「千位」數字 4（不看百位的 5）",
+              "第 3 步：因為 4 小於 5 要捨去，千位以後全部補 0，得到 60000"
+            ],
+            "memoryTip": "無條件捨去法：指定位數右邊全變 0"
+          },
+          "linkedQuestionTags": [
+            "N-4-4",
+            "生活中的概數",
+            "無條件捨去法",
+            "無條件進入法",
+            "四捨五入法",
+            "n-II-4"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g4-math-u2",
+      "title": "第2章 四則運算",
+      "grade": 4,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "連減兩數 ＝"
+          },
+          {
+            "text": "減去兩數之和",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "連除兩數 ＝"
+          },
+          {
+            "text": "除以兩數之積",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "分配律：a × c + b × c ＝"
+          },
+          {
+            "text": "(a + b) × c",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "括號內優先計算"
+          }
+        ],
+        [
+          {
+            "text": "72 ",
+            "cloze": true
+          },
+          {
+            "text": "÷ "
+          },
+          {
+            "text": "9 "
+          },
+          {
+            "text": "× "
+          },
+          {
+            "text": "2 "
+          },
+          {
+            "text": "要由左往右算"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g4-math-u2-c1",
+          "type": "key_takeaways",
+          "title": "四則順序與連減、連除、分配律簡算",
+          "segments": [
+            {
+              "text": "算四則運算除了遵守"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "先括號、再乘除、後加減、同級由左往右",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "之外，還能運用連減、連除與分配律讓計算變快又不容易錯。 生活比喻：算 "
+            },
+            {
+              "text": "37 ",
+              "cloze": true
+            },
+            {
+              "text": "× "
+            },
+            {
+              "text": "14 ",
+              "cloze": true
+            },
+            {
+              "text": "+ "
+            },
+            {
+              "text": "63 ",
+              "cloze": true
+            },
+            {
+              "text": "× "
+            },
+            {
+              "text": "14 ",
+              "cloze": true
+            },
+            {
+              "text": "就像把兩盒一樣單價 "
+            },
+            {
+              "text": "14 元",
+              "cloze": true
+            },
+            {
+              "text": "的東西合併結帳：先把數量 "
+            },
+            {
+              "text": "37 ",
+              "cloze": true
+            },
+            {
+              "text": "+ "
+            },
+            {
+              "text": "63 ",
+              "cloze": true
+            },
+            {
+              "text": "湊成 "
+            },
+            {
+              "text": "100 個",
+              "cloze": true
+            },
+            {
+              "text": "，再乘以 "
+            },
+            {
+              "text": "14 元",
+              "cloze": true
+            },
+            {
+              "text": "。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "r-II-3",
+            "先乘除後加減",
+            "有括號先算",
+            "R-4-2",
+            "由左而右算",
+            "連減性質"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u2-c2",
+          "type": "visual_diagram",
+          "title": "四則順序與連減、連除、分配律簡算（互動圖表）",
+          "segments": [
+            {
+              "text": "連減兩數 ＝ 減去兩數之和；連除兩數 ＝"
+            },
+            {
+              "text": "除以兩數之積",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u2-s1"
+          },
+          "linkedQuestionTags": [
+            "r-II-3",
+            "先乘除後加減",
+            "有括號先算",
+            "R-4-2",
+            "由左而右算",
+            "連減性質"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u2-c3",
+          "type": "formula_sheet",
+          "title": "遇到連乘算式怎麼算最快？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "連減兩數"
+                }
+              ],
+              [
+                {
+                  "text": "減去兩數之和"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "連除兩數"
+                }
+              ],
+              [
+                {
+                  "text": "除以兩數之積"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "分配律"
+                }
+              ],
+              [
+                {
+                  "text": "a × c + b × c ："
+                },
+                {
+                  "text": "(a + b) × c",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "括號內優先計算"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "r-II-3",
+            "先乘除後加減",
+            "有括號先算",
+            "R-4-2",
+            "由左而右算",
+            "連減性質"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u2-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：逐步求解混合算式與簡算技巧",
+          "trapExample": {
+            "question": "計算「(85 - 37) ÷ 8 × 5」與簡算「37 × 14 + 63 × 14」。",
+            "wrongApproach": "算 72 ÷ 9 × 2 時先算後面的 9 × 2 = 18，誤算出 72 ÷ 18 = 4。",
+            "correctSteps": [
+              "第 1 步：(85 - 37) ÷ 8 × 5 先算括號內 85 - 37 = 48",
+              "第 2 步：由左而右算 48 ÷ 8 = 6，再算 6 × 5 = 30",
+              "第 3 步：簡算 37 × 14 + 63 × 14 = (37 + 63) × 14 = 100 × 14 = 1400"
+            ],
+            "memoryTip": "連減兩數 ＝ 減去兩數之和"
+          },
+          "linkedQuestionTags": [
+            "r-II-3",
+            "先乘除後加減",
+            "有括號先算",
+            "R-4-2",
+            "由左而右算",
+            "連減性質"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g4-math-u3",
+      "title": "第3章 垂直、平行與四邊形",
+      "grade": 4,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "垂直：兩線相交成 "
+          },
+          {
+            "text": "90 度",
+            "cloze": true
+          },
+          {
+            "text": "直角"
+          }
+        ],
+        [
+          {
+            "text": "平行：兩線間距離處處相等、永不相交"
+          }
+        ],
+        [
+          {
+            "text": "梯形只有 "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "雙對邊平行；其餘常見四邊形有 "
+          },
+          {
+            "text": "2 "
+          },
+          {
+            "text": "雙"
+          }
+        ],
+        [
+          {
+            "text": "正方形也是特殊的菱形和長方形"
+          }
+        ],
+        [
+          {
+            "text": "菱形四邊等長，但不一定有直角"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g4-math-u3-c1",
+          "type": "key_takeaways",
+          "title": "認識垂直、平行與五大四邊形家族",
+          "segments": [
+            {
+              "text": "兩條直線相交成 "
+            },
+            {
+              "text": "90 度",
+              "cloze": true
+            },
+            {
+              "text": "直角叫做互相垂直；永不相交且處處等距叫做互相平行。用平行對邊的雙數與邊長角度，就能分清四邊形家族。 生活比喻：火車兩條鐵軌就像平行線，枕木與鐵軌相交成直角就像垂直線；把正方形輕輕壓斜就變成四邊仍等長但角不一定是直角的菱形。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-4-8",
+            "垂直",
+            "平行",
+            "梯形",
+            "四邊形家族",
+            "菱形與正方形"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u3-c2",
+          "type": "visual_diagram",
+          "title": "認識垂直、平行與五大四邊形家族（互動圖表）",
+          "segments": [
+            {
+              "text": "垂直：兩線相交成 "
+            },
+            {
+              "text": "90 度",
+              "cloze": true
+            },
+            {
+              "text": "直角；平行：兩線間距離處處相等、永不相交"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u3-s1"
+          },
+          "linkedQuestionTags": [
+            "S-4-8",
+            "垂直",
+            "平行",
+            "梯形",
+            "四邊形家族",
+            "菱形與正方形"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u3-c3",
+          "type": "formula_sheet",
+          "title": "如何用工具精準畫出平行線？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "垂直"
+                }
+              ],
+              [
+                {
+                  "text": "兩線相交成 "
+                },
+                {
+                  "text": "90 度",
+                  "cloze": true
+                },
+                {
+                  "text": "直角"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "平行"
+                }
+              ],
+              [
+                {
+                  "text": "兩線間距離處處相等、永不相交"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "梯形只有 "
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "雙對邊平行；其餘常見四邊形有 "
+                },
+                {
+                  "text": "2 "
+                },
+                {
+                  "text": "雙"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "正方形也是特殊的菱形和長方形"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-4-8",
+            "垂直",
+            "平行",
+            "梯形",
+            "四邊形家族",
+            "菱形與正方形"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u3-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：分辨正方形、菱形與平行四邊形",
+          "trapExample": {
+            "question": "「四條邊一樣長，但四個角不一定是直角」與「四個角都是直角」分別對應哪幾種四邊形？",
+            "wrongApproach": "誤以為平行四邊形的四個角一定都是 90 度直角。",
+            "correctSteps": [
+              "第 1 步：只要四條邊都等長，就屬於「菱形」（正方形四邊也等長且四角直角）",
+              "第 2 步：四個角都是 90 度直角的四邊形，是「正方形」與「長方形」",
+              "第 3 步：若只有一雙對邊平行，則是「梯形」"
+            ],
+            "memoryTip": "垂直：兩線相交成 90 度直角"
+          },
+          "linkedQuestionTags": [
+            "S-4-8",
+            "垂直",
+            "平行",
+            "梯形",
+            "四邊形家族",
+            "菱形與正方形"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g4-math-u4",
+      "title": "第4章 分數（一）",
+      "grade": 4,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "加減：分母不變，分子相加減"
+          }
+        ],
+        [
+          {
+            "text": "帶分數減法不夠減，向整數借 "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "換成假分數"
+          }
+        ],
+        [
+          {
+            "text": "整數倍：分母不變，分子 × 整數"
+          }
+        ],
+        [
+          {
+            "text": "整數借 "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "變成"
+          },
+          {
+            "text": "「"
+          },
+          {
+            "text": "分母分之分母",
+            "cloze": true
+          },
+          {
+            "text": "」"
+          }
+        ],
+        [
+          {
+            "text": "帶分數 × 整數："
+          },
+          {
+            "text": "先換假分數再乘",
+            "cloze": true
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g4-math-u4-c1",
+          "type": "key_takeaways",
+          "title": "同分母分數加減與分數的整數倍",
+          "segments": [
+            {
+              "text": "同分母分數加減時，分母不變、分子相加減；算分數的整數倍時，也是分母不變、分子乘以整數，結果若是假分數再換成帶分數。 生活比喻：一盒蘋果派有 "
+            },
+            {
+              "text": "3"
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "5 個",
+              "cloze": true
+            },
+            {
+              "text": "，買 "
+            },
+            {
+              "text": "4 "
+            },
+            {
+              "text": "盒就是把"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "3 片",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "重複拿 "
+            },
+            {
+              "text": "4 "
+            },
+            {
+              "text": "次共有 "
+            },
+            {
+              "text": "12 ",
+              "cloze": true
+            },
+            {
+              "text": "片 "
+            },
+            {
+              "text": "1"
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "5"
+            },
+            {
+              "text": "（"
+            },
+            {
+              "text": "12",
+              "cloze": true
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "5"
+            },
+            {
+              "text": "），滿 "
+            },
+            {
+              "text": "5 "
+            },
+            {
+              "text": "片湊成 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "整盒就是 "
+            },
+            {
+              "text": "2 "
+            },
+            {
+              "text": "又 "
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "5 個",
+              "cloze": true
+            },
+            {
+              "text": "。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-4-5",
+            "同分母分數加法",
+            "同分母分數減法",
+            "n-II-6",
+            "分數減法應用",
+            "分數的整數倍"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u4-c2",
+          "type": "visual_diagram",
+          "title": "同分母分數加減與分數的整數倍（互動圖表）",
+          "segments": [
+            {
+              "text": "加減：分母不變，分子相加減；帶分數減法不夠減，向整數借 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "換成假分數"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u4-s1"
+          },
+          "linkedQuestionTags": [
+            "N-4-5",
+            "同分母分數加法",
+            "同分母分數減法",
+            "n-II-6",
+            "分數減法應用",
+            "分數的整數倍"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u4-c3",
+          "type": "formula_sheet",
+          "title": "為什麼 3/5 × 4 不是 12/20？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "加減"
+                }
+              ],
+              [
+                {
+                  "text": "分母不變，分子相加減"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "帶分數減法不夠減，向整數借 "
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "換成假分數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "整數倍"
+                }
+              ],
+              [
+                {
+                  "text": "分母不變，分子 × 整數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "整數借 "
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "變成"
+                },
+                {
+                  "text": "「"
+                },
+                {
+                  "text": "分母分之分母",
+                  "cloze": true
+                },
+                {
+                  "text": "」"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-4-5",
+            "同分母分數加法",
+            "同分母分數減法",
+            "n-II-6",
+            "分數減法應用",
+            "分數的整數倍"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u4-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：帶分數借位減法與帶分數整數倍",
+          "trapExample": {
+            "question": "計算「5 - 2 又 3/7」與「1 又 3/4 × 3」。",
+            "wrongApproach": "算 5 - 2 又 3/7 時直接用 5 - 2 = 3，寫成錯誤的 3 又 3/7 或 3 又 4/7。",
+            "correctSteps": [
+              "第 1 步：5 借出 1 改寫成 4 又 7/7，減 2 又 3/7 得 2 又 4/7",
+              "第 2 步：把 1 又 3/4 換成假分數 7/4",
+              "第 3 步：計算 7/4 × 3 = 21/4，再化成帶分數 5 又 1/4"
+            ],
+            "memoryTip": "加減：分母不變，分子相加減"
+          },
+          "linkedQuestionTags": [
+            "N-4-5",
+            "同分母分數加法",
+            "同分母分數減法",
+            "n-II-6",
+            "分數減法應用",
+            "分數的整數倍"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g4-math-u5",
+      "title": "第5章 形體的大小",
+      "grade": 4,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "體積＝物體占空間的大小"
+          }
+        ],
+        [
+          {
+            "text": "邊長 "
+          },
+          {
+            "text": "1 公分",
+            "cloze": true
+          },
+          {
+            "text": "正方體 ＝ "
+          },
+          {
+            "text": "1 立方公分"
+          }
+        ],
+        [
+          {
+            "text": "改變積木排列形狀，總體積不變"
+          }
+        ],
+        [
+          {
+            "text": "長方體：每排個數 × 排數 × 層數"
+          }
+        ],
+        [
+          {
+            "text": "階梯形體：分層數出各層個數再相加"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g4-math-u5-c1",
+          "type": "key_takeaways",
+          "title": "認識體積與 1 立方公分正方體",
+          "segments": [
+            {
+              "text": "物體所占空間的大小叫做"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "體積",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "。邊長 "
+            },
+            {
+              "text": "1 公分",
+              "cloze": true
+            },
+            {
+              "text": "的正方體，體積是"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "1 立方公分",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "。數一數形體用了幾個 "
+            },
+            {
+              "text": "1 立方公分",
+              "cloze": true
+            },
+            {
+              "text": "積木，就是它的體積。 生活比喻：把 "
+            },
+            {
+              "text": "18 ",
+              "cloze": true
+            },
+            {
+              "text": "顆 "
+            },
+            {
+              "text": "1 立方公分",
+              "cloze": true
+            },
+            {
+              "text": "積木排成長條或疊成兩層，只要積木沒有多也沒有少，占的總空間依然都是 "
+            },
+            {
+              "text": "18 立方公分",
+              "cloze": true
+            },
+            {
+              "text": "。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-4-4",
+            "認識體積",
+            "立方公分",
+            "體積計數",
+            "複合形體體積",
+            "體積守恆"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u5-c2",
+          "type": "visual_diagram",
+          "title": "認識體積與 1 立方公分正方體（互動圖表）",
+          "segments": [
+            {
+              "text": "體積＝物體占空間的大小；邊長 "
+            },
+            {
+              "text": "1 公分",
+              "cloze": true
+            },
+            {
+              "text": "正方體 ＝ "
+            },
+            {
+              "text": "1 立方公分",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u5-s1"
+          },
+          "linkedQuestionTags": [
+            "S-4-4",
+            "認識體積",
+            "立方公分",
+            "體積計數",
+            "複合形體體積",
+            "體積守恆"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u5-c3",
+          "type": "formula_sheet",
+          "title": "面積單位和體積單位差在哪裡？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "體積"
+                }
+              ],
+              [
+                {
+                  "text": "物體占空間的大小"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "邊長 1 公分正方體"
+                }
+              ],
+              [
+                {
+                  "text": "1 立方公分"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "改變積木排列形狀，總體積不變"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "長方體"
+                }
+              ],
+              [
+                {
+                  "text": "每排個數 × 排數 × 層數"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-4-4",
+            "認識體積",
+            "立方公分",
+            "體積計數",
+            "複合形體體積",
+            "體積守恆"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u5-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：分層計數長方體與樓梯形體體積",
+          "trapExample": {
+            "question": "長方體積木每層排 4 排、每排 5 個，共疊 3 層；另有一座底層 6 個、中層 4 個、頂層 2 個的小樓梯，體積各是多少？",
+            "wrongApproach": "只數看得到的積木表面，漏算了被上層積木蓋住的底層積木。",
+            "correctSteps": [
+              "第 1 步：長方體一層有 5 × 4 = 20 個，共 3 層，20 × 3 = 60 立方公分",
+              "第 2 步：小樓梯分三層相加：6 + 4 + 2 = 12 立方公分",
+              "第 3 步：確認單位寫成「立方公分」，不要和面積的平方公分搞混"
+            ],
+            "memoryTip": "體積＝物體占空間的大小"
+          },
+          "linkedQuestionTags": [
+            "S-4-4",
+            "認識體積",
+            "立方公分",
+            "體積計數",
+            "複合形體體積",
+            "體積守恆"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g4-math-u6",
+      "title": "第6章 小數乘法",
+      "grade": 4,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 3,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "列直式時靠右對齊（不必對齊小數點）"
+          }
+        ],
+        [
+          {
+            "text": "先照整數乘法算出積"
+          }
+        ],
+        [
+          {
+            "text": "被乘數幾位小數，積就點幾位小數"
+          }
+        ],
+        [
+          {
+            "text": "先點小數點，才能畫掉末位 "
+          },
+          {
+            "text": "0"
+          }
+        ],
+        [
+          {
+            "text": "1.07 ",
+            "cloze": true
+          },
+          {
+            "text": "× "
+          },
+          {
+            "text": "8 "
+          },
+          {
+            "text": "中的十分位 "
+          },
+          {
+            "text": "0 "
+          },
+          {
+            "text": "不可漏乘"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g4-math-u6-c1",
+          "type": "key_takeaways",
+          "title": "小數乘以整數：先當整數算再點小數點",
+          "segments": [
+            {
+              "text": "計算一位或二位小數乘以整數時，先把小數看成整數做直式乘法，最後看被乘數有幾位小數，就從積的右邊往左數幾位點上小數點。 生活比喻：算 "
+            },
+            {
+              "text": "2.45 ",
+              "cloze": true
+            },
+            {
+              "text": "× "
+            },
+            {
+              "text": "4 "
+            },
+            {
+              "text": "就像把 "
+            },
+            {
+              "text": "245 個",
+              "cloze": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "分錢硬幣乘以 "
+            },
+            {
+              "text": "4 "
+            },
+            {
+              "text": "得到 "
+            },
+            {
+              "text": "980 個",
+              "cloze": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "分錢，換算回元就是從右邊數兩位點小數點，變成 "
+            },
+            {
+              "text": "9.80 元",
+              "cloze": true
+            },
+            {
+              "text": "（"
+            },
+            {
+              "text": "9.8 元",
+              "cloze": true
+            },
+            {
+              "text": "）。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-4-7",
+            "一位小數乘整數",
+            "二位小數乘整數",
+            "小數乘二位整數",
+            "小數乘法應用",
+            "小數點位置"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u6-c2",
+          "type": "visual_diagram",
+          "title": "小數乘以整數：先當整數算再點小數點（互動圖表）",
+          "segments": [
+            {
+              "text": "列直式時靠右對齊（不必對齊小數點）；先照整數乘法算出積"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u6-s1"
+          },
+          "linkedQuestionTags": [
+            "N-4-7",
+            "一位小數乘整數",
+            "二位小數乘整數",
+            "小數乘二位整數",
+            "小數乘法應用",
+            "小數點位置"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u6-c3",
+          "type": "formula_sheet",
+          "title": "小數加減法和小數乘法的直式對齊方式一樣嗎？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "列直式時靠右對齊（不必對齊小數點）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "先照整數乘法算出積"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "被乘數幾位小數，積就點幾位小數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "先點小數點，才能畫掉末位 "
+                },
+                {
+                  "text": "0"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-4-7",
+            "一位小數乘整數",
+            "二位小數乘整數",
+            "小數乘二位整數",
+            "小數乘法應用",
+            "小數點位置"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u6-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：小數點位置與末位 0 省略順序",
+          "trapExample": {
+            "question": "計算「2.45 × 4」與推算「0.36 × 24」（已知 36 × 24 = 864）。",
+            "wrongApproach": "先把 980 的 0 畫掉變成 98，再點兩位小數點變成錯誤的 0.98。",
+            "correctSteps": [
+              "第 1 步：2.45 × 4 先算整數 245 × 4 = 980",
+              "第 2 步：被乘數 2.45 是二位小數，從 980 右邊數 2 位點小數點得 9.80，再省略末位 0 成為 9.8",
+              "第 3 步：0.36 × 24 是 36 × 24 = 864 往左點兩位小數點，直接得到 8.64"
+            ],
+            "memoryTip": "列直式時靠右對齊（不必對齊小數點）"
+          },
+          "linkedQuestionTags": [
+            "N-4-7",
+            "一位小數乘整數",
+            "二位小數乘整數",
+            "小數乘二位整數",
+            "小數乘法應用",
+            "小數點位置"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g4-math-u7",
+      "title": "第7章 周長與面積",
+      "grade": 4,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 3,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "長方形：周長 (長＋寬)×"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "、面積 長×寬"
+          }
+        ],
+        [
+          {
+            "text": "正方形：周長 邊長×"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "、面積 邊長×邊長"
+          }
+        ],
+        [
+          {
+            "text": "1 平方公尺",
+            "cloze": true
+          },
+          {
+            "text": " ＝ "
+          },
+          {
+            "text": "10000 平方公分"
+          }
+        ],
+        [
+          {
+            "text": "正方形邊長 ＝"
+          },
+          {
+            "text": "周長 ÷ 4",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "挖空圖形：大面積 － 中間小面積"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g4-math-u7-c1",
+          "type": "key_takeaways",
+          "title": "周長與面積公式及平方公尺換算",
+          "segments": [
+            {
+              "text": "周長是圖形外圍一圈的總長度；面積是圖形裡面鋪滿多少單位方格的大小。"
+            },
+            {
+              "text": "1 平方公尺",
+              "cloze": true
+            },
+            {
+              "text": "等於 "
+            },
+            {
+              "text": "10000 平方公分",
+              "cloze": true
+            },
+            {
+              "text": "。 生活比喻：幫花圃圍一圈圍籬要算"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "周長",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "（公分或公尺）；幫花圃鋪滿草皮要算"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "面積",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "（平方公分或平方公尺）。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-4-3",
+            "s-II-1",
+            "長方形面積",
+            "正方形周長",
+            "周長與面積",
+            "N-4-11"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u7-c2",
+          "type": "visual_diagram",
+          "title": "周長與面積公式及平方公尺換算（互動圖表）",
+          "segments": [
+            {
+              "text": "長方形：周長 (長＋寬)×2、面積 長×寬；正方形："
+            },
+            {
+              "text": "周長 邊長×4、面積 邊長×邊長",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u7-s1"
+          },
+          "linkedQuestionTags": [
+            "S-4-3",
+            "s-II-1",
+            "長方形面積",
+            "正方形周長",
+            "周長與面積",
+            "N-4-11"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u7-c3",
+          "type": "formula_sheet",
+          "title": "長度 100 倍，面積為什麼變成 10000 倍？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "長方形"
+                }
+              ],
+              [
+                {
+                  "text": "周長 (長＋寬)×"
+                },
+                {
+                  "text": "2"
+                },
+                {
+                  "text": "、面積 長×寬"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "正方形"
+                }
+              ],
+              [
+                {
+                  "text": "周長 邊長×"
+                },
+                {
+                  "text": "4"
+                },
+                {
+                  "text": "、面積 邊長×邊長"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "1 平方公尺"
+                }
+              ],
+              [
+                {
+                  "text": "10000 平方公分"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "正方形邊長"
+                }
+              ],
+              [
+                {
+                  "text": "周長 ÷ "
+                },
+                {
+                  "text": "4"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-4-3",
+            "s-II-1",
+            "長方形面積",
+            "正方形周長",
+            "周長與面積",
+            "N-4-11"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u7-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：由周長反求面積與複合圖形面積",
+          "trapExample": {
+            "question": "用 36 公分鐵絲圍成一個正方形，面積是多少？另有一長 12 公分寬 9 公分草坪挖掉邊長 4 公分沙坑，剩多少？",
+            "wrongApproach": "把 1 平方公尺誤以為是 100 平方公分（忘了 100 公分 × 100 公分 = 10000 平方公分）。",
+            "correctSteps": [
+              "第 1 步：正方形邊長 = 36 ÷ 4 = 9 公分，面積 = 9 × 9 = 81 平方公分",
+              "第 2 步：草坪大長方形面積 = 12 × 9 = 108，沙坑正方形面積 = 4 × 4 = 16",
+              "第 3 步：相減得剩下草坪面積 108 - 16 = 92"
+            ],
+            "memoryTip": "長方形：周長 (長＋寬)×2、面積 長×寬"
+          },
+          "linkedQuestionTags": [
+            "S-4-3",
+            "s-II-1",
+            "長方形面積",
+            "正方形周長",
+            "周長與面積",
+            "N-4-11"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g4-math-u8",
+      "title": "第8章 分數（二）",
+      "grade": 4,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "等值分數：分子分母同乘或同除一個數"
+          }
+        ],
+        [
+          {
+            "text": "異分母比較與加減："
+          },
+          {
+            "text": "先擴分通分",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "分數換小數：把分母變成 "
+          },
+          {
+            "text": "10 ",
+            "cloze": true
+          },
+          {
+            "text": "或 "
+          },
+          {
+            "text": "100",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "1/2 ＝ 4/8，再加 3/8 ＝"
+          },
+          {
+            "text": "7/8",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "3"
+          },
+          {
+            "text": "/"
+          },
+          {
+            "text": "4 "
+          },
+          {
+            "text": "＝ "
+          },
+          {
+            "text": "75",
+            "cloze": true
+          },
+          {
+            "text": "/"
+          },
+          {
+            "text": "100 ",
+            "cloze": true
+          },
+          {
+            "text": "＝ "
+          },
+          {
+            "text": "0.75"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g4-math-u8-c1",
+          "type": "key_takeaways",
+          "title": "等值分數、異分母加減與分數小數互換",
+          "segments": [
+            {
+              "text": "分子和分母同時乘以或除以相同的非零整數，分數大小不變，叫做"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "等值分數",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "。比較或加減異分母分數時，先通分成同分母就能算。 生活比喻：把半塊蛋糕（"
+            },
+            {
+              "text": "1"
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": "）再對半切變成兩小塊（"
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "4"
+            },
+            {
+              "text": "），蛋糕總量完全沒有變，這就是等值分數。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-4-6",
+            "等值分數",
+            "等值分數擴分",
+            "異分母分數比較",
+            "異分母分數加法",
+            "N-4-8"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u8-c2",
+          "type": "visual_diagram",
+          "title": "等值分數、異分母加減與分數小數互換（互動圖表）",
+          "segments": [
+            {
+              "text": "等值分數：分子分母同乘或同除一個數；異分母比較與加減："
+            },
+            {
+              "text": "先擴分通分",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u8-s1"
+          },
+          "linkedQuestionTags": [
+            "N-4-6",
+            "等值分數",
+            "等值分數擴分",
+            "異分母分數比較",
+            "異分母分數加法",
+            "N-4-8"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u8-c3",
+          "type": "formula_sheet",
+          "title": "記住這幾組，數線標示超快！",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "等值分數"
+                }
+              ],
+              [
+                {
+                  "text": "分子分母同乘或同除一個數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "異分母比較與加減"
+                }
+              ],
+              [
+                {
+                  "text": "先擴分通分"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "分數換小數"
+                }
+              ],
+              [
+                {
+                  "text": "把分母變成 "
+                },
+                {
+                  "text": "10 ",
+                  "cloze": true
+                },
+                {
+                  "text": "或 "
+                },
+                {
+                  "text": "100",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "1/2"
+                }
+              ],
+              [
+                {
+                  "text": "4/8，再加 3/8 ："
+                },
+                {
+                  "text": "7/8",
+                  "cloze": true
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-4-6",
+            "等值分數",
+            "等值分數擴分",
+            "異分母分數比較",
+            "異分母分數加法",
+            "N-4-8"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u8-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：異分母分數加法與分數換小數",
+          "trapExample": {
+            "question": "計算「1/2 + 3/8」，並把「3/4」換成小數。",
+            "wrongApproach": "算 1/2 + 3/8 時直接把分子 1+3、分母 2+8 寫成 4/10，或把 3/4 直接寫成 0.34。",
+            "correctSteps": [
+              "第 1 步：把 1/2 分子分母同乘以 4，擴分成同分母 4/8",
+              "第 2 步：同分母相加：4/8 + 3/8 = 7/8",
+              "第 3 步：把 3/4 分子分母同乘以 25 變成 75/100，記作小數 0.75"
+            ],
+            "memoryTip": "等值分數：分子分母同乘或同除一個數"
+          },
+          "linkedQuestionTags": [
+            "N-4-6",
+            "等值分數",
+            "等值分數擴分",
+            "異分母分數比較",
+            "異分母分數加法",
+            "N-4-8"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g4-math-u9",
+      "title": "第9章 時間的計算",
+      "grade": 4,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 3,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "下午 "
+          },
+          {
+            "text": "12 ",
+            "cloze": true
+          },
+          {
+            "text": "時制 ↔ "
+          },
+          {
+            "text": "24 ",
+            "cloze": true
+          },
+          {
+            "text": "時制：相差 "
+          },
+          {
+            "text": "12 ",
+            "cloze": true
+          },
+          {
+            "text": "時"
+          }
+        ],
+        [
+          {
+            "text": "1 "
+          },
+          {
+            "text": "日 ＝ "
+          },
+          {
+            "text": "24 小時",
+            "cloze": true
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "時 ＝ "
+          },
+          {
+            "text": "60 ",
+            "cloze": true
+          },
+          {
+            "text": "分；"
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "分 ＝ "
+          },
+          {
+            "text": "60 秒",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "跨日計算先算到 "
+          },
+          {
+            "text": "24 ",
+            "cloze": true
+          },
+          {
+            "text": "時，再加隔天時間"
+          }
+        ],
+        [
+          {
+            "text": "借 "
+          },
+          {
+            "text": "1 小時",
+            "cloze": true
+          },
+          {
+            "text": " ＝ "
+          },
+          {
+            "text": "60 分鐘"
+          }
+        ],
+        [
+          {
+            "text": "借 "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "日 ＝ "
+          },
+          {
+            "text": "24 小時",
+            "cloze": true
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g4-math-u9-c1",
+          "type": "key_takeaways",
+          "title": "12/24 時制互換與跨午、跨日時間計算",
+          "segments": [
+            {
+              "text": "下午時刻換 "
+            },
+            {
+              "text": "24 ",
+              "cloze": true
+            },
+            {
+              "text": "時制要加 "
+            },
+            {
+              "text": "12",
+              "cloze": true
+            },
+            {
+              "text": "；日與時是 "
+            },
+            {
+              "text": "24 ",
+              "cloze": true
+            },
+            {
+              "text": "進位，時與分、分與秒都是 "
+            },
+            {
+              "text": "60 ",
+              "cloze": true
+            },
+            {
+              "text": "進位。跨午先換成 "
+            },
+            {
+              "text": "24 ",
+              "cloze": true
+            },
+            {
+              "text": "時制，跨日則以午夜 "
+            },
+            {
+              "text": "24 ",
+              "cloze": true
+            },
+            {
+              "text": "時分段算。 生活比喻：跨日時間計算就像兩天接力賽：今天跑到半夜 "
+            },
+            {
+              "text": "24 ",
+              "cloze": true
+            },
+            {
+              "text": "時把棒子交給明天，再從 "
+            },
+            {
+              "text": "0 "
+            },
+            {
+              "text": "時繼續跑，把兩段路程加起來就是總時間。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "n-II-10",
+            "12時制與24時制",
+            "日與小時換算",
+            "分與秒換算",
+            "跨午時間計算",
+            "跨午時刻推算"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u9-c2",
+          "type": "visual_diagram",
+          "title": "12/24 時制互換與跨午、跨日時間計算（互動圖表）",
+          "segments": [
+            {
+              "text": "下午 "
+            },
+            {
+              "text": "12 ",
+              "cloze": true
+            },
+            {
+              "text": "時制 ↔ "
+            },
+            {
+              "text": "24 ",
+              "cloze": true
+            },
+            {
+              "text": "時制：相差 "
+            },
+            {
+              "text": "12 ",
+              "cloze": true
+            },
+            {
+              "text": "時；"
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "日 ＝ "
+            },
+            {
+              "text": "24 小時",
+              "cloze": true
+            },
+            {
+              "text": "；"
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "時 ＝ "
+            },
+            {
+              "text": "60 ",
+              "cloze": true
+            },
+            {
+              "text": "分；"
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "分 ＝ "
+            },
+            {
+              "text": "60 秒",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u9-s1"
+          },
+          "linkedQuestionTags": [
+            "n-II-10",
+            "12時制與24時制",
+            "日與小時換算",
+            "分與秒換算",
+            "跨午時間計算",
+            "跨午時刻推算"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u9-c3",
+          "type": "formula_sheet",
+          "title": "24 進位和 60 進位別搞混囉！",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "下午 12 時制 ↔ 24 時制"
+                }
+              ],
+              [
+                {
+                  "text": "相差 "
+                },
+                {
+                  "text": "12 ",
+                  "cloze": true
+                },
+                {
+                  "text": "時"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "1 日"
+                }
+              ],
+              [
+                {
+                  "text": "24 小時",
+                  "cloze": true
+                },
+                {
+                  "text": "；"
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "時 ： "
+                },
+                {
+                  "text": "60 ",
+                  "cloze": true
+                },
+                {
+                  "text": "分；"
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "分 ： "
+                },
+                {
+                  "text": "60 秒",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "跨日計算先算到 "
+                },
+                {
+                  "text": "24 ",
+                  "cloze": true
+                },
+                {
+                  "text": "時，再加隔天時間"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "借 1 小時"
+                }
+              ],
+              [
+                {
+                  "text": "60 分鐘"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "n-II-10",
+            "12時制與24時制",
+            "日與小時換算",
+            "分與秒換算",
+            "跨午時間計算",
+            "跨午時刻推算"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u9-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：跨午減法借位與跨日分段加法",
+          "trapExample": {
+            "question": "從上午 9 時 40 分到下午 2 時 15 分，經過幾小時幾分鐘？",
+            "wrongApproach": "借 1 小時時誤當成借 100 分（100 進位），或忘記把下午時刻先加 12 換成 24 時制。",
+            "correctSteps": [
+              "第 1 步：先把下午 2 時 15 分換成 24 時制：14 時 15 分",
+              "第 2 步：15 分不夠減 40 分，向 14 時借 1 小時換 60 分，變成 13 時 75 分",
+              "第 3 步：相減得 13 - 9 = 4 小時，75 - 40 = 35 分鐘，共 4 小時 35 分鐘"
+            ],
+            "memoryTip": "下午 12 時制 ↔ 24 時制：相差 12 時"
+          },
+          "linkedQuestionTags": [
+            "n-II-10",
+            "12時制與24時制",
+            "日與小時換算",
+            "分與秒換算",
+            "跨午時間計算",
+            "跨午時刻推算"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g4-math-u10",
+      "title": "第10章 規律",
+      "grade": 4,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "數列：先算出相鄰兩數的差值"
+          }
+        ],
+        [
+          {
+            "text": "奇偶：奇＋奇＝偶、奇×奇＝"
+          },
+          {
+            "text": "奇、奇＋偶＝奇",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "週期：總數 ÷ 每組個數，看餘數對照"
+          }
+        ],
+        [
+          {
+            "text": "餘數為 0（整除）＝"
+          },
+          {
+            "text": "每組最後一個",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "奇×奇＝奇；偶數乘任何整數＝"
+          },
+          {
+            "text": "偶數",
+            "cloze": true
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g4-math-u10-c1",
+          "type": "key_takeaways",
+          "title": "數列規律、奇偶數性質與圖案週期",
+          "segments": [
+            {
+              "text": "找規律有三大法寶：算相鄰兩數的差、用奇偶數加減乘性質判斷結果奇偶，以及用除法餘數找重複圖案的第幾個。 生活比喻：找重複氣球第 "
+            },
+            {
+              "text": "27 ",
+              "cloze": true
+            },
+            {
+              "text": "顆的顏色，就像把氣球每 "
+            },
+            {
+              "text": "4 "
+            },
+            {
+              "text": "顆裝成一袋：裝滿 "
+            },
+            {
+              "text": "6 "
+            },
+            {
+              "text": "袋後剩下 "
+            },
+            {
+              "text": "3 "
+            },
+            {
+              "text": "顆，第 "
+            },
+            {
+              "text": "27 ",
+              "cloze": true
+            },
+            {
+              "text": "顆就是下一袋的第 "
+            },
+            {
+              "text": "3 "
+            },
+            {
+              "text": "顆。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "R-4-4",
+            "數的規律",
+            "奇偶數規律",
+            "r-II-2",
+            "圖案規律",
+            "圖形變化規律"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u10-c2",
+          "type": "visual_diagram",
+          "title": "數列規律、奇偶數性質與圖案週期（互動圖表）",
+          "segments": [
+            {
+              "text": "數列：先算出相鄰兩數的差值；奇偶：奇＋奇＝偶、奇×奇＝"
+            },
+            {
+              "text": "奇、奇＋偶＝奇",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u10-s1"
+          },
+          "linkedQuestionTags": [
+            "R-4-4",
+            "數的規律",
+            "奇偶數規律",
+            "r-II-2",
+            "圖案規律",
+            "圖形變化規律"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u10-c3",
+          "type": "formula_sheet",
+          "title": "不用算出數字，怎麼判斷結果是奇數還是偶數？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "數列"
+                }
+              ],
+              [
+                {
+                  "text": "先算出相鄰兩數的差值"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "奇偶"
+                }
+              ],
+              [
+                {
+                  "text": "奇＋奇：偶、奇×奇："
+                },
+                {
+                  "text": "奇、奇＋偶：奇",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "週期"
+                }
+              ],
+              [
+                {
+                  "text": "總數 ÷ 每組個數，看餘數對照"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "餘數為 0（整除）"
+                }
+              ],
+              [
+                {
+                  "text": "每組最後一個"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "R-4-4",
+            "數的規律",
+            "奇偶數規律",
+            "r-II-2",
+            "圖案規律",
+            "圖形變化規律"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g4-math-u10-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：週期餘數推理與奇偶數驗證",
+          "trapExample": {
+            "question": "氣球按「紅、黃、藍、綠」重複排列，第 27 顆是什麼顏色？又「奇數 × 奇數」一定是什麼數？",
+            "wrongApproach": "看到 27 ÷ 4 = 6 餘 3，誤看成商 6 而沒有看餘數 3；或以為「奇數 + 奇數」也是奇數。",
+            "correctSteps": [
+              "第 1 步：一組有 4 種顏色，計算 27 ÷ 4 = 6（組）……餘 3（顆）",
+              "第 2 步：餘數是 3，對應一組的第 3 個顏色「藍色」",
+              "第 3 步：用 3 × 5 = 15 驗證，可知「奇數 × 奇數」結果一定是奇數"
+            ],
+            "memoryTip": "數列：先算出相鄰兩數的差值"
+          },
+          "linkedQuestionTags": [
+            "R-4-4",
+            "數的規律",
+            "奇偶數規律",
+            "r-II-2",
+            "圖案規律",
+            "圖形變化規律"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}

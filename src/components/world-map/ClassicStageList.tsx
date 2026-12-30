@@ -2,6 +2,7 @@ import { SUBJECT_META } from '../../data/subjects';
 import type { LessonScript } from '../../types/lesson';
 import type { PlayerProgress, Stage, SubjectId } from '../../types/quiz';
 import { resolveLessonForStage } from '../../utils/lessonSynthesizer';
+import { computeUnitMastery } from '../../utils/mastery';
 import { StageCard } from '../StageCard';
 
 interface ClassicStageListProps {
@@ -11,6 +12,7 @@ interface ClassicStageListProps {
   progress: PlayerProgress;
   onStartStage: (stage: Stage) => void;
   onStartLesson?: (lesson: LessonScript, stage: Stage) => void;
+  onOpenStudyGuide?: (stage: Stage) => void;
   onGoTeacher: () => void;
 }
 
@@ -21,6 +23,7 @@ export function ClassicStageList({
   progress,
   onStartStage,
   onStartLesson,
+  onOpenStudyGuide,
   onGoTeacher,
 }: ClassicStageListProps) {
   return (
@@ -43,7 +46,7 @@ export function ClassicStageList({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
                   <div
-                    className={`flex h-10 w-10 items-center justify-center rounded-2xl text-white shadow-xs ${meta.iconBgClass}`}
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-xs ${meta.iconBgClass}`}
                   >
                     <Icon className="h-5 w-5" />
                   </div>
@@ -73,6 +76,11 @@ export function ClassicStageList({
                   const lessonCompleted = Boolean(
                     progress.completedLessonIds?.includes(lesson.lessonId),
                   );
+                  const mastery = computeUnitMastery(
+                    stage.id,
+                    lesson.lessonId,
+                    progress,
+                  );
                   return (
                     <StageCard
                       key={stage.id}
@@ -81,8 +89,10 @@ export function ClassicStageList({
                       lesson={lesson}
                       isCuratedLesson={isCurated}
                       lessonCompleted={lessonCompleted}
+                      mastery={mastery}
                       onStartStage={onStartStage}
                       onStartLesson={onStartLesson}
+                      onOpenStudyGuide={onOpenStudyGuide}
                     />
                   );
                 })}

@@ -291,6 +291,8 @@ export interface PlayerProgress {
   lowerGradeSimpleHome?: boolean;
   fsrsCards?: Record<string, FsrsCardState>;
   completedLessonIds?: string[];
+  readStudyGuideUnitIds?: string[];
+  studyGuideReadAt?: Record<string, string>;
   practicedHanzi?: Record<string, HanziPracticeRecord>;
   customHanziLists?: CustomHanziList[];
   unlockedBadgeIds?: string[];
@@ -326,6 +328,15 @@ export interface LocalProfileMeta {
   lastExportedAt?: string;
 }
 
-export type ActiveTab = 'map' | 'exam' | 'wrong' | 'hanzi' | 'shop' | 'teacher';
+export type ActiveTab =
+  | 'map'
+  | 'study-guide'
+  | 'review'
+  | 'toolkit'
+  | 'exam'
+  | 'wrong'
+  | 'hanzi'
+  | 'shop'
+  | 'teacher';
 
 export type BattleMode = 'stage' | 'wrong-review' | 'mock-exam';

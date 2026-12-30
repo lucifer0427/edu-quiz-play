@@ -25,6 +25,7 @@ interface WrongQuestionCardProps {
     tag: WrongReasonTag | undefined,
   ) => void;
   onOpenLessonForQuestion?: WrongBookProps['onOpenLessonForQuestion'];
+  onOpenStudyGuideForQuestion?: WrongBookProps['onOpenStudyGuideForQuestion'];
 }
 
 export function WrongQuestionCard({
@@ -38,6 +39,7 @@ export function WrongQuestionCard({
   onRemoveWrongId,
   onSetWrongReasonTag,
   onOpenLessonForQuestion,
+  onOpenStudyGuideForQuestion,
 }: WrongQuestionCardProps) {
   const { question: q, subjectId, stageTitle, isDue, isMastered, mastery } =
     item;
@@ -91,6 +93,27 @@ export function WrongQuestionCard({
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+          {onOpenStudyGuideForQuestion && subjectId !== 'custom' && (
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                onOpenStudyGuideForQuestion(
+                  subjectId,
+                  stageTitle,
+                  item.sourceGrade,
+                  item.sourceSemester,
+                  item.sourceStageId,
+                  q.tags,
+                );
+              }}
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-black text-amber-900 hover:bg-amber-100"
+              title="開啟本單元重點整理並高亮對應規則"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>單元重點</span>
+            </button>
+          )}
           {onOpenLessonForQuestion && subjectId !== 'custom' && (
             <button
               type="button"

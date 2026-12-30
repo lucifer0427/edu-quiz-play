@@ -1,0 +1,2786 @@
+{
+  "packId": "115-s2-g5-math",
+  "schemaVersion": "2026.2",
+  "academicYear": 115,
+  "semester": 2,
+  "grade": 5,
+  "subjectId": "math",
+  "publisher": "翰林",
+  "units": [
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g5-math-u1",
+      "title": "第1章 數的十進位結構",
+      "grade": 5,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "每進四位一節："
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "兆＝"
+          },
+          {
+            "text": "10000 ",
+            "cloze": true
+          },
+          {
+            "text": "億"
+          }
+        ],
+        [
+          {
+            "text": "小數點右邊依序：十分、百分、千分位"
+          }
+        ],
+        [
+          {
+            "text": "往左移 "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "位 ×"
+          },
+          {
+            "text": "10",
+            "cloze": true
+          },
+          {
+            "text": "，往右移 "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "位 ÷"
+          },
+          {
+            "text": "10",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：每進四位一節："
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "兆＝"
+          },
+          {
+            "text": "10000 ",
+            "cloze": true
+          },
+          {
+            "text": "億"
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：小數點右邊依序："
+          },
+          {
+            "text": "十分、百分、千分位",
+            "cloze": true
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g5-math-u1-c1",
+          "type": "key_takeaways",
+          "title": "從兆位到千分位的十進位階梯",
+          "segments": [
+            {
+              "text": "數的十進位結構就像一座整齊的階梯：每往左一格就是原來的 "
+            },
+            {
+              "text": "10 ",
+              "cloze": true
+            },
+            {
+              "text": "倍，每往右一格就是原來的十分之一，大數每四位分成一節（個、萬、億、兆）。 生活比喻：把位值表想像成樓梯：每往上一階放大 "
+            },
+            {
+              "text": "10 ",
+              "cloze": true
+            },
+            {
+              "text": "倍，往下一階縮小成十分之一，小數點就是一樓和地下室的界線。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-5-1",
+            "n-III-1",
+            "大數",
+            "多位小數",
+            "十進位結構",
+            "小數點移動"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u1-c2",
+          "type": "visual_diagram",
+          "title": "從兆位到千分位的十進位階梯（互動圖表）",
+          "segments": [
+            {
+              "text": "每進四位一節："
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "兆＝"
+            },
+            {
+              "text": "10000 ",
+              "cloze": true
+            },
+            {
+              "text": "億；小數點右邊依序：十分、百分、千分位"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u1-s1"
+          },
+          "linkedQuestionTags": [
+            "N-5-1",
+            "n-III-1",
+            "大數",
+            "多位小數",
+            "十進位結構",
+            "小數點移動"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u1-c3",
+          "type": "formula_sheet",
+          "title": "第1章 數的十進位結構：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "每進四位一節"
+                }
+              ],
+              [
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "兆："
+                },
+                {
+                  "text": "10000 ",
+                  "cloze": true
+                },
+                {
+                  "text": "億"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "小數點右邊依序"
+                }
+              ],
+              [
+                {
+                  "text": "十分、百分、千分位"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "往左移 "
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "位 ×"
+                },
+                {
+                  "text": "10",
+                  "cloze": true
+                },
+                {
+                  "text": "，往右移 "
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "位 ÷"
+                },
+                {
+                  "text": "10",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "每進四位一節："
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "兆："
+                },
+                {
+                  "text": "10000 ",
+                  "cloze": true
+                },
+                {
+                  "text": "億"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-5-1",
+            "n-III-1",
+            "大數",
+            "多位小數",
+            "十進位結構",
+            "小數點移動"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u1-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：小數點移動與大數末位有 0 的乘除",
+          "trapExample": {
+            "question": "計算大數乘法 45000 × 300 與除法 7200000 ÷ 9000。",
+            "wrongApproach": "乘法時少補一個 0，或除法時把被除數全部的 0 都劃掉，忘了只能劃掉「相同個數」的 0。",
+            "correctSteps": [
+              "第 1 步：乘法先算 45 × 3 = 135",
+              "第 2 步：數末尾的 0：3 個 + 2 個 = 5 個 0，得 13500000",
+              "第 3 步：除法同時劃掉 3 個 0，變成 7200 ÷ 9 = 800"
+            ],
+            "memoryTip": "每進四位一節：1 兆＝10000 億"
+          },
+          "linkedQuestionTags": [
+            "N-5-1",
+            "n-III-1",
+            "大數",
+            "多位小數",
+            "十進位結構",
+            "小數點移動"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g5-math-u2",
+      "title": "第2章 分數的計算",
+      "grade": 5,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "帶分數先換假分數再相乘"
+          }
+        ],
+        [
+          {
+            "text": "乘數 < "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "積變小；乘數 > "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "積變大"
+          }
+        ],
+        [
+          {
+            "text": "分數除以整數＝乘以該整數的倒數"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：帶分數先換假分數再相乘"
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：乘數 < "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "積變小；乘數 > "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "積變大"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g5-math-u2-c1",
+          "type": "key_takeaways",
+          "title": "分數乘法的約分與積的大小",
+          "segments": [
+            {
+              "text": "計算分數乘法時，先交叉約分再相乘能讓數字變小更好算；而且看乘數跟 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "比大小，就能直接判斷積會變大還是變小。 生活比喻：把一條彩帶再切一半（÷"
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": "），就跟只拿原本彩帶的 "
+            },
+            {
+              "text": "1"
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": "（×"
+            },
+            {
+              "text": "1"
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": "）結果完全一樣。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-5-5",
+            "n-III-6",
+            "分數乘法",
+            "約分計算",
+            "分數應用",
+            "積的大小關係"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u2-c2",
+          "type": "visual_diagram",
+          "title": "分數乘法的約分與積的大小（互動圖表）",
+          "segments": [
+            {
+              "text": "帶分數先換假分數再相乘；乘數 < "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "積變小；乘數 > "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "積變大"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u2-s1"
+          },
+          "linkedQuestionTags": [
+            "N-5-5",
+            "n-III-6",
+            "分數乘法",
+            "約分計算",
+            "分數應用",
+            "積的大小關係"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u2-c3",
+          "type": "formula_sheet",
+          "title": "第2章 分數的計算：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "帶分數先換假分數再相乘"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "乘數 < "
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "積變小；乘數 > "
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "積變大"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "分數除以整數"
+                }
+              ],
+              [
+                {
+                  "text": "乘以該整數的倒數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "帶分數先換假分數再相乘"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-5-5",
+            "n-III-6",
+            "分數乘法",
+            "約分計算",
+            "分數應用",
+            "積的大小關係"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u2-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：分數乘法交叉約分與除法轉化",
+          "trapExample": {
+            "question": "計算 4/9 × 3/8 與 3/4 ÷ 2。",
+            "wrongApproach": "算 3/4 ÷ 2 時誤把分子 3 乘以 2 得到 6/4，忘了除以整數是「分母變大（乘以倒數）」。",
+            "correctSteps": [
+              "第 1 步：交叉約分：4 與 8 同除以 4 得 1 與 2；3 與 9 同除以 3 得 1 與 3",
+              "第 2 步：分子乘分子、分母乘分母：(1×1)/(3×2) = 1/6",
+              "第 3 步：分數除以整數改寫為乘法：3/4 ÷ 2 = 3/4 × 1/2 = 3/8"
+            ],
+            "memoryTip": "帶分數先換假分數再相乘"
+          },
+          "linkedQuestionTags": [
+            "N-5-5",
+            "n-III-6",
+            "分數乘法",
+            "約分計算",
+            "分數應用",
+            "積的大小關係"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g5-math-u3",
+      "title": "第3章 長方體與正方體的體積",
+      "grade": 5,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "底層積木數＝"
+          },
+          {
+            "text": "長 × 寬",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "總積木數＝一層個數 × 層數（高）"
+          }
+        ],
+        [
+          {
+            "text": "長方體體積＝長 × 寬 × 高"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：底層積木數＝"
+          },
+          {
+            "text": "長 × 寬",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：總積木數＝一層個數 × 層數（高）"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g5-math-u3-c1",
+          "type": "key_takeaways",
+          "title": "一層有幾塊？堆了幾層？",
+          "segments": [
+            {
+              "text": "試著拉動下方的"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "逐層顯示積木",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "滑桿，先數清楚第一層一共排了幾塊 "
+            },
+            {
+              "text": "1 立方公分",
+              "cloze": true
+            },
+            {
+              "text": "的積木，再乘以疊上去的層數，就是長方體的體積！ 生活比喻：就像疊樂高積木盒，每一層都擺得一樣整齊，只要算出一層有幾顆再乘以總層數。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-5-5",
+            "s-III-4",
+            "長方體體積",
+            "正方體體積",
+            "N-5-14",
+            "立方公尺"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u3-c2",
+          "type": "visual_diagram",
+          "title": "長方體體積計算與單位換算（互動圖表）",
+          "segments": [
+            {
+              "text": "正方體體積＝邊長 × 邊長 × 邊長；"
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "立方公尺＝"
+            },
+            {
+              "text": "1,000",
+              "cloze": true
+            },
+            {
+              "text": ","
+            },
+            {
+              "text": "000 立方公分",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "g5s2-u3-s2"
+          },
+          "linkedQuestionTags": [
+            "S-5-5",
+            "s-III-4",
+            "長方體體積",
+            "正方體體積",
+            "N-5-14",
+            "立方公尺"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u3-c3",
+          "type": "formula_sheet",
+          "title": "第3章 長方體與正方體的體積：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "底層積木數"
+                }
+              ],
+              [
+                {
+                  "text": "長 × 寬"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "總積木數"
+                }
+              ],
+              [
+                {
+                  "text": "一層個數 × 層數（高）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "長方體體積"
+                }
+              ],
+              [
+                {
+                  "text": "長 × 寬 × 高"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "底層積木數："
+                },
+                {
+                  "text": "長 × 寬",
+                  "cloze": true
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-5-5",
+            "s-III-4",
+            "長方體體積",
+            "正方體體積",
+            "N-5-14",
+            "立方公尺"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u3-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：長方體體積計算與單位換算",
+          "trapExample": {
+            "question": "長 5 cm、寬 4 cm、高 6 cm 的長方體，體積是多少立方公分？",
+            "wrongApproach": "把長、寬、高直接相加 5 + 4 + 6 = 15，或只算底面積 5 × 4 卻忘了乘上高度。",
+            "correctSteps": [
+              "第 1 步：確認長、寬、高的單位都是公分（cm）",
+              "第 2 步：先算一層底面積：5 × 4 = 20 塊",
+              "第 3 步：再乘以層數（高 6 cm）：20 × 6 = 120 立方公分"
+            ],
+            "memoryTip": "底層積木數＝長 × 寬"
+          },
+          "linkedQuestionTags": [
+            "S-5-5",
+            "s-III-4",
+            "長方體體積",
+            "正方體體積",
+            "N-5-14",
+            "立方公尺"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g5-math-u4",
+      "title": "第4章 小數",
+      "grade": 5,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "積的小數位數＝被乘數小數位＋乘數小數位"
+          }
+        ],
+        [
+          {
+            "text": "小數除法商的小數點要對齊被除數"
+          }
+        ],
+        [
+          {
+            "text": "除不盡時用四捨五入法取概數"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：積的小數位數＝"
+          },
+          {
+            "text": "被乘數小數位＋乘數小數位",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：小數除法商的小數點要對齊被除數"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g5-math-u4-c1",
+          "type": "key_takeaways",
+          "title": "小數乘法的小數點位數規則",
+          "segments": [
+            {
+              "text": "計算小數乘法時，可以先當作整數乘法來算，最後再把被乘數和乘數的小數位數加起來，從積的右邊往左數並點上小數點。 生活比喻：小數點就像算完整數乘法後的收尾貼紙，把兩邊小數位數加起來，就知道要貼在從右邊數來第幾格。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-5-8",
+            "n-III-7",
+            "小數乘法",
+            "小數乘小數",
+            "N-5-9",
+            "n-III-8"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u4-c2",
+          "type": "visual_diagram",
+          "title": "小數乘法的小數點位數規則（互動圖表）",
+          "segments": [
+            {
+              "text": "積的小數位數＝被乘數小數位＋乘數小數位；小數除法商的小數點要對齊被除數"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u4-s1"
+          },
+          "linkedQuestionTags": [
+            "N-5-8",
+            "n-III-7",
+            "小數乘法",
+            "小數乘小數",
+            "N-5-9",
+            "n-III-8"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u4-c3",
+          "type": "formula_sheet",
+          "title": "第4章 小數：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "積的小數位數"
+                }
+              ],
+              [
+                {
+                  "text": "被乘數小數位＋乘數小數位"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "小數除法商的小數點要對齊被除數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "除不盡時用四捨五入法取概數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "積的小數位數：被乘數小數位＋乘數小數位"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-5-8",
+            "n-III-7",
+            "小數乘法",
+            "小數乘小數",
+            "N-5-9",
+            "n-III-8"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u4-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：小數乘小數與四捨五入取概數",
+          "trapExample": {
+            "question": "計算 2.4 × 0.35，以及 20 ÷ 7 用四捨五入法取概數到小數點後第一位。",
+            "wrongApproach": "小數乘法對齊小數點後就忘記把兩邊的小數位數相加，或取概數到第一位卻忘了看第二位數字。",
+            "correctSteps": [
+              "第 1 步：算 24 × 35 = 840；小數位數 1 + 2 = 3 位，點上小數點得 0.840 = 0.84",
+              "第 2 步：算 20 ÷ 7 = 2.857...",
+              "第 3 步：取到小數第一位看第二位「5」，進位得約 2.9"
+            ],
+            "memoryTip": "積的小數位數＝被乘數小數位＋乘數小數位"
+          },
+          "linkedQuestionTags": [
+            "N-5-8",
+            "n-III-7",
+            "小數乘法",
+            "小數乘小數",
+            "N-5-9",
+            "n-III-8"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g5-math-u5",
+      "title": "第5章 生活中的大單位",
+      "grade": 5,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "1 "
+          },
+          {
+            "text": "公噸＝"
+          },
+          {
+            "text": "1000 公斤"
+          }
+        ],
+        [
+          {
+            "text": "1 "
+          },
+          {
+            "text": "公畝＝"
+          },
+          {
+            "text": "100 ",
+            "cloze": true
+          },
+          {
+            "text": "m²；"
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "公頃＝"
+          },
+          {
+            "text": "100 ",
+            "cloze": true
+          },
+          {
+            "text": "公畝"
+          }
+        ],
+        [
+          {
+            "text": "1 "
+          },
+          {
+            "text": "平方公里＝"
+          },
+          {
+            "text": "100 ",
+            "cloze": true
+          },
+          {
+            "text": "公頃＝"
+          },
+          {
+            "text": "1,000",
+            "cloze": true
+          },
+          {
+            "text": ","
+          },
+          {
+            "text": "000 ",
+            "cloze": true
+          },
+          {
+            "text": "m²"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點："
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "公噸＝"
+          },
+          {
+            "text": "1000 公斤",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "應用檢核："
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "公畝＝"
+          },
+          {
+            "text": "100 ",
+            "cloze": true
+          },
+          {
+            "text": "m²；"
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "公頃＝"
+          },
+          {
+            "text": "100 ",
+            "cloze": true
+          },
+          {
+            "text": "公畝"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g5-math-u5-c1",
+          "type": "key_takeaways",
+          "title": "公噸與大面積單位的進位階梯",
+          "segments": [
+            {
+              "text": "生活中的大型重量用公噸（"
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "公噸＝"
+            },
+            {
+              "text": "1000 公斤",
+              "cloze": true
+            },
+            {
+              "text": "）；面積大單位從平方公尺開始，每往上一級就放大 "
+            },
+            {
+              "text": "100 ",
+              "cloze": true
+            },
+            {
+              "text": "倍：公畝、公頃、平方公里。 生活比喻：面積大單位就像百倍跳棋：平方公尺 → 公畝 → 公頃 → 平方公里，每跳一格剛好都是 "
+            },
+            {
+              "text": "100 ",
+              "cloze": true
+            },
+            {
+              "text": "倍。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-5-13",
+            "n-III-11",
+            "公噸",
+            "重量換算應用",
+            "N-5-12",
+            "公畝"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u5-c2",
+          "type": "visual_diagram",
+          "title": "公噸與大面積單位的進位階梯（互動圖表）",
+          "segments": [
+            {
+              "text": "1 "
+            },
+            {
+              "text": "公噸＝"
+            },
+            {
+              "text": "1000 公斤",
+              "cloze": true
+            },
+            {
+              "text": "；"
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "公畝＝"
+            },
+            {
+              "text": "100 ",
+              "cloze": true
+            },
+            {
+              "text": "m²；"
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "公頃＝"
+            },
+            {
+              "text": "100 ",
+              "cloze": true
+            },
+            {
+              "text": "公畝"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u5-s1"
+          },
+          "linkedQuestionTags": [
+            "N-5-13",
+            "n-III-11",
+            "公噸",
+            "重量換算應用",
+            "N-5-12",
+            "公畝"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u5-c3",
+          "type": "formula_sheet",
+          "title": "第5章 生活中的大單位：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "1 公噸"
+                }
+              ],
+              [
+                {
+                  "text": "1000 公斤"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "1 公畝"
+                }
+              ],
+              [
+                {
+                  "text": "100 ",
+                  "cloze": true
+                },
+                {
+                  "text": "m²；"
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "公頃："
+                },
+                {
+                  "text": "100 ",
+                  "cloze": true
+                },
+                {
+                  "text": "公畝"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "1 平方公里"
+                }
+              ],
+              [
+                {
+                  "text": "100 ",
+                  "cloze": true
+                },
+                {
+                  "text": "公頃："
+                },
+                {
+                  "text": "1,000",
+                  "cloze": true
+                },
+                {
+                  "text": ","
+                },
+                {
+                  "text": "000 "
+                },
+                {
+                  "text": "m²"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "公噸："
+                },
+                {
+                  "text": "1000 公斤"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-5-13",
+            "n-III-11",
+            "公噸",
+            "重量換算應用",
+            "N-5-12",
+            "公畝"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u5-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：統一單位再比較面積大小",
+          "trapExample": {
+            "question": "比較 0.05 平方公里、4 公頃、350 公畝哪一個面積最大？",
+            "wrongApproach": "只看數字 350 最大就誤選 350 公畝，忘了不同單位不能直接比數字。",
+            "correctSteps": [
+              "第 1 步：全部換算成公頃：0.05 平方公里 × 100 = 5 公頃",
+              "第 2 步：350 公畝 ÷ 100 = 3.5 公頃",
+              "第 3 步：比較大小：5 公頃 > 4 公頃 > 3.5 公頃，所以 0.05 平方公里最大"
+            ],
+            "memoryTip": "1 公噸＝1000 公斤"
+          },
+          "linkedQuestionTags": [
+            "N-5-13",
+            "n-III-11",
+            "公噸",
+            "重量換算應用",
+            "N-5-12",
+            "公畝"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g5-math-u6",
+      "title": "第6章 時間的乘除",
+      "grade": 5,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "1 小時",
+            "cloze": true
+          },
+          {
+            "text": "＝"
+          },
+          {
+            "text": "60 ",
+            "cloze": true
+          },
+          {
+            "text": "分、"
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "分＝"
+          },
+          {
+            "text": "60 秒"
+          }
+        ],
+        [
+          {
+            "text": "1 "
+          },
+          {
+            "text": "日＝"
+          },
+          {
+            "text": "24 小時"
+          }
+        ],
+        [
+          {
+            "text": "時間除法先換成較小單位再除更不易錯"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點："
+          },
+          {
+            "text": "1 小時",
+            "cloze": true
+          },
+          {
+            "text": "＝"
+          },
+          {
+            "text": "60 ",
+            "cloze": true
+          },
+          {
+            "text": "分、"
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "分＝"
+          },
+          {
+            "text": "60 秒",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "應用檢核："
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "日＝"
+          },
+          {
+            "text": "24 小時",
+            "cloze": true
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g5-math-u6-c1",
+          "type": "key_takeaways",
+          "title": "分清 60 進位與 24 進位",
+          "segments": [
+            {
+              "text": "時間計算最關鍵的是進位規則：時、分、秒之間是 "
+            },
+            {
+              "text": "60 ",
+              "cloze": true
+            },
+            {
+              "text": "進位，而日與小時之間是 "
+            },
+            {
+              "text": "24 ",
+              "cloze": true
+            },
+            {
+              "text": "進位，千萬不能當成 "
+            },
+            {
+              "text": "10 ",
+              "cloze": true
+            },
+            {
+              "text": "進位或 "
+            },
+            {
+              "text": "100 ",
+              "cloze": true
+            },
+            {
+              "text": "進位。 生活比喻：時鐘的秒針和分針走滿 "
+            },
+            {
+              "text": "60 ",
+              "cloze": true
+            },
+            {
+              "text": "格才進 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "格，地球自轉 "
+            },
+            {
+              "text": "24 小時",
+              "cloze": true
+            },
+            {
+              "text": "才過完 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "日，各有各的滿格規則。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-5-16",
+            "時間乘法",
+            "日時進位",
+            "時間除法",
+            "時間應用",
+            "時間的乘法"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u6-c2",
+          "type": "visual_diagram",
+          "title": "分清 60 進位與 24 進位（互動圖表）",
+          "segments": [
+            {
+              "text": "1 小時",
+              "cloze": true
+            },
+            {
+              "text": "＝"
+            },
+            {
+              "text": "60 ",
+              "cloze": true
+            },
+            {
+              "text": "分、"
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "分＝"
+            },
+            {
+              "text": "60 秒",
+              "cloze": true
+            },
+            {
+              "text": "；"
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "日＝"
+            },
+            {
+              "text": "24 小時"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u6-s1"
+          },
+          "linkedQuestionTags": [
+            "N-5-16",
+            "時間乘法",
+            "日時進位",
+            "時間除法",
+            "時間應用",
+            "時間的乘法"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u6-c3",
+          "type": "formula_sheet",
+          "title": "第6章 時間的乘除：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "1 小時"
+                }
+              ],
+              [
+                {
+                  "text": "60 ",
+                  "cloze": true
+                },
+                {
+                  "text": "分、"
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "分："
+                },
+                {
+                  "text": "60 秒"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "1 日"
+                }
+              ],
+              [
+                {
+                  "text": "24 小時"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "時間除法先換成較小單位再除更不易錯"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "1 小時",
+                  "cloze": true
+                },
+                {
+                  "text": "："
+                },
+                {
+                  "text": "60 ",
+                  "cloze": true
+                },
+                {
+                  "text": "分、"
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "分："
+                },
+                {
+                  "text": "60 秒"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-5-16",
+            "時間乘法",
+            "日時進位",
+            "時間除法",
+            "時間應用",
+            "時間的乘法"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u6-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：時間乘法進位與時間除法換算",
+          "trapExample": {
+            "question": "每次烤餅乾要 1 小時 25 分鐘，烤 5 批共要多少時間？",
+            "wrongApproach": "把 125 分鐘誤當作 1 小時 25 分鐘（用了 100 進位），或把 32 小時誤進位成 1 日 2 小時。",
+            "correctSteps": [
+              "第 1 步：時、分分別乘以 5：1×5 = 5 小時，25×5 = 125 分鐘",
+              "第 2 步：把分鐘滿 60 進位：125 ÷ 60 = 2 小時 餘 5 分鐘",
+              "第 3 步：加進小時：5 + 2 = 7 小時 5 分鐘"
+            ],
+            "memoryTip": "1 小時＝60 分、1 分＝60 秒"
+          },
+          "linkedQuestionTags": [
+            "N-5-16",
+            "時間乘法",
+            "日時進位",
+            "時間除法",
+            "時間應用",
+            "時間的乘法"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g5-math-u7",
+      "title": "第7章 容積",
+      "grade": 5,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 3,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "有蓋扣 "
+          },
+          {
+            "text": "2 "
+          },
+          {
+            "text": "倍厚度；無蓋高只扣 "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "倍"
+          }
+        ],
+        [
+          {
+            "text": "1 公升",
+            "cloze": true
+          },
+          {
+            "text": "＝"
+          },
+          {
+            "text": "1000 毫升",
+            "cloze": true
+          },
+          {
+            "text": "＝"
+          },
+          {
+            "text": "1000 立方公分"
+          }
+        ],
+        [
+          {
+            "text": "1 "
+          },
+          {
+            "text": "公秉＝"
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "立方公尺＝"
+          },
+          {
+            "text": "1000 公升",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：有蓋扣 "
+          },
+          {
+            "text": "2 "
+          },
+          {
+            "text": "倍厚度；無蓋高只扣 "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "倍"
+          }
+        ],
+        [
+          {
+            "text": "應用檢核："
+          },
+          {
+            "text": "1 公升",
+            "cloze": true
+          },
+          {
+            "text": "＝"
+          },
+          {
+            "text": "1000 毫升",
+            "cloze": true
+          },
+          {
+            "text": "＝"
+          },
+          {
+            "text": "1000 立方公分"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g5-math-u7-c1",
+          "type": "key_takeaways",
+          "title": "容積、容量與排水法測體積",
+          "segments": [
+            {
+              "text": "容積是容器內部空間的大小；液體體積常以公升、毫升表示，而 "
+            },
+            {
+              "text": "1 毫升",
+              "cloze": true
+            },
+            {
+              "text": "剛好等於 "
+            },
+            {
+              "text": "1 立方公分",
+              "cloze": true
+            },
+            {
+              "text": "，"
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "公秉等於 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "立方公尺。 生活比喻：把石頭放進裝水的水槽裡，水面上升的那一層水，體積就跟石頭一模一樣大。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-5-15",
+            "n-III-12",
+            "認識容積",
+            "容器厚度",
+            "容積與容量",
+            "公秉"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u7-c2",
+          "type": "visual_diagram",
+          "title": "容積、容量與排水法測體積（互動圖表）",
+          "segments": [
+            {
+              "text": "有蓋扣 "
+            },
+            {
+              "text": "2 "
+            },
+            {
+              "text": "倍厚度；無蓋高只扣 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "倍；"
+            },
+            {
+              "text": "1 公升",
+              "cloze": true
+            },
+            {
+              "text": "＝"
+            },
+            {
+              "text": "1000 毫升",
+              "cloze": true
+            },
+            {
+              "text": "＝"
+            },
+            {
+              "text": "1000 立方公分",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u7-s1"
+          },
+          "linkedQuestionTags": [
+            "N-5-15",
+            "n-III-12",
+            "認識容積",
+            "容器厚度",
+            "容積與容量",
+            "公秉"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u7-c3",
+          "type": "formula_sheet",
+          "title": "第7章 容積：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "有蓋扣 "
+                },
+                {
+                  "text": "2 "
+                },
+                {
+                  "text": "倍厚度；無蓋高只扣 "
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "倍"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "1 公升"
+                }
+              ],
+              [
+                {
+                  "text": "1000 毫升",
+                  "cloze": true
+                },
+                {
+                  "text": "："
+                },
+                {
+                  "text": "1000 立方公分"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "1 公秉"
+                }
+              ],
+              [
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "立方公尺："
+                },
+                {
+                  "text": "1000 公升",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "有蓋扣 "
+                },
+                {
+                  "text": "2 "
+                },
+                {
+                  "text": "倍厚度；無蓋高只扣 "
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "倍"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-5-15",
+            "n-III-12",
+            "認識容積",
+            "容器厚度",
+            "容積與容量",
+            "公秉"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u7-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：容器厚度扣減與排水法計算",
+          "trapExample": {
+            "question": "長 20 cm、寬 15 cm 的水槽，放入完全沉沒的石頭後水面從 10 cm 升到 14 cm，石頭體積是多少？",
+            "wrongApproach": "直接用放入後的水位高度 14 cm 去乘以底面積，忘了要先減掉原本的水位 10 cm。",
+            "correctSteps": [
+              "第 1 步：算水面上升的高度：14 - 10 = 4 cm",
+              "第 2 步：算水槽底面積：20 × 15 = 300 平方公分",
+              "第 3 步：相乘得上升水體積＝石頭體積：300 × 4 = 1200 立方公分"
+            ],
+            "memoryTip": "有蓋扣 2 倍厚度；無蓋高只扣 1 倍"
+          },
+          "linkedQuestionTags": [
+            "N-5-15",
+            "n-III-12",
+            "認識容積",
+            "容器厚度",
+            "容積與容量",
+            "公秉"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g5-math-u8",
+      "title": "第8章 比率與百分率",
+      "grade": 5,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 3,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "比率＝部分量 ÷ 全部量"
+          }
+        ],
+        [
+          {
+            "text": "打七五折＝原價 × "
+          },
+          {
+            "text": "75%",
+            "cloze": true
+          },
+          {
+            "text": "（"
+          },
+          {
+            "text": "0.75",
+            "cloze": true
+          },
+          {
+            "text": "）"
+          }
+        ],
+        [
+          {
+            "text": "加二成五＝原價 × ("
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "+ "
+          },
+          {
+            "text": "25%",
+            "cloze": true
+          },
+          {
+            "text": ")"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：比率＝"
+          },
+          {
+            "text": "部分量 ÷ 全部量",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：打七五折＝原價 × "
+          },
+          {
+            "text": "75%",
+            "cloze": true
+          },
+          {
+            "text": "（"
+          },
+          {
+            "text": "0.75",
+            "cloze": true
+          },
+          {
+            "text": "）"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g5-math-u8-c1",
+          "type": "key_takeaways",
+          "title": "比率、百分率與生活中的折扣",
+          "segments": [
+            {
+              "text": "比率＝部分量 ÷ 全部量，把比率寫成百分之幾就是百分率（%）。生活中買東西常見"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "打幾折",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "或"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "幾% off",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "，都能用百分率算出正確價錢。 生活比喻：把原價想像成 "
+            },
+            {
+              "text": "100 ",
+              "cloze": true
+            },
+            {
+              "text": "塊錢：打八折就是只要付 "
+            },
+            {
+              "text": "80 ",
+              "cloze": true
+            },
+            {
+              "text": "塊，"
+            },
+            {
+              "text": "20%",
+              "cloze": true
+            },
+            {
+              "text": " off（減價 "
+            },
+            {
+              "text": "20%",
+              "cloze": true
+            },
+            {
+              "text": "）也是扣掉 "
+            },
+            {
+              "text": "20 ",
+              "cloze": true
+            },
+            {
+              "text": "塊付 "
+            },
+            {
+              "text": "80 ",
+              "cloze": true
+            },
+            {
+              "text": "塊，兩種說法其實一樣划算！"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-5-10",
+            "n-III-9",
+            "認識比率",
+            "認識百分率",
+            "打折問題",
+            "加成定價"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u8-c2",
+          "type": "visual_diagram",
+          "title": "比率、百分率與生活中的折扣（互動圖表）",
+          "segments": [
+            {
+              "text": "比率＝部分量 ÷ 全部量；打七五折＝原價 × "
+            },
+            {
+              "text": "75%",
+              "cloze": true
+            },
+            {
+              "text": "（"
+            },
+            {
+              "text": "0.75",
+              "cloze": true
+            },
+            {
+              "text": "）"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u8-s1"
+          },
+          "linkedQuestionTags": [
+            "N-5-10",
+            "n-III-9",
+            "認識比率",
+            "認識百分率",
+            "打折問題",
+            "加成定價"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u8-c3",
+          "type": "formula_sheet",
+          "title": "第8章 比率與百分率：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "比率"
+                }
+              ],
+              [
+                {
+                  "text": "部分量 ÷ 全部量"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "打七五折"
+                }
+              ],
+              [
+                {
+                  "text": "原價 × "
+                },
+                {
+                  "text": "75%",
+                  "cloze": true
+                },
+                {
+                  "text": "（"
+                },
+                {
+                  "text": "0.75",
+                  "cloze": true
+                },
+                {
+                  "text": "）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "加二成五"
+                }
+              ],
+              [
+                {
+                  "text": "原價 × ("
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "+ "
+                },
+                {
+                  "text": "25%",
+                  "cloze": true
+                },
+                {
+                  "text": ")"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "比率：部分量 ÷ 全部量"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-5-10",
+            "n-III-9",
+            "認識比率",
+            "認識百分率",
+            "打折問題",
+            "加成定價"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u8-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：區分「打折」與「減價（off）」",
+          "trapExample": {
+            "question": "外套成本 800 元，老闆加「二成五」作為定價，定價是多少元？",
+            "wrongApproach": "只算出 800 × 0.25 = 200 元就當成定價，忘了「加二成五」還要加上原本的成本 800 元。",
+            "correctSteps": [
+              "第 1 步：把「二成五」換算成百分率：25%（0.25）",
+              "第 2 步：算加價金額：800 × 0.25 = 200 元",
+              "第 3 步：加上原本成本：800 + 200 = 1000 元"
+            ],
+            "memoryTip": "比率＝部分量 ÷ 全部量"
+          },
+          "linkedQuestionTags": [
+            "N-5-10",
+            "n-III-9",
+            "認識比率",
+            "認識百分率",
+            "打折問題",
+            "加成定價"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g5-math-u9",
+      "title": "第9章 表面積",
+      "grade": 5,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "長方體共有 "
+          },
+          {
+            "text": "6 個",
+            "cloze": true
+          },
+          {
+            "text": "長方形面"
+          }
+        ],
+        [
+          {
+            "text": "相對的兩個面面積相等（共 "
+          },
+          {
+            "text": "3 "
+          },
+          {
+            "text": "組）"
+          }
+        ],
+        [
+          {
+            "text": "長方體表面積＝"
+          },
+          {
+            "text": "2 "
+          },
+          {
+            "text": "× (長×寬 + 寬×高 + 長×高)"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：長方體共有 "
+          },
+          {
+            "text": "6 個",
+            "cloze": true
+          },
+          {
+            "text": "長方形面"
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：相對的兩個面面積相等（共 "
+          },
+          {
+            "text": "3 "
+          },
+          {
+            "text": "組）"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g5-math-u9-c1",
+          "type": "key_takeaways",
+          "title": "展開長方體：6 個面剛好分成 3 組對面",
+          "segments": [
+            {
+              "text": "拉動"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "展開／摺疊圖形",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "滑桿把長方體紙盒攤平，觀察相同顏色的兩塊長方形大小完全一樣：上底＝下底、前面＝後面、左面＝右面！ 生活比喻：就像把餅乾紙盒沿著邊剪開攤平，算全部要包多少張包裝紙就是表面積。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-5-5",
+            "s-III-4",
+            "正方體表面積",
+            "長方體表面積",
+            "無蓋表面積",
+            "觀察表面積"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u9-c2",
+          "type": "visual_diagram",
+          "title": "不要把「體積」跟「表面積」搞混（互動圖表）",
+          "segments": [
+            {
+              "text": "先算三種不同大小的長方形面積；三組相加後乘以 "
+            },
+            {
+              "text": "2"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "g5s2-u9-s2"
+          },
+          "linkedQuestionTags": [
+            "S-5-5",
+            "s-III-4",
+            "正方體表面積",
+            "長方體表面積",
+            "無蓋表面積",
+            "觀察表面積"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u9-c3",
+          "type": "formula_sheet",
+          "title": "第9章 表面積：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "長方體共有 "
+                },
+                {
+                  "text": "6 個",
+                  "cloze": true
+                },
+                {
+                  "text": "長方形面"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "相對的兩個面面積相等（共 "
+                },
+                {
+                  "text": "3 "
+                },
+                {
+                  "text": "組）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "長方體表面積"
+                }
+              ],
+              [
+                {
+                  "text": "2 "
+                },
+                {
+                  "text": "× (長×寬 + 寬×高 + 長×高)"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "長方體共有 "
+                },
+                {
+                  "text": "6 個",
+                  "cloze": true
+                },
+                {
+                  "text": "長方形面"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-5-5",
+            "s-III-4",
+            "正方體表面積",
+            "長方體表面積",
+            "無蓋表面積",
+            "觀察表面積"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u9-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：不要把「體積」跟「表面積」搞混",
+          "trapExample": {
+            "question": "長 5 cm、寬 3 cm、高 2 cm 的長方體，表面積是多少平方公分？",
+            "wrongApproach": "只算出三種長方形面積（15 + 10 + 6 = 31）就忘了乘以 2，或直接拿 5 × 3 × 2 = 30 當成表面積。",
+            "correctSteps": [
+              "第 1 步：算上下面（長×寬）：5 × 3 = 15",
+              "第 2 步：算前後面（長×高）：5 × 2 = 10；算左右面（寬×高）：3 × 2 = 6",
+              "第 3 步：三組面各有一對（共 6 面）：(15 + 10 + 6) × 2 = 31 × 2 = 62 平方公分"
+            ],
+            "memoryTip": "長方體共有 6 個長方形面"
+          },
+          "linkedQuestionTags": [
+            "S-5-5",
+            "s-III-4",
+            "正方體表面積",
+            "長方體表面積",
+            "無蓋表面積",
+            "觀察表面積"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g5-math-u10",
+      "title": "第10章 線對稱圖形",
+      "grade": 5,
+      "semester": 2,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "對稱軸垂直平分兩對稱點的連線"
+          }
+        ],
+        [
+          {
+            "text": "對稱邊等長、對稱角相等"
+          }
+        ],
+        [
+          {
+            "text": "正方形 "
+          },
+          {
+            "text": "4 "
+          },
+          {
+            "text": "條、正三角形 "
+          },
+          {
+            "text": "3 "
+          },
+          {
+            "text": "條、長方形 "
+          },
+          {
+            "text": "2 "
+          },
+          {
+            "text": "條對稱軸"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：對稱軸垂直平分兩對稱點的連線"
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：對稱邊等長、對稱角相等"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g5-math-u10-c1",
+          "type": "key_takeaways",
+          "title": "對稱軸與對稱點、邊、角性質",
+          "segments": [
+            {
+              "text": "平面圖形沿著一條直線對折後兩側完全重合，就是線對稱圖形，這條折線叫做對稱軸；對折重合的點、邊、角叫做對稱點、對稱邊與對稱角。 生活比喻：對稱軸就像一面鏡子，鏡子兩邊的點到鏡面的距離一模一樣，且兩點連線與鏡面垂直成 "
+            },
+            {
+              "text": "90 度",
+              "cloze": true
+            },
+            {
+              "text": "。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-5-4",
+            "s-III-6",
+            "對稱軸",
+            "幾何圖形對稱軸",
+            "對稱點性質",
+            "對稱邊與對稱角"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u10-c2",
+          "type": "visual_diagram",
+          "title": "對稱軸與對稱點、邊、角性質（互動圖表）",
+          "segments": [
+            {
+              "text": "對稱軸垂直平分兩對稱點的連線；對稱邊等長、對稱角相等"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u10-s1"
+          },
+          "linkedQuestionTags": [
+            "S-5-4",
+            "s-III-6",
+            "對稱軸",
+            "幾何圖形對稱軸",
+            "對稱點性質",
+            "對稱邊與對稱角"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u10-c3",
+          "type": "formula_sheet",
+          "title": "第10章 線對稱圖形：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "對稱軸垂直平分兩對稱點的連線"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "對稱邊等長、對稱角相等"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "正方形 "
+                },
+                {
+                  "text": "4 "
+                },
+                {
+                  "text": "條、正三角形 "
+                },
+                {
+                  "text": "3 "
+                },
+                {
+                  "text": "條、長方形 "
+                },
+                {
+                  "text": "2 "
+                },
+                {
+                  "text": "條對稱軸"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "對稱軸垂直平分兩對稱點的連線"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-5-4",
+            "s-III-6",
+            "對稱軸",
+            "幾何圖形對稱軸",
+            "對稱點性質",
+            "對稱邊與對稱角"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-math-u10-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：判斷幾何圖形對稱軸與畫另一半",
+          "trapExample": {
+            "question": "在方格紙上畫出線對稱圖形的另一半，最準確的步驟是什麼？",
+            "wrongApproach": "直接把左半邊的圖形向右「平移」過去，或誤以為長方形的對角線也是對稱軸。",
+            "correctSteps": [
+              "第 1 步：從已知圖形的每個頂點向對稱軸作垂直線",
+              "第 2 步：在對稱軸另一側量出「相等距離」標出對稱點",
+              "第 3 步：依照原本頂點的連接順序，把對稱點連起來"
+            ],
+            "memoryTip": "對稱軸垂直平分兩對稱點的連線"
+          },
+          "linkedQuestionTags": [
+            "S-5-4",
+            "s-III-6",
+            "對稱軸",
+            "幾何圖形對稱軸",
+            "對稱點性質",
+            "對稱邊與對稱角"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}

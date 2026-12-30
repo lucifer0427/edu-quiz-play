@@ -1,0 +1,129 @@
+import { PenTool, ShoppingBag, Swords, Wrench, Zap } from 'lucide-react';
+import { playTap } from '../utils/sound';
+
+interface ToolkitHubProps {
+  coins: number;
+  focusMode?: boolean;
+  onOpenHanzi: () => void;
+  onOpenMathTools: () => void;
+  onOpenDuoMode: () => void;
+  onOpenShop: () => void;
+}
+
+export function ToolkitHub({
+  coins,
+  focusMode = false,
+  onOpenHanzi,
+  onOpenMathTools,
+  onOpenDuoMode,
+  onOpenShop,
+}: ToolkitHubProps) {
+  const cards = [
+    {
+      id: 'hanzi',
+      title: '手寫國字練字坊',
+      description: '1–6 年級生字筆順動畫示範、描紅書寫與即時筆畫評分，支援離線練習。',
+      cta: '開始練字',
+      icon: PenTool,
+      topBar: 'bg-[var(--subject-mandarin,#c2410c)]',
+      iconBg: 'bg-orange-100 text-orange-800',
+      onClick: onOpenHanzi,
+    },
+    {
+      id: 'math-tools',
+      title: '數學互動教具',
+      description: '九九乘法閃電戰與互動撥動時鐘，隨開隨練培養數感與時間概念。',
+      cta: '開啟教具',
+      icon: Zap,
+      topBar: 'bg-[var(--subject-math,#1d4ed8)]',
+      iconBg: 'bg-blue-100 text-blue-800',
+      onClick: onOpenMathTools,
+    },
+    {
+      id: 'duo',
+      title: '雙人同機對戰',
+      description: '支援合作打魔王、跨年級公平競速與同題即時搶答，平板面對面 180° 旋轉同樂。',
+      cta: '進入對戰',
+      icon: Swords,
+      topBar: 'bg-[var(--subject-english,#6d28d9)]',
+      iconBg: 'bg-violet-100 text-violet-800',
+      onClick: onOpenDuoMode,
+      hiddenInFocus: true,
+    },
+    {
+      id: 'shop',
+      title: '英雄商店與獎勵',
+      description: `目前持有 ${coins} 冒險金幣，可解鎖勇者造型或兌換家庭約定獎勵。`,
+      cta: '逛逛商店',
+      icon: ShoppingBag,
+      topBar: 'bg-[var(--brand-primary,#d97706)]',
+      iconBg: 'bg-amber-100 text-amber-800',
+      onClick: onOpenShop,
+    },
+  ].filter((c) => !(focusMode && c.hiddenInFocus));
+
+  return (
+    <div className="mx-auto max-w-5xl space-y-6 px-4 py-6">
+      <section className="rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-[var(--surface-card,#ffffff)] p-5 shadow-[0_1px_3px_rgba(15,23,42,0.06)] sm:p-6">
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
+            <Wrench className="h-5 w-5" />
+          </div>
+          <div>
+            <h2 className="text-xl font-black text-[var(--text-primary,#1e293b)] sm:text-2xl">
+              學習工具箱
+            </h2>
+            <p className="mt-0.5 text-xs font-medium text-[var(--text-secondary,#475569)] sm:text-sm">
+              集中管理筆順、數學教具、雙人互動與獎勵商店，不干擾日常學習主線。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        {cards.map((card) => {
+          const Icon = card.icon;
+          return (
+            <div
+              key={card.id}
+              className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-[var(--surface-card,#ffffff)] shadow-[0_1px_3px_rgba(15,23,42,0.06)] transition hover:border-slate-300 hover:shadow-md"
+            >
+              <div className={`h-1 w-full ${card.topBar}`} />
+              <div className="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <div className="flex items-center gap-3">
+                    <div
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${card.iconBg}`}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="text-lg font-black text-slate-800">
+                      {card.title}
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    {card.description}
+                  </p>
+                </div>
+                <div className="mt-5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playTap();
+                      card.onClick();
+                    }}
+                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-black text-white transition hover:bg-slate-800 sm:w-auto"
+                  >
+                    {card.cta}
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export default ToolkitHub;

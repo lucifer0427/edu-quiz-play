@@ -29,14 +29,15 @@ npm run build
 | 5 | `node scripts/audit-zhuyin-hanzi.mjs` | 稽核 `zhuyinDict.json`（3,985 字＋782 詞）與 `hanziVocab.ts`（592 字）：零簡體字、注音格式合法、音節數對齊、必填欄位完整、同級同學期無重複字 | 0 錯誤 |
 | 6 | `node scripts/audit-orphan-assets.mjs` | 雙向比對 `public/audio/`、全站題庫／微課程與 `local-lang-audio-manifest.json`：無孤兒 MP3、無遺失檔案、檔案 `> 1024 bytes` | 0 孤兒、0 遺失、0 損壞 |
 | 7 | `node scripts/validate-explainers.mjs` | 稽核 `papermorphManifest.json` 與 `public/papermorph/`：零簡體字、零 inline `<script>`、零 `innerHTML`、零 `/` 絕對路徑、體積預算與 `_headers` 設定 | 0 錯誤 |
-| 8 | `node scripts/test-generators.mjs` | 全部 **114 個註冊出題器（含 111 支動態單元函式）× 100 題**壓測：選項去重、邊界值、負數、除法餘數、百分率四捨五入 | 0 例外、0 錯誤 |
-| 9 | `node scripts/test-fsrs.mjs` | FSRS 間隔重複排程、遷移與熟練階段 | 全數通過 |
-| 10 | `node scripts/test-interleaving.mjs` | 交錯練習分科護欄、4 新 + 2 舊比例與跨學期回溯 | 全數通過 |
-| 11 | `node scripts/test-phase3-4.mjs` | 選項排除、分齡語速、JSON 匯入還原與 v2 遷移 | 全數通過 |
-| 12 | `node scripts/test-lesson-synthesizer.mjs` | 自動微課程合成與手寫優先覆蓋護欄 | 0 錯誤 |
-| 13 | `node scripts/test-daily-study.mjs` | 每日學習任務、連續打卡與斷簽重置 | 全數通過 |
-| 14 | `npx vitest run` | React 元件與核心學習流程／回歸 UI 測試（`src/components/__tests__/`） | 全部測試檔 passed |
-| 15 | `tsc --noEmit && vite build` | TypeScript 嚴格型別檢查與正式環境打包（Workers 發布前不得帶 `VITE_BASE_PATH`） | 0 錯誤、0 斷裂匯入 |
+| 8 | `node scripts/audit-copyright-compliance.mjs` | 稽核 `THIRD_PARTY_NOTICES.md`、`LICENSE` 例外、依賴授權白名單、音檔來源、`verbatim_excerpt` ≤ 250 字與法律聲明 UI 掛載 | 0 違規錯誤 |
+| 9 | `node scripts/test-generators.mjs` | 全部 **114 個註冊出題器（含 111 支動態單元函式）× 100 題**壓測：選項去重、邊界值、負數、除法餘數、百分率四捨五入 | 0 例外、0 錯誤 |
+| 10 | `node scripts/test-fsrs.mjs` | FSRS 間隔重複排程、遷移與熟練階段 | 全數通過 |
+| 11 | `node scripts/test-interleaving.mjs` | 交錯練習分科護欄、4 新 + 2 舊比例與跨學期回溯 | 全數通過 |
+| 12 | `node scripts/test-phase3-4.mjs` | 選項排除、分齡語速、JSON 匯入還原與 v2 遷移 | 全數通過 |
+| 13 | `node scripts/test-lesson-synthesizer.mjs` | 自動微課程合成與手寫優先覆蓋護欄 | 0 錯誤 |
+| 14 | `node scripts/test-daily-study.mjs` | 每日學習任務、連續打卡與斷簽重置 | 全數通過 |
+| 15 | `npx vitest run` | React 元件與核心學習流程／回歸 UI 測試（`src/components/__tests__/`） | 全部測試檔 passed |
+| 16 | `tsc --noEmit && vite build` | TypeScript 嚴格型別檢查與正式環境打包（Workers 發布前不得帶 `VITE_BASE_PATH`） | 0 錯誤、0 斷裂匯入 |
 
 ## 2. 變更類型 → 強制驗證矩陣（Change-Triggered Verification Matrix）
 
@@ -46,7 +47,7 @@ npm run build
 | --- | --- | --- |
 | **UI／CSS／版面／元件**<br>（`src/components/**`、`src/index.css`、`src/App.tsx`） | `npm run build` ＋ **`npm run test:e2e`** | 五視口 `0` 水平溢出、`0` Console／404 錯誤、注音開啟 `<rt>` 零裁切、核心 CTA 高度達標 |
 | **純 HTML 互動解說頁／共用引擎**<br>（`public/papermorph/**`、`papermorphManifest.*`） | `npm run build`（含 `audit:explainers`）＋ **`npm run test:e2e`** | `libJs` 與單章體積數據、零 inline `<script>`、iframe 三視口防溢出、注音 `<rt>` 同步、分類解鎖與離線 503 降級 |
-| **題庫／微課程／注音／生字／音檔**<br>（`src/data/**`、`public/audio/**`） | `npm run build` ＋ **`npm run check:ids`** ＋ **`npm run audit:distractor`** | 異動題號清單、既有 `id` `0` 遺失、盲猜率報告（全站 ≤28%、單科 ≤30%）、孤兒音檔 `0` |
+| **題庫／微課程／重點整理／注音／生字／音檔**<br>（`src/data/**`、`public/audio/**`、`content/**`） | `npm run build` ＋ **`npm run audit:copyright`** ＋ **`npm run check:ids`** ＋ **`npm run audit:distractor`** | 異動題號清單、既有 `id` `0` 遺失、盲猜率報告（全站 ≤28%、單科 ≤30%）、孤兒音檔 `0`、著作權合規 `0` 錯誤 |
 | **動態出題器／Hooks／核心演算法**<br>（`src/utils/**`、`src/hooks/**`） | `npm run build` ＋ 對應 Vitest／Node 測試 ＋（若連動 UI）**`npm run test:e2e`** | 動態出題器 100 次壓測數據、回歸測試檔名稱與 passed 數 |
 | **PWA／建置／部署設定**<br>（`public/sw.js`、`public/_headers`、`vite.config.ts`、`wrangler.jsonc`） | `npm run build` ＋ **`npm run check:deploy:workers`**（若驗 GitHub Pages 則加測 `VITE_BASE_PATH=/edu-quiz-play/` 建置＋`--target=pages`，最後再恢復根路徑建置） | `dist/index.html` 子路徑檢查結果、`CACHE_NAME` 一致性與是否已升版說明 |
 | **修復任何 P1／P2 Bug** | 上述對應指令 ＋ **新增對應回歸測試或靜態護欄規則** | 回覆與審查須寫明「為何既有測試未攔截」與「已補上的護欄檔名／規則」 |
@@ -54,6 +55,7 @@ npm run build
 
 ## 3. 補充單項指令速查
 
+- 著作權與授權合規快檢：`npm run audit:copyright`（附加 `--report` 輸出棘輪風險清冊）
 - 注音字典與生字庫快檢：`npm run audit:zhuyin`
 - 靜態音檔孤兒與有效性快檢：`npm run audit:assets`
 - 純 HTML 互動解說靜態快檢：`npm run audit:explainers`

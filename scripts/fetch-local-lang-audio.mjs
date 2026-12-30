@@ -1,3 +1,12 @@
+/**
+ * NOTICE (Copyright & License Compliance — see THIRD_PARTY_NOTICES.md):
+ * Audio recordings from MOE Taiwan Taiwanese/Hakka Dictionaries
+ * (sutian.moe.edu.tw, hakkadict.moe.edu.tw) are licensed under CC BY-ND 3.0 TW.
+ * - Preserve full attribution in THIRD_PARTY_NOTICES.md & LegalAttributionModal.
+ * - Do NOT trim, speed-change, re-encode, or modify the original MP3 files (ND clause).
+ * - For future bulk updates, prefer the official downloadable resource packages
+ *   published on MOE dictionary sites rather than scraping HTML pages.
+ */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

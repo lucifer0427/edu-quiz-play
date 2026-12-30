@@ -1,4 +1,4 @@
-import { BookOpen, PenTool, Play, Sparkles, Star, Swords, Zap } from 'lucide-react';
+import { BookMarked, BookOpen, PenTool, Play, Sparkles, Star, Swords, Zap } from 'lucide-react';
 import { resolveInteractiveExplainer } from '../data/curriculum/papermorphManifest';
 import { SUBJECT_META } from '../data/subjects';
 import type { LessonScript } from '../types/lesson';
@@ -8,15 +8,16 @@ import {
   getStageQuestionCount,
   isDynamicStage,
 } from '../utils/generators/registry';
+import type { UnitMasteryResult } from '../utils/mastery';
 import { MonsterSprite } from './GameSprites';
 
 const DIFFICULTY_BADGE: Record<
   Stage['difficulty'],
   { label: string; className: string }
 > = {
-  easy: { label: '基礎冒險', className: 'bg-emerald-100 text-emerald-700' },
-  medium: { label: '進階挑戰', className: 'bg-amber-100 text-amber-800' },
-  hard: { label: '魔王試煉', className: 'bg-rose-100 text-rose-700' },
+  easy: { label: '基礎', className: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+  medium: { label: '進階', className: 'bg-amber-50 text-amber-900 border-amber-200' },
+  hard: { label: '挑戰', className: 'bg-rose-50 text-rose-800 border-rose-200' },
 };
 
 export interface StageCardProps {
@@ -25,9 +26,11 @@ export interface StageCardProps {
   lesson?: LessonScript | null;
   isCuratedLesson?: boolean;
   lessonCompleted?: boolean;
+  mastery?: UnitMasteryResult;
   gradeContextLabel?: string;
   onStartStage: (stage: Stage) => void;
   onStartLesson?: (lesson: LessonScript, stage: Stage) => void;
+  onOpenStudyGuide?: (stage: Stage) => void;
   onPracticeHanzi?: (stage: Stage) => void;
   onPracticeSpelling?: (stage: Stage) => void;
 }
@@ -38,9 +41,11 @@ export function StageCard({
   lesson,
   isCuratedLesson = false,
   lessonCompleted = false,
+  mastery,
   gradeContextLabel,
   onStartStage,
   onStartLesson,
+  onOpenStudyGuide,
   onPracticeHanzi,
   onPracticeSpelling,
 }: StageCardProps) {
@@ -56,195 +61,212 @@ export function StageCard({
     isCuratedLesson &&
       lesson?.scenes.some((s) => s.componentType === 'SPATIAL_3D_SCENE'),
   );
-  const lessonBadgeText = isFlagshipExplainer
-    ? lessonCompleted
-      ? '✓ 已學旗艦解說'
-      : '旗艦互動解說'
-    : hasInteractiveExplainer
-      ? lessonCompleted
-        ? '✓ 已學互動解說'
-        : hasSpatial3D
-          ? '附互動解說·3D'
-          : '附互動解說'
-      : lessonCompleted
-        ? '✓ 已學過觀念'
-        : hasSpatial3D
-          ? '附 3D 微課程'
-          : isCuratedLesson
-            ? '附精雕微課程'
-            : '附觀念微課程';
-  const lessonBadgeClass = isFlagshipExplainer
-    ? lessonCompleted
+  const explainerLabel = isFlagshipExplainer
+    ? '旗艦互動解說'
+    : hasSpatial3D
+      ? '附互動解說·3D'
+      : '附互動解說';
+
+  const masteryScore = mastery?.score ?? (earnedStars >= 3 ? 100 : earnedStars >= 1 || lessonCompleted ? 60 : 0);
+  const masteryLabel = mastery?.label ?? (masteryScore === 100 ? '已精熟' : masteryScore === 60 ? '練習中' : '未開始');
+  const masteryBarClass =
+    mastery?.barClass ??
+    (masteryScore === 100
+      ? 'bg-[var(--status-success,#059669)]'
+      : masteryScore === 60
+        ? 'bg-[var(--status-warning,#d97706)]'
+        : 'bg-slate-300');
+  const masteryBadgeClass =
+    mastery?.badgeClass ??
+    (masteryScore === 100
       ? 'bg-emerald-100 text-emerald-800'
-      : 'bg-violet-100 text-violet-800'
-    : hasInteractiveExplainer
-      ? lessonCompleted
-        ? 'bg-emerald-100 text-emerald-800'
-        : hasSpatial3D
-          ? 'bg-indigo-100 text-indigo-800'
-          : 'bg-sky-100 text-sky-800'
-      : lessonCompleted
-        ? 'bg-emerald-100 text-emerald-800'
-        : hasSpatial3D
-          ? 'bg-indigo-100 text-indigo-800'
-          : isCuratedLesson
-            ? 'bg-sky-100 text-sky-800'
-            : 'bg-sky-100/80 text-sky-700';
+      : masteryScore === 60
+        ? 'bg-amber-100 text-amber-900'
+        : 'bg-slate-100 text-slate-600');
 
   return (
-    <div
-      className={`flex flex-col justify-between rounded-3xl border-2 bg-gradient-to-br p-5 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md ${meta.borderClass} ${meta.cardBgClass}`}
+    <article
+      className="flex flex-col justify-between overflow-hidden rounded-[var(--card-radius,1rem)] border border-[var(--border-subtle,#e5e0d5)] bg-[var(--surface-card,#ffffff)] shadow-[0_1px_3px_rgba(15,23,42,0.06)] transition hover:-translate-y-0.5 hover:border-[var(--border-strong,#cbd5e1)] hover:shadow-md"
     >
-      <div className="flex items-start justify-between gap-4">
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {gradeContextLabel && (
-              <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-black text-white">
-                {gradeContextLabel}
-              </span>
-            )}
-            <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-black ${diff.className}`}
-            >
-              {diff.label}
-            </span>
-            {dynamic && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-black text-indigo-700">
-                <Zap className="h-3 w-3" />
-                無限出題
-              </span>
-            )}
-            <span className="rounded-full bg-white/80 px-2.5 py-0.5 text-xs font-bold text-slate-600">
-              {questionCount} 題
-            </span>
-            {hasLesson && (
+      {/* 4px 學科識別色條 */}
+      <div className={`h-1 w-full ${meta.topBarClass}`} />
+
+      <div className="flex flex-1 flex-col justify-between p-5">
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0 flex-1 space-y-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {gradeContextLabel && (
+                <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-bold text-white">
+                  {gradeContextLabel}
+                </span>
+              )}
               <span
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-black ${lessonBadgeClass}`}
+                className={`rounded-md border px-2 py-0.5 text-xs font-bold ${diff.className}`}
               >
-                {hasInteractiveExplainer && !lessonCompleted ? (
-                  <Sparkles className="h-3 w-3" />
-                ) : (
-                  <BookOpen className="h-3 w-3" />
-                )}
-                {lessonBadgeText}
+                {diff.label}
               </span>
-            )}
+              {dynamic && (
+                <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-bold text-indigo-800">
+                  <Zap className="h-3 w-3" />
+                  動態出題
+                </span>
+              )}
+              <span className="rounded-md bg-[var(--surface-subtle,#f3f0e8)] px-2 py-0.5 text-xs font-bold text-slate-600 tabular-nums">
+                {questionCount} 題
+              </span>
+              {hasInteractiveExplainer && (
+                <span
+                  className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-bold ${
+                    isFlagshipExplainer
+                      ? 'bg-violet-100 text-violet-900'
+                      : 'bg-sky-50 text-sky-900'
+                  }`}
+                >
+                  <Sparkles className="h-3 w-3" />
+                  {explainerLabel}
+                </span>
+              )}
+            </div>
+            <h4 className="text-lg font-black text-[var(--text-primary,#1e293b)]">
+              {stage.title}
+            </h4>
+            <p className="text-sm leading-relaxed text-[var(--text-secondary,#475569)]">
+              {stage.description}
+            </p>
           </div>
-          <h4 className="text-xl font-black text-slate-800">{stage.title}</h4>
-          <p className="text-sm leading-relaxed text-slate-600">
-            {stage.description}
-          </p>
+
+          <div className="shrink-0 rounded-xl bg-[var(--surface-subtle,#f3f0e8)]/60 p-1.5">
+            <MonsterSprite monsterId={stage.monsterId} size={64} />
+          </div>
         </div>
 
-        <div className="shrink-0 rounded-2xl bg-white/75 p-2 shadow-xs">
-          <MonsterSprite monsterId={stage.monsterId} size={76} />
-        </div>
-      </div>
-
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/70 pt-4">
-        <div
-          className="flex items-center gap-1"
-          aria-label={`獲得 ${earnedStars} 顆星`}
-        >
-          {[1, 2, 3].map((starNum) => (
-            <Star
-              key={starNum}
-              className={`h-5 w-5 ${
-                starNum <= earnedStars
-                  ? 'fill-amber-400 text-amber-500'
-                  : 'fill-slate-200 text-slate-300'
-              }`}
+        {/* 單元精熟度追蹤條 */}
+        <div className="mt-4 space-y-1.5">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-1" aria-label={`獲得 ${earnedStars} 顆星`}>
+              {[1, 2, 3].map((starNum) => (
+                <Star
+                  key={starNum}
+                  className={`h-4 w-4 ${
+                    starNum <= earnedStars
+                      ? 'fill-amber-400 text-amber-500'
+                      : 'fill-slate-200 text-slate-300'
+                  }`}
+                />
+              ))}
+              <span className="ml-1 font-medium text-[var(--text-muted,#64748b)]">
+                {stage.monsterName}
+              </span>
+            </div>
+            <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${masteryBadgeClass}`}>
+              {masteryLabel} · {masteryScore}%
+            </span>
+          </div>
+          <div
+            className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100"
+            role="progressbar"
+            aria-valuenow={masteryScore}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`${stage.title} 精熟度`}
+          >
+            <div
+              className={`h-full rounded-full transition-all duration-300 ${masteryBarClass}`}
+              style={{ width: `${masteryScore}%` }}
             />
-          ))}
-          <span className="ml-1.5 text-xs font-bold text-slate-500">
-            頭目：{stage.monsterName}
-          </span>
-        </div>
-
-        {hasLesson && lesson && onStartLesson ? (
-          <div className="flex flex-wrap items-center gap-2">
-            {earnedStars === 0 ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => onStartStage(stage)}
-                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-2xl border-2 border-amber-300 bg-white px-3.5 py-2 text-xs font-black text-slate-700 hover:bg-amber-50"
-                >
-                  <Swords className="h-3.5 w-3.5" />
-                  <span>直接測驗</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onStartLesson(lesson, stage)}
-                  className="btn-3d inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-2xl bg-sky-500 px-4 py-2.5 text-sm font-black text-white shadow-[0_3px_0_#0284c7] hover:bg-sky-400"
-                >
-                  <BookOpen className="h-4 w-4" />
-                  <span>先學觀念</span>
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={() => onStartLesson(lesson, stage)}
-                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-2xl border-2 border-sky-300 bg-white px-3.5 py-2 text-xs font-black text-sky-800 hover:bg-sky-50"
-                >
-                  <BookOpen className="h-3.5 w-3.5" />
-                  <span>複習觀念</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onStartStage(stage)}
-                  className="btn-3d inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-2xl bg-amber-400 px-4 py-2.5 text-sm font-black text-slate-900 shadow-[0_3px_0_#d97706] hover:bg-amber-300"
-                >
-                  <Play className="h-4 w-4 fill-slate-900" />
-                  <span>開始挑戰</span>
-                </button>
-              </>
-            )}
           </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => onStartStage(stage)}
-            className="btn-3d inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-2xl bg-amber-400 px-4 py-2.5 text-sm font-black text-slate-900 shadow-[0_3px_0_#d97706] hover:bg-amber-300"
-          >
-            <Play className="h-4 w-4 fill-slate-900" />
-            <span>開始挑戰</span>
-          </button>
-        )}
-      </div>
-
-      {stage.subjectId === 'mandarin' && onPracticeHanzi && (
-        <div className="mt-2 flex justify-end">
-          <button
-            type="button"
-            onClick={() => onPracticeHanzi(stage)}
-            className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-rose-200 bg-white/90 px-3 py-2 text-xs font-black text-rose-700 hover:bg-rose-50"
-          >
-            <PenTool className="h-3.5 w-3.5" />
-            <span>✍️ 練寫本單元國字</span>
-          </button>
         </div>
-      )}
 
-      {stage.subjectId === 'english' &&
-        onPracticeSpelling &&
-        (() => {
-          const spellingCount = extractSpellingWords(stage.questions).length;
-          if (spellingCount === 0) return null;
-          return (
-            <div className="mt-2 flex justify-end">
+        {/* 行動列：重點整理 → 微課程 → 測驗 */}
+        <div className="mt-4 flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-3.5">
+          {onOpenStudyGuide && stage.subjectId !== 'custom' && (
+            <button
+              type="button"
+              onClick={() => onOpenStudyGuide(stage)}
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl border border-[var(--border-subtle,#e5e0d5)] bg-white px-3 py-2 text-xs font-black text-slate-700 transition hover:bg-[var(--surface-subtle,#f3f0e8)]"
+            >
+              <BookMarked className="h-3.5 w-3.5" />
+              <span>重點整理</span>
+            </button>
+          )}
+
+          {hasLesson && lesson && onStartLesson ? (
+            <>
               <button
                 type="button"
-                onClick={() => onPracticeSpelling(stage)}
-                className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-violet-200 bg-white/90 px-3 py-2 text-xs font-black text-violet-700 hover:bg-violet-50"
+                onClick={() => onStartLesson(lesson, stage)}
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-black transition ${
+                  earnedStars === 0
+                    ? 'border border-sky-200 bg-sky-50 text-sky-900 hover:bg-sky-100'
+                    : 'border border-[var(--border-subtle,#e5e0d5)] bg-white text-sky-800 hover:bg-sky-50'
+                }`}
               >
-                <span>🔤 拼寫本單元單字 ({spellingCount} 詞)</span>
+                <BookOpen className="h-3.5 w-3.5" />
+                <span>{earnedStars === 0 ? '先學觀念' : '複習觀念'}</span>
               </button>
-            </div>
-          );
-        })()}
-    </div>
+              <button
+                type="button"
+                onClick={() => onStartStage(stage)}
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-[var(--brand-primary,#d97706)] px-4 py-2 text-sm font-black text-white shadow-xs transition hover:bg-[var(--brand-primary-hover,#b45309)]"
+              >
+                {earnedStars === 0 ? (
+                  <>
+                    <Swords className="h-4 w-4" />
+                    <span>直接測驗</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="h-4 w-4 fill-white" />
+                    <span>開始挑戰</span>
+                  </>
+                )}
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onStartStage(stage)}
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-[var(--brand-primary,#d97706)] px-4 py-2 text-sm font-black text-white shadow-xs transition hover:bg-[var(--brand-primary-hover,#b45309)]"
+            >
+              <Play className="h-4 w-4 fill-white" />
+              <span>開始挑戰</span>
+            </button>
+          )}
+        </div>
+
+        {(stage.subjectId === 'mandarin' && onPracticeHanzi) ||
+        (stage.subjectId === 'english' &&
+          onPracticeSpelling &&
+          extractSpellingWords(stage.questions).length > 0) ? (
+          <div className="mt-2 flex flex-wrap justify-end gap-2">
+            {stage.subjectId === 'mandarin' && onPracticeHanzi && (
+              <button
+                type="button"
+                onClick={() => onPracticeHanzi(stage)}
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-orange-200 bg-orange-50/60 px-3 py-1.5 text-xs font-bold text-orange-900 hover:bg-orange-100"
+              >
+                <PenTool className="h-3.5 w-3.5" />
+                <span>練寫本單元國字</span>
+              </button>
+            )}
+            {stage.subjectId === 'english' &&
+              onPracticeSpelling &&
+              (() => {
+                const spellingCount = extractSpellingWords(stage.questions).length;
+                if (spellingCount === 0) return null;
+                return (
+                  <button
+                    type="button"
+                    onClick={() => onPracticeSpelling(stage)}
+                    className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-violet-200 bg-violet-50/60 px-3 py-1.5 text-xs font-bold text-violet-900 hover:bg-violet-100"
+                  >
+                    <span>拼寫本單元單字 ({spellingCount} 詞)</span>
+                  </button>
+                );
+              })()}
+          </div>
+        ) : null}
+      </div>
+    </article>
   );
 }

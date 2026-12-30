@@ -1,0 +1,66 @@
+{
+  "units": [
+    {
+      "unitId": "115-s1-g5-math-u1",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          { "text": "折線圖最適合觀察資料隨" },
+          { "text": "時間先後", "cloze": true },
+          { "text": "的上升、下降或持平變化。" }
+        ],
+        [
+          { "text": "線段越" },
+          { "text": "陡峭", "cloze": true },
+          { "text": "，代表兩個相鄰時間點的變化量越" },
+          { "text": "大", "cloze": true },
+          { "text": "。" }
+        ],
+        [
+          { "text": "橫軸或縱軸省略中間刻度時，要加上" },
+          { "text": "省略記號（波浪線）", "cloze": true },
+          { "text": "，避免誤判高度比例。" }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g5-math-u1-ov-compare",
+          "type": "comparison_table",
+          "title": "折線圖 vs 長條圖選用比較表",
+          "tableHeaders": ["圖表類型", "最適合的情境", "判讀關鍵"],
+          "tableRows": [
+            [
+              [{ "text": "長條圖" }],
+              [{ "text": "比較不同類別的" }, { "text": "數量多寡", "cloze": true }],
+              [{ "text": "看長條高低" }]
+            ],
+            [
+              [{ "text": "折線圖" }],
+              [{ "text": "追蹤連續時間的" }, { "text": "變化趨勢", "cloze": true }],
+              [{ "text": "看線段傾斜方向與陡緩" }]
+            ]
+          ],
+          "linkedQuestionTags": ["折線圖", "統計圖表"]
+        },
+        {
+          "noteId": "note-115-s1-g5-math-u1-ov-trap",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：省略記號與刻度單位",
+          "trapExample": {
+            "question": "某地早晨氣溫 22°C、中午 28°C，兩點連成很陡的斜線；縱軸每小格代表 1°C。",
+            "wrongApproach": "直接看畫面覺得線很長就亂猜升高十幾度，沒看縱軸一格代表幾度。",
+            "correctSteps": [
+              "先看縱軸單位與每小格間隔（1°C）。",
+              "分別讀出兩個時間點數值：22°C 與 28°C。",
+              "相減得出實際變化：28 − 22 ＝ 6°C。"
+            ],
+            "memoryTip": "讀圖三步驟：看標題 → 查單位與省略線 → 再算差值！"
+          },
+          "linkedQuestionTags": ["省略記號", "折線圖"]
+        }
+      ],
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}

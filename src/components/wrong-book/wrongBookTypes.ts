@@ -26,6 +26,14 @@ export interface WrongBookProps {
     sourceSemester?: Semester,
     sourceStageId?: string,
   ) => void;
+  onOpenStudyGuideForQuestion?: (
+    subjectId: SubjectId,
+    stageTitle?: string,
+    sourceGrade?: Grade,
+    sourceSemester?: Semester,
+    sourceStageId?: string,
+    tags?: string[],
+  ) => void;
 }
 
 export interface WrongQuestionItem {

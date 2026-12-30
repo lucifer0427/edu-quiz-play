@@ -1,0 +1,2405 @@
+{
+  "packId": "115-s1-g6-math",
+  "schemaVersion": "2026.2",
+  "academicYear": 115,
+  "semester": 1,
+  "grade": 6,
+  "subjectId": "math",
+  "publisher": "康軒",
+  "units": [
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g6-math-u1",
+      "title": "第一單元 最大公因數與最小公倍數",
+      "grade": 6,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "康軒",
+      "estimatedReadMinutes": 4,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "質數大於 1 且只有 "
+          },
+          {
+            "text": "1 和自己",
+            "cloze": true
+          },
+          {
+            "text": "兩個因數；最小的質數是 "
+          },
+          {
+            "text": "2",
+            "cloze": true
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "兩數的最大公因數若為 "
+          },
+          {
+            "text": "1",
+            "cloze": true
+          },
+          {
+            "text": "，稱為「"
+          },
+          {
+            "text": "互質",
+            "cloze": true
+          },
+          {
+            "text": "」。"
+          }
+        ],
+        [
+          {
+            "text": "短除法求最小公倍數時，必須把"
+          },
+          {
+            "text": "左邊除數與底部餘數全部相乘",
+            "cloze": true
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g6-math-u1-ov-formula",
+          "type": "formula_sheet",
+          "title": "最大公因數 vs 最小公倍數應用題判別表",
+          "tableHeaders": [
+            "題型關鍵訊號",
+            "使用工具",
+            "原創思考提示"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "平分、裁切最大正方形、最多可分幾組"
+                }
+              ],
+              [
+                {
+                  "text": "最大公因數",
+                  "cloze": true
+                }
+              ],
+              [
+                {
+                  "text": "答案通常小於或等於原數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "同時出發、幾天後再相遇、拼最小正方形"
+                }
+              ],
+              [
+                {
+                  "text": "最小公倍數",
+                  "cloze": true
+                }
+              ],
+              [
+                {
+                  "text": "答案通常大於或等於原數"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "最大公因數",
+            "最小公倍數",
+            "質數"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u1-ov-trap",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：把 1 當成質數",
+          "trapExample": {
+            "question": "把 12 寫成質因數連乘積，並判斷 1 是不是質數。",
+            "wrongApproach": "寫成 12 ＝ 1 × 2 × 2 × 3 或誤寫 12 ＝ 4 × 3（4 不是質數）。",
+            "correctSteps": [
+              "記得 1 只有一個因數，既不是質數也不是合數。",
+              "遇到合數 4 要繼續分解為 2 × 2。",
+              "正確質因數分解：12 ＝ 2 × 2 × 3。"
+            ],
+            "memoryTip": "因數看大改小找公因，倍數周期重疊找公倍，質因數分解不可寫 1！"
+          },
+          "linkedQuestionTags": [
+            "質因數分解",
+            "質數"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u1-c1",
+          "type": "key_takeaways",
+          "title": "質數、合數與短除法拆解",
+          "segments": [
+            {
+              "text": "大於 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "且只有 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "和自己兩個因數的數叫做質數；把合數拆成質數連乘，就是質因數分解。 生活比喻：質數就像拼出所有整數的最小樂高積木，任何合數都能拆成這些質數積木相乘。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-6-1",
+            "n-III-3",
+            "質數",
+            "質因數分解",
+            "N-6-2",
+            "互質"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u1-c2",
+          "type": "visual_diagram",
+          "title": "質數、合數與短除法拆解（互動圖表）",
+          "segments": [
+            {
+              "text": "20 ",
+              "cloze": true
+            },
+            {
+              "text": "以內質數："
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "3"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "5"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "7"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "11",
+              "cloze": true
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "13",
+              "cloze": true
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "17",
+              "cloze": true
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "19",
+              "cloze": true
+            },
+            {
+              "text": "；"
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "既不是質數也不是合數"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "g6s1-math-u1-s1"
+          },
+          "linkedQuestionTags": [
+            "N-6-1",
+            "n-III-3",
+            "質數",
+            "質因數分解",
+            "N-6-2",
+            "互質"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u1-c3",
+          "type": "formula_sheet",
+          "title": "為什麼要學最大公因數與最小公倍數？",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "20 以內質數"
+                }
+              ],
+              [
+                {
+                  "text": "2"
+                },
+                {
+                  "text": ", "
+                },
+                {
+                  "text": "3"
+                },
+                {
+                  "text": ", "
+                },
+                {
+                  "text": "5"
+                },
+                {
+                  "text": ", "
+                },
+                {
+                  "text": "7"
+                },
+                {
+                  "text": ", "
+                },
+                {
+                  "text": "11",
+                  "cloze": true
+                },
+                {
+                  "text": ", "
+                },
+                {
+                  "text": "13",
+                  "cloze": true
+                },
+                {
+                  "text": ", "
+                },
+                {
+                  "text": "17",
+                  "cloze": true
+                },
+                {
+                  "text": ", "
+                },
+                {
+                  "text": "19",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "既不是質數也不是合數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "最大公因數看共同最小次方，最小公倍數看全部最大次方"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "依序用 "
+                },
+                {
+                  "text": "2"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "3"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "5 "
+                },
+                {
+                  "text": "等質因數試除"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-6-1",
+            "n-III-3",
+            "質數",
+            "質因數分解",
+            "N-6-2",
+            "互質"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u1-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：短除法求最大公因數與最小公倍數",
+          "trapExample": {
+            "question": "用短除法求 24 和 36 的最大公因數與最小公倍數。",
+            "wrongApproach": "只除以一次 2 就忘記繼續除，或把最小公倍數算成只乘左邊忘記乘最下面的商。",
+            "correctSteps": [
+              "第 1 步：先同除以公因數 2，商為 12 和 18；再同除以 2，商為 6 和 9",
+              "第 2 步：6 和 9 同除以 3，得到 2 和 3（兩數互質，停止短除法）",
+              "第 3 步：左邊除數相乘 2 × 2 × 3 = 12（最大公因數）；L 形全乘 12 × 2 × 3 = 72（最小公倍數）"
+            ],
+            "memoryTip": "20 以內質數：2, 3, 5, 7, 11, 13, 17, 19"
+          },
+          "linkedQuestionTags": [
+            "N-6-1",
+            "n-III-3",
+            "質數",
+            "質因數分解",
+            "N-6-2",
+            "互質"
+          ]
+        }
+      ],
+      "sourceMode": "curated",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g6-math-u2",
+      "title": "第二單元 分數除法",
+      "grade": 6,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "康軒",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "a/b 的倒數是 b/a（分子分母互換）"
+          }
+        ],
+        [
+          {
+            "text": "帶分數先化成假分數再計算"
+          }
+        ],
+        [
+          {
+            "text": "先交叉約分能大幅減少計算錯誤"
+          }
+        ],
+        [
+          {
+            "text": "被除數不變，除數變倒數"
+          }
+        ],
+        [
+          {
+            "text": "最後答案要約分成最簡分數"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g6-math-u2-c1",
+          "type": "key_takeaways",
+          "title": "除以一個分數，等於乘以它的倒數",
+          "segments": [
+            {
+              "text": "計算整數或分數除以分數時，被除數保持不變，把除號變成乘號，除數的分子與分母上下顛倒變成倒數。 生活比喻：一條 "
+            },
+            {
+              "text": "3 公尺",
+              "cloze": true
+            },
+            {
+              "text": "的緞帶每 "
+            },
+            {
+              "text": "1"
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "2 公尺",
+              "cloze": true
+            },
+            {
+              "text": "剪一段，每 "
+            },
+            {
+              "text": "1 公尺",
+              "cloze": true
+            },
+            {
+              "text": "能剪 "
+            },
+            {
+              "text": "2 "
+            },
+            {
+              "text": "段，所以總段數是 "
+            },
+            {
+              "text": "3 "
+            },
+            {
+              "text": "× "
+            },
+            {
+              "text": "2 "
+            },
+            {
+              "text": "= "
+            },
+            {
+              "text": "6 "
+            },
+            {
+              "text": "段。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-6-3",
+            "n-III-6",
+            "分數除法",
+            "分數除以分數",
+            "商的大小關係",
+            "分數除法應用"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u2-c2",
+          "type": "visual_diagram",
+          "title": "除以一個分數，等於乘以它的倒數（互動圖表）",
+          "segments": [
+            {
+              "text": "a/b 的倒數是 b/a（分子分母互換）；帶分數先化成假分數再計算"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "g6s1-math-u2-s1"
+          },
+          "linkedQuestionTags": [
+            "N-6-3",
+            "n-III-6",
+            "分數除法",
+            "分數除以分數",
+            "商的大小關係",
+            "分數除法應用"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u2-c3",
+          "type": "formula_sheet",
+          "title": "除數小於 1，商反而變大！",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "a/b 的倒數是 b/a（分子分母互換）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "帶分數先化成假分數再計算"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "先交叉約分能大幅減少計算錯誤"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "被除數不變，除數變倒數"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-6-3",
+            "n-III-6",
+            "分數除法",
+            "分數除以分數",
+            "商的大小關係",
+            "分數除法應用"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u2-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：分數除以分數的標準步驟",
+          "trapExample": {
+            "question": "計算 2 又 1/2 ÷ 5/6 的結果是多少？",
+            "wrongApproach": "誤把前面的「被除數」也顛倒成倒數，或忘記把帶分數先化為假分數就直接乘除。",
+            "correctSteps": [
+              "第 1 步：先把帶分數化為假分數：2 又 1/2 = 5/2",
+              "第 2 步：除以 5/6 改為乘以倒數 6/5：5/2 × 6/5",
+              "第 3 步：分子分母交叉約分（5 與 5 約成 1，6 與 2 約成 3），得到 3"
+            ],
+            "memoryTip": "a/b 的倒數是 b/a（分子分母互換）"
+          },
+          "linkedQuestionTags": [
+            "N-6-3",
+            "n-III-6",
+            "分數除法",
+            "分數除以分數",
+            "商的大小關係",
+            "分數除法應用"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g6-math-u3",
+      "title": "第三單元 數量關係",
+      "grade": 6,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "康軒",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "列表觀察：列出第 "
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "3 "
+          },
+          {
+            "text": "項找出每次增加多少"
+          }
+        ],
+        [
+          {
+            "text": "和不變：x + y = 總數；差不變：y - x ="
+          },
+          {
+            "text": "差",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "用 n 代表第幾項，寫出通用算式"
+          }
+        ],
+        [
+          {
+            "text": "先看第 "
+          },
+          {
+            "text": "1 個",
+            "cloze": true
+          },
+          {
+            "text": "圖形的起始數量"
+          }
+        ],
+        [
+          {
+            "text": "再看每增加 "
+          },
+          {
+            "text": "1 個",
+            "cloze": true
+          },
+          {
+            "text": "圖形多出的數量"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g6-math-u3-c1",
+          "type": "key_takeaways",
+          "title": "觀察規律並用文字符號列式",
+          "segments": [
+            {
+              "text": "從生活情境或圖形排列中找出兩個數量之間不變的關係（和不變、差不變、積不變或商不變），就能用 x、y 等符號寫出關係式。 生活比喻：就像火車每多掛 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "節車廂就多 "
+            },
+            {
+              "text": "4 個",
+              "cloze": true
+            },
+            {
+              "text": "輪子，只要知道車廂數 n，就能立刻算出總輪數。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "R-6-2",
+            "r-III-3",
+            "差不變",
+            "排列規律",
+            "R-6-3",
+            "文字符號列式"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u3-c2",
+          "type": "visual_diagram",
+          "title": "觀察規律並用文字符號列式（互動圖表）",
+          "segments": [
+            {
+              "text": "列表觀察：列出第 1、2、3 項找出每次增加多少；和不變：x + y = 總數；差不變：y - x ="
+            },
+            {
+              "text": "差",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "g6s1-math-u3-s1"
+          },
+          "linkedQuestionTags": [
+            "R-6-2",
+            "r-III-3",
+            "差不變",
+            "排列規律",
+            "R-6-3",
+            "文字符號列式"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u3-c3",
+          "type": "formula_sheet",
+          "title": "頭尾都有、只放一端、頭尾都不放",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "列表觀察"
+                }
+              ],
+              [
+                {
+                  "text": "列出第 "
+                },
+                {
+                  "text": "1"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "2"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "3 "
+                },
+                {
+                  "text": "項找出每次增加多少"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "和不變"
+                }
+              ],
+              [
+                {
+                  "text": "x + y ： 總數；差不變：y - x ："
+                },
+                {
+                  "text": "差",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "用 n 代表第幾項，寫出通用算式"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "先看第 "
+                },
+                {
+                  "text": "1 個",
+                  "cloze": true
+                },
+                {
+                  "text": "圖形的起始數量"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "R-6-2",
+            "r-III-3",
+            "差不變",
+            "排列規律",
+            "R-6-3",
+            "文字符號列式"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u3-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：拆解圖形排列的規律算式",
+          "trapExample": {
+            "question": "用吸管排相連的正方形：1 個需 4 根，2 個需 7 根，3 個需 10 根，排 n 個需要幾根？",
+            "wrongApproach": "看到 1 個正方形 4 根，就直接寫成 4 × n，忽略了相鄰正方形會共用中間那一根吸管。",
+            "correctSteps": [
+              "第 1 步：觀察數量變化：4 → 7 → 10，每多排 1 個正方形就多 3 根吸管",
+              "第 2 步：把第 1 個正方形看成「左邊固定 1 根 ＋ 3 根」",
+              "第 3 步：排 n 個就需要 1 + 3 × n（即 3 × n + 1）根吸管"
+            ],
+            "memoryTip": "列表觀察：列出第 1、2、3 項找出每次增加多少"
+          },
+          "linkedQuestionTags": [
+            "R-6-2",
+            "r-III-3",
+            "差不變",
+            "排列規律",
+            "R-6-3",
+            "文字符號列式"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g6-math-u4",
+      "title": "第四單元 小數除法",
+      "grade": 6,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "康軒",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "除數有幾位小數，兩邊小數點就同時往右移幾位"
+          }
+        ],
+        [
+          {
+            "text": "位數不夠時記得在後面補 "
+          },
+          {
+            "text": "0"
+          }
+        ],
+        [
+          {
+            "text": "商的小數點要對齊移動後的新小數點"
+          }
+        ],
+        [
+          {
+            "text": "商的小數點 → 對齊移動後的新位置"
+          }
+        ],
+        [
+          {
+            "text": "餘數的小數點 → 對齊原本被除數的位置"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g6-math-u4-c1",
+          "type": "key_takeaways",
+          "title": "把除數變成整數，小數除法就變簡單了",
+          "segments": [
+            {
+              "text": "利用「被除數和除數同時乘以 "
+            },
+            {
+              "text": "10",
+              "cloze": true
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "100",
+              "cloze": true
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "1000",
+              "cloze": true
+            },
+            {
+              "text": "，商不變」的性質，把除數的小數點往右移成整數，被除數也跟著移動相同位數。 生活比喻："
+            },
+            {
+              "text": "6 元",
+              "cloze": true
+            },
+            {
+              "text": "買 "
+            },
+            {
+              "text": "0.5 元",
+              "cloze": true
+            },
+            {
+              "text": "的貼紙能買 "
+            },
+            {
+              "text": "12 ",
+              "cloze": true
+            },
+            {
+              "text": "張，跟 "
+            },
+            {
+              "text": "60 元",
+              "cloze": true
+            },
+            {
+              "text": "買 "
+            },
+            {
+              "text": "5 元",
+              "cloze": true
+            },
+            {
+              "text": "的貼紙一樣能買 "
+            },
+            {
+              "text": "12 ",
+              "cloze": true
+            },
+            {
+              "text": "張，同乘 "
+            },
+            {
+              "text": "10 ",
+              "cloze": true
+            },
+            {
+              "text": "倍結果不變。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-6-4",
+            "n-III-7",
+            "整數除以小數",
+            "小數除以小數",
+            "商的大小關係",
+            "小數除法餘數"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u4-c2",
+          "type": "visual_diagram",
+          "title": "把除數變成整數，小數除法就變簡單了（互動圖表）",
+          "segments": [
+            {
+              "text": "除數有幾位小數，兩邊小數點就同時往右移幾位；位數不夠時記得在後面補 "
+            },
+            {
+              "text": "0"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "g6s1-math-u4-s1"
+          },
+          "linkedQuestionTags": [
+            "N-6-4",
+            "n-III-7",
+            "整數除以小數",
+            "小數除以小數",
+            "商的大小關係",
+            "小數除法餘數"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u4-c3",
+          "type": "formula_sheet",
+          "title": "當除數是 0.8 或 0.5 時，商會變大！",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "除數有幾位小數，兩邊小數點就同時往右移幾位"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "位數不夠時記得在後面補 "
+                },
+                {
+                  "text": "0"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "商的小數點要對齊移動後的新小數點"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "商的小數點 → 對齊移動後的新位置"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-6-4",
+            "n-III-7",
+            "整數除以小數",
+            "小數除以小數",
+            "商的大小關係",
+            "小數除法餘數"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u4-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：小數除法直式與餘數小數點對齊",
+          "trapExample": {
+            "question": "5.6 公升果汁，每 0.9 公升裝一瓶，最多裝滿幾瓶？還剩幾公升？",
+            "wrongApproach": "算出餘數 2 就直接寫剩下 2 公升（忘記餘數必須對齊原小數點變成 0.2 公升）。",
+            "correctSteps": [
+              "第 1 步：把 5.6 和 0.9 同乘以 10，變成 56 ÷ 9",
+              "第 2 步：56 ÷ 9 = 6（瓶）…… 2（這是放大 10 倍後的餘數）",
+              "第 3 步：餘數的小數點要對齊原本 5.6 的小數點，所以剩下 0.2 公升"
+            ],
+            "memoryTip": "除數有幾位小數，兩邊小數點就同時往右移幾位"
+          },
+          "linkedQuestionTags": [
+            "N-6-4",
+            "n-III-7",
+            "整數除以小數",
+            "小數除以小數",
+            "商的大小關係",
+            "小數除法餘數"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g6-math-u5",
+      "title": "第五單元 比與比值",
+      "grade": 6,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "康軒",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "a : b 的比值 ＝ a ÷ b（可寫成分數 a/b）"
+          }
+        ],
+        [
+          {
+            "text": "前後項同乘或同除一個不為 "
+          },
+          {
+            "text": "0 "
+          },
+          {
+            "text": "的數，比值不變"
+          }
+        ],
+        [
+          {
+            "text": "最簡單整數比：前後項都是整數且互質"
+          }
+        ],
+        [
+          {
+            "text": "先求總份數＝前項 ＋ 後項"
+          }
+        ],
+        [
+          {
+            "text": "總量 ÷ 總份數 ＝"
+          },
+          {
+            "text": "1 份的量",
+            "cloze": true
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g6-math-u5-c1",
+          "type": "key_takeaways",
+          "title": "比的寫法、比值與相等的比",
+          "segments": [
+            {
+              "text": "「"
+            },
+            {
+              "text": "前項：後項",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "用來表示兩個數量的關係；把前項除以後項得到的商就是"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "比值",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "，比值相等的兩個比就是相等的比。 生活比喻：調蜂蜜水時 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "匙蜂蜜配 "
+            },
+            {
+              "text": "4 "
+            },
+            {
+              "text": "杯水，跟 "
+            },
+            {
+              "text": "2 "
+            },
+            {
+              "text": "匙蜂蜜配 "
+            },
+            {
+              "text": "8 "
+            },
+            {
+              "text": "杯水喝起來一樣甜，這就是相等的比。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-6-6",
+            "n-III-9",
+            "比與比值",
+            "相等的比",
+            "比的應用",
+            "最簡單整數比"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u5-c2",
+          "type": "visual_diagram",
+          "title": "比的寫法、比值與相等的比（互動圖表）",
+          "segments": [
+            {
+              "text": "a : b 的比值 ＝ a ÷ b（可寫成分數 a/b）；前後項同乘或同除一個不為 "
+            },
+            {
+              "text": "0 "
+            },
+            {
+              "text": "的數，比值不變"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "g6s1-math-u5-s1"
+          },
+          "linkedQuestionTags": [
+            "N-6-6",
+            "n-III-9",
+            "比與比值",
+            "相等的比",
+            "比的應用",
+            "最簡單整數比"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u5-c3",
+          "type": "formula_sheet",
+          "title": "三步驟變身最簡單整數比",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "a"
+                }
+              ],
+              [
+                {
+                  "text": "b 的比值 ： a ÷ b（可寫成分數 a/b）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "前後項同乘或同除一個不為 "
+                },
+                {
+                  "text": "0 "
+                },
+                {
+                  "text": "的數，比值不變"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "最簡單整數比"
+                }
+              ],
+              [
+                {
+                  "text": "前後項都是整數且互質"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "先求總份數"
+                }
+              ],
+              [
+                {
+                  "text": "前項 ＋ 後項"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-6-6",
+            "n-III-9",
+            "比與比值",
+            "相等的比",
+            "比的應用",
+            "最簡單整數比"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u5-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：按比例分配與化簡最簡整數比",
+          "trapExample": {
+            "question": "把 350 顆彈珠按 3 : 4 分給甲、乙兩人，甲可以分到幾顆？",
+            "wrongApproach": "直接用 350 ÷ 3 或 350 ÷ 4，忘記要先將比的前後項相加算出總份數 7 份。",
+            "correctSteps": [
+              "第 1 步：計算總份數：3 + 4 = 7 份",
+              "第 2 步：算出 1 份有幾顆：350 ÷ 7 = 50 顆",
+              "第 3 步：甲佔 3 份，所以甲分到 50 × 3 = 150 顆"
+            ],
+            "memoryTip": "a : b 的比值 ＝ a ÷ b（可寫成分數 a/b）"
+          },
+          "linkedQuestionTags": [
+            "N-6-6",
+            "n-III-9",
+            "比與比值",
+            "相等的比",
+            "比的應用",
+            "最簡單整數比"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g6-math-u6",
+      "title": "第六單元 圓周長與扇形周長",
+      "grade": 6,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "康軒",
+      "estimatedReadMinutes": 3,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "圓周長 ＝ 直徑 × "
+          },
+          {
+            "text": "3.14 ",
+            "cloze": true
+          },
+          {
+            "text": "＝ 半徑 × "
+          },
+          {
+            "text": "2 "
+          },
+          {
+            "text": "× "
+          },
+          {
+            "text": "3.14",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "反推直徑 ＝ 圓周長 ÷ "
+          },
+          {
+            "text": "3.14",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "大圓和小圓的圓周率都一樣約 "
+          },
+          {
+            "text": "3.14",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "扇形弧長 ＝ 圓周長 × (圓心角 ÷ "
+          },
+          {
+            "text": "360",
+            "cloze": true
+          },
+          {
+            "text": ")"
+          }
+        ],
+        [
+          {
+            "text": "扇形周長 ＝ 弧長 ＋ 半徑 × "
+          },
+          {
+            "text": "2"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g6-math-u6-c1",
+          "type": "key_takeaways",
+          "title": "圓周率固定約 3.14，圓周長＝直徑 × 3.14",
+          "segments": [
+            {
+              "text": "不論圓有多大或多小，圓周長除以直徑的比值永遠是一個固定值，稱為圓周率（國小取 "
+            },
+            {
+              "text": "3.14",
+              "cloze": true
+            },
+            {
+              "text": "）。 生活比喻：拿線繞飲料罐一圈拉直量長度，會發現它剛好比罐口直徑的 "
+            },
+            {
+              "text": "3 "
+            },
+            {
+              "text": "倍多一點點。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-6-3",
+            "s-III-2",
+            "圓周率",
+            "圓周長",
+            "圓周長反推",
+            "扇形弧長"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u6-c2",
+          "type": "visual_diagram",
+          "title": "圓周率固定約 3.14，圓周長＝直徑 × 3.14（互動圖表）",
+          "segments": [
+            {
+              "text": "圓周長 ＝ 直徑 × "
+            },
+            {
+              "text": "3.14 ",
+              "cloze": true
+            },
+            {
+              "text": "＝ 半徑 × "
+            },
+            {
+              "text": "2 "
+            },
+            {
+              "text": "× "
+            },
+            {
+              "text": "3.14",
+              "cloze": true
+            },
+            {
+              "text": "；反推直徑 ＝ 圓周長 ÷ "
+            },
+            {
+              "text": "3.14",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "g6s1-math-u6-s1"
+          },
+          "linkedQuestionTags": [
+            "S-6-3",
+            "s-III-2",
+            "圓周率",
+            "圓周長",
+            "圓周長反推",
+            "扇形弧長"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u6-c3",
+          "type": "formula_sheet",
+          "title": "避免半徑、直徑看錯的檢查習慣",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "圓周長"
+                }
+              ],
+              [
+                {
+                  "text": "直徑 × "
+                },
+                {
+                  "text": "3.14 ",
+                  "cloze": true
+                },
+                {
+                  "text": "： 半徑 × "
+                },
+                {
+                  "text": "2 "
+                },
+                {
+                  "text": "× "
+                },
+                {
+                  "text": "3.14",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "反推直徑"
+                }
+              ],
+              [
+                {
+                  "text": "圓周長 ÷ "
+                },
+                {
+                  "text": "3.14",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "大圓和小圓的圓周率都一樣約 "
+                },
+                {
+                  "text": "3.14",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "扇形弧長"
+                }
+              ],
+              [
+                {
+                  "text": "圓周長 × (圓心角 ÷ "
+                },
+                {
+                  "text": "360",
+                  "cloze": true
+                },
+                {
+                  "text": ")"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-6-3",
+            "s-III-2",
+            "圓周率",
+            "圓周長",
+            "圓周長反推",
+            "扇形弧長"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u6-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：分清楚「扇形弧長」與「扇形周長」",
+          "trapExample": {
+            "question": "半徑 10 公分、圓心角 90° 的 1/4 圓扇形，周長大約是多少公分？（圓周率 3.14）",
+            "wrongApproach": "算出弧長 15.7 公分就停下來當作扇形周長，忘記加上切開扇形的兩條直線半徑。",
+            "correctSteps": [
+              "第 1 步：先算完整圓周長：10 × 2 × 3.14 = 62.8 公分",
+              "第 2 步：算 1/4 圓的弧長：62.8 × 90/360 = 62.8 × 1/4 = 15.7 公分",
+              "第 3 步：加上兩條半徑：15.7 + 10 + 10 = 35.7 公分"
+            ],
+            "memoryTip": "圓周長 ＝ 直徑 × 3.14 ＝ 半徑 × 2 × 3.14"
+          },
+          "linkedQuestionTags": [
+            "S-6-3",
+            "s-III-2",
+            "圓周率",
+            "圓周長",
+            "圓周長反推",
+            "扇形弧長"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g6-math-u7",
+      "title": "第七單元 圓面積與扇形面積",
+      "grade": 6,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "康軒",
+      "estimatedReadMinutes": 3,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "圓面積 ＝ 半徑 × 半徑 × "
+          },
+          {
+            "text": "3.14",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "扇形面積 ＝ 圓面積 × (圓心角 ÷ "
+          },
+          {
+            "text": "360",
+            "cloze": true
+          },
+          {
+            "text": ")"
+          }
+        ],
+        [
+          {
+            "text": "圓心角："
+          },
+          {
+            "text": "360 ",
+            "cloze": true
+          },
+          {
+            "text": "＝ 扇形弧長：圓周長 ＝ 扇形面積：圓面積"
+          }
+        ],
+        [
+          {
+            "text": "大圓半徑 × 大圓半徑 － 小圓半徑 × 小圓半徑"
+          }
+        ],
+        [
+          {
+            "text": "最後再乘以 "
+          },
+          {
+            "text": "3.14",
+            "cloze": true
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g6-math-u7-c1",
+          "type": "key_takeaways",
+          "title": "把圓切開重拼成長方形，推導圓面積公式",
+          "segments": [
+            {
+              "text": "把圓等分成許多小扇形上下交錯拼成長方形：長邊約等於"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "圓周長的一半（半徑 × 3.14）",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "，寬邊約等於"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "半徑",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "，相乘就是圓面積。 生活比喻：就像把一個圓形披薩切成 "
+            },
+            {
+              "text": "32 ",
+              "cloze": true
+            },
+            {
+              "text": "小片，一正一反排成一排，看起來就像一個長方形。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-6-3",
+            "s-III-2",
+            "圓面積公式推導",
+            "圓面積",
+            "扇形面積",
+            "圓面積應用"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u7-c2",
+          "type": "visual_diagram",
+          "title": "把圓切開重拼成長方形，推導圓面積公式（互動圖表）",
+          "segments": [
+            {
+              "text": "圓面積 ＝ 半徑 × 半徑 × "
+            },
+            {
+              "text": "3.14",
+              "cloze": true
+            },
+            {
+              "text": "；扇形面積 ＝ 圓面積 × (圓心角 ÷ "
+            },
+            {
+              "text": "360",
+              "cloze": true
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "g6s1-math-u7-s1"
+          },
+          "linkedQuestionTags": [
+            "S-6-3",
+            "s-III-2",
+            "圓面積公式推導",
+            "圓面積",
+            "扇形面積",
+            "圓面積應用"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u7-c3",
+          "type": "formula_sheet",
+          "title": "直徑 × 3.14 vs 半徑 × 半徑 × 3.14",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "圓面積"
+                }
+              ],
+              [
+                {
+                  "text": "半徑 × 半徑 × "
+                },
+                {
+                  "text": "3.14",
+                  "cloze": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "扇形面積"
+                }
+              ],
+              [
+                {
+                  "text": "圓面積 × (圓心角 ÷ "
+                },
+                {
+                  "text": "360",
+                  "cloze": true
+                },
+                {
+                  "text": ")"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "圓心角"
+                }
+              ],
+              [
+                {
+                  "text": "360 ",
+                  "cloze": true
+                },
+                {
+                  "text": "： 扇形弧長：圓周長 ： 扇形面積：圓面積"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "大圓半徑 × 大圓半徑 － 小圓半徑 × 小圓半徑"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-6-3",
+            "s-III-2",
+            "圓面積公式推導",
+            "圓面積",
+            "扇形面積",
+            "圓面積應用"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u7-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：圓環面積與扇形面積的計算技巧",
+          "trapExample": {
+            "question": "外圓半徑 10 公分、內圓半徑 6 公分的圓環，塗色部分面積大約是多少？（圓周率 3.14）",
+            "wrongApproach": "誤把半徑先相減 (10 - 6) = 4，再算 4 × 4 × 3.14 = 50.24（這樣算出來會嚴重偏小）。",
+            "correctSteps": [
+              "第 1 步：算大圓面積的平方項：10 × 10 = 100",
+              "第 2 步：算小圓面積的平方項：6 × 6 = 36",
+              "第 3 步：相減後乘以 3.14：(100 - 36) × 3.14 = 64 × 3.14 = 200.96 平方公分"
+            ],
+            "memoryTip": "圓面積 ＝ 半徑 × 半徑 × 3.14"
+          },
+          "linkedQuestionTags": [
+            "S-6-3",
+            "s-III-2",
+            "圓面積公式推導",
+            "圓面積",
+            "扇形面積",
+            "圓面積應用"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g6-math-u8",
+      "title": "第八單元 認識速率",
+      "grade": 6,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "康軒",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "距離 ＝ 速率 × 時間"
+          }
+        ],
+        [
+          {
+            "text": "速率 ＝ 距離 ÷ 時間"
+          }
+        ],
+        [
+          {
+            "text": "時間 ＝ 距離 ÷ 速率"
+          }
+        ],
+        [
+          {
+            "text": "平均速率 ＝ 總距離 ÷ 總時間"
+          }
+        ],
+        [
+          {
+            "text": "不能把兩個速率直接相加除以 "
+          },
+          {
+            "text": "2"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g6-math-u8-c1",
+          "type": "key_takeaways",
+          "title": "速率、距離與時間的三角關係",
+          "segments": [
+            {
+              "text": "速率代表單位時間內移動的距離，也就是"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "距離 ÷ 時間",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "。只要記住"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "距離 ＝ 速率 × 時間",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "，就能推出三個常用算式。 生活比喻：汽車儀表板顯示"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "時速 60 公里",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "，意思就是照這個快慢開 "
+            },
+            {
+              "text": "1 小時",
+              "cloze": true
+            },
+            {
+              "text": "可以前進 "
+            },
+            {
+              "text": "60 公里",
+              "cloze": true
+            },
+            {
+              "text": "。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-6-7",
+            "n-III-9",
+            "距離公式",
+            "速率單位換算",
+            "速率比較",
+            "速率應用"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u8-c2",
+          "type": "visual_diagram",
+          "title": "速率、距離與時間的三角關係（互動圖表）",
+          "segments": [
+            {
+              "text": "距離 ＝ 速率 × 時間；速率 ＝"
+            },
+            {
+              "text": "距離 ÷ 時間",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "g6s1-math-u8-s1"
+          },
+          "linkedQuestionTags": [
+            "N-6-7",
+            "n-III-9",
+            "距離公式",
+            "速率單位換算",
+            "速率比較",
+            "速率應用"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u8-c3",
+          "type": "formula_sheet",
+          "title": "讀懂題意裡的「總距離」與「來回」",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "距離"
+                }
+              ],
+              [
+                {
+                  "text": "速率 × 時間"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "速率"
+                }
+              ],
+              [
+                {
+                  "text": "距離 ÷ 時間"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "時間"
+                }
+              ],
+              [
+                {
+                  "text": "距離 ÷ 速率"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "平均速率"
+                }
+              ],
+              [
+                {
+                  "text": "總距離 ÷ 總時間"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-6-7",
+            "n-III-9",
+            "距離公式",
+            "速率單位換算",
+            "速率比較",
+            "速率應用"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u8-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：大單位換算小單位，與平均速率陷阱",
+          "trapExample": {
+            "question": "把「時速 36 公里／時」換算成「秒速」，是多少公尺／秒？",
+            "wrongApproach": "看到 36 公里直接除以 60 就以為是秒速，忘記 1 小時有 60 分鐘、每分鐘又有 60 秒（共 3600 秒）。",
+            "correctSteps": [
+              "第 1 步：先把距離換成公尺：36 公里 = 36000 公尺",
+              "第 2 步：把 1 小時換成 60 分鐘，算出分速：36000 ÷ 60 = 600 公尺／分",
+              "第 3 步：再把 1 分鐘換成 60 秒，算出秒速：600 ÷ 60 = 10 公尺／秒"
+            ],
+            "memoryTip": "距離 ＝ 速率 × 時間"
+          },
+          "linkedQuestionTags": [
+            "N-6-7",
+            "n-III-9",
+            "距離公式",
+            "速率單位換算",
+            "速率比較",
+            "速率應用"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g6-math-u9",
+      "title": "第九單元 放大圖、縮圖與比例尺",
+      "grade": 6,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "康軒",
+      "estimatedReadMinutes": 3,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "對應角永遠相等（度數不變）"
+          }
+        ],
+        [
+          {
+            "text": "對應邊長成相同比例（n 倍放大圖邊長變 n 倍）"
+          }
+        ],
+        [
+          {
+            "text": "面積會變成 n × n 倍（平方倍）"
+          }
+        ],
+        [
+          {
+            "text": "1 公尺",
+            "cloze": true
+          },
+          {
+            "text": " ＝ "
+          },
+          {
+            "text": "100 公分",
+            "cloze": true
+          },
+          {
+            "text": "（去掉 "
+          },
+          {
+            "text": "2 個"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "）"
+          }
+        ],
+        [
+          {
+            "text": "1 公里",
+            "cloze": true
+          },
+          {
+            "text": " ＝ "
+          },
+          {
+            "text": "100000 公分",
+            "cloze": true
+          },
+          {
+            "text": "（去掉 "
+          },
+          {
+            "text": "5 個"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "）"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g6-math-u9-c1",
+          "type": "key_takeaways",
+          "title": "放大與縮小：角度不變、邊長等比例改變",
+          "segments": [
+            {
+              "text": "一個圖形放大或縮小後，形狀完全不變，所以"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "對應角相等",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "，而"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "對應邊長",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "會同時變成原來的幾倍。 生活比喻：拿放大鏡看三角形，三角形的三條邊都變長了，但三個尖角的張開度數卻完全一樣。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-6-1",
+            "s-III-7",
+            "放大圖性質",
+            "縮圖面積",
+            "S-6-2",
+            "比例尺單位"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u9-c2",
+          "type": "visual_diagram",
+          "title": "放大與縮小：角度不變、邊長等比例改變（互動圖表）",
+          "segments": [
+            {
+              "text": "對應角永遠相等（度數不變）；對應邊長成相同比例（n 倍放大圖邊長變 n 倍）"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "g6s1-math-u9-s1"
+          },
+          "linkedQuestionTags": [
+            "S-6-1",
+            "s-III-7",
+            "放大圖性質",
+            "縮圖面積",
+            "S-6-2",
+            "比例尺單位"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u9-c3",
+          "type": "formula_sheet",
+          "title": "2 倍放大圖的面積是 4 倍！",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "對應角永遠相等（度數不變）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "對應邊長成相同比例（n 倍放大圖邊長變 n 倍）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "面積會變成 n × n 倍（平方倍）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "1 公尺"
+                }
+              ],
+              [
+                {
+                  "text": "100 公分",
+                  "cloze": true
+                },
+                {
+                  "text": "（去掉 "
+                },
+                {
+                  "text": "2 個"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "0"
+                },
+                {
+                  "text": "）"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-6-1",
+            "s-III-7",
+            "放大圖性質",
+            "縮圖面積",
+            "S-6-2",
+            "比例尺單位"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u9-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：地圖比例尺的單位換算",
+          "trapExample": {
+            "question": "在比例尺 1 : 25000 的地圖上，量得公園到圖書館是 4 公分，實際距離是多少公里？",
+            "wrongApproach": "看到 25000 就直接以為 1 公分等於 25000 公尺，忘記比例尺前後項都是「公分」。",
+            "correctSteps": [
+              "第 1 步：算出實際距離（公分）：4 × 25000 = 100000 公分",
+              "第 2 步：先把公分換成公尺（除以 100）：100000 ÷ 100 = 1000 公尺",
+              "第 3 步：再把公尺換成公里（除以 1000）：1000 ÷ 1000 = 1 公里"
+            ],
+            "memoryTip": "對應角永遠相等（度數不變）"
+          },
+          "linkedQuestionTags": [
+            "S-6-1",
+            "s-III-7",
+            "放大圖性質",
+            "縮圖面積",
+            "S-6-2",
+            "比例尺單位"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}

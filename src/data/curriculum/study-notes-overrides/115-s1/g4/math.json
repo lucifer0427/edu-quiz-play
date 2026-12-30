@@ -1,0 +1,68 @@
+{
+  "units": [
+    {
+      "unitId": "115-s1-g4-math-u1",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          { "text": "大數讀寫要先以「" },
+          { "text": "四位一節", "cloze": true },
+          { "text": "」分組：個節、萬節、億節。" }
+        ],
+        [
+          { "text": "10 個一萬＝" },
+          { "text": "十萬", "cloze": true },
+          { "text": "；10 個一千萬＝" },
+          { "text": "一億", "cloze": true },
+          { "text": "。" }
+        ],
+        [
+          { "text": "讀大數時，每一節結尾的 0 " },
+          { "text": "不讀出來", "cloze": true },
+          { "text": "，節中連續的 0 只讀一個零。" }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g4-math-u1-ov-formula",
+          "type": "formula_sheet",
+          "title": "萬級與億級分節速查表",
+          "tableHeaders": ["級別名稱", "包含的位值（由左至右）"],
+          "tableRows": [
+            [
+              [{ "text": "億節" }],
+              [{ "text": "千億、百億、十億、" }, { "text": "億", "cloze": true }]
+            ],
+            [
+              [{ "text": "萬節" }],
+              [{ "text": "千萬、百萬、十萬、" }, { "text": "萬", "cloze": true }]
+            ],
+            [
+              [{ "text": "個節" }],
+              [{ "text": "千、百、十、" }, { "text": "個", "cloze": true }]
+            ]
+          ],
+          "linkedQuestionTags": ["大數", "位值", "一億以內"]
+        },
+        {
+          "noteId": "note-115-s1-g4-math-u1-ov-trap",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：跨節補 0",
+          "trapExample": {
+            "question": "把「三百零五萬四百」寫成阿拉伯數字。",
+            "wrongApproach": "只寫出「305」和「400」接在一起，變成少了一位的 305400。",
+            "correctSteps": [
+              "先切分萬節「三百零五」寫成 305。",
+              "確認個節一定要湊滿四位：「四百」補千位 0 寫成 0400。",
+              "合起來就是 3050400。"
+            ],
+            "memoryTip": "遇到「萬」畫一條斜線，萬線右邊一定要剛好 4 位數！"
+          },
+          "linkedQuestionTags": ["補0", "萬節"]
+        }
+      ],
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}

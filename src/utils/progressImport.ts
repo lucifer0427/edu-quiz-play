@@ -310,6 +310,28 @@ export function normalizeProgress(
         ),
       )
     : [];
+  const readStudyGuideUnitIds = Array.isArray(parsed.readStudyGuideUnitIds)
+    ? Array.from(
+        new Set(
+          parsed.readStudyGuideUnitIds.filter(
+            (id): id is string =>
+              typeof id === 'string' && isSafeObjectKey(id),
+          ),
+        ),
+      )
+    : [];
+  const studyGuideReadAt: Record<string, string> = {};
+  if (
+    parsed.studyGuideReadAt &&
+    typeof parsed.studyGuideReadAt === 'object' &&
+    !Array.isArray(parsed.studyGuideReadAt)
+  ) {
+    for (const [k, v] of Object.entries(parsed.studyGuideReadAt)) {
+      if (isSafeObjectKey(k) && typeof v === 'string' && v.trim() !== '') {
+        studyGuideReadAt[k] = v;
+      }
+    }
+  }
 
   const unlockedAvatarIdsRaw = Array.isArray(parsed.unlockedAvatarIds)
     ? Array.from(
@@ -475,6 +497,8 @@ export function normalizeProgress(
         : undefined,
     fsrsCards,
     completedLessonIds,
+    readStudyGuideUnitIds,
+    studyGuideReadAt,
     practicedHanzi,
     unlockedBadgeIds: Array.isArray(parsed.unlockedBadgeIds)
       ? Array.from(

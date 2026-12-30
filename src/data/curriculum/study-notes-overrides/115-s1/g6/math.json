@@ -1,0 +1,68 @@
+{
+  "units": [
+    {
+      "unitId": "115-s1-g6-math-u1",
+      "estimatedReadMinutes": 4,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          { "text": "質數大於 1 且只有 " },
+          { "text": "1 和自己", "cloze": true },
+          { "text": "兩個因數；最小的質數是 " },
+          { "text": "2", "cloze": true },
+          { "text": "。" }
+        ],
+        [
+          { "text": "兩數的最大公因數若為 " },
+          { "text": "1", "cloze": true },
+          { "text": "，稱為「" },
+          { "text": "互質", "cloze": true },
+          { "text": "」。" }
+        ],
+        [
+          { "text": "短除法求最小公倍數時，必須把" },
+          { "text": "左邊除數與底部餘數全部相乘", "cloze": true },
+          { "text": "。" }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g6-math-u1-ov-formula",
+          "type": "formula_sheet",
+          "title": "最大公因數 vs 最小公倍數應用題判別表",
+          "tableHeaders": ["題型關鍵訊號", "使用工具", "原創思考提示"],
+          "tableRows": [
+            [
+              [{ "text": "平分、裁切最大正方形、最多可分幾組" }],
+              [{ "text": "最大公因數", "cloze": true }],
+              [{ "text": "答案通常小於或等於原數" }]
+            ],
+            [
+              [{ "text": "同時出發、幾天後再相遇、拼最小正方形" }],
+              [{ "text": "最小公倍數", "cloze": true }],
+              [{ "text": "答案通常大於或等於原數" }]
+            ]
+          ],
+          "linkedQuestionTags": ["最大公因數", "最小公倍數", "質數"]
+        },
+        {
+          "noteId": "note-115-s1-g6-math-u1-ov-trap",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：把 1 當成質數",
+          "trapExample": {
+            "question": "把 12 寫成質因數連乘積，並判斷 1 是不是質數。",
+            "wrongApproach": "寫成 12 ＝ 1 × 2 × 2 × 3 或誤寫 12 ＝ 4 × 3（4 不是質數）。",
+            "correctSteps": [
+              "記得 1 只有一個因數，既不是質數也不是合數。",
+              "遇到合數 4 要繼續分解為 2 × 2。",
+              "正確質因數分解：12 ＝ 2 × 2 × 3。"
+            ],
+            "memoryTip": "因數看大改小找公因，倍數周期重疊找公倍，質因數分解不可寫 1！"
+          },
+          "linkedQuestionTags": ["質因數分解", "質數"]
+        }
+      ],
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}

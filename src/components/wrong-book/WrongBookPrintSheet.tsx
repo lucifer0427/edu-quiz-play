@@ -60,6 +60,9 @@ export function WrongBookPrintSheet({
           ))}
         </ol>
       </div>
+      <p className="mt-6 border-t border-slate-200 pt-2 text-center text-xs text-slate-500">
+        知識大冒險 EduQuiz Play · 原創學習整理（非出版社官方教材）
+      </p>
     </div>
   );
 }

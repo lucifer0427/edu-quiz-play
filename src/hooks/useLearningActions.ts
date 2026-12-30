@@ -169,6 +169,30 @@ export function useLearningActions({
     [setProgress],
   );
 
+  const markStudyGuideRead = useCallback(
+    (unitId: string) => {
+      const nowIso = new Date().toISOString();
+      setProgress((prev) => {
+        const prevIds = prev.readStudyGuideUnitIds ?? [];
+        const isNew = !prevIds.includes(unitId);
+        const nextReadAt = {
+          ...(prev.studyGuideReadAt ?? {}),
+          [unitId]: nowIso,
+        };
+        if (!isNew) {
+          return { ...prev, studyGuideReadAt: nextReadAt };
+        }
+        return applyNewBadges({
+          ...prev,
+          xp: prev.xp + 5,
+          readStudyGuideUnitIds: [...prevIds, unitId],
+          studyGuideReadAt: nextReadAt,
+        });
+      });
+    },
+    [setProgress],
+  );
+
   const handleFinishBattle = useCallback(
     (result: BattleResult) => {
       const now = new Date();
@@ -401,6 +425,7 @@ export function useLearningActions({
     handleUpdateDefaultGrade,
     handleUpdateDailyGoal,
     markLessonCompleted,
+    markStudyGuideRead,
     handleFinishBattle,
     handleRetreatWithWrongs,
     handleFinishMockExam,

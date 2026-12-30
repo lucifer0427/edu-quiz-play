@@ -14,6 +14,7 @@ export function WrongBook({
   onSetWrongReasonTag,
   onStartWrongReview,
   onOpenLessonForQuestion,
+  onOpenStudyGuideForQuestion,
 }: WrongBookProps) {
   const speechAvailable = isSpeechSupported();
   const {
@@ -132,6 +133,7 @@ export function WrongBook({
                 onRemoveWrongId={onRemoveWrongId}
                 onSetWrongReasonTag={onSetWrongReasonTag}
                 onOpenLessonForQuestion={onOpenLessonForQuestion}
+                onOpenStudyGuideForQuestion={onOpenStudyGuideForQuestion}
               />
             ))}
           </div>

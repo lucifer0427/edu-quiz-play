@@ -9,8 +9,10 @@
   "scripts": {
     "dev": "vite",
     "sync:curriculum": "node scripts/sync-curriculum.mjs",
+    "build:study-notes": "node scripts/build-study-notes.mjs",
+    "validate:study-notes": "node scripts/validate-study-notes.mjs",
     "validate:lessons": "node scripts/validate-lessons.mjs",
-    "validate:content": "node scripts/sync-curriculum.mjs --check && node scripts/validate-lessons.mjs",
+    "validate:content": "node scripts/sync-curriculum.mjs --check && node scripts/validate-lessons.mjs && node scripts/validate-study-notes.mjs",
     "test:generators": "node scripts/test-generators.mjs",
     "test:fsrs": "node scripts/test-fsrs.mjs",
     "test:interleaving": "node scripts/test-interleaving.mjs",
@@ -23,13 +25,14 @@
     "audit:zhuyin": "node scripts/audit-zhuyin-hanzi.mjs",
     "audit:assets": "node scripts/audit-orphan-assets.mjs",
     "audit:explainers": "node scripts/validate-explainers.mjs",
+    "audit:copyright": "node scripts/audit-copyright-compliance.mjs",
     "check:ids": "node scripts/check-question-ids.mjs",
     "check:deploy:workers": "node scripts/check-deploy-safety.mjs --target=workers",
     "deploy:workers": "npm run build && npm run check:deploy:workers && npx wrangler deploy",
     "test:ui": "vitest run",
     "test:e2e": "playwright test",
     "qa:full": "npm run build && npm run check:ids && npm run test:e2e",
-    "build": "node scripts/sync-curriculum.mjs && node scripts/verify-question-accuracy.mjs && node scripts/audit-distractor-quality.mjs --strict && node scripts/validate-lessons.mjs && node scripts/audit-zhuyin-hanzi.mjs && node scripts/audit-orphan-assets.mjs && node scripts/validate-explainers.mjs && node scripts/test-generators.mjs && node scripts/test-fsrs.mjs && node scripts/test-interleaving.mjs && node scripts/test-phase3-4.mjs && node scripts/test-lesson-synthesizer.mjs && node scripts/test-daily-study.mjs && npx vitest run && tsc --noEmit && vite build",
+    "build": "node scripts/sync-curriculum.mjs && node scripts/build-study-notes.mjs && node scripts/verify-question-accuracy.mjs && node scripts/audit-distractor-quality.mjs --strict && node scripts/validate-lessons.mjs && node scripts/validate-study-notes.mjs && node scripts/audit-zhuyin-hanzi.mjs && node scripts/audit-orphan-assets.mjs && node scripts/validate-explainers.mjs && node scripts/audit-copyright-compliance.mjs && node scripts/test-generators.mjs && node scripts/test-fsrs.mjs && node scripts/test-interleaving.mjs && node scripts/test-phase3-4.mjs && node scripts/test-lesson-synthesizer.mjs && node scripts/test-daily-study.mjs && npx vitest run && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

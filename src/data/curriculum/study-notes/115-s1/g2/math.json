@@ -1,0 +1,2549 @@
+{
+  "packId": "115-s1-g2-math",
+  "schemaVersion": "2026.2",
+  "academicYear": 115,
+  "semester": 1,
+  "grade": 2,
+  "subjectId": "math",
+  "publisher": "翰林",
+  "units": [
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g2-math-u1",
+      "title": "第1章 200 以內的數",
+      "grade": 2,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "10 個",
+            "cloze": true
+          },
+          {
+            "text": "十合起來是 "
+          },
+          {
+            "text": "100"
+          }
+        ],
+        [
+          {
+            "text": "百位、十位、個位各有位置"
+          }
+        ],
+        [
+          {
+            "text": "沒東西的位數要補 "
+          },
+          {
+            "text": "0"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點："
+          },
+          {
+            "text": "10 個",
+            "cloze": true
+          },
+          {
+            "text": "十合起來是 "
+          },
+          {
+            "text": "100",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：百位、十位、個位各有位置"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g2-math-u1-c1",
+          "type": "key_takeaways",
+          "title": "百位、十位、個位排排站",
+          "segments": [
+            {
+              "text": "超過 "
+            },
+            {
+              "text": "100 ",
+              "cloze": true
+            },
+            {
+              "text": "的數字有三個家：左邊是百位，中間是十位，右邊是個位。 生活比喻：就像存錢筒裡的 "
+            },
+            {
+              "text": "100 元",
+              "cloze": true
+            },
+            {
+              "text": "鈔票、"
+            },
+            {
+              "text": "10 元",
+              "cloze": true
+            },
+            {
+              "text": "硬幣和 "
+            },
+            {
+              "text": "1 元",
+              "cloze": true
+            },
+            {
+              "text": "硬幣，各放一格才不會數錯！"
+            }
+          ],
+          "linkedQuestionTags": [
+            "200以內的數",
+            "讀寫數字",
+            "位值",
+            "幾個百幾個十幾個一",
+            "付錢",
+            "錢幣點數"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u1-c2",
+          "type": "visual_diagram",
+          "title": "百位、十位、個位排排站（互動圖表）",
+          "segments": [
+            {
+              "text": "10 個",
+              "cloze": true
+            },
+            {
+              "text": "十合起來是 "
+            },
+            {
+              "text": "100",
+              "cloze": true
+            },
+            {
+              "text": "；百位、十位、個位各有位置"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u1-s1"
+          },
+          "linkedQuestionTags": [
+            "200以內的數",
+            "讀寫數字",
+            "位值",
+            "幾個百幾個十幾個一",
+            "付錢",
+            "錢幣點數"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u1-c3",
+          "type": "formula_sheet",
+          "title": "第1章 200 以內的數：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "10 個",
+                  "cloze": true
+                },
+                {
+                  "text": "十合起來是 "
+                },
+                {
+                  "text": "100"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "百位、十位、個位各有位置"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "沒東西的位數要補 "
+                },
+                {
+                  "text": "0"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "10 個",
+                  "cloze": true
+                },
+                {
+                  "text": "十合起來是 "
+                },
+                {
+                  "text": "100"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "200以內的數",
+            "讀寫數字",
+            "位值",
+            "幾個百幾個十幾個一",
+            "付錢",
+            "錢幣點數"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u1-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：數錢幣寫出三位數",
+          "trapExample": {
+            "question": "撲滿裡有 1 張 100 元和 8 個 1 元，合起來是多少元？",
+            "wrongApproach": "忘記十位要補 0，把 1 個百和 8 個一直接寫成 18 或 180。",
+            "correctSteps": [
+              "第 1 步：1 張 100 元，百位寫 1",
+              "第 2 步：沒有 10 元硬幣，十位寫 0",
+              "第 3 步：8 個 1 元，個位寫 8，合起來是 108 元"
+            ],
+            "memoryTip": "10 個十合起來是 100"
+          },
+          "linkedQuestionTags": [
+            "200以內的數",
+            "讀寫數字",
+            "位值",
+            "幾個百幾個十幾個一",
+            "付錢",
+            "錢幣點數"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g2-math-u2",
+      "title": "第2章 二位數的加減法",
+      "grade": 2,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "個位對個位，十位對十位"
+          }
+        ],
+        [
+          {
+            "text": "個位滿 "
+          },
+          {
+            "text": "10 ",
+            "cloze": true
+          },
+          {
+            "text": "要向十位進 "
+          },
+          {
+            "text": "1"
+          }
+        ],
+        [
+          {
+            "text": "個位不夠減向十位借 "
+          },
+          {
+            "text": "1 個",
+            "cloze": true
+          },
+          {
+            "text": "十"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：個位對個位，十位對十位"
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：個位滿 "
+          },
+          {
+            "text": "10 ",
+            "cloze": true
+          },
+          {
+            "text": "要向十位進 "
+          },
+          {
+            "text": "1"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g2-math-u2-c1",
+          "type": "key_takeaways",
+          "title": "直式計算要對齊位值",
+          "segments": [
+            {
+              "text": "寫直式算加減法時，個位要對齊個位，十位要對齊十位，才不會算錯。 生活比喻：就像排隊一樣，個位的小朋友站一排，十位的小朋友站一排，整齊排好再開始算！"
+            }
+          ],
+          "linkedQuestionTags": [
+            "二位數加法",
+            "R-2-1",
+            "二位數減法",
+            "退位減法",
+            "大小符號",
+            "直式計算"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u2-c2",
+          "type": "visual_diagram",
+          "title": "直式計算要對齊位值（互動圖表）",
+          "segments": [
+            {
+              "text": "個位對個位，十位對十位；個位滿 "
+            },
+            {
+              "text": "10 ",
+              "cloze": true
+            },
+            {
+              "text": "要向十位進 "
+            },
+            {
+              "text": "1"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u2-s1"
+          },
+          "linkedQuestionTags": [
+            "二位數加法",
+            "R-2-1",
+            "二位數減法",
+            "退位減法",
+            "大小符號",
+            "直式計算"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u2-c3",
+          "type": "formula_sheet",
+          "title": "第2章 二位數的加減法：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "個位對個位，十位對十位"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "個位滿 "
+                },
+                {
+                  "text": "10 ",
+                  "cloze": true
+                },
+                {
+                  "text": "要向十位進 "
+                },
+                {
+                  "text": "1"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "個位不夠減向十位借 "
+                },
+                {
+                  "text": "1 個",
+                  "cloze": true
+                },
+                {
+                  "text": "十"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "個位對個位，十位對十位"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "二位數加法",
+            "R-2-1",
+            "二位數減法",
+            "退位減法",
+            "大小符號",
+            "直式計算"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u2-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：退位減法怎麼借",
+          "trapExample": {
+            "question": "一盒蠟筆有 42 枝，借走了 16 枝，還剩下幾枝？",
+            "wrongApproach": "個位 2 減 6 算成 6 減 2 得 4，或是借了 1 卻忘記把十位的 4 改成 3。",
+            "correctSteps": [
+              "第 1 步：個位 2 不夠減 6，向十位借 1 個十",
+              "第 2 步：12 - 6 = 6，個位寫 6",
+              "第 3 步：十位剩 3，3 - 1 = 2，答案是 26 枝"
+            ],
+            "memoryTip": "個位對個位，十位對十位"
+          },
+          "linkedQuestionTags": [
+            "二位數加法",
+            "R-2-1",
+            "二位數減法",
+            "退位減法",
+            "大小符號",
+            "直式計算"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g2-math-u3",
+      "title": "第3章 認識公分",
+      "grade": 2,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "直尺上 "
+          },
+          {
+            "text": "0 "
+          },
+          {
+            "text": "到 "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "是一公分"
+          }
+        ],
+        [
+          {
+            "text": "量長度要從刻度 "
+          },
+          {
+            "text": "0 "
+          },
+          {
+            "text": "對齊"
+          }
+        ],
+        [
+          {
+            "text": "沒對準 "
+          },
+          {
+            "text": "0 "
+          },
+          {
+            "text": "就用大刻度減小刻度"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：直尺上 "
+          },
+          {
+            "text": "0 "
+          },
+          {
+            "text": "到 "
+          },
+          {
+            "text": "1 "
+          },
+          {
+            "text": "是一公分"
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：量長度要從刻度 "
+          },
+          {
+            "text": "0 "
+          },
+          {
+            "text": "對齊"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g2-math-u3-c1",
+          "type": "key_takeaways",
+          "title": "為什麼大家都用「公分」量長度？",
+          "segments": [
+            {
+              "text": "用不同大小的積木量同一本書，數出來的數量會不一樣；用直尺上的"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "公分",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "來量，大家量的結果才一樣。 生活比喻：就像我們的手掌和大人手掌不一樣大，所以需要大家都一樣的"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "公分",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "當作共同的尺！"
+            }
+          ],
+          "linkedQuestionTags": [
+            "S-2-3",
+            "個別單位",
+            "認識公分",
+            "直尺測量",
+            "長度的加減",
+            "畫指定長度"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u3-c2",
+          "type": "visual_diagram",
+          "title": "為什麼大家都用「公分」量長度？（互動圖表）",
+          "segments": [
+            {
+              "text": "直尺上 "
+            },
+            {
+              "text": "0 "
+            },
+            {
+              "text": "到 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "是一公分；量長度要從刻度 "
+            },
+            {
+              "text": "0 "
+            },
+            {
+              "text": "對齊"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u3-s1"
+          },
+          "linkedQuestionTags": [
+            "S-2-3",
+            "個別單位",
+            "認識公分",
+            "直尺測量",
+            "長度的加減",
+            "畫指定長度"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u3-c3",
+          "type": "formula_sheet",
+          "title": "第3章 認識公分：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "直尺上 "
+                },
+                {
+                  "text": "0 "
+                },
+                {
+                  "text": "到 "
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "是一公分"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "量長度要從刻度 "
+                },
+                {
+                  "text": "0 "
+                },
+                {
+                  "text": "對齊"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "沒對準 "
+                },
+                {
+                  "text": "0 "
+                },
+                {
+                  "text": "就用大刻度減小刻度"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "直尺上 "
+                },
+                {
+                  "text": "0 "
+                },
+                {
+                  "text": "到 "
+                },
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "是一公分"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "S-2-3",
+            "個別單位",
+            "認識公分",
+            "直尺測量",
+            "長度的加減",
+            "畫指定長度"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u3-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：斷掉的直尺也能量",
+          "trapExample": {
+            "question": "橡皮擦一端對準刻度 3，另一端對準刻度 8，橡皮擦長幾公分？",
+            "wrongApproach": "沒有減掉前面的 3，直接看終點刻度就回答 8 公分。",
+            "correctSteps": [
+              "第 1 步：找到起點刻度 3 和終點刻度 8",
+              "第 2 步：數一數或相減：8 - 3 = 5 格",
+              "第 3 步：每一大格是 1 公分，所以長 5 公分"
+            ],
+            "memoryTip": "直尺上 0 到 1 是一公分"
+          },
+          "linkedQuestionTags": [
+            "S-2-3",
+            "個別單位",
+            "認識公分",
+            "直尺測量",
+            "長度的加減",
+            "畫指定長度"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g2-math-u4",
+      "title": "第4章 加減應用",
+      "grade": 2,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "部分＋部分＝全部"
+          }
+        ],
+        [
+          {
+            "text": "全部－部分＝"
+          },
+          {
+            "text": "另一部分",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "加減可以互相驗算"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：部分＋部分＝"
+          },
+          {
+            "text": "全部",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：全部－部分＝"
+          },
+          {
+            "text": "另一部分",
+            "cloze": true
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g2-math-u4-c1",
+          "type": "key_takeaways",
+          "title": "加法和減法是好朋友",
+          "segments": [
+            {
+              "text": "加法算完可以用減法檢查，減法算完可以用加法檢查，這就是加減互逆的關係。 生活比喻：就像把兩盒積木倒在一起是加法，拿走其中一盒變回原來的樣子就是減法！"
+            }
+          ],
+          "linkedQuestionTags": [
+            "加減關係",
+            "驗算",
+            "加數未知",
+            "加減應用",
+            "減數未知",
+            "加減互逆"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u4-c2",
+          "type": "visual_diagram",
+          "title": "加法和減法是好朋友（互動圖表）",
+          "segments": [
+            {
+              "text": "部分＋部分＝全部；全部－部分＝"
+            },
+            {
+              "text": "另一部分",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u4-s1"
+          },
+          "linkedQuestionTags": [
+            "加減關係",
+            "驗算",
+            "加數未知",
+            "加減應用",
+            "減數未知",
+            "加減互逆"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u4-c3",
+          "type": "formula_sheet",
+          "title": "第4章 加減應用：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "部分＋部分"
+                }
+              ],
+              [
+                {
+                  "text": "全部"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "全部－部分"
+                }
+              ],
+              [
+                {
+                  "text": "另一部分"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "加減可以互相驗算"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "部分＋部分：全部"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "加減關係",
+            "驗算",
+            "加數未知",
+            "加減應用",
+            "減數未知",
+            "加減互逆"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u4-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：找出空格裡的秘密數字",
+          "trapExample": {
+            "question": "袋子裡有 24 顆彈珠，放進一些後變成 40 顆，放進了幾顆？",
+            "wrongApproach": "看到「放進」就以為要用加法，算成 24 + 40 = 64 顆。",
+            "correctSteps": [
+              "第 1 步：寫出算式 24 + □ = 40",
+              "第 2 步：全部是 40 顆，減掉原來的 24 顆：40 - 24 = 16",
+              "第 3 步：驗算 24 + 16 = 40，答案是 16 顆"
+            ],
+            "memoryTip": "部分＋部分＝全部"
+          },
+          "linkedQuestionTags": [
+            "加減關係",
+            "驗算",
+            "加數未知",
+            "加減應用",
+            "減數未知",
+            "加減互逆"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g2-math-u5",
+      "title": "第5章 容量",
+      "grade": 2,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "直接比較：直接倒水進去比"
+          }
+        ],
+        [
+          {
+            "text": "間接比較：倒進相同容器看水位"
+          }
+        ],
+        [
+          {
+            "text": "個別單位：用同一個杯子數幾杯"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：直接比較："
+          },
+          {
+            "text": "直接倒水進去比",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：間接比較："
+          },
+          {
+            "text": "倒進相同容器看水位",
+            "cloze": true
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g2-math-u5-c1",
+          "type": "key_takeaways",
+          "title": "水壺能裝多少水？",
+          "segments": [
+            {
+              "text": "容器裡面最多能裝多少水，叫做這個容器的"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "容量",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "。我們可以用三種方法比容量大小。 生活比喻：就像比兩個水壺誰裝得多，可以直接倒滿互比，也可以用同一個小茶杯一匙一匙數！"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-2-12",
+            "認識容量",
+            "容量直接比較",
+            "容量間接比較",
+            "個別單位比較",
+            "容量保留概念"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u5-c2",
+          "type": "visual_diagram",
+          "title": "水壺能裝多少水？（互動圖表）",
+          "segments": [
+            {
+              "text": "直接比較：直接倒水進去比；間接比較："
+            },
+            {
+              "text": "倒進相同容器看水位",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u5-s1"
+          },
+          "linkedQuestionTags": [
+            "N-2-12",
+            "認識容量",
+            "容量直接比較",
+            "容量間接比較",
+            "個別單位比較",
+            "容量保留概念"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u5-c3",
+          "type": "formula_sheet",
+          "title": "第5章 容量：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "直接比較"
+                }
+              ],
+              [
+                {
+                  "text": "直接倒水進去比"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "間接比較"
+                }
+              ],
+              [
+                {
+                  "text": "倒進相同容器看水位"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "個別單位"
+                }
+              ],
+              [
+                {
+                  "text": "用同一個杯子數幾杯"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "直接比較：直接倒水進去比"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-2-12",
+            "認識容量",
+            "容量直接比較",
+            "容量間接比較",
+            "個別單位比較",
+            "容量保留概念"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u5-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：用小杯子比一比",
+          "trapExample": {
+            "question": "用同一個小茶杯裝水，紅水壺要倒 5 杯才滿，藍水壺要倒 8 杯才滿，誰容量比較大？",
+            "wrongApproach": "以為杯數比較少的水壺容量比較大，或是用兩個不同大小的杯子來比。",
+            "correctSteps": [
+              "第 1 步：確認兩個水壺用的是同一個小茶杯",
+              "第 2 步：紅水壺裝 5 杯，藍水壺裝 8 杯",
+              "第 3 步：8 杯比 5 杯多，所以藍水壺容量比較大"
+            ],
+            "memoryTip": "直接比較：直接倒水進去比"
+          },
+          "linkedQuestionTags": [
+            "N-2-12",
+            "認識容量",
+            "容量直接比較",
+            "容量間接比較",
+            "個別單位比較",
+            "容量保留概念"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g2-math-u6",
+      "title": "第6章 加減兩步驟",
+      "grade": 2,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "先讀懂題目有哪兩件事"
+          }
+        ],
+        [
+          {
+            "text": "增加用加法，減少用減法"
+          }
+        ],
+        [
+          {
+            "text": "連加順序改變，總和一樣"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：先讀懂題目有哪兩件事"
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：增加用加法，減少用減法"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g2-math-u6-c1",
+          "type": "key_takeaways",
+          "title": "一步一步慢慢算",
+          "segments": [
+            {
+              "text": "遇到有三種東西或兩次變化的題目，先算第一步，再把結果拿來算第二步，就不容易亂掉。 生活比喻：就像搭公車一樣，先看有幾個人下車（減法），再看有幾個人上車（加法），照順序算就清楚了！"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-2-8",
+            "加法兩步驟",
+            "減法兩步驟",
+            "加減兩步驟",
+            "加法結合律概念",
+            "兩步驟應用"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u6-c2",
+          "type": "visual_diagram",
+          "title": "一步一步慢慢算（互動圖表）",
+          "segments": [
+            {
+              "text": "先讀懂題目有哪兩件事；增加用加法，減少用減法"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u6-s1"
+          },
+          "linkedQuestionTags": [
+            "N-2-8",
+            "加法兩步驟",
+            "減法兩步驟",
+            "加減兩步驟",
+            "加法結合律概念",
+            "兩步驟應用"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u6-c3",
+          "type": "formula_sheet",
+          "title": "第6章 加減兩步驟：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "先讀懂題目有哪兩件事"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "增加用加法，減少用減法"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "連加順序改變，總和一樣"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "先讀懂題目有哪兩件事"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-2-8",
+            "加法兩步驟",
+            "減法兩步驟",
+            "加減兩步驟",
+            "加法結合律概念",
+            "兩步驟應用"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u6-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：湊成整十更好算",
+          "trapExample": {
+            "question": "水果籃裡有 16 顆蘋果、24 顆橘子和 18 顆奇異果，一共有幾顆水果？",
+            "wrongApproach": "只算了前兩個數 16 + 24 = 40 就以為算完了，忘記加上第三個數 18。",
+            "correctSteps": [
+              "第 1 步：先算 16 + 24 = 40（剛好湊成整十）",
+              "第 2 步：再用 40 加上剩下的 18：40 + 18 = 58",
+              "第 3 步：一共有 58 顆水果"
+            ],
+            "memoryTip": "先讀懂題目有哪兩件事"
+          },
+          "linkedQuestionTags": [
+            "N-2-8",
+            "加法兩步驟",
+            "減法兩步驟",
+            "加減兩步驟",
+            "加法結合律概念",
+            "兩步驟應用"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g2-math-u7",
+      "title": "第7章 乘法（一）",
+      "grade": 2,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "被乘數＝每組有幾個"
+          }
+        ],
+        [
+          {
+            "text": "乘數＝一共有幾組（幾倍）"
+          }
+        ],
+        [
+          {
+            "text": "先熟練 "
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "8 "
+          },
+          {
+            "text": "的乘法"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：被乘數＝"
+          },
+          {
+            "text": "每組有幾個",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：乘數＝一共有幾組（幾倍）"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g2-math-u7-c1",
+          "type": "key_takeaways",
+          "title": "乘法就是快速連加",
+          "segments": [
+            {
+              "text": "當每一組的數量都一樣多時，不用一個一個慢慢加，用"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "乘法",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "寫起來又快又整齊。 生活比喻：一隻手有 "
+            },
+            {
+              "text": "5 "
+            },
+            {
+              "text": "根手指，"
+            },
+            {
+              "text": "6 "
+            },
+            {
+              "text": "隻手就是 "
+            },
+            {
+              "text": "5 "
+            },
+            {
+              "text": "+ "
+            },
+            {
+              "text": "5 "
+            },
+            {
+              "text": "+ "
+            },
+            {
+              "text": "5 "
+            },
+            {
+              "text": "+ "
+            },
+            {
+              "text": "5 "
+            },
+            {
+              "text": "+ "
+            },
+            {
+              "text": "5 "
+            },
+            {
+              "text": "+ "
+            },
+            {
+              "text": "5"
+            },
+            {
+              "text": "，直接寫成 "
+            },
+            {
+              "text": "5 "
+            },
+            {
+              "text": "× "
+            },
+            {
+              "text": "6 "
+            },
+            {
+              "text": "就清楚多了！"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-2-6",
+            "乘法意義",
+            "N-2-7",
+            "2的乘法",
+            "5的乘法",
+            "4的乘法"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u7-c2",
+          "type": "visual_diagram",
+          "title": "乘法就是快速連加（互動圖表）",
+          "segments": [
+            {
+              "text": "被乘數＝每組有幾個；乘數＝"
+            },
+            {
+              "text": "一共有幾組（幾倍）",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u7-s1"
+          },
+          "linkedQuestionTags": [
+            "N-2-6",
+            "乘法意義",
+            "N-2-7",
+            "2的乘法",
+            "5的乘法",
+            "4的乘法"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u7-c3",
+          "type": "formula_sheet",
+          "title": "第7章 乘法（一）：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "被乘數"
+                }
+              ],
+              [
+                {
+                  "text": "每組有幾個"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "乘數"
+                }
+              ],
+              [
+                {
+                  "text": "一共有幾組（幾倍）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "先熟練 "
+                },
+                {
+                  "text": "2"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "5"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "4"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "8 "
+                },
+                {
+                  "text": "的乘法"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "被乘數：每組有幾個"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-2-6",
+            "乘法意義",
+            "N-2-7",
+            "2的乘法",
+            "5的乘法",
+            "4的乘法"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u7-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：分清楚誰放前面、誰放後面",
+          "trapExample": {
+            "question": "一隻青蛙有 2 條後腿，7 隻青蛙一共有幾條後腿？",
+            "wrongApproach": "看到 2 和 7 就直接相加，錯算成 2 + 7 = 9 條。",
+            "correctSteps": [
+              "第 1 步：一隻青蛙有 2 條腿，所以 2 寫在前面",
+              "第 2 步：共有 7 隻青蛙（2 的 7 倍），寫成 2 × 7",
+              "第 3 步：背口訣「二七十四」，答案是 14 條"
+            ],
+            "memoryTip": "被乘數＝每組有幾個"
+          },
+          "linkedQuestionTags": [
+            "N-2-6",
+            "乘法意義",
+            "N-2-7",
+            "2的乘法",
+            "5的乘法",
+            "4的乘法"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g2-math-u8",
+      "title": "第8章 時間",
+      "grade": 2,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "短針（時針）看幾點"
+          }
+        ],
+        [
+          {
+            "text": "長針（分針）"
+          },
+          {
+            "text": "5 個",
+            "cloze": true
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "5 個",
+            "cloze": true
+          },
+          {
+            "text": "數"
+          }
+        ],
+        [
+          {
+            "text": "1 "
+          },
+          {
+            "text": "大格裡面有 "
+          },
+          {
+            "text": "5 "
+          },
+          {
+            "text": "小格"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：短針（時針）看幾點"
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：長針（分針）"
+          },
+          {
+            "text": "5 個",
+            "cloze": true
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "5 個",
+            "cloze": true
+          },
+          {
+            "text": "數"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g2-math-u8-c1",
+          "type": "key_takeaways",
+          "title": "認識短針和長針",
+          "segments": [
+            {
+              "text": "鐘面上短針走 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "大格是 "
+            },
+            {
+              "text": "1 小時",
+              "cloze": true
+            },
+            {
+              "text": "，長針走 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "小格是 "
+            },
+            {
+              "text": "1 分鐘",
+              "cloze": true
+            },
+            {
+              "text": "、走 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "大格是 "
+            },
+            {
+              "text": "5 分鐘",
+              "cloze": true
+            },
+            {
+              "text": "。 生活比喻：長針就像 "
+            },
+            {
+              "text": "5 "
+            },
+            {
+              "text": "的乘法表小幫手，指到數字 "
+            },
+            {
+              "text": "1 "
+            },
+            {
+              "text": "就是 "
+            },
+            {
+              "text": "5 "
+            },
+            {
+              "text": "分、指到 "
+            },
+            {
+              "text": "2 "
+            },
+            {
+              "text": "就是 "
+            },
+            {
+              "text": "10 ",
+              "cloze": true
+            },
+            {
+              "text": "分、指到 "
+            },
+            {
+              "text": "6 "
+            },
+            {
+              "text": "就是 "
+            },
+            {
+              "text": "30 ",
+              "cloze": true
+            },
+            {
+              "text": "分！"
+            }
+          ],
+          "linkedQuestionTags": [
+            "認識鐘面",
+            "時間",
+            "報讀時刻",
+            "經過時間",
+            "點數經過的時間",
+            "跨整點"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u8-c2",
+          "type": "visual_diagram",
+          "title": "認識短針和長針（互動圖表）",
+          "segments": [
+            {
+              "text": "短針（時針）看幾點；長針（分針）"
+            },
+            {
+              "text": "5 個",
+              "cloze": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "5 個",
+              "cloze": true
+            },
+            {
+              "text": "數"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u8-s1"
+          },
+          "linkedQuestionTags": [
+            "認識鐘面",
+            "時間",
+            "報讀時刻",
+            "經過時間",
+            "點數經過的時間",
+            "跨整點"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u8-c3",
+          "type": "formula_sheet",
+          "title": "第8章 時間：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "短針（時針）看幾點"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "長針（分針）"
+                },
+                {
+                  "text": "5 個",
+                  "cloze": true
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "5 個",
+                  "cloze": true
+                },
+                {
+                  "text": "數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "1 "
+                },
+                {
+                  "text": "大格裡面有 "
+                },
+                {
+                  "text": "5 "
+                },
+                {
+                  "text": "小格"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "短針（時針）看幾點"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "認識鐘面",
+            "時間",
+            "報讀時刻",
+            "經過時間",
+            "點數經過的時間",
+            "跨整點"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u8-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：點數經過了幾分鐘",
+          "trapExample": {
+            "question": "下午 4 點 45 分開始跳繩，跳到 5 點 05 分休息，一共跳了幾分鐘？",
+            "wrongApproach": "看到 45 和 05 就直接相減 45 - 5 = 40，忘記 60 分會進位到下一個整點。",
+            "correctSteps": [
+              "第 1 步：4 點 45 分時長針在 9，5 點 05 分時長針在 1",
+              "第 2 步：從 9 數到 12 是 3 大格，再走到 1 是 1 大格，共 4 大格",
+              "第 3 步：每大格 5 分鐘，5 × 4 = 20 分鐘"
+            ],
+            "memoryTip": "短針（時針）看幾點"
+          },
+          "linkedQuestionTags": [
+            "認識鐘面",
+            "時間",
+            "報讀時刻",
+            "經過時間",
+            "點數經過的時間",
+            "跨整點"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g2-math-u9",
+      "title": "第9章 乘法（二）",
+      "grade": 2,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "3 "
+          },
+          {
+            "text": "的乘法多一倍就是 "
+          },
+          {
+            "text": "6 "
+          },
+          {
+            "text": "的乘法"
+          }
+        ],
+        [
+          {
+            "text": "7 "
+          },
+          {
+            "text": "天是一星期，"
+          },
+          {
+            "text": "9 "
+          },
+          {
+            "text": "排好隊很好數"
+          }
+        ],
+        [
+          {
+            "text": "熟練 "
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "6"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "7"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "9 "
+          },
+          {
+            "text": "口訣"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點："
+          },
+          {
+            "text": "3 "
+          },
+          {
+            "text": "的乘法多一倍就是 "
+          },
+          {
+            "text": "6 "
+          },
+          {
+            "text": "的乘法"
+          }
+        ],
+        [
+          {
+            "text": "應用檢核："
+          },
+          {
+            "text": "7 "
+          },
+          {
+            "text": "天是一星期，"
+          },
+          {
+            "text": "9 "
+          },
+          {
+            "text": "排好隊很好數"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g2-math-u9-c1",
+          "type": "key_takeaways",
+          "title": "完成九九乘法家族",
+          "segments": [
+            {
+              "text": "學完 "
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "4"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "5"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "8 "
+            },
+            {
+              "text": "的乘法後，這一章要熟練 "
+            },
+            {
+              "text": "3"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "6"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "7"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "9 "
+            },
+            {
+              "text": "的乘法，把九九乘法表全部收齊！ 生活比喻："
+            },
+            {
+              "text": "6 "
+            },
+            {
+              "text": "的乘法其實就是 "
+            },
+            {
+              "text": "3 "
+            },
+            {
+              "text": "的乘法的兩倍，像 "
+            },
+            {
+              "text": "3 "
+            },
+            {
+              "text": "× "
+            },
+            {
+              "text": "4 "
+            },
+            {
+              "text": "= "
+            },
+            {
+              "text": "12",
+              "cloze": true
+            },
+            {
+              "text": "，那 "
+            },
+            {
+              "text": "6 "
+            },
+            {
+              "text": "× "
+            },
+            {
+              "text": "4 "
+            },
+            {
+              "text": "就剛好是兩倍 "
+            },
+            {
+              "text": "24",
+              "cloze": true
+            },
+            {
+              "text": "！"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-2-7",
+            "3的乘法",
+            "6的乘法",
+            "7的乘法",
+            "9的乘法",
+            "7和9的乘法"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u9-c2",
+          "type": "visual_diagram",
+          "title": "完成九九乘法家族（互動圖表）",
+          "segments": [
+            {
+              "text": "3 "
+            },
+            {
+              "text": "的乘法多一倍就是 "
+            },
+            {
+              "text": "6 "
+            },
+            {
+              "text": "的乘法；"
+            },
+            {
+              "text": "7 "
+            },
+            {
+              "text": "天是一星期，"
+            },
+            {
+              "text": "9 "
+            },
+            {
+              "text": "排好隊很好數"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u9-s1"
+          },
+          "linkedQuestionTags": [
+            "N-2-7",
+            "3的乘法",
+            "6的乘法",
+            "7的乘法",
+            "9的乘法",
+            "7和9的乘法"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u9-c3",
+          "type": "formula_sheet",
+          "title": "第9章 乘法（二）：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "重點 1"
+                }
+              ],
+              [
+                {
+                  "text": "3 "
+                },
+                {
+                  "text": "的乘法多一倍就是 "
+                },
+                {
+                  "text": "6 "
+                },
+                {
+                  "text": "的乘法"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 2"
+                }
+              ],
+              [
+                {
+                  "text": "7 "
+                },
+                {
+                  "text": "天是一星期，"
+                },
+                {
+                  "text": "9 "
+                },
+                {
+                  "text": "排好隊很好數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 3"
+                }
+              ],
+              [
+                {
+                  "text": "熟練 "
+                },
+                {
+                  "text": "3"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "6"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "7"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "9 "
+                },
+                {
+                  "text": "口訣"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "3 "
+                },
+                {
+                  "text": "的乘法多一倍就是 "
+                },
+                {
+                  "text": "6 "
+                },
+                {
+                  "text": "的乘法"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-2-7",
+            "3的乘法",
+            "6的乘法",
+            "7的乘法",
+            "9的乘法",
+            "7和9的乘法"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u9-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：用口訣解決生活乘法題",
+          "trapExample": {
+            "question": "一星期有 7 天，連續 6 個星期一共有幾天？",
+            "wrongApproach": "忘記一星期是 7 天，或是把 7 × 6 記成 7 × 5 = 35。",
+            "correctSteps": [
+              "第 1 步：一星期有 7 天，寫出被乘數 7",
+              "第 2 步：有 6 個星期，寫成算式 7 × 6",
+              "第 3 步：背口訣「七六四十二」，共有 42 天"
+            ],
+            "memoryTip": "3 的乘法多一倍就是 6 的乘法"
+          },
+          "linkedQuestionTags": [
+            "N-2-7",
+            "3的乘法",
+            "6的乘法",
+            "7的乘法",
+            "9的乘法",
+            "7和9的乘法"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g2-math-u10",
+      "title": "第10章 面的大小比較",
+      "grade": 2,
+      "semester": 1,
+      "subjectId": "math",
+      "publisher": "翰林",
+      "estimatedReadMinutes": 2,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "直接比較：疊在一起對齊比"
+          }
+        ],
+        [
+          {
+            "text": "間接比較：用報紙描下來比"
+          }
+        ],
+        [
+          {
+            "text": "個別單位：鋪相同正方形數張數"
+          }
+        ],
+        [
+          {
+            "text": "核心抓重點：直接比較："
+          },
+          {
+            "text": "疊在一起對齊比",
+            "cloze": true
+          }
+        ],
+        [
+          {
+            "text": "應用檢核：間接比較："
+          },
+          {
+            "text": "用報紙描下來比",
+            "cloze": true
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g2-math-u10-c1",
+          "type": "key_takeaways",
+          "title": "比一比誰的面比較大",
+          "segments": [
+            {
+              "text": "拿得動的東西可以直接疊在一起比；搬不動的東西可以描下來比，或是鋪一樣大的小正方形紙片數數看。 生活比喻：就像比國語課本和作業簿誰的封面大，疊在一起看誰露在外面就知道了！"
+            }
+          ],
+          "linkedQuestionTags": [
+            "N-2-12",
+            "面的直接比較",
+            "面的間接比較",
+            "面的個別單位比較",
+            "面的比較應用",
+            "認識平面"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u10-c2",
+          "type": "visual_diagram",
+          "title": "比一比誰的面比較大（互動圖表）",
+          "segments": [
+            {
+              "text": "直接比較：疊在一起對齊比；間接比較："
+            },
+            {
+              "text": "用報紙描下來比",
+              "cloze": true
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u10-s1"
+          },
+          "linkedQuestionTags": [
+            "N-2-12",
+            "面的直接比較",
+            "面的間接比較",
+            "面的個別單位比較",
+            "面的比較應用",
+            "認識平面"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u10-c3",
+          "type": "formula_sheet",
+          "title": "第10章 面的大小比較：解題關鍵字與算式轉換",
+          "tableHeaders": [
+            "概念／條件",
+            "關鍵規則與算式"
+          ],
+          "tableRows": [
+            [
+              [
+                {
+                  "text": "直接比較"
+                }
+              ],
+              [
+                {
+                  "text": "疊在一起對齊比"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "間接比較"
+                }
+              ],
+              [
+                {
+                  "text": "用報紙描下來比"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "個別單位"
+                }
+              ],
+              [
+                {
+                  "text": "鋪相同正方形數張數"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "核心抓重點"
+                }
+              ],
+              [
+                {
+                  "text": "直接比較：疊在一起對齊比"
+                }
+              ]
+            ]
+          ],
+          "linkedQuestionTags": [
+            "N-2-12",
+            "面的直接比較",
+            "面的間接比較",
+            "面的個別單位比較",
+            "面的比較應用",
+            "認識平面"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g2-math-u10-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：用相同紙片鋪滿來比較",
+          "trapExample": {
+            "question": "用一樣大的正方形色紙鋪滿桌面，甲桌鋪了 12 張，乙桌鋪了 9 張，哪一張桌面比較大？",
+            "wrongApproach": "鋪的時候把色紙疊在一起，或用兩種不同大小的紙片來比張數。",
+            "correctSteps": [
+              "第 1 步：確認兩張桌面用的是同樣大的正方形色紙",
+              "第 2 步：比較張數：12 張 ＞ 9 張",
+              "第 3 步：鋪比較多張的甲桌，面比較大"
+            ],
+            "memoryTip": "直接比較：疊在一起對齊比"
+          },
+          "linkedQuestionTags": [
+            "N-2-12",
+            "面的直接比較",
+            "面的間接比較",
+            "面的個別單位比較",
+            "面的比較應用",
+            "認識平面"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}

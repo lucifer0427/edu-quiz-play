@@ -1,0 +1,613 @@
+{
+  "packId": "115-s1-g5-computer",
+  "schemaVersion": "2026.2",
+  "academicYear": 115,
+  "semester": 1,
+  "grade": 5,
+  "subjectId": "computer",
+  "publisher": "宏全資訊",
+  "units": [
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g5-computer-u1",
+      "title": "第1–6週：邏輯思考大挑戰",
+      "grade": 5,
+      "semester": 1,
+      "subjectId": "computer",
+      "publisher": "宏全資訊",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "流程圖菱形代表條件判斷分流"
+          }
+        ],
+        [
+          {
+            "text": "迴圈能精簡重複指令並方便修改次數"
+          }
+        ],
+        [
+          {
+            "text": "AND 全真才真、OR 一真就真、NOT 反轉"
+          }
+        ],
+        [
+          {
+            "text": "偵測積木須放入重複無限次才能持續檢查"
+          }
+        ],
+        [
+          {
+            "text": "1"
+          },
+          {
+            "text": "A"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "B 與質數篩法訓練規律推理"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g5-computer-u1-c1",
+          "type": "key_takeaways",
+          "title": "流程圖、迴圈與邏輯真值表",
+          "segments": [
+            {
+              "text": "寫程式前先用流程圖（Flowchart）規劃步驟，再用迴圈（Loop）簡化重複指令，並透過 AND、OR、NOT 真值表設計精準的條件判斷。 生活比喻：流程圖就像出門旅行的地圖：橢圓形是起點與終點、長方形是沿途景點、菱形則是遇到岔路時決定往左或往右的路口。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "資訊安全",
+            "隱私與道德",
+            "1A2B",
+            "邏輯推理",
+            "Flowchart",
+            "流程圖符號"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-computer-u1-c2",
+          "type": "visual_diagram",
+          "title": "流程圖、迴圈與邏輯真值表（互動圖表）",
+          "segments": [
+            {
+              "text": "流程圖菱形代表條件判斷分流；迴圈能精簡重複指令並方便修改次數"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u1-s1"
+          },
+          "linkedQuestionTags": [
+            "資訊安全",
+            "隱私與道德",
+            "1A2B",
+            "邏輯推理",
+            "Flowchart",
+            "流程圖符號"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-computer-u1-c3",
+          "type": "comparison_table",
+          "title": "保護帳號、尊重著作權",
+          "segments": [
+            {
+              "text": "在電腦教室與網路上，不隨意拍攝或散播他人照片、不抄襲或刪除別人作品，離開座位前確實登出帳號。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "資訊安全",
+            "隱私與道德",
+            "1A2B",
+            "邏輯推理",
+            "Flowchart",
+            "流程圖符號"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-computer-u1-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：Scratch 智慧偵測器與 Debug 除錯",
+          "trapExample": {
+            "question": "小忠寫了「當綠旗被點擊 → 如果 <碰到紅色？> 那麼 播放音效」，但遊戲開始後移動角色碰到紅色卻沒聲音，該怎麼除錯（Debug）？",
+            "wrongApproach": "以為放了「如果…那麼」就會自動一直偵測，或是誤把電腦沒聲音歸咎於硬體而忽略程式只跑一次。",
+            "correctSteps": [
+              "第 1 步：追蹤執行順序——程式在按下綠旗的一瞬間檢查完「是否碰到紅色」就結束了",
+              "第 2 步：找出邏輯漏洞——角色是遊戲開始後才移動去碰紅色，需要持續偵測",
+              "第 3 步：修正積木結構——將「如果…那麼」包進「重複無限次」迴圈中，讓程式隨時檢查"
+            ],
+            "memoryTip": "流程圖菱形代表條件判斷分流"
+          },
+          "linkedQuestionTags": [
+            "資訊安全",
+            "隱私與道德",
+            "1A2B",
+            "邏輯推理",
+            "Flowchart",
+            "流程圖符號"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g5-computer-u2",
+      "title": "第7–13週：歡樂派對設計師",
+      "grade": 5,
+      "semester": 1,
+      "subjectId": "computer",
+      "publisher": "宏全資訊",
+      "estimatedReadMinutes": 4,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "x 正右負左（-"
+          },
+          {
+            "text": "240",
+            "cloze": true
+          },
+          {
+            "text": "～"
+          },
+          {
+            "text": "240",
+            "cloze": true
+          },
+          {
+            "text": "）、y 正上負下（-"
+          },
+          {
+            "text": "180",
+            "cloze": true
+          },
+          {
+            "text": "～"
+          },
+          {
+            "text": "180",
+            "cloze": true
+          },
+          {
+            "text": "）"
+          }
+        ],
+        [
+          {
+            "text": "正 n 邊形每次外角轉彎 "
+          },
+          {
+            "text": "360 ",
+            "cloze": true
+          },
+          {
+            "text": "÷ n 度"
+          }
+        ],
+        [
+          {
+            "text": "幻影效果調整透明度、顏色效果變換色彩"
+          }
+        ],
+        [
+          {
+            "text": "「"
+          },
+          {
+            "text": "設為 0",
+            "cloze": true
+          },
+          {
+            "text": "」"
+          },
+          {
+            "text": "可歸零、"
+          },
+          {
+            "text": "「"
+          },
+          {
+            "text": "改變 0",
+            "cloze": true
+          },
+          {
+            "text": "」"
+          },
+          {
+            "text": "不變"
+          }
+        ],
+        [
+          {
+            "text": "注意"
+          },
+          {
+            "text": "「"
+          },
+          {
+            "text": "< 10",
+            "cloze": true
+          },
+          {
+            "text": "」"
+          },
+          {
+            "text": "不包含 "
+          },
+          {
+            "text": "10 ",
+            "cloze": true
+          },
+          {
+            "text": "本身"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g5-computer-u2-c1",
+          "type": "key_takeaways",
+          "title": "舞台座標、畫筆多邊形與圖像效果",
+          "segments": [
+            {
+              "text": "Scratch 舞台中心是原點 ("
+            },
+            {
+              "text": "0"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "0"
+            },
+            {
+              "text": ")，x 軸控制左右、y 軸控制上下；搭配畫筆與"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "360 ÷ 邊數",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "的轉彎角度，就能精準畫出各種正多邊形。 生活比喻：把 Scratch 舞台想像成一張十字座標方格紙：往右走 x 增加、往下走 y 減少；畫筆繞一圈剛好轉完 "
+            },
+            {
+              "text": "360 度",
+              "cloze": true
+            },
+            {
+              "text": "，平均分給每條邊就能畫出正多邊形。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "座標 (x, y)",
+            "Scratch 舞台",
+            "圖像效果",
+            "外觀積木",
+            "畫筆積木",
+            "多邊形外角"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-computer-u2-c2",
+          "type": "visual_diagram",
+          "title": "舞台座標、畫筆多邊形與圖像效果（互動圖表）",
+          "segments": [
+            {
+              "text": "x 正右負左（-"
+            },
+            {
+              "text": "240",
+              "cloze": true
+            },
+            {
+              "text": "～"
+            },
+            {
+              "text": "240",
+              "cloze": true
+            },
+            {
+              "text": "）、y 正上負下（-"
+            },
+            {
+              "text": "180",
+              "cloze": true
+            },
+            {
+              "text": "～"
+            },
+            {
+              "text": "180",
+              "cloze": true
+            },
+            {
+              "text": "）；正 n 邊形每次外角轉彎 "
+            },
+            {
+              "text": "360 ",
+              "cloze": true
+            },
+            {
+              "text": "÷ n 度"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u2-s1"
+          },
+          "linkedQuestionTags": [
+            "座標 (x, y)",
+            "Scratch 舞台",
+            "圖像效果",
+            "外觀積木",
+            "畫筆積木",
+            "多邊形外角"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-computer-u2-c3",
+          "type": "comparison_table",
+          "title": "點擊與按鍵的互動設計",
+          "segments": [
+            {
+              "text": "結合"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "當角色被點擊",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "當 [空白鍵] 鍵被按下",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "以及"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "當收到訊息",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "，就能讓玩家與派對舞台產生豐富互動。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "座標 (x, y)",
+            "Scratch 舞台",
+            "圖像效果",
+            "外觀積木",
+            "畫筆積木",
+            "多邊形外角"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-computer-u2-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：變數初始化、隨機取數與廣播",
+          "trapExample": {
+            "question": "派對抽獎程式設定：「將 [中獎號碼] 設為 (1 到 20 隨機取數)」，若「<(中獎號碼) < 10>」就廣播 [開獎] 並慶祝。請問重新開始遊戲時如何歸零，且抽到 10 會不會中獎？",
+            "wrongApproach": "把「設為 0」誤用成「改變 0」，導致舊分數沒有歸零；或把「< 10」誤以為包含 10。",
+            "correctSteps": [
+              "第 1 步：變數初始化——必須使用「將 [中獎號碼] 設為 (0)」，不能用「改變 (0)」",
+              "第 2 步：檢查條件邊界——「(中獎號碼) < 10」只包含 1～9，抽到 10 時條件不成立，不會中獎",
+              "第 3 步：跨角色同步——主持人「廣播 [開獎]」後，舞台與氣球用「當收到訊息 [開獎]」同時動作"
+            ],
+            "memoryTip": "x 正右負左（-240～240）、y 正上負下（-180～180）"
+          },
+          "linkedQuestionTags": [
+            "座標 (x, y)",
+            "Scratch 舞台",
+            "圖像效果",
+            "外觀積木",
+            "畫筆積木",
+            "多邊形外角"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s1-g5-computer-u3",
+      "title": "第14–21週：生態探險家",
+      "grade": 5,
+      "semester": 1,
+      "subjectId": "computer",
+      "publisher": "宏全資訊",
+      "estimatedReadMinutes": 3,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "昆蟲有頭胸腹與六隻腳；蜘蛛不是昆蟲"
+          }
+        ],
+        [
+          {
+            "text": "圖層移到最上層避免角色被背景遮住"
+          }
+        ],
+        [
+          {
+            "text": "「"
+          },
+          {
+            "text": "切換下一個造型",
+            "cloze": true
+          },
+          {
+            "text": "」"
+          },
+          {
+            "text": "模擬毛毛蟲蛻變蝴蝶"
+          }
+        ],
+        [
+          {
+            "text": "分身行為要接在"
+          },
+          {
+            "text": "「"
+          },
+          {
+            "text": "當分身產生",
+            "cloze": true
+          },
+          {
+            "text": "」"
+          },
+          {
+            "text": "下方"
+          }
+        ],
+        [
+          {
+            "text": "碰撞加分後要隱藏或移走避免重複計數"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s1-g5-computer-u3-c1",
+          "type": "key_takeaways",
+          "title": "昆蟲科學與 Scratch 生態模擬",
+          "segments": [
+            {
+              "text": "製作〈生態探險家〉時先確認昆蟲（頭胸腹三部分、六隻腳）與蝴蝶完全變態（卵→幼蟲→蛹→成蟲）的科學知識，再運用圖層、反彈與造型切換模擬生態。 生活比喻：程式裡的"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "分身",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "就像生態系裡的族群繁殖：只要設計好一隻蚜蟲本尊的藍圖，就能一次派出 "
+            },
+            {
+              "text": "20 ",
+              "cloze": true
+            },
+            {
+              "text": "隻分身到舞台上自由活動。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "昆蟲特徵",
+            "完全變態",
+            "圖層順序",
+            "外觀積木",
+            "碰到邊緣就反彈",
+            "動作控制"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-computer-u3-c2",
+          "type": "visual_diagram",
+          "title": "昆蟲科學與 Scratch 生態模擬（互動圖表）",
+          "segments": [
+            {
+              "text": "昆蟲有頭胸腹與六隻腳；蜘蛛不是昆蟲；圖層移到最上層避免角色被背景遮住"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u3-s1"
+          },
+          "linkedQuestionTags": [
+            "昆蟲特徵",
+            "完全變態",
+            "圖層順序",
+            "外觀積木",
+            "碰到邊緣就反彈",
+            "動作控制"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-computer-u3-c3",
+          "type": "comparison_table",
+          "title": "用程式模擬真實生態",
+          "segments": [
+            {
+              "text": "將自然課學到的昆蟲特徵與完全變態知識轉化為互動遊戲，讓玩家在遊玩中認識益蟲保護農作物的重要性。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "昆蟲特徵",
+            "完全變態",
+            "圖層順序",
+            "外觀積木",
+            "碰到邊緣就反彈",
+            "動作控制"
+          ]
+        },
+        {
+          "noteId": "note-115-s1-g5-computer-u3-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：分身生命週期與碰撞計數除錯",
+          "trapExample": {
+            "question": "在「益蟲保護戰」遊戲中，為什麼蚜蟲分身被瓢蟲吃掉時要用「分身刪除」而不是「隱藏」？另外為什麼毛毛蟲停在葉子上進食量會暴衝？",
+            "wrongApproach": "把分身的移動程式接在「當綠旗被點擊」底下（分身不會執行），或只用「隱藏」代替「分身刪除」。",
+            "correctSteps": [
+              "第 1 步：理解分身上限——Scratch 舞台最多約 300 個分身，僅用「隱藏」仍會佔用額度拖慢遊戲",
+              "第 2 步：正確清除分身——被吃掉後執行「分身刪除」，徹底釋放記憶體資源",
+              "第 3 步：避免重複計數——迴圈每秒跑很多次，碰到葉子加 1 後應立刻移動／隱藏葉子或等待離開"
+            ],
+            "memoryTip": "昆蟲有頭胸腹與六隻腳；蜘蛛不是昆蟲"
+          },
+          "linkedQuestionTags": [
+            "昆蟲特徵",
+            "完全變態",
+            "圖層順序",
+            "外觀積木",
+            "碰到邊緣就反彈",
+            "動作控制"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}

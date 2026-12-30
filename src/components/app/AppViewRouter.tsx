@@ -1,6 +1,9 @@
 import { lazy, Suspense } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import type { BattleResult } from '../BattleArena';
 import type { MockExamFinishPayload } from '../MockExamArena';
+import { ReviewHubHeader } from '../ReviewHubHeader';
+import { ToolkitHub } from '../ToolkitHub';
 import { WorldMap } from '../WorldMap';
 import type { LessonScript } from '../../types/lesson';
 import type {
@@ -16,6 +19,7 @@ import type {
   SubjectId,
   WrongReasonTag,
 } from '../../types/quiz';
+import { countDueWrongQuestions } from '../../utils/fsrs';
 import { playTap } from '../../utils/sound';
 import type {
   ActiveBattleState,
@@ -35,8 +39,26 @@ const ExamReview = lazy(() => import('../ExamReview'));
 const HanziPractice = lazy(() => import('../HanziPractice'));
 const HeroShop = lazy(() => import('../HeroShop'));
 const LessonPlayer = lazy(() => import('../LessonPlayer'));
+const StudyGuideHub = lazy(() => import('../study-guide/StudyGuideHub'));
 const TeacherPanel = lazy(() => import('../TeacherPanel'));
 const WrongBook = lazy(() => import('../WrongBook'));
+
+function PageSkeleton({ label }: { label: string }) {
+  return (
+    <div
+      role="status"
+      aria-label={label}
+      className="mx-auto min-h-[420px] max-w-5xl space-y-4 px-4 py-6"
+    >
+      <div className="h-24 animate-pulse rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-white p-5" />
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="h-44 animate-pulse rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-white" />
+        <div className="h-44 animate-pulse rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-white" />
+      </div>
+      <p className="text-center text-xs font-bold text-slate-500">{label}</p>
+    </div>
+  );
+}
 
 interface AppViewRouterProps {
   activeProfileId: string;
@@ -47,16 +69,29 @@ interface AppViewRouterProps {
   activeMockExam: ActiveMockExamState | null;
   activeLesson: ActiveLessonState | null;
   hanziContext: HanziContextState | null;
+  studyGuideInitialUnitId?: string | null;
   isOverlayOpen: boolean;
   onSetActiveTab: (tab: ActiveTab) => void;
   onSetActiveBattle: (state: ActiveBattleState | null) => void;
   onSetActiveMockExam: (state: ActiveMockExamState | null) => void;
   onSetActiveLesson: (state: ActiveLessonState | null) => void;
   onClearHanziContext: () => void;
+  onClearStudyGuideInitialUnit?: () => void;
+  onOpenStudyGuideForStage?: (stage: Stage) => void;
+  onOpenStudyGuideForQuestion?: (
+    subjectId: SubjectId,
+    stageTitle?: string,
+    sourceGrade?: Grade,
+    sourceSemester?: Semester,
+    sourceStageId?: string,
+    tags?: string[],
+  ) => void;
+  onPracticeHanziChar?: (char: string) => void;
   onSetCertificateState: (state: CertificateState) => void;
   onOpenDuoMode: () => void;
   onOpenMathTools: () => void;
   onOpenWeeklyReport: () => void;
+  onOpenTeacherGated?: () => void;
   onToggleFocusMode: () => void;
   onToggleSpeechSlow: () => void;
   onToggleAutoRead: () => void;
@@ -76,6 +111,7 @@ interface AppViewRouterProps {
     sourceStageId?: string,
   ) => Promise<void>;
   onMarkLessonCompleted: (lessonId: string) => void;
+  onMarkStudyGuideRead?: (unitId: string) => void;
   onPracticeStageHanzi: (stage: Stage) => void;
   onCompleteHanzi: (char: string) => void;
   onSaveCustomHanziList: (title: string, chars: string[]) => void;
@@ -111,16 +147,22 @@ export function AppViewRouter({
   activeMockExam,
   activeLesson,
   hanziContext,
+  studyGuideInitialUnitId,
   isOverlayOpen,
   onSetActiveTab,
   onSetActiveBattle,
   onSetActiveMockExam,
   onSetActiveLesson,
   onClearHanziContext,
+  onClearStudyGuideInitialUnit,
+  onOpenStudyGuideForStage,
+  onOpenStudyGuideForQuestion,
+  onPracticeHanziChar,
   onSetCertificateState,
   onOpenDuoMode,
   onOpenMathTools,
   onOpenWeeklyReport,
+  onOpenTeacherGated,
   onToggleFocusMode,
   onToggleSpeechSlow,
   onToggleAutoRead,
@@ -134,6 +176,7 @@ export function AppViewRouter({
   onFinishMockExam,
   onOpenLessonForWrongQuestion,
   onMarkLessonCompleted,
+  onMarkStudyGuideRead,
   onPracticeStageHanzi,
   onCompleteHanzi,
   onSaveCustomHanziList,
@@ -163,13 +206,7 @@ export function AppViewRouter({
 
   if (activeMockExam) {
     return (
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-            正在準備真實段考考場...
-          </div>
-        }
-      >
+      <Suspense fallback={<PageSkeleton label="正在準備真實段考考場..." />}>
         <MockExamArena
           key={activeMockExam.stage.id}
           stage={activeMockExam.stage}
@@ -214,13 +251,7 @@ export function AppViewRouter({
 
   if (activeBattle) {
     return (
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-            正在準備冒險對戰關卡...
-          </div>
-        }
-      >
+      <Suspense fallback={<PageSkeleton label="正在準備冒險對戰關卡..." />}>
         <BattleArena
           key={activeBattle.stage.id}
           stage={activeBattle.stage}
@@ -264,13 +295,7 @@ export function AppViewRouter({
 
   if (activeLesson) {
     return (
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-            正在載入微課程內容...
-          </div>
-        }
-      >
+      <Suspense fallback={<PageSkeleton label="正在載入微課程內容..." />}>
         <LessonPlayer
           key={activeLesson.lesson.lessonId}
           lesson={activeLesson.lesson}
@@ -322,6 +347,7 @@ export function AppViewRouter({
           playTap();
           onSetActiveLesson({ lesson, stage });
         }}
+        onOpenStudyGuide={onOpenStudyGuideForStage}
         onPracticeHanzi={onPracticeStageHanzi}
         onGoWrongBook={() => {
           playTap();
@@ -361,7 +387,8 @@ export function AppViewRouter({
         }
         onGoTeacher={() => {
           playTap();
-          onSetActiveTab('teacher');
+          if (onOpenTeacherGated) onOpenTeacherGated();
+          else onSetActiveTab('teacher');
         }}
         onUpdateDailyGoal={onUpdateDailyGoal}
         onUpdatePreferences={onUpdatePreferences}
@@ -370,142 +397,193 @@ export function AppViewRouter({
     );
   }
 
-  if (activeTab === 'hanzi') {
+  if (activeTab === 'study-guide') {
     return (
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-            正在載入平板手寫國字練字坊...
-          </div>
-        }
-      >
-        <HanziPractice
-          key={activeProfileId}
+      <Suspense fallback={<PageSkeleton label="正在載入重點整理中心..." />}>
+        <StudyGuideHub
           progress={progress}
-          initialChars={hanziContext?.chars}
-          initialTitle={hanziContext?.title}
-          onCompleteHanzi={onCompleteHanzi}
-          onSaveCustomList={onSaveCustomHanziList}
-          onDeleteCustomList={onDeleteCustomHanziList}
-        />
-      </Suspense>
-    );
-  }
-
-  if (activeTab === 'exam') {
-    return (
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-            正在載入考前重點複習...
-          </div>
-        }
-      >
-        <ExamReview
-          key={activeProfileId}
-          progress={progress}
-          onStartMockExam={(mockStage) => {
+          initialUnitId={studyGuideInitialUnitId}
+          onClearInitialUnit={onClearStudyGuideInitialUnit}
+          onMarkRead={(unitId) => onMarkStudyGuideRead?.(unitId)}
+          onToggleZhuyin={onToggleZhuyin}
+          onStartLesson={(lesson, stage) => {
             playTap();
-            onSetActiveBattle({ stage: mockStage, mode: 'mock-exam' });
-          }}
-          onStartRealMockExam={(mockStage, examGrade, examSemester, timeLimitSec) => {
-            playTap();
-            onSetActiveMockExam({
-              stage: mockStage,
-              grade: examGrade,
-              semester: examSemester,
-              timeLimitSec,
-            });
+            onSetActiveLesson({ lesson, stage });
           }}
           onStartStage={(stage) => {
             playTap();
             onSetActiveBattle({ stage, mode: 'stage' });
           }}
-          onStartLesson={(lesson, stage) => {
-            playTap();
-            onSetActiveLesson({ lesson, stage });
-          }}
-          onUpdateExamPlan={onUpdateExamPlan}
+          onPracticeHanziChar={onPracticeHanziChar}
           onUpdateMapFilter={onUpdateMapFilter}
         />
       </Suspense>
     );
   }
 
-  if (activeTab === 'wrong') {
+  if (activeTab === 'toolkit') {
     return (
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-            正在載入記憶樹錯題本...
-          </div>
-        }
-      >
-        <WrongBook
-          key={activeProfileId}
-          progress={progress}
-          onRemoveWrongId={onRemoveWrongId}
-          onSetWrongReasonTag={onSetWrongReasonTag}
-          onStartWrongReview={(reviewStage) =>
-            onSetActiveBattle({ stage: reviewStage, mode: 'wrong-review' })
-          }
-          onOpenLessonForQuestion={(
-            subjectId,
-            stageTitle,
-            sourceGrade,
-            sourceSemester,
-            sourceStageId,
-          ) => {
-            void onOpenLessonForWrongQuestion(
-              subjectId,
-              stageTitle,
-              sourceGrade,
-              sourceSemester,
-              sourceStageId,
-            );
-          }}
+      <ToolkitHub
+        coins={progress.coins}
+        focusMode={Boolean(progress.focusMode)}
+        onOpenHanzi={() => {
+          onClearHanziContext();
+          onSetActiveTab('hanzi');
+        }}
+        onOpenMathTools={onOpenMathTools}
+        onOpenDuoMode={onOpenDuoMode}
+        onOpenShop={() => onSetActiveTab('shop')}
+      />
+    );
+  }
+
+  if (activeTab === 'hanzi') {
+    return (
+      <>
+        <div className="mx-auto max-w-5xl px-4 pt-4 print:hidden">
+          <button
+            type="button"
+            onClick={() => {
+              playTap();
+              onSetActiveTab('toolkit');
+            }}
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--border-subtle,#e5e0d5)] bg-white px-3 py-1.5 text-xs font-black text-slate-700 hover:bg-[var(--surface-subtle,#f3f0e8)]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>返回工具箱</span>
+          </button>
+        </div>
+        <Suspense fallback={<PageSkeleton label="正在載入平板手寫國字練字坊..." />}>
+          <HanziPractice
+            key={activeProfileId}
+            progress={progress}
+            initialChars={hanziContext?.chars}
+            initialTitle={hanziContext?.title}
+            onCompleteHanzi={onCompleteHanzi}
+            onSaveCustomList={onSaveCustomHanziList}
+            onDeleteCustomList={onDeleteCustomHanziList}
+          />
+        </Suspense>
+      </>
+    );
+  }
+
+  if (activeTab === 'review' || activeTab === 'wrong' || activeTab === 'exam') {
+    const dueWrongCount = countDueWrongQuestions(progress);
+    const totalWrongCount = progress.wrongQuestionIds.length;
+    const subTab = activeTab === 'exam' ? 'exam' : 'wrong';
+
+    return (
+      <>
+        <ReviewHubHeader
+          subTab={subTab}
+          dueWrongCount={dueWrongCount}
+          totalWrongCount={totalWrongCount}
+          onChangeSubTab={(next) => onSetActiveTab(next)}
         />
-      </Suspense>
+        {subTab === 'exam' ? (
+          <Suspense fallback={<PageSkeleton label="正在載入考前複習與模擬考..." />}>
+            <ExamReview
+              key={activeProfileId}
+              progress={progress}
+              onStartMockExam={(mockStage) => {
+                playTap();
+                onSetActiveBattle({ stage: mockStage, mode: 'mock-exam' });
+              }}
+              onStartRealMockExam={(mockStage, examGrade, examSemester, timeLimitSec) => {
+                playTap();
+                onSetActiveMockExam({
+                  stage: mockStage,
+                  grade: examGrade,
+                  semester: examSemester,
+                  timeLimitSec,
+                });
+              }}
+              onStartStage={(stage) => {
+                playTap();
+                onSetActiveBattle({ stage, mode: 'stage' });
+              }}
+              onStartLesson={(lesson, stage) => {
+                playTap();
+                onSetActiveLesson({ lesson, stage });
+              }}
+              onUpdateExamPlan={onUpdateExamPlan}
+              onUpdateMapFilter={onUpdateMapFilter}
+            />
+          </Suspense>
+        ) : (
+          <Suspense fallback={<PageSkeleton label="正在載入記憶樹錯題本..." />}>
+            <WrongBook
+              key={activeProfileId}
+              progress={progress}
+              onRemoveWrongId={onRemoveWrongId}
+              onSetWrongReasonTag={onSetWrongReasonTag}
+              onStartWrongReview={(reviewStage) =>
+                onSetActiveBattle({ stage: reviewStage, mode: 'wrong-review' })
+              }
+              onOpenLessonForQuestion={(
+                subjectId,
+                stageTitle,
+                sourceGrade,
+                sourceSemester,
+                sourceStageId,
+              ) => {
+                void onOpenLessonForWrongQuestion(
+                  subjectId,
+                  stageTitle,
+                  sourceGrade,
+                  sourceSemester,
+                  sourceStageId,
+                );
+              }}
+              onOpenStudyGuideForQuestion={onOpenStudyGuideForQuestion}
+            />
+          </Suspense>
+        )}
+      </>
     );
   }
 
   if (activeTab === 'shop') {
     return (
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-            正在載入英雄商店...
-          </div>
-        }
-      >
-        <HeroShop
-          key={activeProfileId}
-          progress={progress}
-          onSelectAvatar={onSelectAvatar}
-          onUnlockAvatar={onUnlockAvatar}
-          onUpdateNickname={onUpdateNickname}
-          onRedeemFamilyReward={onRedeemFamilyReward}
-          onMarkRewardUsed={onMarkRewardUsed}
-          onUpdateFamilyRewards={onUpdateFamilyRewards}
-          onUpdateParentPin={onUpdateParentPin}
-          onToggleEyeCare={onToggleEyeCare}
-          onUpdateDefaultGrade={onUpdateDefaultGrade}
-          onImportProgress={onImportProgress}
-          onExportBackup={onExportBackup}
-          onMarkExported={onMarkExported}
-        />
-      </Suspense>
+      <>
+        <div className="mx-auto max-w-5xl px-4 pt-4 print:hidden">
+          <button
+            type="button"
+            onClick={() => {
+              playTap();
+              onSetActiveTab('toolkit');
+            }}
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--border-subtle,#e5e0d5)] bg-white px-3 py-1.5 text-xs font-black text-slate-700 hover:bg-[var(--surface-subtle,#f3f0e8)]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>返回工具箱</span>
+          </button>
+        </div>
+        <Suspense fallback={<PageSkeleton label="正在載入英雄商店..." />}>
+          <HeroShop
+            key={activeProfileId}
+            progress={progress}
+            onSelectAvatar={onSelectAvatar}
+            onUnlockAvatar={onUnlockAvatar}
+            onUpdateNickname={onUpdateNickname}
+            onRedeemFamilyReward={onRedeemFamilyReward}
+            onMarkRewardUsed={onMarkRewardUsed}
+            onUpdateFamilyRewards={onUpdateFamilyRewards}
+            onUpdateParentPin={onUpdateParentPin}
+            onToggleEyeCare={onToggleEyeCare}
+            onUpdateDefaultGrade={onUpdateDefaultGrade}
+            onImportProgress={onImportProgress}
+            onExportBackup={onExportBackup}
+            onMarkExported={onMarkExported}
+          />
+        </Suspense>
+      </>
     );
   }
 
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-2xl px-4 py-12 text-center text-sm font-black text-slate-600">
-          正在載入老師出題專區...
-        </div>
-      }
-    >
+    <Suspense fallback={<PageSkeleton label="正在載入老師出題專區..." />}>
       <TeacherPanel
         key={activeProfileId}
         progress={progress}

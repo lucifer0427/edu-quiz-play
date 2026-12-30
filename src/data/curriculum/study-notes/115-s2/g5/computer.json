@@ -1,0 +1,607 @@
+{
+  "packId": "115-s2-g5-computer",
+  "schemaVersion": "2026.2",
+  "academicYear": 115,
+  "semester": 2,
+  "grade": 5,
+  "subjectId": "computer",
+  "publisher": "宏全資訊",
+  "units": [
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g5-computer-u1",
+      "title": "第1–5週：數位畫布初探",
+      "grade": 5,
+      "semester": 2,
+      "subjectId": "computer",
+      "publisher": "宏全資訊",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "認明官方網站下載軟體防範病毒"
+          }
+        ],
+        [
+          {
+            "text": "矩形、圓形、多邊形搭配填充與邊框"
+          }
+        ],
+        [
+          {
+            "text": "存成 SVG 向量檔可無限放大不失真"
+          }
+        ],
+        [
+          {
+            "text": "填充決定內部顏色、邊框決定外圍線條"
+          }
+        ],
+        [
+          {
+            "text": "工作區縮放只改視野不改物件尺寸"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g5-computer-u1-c1",
+          "type": "key_takeaways",
+          "title": "認識 Inkscape 向量繪圖與安全規範",
+          "segments": [
+            {
+              "text": "使用電腦教室時要設定英數混合的高強度密碼、下課登出帳號，並從官方網站安全下載 Inkscape；運用矩形、圓形與多邊形工具即可拼出創意輪船。 生活比喻：向量圖形（SVG）就像用數學公式記錄的積木藍圖，不管把輪船放大多少倍，線條邊緣依然平滑銳利，不會變成馬賽克鋸齒。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "電腦教室規範",
+            "帳號密碼安全",
+            "安全教育",
+            "Inkscape",
+            "軟體安全下載",
+            "資訊安全"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-computer-u1-c2",
+          "type": "visual_diagram",
+          "title": "認識 Inkscape 向量繪圖與安全規範（互動圖表）",
+          "segments": [
+            {
+              "text": "認明官方網站下載軟體防範病毒；矩形、圓形、多邊形搭配填充與邊框"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u1-s1"
+          },
+          "linkedQuestionTags": [
+            "電腦教室規範",
+            "帳號密碼安全",
+            "安全教育",
+            "Inkscape",
+            "軟體安全下載",
+            "資訊安全"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-computer-u1-c3",
+          "type": "comparison_table",
+          "title": "保護隱私從自己做起",
+          "segments": [
+            {
+              "text": "密碼要使用英數混合且不共用帳號，離開公用電腦前務必確實登出，保護個人資料與創作心血。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "電腦教室規範",
+            "帳號密碼安全",
+            "安全教育",
+            "Inkscape",
+            "軟體安全下載",
+            "資訊安全"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-computer-u1-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：輪船幾何拼組與同儕互評禮儀",
+          "trapExample": {
+            "question": "小美想用 Inkscape 畫一艘有長方形船艙、圓形舷窗與三角形旗幟的創意輪船，並且希望下次還能繼續修改每個零件，該怎麼選擇工具與存檔格式？",
+            "wrongApproach": "從不明論壇下載破解版軟體導致中毒，或急著下課直接關螢幕卻忘記登出雲端帳號。",
+            "correctSteps": [
+              "第 1 步：挑選幾何工具——依序使用矩形工具、圓形工具與 3 頂點的多邊形工具",
+              "第 2 步：設定外觀與對稱——調整填充色與邊框粗細，搭配縮放檢視讓左右配置對稱平衡",
+              "第 3 步：選擇正確格式——儲存為 SVG 向量格式，保留所有獨立幾何物件以便日後編輯"
+            ],
+            "memoryTip": "認明官方網站下載軟體防範病毒"
+          },
+          "linkedQuestionTags": [
+            "電腦教室規範",
+            "帳號密碼安全",
+            "安全教育",
+            "Inkscape",
+            "軟體安全下載",
+            "資訊安全"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g5-computer-u2",
+      "title": "第6–10週：幾何圖形魔術師",
+      "grade": 5,
+      "semester": 2,
+      "subjectId": "computer",
+      "publisher": "宏全資訊",
+      "estimatedReadMinutes": 3,
+      "examScope": "midterm",
+      "tldrBullets": [
+        [
+          {
+            "text": "群組化綁定零件、水平翻轉做左右對稱"
+          }
+        ],
+        [
+          {
+            "text": "星形工具：頂點數控制角數、輪輻比例控制銳利度"
+          }
+        ],
+        [
+          {
+            "text": "等比縮放維持比例、縱軸／橫軸置中對齊"
+          }
+        ],
+        [
+          {
+            "text": "相加：合併成單一外框"
+          }
+        ],
+        [
+          {
+            "text": "減去：用上層形狀挖掉下層重疊處"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g5-computer-u2-c1",
+          "type": "key_takeaways",
+          "title": "對稱群組、星形參數與路徑運算",
+          "segments": [
+            {
+              "text": "結合數學幾何與座標軸概念，運用群組化與水平翻轉做出對稱小章魚，調整星形頂點數與輪輻比例畫海星，再用路徑運算組合海洋生物。 生活比喻："
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "路徑運算",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "就像把幾塊色紙用膠水黏起來或用剪刀剪出缺口：相加是黏成一塊、減去是挖掉重疊處、交集則是只留下共同重疊的那一塊。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "群組化",
+            "水平翻轉",
+            "可愛小章魚",
+            "星形工具",
+            "輪輻比例",
+            "幾何參數"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-computer-u2-c2",
+          "type": "visual_diagram",
+          "title": "對稱群組、星形參數與路徑運算（互動圖表）",
+          "segments": [
+            {
+              "text": "群組化綁定零件、水平翻轉做左右對稱；星形工具：頂點數控制角數、輪輻比例控制銳利度"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u2-s1"
+          },
+          "linkedQuestionTags": [
+            "群組化",
+            "水平翻轉",
+            "可愛小章魚",
+            "星形工具",
+            "輪輻比例",
+            "幾何參數"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-computer-u2-c3",
+          "type": "comparison_table",
+          "title": "頂點數、輪輻比例與旋轉數值",
+          "segments": [
+            {
+              "text": "透過數值欄位調整星形頂點數（如 "
+            },
+            {
+              "text": "5 "
+            },
+            {
+              "text": "角）、輪輻比例（如 "
+            },
+            {
+              "text": "0.5",
+              "cloze": true
+            },
+            {
+              "text": "）與旋轉角度，能讓向量設計比徒手拖曳更精準。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "群組化",
+            "水平翻轉",
+            "可愛小章魚",
+            "星形工具",
+            "輪輻比例",
+            "幾何參數"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-computer-u2-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：路徑運算與滿版圖樣應用",
+          "trapExample": {
+            "question": "設計鯨魚與海底背景時，想把鯨魚身體與尾巴合併成一個輪廓、用小圓從大圓邊緣挖出魚嘴缺口，最後讓小魚重複鋪滿整個大背景，依序該用什麼功能？",
+            "wrongApproach": "縮放物件時忘記鎖定長寬比例導致海星被壓扁，或手動複製貼上幾百次來鋪背景。",
+            "correctSteps": [
+              "第 1 步：合併輪廓——選取身體與尾巴執行路徑運算「相加」",
+              "第 2 步：挖出缺口——將小圓疊在魚嘴位置上方，執行路徑運算「減去」",
+              "第 3 步：滿版鋪排——將畫好的小魚轉為「圖樣（Pattern）」，直接套用為背景物件的填充"
+            ],
+            "memoryTip": "群組化綁定零件、水平翻轉做左右對稱"
+          },
+          "linkedQuestionTags": [
+            "群組化",
+            "水平翻轉",
+            "可愛小章魚",
+            "星形工具",
+            "輪輻比例",
+            "幾何參數"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g5-computer-u3",
+      "title": "第11–15週：海底奇幻故事",
+      "grade": 5,
+      "semester": 2,
+      "subjectId": "computer",
+      "publisher": "宏全資訊",
+      "estimatedReadMinutes": 3,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "節點編輯微調曲線、簡化刪減冗餘節點"
+          }
+        ],
+        [
+          {
+            "text": "CC 授權素材須遵守標示出處等條款"
+          }
+        ],
+        [
+          {
+            "text": "鎖定背景圖層防止誤移、排序控制遮擋"
+          }
+        ],
+        [
+          {
+            "text": "遮罩與剪裁不破壞原圖、可隨時調整"
+          }
+        ],
+        [
+          {
+            "text": "濾鏡可製作光暈、水波與陰影氛圍"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g5-computer-u3-c1",
+          "type": "key_takeaways",
+          "title": "貝茲曲線、CC 授權與圖層管理",
+          "segments": [
+            {
+              "text": "構思海底奇幻故事時，用貝茲曲線節點編輯與簡化繪製流暢水草，合法搜尋 CC 授權素材，並善用圖層鎖定與上下排序管理複雜畫面。 生活比喻：圖層就像一疊透明膠片：把畫好的海底背景那張膠片加上"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "鎖頭",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "固定好，再調整角色膠片的上下順序，就不會老是點歪背景了。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "貝茲曲線",
+            "節點編輯",
+            "海底奇幻故事",
+            "CC授權",
+            "智慧財產權",
+            "遮罩與剪裁"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-computer-u3-c2",
+          "type": "visual_diagram",
+          "title": "貝茲曲線、CC 授權與圖層管理（互動圖表）",
+          "segments": [
+            {
+              "text": "節點編輯微調曲線、簡化刪減冗餘節點；CC 授權素材須遵守標示出處等條款"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u3-s1"
+          },
+          "linkedQuestionTags": [
+            "貝茲曲線",
+            "節點編輯",
+            "海底奇幻故事",
+            "CC授權",
+            "智慧財產權",
+            "遮罩與剪裁"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-computer-u3-c3",
+          "type": "comparison_table",
+          "title": "合法使用創用 CC 素材",
+          "segments": [
+            {
+              "text": "使用創用 CC（Creative Commons）圖庫時，應看清楚原作者設定的條件（如姓名標示、非商業性），養成尊重著作權的好習慣。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "貝茲曲線",
+            "節點編輯",
+            "海底奇幻故事",
+            "CC授權",
+            "智慧財產權",
+            "遮罩與剪裁"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-computer-u3-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：遮罩濾鏡、文字排版與匯出發表",
+          "trapExample": {
+            "question": "在製作「海底奇幻故事」時，小安一直不小心拖歪背景、小魚又被水草遮住，且需要將完稿放進簡報到別台電腦上台報告，該怎麼處理？",
+            "wrongApproach": "未經授權直接盜用網路圖片或擦掉作者名字，或是只存 SVG 卻在沒安裝軟體的教室電腦打不開。",
+            "correctSteps": [
+              "第 1 步：鎖定背景——在圖層面板將背景圖層按下「鎖定」，避免滑鼠誤觸移動",
+              "第 2 步：調整順序——將小魚所在的物件圖層「上移」到水草圖層上方",
+              "第 3 步：匯出展示——執行「匯出 PNG 圖像」，產生跨平台都能清楚開啟的圖片放進簡報發表"
+            ],
+            "memoryTip": "節點編輯微調曲線、簡化刪減冗餘節點"
+          },
+          "linkedQuestionTags": [
+            "貝茲曲線",
+            "節點編輯",
+            "海底奇幻故事",
+            "CC授權",
+            "智慧財產權",
+            "遮罩與剪裁"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    },
+    {
+      "schemaVersion": "2026.2",
+      "unitId": "115-s2-g5-computer-u4",
+      "title": "第16–21週：守護海洋3D行動",
+      "grade": 5,
+      "semester": 2,
+      "subjectId": "computer",
+      "publisher": "宏全資訊",
+      "estimatedReadMinutes": 3,
+      "examScope": "final",
+      "tldrBullets": [
+        [
+          {
+            "text": "工作平面為基準面、Z 軸控制垂直高度"
+          }
+        ],
+        [
+          {
+            "text": "實體減去孔洞（虛體）群組挖出空間"
+          }
+        ],
+        [
+          {
+            "text": "匯入 SVG 調整 Z 軸厚度實現 "
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "D 跨 "
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "D"
+          }
+        ],
+        [
+          {
+            "text": "孔洞需沿 Z 軸抬高以免挖穿杯底"
+          }
+        ],
+        [
+          {
+            "text": "視角旋轉檢查物件是否懸空或歪斜"
+          }
+        ]
+      ],
+      "cards": [
+        {
+          "noteId": "note-115-s2-g5-computer-u4-c1",
+          "type": "key_takeaways",
+          "title": "Tinkercad 3D 空間與減塑實作",
+          "segments": [
+            {
+              "text": "從海洋塑膠汙染與減塑行動出發，學習 Tinkercad 工作平面、Z 軸高度拉抬與"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "實體＋孔洞",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "相減群組，製作環保愛心水杯並將 "
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": "D SVG 轉為 "
+            },
+            {
+              "text": "3"
+            },
+            {
+              "text": "D 模型。 生活比喻：在 Tinkercad 裡"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "孔洞（虛體）",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "就像雕刻用的隱形模具：把它塞進實心圓柱裡再按下"
+            },
+            {
+              "text": "「"
+            },
+            {
+              "text": "群組",
+              "cloze": true
+            },
+            {
+              "text": "」"
+            },
+            {
+              "text": "，模具佔據的地方就會被完美挖空。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "Tinkercad",
+            "3D列印",
+            "減塑行動",
+            "工作平面",
+            "Z軸",
+            "空間概念"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-computer-u4-c2",
+          "type": "visual_diagram",
+          "title": "Tinkercad 3D 空間與減塑實作（互動圖表）",
+          "segments": [
+            {
+              "text": "工作平面為基準面、Z 軸控制垂直高度；實體減去孔洞（虛體）群組挖出空間"
+            }
+          ],
+          "visualRef": {
+            "sceneId": "u4-s1"
+          },
+          "linkedQuestionTags": [
+            "Tinkercad",
+            "3D列印",
+            "減塑行動",
+            "工作平面",
+            "Z軸",
+            "空間概念"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-computer-u4-c3",
+          "type": "comparison_table",
+          "title": "性平、資安與溫暖回饋",
+          "segments": [
+            {
+              "text": "期末參與線上性平與資安有獎徵答及 "
+            },
+            {
+              "text": "3"
+            },
+            {
+              "text": "D 作品展覽時，遵守網路禮儀、誠實作答並給予同學創意正向回饋。"
+            }
+          ],
+          "linkedQuestionTags": [
+            "Tinkercad",
+            "3D列印",
+            "減塑行動",
+            "工作平面",
+            "Z軸",
+            "空間概念"
+          ]
+        },
+        {
+          "noteId": "note-115-s2-g5-computer-u4-c4",
+          "type": "trap_contrast",
+          "title": "易錯陷阱對照：環保愛心水杯挖空與多角度檢查",
+          "trapExample": {
+            "question": "小華在 Tinkercad 放了一個實心大圓柱準備做環保水杯，並在杯壁貼上個人名牌，如何確保杯子真的能裝水且名牌不會懸空掉落？",
+            "wrongApproach": "孔洞沒有往上抬高導致杯底被挖穿，或只從單一正面看以為名牌貼好了，轉個角度才發現懸空。",
+            "correctSteps": [
+              "第 1 步：挖空保留杯底——放入較小的「孔洞」圓柱，沿 Z 軸往上拉抬 2～3 mm 後，與大圓柱一起「群組」相減",
+              "第 2 步：多角度檢查——使用滑鼠右鍵或視角方塊進行「視角旋轉」，從俯視與側視確認名牌確實貼緊杯壁",
+              "第 3 步：跨軟體延伸——若要加入 Inkscape 畫的海洋生物裝飾，先存 SVG 再匯入調整 Z 軸厚度"
+            ],
+            "memoryTip": "工作平面為基準面、Z 軸控制垂直高度"
+          },
+          "linkedQuestionTags": [
+            "Tinkercad",
+            "3D列印",
+            "減塑行動",
+            "工作平面",
+            "Z軸",
+            "空間概念"
+          ]
+        }
+      ],
+      "sourceMode": "synthesized",
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}

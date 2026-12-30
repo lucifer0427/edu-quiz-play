@@ -10,13 +10,22 @@ import type {
   HanziContextState,
 } from './components/app/appTypes';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { LegalAttributionModal } from './components/LegalAttributionModal';
 import { Navbar } from './components/Navbar';
+import { ParentCenterModal } from './components/ParentCenterModal';
+import { ParentGateModal } from './components/ParentGateModal';
+import { StudyGuideDrawer } from './components/study-guide/StudyGuideDrawer';
 import { loadLessonPack } from './data/curriculum/lessonLoader';
 import { getCurriculumCatalog, loadQuizPack } from './data/curriculum/loader';
+import {
+  findStudyGuideForUnit,
+  loadStudyNotePack,
+} from './data/curriculum/studyNoteLoader';
 import { extractHanziCharacters } from './data/hanziVocab';
 import { useEyeCareTimer } from './hooks/useEyeCareTimer';
 import { useLearningActions } from './hooks/useLearningActions';
 import { useProfileStorage } from './hooks/useProfileStorage';
+import type { LessonScript } from './types/lesson';
 import type {
   ActiveTab,
   Grade,
@@ -25,9 +34,11 @@ import type {
   Stage,
   SubjectId,
 } from './types/quiz';
+import type { UnitStudyGuide } from './types/studyNote';
 import { BADGE_DEFINITIONS, type BadgeDefinition } from './utils/badges';
 import { resolveLessonForStage } from './utils/lessonSynthesizer';
 import { playTap, playUnlock } from './utils/sound';
+import { isSpeechSupported } from './utils/speech';
 import { decodeCustomStageFromHash } from './utils/storage';
 
 export function App() {
@@ -63,9 +74,32 @@ export function App() {
   });
   const [recentBadges, setRecentBadges] = useState<BadgeDefinition[]>([]);
   const [hanziContext, setHanziContext] = useState<HanziContextState | null>(null);
+  const [studyGuideInitialUnitId, setStudyGuideInitialUnitId] = useState<
+    string | null
+  >(null);
+  const [wrongGuideDrawer, setWrongGuideDrawer] = useState<{
+    open: boolean;
+    loading: boolean;
+    stageTitle: string;
+    grade?: number;
+    studyGuide: UnitStudyGuide | null;
+    lesson: LessonScript | null;
+    highlightNoteId?: string;
+    activeSteps: Record<string, number>;
+  }>({
+    open: false,
+    loading: false,
+    stageTitle: '',
+    studyGuide: null,
+    lesson: null,
+    activeSteps: {},
+  });
   const [duoOpen, setDuoOpen] = useState(false);
   const [mathToolsOpen, setMathToolsOpen] = useState(false);
   const [weeklyReportOpen, setWeeklyReportOpen] = useState(false);
+  const [parentCenterOpen, setParentCenterOpen] = useState(false);
+  const [teacherGateOpen, setTeacherGateOpen] = useState(false);
+  const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [fsrsClockTick, setFsrsClockTick] = useState(0);
   const [iosBackupNudgeDismissed, setIosBackupNudgeDismissed] = useState(() => {
     try {
@@ -271,6 +305,90 @@ export function App() {
     [progress.selectedGrade, progress.selectedSemester],
   );
 
+  const handleOpenStudyGuideForWrongQuestion = useCallback(
+    async (
+      subjectId: SubjectId,
+      stageTitle?: string,
+      sourceGrade?: Grade,
+      sourceSemester?: Semester,
+      sourceStageId?: string,
+      tags?: string[],
+    ) => {
+      if (subjectId === 'custom') return;
+      const grade = sourceGrade ?? progress.selectedGrade ?? 5;
+      const semester = sourceSemester ?? progress.selectedSemester ?? 1;
+      const { academicYear } = getCurriculumCatalog();
+      setWrongGuideDrawer({
+        open: true,
+        loading: true,
+        stageTitle: stageTitle || '單元重點',
+        grade,
+        studyGuide: null,
+        lesson: null,
+        activeSteps: {},
+      });
+
+      const [notePack, lessonPack, quizPack] = await Promise.all([
+        loadStudyNotePack(academicYear, semester, grade, subjectId).catch(() => null),
+        loadLessonPack(academicYear, semester, grade, subjectId).catch(() => null),
+        loadQuizPack(academicYear, semester, grade, subjectId).catch(() => null),
+      ]);
+
+      const targetStage =
+        (sourceStageId
+          ? quizPack?.stages.find((s) => s.id === sourceStageId)
+          : undefined) ??
+        (stageTitle
+          ? quizPack?.stages.find((s) => s.title === stageTitle)
+          : undefined) ??
+        quizPack?.stages[0];
+
+      const unitId = sourceStageId ?? targetStage?.id ?? '';
+      const guide = unitId ? findStudyGuideForUnit(notePack, unitId) : null;
+      const lesson = targetStage
+        ? resolveLessonForStage(lessonPack, targetStage).lesson
+        : null;
+      const highlightNoteId =
+        guide && tags && tags.length > 0
+          ? guide.cards.find(
+              (c) =>
+                c.type === 'trap_contrast' ||
+                (c.linkedQuestionTags ?? []).some((t) => tags.includes(t)),
+            )?.noteId
+          : guide?.cards.find((c) => c.type === 'trap_contrast')?.noteId;
+
+      setWrongGuideDrawer({
+        open: true,
+        loading: false,
+        stageTitle: targetStage?.title || stageTitle || guide?.title || '單元重點',
+        grade,
+        studyGuide: guide,
+        lesson,
+        highlightNoteId,
+        activeSteps: {},
+      });
+    },
+    [progress.selectedGrade, progress.selectedSemester],
+  );
+
+  const handleOpenStudyGuideForStage = useCallback(
+    (stage: Stage) => {
+      if (stage.subjectId === 'custom') return;
+      playTap();
+      const ref = stage.curriculum;
+      if (ref) {
+        actions.handleUpdateMapFilter({
+          selectedGrade: ref.grade,
+          selectedSemester: ref.semester,
+          selectedSubject: stage.subjectId,
+        });
+      }
+      setStudyGuideInitialUnitId(stage.id);
+      setActiveTab('study-guide');
+    },
+    [actions],
+  );
+
   const handleReviewStageLesson = useCallback(async (stage: Stage) => {
     const ref = stage.curriculum;
     const pack =
@@ -301,6 +419,11 @@ export function App() {
     setActiveTab('hanzi');
   }, []);
 
+  const handlePracticeHanziChar = useCallback((char: string) => {
+    setHanziContext({ chars: [char], title: `單字筆順：${char}` });
+    setActiveTab('hanzi');
+  }, []);
+
   const markProfileChosenSession = () => {
     if (typeof window === 'undefined') return;
     try {
@@ -310,21 +433,39 @@ export function App() {
     }
   };
 
+  const guardExamLeave = (): boolean => {
+    if (
+      activeMockExam &&
+      !activeMockExam.submitted &&
+      !window.confirm('段考模擬考作答中，確定要離開並放棄本次作答嗎？')
+    ) {
+      setNavToast('段考模擬考作答中，請先交卷或點擊考場內「離開考場」按鈕喔！');
+      return false;
+    }
+    return true;
+  };
+
   const inSession = Boolean(activeBattle || activeLesson || activeMockExam);
   const isOverlayOpen = Boolean(
     duoOpen ||
       mathToolsOpen ||
       weeklyReportOpen ||
+      parentCenterOpen ||
+      teacherGateOpen ||
+      legalModalOpen ||
+      wrongGuideDrawer.open ||
       eyeCareOpen ||
       profileSelectorOpen ||
       certificateState.open,
   );
+  const isLowerGrade = (progress.selectedGrade ?? 5) <= 2;
 
   return (
     <div
       data-fsrs-tick={fsrsClockTick}
-      className={`min-h-[100dvh] bg-amber-50 pb-12 ${
-        (progress.selectedGrade ?? 5) <= 2 ? 'text-[17px]' : ''
+      data-grade-band={isLowerGrade ? 'lower' : 'upper'}
+      className={`min-h-[100dvh] bg-[var(--surface-canvas,#faf8f4)] pb-12 ${
+        isLowerGrade ? 'text-[17px]' : ''
       }`}
     >
       <Navbar
@@ -334,14 +475,7 @@ export function App() {
         activeProfileId={activeProfileId}
         inSession={inSession}
         onChangeTab={(tab) => {
-          if (
-            activeMockExam &&
-            !activeMockExam.submitted &&
-            !window.confirm('段考模擬考作答中，確定要離開並放棄本次作答嗎？')
-          ) {
-            setNavToast('段考模擬考作答中，請先交卷或點擊考場內「離開考場」按鈕喔！');
-            return;
-          }
+          if (!guardExamLeave()) return;
           playTap();
           setNavToast(null);
           resetActiveSessions();
@@ -353,6 +487,10 @@ export function App() {
         onSwitchProfile={handleSwitchProfile}
         onCreateProfile={handleCreateProfile}
         onDeleteProfile={handleDeleteProfile}
+        onOpenParentCenter={() => {
+          playTap();
+          setParentCenterOpen(true);
+        }}
         onOpenDuoMode={() => {
           if (activeMockExam && !activeMockExam.submitted) {
             setNavToast('段考模擬考作答中，請先交卷或離開考場再開啟對戰模式喔！');
@@ -404,7 +542,9 @@ export function App() {
       <ErrorBoundary>
         <main
           className={
-            certificateState.open || weeklyReportOpen ? 'print:hidden' : undefined
+            certificateState.open || weeklyReportOpen || parentCenterOpen || legalModalOpen
+              ? 'print:hidden'
+              : undefined
           }
         >
           <AppViewRouter
@@ -416,16 +556,38 @@ export function App() {
             activeMockExam={activeMockExam}
             activeLesson={activeLesson}
             hanziContext={hanziContext}
+            studyGuideInitialUnitId={studyGuideInitialUnitId}
             isOverlayOpen={isOverlayOpen}
             onSetActiveTab={setActiveTab}
             onSetActiveBattle={setActiveBattle}
             onSetActiveMockExam={setActiveMockExam}
             onSetActiveLesson={setActiveLesson}
             onClearHanziContext={() => setHanziContext(null)}
+            onClearStudyGuideInitialUnit={() => setStudyGuideInitialUnitId(null)}
+            onOpenStudyGuideForStage={handleOpenStudyGuideForStage}
+            onOpenStudyGuideForQuestion={(
+              subjectId,
+              stageTitle,
+              sourceGrade,
+              sourceSemester,
+              sourceStageId,
+              tags,
+            ) => {
+              void handleOpenStudyGuideForWrongQuestion(
+                subjectId,
+                stageTitle,
+                sourceGrade,
+                sourceSemester,
+                sourceStageId,
+                tags,
+              );
+            }}
+            onPracticeHanziChar={handlePracticeHanziChar}
             onSetCertificateState={setCertificateState}
             onOpenDuoMode={() => setDuoOpen(true)}
             onOpenMathTools={() => setMathToolsOpen(true)}
             onOpenWeeklyReport={() => setWeeklyReportOpen(true)}
+            onOpenTeacherGated={() => setTeacherGateOpen(true)}
             onToggleFocusMode={actions.handleToggleFocusMode}
             onToggleSpeechSlow={actions.handleToggleSpeechSlow}
             onToggleAutoRead={actions.handleToggleAutoRead}
@@ -439,6 +601,7 @@ export function App() {
             onFinishMockExam={actions.handleFinishMockExam}
             onOpenLessonForWrongQuestion={handleOpenLessonForWrongQuestion}
             onMarkLessonCompleted={actions.markLessonCompleted}
+            onMarkStudyGuideRead={actions.markStudyGuideRead}
             onPracticeStageHanzi={handlePracticeStageHanzi}
             onCompleteHanzi={actions.handleCompleteHanzi}
             onSaveCustomHanziList={actions.handleSaveCustomHanziList}
@@ -512,10 +675,96 @@ export function App() {
         onAwardCoins={actions.handleAwardCoins}
       />
 
-      <footer className="mt-8 pb-6 text-center text-xs font-medium text-slate-400 print:hidden">
-        知識大冒險 EduQuiz Play ·{' '}
-        {typeof __SW_VERSION__ !== 'undefined' ? __SW_VERSION__ : 'v21'} (
-        {typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'})
+      <ParentCenterModal
+        open={parentCenterOpen}
+        progress={progress}
+        profiles={profiles}
+        activeProfileId={activeProfileId}
+        onClose={() => setParentCenterOpen(false)}
+        onOpenWeeklyReport={() => setWeeklyReportOpen(true)}
+        onOpenTeacherPanel={() => {
+          if (!guardExamLeave()) return;
+          setTeacherGateOpen(true);
+        }}
+        onOpenProfileSelector={() => setProfileSelectorOpen(true)}
+        onOpenLegalModal={() => setLegalModalOpen(true)}
+        onSwitchProfile={handleSwitchProfile}
+        onCreateProfile={handleCreateProfile}
+        onDeleteProfile={handleDeleteProfile}
+        onExportBackup={actions.handleExportBackup}
+        onToggleFocusMode={actions.handleToggleFocusMode}
+        onToggleEyeCare={actions.handleToggleEyeCare}
+      />
+
+      <ParentGateModal
+        open={teacherGateOpen}
+        savedPin={progress.parentPin}
+        description="進入「老師與家長出題管理」需完成家長驗證，避免學童誤刪自訂題庫或誤還原紀錄。"
+        onSuccess={() => {
+          setTeacherGateOpen(false);
+          resetActiveSessions();
+          setActiveTab('teacher');
+        }}
+        onClose={() => setTeacherGateOpen(false)}
+        onResetPin={() => actions.handleUpdateParentPin(undefined)}
+      />
+
+      <StudyGuideDrawer
+        open={wrongGuideDrawer.open}
+        stageTitle={wrongGuideDrawer.stageTitle}
+        stageGrade={wrongGuideDrawer.grade}
+        loading={wrongGuideDrawer.loading}
+        studyGuide={wrongGuideDrawer.studyGuide}
+        lesson={wrongGuideDrawer.lesson}
+        highlightNoteId={wrongGuideDrawer.highlightNoteId}
+        activeSteps={wrongGuideDrawer.activeSteps}
+        showZhuyin={
+          progress.showZhuyin !== undefined
+            ? progress.showZhuyin
+            : (wrongGuideDrawer.grade ?? 5) === 1
+        }
+        speechAvailable={isSpeechSupported()}
+        speechSlowMode={progress.speechRateMode === 'slow'}
+        isRead={Boolean(
+          wrongGuideDrawer.studyGuide &&
+            progress.readStudyGuideUnitIds?.includes(
+              wrongGuideDrawer.studyGuide.unitId,
+            ),
+        )}
+        onMarkRead={actions.markStudyGuideRead}
+        onActiveStepChange={(sceneId, stepIdx) =>
+          setWrongGuideDrawer((prev) => ({
+            ...prev,
+            activeSteps: { ...prev.activeSteps, [sceneId]: stepIdx },
+          }))
+        }
+        onClose={() => setWrongGuideDrawer((prev) => ({ ...prev, open: false }))}
+      />
+
+      <LegalAttributionModal
+        open={legalModalOpen}
+        onClose={() => setLegalModalOpen(false)}
+      />
+
+      <footer className="mt-8 space-y-2 pb-6 text-center text-xs font-medium text-slate-500 print:hidden">
+        <div>
+          知識大冒險 EduQuiz Play ·{' '}
+          {typeof __SW_VERSION__ !== 'undefined' ? __SW_VERSION__ : 'v21'} (
+          {typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'}) ·
+          非出版社官方教材
+        </div>
+        <div>
+          <button
+            type="button"
+            onClick={() => {
+              playTap();
+              setLegalModalOpen(true);
+            }}
+            className="inline-flex min-h-[40px] items-center rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 underline decoration-slate-300 underline-offset-4 hover:bg-slate-100 hover:text-slate-900"
+          >
+            授權與著作權聲明（含教育部 CC BY-ND 3.0 TW）
+          </button>
+        </div>
       </footer>
     </div>
   );
