@@ -179,19 +179,19 @@ describe('Papermorph pure-HTML explainer integration', () => {
   it('universal tier sends INIT_LESSON_PAYLOAD, handles REQUEST_OPEN_3D, and whitelists external links', () => {
     const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
     const stage3d: Stage = {
-      id: '115-s1-g4-math-u3',
+      id: '115-s1-g3-math-u5',
       subjectId: 'math',
-      title: '第3章 角度',
-      description: '量角與立體旋轉',
+      title: '第5章 角與形狀',
+      description: '角與立體形狀觀察',
       difficulty: 'medium',
       monsterId: 'mathCube',
-      monsterName: '角度守衛',
+      monsterName: '角與形狀守衛',
       monsterHp: 80,
       questions: [],
     };
     const lesson3d: LessonScript = {
       ...G6_MATH_LESSON,
-      lessonId: 'lesson-115-s1-g4-math-u3',
+      lessonId: 'lesson-115-s1-g3-math-u5',
       stageId: stage3d.id,
       title: stage3d.title,
       scenes: [
@@ -201,7 +201,7 @@ describe('Papermorph pure-HTML explainer integration', () => {
           title: '第一幕',
           narrationText: '認識角度',
           cognitiveChunks: ['直角 90 度'],
-          factGroundingSourceId: '115-s1/g4/math#u3',
+          factGroundingSourceId: '115-s1/g3/math#u5',
         },
         {
           sceneId: 's2-3d',
@@ -214,7 +214,7 @@ describe('Papermorph pure-HTML explainer integration', () => {
             params: { angle: 90 },
             allowedControls: ['ORBIT_RESET'],
           },
-          factGroundingSourceId: '115-s1/g4/math#u3',
+          factGroundingSourceId: '115-s1/g3/math#u5',
         },
       ],
     };
@@ -229,7 +229,7 @@ describe('Papermorph pure-HTML explainer integration', () => {
       />,
     );
 
-    const iframe = screen.getByTitle(/第3章 角度 互動解說/) as HTMLIFrameElement;
+    const iframe = screen.getByTitle(/第5章 角與形狀 互動解說/) as HTMLIFrameElement;
     expect(iframe.getAttribute('src')).toContain('papermorph/universal/');
     const postSpy = vi.spyOn(iframe.contentWindow!, 'postMessage');
 
@@ -240,7 +240,7 @@ describe('Papermorph pure-HTML explainer integration', () => {
         type: 'INIT_LESSON_PAYLOAD',
         payload: expect.objectContaining({
           lessonPayload: expect.objectContaining({
-            stageId: '115-s1-g4-math-u3',
+            stageId: '115-s1-g3-math-u5',
             has3DScene: true,
           }),
         }),

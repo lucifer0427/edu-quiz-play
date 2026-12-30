@@ -3,7 +3,7 @@
 > 定位：吸收 [DozenTwelve/Papermorph](https://github.com/DozenTwelve/Papermorph)（MIT 授權）的「節拍動畫＋互動操作」教學方法論，改以自研極簡共用引擎（**零 MP3、零影片、零外部託管**）打造可 100% 離線運作的純 HTML 互動解說頁，強化臺灣國小 108 課綱微課程理解力，同時兼顧雙站台純靜態部署與既有認知負荷防禦原則。
 > 關聯文件：[課程教學模組實作計畫](./lesson-module-plan.md)、[教育品質與評量精準度精進計畫](./pedagogical-refinement-plan.md)、[AGENTS.md](../AGENTS.md)
 > 更新日期：2026-12-30
-> 狀態：兩波純 HTML 互動解說（共 6 單元、4 科目、5 大共用積木）與地圖總覽篩選已全數完成
+> 狀態：雙層混合架構（**通用純 HTML 引擎 1,001／1,001 堂課 100% 覆蓋＋30 個客製旗艦互動單元**、19 種視覺模板與 5 大共用積木）與跨年級「精選旗艦互動」總覽已全數上線（`CACHE_NAME=edu-quiz-play-v35`）
 
 ---
 
@@ -20,42 +20,36 @@
 
 ---
 
-## 二、整體架構與資料流
+## 二、整體架構與資料流（雙層混合架構）
 
 ```text
 edu-quiz-play（React 19 + Vite SPA，雙站台：GitHub Pages /edu-quiz-play/ & Cloudflare Workers /）
 │
 ├── [地圖探索] WorldMap.tsx + CurriculumFilterBar.tsx
-│     ├── StageCard.tsx 顯示「✨ 附互動解說」／「✓ 已學互動解說」徽章
-│     └── 「僅看互動解說 (N)」切換跨年級／跨學期／跨科總覽（InteractiveExplainerList.tsx）
+│     ├── StageCard.tsx 區分「✨ 旗艦互動解說」（紫底，Tier 2）與「附互動解說／附互動解說·3D」（藍底，Tier 1）
+│     └── 「精選旗艦互動 (30)」切換跨年級／跨學期／跨科總覽（InteractiveExplainerList.tsx）
 │
-├── [入口] AppViewRouter.tsx ──► LessonPlayer.tsx（支援單課 defaultZhuyin 獨立預設開啟）
+├── [入口] AppViewRouter.tsx ──► LessonPlayer.tsx（resolveInteractiveExplainer 雙層分流）
 │     │
-│     ├─► 查詢靜態索引 src/data/curriculum/papermorphManifest.json（依 stageId 精準對應，含年級／學期／科目）
+│     ├─► 【Tier 2：客製旗艦互動解說】（30 單元，登記於 papermorphManifest.json）
+│     │     └── <iframe src="${BASE_URL}papermorph/${slug}/">（專屬動畫實驗室＋分類檢查點）
 │     │
-│     ├─► 【互動解說模式】（命中 manifest 且未手動切回卡片版）
-│     │     ├── 外層 React 外框：保留返回地圖、注音開關、慢速／自動朗讀偏好、「切回簡潔卡片版」切換鈕
-│     │     ├── 內層隔離 <iframe src="${BASE_URL}papermorph/${slug}/">
-│     │     │     ├── 自研極簡共用引擎：public/papermorph/lib/
-│     │     │     │     ├── theme-tw.css         （明亮護眼主題、44px 觸控、>=14px 內文、注音防裁切樣式）
-│     │     │     │     ├── bridge.js            （嚴格 origin 校驗 postMessage、Web Audio 輕音效、錯誤回報）
-│     │     │     │     ├── primitives.js        （5 大教學積木：滑桿、開關、分類、熱點探索、SVG 補間）
-│     │     │     │     └── explainer-core.js    （4–6 拍步進狀態機、自動播放、鍵盤快捷鍵、安全 DOM 注音渲染）
-│     │     │     └── 單元章節：public/papermorph/<slug>/index.html + chapter.js（嚴禁 inline <script>）
-│     │     └── postMessage 雙向協定（嚴格校驗 event.origin === window.location.origin & event.source）
-│     │           ├── Parent → Child: INIT_PREFS | PREFS_UPDATE | ZHUYIN_DATA
-│     │           └── Child → Parent: READY | RESIZE | PROGRESS | SPEAK_TEXT | STOP_SPEECH |
-│     │                               REQUEST_ZHUYIN | CHECKPOINT_RESULT | COMPLETED |
-│     │                               REQUEST_START_QUIZ | REQUEST_EXIT_COMPLETED |
-│     │                               REQUEST_SKIP_TO_QUIZ | RUNTIME_ERROR
+│     ├─► 【Tier 1：通用純 HTML 互動解說引擎】（全站其餘課綱關卡，1,001／1,001 堂課 100% 覆蓋）
+│     │     ├── <iframe src="${BASE_URL}papermorph/universal/">（68.8 KB，支援全部 19 種 visualSpec.templateId）
+│     │     ├── stage-math.js（6 模板）、stage-science.js（7 模板）、stage-concept.js（6 模板）
+│     │     ├── 3D 關卡（27 堂）提供「開啟 3D 立體模型」一鍵交接回 React Three.js 立體觀察
+│     │     └── 本土語辭典連結經父層白名單（sutian.moe.edu.tw / hakka.dict.edu.tw）安全開啟
 │     │
-│     └─► 【React 原生簡潔卡片模式】（其餘單元＋手動切換／離線 503／逾時自動降級備援）
+│     ├─► 共用引擎：public/papermorph/lib/（libJs 36.8 KB <= 40 KB，零 inline <script>、零 innerHTML）
+│     │     └── postMessage 協定新增：INIT_LESSON_PAYLOAD | REQUEST_OPEN_3D | OPEN_EXTERNAL_LINK
+│     │
+│     └─► 【React 原生簡潔卡片模式】（手動切換／離線 503／逾時自動降級備援）
 │
 └── [製作規範與三層 QA 防線]
       ├── .agents/skills/edu-quiz-explainer/SKILL.md   （單元腳本規劃、5 大積木、注音註冊、CSP 與 QA 規範）
-      ├── scripts/validate-explainers.mjs              （掛入 npm run build：第 15 道靜態防呆與 _headers 疊加模擬）
-      ├── src/components/__tests__/PapermorphLessonFrame.test.tsx  （Vitest 橋接／徽章／defaultZhuyin／降級測試）
-      └── e2e/qa-guardrails.spec.ts                    （Playwright 五視口、總覽篩選、6 單元互動、注音防裁切、503 降級）
+      ├── scripts/validate-explainers.mjs              （第 15 道靜態防呆、_headers 疊加模擬、100% 模板覆蓋驗證）
+      ├── src/components/__tests__/PapermorphLessonFrame.test.tsx  （Vitest 雙層分流／3D／白名單／降級測試）
+      └── e2e/qa-guardrails.spec.ts                    （Playwright 7 支測試涵蓋五視口、旗艦、通用＋3D 交接與 503 降級）
 ```
 
 ---
@@ -74,34 +68,35 @@ edu-quiz-play（React 19 + Vite SPA，雙站台：GitHub Pages /edu-quiz-play/ &
 5. **`svgAnim`**：`svgEl` 宣告式建立 SVG、`animateValue` 平滑補間（遵循 `prefers-reduced-motion`）、`clearEl` 安全清空。
 
 ### 3.3 注音即時同步（`REQUEST_ZHUYIN` → `ZHUYIN_DATA`）
-- 頂部外框「注音：開／關」直接控制 `iframe` 內部文字；標記 `defaultZhuyin: true` 的低年級單元會於進入時自動開啟注音，但保留獨立 `sessionZhuyin` 狀態避免覆寫高年級全域偏好。
-- `iframe` 不重複載入 `zhuyinDict.json`（省體積）：需要顯示注音時透過 `REQUEST_ZHUYIN` 將各段落純文字送交父層，父層以既有 [`zhuyinRuby.ts`](../src/utils/zhuyinRuby.ts) 轉換後回傳 `RubySegment[]`，`explainer-core.js` 以 `document.createElement` 安全建立 `<ruby>/<rt>`（**零 `innerHTML`**，徹底防範 XSS 與簡體注音落差），並於標題（`H1`–`H6`）同步維護 `aria-label` 保持無障礙名稱完整。
+- 頂部外框「注音：開／關」直接控制 `iframe` 內部文字；一年級與標記 `defaultZhuyin: true` 的低年級單元會於進入時自動開啟注音，並保留獨立 `sessionZhuyin` 狀態避免覆寫高年級全域偏好。
+- `iframe` 不重複載入 `zhuyinDict.json`（省體積）：透過 `REQUEST_ZHUYIN` 送交父層轉換後回傳 `RubySegment[]`，以 `document.createElement` 安全建立 `<ruby>/<rt>`（**零 `innerHTML`**），標題同步維護 `aria-label`。
 
 ### 3.4 三大生產防呆（必守紅線）
-1. **[`public/_headers`](../public/_headers)**：`/*` 加入 `frame-src 'self'`；`/papermorph/*` **必須使用 Cloudflare `! X-Frame-Options` 與 `! Content-Security-Policy` detach 語法**（`!` 後須加一個空白），移除上層 `DENY`／`frame-ancestors 'none'` 後再設定 `SAMEORIGIN` 與 `frame-ancestors 'self'`，避免標頭疊加導致瀏覽器擋掉 iframe；全程零 inline `<script>`，維持 `script-src 'self'`。
-2. **[`public/sw.js`](../public/sw.js)**：獨立攔截 `/papermorph/`（採 network-first＋寫入快取），離線且未快取時回傳 **`503`**（**禁止**回退 `./index.html` 避免「站中站」巢狀），觸發 `PapermorphLessonFrame` 自動降級回 React 卡片版；目前 `CACHE_NAME` 同步遞增為 `edu-quiz-play-v30`。
-3. **雙站台子路徑安全**：前端一律查表 `papermorphManifest.json` 並以 `${import.meta.env.BASE_URL}papermorph/${slug}/`（`/` 結尾，避免 Cloudflare Workers 307 轉址）載入；解說頁內所有資源一律採**相對路徑**（`../lib/...`、`./chapter.js`），相容 GitHub Pages（`/edu-quiz-play/`）與 Cloudflare Workers（`/`）。
+1. **[`public/_headers`](../public/_headers)**：`/*` 加入 `frame-src 'self'`；`/papermorph/*` 使用 `! X-Frame-Options` 與 `! Content-Security-Policy` detach 語法，確保單一 `SAMEORIGIN` 與 `frame-ancestors 'self'`；全程零 inline `<script>`。
+2. **[`public/sw.js`](../public/sw.js)**：獨立攔截 `/papermorph/`（network-first＋快取），離線未快取回傳 **`503`**（禁止回退 `./index.html`）；目前 `CACHE_NAME` 為 `edu-quiz-play-v35`。
+3. **雙站台子路徑安全**：前端一律查表並以 `${import.meta.env.BASE_URL}papermorph/${slug}/`（`/` 結尾，避免 Workers 307 轉址）載入；解說頁內所有資源一律採相對路徑。
 
 ### 3.5 自動化靜態護欄（`scripts/validate-explainers.mjs`）
 已掛入 `npm run build`（`npm run audit:explainers`）：
-- 驗證 `papermorphManifest.json` Schema（含 `academicYear`、`grade`、`semester`、`subjectId`、`defaultZhuyin`）、無重複 `stageId`/`slug`、所有 `stageId` 存在於 `src/data/curriculum/lessons/`。
-- 驗證 `public/papermorph/lib/` 與每個章節的 `index.html`、`chapter.js` 實體存在。
-- 掃描 `public/papermorph/` 所有檔案：**零簡體字**、**零 inline `<script>`**、**零 `/` 開頭硬編碼資源路徑**、**零 `U+FFFD`／`TODO`／`FIXME`／`NaN`**。
-- **模擬 Cloudflare Workers `_headers` 疊加順序與 `! ` detach 解析**：驗證 `/` 僅有單一 `DENY`、`/papermorph/*` 僅有單一 `SAMEORIGIN` 與 `frame-ancestors 'self'` 且無重複安全標頭。
-- 體積預算護欄：單章目錄 `<= 300 KB`、共用 `lib/` 總 JS `<= 40 KB`。
+- 驗證 `papermorphManifest.json` Schema、實體檔案存在性、無重複 `stageId`/`slug`。
+- 掃描 `public/papermorph/` 所有檔案：**零簡體字**、**零 inline `<script>`**、**零 `/` 開頭絕對路徑**、**零 `U+FFFD`／`TODO`／`FIXME`／`NaN`**。
+- 模擬 Cloudflare Workers `_headers` 疊加順序與 `! ` detach 解析（驗證 `/`、旗艦與 `/papermorph/universal/`）。
+- 驗證通用引擎檔案完整性、體積預算（`universal <= 120 KB`、`lib/*.js <= 40 KB`、單章 `<= 300 KB`）與 **100%（19/19）`visualSpec.templateId` 渲染器覆蓋**。
 
 ---
 
-## 四、已實作互動解說單元（共 6 單元，涵蓋 4 科目與 3 種格式）
+## 四、已實作客製旗艦互動解說（共 30 單元，涵蓋 1–6 年級、6 科目）
 
-| 科目 | 格式 | `stageId` | 目錄 `slug` | 互動拍數設計 |
-| --- | --- | --- | --- | --- |
-| **數學（六上）** | `lesson` | `115-s1-g6-math-u7` | `g6-math-circle-area` | 5 拍：半徑直覺 → 切拼長方形滑桿 → 公式推導 → 扇形滑桿 → 4 卡分類檢查點 |
-| **自然（六上）** | `lesson` | `115-s1-g6-science-u2-l2` | `g6-science-heat-transfer` | 5 拍：導熱賽跑 → 試管對流逆轉 → 營火與真空輻射 → 三機制總表 → 6 卡分類檢查點 |
-| **數學（五下）** | `lesson` | `115-s2-g5-math-u8` | `g5-math-ratio-percent` | 5 拍：百格比率板 → 打折 vs. off 雙滑桿 → 加二成五避錯 → 整除擴分換算 → 4 卡分類檢查點 |
-| **自然（六上）** | `lesson` | `115-s1-g6-science-u4-l2` | `g6-science-electromagnet` | 5 拍：磨漆通斷電 → 磁極反轉 → 圈數與軟鐵棒強弱 → 電磁鐵比較 → 6 卡分類檢查點 |
-| **社會（五下）** | `explore` | `115-s2-g5-social-u2-l2` | `g5-social-treaty-ports` | 5 拍：四大通商口岸熱點地圖 → 北茶南糖樟腦地圖 → 馬偕／馬雅各／巴克禮 → 影響總表 → 6 卡史實檢查點 |
-| **國語（一上）** | `picture-book` | `115-s1-g1-mandarin-u1-l4` | `g1-mandarin-find-words` | 4 拍（`defaultZhuyin: true`）：公園找一找象形字 → 部首變身家族 → 日與目比一比 → 6 詞歸類檢查點 |
+| 批次 | 涵蓋年級與科目 | 已上線 `slug`（對應 `stageId`） |
+| --- | --- | --- |
+| **先導＋前兩波（6 單元）** | 六上數學、六上自然、五下數學、五下社會、一上國語 | `g6-math-circle-area`、`g6-science-heat-transfer`、`g5-math-ratio-percent`、`g6-science-electromagnet`、`g5-social-treaty-ports`、`g1-mandarin-find-words` |
+| **Wave A（6 單元）** | 六上數學×2、六下自然、五上自然、五上社會、二上國語 | `g6-math-fraction-div`、`g6-math-speed`、`g6-science-lever`、`g5-science-acid-base`、`g5-social-age-of-discovery`、`g2-mandarin-dictionary` |
+| **Wave B（6 單元）** | 四上數學×2、四下數學、四上自然×2、四上社會 | `g4-math-angles`、`g4-math-two-step`、`g4-math-volume`、`g4-science-circuit`、`g4-science-sound`、`g4-social-read-map` |
+| **Wave C（6 單元）** | 三上數學、三下數學、三上自然×3、三上英語 | `g3-math-fractions`、`g3-math-two-step`、`g3-science-magnet`、`g3-science-dissolve`、`g3-science-plant`、`g3-english-birthday` |
+| **Wave D（6 單元）** | 一上數學、二上數學、二下數學、一上國語、二上生活、一上生活 | `g1-math-clock`、`g2-math-within-200`、`g2-math-within-1000`、`g1-mandarin-hand-in-hand`、`g2-life-protect-trees`、`g1-life-school-day` |
+
+> 其餘 **971 堂課**全部自動由 `public/papermorph/universal/` 通用純 HTML 引擎驅動，達成全站 **1,001／1,001 堂課（100%）** 均支援離線互動解說！
+
 
 ---
 
