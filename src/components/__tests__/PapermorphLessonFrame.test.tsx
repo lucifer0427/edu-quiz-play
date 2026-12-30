@@ -89,7 +89,7 @@ describe('Papermorph pure-HTML explainer integration', () => {
     const iframe = screen.getByTitle(/圓面積與扇形面積 互動解說/) as HTMLIFrameElement;
     expect(iframe).toBeInTheDocument();
     expect(iframe.getAttribute('src')).toContain(
-      'papermorph/g6-math-circle-area/index.html',
+      'papermorph/g6-math-circle-area/',
     );
     expect(iframe.getAttribute('sandbox')).toBe('allow-scripts allow-same-origin');
 

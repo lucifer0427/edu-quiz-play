@@ -396,10 +396,18 @@ test.describe('EduQuiz Play QA Guardrails', () => {
     const origin = new URL(baseURL ?? 'http://127.0.0.1:4173').origin;
     const errors: string[] = [];
     let sawExplainer503 = false;
+    const isMathExplainerUrl = (u: string | URL) => {
+      try {
+        const parsed = typeof u === 'string' ? new URL(u) : u;
+        return parsed.pathname.endsWith('/papermorph/g6-math-circle-area/');
+      } catch {
+        return false;
+      }
+    };
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('response', (res) => {
       const url = res.url();
-      if (url.includes('/papermorph/g6-math-circle-area/index.html') && res.status() === 503) {
+      if (isMathExplainerUrl(url) && res.status() === 503) {
         sawExplainer503 = true;
         return;
       }
@@ -413,8 +421,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
     await waitForHomeReady(page);
     await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
 
-    const routePattern = '**/papermorph/g6-math-circle-area/index.html';
-    await context.route(routePattern, (route) =>
+    await context.route(isMathExplainerUrl, (route) =>
       route.abort('internetdisconnected'),
     );
 
@@ -435,7 +442,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       expect(sawExplainer503).toBe(true);
       expect(errors).toEqual([]);
     } finally {
-      await context.unroute(routePattern);
+      await context.unroute(isMathExplainerUrl);
     }
   });
 });

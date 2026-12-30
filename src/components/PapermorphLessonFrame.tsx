@@ -66,7 +66,7 @@ export function PapermorphLessonFrame({
 
   const baseUrl = import.meta.env.BASE_URL || '/';
   const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-  const iframeSrc = `${normalizedBase}papermorph/${entry.slug}/index.html`;
+  const iframeSrc = `${normalizedBase}papermorph/${entry.slug}/`;
 
   const postToFrame = (type: string, payload: Record<string, unknown>) => {
     const win = iframeRef.current?.contentWindow;

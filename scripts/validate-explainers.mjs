@@ -165,15 +165,110 @@ for (const file of allExplainerFiles) {
   }
 }
 
-// 4. Verify public/_headers permits same-origin framing of /papermorph/*
+// 4. Simulate Cloudflare Workers _headers evaluation (additive rules, UTF-8 byte order, '! ' detach syntax)
+function parseCfHeaders(text) {
+  const blocks = [];
+  let current = null;
+  const lines = text.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i += 1) {
+    const raw = lines[i];
+    const trimmed = raw.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    if (!/^\s/.test(raw)) {
+      current = { pattern: trimmed, entries: [] };
+      blocks.push(current);
+      continue;
+    }
+    if (!current) {
+      errors.push(`public/_headers 第 ${i + 1} 行缺少路徑樣式標題：${trimmed}`);
+      continue;
+    }
+    if (trimmed.startsWith('!')) {
+      if (!/^!\s+\S+$/.test(trimmed)) {
+        errors.push(`public/_headers 第 ${i + 1} 行 detach 語法錯誤（"!" 後必須加一個空白）：${trimmed}`);
+      } else {
+        current.entries.push({ detach: true, name: trimmed.slice(1).trim().toLowerCase() });
+      }
+      continue;
+    }
+    const colonIdx = trimmed.indexOf(':');
+    if (colonIdx <= 0) {
+      errors.push(`public/_headers 第 ${i + 1} 行標頭格式錯誤（缺少冒號）：${trimmed}`);
+      continue;
+    }
+    const name = trimmed.slice(0, colonIdx).trim().toLowerCase();
+    const value = trimmed.slice(colonIdx + 1).trim();
+    current.entries.push({ detach: false, name, value });
+  }
+  return blocks;
+}
+
+function matchCfPattern(pattern, targetPath) {
+  const escaped = pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
+  return new RegExp(`^${escaped}$`).test(targetPath);
+}
+
+function evalCfHeaders(blocks, targetPath) {
+  const enc = new TextEncoder();
+  const matched = blocks
+    .filter((b) => matchCfPattern(b.pattern, targetPath))
+    .sort((a, b) => {
+      const ba = enc.encode(a.pattern);
+      const bb = enc.encode(b.pattern);
+      const len = Math.min(ba.length, bb.length);
+      for (let i = 0; i < len; i += 1) {
+        if (ba[i] !== bb[i]) return ba[i] - bb[i];
+      }
+      return ba.length - bb.length;
+    });
+  const headers = new Map();
+  for (const block of matched) {
+    for (const entry of block.entries) {
+      if (entry.detach) {
+        headers.delete(entry.name);
+      } else {
+        const list = headers.get(entry.name) ?? [];
+        list.push(entry.value);
+        headers.set(entry.name, list);
+      }
+    }
+  }
+  return headers;
+}
+
 const headersPath = path.join(ROOT, 'public', '_headers');
 if (fs.existsSync(headersPath)) {
   const headersTxt = fs.readFileSync(headersPath, 'utf8');
-  if (!headersTxt.includes("frame-src 'self'")) {
-    errors.push("public/_headers 缺少 frame-src 'self'，將阻擋同源互動解說 iframe");
+  const blocks = parseCfHeaders(headersTxt);
+
+  const rootHeaders = evalCfHeaders(blocks, '/');
+  const rootXfo = rootHeaders.get('x-frame-options') ?? [];
+  const rootCsp = rootHeaders.get('content-security-policy') ?? [];
+  if (rootXfo.length !== 1 || rootXfo[0] !== 'DENY') {
+    errors.push(`public/_headers 根路徑 "/" 的 X-Frame-Options 應僅為 ["DENY"]，實際：${JSON.stringify(rootXfo)}`);
   }
-  if (!headersTxt.includes('/papermorph/*') || !headersTxt.includes('SAMEORIGIN')) {
-    errors.push('public/_headers 缺少 /papermorph/* SAMEORIGIN 覆寫區塊');
+  if (rootCsp.length !== 1 || !rootCsp[0].includes("frame-src 'self'") || !rootCsp[0].includes("frame-ancestors 'none'")) {
+    errors.push(`public/_headers 根路徑 "/" 的 CSP 須為單一標頭且同時含 frame-src 'self' 與 frame-ancestors 'none'，實際：${JSON.stringify(rootCsp)}`);
+  }
+
+  const expHeaders = evalCfHeaders(blocks, '/papermorph/g6-math-circle-area/');
+  const expXfo = expHeaders.get('x-frame-options') ?? [];
+  const expCsp = expHeaders.get('content-security-policy') ?? [];
+  if (expXfo.length !== 1 || expXfo[0] !== 'SAMEORIGIN') {
+    errors.push(`public/_headers "/papermorph/g6-math-circle-area/" 的 X-Frame-Options 應僅為 ["SAMEORIGIN"]（不可疊加 DENY），實際：${JSON.stringify(expXfo)}`);
+  }
+  if (
+    expCsp.length !== 1 ||
+    !expCsp[0].includes("frame-ancestors 'self'") ||
+    expCsp[0].includes("frame-ancestors 'none'")
+  ) {
+    errors.push(`public/_headers "/papermorph/g6-math-circle-area/" 的 CSP 須為單一標頭、含 frame-ancestors 'self' 且不可含 frame-ancestors 'none'，實際：${JSON.stringify(expCsp)}`);
+  }
+  for (const hName of ['x-content-type-options', 'referrer-policy', 'permissions-policy']) {
+    const vals = expHeaders.get(hName) ?? [];
+    if (vals.length > 1) {
+      errors.push(`public/_headers "/papermorph/g6-math-circle-area/" 的標頭 ${hName} 發生重複疊加（${vals.length} 筆）`);
+    }
   }
 }
 
