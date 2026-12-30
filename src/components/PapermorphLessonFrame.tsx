@@ -1,13 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import type { InteractiveExplainerEntry } from '../data/curriculum/papermorphManifest';
+import type { LessonScene } from '../types/lesson';
 import {
   annotateToRubySegments,
   loadZhuyinDict,
   type RubySegment,
 } from '../utils/zhuyinRuby';
 
+export interface UniversalExplainerPayload {
+  stageId: string;
+  stageTitle: string;
+  subjectId: string;
+  grade: number;
+  isLocalLanguage: boolean;
+  has3DScene: boolean;
+  scenes: LessonScene[];
+}
+
 export interface PapermorphLessonFrameProps {
   entry: InteractiveExplainerEntry;
+  lessonPayload?: UniversalExplainerPayload;
   alreadyCompleted: boolean;
   showZhuyin: boolean;
   speechSlowMode: boolean;
@@ -16,15 +28,35 @@ export interface PapermorphLessonFrameProps {
   onCompleteAndStartQuiz: () => void;
   onCompleteAndExit: () => void;
   onSkipToQuizWithoutReward?: () => void;
+  onOpen3DScene?: () => void;
   onFallbackToCard: (reason: string) => void;
 }
 
 const READY_TIMEOUT_MS = 4500;
 const MIN_FRAME_HEIGHT = 480;
 const MAX_FRAME_HEIGHT = 2400;
+const ALLOWED_EXTERNAL_ORIGINS = new Set([
+  'https://sutian.moe.edu.tw',
+  'https://hakka.dict.edu.tw',
+]);
+
+function openWhitelistedExternalUrl(rawUrl: string): void {
+  try {
+    const parsed = new URL(rawUrl);
+    if (
+      parsed.protocol === 'https:' &&
+      ALLOWED_EXTERNAL_ORIGINS.has(parsed.origin)
+    ) {
+      window.open(parsed.href, '_blank', 'noopener,noreferrer');
+    }
+  } catch {
+    // 忽略無效網址
+  }
+}
 
 export function PapermorphLessonFrame({
   entry,
+  lessonPayload,
   alreadyCompleted,
   showZhuyin,
   speechSlowMode,
@@ -33,6 +65,7 @@ export function PapermorphLessonFrame({
   onCompleteAndStartQuiz,
   onCompleteAndExit,
   onSkipToQuizWithoutReward,
+  onOpen3DScene,
   onFallbackToCard,
 }: PapermorphLessonFrameProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -42,6 +75,7 @@ export function PapermorphLessonFrame({
   const fellBackRef = useRef(false);
 
   const callbacksRef = useRef({
+    lessonPayload,
     alreadyCompleted,
     showZhuyin,
     speechSlowMode,
@@ -50,9 +84,11 @@ export function PapermorphLessonFrame({
     onCompleteAndStartQuiz,
     onCompleteAndExit,
     onSkipToQuizWithoutReward,
+    onOpen3DScene,
     onFallbackToCard,
   });
   callbacksRef.current = {
+    lessonPayload,
     alreadyCompleted,
     showZhuyin,
     speechSlowMode,
@@ -61,6 +97,7 @@ export function PapermorphLessonFrame({
     onCompleteAndStartQuiz,
     onCompleteAndExit,
     onSkipToQuizWithoutReward,
+    onOpen3DScene,
     onFallbackToCard,
   };
 
@@ -112,6 +149,14 @@ export function PapermorphLessonFrame({
         isReadyRef.current = true;
         setIsReady(true);
         window.clearTimeout(timer);
+        if (cb.lessonPayload) {
+          postToFrame('INIT_LESSON_PAYLOAD', {
+            lessonPayload: cb.lessonPayload,
+            alreadyCompleted: cb.alreadyCompleted,
+            showZhuyin: cb.showZhuyin,
+            speechSlowMode: cb.speechSlowMode,
+          });
+        }
         postToFrame('INIT_PREFS', {
           alreadyCompleted: cb.alreadyCompleted,
           showZhuyin: cb.showZhuyin,
@@ -176,6 +221,18 @@ export function PapermorphLessonFrame({
         return;
       }
 
+      if (data.type === 'REQUEST_OPEN_3D') {
+        cb.onStopSpeech();
+        cb.onOpen3DScene?.();
+        return;
+      }
+
+      if (data.type === 'OPEN_EXTERNAL_LINK') {
+        const url = String(payload.url ?? '').trim();
+        if (url) openWhitelistedExternalUrl(url);
+        return;
+      }
+
       if (data.type === 'RUNTIME_ERROR') {
         triggerFallback('互動解說發生暫時錯誤，已自動切回簡潔卡片版。');
       }
@@ -186,7 +243,7 @@ export function PapermorphLessonFrame({
       window.clearTimeout(timer);
       window.removeEventListener('message', handleMessage);
     };
-  }, [entry.slug]);
+  }, [entry.slug, entry.stageId]);
 
   useEffect(() => {
     if (!isReady) return;
@@ -244,3 +301,4 @@ export function PapermorphLessonFrame({
     </div>
   );
 }
+

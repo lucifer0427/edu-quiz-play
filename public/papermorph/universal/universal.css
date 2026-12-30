@@ -1,0 +1,340 @@
+/* 通用純 HTML 互動解說引擎樣式（補充 ../lib/theme-tw.css） */
+.univ-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 280px;
+  padding: 24px;
+  text-align: center;
+  color: #334155;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.univ-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.univ-chunk-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 44px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.univ-chunk-card:hover {
+  background: #f0f9ff;
+  border-color: #38bdf8;
+}
+
+.univ-chunk-card.is-checked {
+  background: #ecfdf5;
+  border-color: #34d399;
+  color: #065f46;
+}
+
+.univ-chunk-meta {
+  font-size: 12px;
+  font-weight: 900;
+  color: #0369a1;
+}
+
+.univ-analogy {
+  border-radius: 14px;
+  border: 2px solid #fcd34d;
+  background: #fffbeb;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #78350f;
+}
+
+.univ-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.univ-compare-col {
+  border-radius: 14px;
+  border: 2px solid #bae6fd;
+  background: #ffffff;
+  padding: 12px;
+}
+
+.univ-compare-col.is-right {
+  border-color: #6ee7b7;
+  background: #f0fdf4;
+}
+
+.univ-compare-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.univ-compare-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.univ-phrase-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2px solid #c4b5fd;
+  background: #ffffff;
+}
+
+.univ-phrase-head {
+  font-size: 16px;
+  font-weight: 900;
+  color: #4c1d95;
+}
+
+.univ-phrase-sub {
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.univ-phrase-mean {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0369a1;
+}
+
+.univ-phrase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.univ-worked-panel {
+  border-radius: 16px;
+  border: 2px solid #bae6fd;
+  background: #f0f9ff;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.univ-worked-panel.is-trap {
+  border-color: #fda4af;
+  background: #fff1f2;
+}
+
+.univ-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.univ-step-item.is-active {
+  border-color: #0284c7;
+  background: #e0f2fe;
+}
+
+.univ-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.univ-problem-box {
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.univ-answer-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #d1fae5;
+  border: 1.5px solid #34d399;
+  color: #065f46;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.univ-warmup-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.univ-opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+.univ-opt-btn:hover:not(:disabled) {
+  border-color: #38bdf8;
+  background: #f0f9ff;
+}
+
+.univ-opt-btn.is-correct {
+  border-color: #059669;
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.univ-opt-btn.is-wrong {
+  border-color: #e11d48;
+  background: #ffe4e6;
+  color: #9f1239;
+}
+
+.univ-opt-btn.is-eliminated {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.univ-opt-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  font-size: 13px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.univ-feedback {
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.univ-feedback.is-ok {
+  border: 2px solid #34d399;
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.univ-feedback.is-err {
+  border: 2px solid #fda4af;
+  background: #ffe4e6;
+  color: #9f1239;
+}
+
+.univ-3d-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.univ-3d-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: 16px;
+  border: 2px solid #4f46e5;
+  background: #6366f1;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #3730a3;
+}
+
+.univ-3d-cta:hover {
+  background: #4f46e5;
+}
+
+.univ-label-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.univ-label-chip {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #bae6fd;
+  background: #f0f9ff;
+  color: #0c4a6e;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.univ-label-chip:hover {
+  background: #e0f2fe;
+}

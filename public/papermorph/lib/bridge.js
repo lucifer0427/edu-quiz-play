@@ -126,6 +126,14 @@
     }
   }
 
+  function openExternal(url) {
+    post('OPEN_EXTERNAL_LINK', { url: String(url || '') });
+  }
+
+  function open3D() {
+    post('REQUEST_OPEN_3D', {});
+  }
+
   window.EduExplainerBridge = {
     post: post,
     onMessage: onMessage,
@@ -133,6 +141,9 @@
     speak: speak,
     stopSpeech: stopSpeech,
     reportResize: reportResize,
+    openExternal: openExternal,
+    open3D: open3D,
     sfx: sfx,
   };
 })();
+

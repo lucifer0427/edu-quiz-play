@@ -21,9 +21,12 @@ import {
 } from '../utils/speech';
 import { shuffleOptionsWithIndex } from '../utils/questionUtils';
 import { shouldSuppressZhuyinForQuestion } from '../utils/zhuyinRuby';
-import { findInteractiveExplainer } from '../data/curriculum/papermorphManifest';
+import { resolveInteractiveExplainer } from '../data/curriculum/papermorphManifest';
 import { LessonDiagram } from './lesson-diagrams/LessonDiagram';
-import { PapermorphLessonFrame } from './PapermorphLessonFrame';
+import {
+  PapermorphLessonFrame,
+  type UniversalExplainerPayload,
+} from './PapermorphLessonFrame';
 import { RubyText } from './RubyText';
 import { WorkedExampleSplit } from './WorkedExampleSplit';
 
@@ -71,7 +74,10 @@ export function LessonPlayer({
   onSkipToQuizWithoutReward,
   onExit,
 }: LessonPlayerProps) {
-  const interactiveExplainer = findInteractiveExplainer(stage.id);
+  const interactiveExplainer = useMemo(
+    () => resolveInteractiveExplainer(stage, lesson),
+    [stage, lesson],
+  );
   const usesDefaultZhuyinSession = Boolean(interactiveExplainer?.defaultZhuyin);
   const [sessionZhuyin, setSessionZhuyin] = useState<boolean>(
     usesDefaultZhuyinSession,
@@ -115,6 +121,46 @@ export function LessonPlayer({
   const speechGrade = isLowerGrade ? 2 : 5;
   const isLocalLanguage =
     stage.subjectId === 'minnan' || stage.subjectId === 'hakka';
+  const spatial3DIndex = scenes.findIndex(
+    (s) => s.componentType === 'SPATIAL_3D_SCENE',
+  );
+
+  const universalLessonPayload = useMemo<UniversalExplainerPayload | undefined>(() => {
+    if (!interactiveExplainer || interactiveExplainer.tier !== 'universal') {
+      return undefined;
+    }
+    const shuffledScenes: LessonScene[] = lesson.scenes.map((sc) => {
+      if (sc.componentType !== 'WARMUP_CHECK') return sc;
+      const nextScene: LessonScene = { ...sc };
+      if (sc.warmupChecks && sc.warmupChecks.length > 0) {
+        nextScene.warmupChecks = sc.warmupChecks.map((wc) => {
+          const sh = shuffleOptionsWithIndex(wc.options, wc.answerIndex);
+          return { ...wc, options: sh.options, answerIndex: sh.answerIndex };
+        });
+      }
+      if (sc.warmupCheck) {
+        const sh = shuffleOptionsWithIndex(
+          sc.warmupCheck.options,
+          sc.warmupCheck.answerIndex,
+        );
+        nextScene.warmupCheck = {
+          ...sc.warmupCheck,
+          options: sh.options,
+          answerIndex: sh.answerIndex,
+        };
+      }
+      return nextScene;
+    });
+    return {
+      stageId: stage.id,
+      stageTitle: stage.title,
+      subjectId: stage.subjectId,
+      grade: interactiveExplainer.grade,
+      isLocalLanguage,
+      has3DScene: spatial3DIndex >= 0,
+      scenes: shuffledScenes,
+    };
+  }, [interactiveExplainer, isLocalLanguage, lesson.scenes, spatial3DIndex, stage.id, stage.subjectId, stage.title]);
 
   const activeWarmupList = useMemo(() => {
     const rawList =
@@ -477,7 +523,9 @@ export function LessonPlayer({
 
       {interactiveExplainer && !useCardFallback ? (
         <PapermorphLessonFrame
+          key={`${interactiveExplainer.slug}:${stage.id}`}
           entry={interactiveExplainer}
+          lessonPayload={universalLessonPayload}
           alreadyCompleted={alreadyCompleted}
           showZhuyin={effectiveShowZhuyin}
           speechSlowMode={speechSlowMode}
@@ -486,6 +534,15 @@ export function LessonPlayer({
           onCompleteAndStartQuiz={onCompleteAndStartQuiz}
           onCompleteAndExit={onCompleteAndExit}
           onSkipToQuizWithoutReward={onSkipToQuizWithoutReward}
+          onOpen3DScene={
+            spatial3DIndex >= 0
+              ? () => {
+                  setFallbackNotice(null);
+                  setSceneIndex(spatial3DIndex);
+                  setUseCardFallback(true);
+                }
+              : undefined
+          }
           onFallbackToCard={(reason) => {
             setFallbackNotice(reason);
             setUseCardFallback(true);

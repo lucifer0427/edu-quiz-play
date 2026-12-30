@@ -285,10 +285,70 @@ if (fs.existsSync(headersPath)) {
       errors.push(`public/_headers "/papermorph/g6-math-circle-area/" 的標頭 ${hName} 發生重複疊加（${vals.length} 筆）`);
     }
   }
+  // 驗證 /papermorph/universal/
+  const univHeaders = evalCfHeaders(blocks, '/papermorph/universal/');
+  const univXfo = univHeaders.get('x-frame-options') ?? [];
+  const univCsp = univHeaders.get('content-security-policy') ?? [];
+  if (univXfo.length !== 1 || univXfo[0] !== 'SAMEORIGIN') {
+    errors.push(`public/_headers "/papermorph/universal/" 的 X-Frame-Options 應僅為 ["SAMEORIGIN"]，實際：${JSON.stringify(univXfo)}`);
+  }
+  if (univCsp.length !== 1 || !univCsp[0].includes("frame-ancestors 'self'") || univCsp[0].includes("frame-ancestors 'none'")) {
+    errors.push(`public/_headers "/papermorph/universal/" 的 CSP 須含 frame-ancestors 'self' 且不可含 'none'，實際：${JSON.stringify(univCsp)}`);
+  }
+}
+
+// 5. Validate Tier 1 universal engine files, budget (<= 120 KB), and 100% templateId coverage
+const UNIV_DIR = path.join(PAPERMORPH_ROOT, 'universal');
+const MAX_UNIV_BYTES = 120 * 1024;
+const requiredUnivFiles = [
+  'index.html',
+  'universal.css',
+  'stage-math.js',
+  'stage-science.js',
+  'stage-concept.js',
+  'universal-chapter.js',
+];
+let univBytes = 0;
+let univJsCombined = '';
+for (const name of requiredUnivFiles) {
+  const full = path.join(UNIV_DIR, name);
+  if (!fs.existsSync(full)) {
+    errors.push(`缺少通用互動解說引擎檔案：public/papermorph/universal/${name}`);
+    continue;
+  }
+  univBytes += fs.statSync(full).size;
+  if (name.startsWith('stage-') && name.endsWith('.js')) {
+    univJsCombined += '\n' + fs.readFileSync(full, 'utf8');
+  }
+}
+if (univBytes > MAX_UNIV_BYTES) {
+  errors.push(`通用引擎總體積超過上限（${univBytes} bytes > ${MAX_UNIV_BYTES} bytes）`);
+}
+const usedTemplates = new Set();
+let totalLessonsCount = 0;
+for (const file of walkFiles(LESSONS_DIR)) {
+  if (!file.endsWith('.json')) continue;
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  for (const lesson of data.lessons ?? []) {
+    totalLessonsCount += 1;
+    for (const scene of lesson.scenes ?? []) {
+      const tpl = scene?.visualSpec?.templateId;
+      if (tpl) usedTemplates.add(String(tpl));
+    }
+  }
+}
+const missingTemplates = [];
+for (const tpl of usedTemplates) {
+  if (!new RegExp(`\\b${tpl}\\s*:`).test(univJsCombined)) {
+    missingTemplates.push(tpl);
+  }
+}
+if (missingTemplates.length > 0) {
+  errors.push(`通用引擎缺少以下 visualSpec.templateId 渲染器：${missingTemplates.join(', ')}`);
 }
 
 console.log(
-  `[validate-explainers] chapters=${chapters.length}, libJs=${libJsBytes} bytes, scannedFiles=${allExplainerFiles.length}`,
+  `[validate-explainers] flagships=${chapters.length}, universal=${totalLessonsCount} lessons (${usedTemplates.size} templates, ${univBytes} bytes), libJs=${libJsBytes} bytes, scannedFiles=${allExplainerFiles.length}`,
 );
 
 if (errors.length > 0) {
@@ -300,3 +360,4 @@ if (errors.length > 0) {
 }
 
 console.log('✅ 純 HTML 互動解說稽核通過（0 錯誤）');
+

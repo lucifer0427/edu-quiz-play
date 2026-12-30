@@ -395,8 +395,21 @@
       ro.observe(shell);
     }
 
+    var initPrefs = config.initialPrefs || {};
+    if (typeof initPrefs.alreadyCompleted === 'boolean') {
+      state.alreadyCompleted = initPrefs.alreadyCompleted;
+    }
+    if (typeof initPrefs.speechSlowMode === 'boolean') {
+      state.speechSlowMode = initPrefs.speechSlowMode;
+    }
+    if (typeof initPrefs.showZhuyin === 'boolean') {
+      state.showZhuyin = initPrefs.showZhuyin;
+    }
+
     goTo(0);
-    bridge.post('READY', { slug: config.slug, totalBeats: allBeats.length });
+    if (!config.skipReady) {
+      bridge.post('READY', { slug: config.slug, totalBeats: allBeats.length });
+    }
   }
 
   window.EduExplainerCore = { mount: mount };

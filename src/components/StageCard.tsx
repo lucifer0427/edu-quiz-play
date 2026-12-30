@@ -1,5 +1,5 @@
 import { BookOpen, PenTool, Play, Sparkles, Star, Swords, Zap } from 'lucide-react';
-import { findInteractiveExplainer } from '../data/curriculum/papermorphManifest';
+import { resolveInteractiveExplainer } from '../data/curriculum/papermorphManifest';
 import { SUBJECT_META } from '../data/subjects';
 import type { LessonScript } from '../types/lesson';
 import type { Stage } from '../types/quiz';
@@ -49,33 +49,47 @@ export function StageCard({
   const dynamic = isDynamicStage(stage);
   const questionCount = getStageQuestionCount(stage);
   const hasLesson = Boolean(lesson && onStartLesson);
-  const hasInteractiveExplainer = Boolean(findInteractiveExplainer(stage.id));
+  const resolvedExplainer = resolveInteractiveExplainer(stage, lesson);
+  const isFlagshipExplainer = resolvedExplainer?.tier === 'flagship';
+  const hasInteractiveExplainer = Boolean(resolvedExplainer);
   const hasSpatial3D = Boolean(
     isCuratedLesson &&
       lesson?.scenes.some((s) => s.componentType === 'SPATIAL_3D_SCENE'),
   );
-  const lessonBadgeText = hasInteractiveExplainer
+  const lessonBadgeText = isFlagshipExplainer
     ? lessonCompleted
-      ? '✓ 已學互動解說'
-      : '附互動解說'
-    : lessonCompleted
-      ? '✓ 已學過觀念'
-      : hasSpatial3D
-        ? '附 3D 微課程'
-        : isCuratedLesson
-          ? '附精雕微課程'
-          : '附觀念微課程';
-  const lessonBadgeClass = hasInteractiveExplainer
+      ? '✓ 已學旗艦解說'
+      : '旗艦互動解說'
+    : hasInteractiveExplainer
+      ? lessonCompleted
+        ? '✓ 已學互動解說'
+        : hasSpatial3D
+          ? '附互動解說·3D'
+          : '附互動解說'
+      : lessonCompleted
+        ? '✓ 已學過觀念'
+        : hasSpatial3D
+          ? '附 3D 微課程'
+          : isCuratedLesson
+            ? '附精雕微課程'
+            : '附觀念微課程';
+  const lessonBadgeClass = isFlagshipExplainer
     ? lessonCompleted
       ? 'bg-emerald-100 text-emerald-800'
       : 'bg-violet-100 text-violet-800'
-    : lessonCompleted
-      ? 'bg-emerald-100 text-emerald-800'
-      : hasSpatial3D
-        ? 'bg-indigo-100 text-indigo-800'
-        : isCuratedLesson
-          ? 'bg-sky-100 text-sky-800'
-          : 'bg-sky-100/80 text-sky-700';
+    : hasInteractiveExplainer
+      ? lessonCompleted
+        ? 'bg-emerald-100 text-emerald-800'
+        : hasSpatial3D
+          ? 'bg-indigo-100 text-indigo-800'
+          : 'bg-sky-100 text-sky-800'
+      : lessonCompleted
+        ? 'bg-emerald-100 text-emerald-800'
+        : hasSpatial3D
+          ? 'bg-indigo-100 text-indigo-800'
+          : isCuratedLesson
+            ? 'bg-sky-100 text-sky-800'
+            : 'bg-sky-100/80 text-sky-700';
 
   return (
     <div

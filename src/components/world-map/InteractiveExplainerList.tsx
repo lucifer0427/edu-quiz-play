@@ -120,10 +120,10 @@ export function InteractiveExplainerList({
             </div>
             <div>
               <h3 className="text-xl font-black text-slate-800">
-                精選純 HTML 互動解說（共 {entries.length} 單元）
+                精選旗艦互動解說（共 {entries.length} 單元）
               </h3>
               <p className="mt-0.5 text-xs font-medium text-slate-600">
-                跨年級、跨科目總覽所有可離線互動學習的單元；點「先學觀念」立即開始動手玩實驗。
+                跨年級總覽客製精雕的旗艦互動單元；其餘全站課綱單元也都已內建通用純 HTML 互動解說，點「先學觀念」即可動手玩！
               </p>
             </div>
           </div>

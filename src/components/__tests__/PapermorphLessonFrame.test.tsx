@@ -145,8 +145,8 @@ describe('Papermorph pure-HTML explainer integration', () => {
     expect(onToggleParent).not.toHaveBeenCalled();
   });
 
-  it('StageCard displays interactive explainer badge and gradeContextLabel', () => {
-    render(
+  it('StageCard displays flagship badge for Tier 2 and interactive badge for Tier 1', () => {
+    const { rerender } = render(
       <StageCard
         stage={G5_RATIO_STAGE}
         earnedStars={0}
@@ -156,8 +156,112 @@ describe('Papermorph pure-HTML explainer integration', () => {
         onStartLesson={vi.fn()}
       />,
     );
-    expect(screen.getByText('附互動解說')).toBeInTheDocument();
+    expect(screen.getByText('旗艦互動解說')).toBeInTheDocument();
     expect(screen.getByText('五年級下學期 · 數學')).toBeInTheDocument();
+
+    const univStage: Stage = {
+      ...G5_RATIO_STAGE,
+      id: '115-s1-g4-math-u1',
+      title: '一億以內的數',
+    };
+    rerender(
+      <StageCard
+        stage={univStage}
+        earnedStars={0}
+        lesson={{ ...G6_MATH_LESSON, stageId: univStage.id, lessonId: 'lesson-g4-u1' }}
+        onStartStage={vi.fn()}
+        onStartLesson={vi.fn()}
+      />,
+    );
+    expect(screen.getByText('附互動解說')).toBeInTheDocument();
+  });
+
+  it('universal tier sends INIT_LESSON_PAYLOAD, handles REQUEST_OPEN_3D, and whitelists external links', () => {
+    const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
+    const stage3d: Stage = {
+      id: '115-s1-g4-math-u3',
+      subjectId: 'math',
+      title: '第3章 角度',
+      description: '量角與立體旋轉',
+      difficulty: 'medium',
+      monsterId: 'mathCube',
+      monsterName: '角度守衛',
+      monsterHp: 80,
+      questions: [],
+    };
+    const lesson3d: LessonScript = {
+      ...G6_MATH_LESSON,
+      lessonId: 'lesson-115-s1-g4-math-u3',
+      stageId: stage3d.id,
+      title: stage3d.title,
+      scenes: [
+        {
+          sceneId: 's1',
+          componentType: 'ANCHOR_SCENE',
+          title: '第一幕',
+          narrationText: '認識角度',
+          cognitiveChunks: ['直角 90 度'],
+          factGroundingSourceId: '115-s1/g4/math#u3',
+        },
+        {
+          sceneId: 's2-3d',
+          componentType: 'SPATIAL_3D_SCENE',
+          title: '立體角度觀察',
+          narrationText: '拖曳旋轉模型',
+          cognitiveChunks: ['可自由旋轉'],
+          spatial3dSpec: {
+            modelType: 'ANGLE_SYMMETRY_3D',
+            params: { angle: 90 },
+            allowedControls: ['ORBIT_RESET'],
+          },
+          factGroundingSourceId: '115-s1/g4/math#u3',
+        },
+      ],
+    };
+    render(
+      <LessonPlayer
+        lesson={lesson3d}
+        stage={stage3d}
+        alreadyCompleted={false}
+        onCompleteAndStartQuiz={vi.fn()}
+        onCompleteAndExit={vi.fn()}
+        onExit={vi.fn()}
+      />,
+    );
+
+    const iframe = screen.getByTitle(/第3章 角度 互動解說/) as HTMLIFrameElement;
+    expect(iframe.getAttribute('src')).toContain('papermorph/universal/');
+    const postSpy = vi.spyOn(iframe.contentWindow!, 'postMessage');
+
+    dispatchFromIframe(iframe, 'READY', { slug: 'universal', mode: 'universal' });
+    expect(postSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        source: 'edu-quiz-play',
+        type: 'INIT_LESSON_PAYLOAD',
+        payload: expect.objectContaining({
+          lessonPayload: expect.objectContaining({
+            stageId: '115-s1-g4-math-u3',
+            has3DScene: true,
+          }),
+        }),
+      }),
+      window.location.origin,
+    );
+
+    // 外部連結白名單攔截
+    dispatchFromIframe(iframe, 'OPEN_EXTERNAL_LINK', { url: 'https://evil.example/phish' });
+    expect(openSpy).not.toHaveBeenCalled();
+    dispatchFromIframe(iframe, 'OPEN_EXTERNAL_LINK', { url: 'https://sutian.moe.edu.tw/' });
+    expect(openSpy).toHaveBeenCalledWith(
+      'https://sutian.moe.edu.tw/',
+      '_blank',
+      'noopener,noreferrer',
+    );
+
+    // 開啟 3D 立體模型 → 切換到卡片模式之立體觀察幕
+    dispatchFromIframe(iframe, 'REQUEST_OPEN_3D', {});
+    expect(screen.getByText('立體角度觀察')).toBeInTheDocument();
+    openSpy.mockRestore();
   });
 
   it('mounts iframe by default for mapped stages and supports toggling to card view', () => {

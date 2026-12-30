@@ -197,7 +197,7 @@ export function CurriculumFilterBar({
               }`}
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0" />
-              <span>僅看互動解說 ({interactiveCount})</span>
+              <span>精選旗艦互動 ({interactiveCount})</span>
             </button>
           )}
           {viewMode === 'curriculum' && (

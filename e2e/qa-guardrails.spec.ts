@@ -174,8 +174,11 @@ test.describe('EduQuiz Play QA Guardrails', () => {
         await waitForHomeReady(page);
       }
 
-      // 進入微課程：實測開啟／關閉注音並檢查 <rt> 不裁切
+      // 進入微課程：所有課綱關卡現預設開啟通用純 HTML 互動解說，切換簡潔卡片版複測 React 版 <rt> 與分幕
       await page.getByRole('button', { name: /先學觀念/ }).first().click();
+      const toCardBtn = page.getByRole('button', { name: '切回簡潔卡片版' });
+      await toCardBtn.waitFor({ state: 'visible', timeout: 5000 });
+      await toCardBtn.click();
       await expect(page.getByRole('button', { name: '下一幕' })).toBeVisible();
 
       const zhuyinOffBtn = page.getByRole('button', { name: '注音：關' });
@@ -446,7 +449,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
     }
   });
 
-  test('5. 跨年級「僅看互動解說」總覽＋五下數學（比率與百分率）與六上自然（神奇的電磁鐵）互動驗證', async ({
+  test('5. 跨年級「精選旗艦互動」總覽＋五下數學（比率與百分率）與六上自然（神奇的電磁鐵）互動驗證', async ({
     page,
     baseURL,
   }) => {
@@ -459,9 +462,9 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       await waitForHomeReady(page);
 
       const main = page.locator('main');
-      await main.getByRole('button', { name: /僅看互動解說/ }).click();
-      await expect(main.getByRole('heading', { name: /精選純 HTML 互動解說（共 6 單元）/ })).toBeVisible();
-      await expect(main.getByText('附互動解說').first()).toBeVisible();
+      await main.getByRole('button', { name: /精選旗艦互動/ }).click();
+      await expect(main.getByRole('heading', { name: /精選旗艦互動解說（共 \d+ 單元）/ })).toBeVisible();
+      await expect(main.getByText('旗艦互動解說').first()).toBeVisible();
 
       // 開啟五下數學「第8章 比率與百分率」
       const ratioHeading = main.getByRole('heading', { name: /比率與百分率/ }).first();
@@ -480,7 +483,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       // 返回地圖重新進入總覽，開啟六上自然「2.神奇的電磁鐵」
       await page.getByRole('button', { name: '返回地圖' }).click();
       await waitForHomeReady(page);
-      await main.getByRole('button', { name: /僅看互動解說/ }).click();
+      await main.getByRole('button', { name: /精選旗艦互動/ }).click();
       const emHeading = main.getByRole('heading', { name: /神奇的電磁鐵/ }).first();
       await expect(emHeading).toBeVisible();
       const emCard = emHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
@@ -531,8 +534,8 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       await waitForHomeReady(page);
 
       const main = page.locator('main');
-      await main.getByRole('button', { name: /僅看互動解說/ }).click();
-      await expect(main.getByRole('heading', { name: /精選純 HTML 互動解說（共 6 單元）/ })).toBeVisible();
+      await main.getByRole('button', { name: /精選旗艦互動/ }).click();
+      await expect(main.getByRole('heading', { name: /精選旗艦互動解說（共 \d+ 單元）/ })).toBeVisible();
 
       // 五下社會：開港通商互動地圖熱點探索
       const socHeading = main.getByRole('heading', { name: /開港通商/ }).first();
@@ -552,7 +555,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       // 返回地圖進入總覽，開啟一上國語「第四課找一找」驗證自動預設注音＋熱點找物＋<rt> 零裁切
       await page.getByRole('button', { name: '返回地圖' }).click();
       await waitForHomeReady(page);
-      await main.getByRole('button', { name: /僅看互動解說/ }).click();
+      await main.getByRole('button', { name: /精選旗艦互動/ }).click();
       const g1Heading = main.getByRole('heading', { name: /找一找/ }).first();
       await expect(g1Heading).toBeVisible();
       const g1Card = g1Heading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
@@ -612,4 +615,45 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       tracker.dispose();
     }
   });
+
+  test('7. 第一層通用純 HTML 互動解說引擎：非旗艦關卡渲染與 3D 立體觀察交接', async ({
+    page,
+    baseURL,
+  }) => {
+    const origin = new URL(baseURL ?? 'http://127.0.0.1:4173').origin;
+    const tracker = attachHealthTracker(page, origin);
+
+    try {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      await waitForHomeReady(page);
+
+      const main = page.locator('main');
+      // 切到四年級上學期數學，檢查含 3D 的非旗艦關卡「第3章 角度」走 universal 引擎
+      await main.getByRole('button', { name: '四年級' }).click();
+      await main.getByRole('button', { name: '上學期' }).click();
+      await main.getByRole('button', { name: /數學/ }).click();
+
+      const angleHeading = main.getByRole('heading', { name: /角度/ }).first();
+      await expect(angleHeading).toBeVisible();
+      const angleCard = angleHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      await expect(angleCard.getByText(/附互動解說/)).toBeVisible();
+      await angleCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
+
+      const univIframe = page.locator('iframe[src*="papermorph/universal/"]');
+      await expect(univIframe).toBeVisible();
+      const uFrame = page.frameLocator('iframe[src*="papermorph/universal/"]');
+      await expect(uFrame.getByRole('button', { name: /1\. 看懂原理/ })).toBeVisible();
+      await uFrame.getByRole('button', { name: /立體觀察/ }).click();
+      await uFrame.getByRole('button', { name: /開啟 3D 立體模型/ }).click();
+
+      // 驗證自動切至卡片模式的 3D 立體觀察
+      await expect(page.getByRole('button', { name: '切回互動解說版' })).toBeVisible();
+
+      expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
+    } finally {
+      tracker.dispose();
+    }
+  });
 });
+
