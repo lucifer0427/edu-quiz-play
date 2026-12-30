@@ -71,13 +71,22 @@ export function LessonPlayer({
   onSkipToQuizWithoutReward,
   onExit,
 }: LessonPlayerProps) {
+  const interactiveExplainer = findInteractiveExplainer(stage.id);
+  const usesDefaultZhuyinSession = Boolean(interactiveExplainer?.defaultZhuyin);
+  const [sessionZhuyin, setSessionZhuyin] = useState<boolean>(
+    usesDefaultZhuyinSession,
+  );
   const [localZhuyin, setLocalZhuyin] = useState(
     () => (stage.curriculum?.grade ?? 5) === 1,
   );
-  const effectiveShowZhuyin = showZhuyin ?? localZhuyin;
+  const effectiveShowZhuyin = usesDefaultZhuyinSession
+    ? sessionZhuyin
+    : (showZhuyin ?? localZhuyin);
   const handleToggleZhuyinClick = () => {
     playTap();
-    if (onToggleZhuyin) {
+    if (usesDefaultZhuyinSession) {
+      setSessionZhuyin((prev) => !prev);
+    } else if (onToggleZhuyin) {
       onToggleZhuyin();
     } else {
       setLocalZhuyin((prev) => !prev);
@@ -93,7 +102,6 @@ export function LessonPlayer({
   const [tutorHelpOpen, setTutorHelpOpen] = useState(false);
   const [workedExampleActiveStep, setWorkedExampleActiveStep] =
     useState<number>(0);
-  const interactiveExplainer = findInteractiveExplainer(stage.id);
   const [useCardFallback, setUseCardFallback] = useState(false);
   const [fallbackNotice, setFallbackNotice] = useState<string | null>(null);
   const isInteractiveMode = Boolean(interactiveExplainer && !useCardFallback);
@@ -169,10 +177,11 @@ export function LessonPlayer({
     setWorkedExampleActiveStep(0);
     setUseCardFallback(false);
     setFallbackNotice(null);
+    setSessionZhuyin(Boolean(interactiveExplainer?.defaultZhuyin));
     return () => {
       stopSpeech();
     };
-  }, [lesson.lessonId]);
+  }, [interactiveExplainer?.defaultZhuyin, lesson.lessonId]);
 
   useEffect(() => {
     if (

@@ -460,7 +460,7 @@ test.describe('EduQuiz Play QA Guardrails', () => {
 
       const main = page.locator('main');
       await main.getByRole('button', { name: /僅看互動解說/ }).click();
-      await expect(main.getByRole('heading', { name: /精選純 HTML 互動解說（共 4 單元）/ })).toBeVisible();
+      await expect(main.getByRole('heading', { name: /精選純 HTML 互動解說（共 6 單元）/ })).toBeVisible();
       await expect(main.getByText('附互動解說').first()).toBeVisible();
 
       // 開啟五下數學「第8章 比率與百分率」
@@ -511,6 +511,101 @@ test.describe('EduQuiz Play QA Guardrails', () => {
         await emFrame.locator(`[data-bucket-btn="${catId}"]`).click();
       }
       await expect(emFrame.getByRole('button', { name: /完成學習，進入實戰驗證/ })).toBeVisible();
+
+      expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
+    } finally {
+      tracker.dispose();
+    }
+  });
+
+  test('6. 第二波跨格式互動解說：五下社會（開港通商熱點地圖）與一上國語（預設注音繪本找一找）', async ({
+    page,
+    baseURL,
+  }) => {
+    const origin = new URL(baseURL ?? 'http://127.0.0.1:4173').origin;
+    const tracker = attachHealthTracker(page, origin);
+
+    try {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      await waitForHomeReady(page);
+
+      const main = page.locator('main');
+      await main.getByRole('button', { name: /僅看互動解說/ }).click();
+      await expect(main.getByRole('heading', { name: /精選純 HTML 互動解說（共 6 單元）/ })).toBeVisible();
+
+      // 五下社會：開港通商互動地圖熱點探索
+      const socHeading = main.getByRole('heading', { name: /開港通商/ }).first();
+      await expect(socHeading).toBeVisible();
+      const socCard = socHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      await socCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
+
+      const socFrame = page.frameLocator('iframe[title*="開港通商"]');
+      await expect(socFrame.locator('[data-hotspot-btn="tamsui"]')).toBeVisible();
+      await socFrame.locator('[data-hotspot-btn="anping"]').click();
+      await expect(socFrame.getByText(/南部：安平港（臺南）/)).toBeVisible();
+      await expect(socFrame.getByText(/已探索 2 \/ 4 個重點/)).toBeVisible();
+      await socFrame.getByRole('button', { name: /3\. 醫療與教育/ }).click();
+      await socFrame.getByRole('radio', { name: /南部：馬雅各與巴克禮/ }).click();
+      await expect(socFrame.getByText(/臺灣府城教會報/)).toBeVisible();
+
+      // 返回地圖進入總覽，開啟一上國語「第四課找一找」驗證自動預設注音＋熱點找物＋<rt> 零裁切
+      await page.getByRole('button', { name: '返回地圖' }).click();
+      await waitForHomeReady(page);
+      await main.getByRole('button', { name: /僅看互動解說/ }).click();
+      const g1Heading = main.getByRole('heading', { name: /找一找/ }).first();
+      await expect(g1Heading).toBeVisible();
+      const g1Card = g1Heading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      await g1Card.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
+
+      await expect(page.getByRole('button', { name: '注音：開' })).toBeVisible();
+      const g1IframeHandle = await page.locator('iframe[title*="找一找"]').elementHandle();
+      const g1ContentFrame = await g1IframeHandle?.contentFrame();
+      expect(g1ContentFrame).not.toBeNull();
+      await g1ContentFrame!.waitForSelector('ruby rt');
+
+      const rtClipIssues = await g1ContentFrame!.evaluate(() => {
+        const rubies = Array.from(document.querySelectorAll('ruby'));
+        const issues: string[] = [];
+        for (const ruby of rubies) {
+          const rt = ruby.querySelector('rt');
+          if (!rt) continue;
+          const rtRect = rt.getBoundingClientRect();
+          if (rtRect.width === 0 || rtRect.height === 0) continue;
+          let parent: HTMLElement | null = ruby.parentElement;
+          while (parent && parent !== document.body) {
+            const st = window.getComputedStyle(parent);
+            if (st.overflowY === 'hidden' || st.overflowY === 'clip') {
+              const pRect = parent.getBoundingClientRect();
+              if (rtRect.top < pRect.top - 2) {
+                issues.push(`rt "${rt.textContent}" top clipped`);
+              }
+              break;
+            }
+            parent = parent.parentElement;
+          }
+        }
+        return issues;
+      });
+      expect(rtClipIssues).toEqual([]);
+
+      const g1Frame = page.frameLocator('iframe[title*="找一找"]');
+      await g1Frame.locator('[data-hotspot-btn="tree"]').click();
+      await expect(g1Frame.getByText(/已探索 2 \/ 4 個重點/)).toBeVisible();
+      await g1Frame.getByRole('button', { name: /4\. 找詞小挑戰/ }).click();
+      const g1Pairs: Array<[string, string]> = [
+        ['w1', 'ri'],
+        ['w2', 'ri'],
+        ['w3', 'mu-tree'],
+        ['w4', 'mu-tree'],
+        ['w5', 'mu-eye'],
+        ['w6', 'mu-eye'],
+      ];
+      for (const [itemId, catId] of g1Pairs) {
+        await g1Frame.locator(`[data-item-id="${itemId}"]`).click();
+        await g1Frame.locator(`[data-bucket-btn="${catId}"]`).click();
+      }
+      await expect(g1Frame.getByRole('button', { name: /完成學習，進入實戰驗證/ })).toBeVisible();
 
       expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
     } finally {

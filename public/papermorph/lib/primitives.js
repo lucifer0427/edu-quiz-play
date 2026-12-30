@@ -394,12 +394,143 @@
     render();
   }
 
+  function createHotspotScene(stageEl, controlsEl, opts) {
+    var bridge = window.EduExplainerBridge;
+    var hotspots = opts.hotspots || [];
+    var setZhuyinText = opts.setZhuyinText;
+    var renderScene = opts.renderScene || function () {};
+    var onSelect = opts.onSelect || function () {};
+    var onAllVisited = opts.onAllVisited || function () {};
+    var selectedId = opts.initialId || (hotspots[0] && hotspots[0].id) || null;
+    var visited = {};
+    if (selectedId) visited[selectedId] = true;
+    var notifiedAll = false;
+
+    var svg = svgEl('svg', {
+      viewBox: opts.viewBox || '0 0 640 280',
+      role: 'img',
+      'aria-label': opts.ariaLabel || '互動探索圖',
+    });
+    stageEl.appendChild(svg);
+
+    var metaEl = el('div', { className: 'exp-hotspot-meta', 'aria-live': 'polite' });
+    var barEl = el('div', { className: 'exp-hotspot-bar', role: 'group', 'aria-label': opts.ariaLabel || '重點按鈕' });
+    var cardEl = el('div', { className: 'exp-hotspot-card' });
+    var titleEl = el('div', { className: 'exp-hotspot-title' });
+    var bodyEl = el('div', { className: 'exp-hotspot-body' });
+    cardEl.appendChild(titleEl);
+    cardEl.appendChild(bodyEl);
+    controlsEl.appendChild(metaEl);
+    controlsEl.appendChild(barEl);
+    controlsEl.appendChild(cardEl);
+
+    function setText(node, key, text) {
+      if (setZhuyinText) setZhuyinText(node, key, text);
+      else node.textContent = text;
+    }
+
+    function select(id) {
+      var target = null;
+      for (var i = 0; i < hotspots.length; i += 1) {
+        if (hotspots[i].id === id) target = hotspots[i];
+      }
+      if (!target) return;
+      selectedId = id;
+      visited[id] = true;
+      if (bridge) bridge.sfx.tap();
+      draw();
+      onSelect(target);
+      var vCount = Object.keys(visited).length;
+      if (!notifiedAll && hotspots.length > 0 && vCount >= hotspots.length) {
+        notifiedAll = true;
+        onAllVisited();
+      }
+    }
+
+    function draw() {
+      var sApi = { svgEl: svgEl, clearEl: clearEl, animateValue: animateValue, prefersReducedMotion: prefersReducedMotion };
+      clearEl(svg);
+      renderScene(svg, sApi, selectedId, visited);
+
+      for (var i = 0; i < hotspots.length; i += 1) {
+        (function (hs, idx) {
+          var isSel = hs.id === selectedId;
+          var isVis = Boolean(visited[hs.id]);
+          var g = svgEl('g', {
+            role: 'button',
+            tabindex: '0',
+            'aria-label': hs.label,
+            'data-hotspot-pin': hs.id,
+            style: 'cursor:pointer;',
+          });
+          if (isSel) {
+            g.appendChild(svgEl('circle', { cx: hs.x, cy: hs.y, r: 22, fill: '#fbbf24', opacity: '0.35' }));
+          }
+          g.appendChild(svgEl('circle', {
+            cx: hs.x,
+            cy: hs.y,
+            r: isSel ? 15 : 13,
+            fill: isSel ? '#0284c7' : isVis ? '#059669' : '#f59e0b',
+            stroke: '#ffffff',
+            'stroke-width': 3,
+          }));
+          g.appendChild(svgEl('text', {
+            x: hs.x,
+            y: hs.y + 5,
+            'text-anchor': 'middle',
+            fill: '#ffffff',
+            'font-size': 13,
+            'font-weight': 900,
+          }, hs.badge || String(idx + 1)));
+          g.addEventListener('click', function () { select(hs.id); });
+          g.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              select(hs.id);
+            }
+          });
+          svg.appendChild(g);
+        })(hotspots[i], i);
+      }
+
+      var vCount = Object.keys(visited).length;
+      metaEl.textContent = '已探索 ' + vCount + ' / ' + hotspots.length + ' 個重點（點選圖上圓點或下方按鈕）';
+
+      clearEl(barEl);
+      var active = null;
+      for (var j = 0; j < hotspots.length; j += 1) {
+        (function (hs) {
+          var isSel = hs.id === selectedId;
+          var isVis = Boolean(visited[hs.id]);
+          if (isSel) active = hs;
+          var btn = el('button', {
+            type: 'button',
+            className: 'exp-hotspot-pill' + (isSel ? ' is-active' : isVis ? ' is-done' : ''),
+            'aria-pressed': String(isSel),
+            'data-hotspot-btn': hs.id,
+          }, (isVis && !isSel ? '✓ ' : '') + hs.label);
+          btn.addEventListener('click', function () { select(hs.id); });
+          barEl.appendChild(btn);
+        })(hotspots[j]);
+      }
+
+      if (active) {
+        setText(titleEl, 'hs-title-' + active.id, active.title || active.label);
+        setText(bodyEl, 'hs-body-' + active.id, active.body || '');
+      }
+    }
+
+    draw();
+    return { select: select };
+  }
+
   window.EduExplainerPrimitives = {
     el: el,
     clearEl: clearEl,
     createSliderLab: createSliderLab,
     createExperimentToggle: createExperimentToggle,
     createTapOrDragClassifier: createTapOrDragClassifier,
+    createHotspotScene: createHotspotScene,
     svgAnim: {
       svgEl: svgEl,
       clearEl: clearEl,

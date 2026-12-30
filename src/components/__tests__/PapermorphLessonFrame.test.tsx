@@ -75,9 +75,9 @@ function dispatchFromIframe(
 }
 
 describe('Papermorph pure-HTML explainer integration', () => {
-  it('manifest registers all Wave 1 interactive explainers with grade/semester/subject metadata', () => {
+  it('manifest registers all 6 interactive explainers across 4 subjects with metadata', () => {
     const all = getAllInteractiveExplainers();
-    expect(all.length).toBeGreaterThanOrEqual(4);
+    expect(all.length).toBeGreaterThanOrEqual(6);
     expect(findInteractiveExplainer('115-s1-g6-math-u7')?.slug).toBe(
       'g6-math-circle-area',
     );
@@ -90,6 +90,12 @@ describe('Papermorph pure-HTML explainer integration', () => {
     expect(findInteractiveExplainer('115-s1-g6-science-u4-l2')?.slug).toBe(
       'g6-science-electromagnet',
     );
+    expect(findInteractiveExplainer('115-s2-g5-social-u2-l2')?.slug).toBe(
+      'g5-social-treaty-ports',
+    );
+    expect(findInteractiveExplainer('115-s1-g1-mandarin-u1-l4')?.defaultZhuyin).toBe(
+      true,
+    );
     for (const ch of all) {
       expect(ch.academicYear).toBe(115);
       expect([1, 2, 3, 4, 5, 6]).toContain(ch.grade);
@@ -97,6 +103,46 @@ describe('Papermorph pure-HTML explainer integration', () => {
       expect(ch.subjectId).toBeTruthy();
     }
     expect(findInteractiveExplainer('non-existent-stage')).toBeNull();
+  });
+
+  it('defaultZhuyin lesson defaults Zhuyin ON without mutating global parent preference', () => {
+    const onToggleParent = vi.fn();
+    const g1Stage: Stage = {
+      id: '115-s1-g1-mandarin-u1-l4',
+      subjectId: 'mandarin',
+      title: '第四課找一找、統整活動一',
+      description: '象形字與部首探索',
+      difficulty: 'easy',
+      monsterId: 'mathCube',
+      monsterName: '找字精靈',
+      monsterHp: 50,
+      questions: [],
+    };
+    render(
+      <LessonPlayer
+        lesson={{
+          ...G6_MATH_LESSON,
+          lessonId: 'lesson-115-s1-g1-mandarin-u1-l4',
+          stageId: g1Stage.id,
+          title: g1Stage.title,
+          ageBand: 'AGE_6_8_LOWER',
+          subject: 'LANGUAGE',
+        }}
+        stage={g1Stage}
+        alreadyCompleted={false}
+        showZhuyin={false}
+        onToggleZhuyin={onToggleParent}
+        onCompleteAndStartQuiz={vi.fn()}
+        onCompleteAndExit={vi.fn()}
+        onExit={vi.fn()}
+      />,
+    );
+
+    const zhBtn = screen.getByRole('button', { name: '注音：開' });
+    expect(zhBtn).toBeInTheDocument();
+    fireEvent.click(zhBtn);
+    expect(screen.getByRole('button', { name: '注音：關' })).toBeInTheDocument();
+    expect(onToggleParent).not.toHaveBeenCalled();
   });
 
   it('StageCard displays interactive explainer badge and gradeContextLabel', () => {

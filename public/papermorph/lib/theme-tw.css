@@ -578,6 +578,65 @@ body {
   user-select: none;
 }
 
+.exp-hotspot-meta {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.exp-hotspot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.exp-hotspot-pill {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.exp-hotspot-pill.is-done {
+  border-color: #6ee7b7;
+  background: var(--emerald-soft);
+  color: #065f46;
+}
+
+.exp-hotspot-pill.is-active {
+  border-color: var(--sky);
+  background: var(--sky);
+  color: #ffffff;
+}
+
+.exp-hotspot-card {
+  border-radius: 14px;
+  border: 2px solid #fde68a;
+  background: var(--surface-warm);
+  padding: 12px 14px;
+}
+
+.exp-hotspot-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: #0c4a6e;
+}
+
+.exp-hotspot-body {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
 @media (max-width: 640px) {
   .exp-shell {
     padding: 12px;
