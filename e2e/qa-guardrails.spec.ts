@@ -629,12 +629,12 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       await waitForHomeReady(page);
 
       const main = page.locator('main');
-      // 切到四年級上學期數學，檢查含 3D 的非旗艦關卡「第3章 角度」走 universal 引擎
-      await main.getByRole('button', { name: '四年級' }).click();
+      // 切到三年級上學期數學，檢查含 3D 的非旗艦關卡「第5章 角與形狀」走 universal 引擎
+      await main.getByRole('button', { name: '三年級' }).click();
       await main.getByRole('button', { name: '上學期' }).click();
       await main.getByRole('button', { name: /數學/ }).click();
 
-      const angleHeading = main.getByRole('heading', { name: /角度/ }).first();
+      const angleHeading = main.getByRole('heading', { name: /角與形狀/ }).first();
       await expect(angleHeading).toBeVisible();
       const angleCard = angleHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
       await expect(angleCard.getByText(/附互動解說/)).toBeVisible();
