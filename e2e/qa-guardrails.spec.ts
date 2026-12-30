@@ -445,4 +445,76 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       await context.unroute(isMathExplainerUrl);
     }
   });
+
+  test('5. 跨年級「僅看互動解說」總覽＋五下數學（比率與百分率）與六上自然（神奇的電磁鐵）互動驗證', async ({
+    page,
+    baseURL,
+  }) => {
+    const origin = new URL(baseURL ?? 'http://127.0.0.1:4173').origin;
+    const tracker = attachHealthTracker(page, origin);
+
+    try {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      await waitForHomeReady(page);
+
+      const main = page.locator('main');
+      await main.getByRole('button', { name: /僅看互動解說/ }).click();
+      await expect(main.getByRole('heading', { name: /精選純 HTML 互動解說（共 4 單元）/ })).toBeVisible();
+      await expect(main.getByText('附互動解說').first()).toBeVisible();
+
+      // 開啟五下數學「第8章 比率與百分率」
+      const ratioHeading = main.getByRole('heading', { name: /比率與百分率/ }).first();
+      await expect(ratioHeading).toBeVisible();
+      const ratioCard = ratioHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      await ratioCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
+
+      const ratioFrame = page.frameLocator('iframe[title*="比率與百分率"]');
+      await expect(ratioFrame.getByRole('button', { name: /2\. 打折與減價/ })).toBeVisible();
+      await ratioFrame.getByRole('button', { name: /2\. 打折與減價/ }).click();
+      await ratioFrame.getByRole('radio', { name: '20% off' }).click();
+      await expect(ratioFrame.getByText(/800 × 0\.8 = 640 元/)).toBeVisible();
+      await ratioFrame.getByRole('button', { name: /4\. 整除換算/ }).click();
+      await expect(ratioFrame.getByText(/把分母擴分成 100/)).toBeVisible();
+
+      // 返回地圖重新進入總覽，開啟六上自然「2.神奇的電磁鐵」
+      await page.getByRole('button', { name: '返回地圖' }).click();
+      await waitForHomeReady(page);
+      await main.getByRole('button', { name: /僅看互動解說/ }).click();
+      const emHeading = main.getByRole('heading', { name: /神奇的電磁鐵/ }).first();
+      await expect(emHeading).toBeVisible();
+      const emCard = emHeading.locator('xpath=ancestor::div[contains(@class,"rounded-")]').first();
+      await emCard.getByRole('button', { name: /先學觀念|複習觀念/ }).first().click();
+
+      const emFrame = page.frameLocator('iframe[title*="神奇的電磁鐵"]');
+      await expect(emFrame.getByRole('button', { name: /2\. 磁極反轉/ })).toBeVisible();
+      await emFrame.getByRole('button', { name: /2\. 磁極反轉/ }).click();
+      await emFrame.getByRole('radio', { name: '兩項同時都改' }).click();
+      await expect(emFrame.getByText(/磁極維持不變/)).toBeVisible();
+
+      await emFrame.getByRole('button', { name: /3\. 磁力強弱/ }).click();
+      await emFrame.getByRole('radio', { name: '2 顆串聯＋軟鐵棒' }).click();
+      await expect(emFrame.getByText(/吸起 12 根/)).toBeVisible();
+
+      // 完成第 5 拍 6 題電磁鐵分類檢查點解鎖測驗
+      await emFrame.getByRole('button', { name: /5\. 實驗控制挑戰/ }).click();
+      const emPairs: Array<[string, string]> = [
+        ['e1', 'stronger'],
+        ['e2', 'stronger'],
+        ['e3', 'flip-pole'],
+        ['e4', 'flip-pole'],
+        ['e5', 'no-magnet'],
+        ['e6', 'no-magnet'],
+      ];
+      for (const [itemId, catId] of emPairs) {
+        await emFrame.locator(`[data-item-id="${itemId}"]`).click();
+        await emFrame.locator(`[data-bucket-btn="${catId}"]`).click();
+      }
+      await expect(emFrame.getByRole('button', { name: /完成學習，進入實戰驗證/ })).toBeVisible();
+
+      expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
+    } finally {
+      tracker.dispose();
+    }
+  });
 });

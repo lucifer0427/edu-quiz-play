@@ -1,4 +1,4 @@
-import { Compass, Download, Layers } from 'lucide-react';
+import { Compass, Download, Layers, Sparkles } from 'lucide-react';
 import { hasQuizPack } from '../../data/curriculum/loader';
 import { SUBJECT_META } from '../../data/subjects';
 import type {
@@ -34,6 +34,9 @@ interface CurriculumFilterBarProps {
   focusMode?: boolean;
   speechRateMode?: PlayerProgress['speechRateMode'];
   autoReadQuestion?: boolean;
+  interactiveOnly?: boolean;
+  interactiveCount?: number;
+  onToggleInteractiveOnly?: () => void;
   onCacheOfflineGrade: () => void;
   onSwitchToSimpleHome: () => void;
   onUpdatePreferences?: (
@@ -81,6 +84,9 @@ export function CurriculumFilterBar({
   focusMode,
   speechRateMode,
   autoReadQuestion,
+  interactiveOnly = false,
+  interactiveCount = 0,
+  onToggleInteractiveOnly,
   onCacheOfflineGrade,
   onSwitchToSimpleHome,
   onUpdatePreferences,
@@ -89,7 +95,7 @@ export function CurriculumFilterBar({
   const renderSubjectButton = (subjectId: Exclude<SubjectId, 'custom'>) => {
     const meta = SUBJECT_META[subjectId];
     const Icon = meta.icon;
-    const isSelected = activeCurriculumSubject === subjectId;
+    const isSelected = !interactiveOnly && activeCurriculumSubject === subjectId;
     const publisherBadge = semesterPublisherBySubject.get(subjectId);
     const ready = hasQuizPack(academicYear, activeSemester, activeGrade, subjectId);
     return (
@@ -136,15 +142,15 @@ export function CurriculumFilterBar({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         {!effectiveSimpleHome ? (
-          <div className="inline-flex rounded-2xl bg-amber-50 p-1">
+          <div className="inline-flex flex-wrap rounded-2xl bg-amber-50 p-1">
             <button
               type="button"
               onClick={() => {
                 playTap();
                 onUpdateMapFilter({ selectedView: 'classic' });
               }}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-black transition ${
-                viewMode === 'classic'
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-black transition ${
+                !interactiveOnly && viewMode === 'classic'
                   ? 'bg-amber-400 text-slate-900 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
@@ -158,8 +164,8 @@ export function CurriculumFilterBar({
                 playTap();
                 onUpdateMapFilter({ selectedView: 'curriculum' });
               }}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-black transition ${
-                viewMode === 'curriculum'
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-black transition ${
+                !interactiveOnly && viewMode === 'curriculum'
                   ? 'bg-amber-400 text-slate-900 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
@@ -175,44 +181,63 @@ export function CurriculumFilterBar({
           </div>
         )}
 
-        {viewMode === 'curriculum' && (
-          <div className="flex flex-wrap items-center gap-2">
-            {isLowerGrade && !effectiveSimpleHome && (
-              <button
-                type="button"
-                onClick={() => {
-                  playTap();
-                  onSwitchToSimpleHome();
-                }}
-                className="min-h-[40px] rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-black text-sky-800 hover:bg-sky-100"
-              >
-                🌟 切回低年級專注首頁
-              </button>
-            )}
-            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
-              {([1, 2] as Semester[]).map((sem) => (
+        <div className="flex flex-wrap items-center gap-2">
+          {onToggleInteractiveOnly && interactiveCount > 0 && (
+            <button
+              type="button"
+              aria-pressed={interactiveOnly}
+              onClick={() => {
+                playTap();
+                onToggleInteractiveOnly();
+              }}
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-black transition ${
+                interactiveOnly
+                  ? 'border-violet-600 bg-violet-600 text-white shadow-xs'
+                  : 'border-violet-200 bg-violet-50 text-violet-800 hover:bg-violet-100'
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              <span>僅看互動解說 ({interactiveCount})</span>
+            </button>
+          )}
+          {viewMode === 'curriculum' && (
+            <>
+              {isLowerGrade && !effectiveSimpleHome && (
                 <button
-                  key={sem}
                   type="button"
                   onClick={() => {
                     playTap();
-                    onUpdateMapFilter({ selectedSemester: sem });
+                    onSwitchToSimpleHome();
                   }}
-                  className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-black transition ${
-                    activeSemester === sem
-                      ? 'bg-sky-500 text-white shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                  className="min-h-[40px] rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-black text-sky-800 hover:bg-sky-100"
                 >
-                  {sem === 1 ? '上學期' : '下學期'}
+                  🌟 切回低年級專注首頁
                 </button>
-              ))}
-            </div>
-            {!effectiveSimpleHome && (
-              <>
-                <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
-                  115 學年度（108 課綱）· {school} · 共 {gradeSubjectsCount} 科
-                </span>
+              )}
+              <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
+                {([1, 2] as Semester[]).map((sem) => (
+                  <button
+                    key={sem}
+                    type="button"
+                    onClick={() => {
+                      playTap();
+                      onUpdateMapFilter({ selectedSemester: sem });
+                    }}
+                    className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-black transition ${
+                      !interactiveOnly && activeSemester === sem
+                        ? 'bg-sky-500 text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {sem === 1 ? '上學期' : '下學期'}
+                  </button>
+                ))}
+              </div>
+              {!effectiveSimpleHome && (
+                <>
+                  <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
+                    115 學年度（108 課綱）· {school} · 共 {gradeSubjectsCount} 科
+                  </span>
                 <button
                   type="button"
                   disabled={offlineCaching}
@@ -232,11 +257,12 @@ export function CurriculumFilterBar({
                         ? `✓ ${activeGrade} 年級教材已離線快取`
                         : `下載 ${activeGrade} 年級離線教材`}
                   </span>
-                </button>
-              </>
-            )}
-          </div>
-        )}
+                  </button>
+                </>
+              )}
+            </>
+          )}
+        </div>
       </div>
 
       {viewMode === 'classic' ? (

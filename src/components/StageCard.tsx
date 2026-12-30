@@ -1,4 +1,5 @@
-import { BookOpen, PenTool, Play, Star, Swords, Zap } from 'lucide-react';
+import { BookOpen, PenTool, Play, Sparkles, Star, Swords, Zap } from 'lucide-react';
+import { findInteractiveExplainer } from '../data/curriculum/papermorphManifest';
 import { SUBJECT_META } from '../data/subjects';
 import type { LessonScript } from '../types/lesson';
 import type { Stage } from '../types/quiz';
@@ -24,6 +25,7 @@ export interface StageCardProps {
   lesson?: LessonScript | null;
   isCuratedLesson?: boolean;
   lessonCompleted?: boolean;
+  gradeContextLabel?: string;
   onStartStage: (stage: Stage) => void;
   onStartLesson?: (lesson: LessonScript, stage: Stage) => void;
   onPracticeHanzi?: (stage: Stage) => void;
@@ -36,6 +38,7 @@ export function StageCard({
   lesson,
   isCuratedLesson = false,
   lessonCompleted = false,
+  gradeContextLabel,
   onStartStage,
   onStartLesson,
   onPracticeHanzi,
@@ -46,24 +49,33 @@ export function StageCard({
   const dynamic = isDynamicStage(stage);
   const questionCount = getStageQuestionCount(stage);
   const hasLesson = Boolean(lesson && onStartLesson);
+  const hasInteractiveExplainer = Boolean(findInteractiveExplainer(stage.id));
   const hasSpatial3D = Boolean(
     isCuratedLesson &&
       lesson?.scenes.some((s) => s.componentType === 'SPATIAL_3D_SCENE'),
   );
-  const lessonBadgeText = lessonCompleted
-    ? '✓ 已學過觀念'
-    : hasSpatial3D
-      ? '附 3D 微課程'
-      : isCuratedLesson
-        ? '附精雕微課程'
-        : '附觀念微課程';
-  const lessonBadgeClass = lessonCompleted
-    ? 'bg-emerald-100 text-emerald-800'
-    : hasSpatial3D
-      ? 'bg-indigo-100 text-indigo-800'
-      : isCuratedLesson
-        ? 'bg-sky-100 text-sky-800'
-        : 'bg-sky-100/80 text-sky-700';
+  const lessonBadgeText = hasInteractiveExplainer
+    ? lessonCompleted
+      ? '✓ 已學互動解說'
+      : '附互動解說'
+    : lessonCompleted
+      ? '✓ 已學過觀念'
+      : hasSpatial3D
+        ? '附 3D 微課程'
+        : isCuratedLesson
+          ? '附精雕微課程'
+          : '附觀念微課程';
+  const lessonBadgeClass = hasInteractiveExplainer
+    ? lessonCompleted
+      ? 'bg-emerald-100 text-emerald-800'
+      : 'bg-violet-100 text-violet-800'
+    : lessonCompleted
+      ? 'bg-emerald-100 text-emerald-800'
+      : hasSpatial3D
+        ? 'bg-indigo-100 text-indigo-800'
+        : isCuratedLesson
+          ? 'bg-sky-100 text-sky-800'
+          : 'bg-sky-100/80 text-sky-700';
 
   return (
     <div
@@ -72,6 +84,11 @@ export function StageCard({
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-1.5">
+            {gradeContextLabel && (
+              <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-black text-white">
+                {gradeContextLabel}
+              </span>
+            )}
             <span
               className={`rounded-full px-2.5 py-0.5 text-xs font-black ${diff.className}`}
             >
@@ -90,7 +107,11 @@ export function StageCard({
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-black ${lessonBadgeClass}`}
               >
-                <BookOpen className="h-3 w-3" />
+                {hasInteractiveExplainer && !lessonCompleted ? (
+                  <Sparkles className="h-3 w-3" />
+                ) : (
+                  <BookOpen className="h-3 w-3" />
+                )}
                 {lessonBadgeText}
               </span>
             )}

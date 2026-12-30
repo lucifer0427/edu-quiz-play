@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
+import { getAllInteractiveExplainers } from '../data/curriculum/papermorphManifest';
 import { useWorldMapData } from '../hooks/useWorldMapData';
 import type { LessonScript } from '../types/lesson';
 import type { LocalProfileMeta, PlayerProgress, Stage } from '../types/quiz';
@@ -13,6 +14,7 @@ import { CurriculumFilterBar } from './world-map/CurriculumFilterBar';
 import { CurriculumStageList } from './world-map/CurriculumStageList';
 import { FamilyEffortWall } from './world-map/FamilyEffortWall';
 import { HeroOverviewBanner } from './world-map/HeroOverviewBanner';
+import { InteractiveExplainerList } from './world-map/InteractiveExplainerList';
 import { LowGradeFocusHome } from './world-map/LowGradeFocusHome';
 import { GRADE_LABELS } from './world-map/worldMapConstants';
 
@@ -79,6 +81,8 @@ export function WorldMap({
   onUpdateMapFilter,
 }: WorldMapProps) {
   const data = useWorldMapData(progress);
+  const interactiveCount = getAllInteractiveExplainers().length;
+  const [interactiveOnly, setInteractiveOnly] = useState(false);
   const [toolsDrawerOpen, setToolsDrawerOpen] = useState(false);
   const [localSimpleHome, setLocalSimpleHome] = useState<boolean | undefined>(
     undefined,
@@ -87,6 +91,11 @@ export function WorldMap({
     title: string;
     words: SpellingWordItem[];
   } | null>(null);
+
+  const handleUpdateMapFilter: WorldMapProps['onUpdateMapFilter'] = (patch) => {
+    setInteractiveOnly(false);
+    onUpdateMapFilter(patch);
+  };
 
   const effectiveSimpleHome =
     data.isLowerGrade &&
@@ -101,7 +110,7 @@ export function WorldMap({
   };
 
   const handleGoToCurriculum = () => {
-    onUpdateMapFilter({ selectedView: 'curriculum' });
+    handleUpdateMapFilter({ selectedView: 'curriculum' });
     document
       .getElementById('curriculum-stage-section')
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -211,13 +220,24 @@ export function WorldMap({
         focusMode={progress.focusMode}
         speechRateMode={progress.speechRateMode}
         autoReadQuestion={progress.autoReadQuestion}
+        interactiveOnly={interactiveOnly}
+        interactiveCount={interactiveCount}
+        onToggleInteractiveOnly={() => setInteractiveOnly((prev) => !prev)}
         onCacheOfflineGrade={data.handleCacheOfflineGrade}
         onSwitchToSimpleHome={() => handleSetSimpleHome(true)}
         onUpdatePreferences={onUpdatePreferences}
-        onUpdateMapFilter={onUpdateMapFilter}
+        onUpdateMapFilter={handleUpdateMapFilter}
       />
 
-      {data.viewMode === 'classic' ? (
+      {interactiveOnly ? (
+        <InteractiveExplainerList
+          progress={progress}
+          onStartStage={onStartStage}
+          onStartLesson={onStartLesson}
+          onPracticeHanzi={onPracticeHanzi}
+          onExitInteractiveOnly={() => setInteractiveOnly(false)}
+        />
+      ) : data.viewMode === 'classic' ? (
         <ClassicStageList
           classicSubjectOrder={data.classicSubjectOrder}
           classicSubjectFilter={data.classicSubjectFilter}

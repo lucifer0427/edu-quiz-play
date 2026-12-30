@@ -1,3 +1,4 @@
+import type { Grade, Semester, SubjectId } from '../../types/quiz';
 import manifestData from './papermorphManifest.json';
 
 export interface InteractiveExplainerEntry {
@@ -7,6 +8,11 @@ export interface InteractiveExplainerEntry {
   format: 'lesson' | 'scroll' | 'explore' | 'picture-book';
   stepCount: number;
   supportsZhuyin: boolean;
+  academicYear: number;
+  grade: Grade;
+  semester: Semester;
+  subjectId: Exclude<SubjectId, 'custom'>;
+  defaultZhuyin?: boolean;
 }
 
 interface InteractiveExplainerManifest {

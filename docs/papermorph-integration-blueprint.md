@@ -3,8 +3,8 @@
 > 定位：吸收 [DozenTwelve/Papermorph](https://github.com/DozenTwelve/Papermorph)（MIT 授權）的「節拍動畫＋互動操作」教學方法論，改以自研極簡共用引擎（**零 MP3、零影片、零外部託管**）打造可 100% 離線運作的純 HTML 互動解說頁，強化臺灣國小 108 課綱微課程理解力，同時兼顧雙站台純靜態部署與既有認知負荷防禦原則。
 > 關聯文件：[課程教學模組實作計畫](./lesson-module-plan.md)、[教育品質與評量精準度精進計畫](./pedagogical-refinement-plan.md)、[AGENTS.md](../AGENTS.md)
 > 更新日期：2026-12-30
-> 狀態：純 HTML 輕量版設計定案，進入實作與驗收階段
-
+> 狀態：第一波（含地圖探索篩選與 4 支數理互動解說）已完成並進入驗收，第二波規劃跨格式社會地圖與一年級繪本
+> 
 ---
 
 ## 一、為何選擇「純 HTML 互動解說輕量版」
@@ -25,17 +25,21 @@
 ```text
 edu-quiz-play（React 19 + Vite SPA，雙站台：GitHub Pages /edu-quiz-play/ & Cloudflare Workers /）
 │
+├── [地圖探索] WorldMap.tsx + CurriculumFilterBar.tsx
+│     ├── StageCard.tsx 顯示「✨ 附互動解說」／「✓ 已學互動解說」徽章
+│     └── 「僅看互動解說 (N)」切換跨年級／跨學期／跨科總覽（InteractiveExplainerList.tsx）
+│
 ├── [入口] AppViewRouter.tsx ──► LessonPlayer.tsx
 │     │
-│     ├─► 查詢靜態索引 src/data/curriculum/papermorphManifest.json（依 stageId 精準對應）
+│     ├─► 查詢靜態索引 src/data/curriculum/papermorphManifest.json（依 stageId 精準對應，含年級／學期／科目）
 │     │
 │     ├─► 【互動解說模式】（命中 manifest 且未手動切回卡片版）
 │     │     ├── 外層 React 外框：保留返回地圖、注音開關、慢速／自動朗讀偏好、「切回簡潔卡片版」切換鈕
-│     │     ├── 內層隔離 <iframe src="${BASE_URL}papermorph/${slug}/index.html">
+│     │     ├── 內層隔離 <iframe src="${BASE_URL}papermorph/${slug}/">
 │     │     │     ├── 自研極簡共用引擎：public/papermorph/lib/
 │     │     │     │     ├── theme-tw.css         （明亮護眼主題、44px 觸控、>=14px 內文、注音防裁切樣式）
 │     │     │     │     ├── bridge.js            （嚴格 origin 校驗 postMessage、Web Audio 輕音效、錯誤回報）
-│     │     │     │     ├── primitives.js        （4 大教學積木：滑桿實驗、A/B 開關、點選/拖曳分類、SVG 補間）
+│     │     │     │     ├── primitives.js        （教學積木：滑桿實驗、A/B 開關、點選/拖曳分類、SVG 補間）
 │     │     │     │     └── explainer-core.js    （4–6 拍步進狀態機、自動播放、鍵盤快捷鍵、安全 DOM 注音渲染）
 │     │     │     └── 單元章節：public/papermorph/<slug>/index.html + chapter.js（嚴禁 inline <script>）
 │     │     └── postMessage 雙向協定（嚴格校驗 event.origin === window.location.origin & event.source）
@@ -45,13 +49,13 @@ edu-quiz-play（React 19 + Vite SPA，雙站台：GitHub Pages /edu-quiz-play/ &
 │     │                               REQUEST_START_QUIZ | REQUEST_EXIT_COMPLETED |
 │     │                               REQUEST_SKIP_TO_QUIZ | RUNTIME_ERROR
 │     │
-│     └─► 【React 原生簡潔卡片模式】（其餘 999+ 單元＋手動切換／離線 503／逾時自動降級備援）
+│     └─► 【React 原生簡潔卡片模式】（其餘單元＋手動切換／離線 503／逾時自動降級備援）
 │
 └── [製作規範與三層 QA 防線]
-      ├── .agents/skills/edu-quiz-explainer/SKILL.md   （單元腳本規劃、4 大積木、注音註冊、CSP 與 QA 規範）
-      ├── scripts/validate-explainers.mjs              （掛入 npm run build：第 15 道靜態防呆）
-      ├── src/components/__tests__/PapermorphLessonFrame.test.tsx  （Vitest 橋接／注音／降級測試）
-      └── e2e/qa-guardrails.spec.ts                    （Playwright 五視口、iframe 互動、注音防裁切、503 降級）
+      ├── .agents/skills/edu-quiz-explainer/SKILL.md   （單元腳本規劃、教學積木、注音註冊、CSP 與 QA 規範）
+      ├── scripts/validate-explainers.mjs              （掛入 npm run build：第 15 道靜態防呆與 _headers 疊加模擬）
+      ├── src/components/__tests__/PapermorphLessonFrame.test.tsx  （Vitest 橋接／徽章／注音／降級測試）
+      └── e2e/qa-guardrails.spec.ts                    （Playwright 五視口、總覽篩選、iframe 互動、注音防裁切、503 降級）
 ```
 
 ---
@@ -62,7 +66,7 @@ edu-quiz-play（React 19 + Vite SPA，雙站台：GitHub Pages /edu-quiz-play/ &
 - **結構**：**4–6 拍（約 2–3 分鐘）**，每拍 1–2 句精簡臺灣正體解說＋大型動態 SVG 舞台＋必要操作控件（不加無關裝飾動畫與背景音樂）。
 - **結尾動手檢查點**：必備 **1 題動手操作檢查點**（例：辨識分類、公式避錯），通過後解鎖 `+10 XP` 與「**完成學習，進入實戰驗證！**」；同時保留「**跳過檢查點，直接挑戰測驗**」（不給 XP），與既有 [LessonPlayer.tsx](../src/components/LessonPlayer.tsx) 規則完全一致。
 
-### 3.2 四大可複用教學積木（`public/papermorph/lib/primitives.js`）
+### 3.2 可複用教學積木（`public/papermorph/lib/primitives.js`）
 1. **`createSliderLab`**：數值滑桿＋`−`/`+` 44px 微調鈕＋預設值快捷鈕＋即時算式／數值顯示。
 2. **`createExperimentToggle`**：`role="radiogroup"` 分段式 A／B／C 實驗對照開關。
 3. **`createTapOrDragClassifier`**：同時支援**指標拖曳**與**點選項目 → 點選分類籃**（含鍵盤 `Enter`/`Space` 操作），即時回饋與全對過關回呼。
@@ -70,33 +74,35 @@ edu-quiz-play（React 19 + Vite SPA，雙站台：GitHub Pages /edu-quiz-play/ &
 
 ### 3.3 注音即時同步（`REQUEST_ZHUYIN` → `ZHUYIN_DATA`）
 - 頂部外框「注音：開／關」直接控制 `iframe` 內部文字（中高年級預設關、低年級預設開）。
-- `iframe` 不重複載入 `zhuyinDict.json`（省體積）：需要顯示注音時透過 `REQUEST_ZHUYIN` 將各段落純文字送交父層，父層以既有 [`zhuyinRuby.ts`](../src/utils/zhuyinRuby.ts) 轉換後回傳 `RubySegment[]`，`explainer-core.js` 以 `document.createElement` 安全建立 `<ruby>/<rt>`（**零 `innerHTML`**，徹底防範 XSS 與簡體注音落差）。
+- `iframe` 不重複載入 `zhuyinDict.json`（省體積）：需要顯示注音時透過 `REQUEST_ZHUYIN` 將各段落純文字送交父層，父層以既有 [`zhuyinRuby.ts`](../src/utils/zhuyinRuby.ts) 轉換後回傳 `RubySegment[]`，`explainer-core.js` 以 `document.createElement` 安全建立 `<ruby>/<rt>`（**零 `innerHTML`**，徹底防範 XSS 與簡體注音落差），並於標題（`H1`–`H6`）同步維護 `aria-label` 保持無障礙名稱完整。
 
 ### 3.4 三大生產防呆（必守紅線）
-1. **[`public/_headers`](../public/_headers)**：`/*` 加入 `frame-src 'self'`；新增 `/papermorph/*` 覆寫 `X-Frame-Options: SAMEORIGIN` 與 `frame-ancestors 'self'`；全程零 inline `<script>`，維持 `script-src 'self'`。
-2. **[`public/sw.js`](../public/sw.js)**：獨立攔截 `/papermorph/`（採 network-first＋寫入快取），離線且未快取時回傳 **`503`**（**禁止**回退 `./index.html` 避免「站中站」巢狀），觸發 `PapermorphLessonFrame` 自動降級回 React 卡片版；目前 `CACHE_NAME` 同步遞增為 `edu-quiz-play-v27`。
-3. **雙站台子路徑安全**：前端一律查表 `papermorphManifest.json` 並以 `${import.meta.env.BASE_URL}papermorph/${slug}/index.html` 載入；解說頁內所有資源一律採**相對路徑**（`../lib/...`、`./chapter.js`），相容 GitHub Pages（`/edu-quiz-play/`）與 Cloudflare Workers（`/`）。
+1. **[`public/_headers`](../public/_headers)**：`/*` 加入 `frame-src 'self'`；`/papermorph/*` **必須使用 Cloudflare `! X-Frame-Options` 與 `! Content-Security-Policy` detach 語法**（`!` 後須加一個空白），移除上層 `DENY`／`frame-ancestors 'none'` 後再設定 `SAMEORIGIN` 與 `frame-ancestors 'self'`，避免標頭疊加導致瀏覽器擋掉 iframe；全程零 inline `<script>`，維持 `script-src 'self'`。
+2. **[`public/sw.js`](../public/sw.js)**：獨立攔截 `/papermorph/`（採 network-first＋寫入快取），離線且未快取時回傳 **`503`**（**禁止**回退 `./index.html` 避免「站中站」巢狀），觸發 `PapermorphLessonFrame` 自動降級回 React 卡片版；目前 `CACHE_NAME` 同步遞增為 `edu-quiz-play-v29`。
+3. **雙站台子路徑安全**：前端一律查表 `papermorphManifest.json` 並以 `${import.meta.env.BASE_URL}papermorph/${slug}/`（`/` 結尾，避免 Cloudflare Workers 307 轉址）載入；解說頁內所有資源一律採**相對路徑**（`../lib/...`、`./chapter.js`），相容 GitHub Pages（`/edu-quiz-play/`）與 Cloudflare Workers（`/`）。
 
 ### 3.5 自動化靜態護欄（`scripts/validate-explainers.mjs`）
 已掛入 `npm run build`（`npm run audit:explainers`）：
-- 驗證 `papermorphManifest.json` Schema、無重複 `stageId`/`slug`、所有 `stageId` 存在於 `src/data/curriculum/lessons/`。
+- 驗證 `papermorphManifest.json` Schema（含 `academicYear`、`grade`、`semester`、`subjectId`、`defaultZhuyin`）、無重複 `stageId`/`slug`、所有 `stageId` 存在於 `src/data/curriculum/lessons/`。
 - 驗證 `public/papermorph/lib/` 與每個章節的 `index.html`、`chapter.js` 實體存在。
 - 掃描 `public/papermorph/` 所有檔案：**零簡體字**、**零 inline `<script>`**、**零 `/` 開頭硬編碼資源路徑**、**零 `U+FFFD`／`TODO`／`FIXME`／`NaN`**。
+- **模擬 Cloudflare Workers `_headers` 疊加順序與 `! ` detach 解析**：驗證 `/` 僅有單一 `DENY`、`/papermorph/*` 僅有單一 `SAMEORIGIN` 與 `frame-ancestors 'self'` 且無重複安全標頭。
 - 體積預算護欄：單章目錄 `<= 300 KB`、共用 `lib/` 總 JS `<= 40 KB`。
 
 ---
 
-## 四、首批先導試點單元（已完成規格對齊）
+## 四、已實作互動解說單元（第一波共 4 單元）
 
 | 科目 | `stageId` | 目錄 `slug` | 互動拍數設計 |
 | --- | --- | --- | --- |
-| **數學（六上）** | `115-s1-g6-math-u7` | `g6-math-circle-area` | 5 拍：① 半徑與面積倍數直覺 → ② **4／8／16／32／64 等分切拼長方形滑桿** → ③ 公式推導與直徑陷阱 → ④ **扇形圓心角滑桿（90°／120°／180°／270°）** → ⑤ 4 卡公式辨識分類檢查點 |
-| **自然（六上）** | `115-s1-g6-science-u2-l2` | `g6-science-heat-transfer` | 5 拍：① **銅／鐵／玻璃導熱賽跑** → ② **試管底部／頂部加熱冰塊大逆轉（熱對流）** → ③ **營火正上方／側面與太空真空（熱輻射）** → ④ 三機制對照總表 → ⑤ **6 情境生活分類檢查點** |
+| **數學（六上）** | `115-s1-g6-math-u7` | `g6-math-circle-area` | 5 拍：① 半徑與面積倍數直覺 → ② **4／8／16／32／64 等分切拼長方形滑桿** → ③ 公式推導與直徑陷阱 → ④ **扇形圓心角滑桿** → ⑤ 4 卡公式辨識分類檢查點 |
+| **自然（六上）** | `115-s1-g6-science-u2-l2` | `g6-science-heat-transfer` | 5 拍：① **銅／鐵／玻璃導熱賽跑** → ② **試管底部／頂部加熱冰塊大逆轉** → ③ **營火正上方／側面與太空真空** → ④ 三機制對照總表 → ⑤ **6 情境生活分類檢查點** |
+| **數學（五下）** | `115-s2-g5-math-u8` | `g5-math-ratio-percent` | 5 拍：① **10×10 百格比率板** → ② **打折 vs. 減價（`% off`）雙滑桿** → ③ **加二成五避錯對照** → ④ **整除擴分換算實驗室（10／20／25／50）** → ⑤ 4 卡折扣與成數分類檢查點 |
+| **自然（六上）** | `115-s1-g6-science-u4-l2` | `g6-science-electromagnet` | 5 拍：① **磨漆通電與斷電演示** → ② **電池正負極／繞向磁極反轉** → ③ **線圈圈數與電池／軟鐵棒強弱實驗室** → ④ 電磁鐵 vs. 永久磁鐵對照 → ⑤ **6 題實驗控制分類檢查點** |
 
 ---
 
-## 五、後續選配擴充（非現階段範圍）
+## 五、下一波（第二波）規劃
 
-- **第二波互動解說**：五下數學 `115-s2-g5-math-u8`（比率與百分率）、六上自然 `115-s1-g6-science-u4-l2`（神奇的電磁鐵）。
-- **跨格式延伸**：社會科臺灣史地互動地圖（如 `115-s2-g5-social-u2-l2` 開港通商）與低年級繪本找物（如 `115-s1-g1-mandarin-u1-l4` 找一找，預設開啟注音連動）。
-- **選配外部多媒體**：若未來需要為少數旗艦單元加掛預錄配音或匯出 1080p MP4 上架 YouTube（`youtube-nocookie.com`），可在既有 `papermorphManifest.json` 擴充選配欄位即可，核心純 HTML 引擎架構無須推翻重寫。
+- **共用熱點積木與跨格式延伸**：於 `primitives.js` 新增 `createHotspotScene`、於 `LessonPlayer.tsx` 支援單課預設注音（`defaultZhuyin`），製作五下社會 `115-s2-g5-social-u2-l2`（開港通商互動地圖）與一上國語 `115-s1-g1-mandarin-u1-l4`（找一找繪本）。
+- **選配外部多媒體（暫緩）**：若未來需要為少數旗艦單元加掛預錄配音或匯出 1080p MP4 上架 YouTube（`youtube-nocookie.com`），可在既有 `papermorphManifest.json` 擴充選配欄位即可，核心純 HTML 引擎架構無須推翻重寫。

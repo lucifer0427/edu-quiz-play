@@ -8,6 +8,7 @@ import {
 import type { LessonScript } from '../../types/lesson';
 import type { Stage } from '../../types/quiz';
 import { LessonPlayer } from '../LessonPlayer';
+import { StageCard } from '../StageCard';
 
 const G6_MATH_STAGE: Stage = {
   id: '115-s1-g6-math-u7',
@@ -17,6 +18,18 @@ const G6_MATH_STAGE: Stage = {
   difficulty: 'medium',
   monsterId: 'mathCube',
   monsterName: '圓面積守衛',
+  monsterHp: 80,
+  questions: [],
+};
+
+const G5_RATIO_STAGE: Stage = {
+  id: '115-s2-g5-math-u8',
+  subjectId: 'math',
+  title: '第8章 比率與百分率',
+  description: '認識比率、百分率與生活折扣換算',
+  difficulty: 'medium',
+  monsterId: 'mathCube',
+  monsterName: '百分率守衛',
   monsterHp: 80,
   questions: [],
 };
@@ -62,16 +75,43 @@ function dispatchFromIframe(
 }
 
 describe('Papermorph pure-HTML explainer integration', () => {
-  it('manifest registers both Grade 6 pilot units', () => {
+  it('manifest registers all Wave 1 interactive explainers with grade/semester/subject metadata', () => {
     const all = getAllInteractiveExplainers();
-    expect(all.length).toBeGreaterThanOrEqual(2);
+    expect(all.length).toBeGreaterThanOrEqual(4);
     expect(findInteractiveExplainer('115-s1-g6-math-u7')?.slug).toBe(
       'g6-math-circle-area',
     );
     expect(findInteractiveExplainer('115-s1-g6-science-u2-l2')?.slug).toBe(
       'g6-science-heat-transfer',
     );
+    expect(findInteractiveExplainer('115-s2-g5-math-u8')?.slug).toBe(
+      'g5-math-ratio-percent',
+    );
+    expect(findInteractiveExplainer('115-s1-g6-science-u4-l2')?.slug).toBe(
+      'g6-science-electromagnet',
+    );
+    for (const ch of all) {
+      expect(ch.academicYear).toBe(115);
+      expect([1, 2, 3, 4, 5, 6]).toContain(ch.grade);
+      expect([1, 2]).toContain(ch.semester);
+      expect(ch.subjectId).toBeTruthy();
+    }
     expect(findInteractiveExplainer('non-existent-stage')).toBeNull();
+  });
+
+  it('StageCard displays interactive explainer badge and gradeContextLabel', () => {
+    render(
+      <StageCard
+        stage={G5_RATIO_STAGE}
+        earnedStars={0}
+        lesson={{ ...G6_MATH_LESSON, stageId: G5_RATIO_STAGE.id, lessonId: 'lesson-g5-ratio' }}
+        gradeContextLabel="五年級下學期 · 數學"
+        onStartStage={vi.fn()}
+        onStartLesson={vi.fn()}
+      />,
+    );
+    expect(screen.getByText('附互動解說')).toBeInTheDocument();
+    expect(screen.getByText('五年級下學期 · 數學')).toBeInTheDocument();
   });
 
   it('mounts iframe by default for mapped stages and supports toggling to card view', () => {

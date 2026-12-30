@@ -111,6 +111,21 @@ for (const ch of chapters) {
   if (!Number.isInteger(ch.stepCount) || ch.stepCount < 1 || ch.stepCount > 12) {
     errors.push(`manifest stepCount 須為 1–12 整數（${ch.stepCount}）：${label}`);
   }
+  if (!Number.isInteger(ch.academicYear) || ch.academicYear < 100) {
+    errors.push(`manifest academicYear 須為有效學年度整數（${ch.academicYear}）：${label}`);
+  }
+  if (!Number.isInteger(ch.grade) || ch.grade < 1 || ch.grade > 6) {
+    errors.push(`manifest grade 須為 1–6 整數（${ch.grade}）：${label}`);
+  }
+  if (ch.semester !== 1 && ch.semester !== 2) {
+    errors.push(`manifest semester 須為 1 或 2（${ch.semester}）：${label}`);
+  }
+  if (typeof ch.subjectId !== 'string' || !ch.subjectId.trim() || ch.subjectId === 'custom') {
+    errors.push(`manifest subjectId 不合法（${ch.subjectId}）：${label}`);
+  }
+  if (ch.defaultZhuyin !== undefined && typeof ch.defaultZhuyin !== 'boolean') {
+    errors.push(`manifest defaultZhuyin 若有填寫須為布林值：${label}`);
+  }
 
   const chapterDir = path.join(PAPERMORPH_ROOT, String(ch.slug));
   const indexPath = path.join(chapterDir, 'index.html');
