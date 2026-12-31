@@ -52,6 +52,12 @@ export function MockExamConfirmModals({
               <h3 className="text-lg font-black">交卷前再確認一下！</h3>
             </div>
 
+            {unansweredIndices.length === 0 && flaggedIndices.length === 0 && (
+              <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-bold text-emerald-900">
+                ✓ 所有 {totalCount} 題都已作答完成（未答 0 題），確定要現在交卷嗎？
+              </p>
+            )}
+
             {unansweredIndices.length > 0 && (
               <div>
                 <p className="text-xs font-black text-rose-700">

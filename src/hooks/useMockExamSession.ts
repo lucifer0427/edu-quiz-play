@@ -234,11 +234,7 @@ export function useMockExamSession({
 
   const handleRequestSubmit = () => {
     playTap();
-    if (unansweredIndices.length > 0 || flaggedIndices.length > 0) {
-      setConfirmSubmitOpen(true);
-    } else {
-      submitExam();
-    }
+    setConfirmSubmitOpen(true);
   };
 
   const handleRequestExit = () => {

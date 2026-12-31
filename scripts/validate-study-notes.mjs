@@ -70,10 +70,21 @@ function checkBalancedPairs(label, val) {
     ['「', '」', '單引號「」'],
     ['『', '』', '雙引號『』'],
     ['（', '）', '全形括號（）'],
+    ['《', '》', '書名號《》'],
   ]) {
     if (s.split(open).length !== s.split(close).length) {
       errors.push(`成對標點未閉合（${name}）於 ${label}：${s.slice(0, 80)}`);
     }
+  }
+}
+
+const TRUNCATED_BULLET_RE =
+  /(?:別落入「[^」]{1,6}」$|解析「[^」]+」關鍵：.{0,45}(?:讓|從|把|將|被|對|向|在|的|是|有|會|能|要|不|很|都|也|就|而|但|或|與|和|及|造成|導致|需要|必須|可以|因為|所以)$)/;
+
+function checkTruncatedBullet(label, val) {
+  const s = String(val ?? '').trim();
+  if (TRUNCATED_BULLET_RE.test(s)) {
+    errors.push(`疑似截斷不完整重點（${label}）：${s.slice(0, 80)}`);
   }
 }
 
@@ -142,6 +153,7 @@ for (const lf of lessonFiles) {
       u.tldrBullets.forEach((b, i) => {
         checkClozeArray(`${u.unitId}.tldr[${i}]`, b);
         const joined = (b || []).map((seg) => String(seg.text ?? '')).join('');
+        checkTruncatedBullet(`${u.unitId}.tldr[${i}]`, joined);
         const key = normalizeBulletKey(joined);
         if (key.length >= 6) {
           if (seenBulletKeys.has(key)) {
@@ -168,6 +180,7 @@ for (const lf of lessonFiles) {
       }
 
       checkText(`${c.noteId}.title`, c.title);
+      checkBalancedPairs(`${c.noteId}.title`, c.title);
       if (c.segments) checkClozeArray(`${c.noteId}.segments`, c.segments);
       if (c.tableRows) {
         c.tableRows.forEach((row, rIdx) => {
@@ -178,11 +191,15 @@ for (const lf of lessonFiles) {
       }
       if (c.trapExample) {
         checkText(`${c.noteId}.trap.question`, c.trapExample.question);
+        checkBalancedPairs(`${c.noteId}.trap.question`, c.trapExample.question);
         checkText(`${c.noteId}.trap.wrong`, c.trapExample.wrongApproach);
+        checkBalancedPairs(`${c.noteId}.trap.wrong`, c.trapExample.wrongApproach);
         checkText(`${c.noteId}.trap.tip`, c.trapExample.memoryTip);
-        (c.trapExample.correctSteps || []).forEach((st, i) =>
-          checkText(`${c.noteId}.trap.step[${i}]`, st),
-        );
+        checkBalancedPairs(`${c.noteId}.trap.tip`, c.trapExample.memoryTip);
+        (c.trapExample.correctSteps || []).forEach((st, i) => {
+          checkText(`${c.noteId}.trap.step[${i}]`, st);
+          checkBalancedPairs(`${c.noteId}.trap.step[${i}]`, st);
+        });
       }
       if (c.visualRef?.sceneId && !validSceneIds.has(c.visualRef.sceneId)) {
         errors.push(`無效的 visualRef.sceneId：${c.noteId} -> ${c.visualRef.sceneId}`);

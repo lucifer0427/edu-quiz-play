@@ -166,7 +166,7 @@ export function MockExamArena({
           <button
             type="button"
             onClick={session.handleRequestSubmit}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-1.5 text-xs font-black text-white shadow-xs hover:bg-indigo-500"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-1.5 text-xs font-black text-white shadow-xs hover:bg-indigo-500"
           >
             <Send className="h-3.5 w-3.5" />
             <span>交卷</span>

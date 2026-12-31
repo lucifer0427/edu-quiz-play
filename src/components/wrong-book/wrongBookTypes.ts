@@ -50,6 +50,8 @@ export interface WrongQuestionItem {
   isMastered: boolean;
   mastery: MasteryStageInfo;
   dueTimestamp: number;
+  duplicateCount?: number;
+  duplicateIds?: string[];
 }
 
 export type FocusFilter = 'all' | 'stubborn' | 'exam';
@@ -104,6 +106,12 @@ export function readStoredWrongBookFilters(): StoredWrongBookFilters {
   }
 }
 
+export function normalizeWrongPrompt(prompt: string): string {
+  return prompt
+    .replace(/^配合「[^」]+」[^：:]*[：:]\s*/, '')
+    .trim();
+}
+
 export function buildWrongReviewStage(
   sourceItems: WrongQuestionItem[],
   reviewCap: number,
@@ -113,9 +121,7 @@ export function buildWrongReviewStage(
   if (sourceItems.length === 0) return null;
   const seenPrompts = new Set<string>();
   const dedupedItems = sourceItems.filter((item) => {
-    const normalized = item.question.prompt
-      .replace(/^配合「[^」]+」[^：:]*[：:]\s*/, '')
-      .trim();
+    const normalized = normalizeWrongPrompt(item.question.prompt);
     if (seenPrompts.has(normalized)) return false;
     seenPrompts.add(normalized);
     return true;

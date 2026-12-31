@@ -130,7 +130,13 @@ export function WrongBook({
                 selectedGrade={progress.selectedGrade}
                 speechRateMode={progress.speechRateMode}
                 onToggleReveal={toggleReveal}
-                onRemoveWrongId={onRemoveWrongId}
+                onRemoveWrongId={(id) => {
+                  const ids =
+                    item.duplicateIds && item.duplicateIds.length > 0
+                      ? item.duplicateIds
+                      : [id];
+                  ids.forEach((dupId) => onRemoveWrongId(dupId));
+                }}
                 onSetWrongReasonTag={onSetWrongReasonTag}
                 onOpenLessonForQuestion={onOpenLessonForQuestion}
                 onOpenStudyGuideForQuestion={onOpenStudyGuideForQuestion}

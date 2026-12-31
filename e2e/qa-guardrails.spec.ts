@@ -928,5 +928,67 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       tracker.dispose();
     }
   });
+
+  test('12. v45 慶祝結算畫面不重設回第一題與背景音樂切換鈕驗證', async ({
+    page,
+    baseURL,
+  }) => {
+    const origin = new URL(baseURL ?? 'http://127.0.0.1:4173').origin;
+    const tracker = attachHealthTracker(page, origin);
+    try {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      await waitForHomeReady(page);
+
+      const bgmBtn = page.getByRole('button', { name: /開啟背景音樂|關閉背景音樂/ }).first();
+      await expect(bgmBtn).toBeVisible();
+      await expect(bgmBtn).toHaveAttribute('aria-pressed', 'false');
+      await bgmBtn.click();
+      await expect(bgmBtn).toHaveAttribute('aria-pressed', 'true');
+      await bgmBtn.click();
+      await expect(bgmBtn).toHaveAttribute('aria-pressed', 'false');
+
+      // 透過 #quiz= 載入 1 題自訂關卡，驗證真實瀏覽器通關後停留於結算畫面不會重設回第 1 題
+      const stage = {
+        id: 'e2e-v45-summary-stage',
+        subjectId: 'math',
+        title: 'E2E 結算測試關',
+        description: '驗證結算畫面穩定顯示',
+        difficulty: 'easy',
+        monsterId: 'slime',
+        monsterName: '小史萊姆',
+        monsterHp: 20,
+        questions: [
+          {
+            id: 'e2e-v45-q1',
+            prompt: '5 + 5 等於多少？',
+            options: ['8', '9', '10', '11'],
+            answerIndex: 2,
+            explanation: '5 加 5 等於 10。',
+          },
+        ],
+      };
+      const encoded = Buffer.from(JSON.stringify(stage), 'utf8').toString('base64url');
+      await page.goto(`/#quiz=${encoded}`, { waitUntil: 'domcontentloaded' });
+      await page.getByRole('button', { name: '儲存並立即開戰' }).click();
+      await expect(page.getByText('5 + 5 等於多少？')).toBeVisible();
+
+      await page.getByRole('button', { name: /10$/ }).click();
+      await page.getByRole('button', { name: /查看結算/ }).click();
+
+      const summaryCard = page.getByTestId('battle-summary-card');
+      await expect(summaryCard).toBeVisible();
+      await page.waitForTimeout(600);
+      await expect(summaryCard).toBeVisible();
+      await expect(summaryCard.getByText(/距離 Lv\./)).toBeVisible();
+      await expect(summaryCard.getByText(/作答耗時/)).toBeVisible();
+      await expect(summaryCard.getByText('冒險大勝利！')).toBeVisible();
+      await assertNoHorizontalOverflow(page, 'BattleSummary-1280x800');
+
+      expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
+    } finally {
+      tracker.dispose();
+    }
+  });
 });
 

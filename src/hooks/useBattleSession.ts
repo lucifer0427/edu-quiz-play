@@ -16,6 +16,7 @@ import { isStubbornQuestion } from '../utils/fsrs';
 import { DEFAULT_DYNAMIC_COUNT, isDynamicStage, resolveStageQuestionsAsync } from '../utils/generators/registry';
 import { playCorrect, playCrit, playDefeat, playTap, playVictory, playWrong } from '../utils/sound';
 import { stopSpeech } from '../utils/speech';
+import { getLevelFromXp } from '../utils/storage';
 import { substituteStubbornVariants } from '../utils/variantSelector';
 import { buildHintLevels, buildWorkedExampleFromQuestion, resolveHintEliminatedIndices } from '../utils/workedExample';
 import { useBattleEffects } from './useBattleEffects';
@@ -98,10 +99,15 @@ export function useBattleSession({
   const initialPrevStarsRef = useRef(previousStars);
   const requestSeqRef = useRef(0);
   const queuedRetryIdsRef = useRef<Set<string>>(new Set());
+  const roundStartRef = useRef<number>(Date.now());
   const questionStartRef = useRef<number>(Date.now());
   const hintUsedRef = useRef<boolean>(false);
   const consecutiveWrongRef = useRef<number>(0);
   const pendingScaffoldRef = useRef<WorkedExampleData | null>(null);
+  const fsrsCardsRef = useRef(fsrsCards);
+  fsrsCardsRef.current = fsrsCards;
+  const wrongMistakeCountsRef = useRef(wrongMistakeCounts);
+  wrongMistakeCountsRef.current = wrongMistakeCounts;
   const onResetConceptDrawerRef = useRef(onResetConceptDrawer);
   onResetConceptDrawerRef.current = onResetConceptDrawer;
 
@@ -118,9 +124,9 @@ export function useBattleSession({
   const isStubbornCurrent = useMemo(
     () =>
       currentQuestion
-        ? isStubbornQuestion(fsrsCards?.[currentQuestion.id], wrongMistakeCounts?.[currentQuestion.id])
+        ? isStubbornQuestion(fsrsCardsRef.current?.[currentQuestion.id], wrongMistakeCountsRef.current?.[currentQuestion.id])
         : false,
-    [currentQuestion, fsrsCards, wrongMistakeCounts],
+    [currentQuestion],
   );
   const hasInterleavedQuestions = useMemo(
     () => queue.some((item) => item.question.interleavingOriginTag === 'PREVIOUS_UNIT_REVIEW'),
@@ -170,6 +176,7 @@ export function useBattleSession({
     consecutiveWrongRef.current = 0;
     pendingScaffoldRef.current = null;
     hintUsedRef.current = false;
+    roundStartRef.current = Date.now();
     questionStartRef.current = Date.now();
   }, [resetVisualEffects]);
 
@@ -179,8 +186,8 @@ export function useBattleSession({
       const result = substituteStubbornVariants(
         nextQuestions,
         stage.questions,
-        fsrsCards,
-        wrongMistakeCounts,
+        fsrsCardsRef.current,
+        wrongMistakeCountsRef.current,
       );
       finalQuestions = result.questions;
       setVariantOriginMap(result.replacedOriginMap);
@@ -191,8 +198,9 @@ export function useBattleSession({
     setBaseQuestionCount(finalQuestions.length);
     setMonsterHp(Math.max(stage.monsterHp, finalQuestions.length * 20));
     setIsLoadingQuestions(false);
+    roundStartRef.current = Date.now();
     questionStartRef.current = Date.now();
-  }, [fsrsCards, isWrongReview, stage.monsterHp, stage.questions, wrongMistakeCounts]);
+  }, [isWrongReview, stage.monsterHp, stage.questions]);
 
   useEffect(() => {
     const seq = ++requestSeqRef.current;
@@ -300,25 +308,32 @@ export function useBattleSession({
   const finalizeBattle = useCallback(() => {
     clearReadLock();
     stopSpeech();
-    const { result, survived, stars } = buildBattleResult({
+    const durationSec = Math.max(1, Math.round((Date.now() - roundStartRef.current) / 1000));
+    const { result, survived } = buildBattleResult({
       stage, baseQuestionCount, correctCount, hearts, maxCombo, allowHeartElimination,
       isWrongReview, effectiveBattleMode, isDynamic, initialPrevStars: initialPrevStarsRef.current,
       wrongQuestions, solvedWrongIds, attemptOutcomes, repairedCount: repairedIds.length,
+      durationSec,
     });
+    const isPerfect = baseQuestionCount > 0 && correctCount >= baseQuestionCount;
+    const leveledUp =
+      getLevelFromXp(initialXp + result.xpEarned).level >
+      getLevelFromXp(initialXp).level;
     setFinishedResult(result);
     onFinishBattle(result);
     if (survived) {
       setMonsterHp(0);
-      playVictory();
-      if (!focusMode) {
-        void confetti({ particleCount: stars === 3 ? 110 : 65, spread: 75, origin: { y: 0.6 }, disableForReducedMotion: true });
+      if (focusMode) {
+        playVictory();
+      } else if (isPerfect || leveledUp) {
+        void confetti({ particleCount: isPerfect ? 110 : 80, spread: 75, origin: { y: 0.6 }, disableForReducedMotion: true });
       }
     } else {
       playDefeat();
     }
   }, [
     allowHeartElimination, attemptOutcomes, baseQuestionCount, clearReadLock, correctCount,
-    effectiveBattleMode, focusMode, hearts, isDynamic, isWrongReview, maxCombo,
+    effectiveBattleMode, focusMode, hearts, initialXp, isDynamic, isWrongReview, maxCombo,
     onFinishBattle, repairedIds.length, solvedWrongIds, stage, wrongQuestions,
   ]);
 

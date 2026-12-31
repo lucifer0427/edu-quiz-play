@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   buildWrongReviewStage,
+  normalizeWrongPrompt,
   readStoredWrongBookFilters,
   WRONG_BOOK_FILTER_STORAGE_KEY,
   type FocusFilter,
@@ -230,7 +231,34 @@ export function useWrongBookData(
       return a.dueTimestamp - b.dueTimestamp;
     });
 
-    return items;
+    const deduped: WrongQuestionItem[] = [];
+    const seenByKey = new Map<string, WrongQuestionItem>();
+    for (const item of items) {
+      const normalizedPrompt = normalizeWrongPrompt(item.question.prompt);
+      const correctOption = (
+        item.question.options[item.question.answerIndex] ?? ''
+      ).trim();
+      const key = `${item.subjectId}::${normalizedPrompt}::${correctOption}`;
+      const existing = seenByKey.get(key);
+      if (existing) {
+        existing.duplicateCount = (existing.duplicateCount ?? 1) + 1;
+        existing.mistakeCount = Math.max(existing.mistakeCount, item.mistakeCount);
+        existing.duplicateIds = [
+          ...(existing.duplicateIds ?? [existing.question.id]),
+          item.question.id,
+        ];
+        continue;
+      }
+      const kept: WrongQuestionItem = {
+        ...item,
+        duplicateCount: 1,
+        duplicateIds: [item.question.id],
+      };
+      seenByKey.set(key, kept);
+      deduped.push(kept);
+    }
+
+    return deduped;
   }, [
     liveQuestionMap,
     progress.customStages,

@@ -1,6 +1,65 @@
 let audioCtx: AudioContext | null = null;
 let soundEnabled = true;
 
+export const BGM_STORAGE_KEY = 'edu_bgm_enabled_v1';
+let bgmEnabled: boolean | null = null;
+let bgmFocusMuted = false;
+let bgmTimer: ReturnType<typeof setInterval> | null = null;
+let bgmStep = 0;
+
+// 輕柔五聲音階（C 大調）循環旋律，音量極低以免干擾閱讀與朗讀
+const BGM_NOTES = [
+  261.63, 329.63, 392.0, 523.25,
+  392.0, 329.63, 293.66, 392.0,
+  329.63, 440.0, 523.25, 440.0,
+  392.0, 329.63, 293.66, 261.63,
+];
+
+function readStoredBgmEnabled(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(BGM_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function getBgmEnabledInternal(): boolean {
+  if (bgmEnabled === null) {
+    bgmEnabled = readStoredBgmEnabled();
+  }
+  return bgmEnabled;
+}
+
+function stopBgmLoop(): void {
+  if (bgmTimer !== null) {
+    clearInterval(bgmTimer);
+    bgmTimer = null;
+  }
+}
+
+function syncBgmPlayback(): void {
+  const shouldPlay =
+    typeof window !== 'undefined' &&
+    soundEnabled &&
+    !bgmFocusMuted &&
+    getBgmEnabledInternal();
+  if (!shouldPlay) {
+    stopBgmLoop();
+    return;
+  }
+  if (bgmTimer !== null) return;
+  bgmTimer = setInterval(() => {
+    if (!soundEnabled || bgmFocusMuted || !getBgmEnabledInternal()) {
+      stopBgmLoop();
+      return;
+    }
+    const freq = BGM_NOTES[bgmStep % BGM_NOTES.length];
+    bgmStep = (bgmStep + 1) % BGM_NOTES.length;
+    playTone(freq, 0.55, 'sine', 0.025, 0);
+  }, 680);
+}
+
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
   if (audioCtx && audioCtx.state === 'closed') {
@@ -30,10 +89,42 @@ function getAudioContext(): AudioContext | null {
 
 export function setSoundEnabled(enabled: boolean): void {
   soundEnabled = enabled;
+  syncBgmPlayback();
 }
 
 export function isSoundEnabled(): boolean {
   return soundEnabled;
+}
+
+export function isBgmEnabled(): boolean {
+  return getBgmEnabledInternal();
+}
+
+export function setBgmEnabled(enabled: boolean): void {
+  bgmEnabled = enabled;
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(BGM_STORAGE_KEY, enabled ? '1' : '0');
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+  if (enabled) {
+    // 使用者主動開啟時解鎖 AudioContext（若環境允許）
+    getAudioContext();
+  }
+  syncBgmPlayback();
+}
+
+export function toggleBgm(): boolean {
+  const next = !getBgmEnabledInternal();
+  setBgmEnabled(next);
+  return next;
+}
+
+export function setBgmFocusMuted(muted: boolean): void {
+  bgmFocusMuted = muted;
+  syncBgmPlayback();
 }
 
 function playTone(
@@ -99,6 +190,38 @@ export function playCrit(): void {
 export function playWrong(): void {
   playTone(260, 0.16, 'sawtooth', 0.07, 0, 190);
   playTone(190, 0.22, 'triangle', 0.1, 0.11, 140);
+}
+
+export function playBuzzer(): void {
+  playTone(185, 0.14, 'sawtooth', 0.06, 0, 160);
+  playTone(165, 0.18, 'triangle', 0.08, 0.12, 130);
+}
+
+export function playCoin(): void {
+  playTone(987.77, 0.07, 'sine', 0.11, 0);
+  playTone(1318.51, 0.18, 'sine', 0.12, 0.06);
+}
+
+export function playStarChime(index = 0): void {
+  const baseNotes = [523.25, 659.25, 783.99];
+  const base = baseNotes[Math.min(Math.max(0, index), baseNotes.length - 1)];
+  playTone(base, 0.18, 'triangle', 0.13, 0);
+  playTone(base * 1.5, 0.26, 'sine', 0.08, 0.05);
+}
+
+export function playFanfare(): void {
+  const seq: Array<[number, number, number]> = [
+    [523.25, 0, 0.12],
+    [659.25, 0.09, 0.12],
+    [783.99, 0.18, 0.12],
+    [1046.5, 0.28, 0.28],
+    [783.99, 0.42, 0.12],
+    [1046.5, 0.52, 0.42],
+  ];
+  for (const [freq, delay, dur] of seq) {
+    playTone(freq, dur, 'triangle', 0.13, delay);
+  }
+  playTone(1318.51, 0.45, 'sine', 0.09, 0.52);
 }
 
 export function playVictory(): void {

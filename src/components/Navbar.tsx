@@ -4,6 +4,7 @@ import {
   Coins,
   Compass,
   Menu,
+  Music,
   ShieldCheck,
   Sparkles,
   Volume2,
@@ -18,6 +19,7 @@ import type {
   PlayerProgress,
 } from '../types/quiz';
 import { countDueWrongQuestions } from '../utils/fsrs';
+import { isBgmEnabled, playTap, toggleBgm } from '../utils/sound';
 import { getBackupReminderStatus, getLevelFromXp } from '../utils/storage';
 import { HeroSprite } from './GameSprites';
 
@@ -64,6 +66,7 @@ export function Navbar({
   const activeAxis = resolvePrimaryAxis(activeTab);
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [bgmOn, setBgmOn] = useState(() => isBgmEnabled());
 
   const allNavItems: Array<{
     id: 'map' | 'study-guide' | 'review' | 'toolkit';
@@ -213,6 +216,33 @@ export function Navbar({
             <Coins className="h-4 w-4 shrink-0 text-amber-500" />
             <span className="tabular-nums">{progress.coins}</span>
           </div>
+
+          {!isFocusMode && (
+            <button
+              type="button"
+              onClick={() => {
+                const next = toggleBgm();
+                setBgmOn(next);
+                if (next && progress.soundEnabled) playTap();
+              }}
+              aria-pressed={bgmOn}
+              aria-label={bgmOn ? '關閉背景音樂' : '開啟背景音樂'}
+              title={
+                bgmOn
+                  ? progress.soundEnabled
+                    ? '輕柔背景音樂已開啟'
+                    : '背景音樂已開啟（目前總音效靜音中）'
+                  : '開啟輕柔背景音樂'
+              }
+              className={`flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-xl border transition ${
+                bgmOn && progress.soundEnabled
+                  ? 'border-violet-300 bg-violet-50 text-violet-700 hover:bg-violet-100'
+                  : 'border-[var(--border-subtle,#e5e0d5)] bg-white text-slate-400 hover:bg-slate-50'
+              }`}
+            >
+              <Music className="h-4 w-4" />
+            </button>
+          )}
 
           <button
             type="button"

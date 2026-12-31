@@ -185,6 +185,9 @@ function checkQuoteAndTruncation(text, where, errors) {
   if (text.split('（').length !== text.split('）').length) {
     errors.push(`${where} 含未閉合全形括號（）`);
   }
+  if (text.split('《').length !== text.split('》').length) {
+    errors.push(`${where} 含未閉合書名號《》`);
+  }
   if (/「元[：:\s]/.test(text)) {
     errors.push(`${where} 含單元標題過度裁切殘字「元…」`);
   }

@@ -82,6 +82,14 @@ export function WrongQuestionCard({
             頑固錯題（錯 {item.mistakeCount} 次）
           </span>
         )}
+        {(item.duplicateCount ?? 1) > 1 && (
+          <span
+            className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-bold text-indigo-700"
+            title="系統已自動合併相同題幹的重複紀錄，原紀錄仍安全保存"
+          >
+            已合併 {item.duplicateCount} 筆同題
+          </span>
+        )}
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">

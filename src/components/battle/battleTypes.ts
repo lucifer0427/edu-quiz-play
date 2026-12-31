@@ -122,6 +122,7 @@ export interface BuildBattleResultParams {
   solvedWrongIds: string[];
   attemptOutcomes: QuestionAttemptOutcome[];
   repairedCount: number;
+  durationSec?: number;
 }
 
 export function buildBattleResult({
@@ -139,6 +140,7 @@ export function buildBattleResult({
   solvedWrongIds,
   attemptOutcomes,
   repairedCount,
+  durationSec,
 }: BuildBattleResultParams): { result: BattleResult; survived: boolean; stars: number } {
   const totalCount = Math.max(1, baseQuestionCount);
   const accuracy = totalCount > 0 ? correctCount / totalCount : 0;
@@ -185,6 +187,7 @@ export function buildBattleResult({
     battleMode: effectiveBattleMode,
     attemptOutcomes,
     repairedCount,
+    durationSec,
   };
 
   return { result, survived, stars };

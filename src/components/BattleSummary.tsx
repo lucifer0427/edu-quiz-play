@@ -2,11 +2,14 @@ import {
   ArrowLeft,
   Award,
   BookOpen,
+  Clock,
+  Flame,
   RotateCcw,
   Sparkles,
   Star,
   Volume2,
 } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   BattleMode,
   Question,
@@ -15,7 +18,7 @@ import type {
   SubjectId,
 } from '../types/quiz';
 import { isDynamicStage } from '../utils/generators/registry';
-import { playTap } from '../utils/sound';
+import { playCoin, playFanfare, playStarChime, playTap } from '../utils/sound';
 import { isSpeechSupported, speakText, stopSpeech } from '../utils/speech';
 import { getLevelFromXp } from '../utils/storage';
 import { HeroSprite } from './GameSprites';
@@ -35,6 +38,7 @@ export interface BattleResult {
   battleMode: BattleMode;
   attemptOutcomes: QuestionAttemptOutcome[];
   repairedCount: number;
+  durationSec?: number;
 }
 
 interface BattleSummaryProps {
@@ -52,6 +56,21 @@ interface BattleSummaryProps {
   onExit: () => void;
 }
 
+function formatDuration(sec: number): string {
+  const safe = Math.max(1, Math.round(sec));
+  if (safe < 60) return `${safe} 秒`;
+  const mins = Math.floor(safe / 60);
+  const rem = safe % 60;
+  return rem === 0 ? `${mins} 分鐘` : `${mins} 分 ${rem} 秒`;
+}
+
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 export function BattleSummary({
   result,
   stage,
@@ -66,12 +85,22 @@ export function BattleSummary({
   onOpenCertificate,
   onExit,
 }: BattleSummaryProps) {
-  const beforeLevel = getLevelFromXp(initialXp).level;
-  const afterLevel = getLevelFromXp(initialXp + result.xpEarned).level;
+  const beforeLevelInfo = getLevelFromXp(initialXp);
+  const afterLevelInfo = getLevelFromXp(initialXp + result.xpEarned);
+  const beforeLevel = beforeLevelInfo.level;
+  const afterLevel = afterLevelInfo.level;
   const leveledUp = afterLevel > beforeLevel;
+  const xpToNextLevel = Math.max(
+    0,
+    afterLevelInfo.nextLevelXp - afterLevelInfo.currentLevelXp,
+  );
   const won = result.stars > 0;
+  const isPerfect = result.totalCount > 0 && result.correctCount >= result.totalCount;
   const isWrongReview = result.battleMode === 'wrong-review';
   const isMockExam = result.battleMode === 'mock-exam';
+  const accuracyPercent = Math.round(
+    (result.correctCount / Math.max(1, result.totalCount)) * 100,
+  );
   const starImproved =
     result.battleMode === 'stage' &&
     previousStars !== undefined &&
@@ -81,9 +110,135 @@ export function BattleSummary({
     !isWrongReview &&
     (result.stars <= 1 || result.wrongQuestions.length >= 3);
 
+  const shouldSkipInitially = useMemo(
+    () => focusMode || prefersReducedMotion() || (!won && result.xpEarned === 0),
+    [focusMode, result.xpEarned, won],
+  );
+
+  const [litStars, setLitStars] = useState<number>(() =>
+    shouldSkipInitially ? result.stars : 0,
+  );
+  const [displayXp, setDisplayXp] = useState<number>(() =>
+    shouldSkipInitially ? result.xpEarned : 0,
+  );
+  const [displayCoins, setDisplayCoins] = useState<number>(() =>
+    shouldSkipInitially ? result.coinsEarned : 0,
+  );
+  const [animationDone, setAnimationDone] = useState<boolean>(
+    shouldSkipInitially,
+  );
+  const timersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
+  const rafRef = useRef<number | null>(null);
+  const skippedRef = useRef<boolean>(shouldSkipInitially);
+
+  const clearCelebrationTimers = useCallback(() => {
+    for (const t of timersRef.current) clearTimeout(t);
+    timersRef.current = [];
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  }, []);
+
+  const skipAnimation = useCallback(() => {
+    if (skippedRef.current) return;
+    skippedRef.current = true;
+    clearCelebrationTimers();
+    setLitStars(result.stars);
+    setDisplayXp(result.xpEarned);
+    setDisplayCoins(result.coinsEarned);
+    setAnimationDone(true);
+  }, [clearCelebrationTimers, result.coinsEarned, result.stars, result.xpEarned]);
+
+  useEffect(() => {
+    if (shouldSkipInitially) {
+      skippedRef.current = true;
+      setLitStars(result.stars);
+      setDisplayXp(result.xpEarned);
+      setDisplayCoins(result.coinsEarned);
+      setAnimationDone(true);
+      return;
+    }
+
+    skippedRef.current = false;
+    setLitStars(0);
+    setDisplayXp(0);
+    setDisplayCoins(0);
+    setAnimationDone(false);
+
+    if (isPerfect || leveledUp) {
+      playFanfare();
+    }
+
+    // 1–3 星依序點亮並播放遞升叮聲（最晚 1.0s）
+    for (let s = 1; s <= result.stars; s++) {
+      const starDelay = 250 + (s - 1) * 320;
+      const timer = setTimeout(() => {
+        if (skippedRef.current) return;
+        setLitStars(s);
+        playStarChime(s - 1);
+      }, starDelay);
+      timersRef.current.push(timer);
+    }
+
+    // XP / 金幣數字於 1.1s 內完成動畫累加
+    const countDurationMs = 1100;
+    const startMs = Date.now();
+    const tick = () => {
+      if (skippedRef.current) return;
+      const elapsed = Date.now() - startMs;
+      const t = Math.min(1, elapsed / countDurationMs);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplayXp(Math.round(result.xpEarned * eased));
+      setDisplayCoins(Math.round(result.coinsEarned * eased));
+      if (t < 1) {
+        rafRef.current = requestAnimationFrame(tick);
+      } else {
+        rafRef.current = null;
+        if (result.coinsEarned > 0) playCoin();
+      }
+    };
+    rafRef.current = requestAnimationFrame(tick);
+
+    // 總時長嚴格收斂於 ≤ 1.6s
+    const doneTimer = setTimeout(() => {
+      skipAnimation();
+    }, 1500);
+    timersRef.current.push(doneTimer);
+
+    return () => {
+      clearCelebrationTimers();
+    };
+  }, [
+    clearCelebrationTimers,
+    isPerfect,
+    leveledUp,
+    result.coinsEarned,
+    result.stars,
+    result.xpEarned,
+    shouldSkipInitially,
+    skipAnimation,
+  ]);
+
+  const effectiveDurationSec = useMemo(() => {
+    if (typeof result.durationSec === 'number' && result.durationSec > 0) {
+      return result.durationSec;
+    }
+    if (result.attemptOutcomes.length === 0) return null;
+    const totalMs = result.attemptOutcomes.reduce(
+      (sum, o) => sum + Math.max(0, o.responseTimeMs),
+      0,
+    );
+    return totalMs > 0 ? Math.max(1, Math.round(totalMs / 1000)) : null;
+  }, [result.attemptOutcomes, result.durationSec]);
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
       <div
+        onClick={() => {
+          if (!animationDone) skipAnimation();
+        }}
+        data-testid="battle-summary-card"
         className={`${focusMode ? '' : 'animate-pop-in '}rounded-3xl border-2 border-amber-200 bg-white p-6 text-center shadow-lg sm:p-8`}
       >
         <div className="flex justify-center">
@@ -100,23 +255,36 @@ export function BattleSummary({
               : '差一點點就成功了！'}
         </h2>
         <p className="mt-1 text-sm font-bold text-slate-500">
-          {stage.title} ·{' '}
+          {stage.title} · 正確率 {accuracyPercent}% ·{' '}
           {result.repairedCount > 0
             ? `主線 ${result.totalCount} 題 · 首次答對 ${result.correctCount} 題（另有 ${result.repairedCount} 次錯題重測已修復）`
             : `答對 ${result.correctCount} / ${result.totalCount} 題`}
         </p>
 
-        <div className="my-5 flex items-center justify-center gap-3">
-          {[1, 2, 3].map((s) => (
-            <Star
-              key={s}
-              className={`h-12 w-12 transition-transform ${
-                s <= result.stars
-                  ? 'scale-110 fill-amber-400 text-amber-500 drop-shadow-sm'
-                  : 'fill-slate-200 text-slate-300'
-              }`}
-            />
-          ))}
+        {!animationDone && (
+          <p className="mt-1 text-xs font-bold text-amber-700">
+            點擊卡片可立即跳過慶祝動畫
+          </p>
+        )}
+
+        <div
+          className="my-5 flex items-center justify-center gap-3"
+          aria-label={`獲得 ${result.stars} 顆星（滿分 3 顆星）`}
+        >
+          {[1, 2, 3].map((s) => {
+            const isLit = s <= litStars;
+            return (
+              <Star
+                key={s}
+                data-star-lit={isLit ? 'true' : 'false'}
+                className={`h-12 w-12 transition-all duration-300 ${
+                  isLit
+                    ? `${focusMode ? 'scale-105' : 'scale-110'} fill-amber-400 text-amber-500 drop-shadow-sm`
+                    : 'scale-95 fill-slate-200 text-slate-300'
+                }`}
+              />
+            );
+          })}
         </div>
 
         {leveledUp && (
@@ -126,29 +294,75 @@ export function BattleSummary({
           </div>
         )}
 
-        <div className="grid grid-cols-2 gap-3 rounded-2xl bg-amber-50 p-4 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 rounded-2xl bg-amber-50 p-4 sm:grid-cols-4">
           <div>
             <div className="text-xs font-bold text-slate-500">獲得經驗值</div>
-            <div className="mt-0.5 text-2xl font-black text-violet-600">
-              +{result.xpEarned} XP
+            <div className="mt-0.5 text-2xl font-black text-violet-600 tabular-nums">
+              +{displayXp} XP
             </div>
           </div>
           <div>
             <div className="text-xs font-bold text-slate-500">獲得金幣</div>
-            <div className="mt-0.5 text-2xl font-black text-amber-600">
-              +{result.coinsEarned}
+            <div className="mt-0.5 text-2xl font-black text-amber-600 tabular-nums">
+              +{displayCoins}
             </div>
           </div>
-          <div className="col-span-2 sm:col-span-1">
+          <div>
             <div className="text-xs font-bold text-slate-500">最高連擊</div>
-            <div className="mt-0.5 text-2xl font-black text-rose-500">
-              {maxCombo} Combo
+            <div className="mt-0.5 inline-flex items-center justify-center gap-1 text-2xl font-black text-rose-500 tabular-nums">
+              {maxCombo >= 2 && (
+                <Flame
+                  className={`h-5 w-5 text-orange-500 ${focusMode ? '' : 'animate-pulse'}`}
+                  aria-hidden="true"
+                />
+              )}
+              <span>{maxCombo} Combo</span>
+            </div>
+          </div>
+          <div>
+            <div className="text-xs font-bold text-slate-500">作答耗時</div>
+            <div className="mt-0.5 inline-flex items-center justify-center gap-1 text-lg font-black text-sky-700 tabular-nums sm:text-xl">
+              <Clock className="h-4 w-4 shrink-0 text-sky-500" aria-hidden="true" />
+              <span>
+                {effectiveDurationSec !== null
+                  ? formatDuration(effectiveDurationSec)
+                  : '—'}
+              </span>
             </div>
           </div>
         </div>
 
-        {(starImproved || result.repairedCount > 0) && (
+        <div className="mt-3 rounded-2xl border border-violet-200 bg-violet-50/70 px-4 py-3 text-left">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-violet-900">
+            <span>
+              Lv.{afterLevel} {afterLevelInfo.title}
+            </span>
+            <span className="tabular-nums text-violet-700">
+              距離 Lv.{afterLevel + 1} 還差 {xpToNextLevel} XP
+            </span>
+          </div>
+          <div
+            className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-white/90 ring-1 ring-violet-200"
+            role="progressbar"
+            aria-valuenow={afterLevelInfo.progressPercent}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="升級經驗值進度"
+          >
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 transition-all duration-500"
+              style={{ width: `${afterLevelInfo.progressPercent}%` }}
+            />
+          </div>
+        </div>
+
+        {(starImproved || result.repairedCount > 0 || isPerfect) && (
           <div className="mt-4 flex flex-wrap justify-center gap-2">
+            {isPerfect && (
+              <span className="rounded-xl bg-emerald-100 px-3 py-1.5 text-xs font-black text-emerald-900">
+                🏆 本回合 100% 全對通關！
+              </span>
+            )}
             {starImproved && (
               <span className="rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-black text-amber-900">
                 📈 比上次進步了 +{result.stars - (previousStars ?? 0)} 顆星！
@@ -190,7 +404,7 @@ export function BattleSummary({
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="text-xs font-black text-slate-800 sm:text-sm">
-                      <span className="mr-1.5 inline-block rounded-md bg-rose-100 px-1.5 py-0.5 text-[11px] text-rose-700">
+                      <span className="mr-1.5 inline-block rounded-md bg-rose-100 px-1.5 py-0.5 text-xs text-rose-700">
                         錯題 {idx + 1}
                       </span>
                       {wq.prompt}
@@ -274,7 +488,7 @@ export function BattleSummary({
                 stopSpeech();
                 onReviewLesson();
               }}
-              className="btn-3d inline-flex items-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-base font-black text-white shadow-[0_4px_0_#0284c7] hover:bg-sky-400"
+              className="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-base font-black text-white shadow-[0_4px_0_#0284c7] hover:bg-sky-400"
             >
               <BookOpen className="h-5 w-5" />
               <span>回到微課程再看一次關鍵步驟</span>
@@ -284,7 +498,7 @@ export function BattleSummary({
             <button
               type="button"
               onClick={onRetry}
-              className="btn-3d inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 text-base font-black text-slate-900 shadow-[0_4px_0_#d97706] hover:bg-amber-300"
+              className="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 text-base font-black text-slate-900 shadow-[0_4px_0_#d97706] hover:bg-amber-300"
             >
               <RotateCcw className="h-5 w-5" />
               <span>
@@ -303,7 +517,7 @@ export function BattleSummary({
                 playTap();
                 onOpenCertificate();
               }}
-              className="btn-3d inline-flex items-center gap-2 rounded-2xl border-2 border-amber-300 bg-amber-50 px-5 py-3 text-base font-black text-amber-900 shadow-[0_4px_0_#fcd34d] hover:bg-amber-100"
+              className="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-2xl border-2 border-amber-300 bg-amber-50 px-5 py-3 text-base font-black text-amber-900 shadow-[0_4px_0_#fcd34d] hover:bg-amber-100"
             >
               <Award className="h-5 w-5 text-amber-600" />
               <span>領取冒險小獎狀</span>
@@ -316,7 +530,7 @@ export function BattleSummary({
               stopSpeech();
               onExit();
             }}
-            className="btn-3d inline-flex items-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 text-base font-black text-slate-700 shadow-[0_4px_0_#cbd5e1] hover:bg-slate-50"
+            className="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 text-base font-black text-slate-700 shadow-[0_4px_0_#cbd5e1] hover:bg-slate-50"
           >
             <ArrowLeft className="h-5 w-5" />
             <span>返回主畫面</span>

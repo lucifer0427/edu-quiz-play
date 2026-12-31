@@ -38,7 +38,7 @@ import type {
 import type { UnitStudyGuide } from './types/studyNote';
 import { BADGE_DEFINITIONS, type BadgeDefinition } from './utils/badges';
 import { resolveLessonForStage } from './utils/lessonSynthesizer';
-import { playTap, playUnlock } from './utils/sound';
+import { playTap, playUnlock, setBgmFocusMuted } from './utils/sound';
 import { isSpeechSupported } from './utils/speech';
 import { decodeCustomStageFromHash } from './utils/storage';
 
@@ -155,6 +155,10 @@ export function App() {
     enabled: progress.eyeCareEnabled !== false && !activeMockExam,
     resetKey: activeProfileId,
   });
+
+  useEffect(() => {
+    setBgmFocusMuted(Boolean(progress.focusMode));
+  }, [progress.focusMode]);
 
   const prevBadgeIdsRef = useRef<Set<string>>(
     new Set(progress.unlockedBadgeIds ?? []),
