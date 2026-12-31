@@ -468,8 +468,11 @@ export function BattleSummary({
             <div className="mt-5 rounded-2xl border-2 border-sky-200 bg-sky-50/70 p-4 text-left">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-sky-800">
                 <span>🔍 本局作答習慣診斷</span>
-                <span className="rounded-full bg-white px-2.5 py-0.5 text-sky-700">
-                  平均每題 {avgSec} 秒
+                <span
+                  className="rounded-full bg-white px-2.5 py-0.5 text-sky-700"
+                  title="僅計算每題顯示到點選答案前的思考時間，不含閱讀解析與停頓"
+                >
+                  平均作答思考 {avgSec} 秒
                 </span>
               </div>
               <p className="mt-1.5 text-xs font-bold leading-relaxed text-slate-700">

@@ -98,6 +98,7 @@ export function HanziPractice({
 }: HanziPracticeProps) {
   const [grade, setGrade] = useState<Grade>(progress.selectedGrade ?? 1);
   const [customInput, setCustomInput] = useState('');
+  const [customInputError, setCustomInputError] = useState<string | null>(null);
   const [customChars, setCustomChars] = useState<string[]>(
     () => initialChars ?? [],
   );
@@ -615,6 +616,11 @@ export function HanziPractice({
     e.preventDefault();
     playTap();
     const chars = extractHanziCharacters(customInput);
+    if (chars.length === 0) {
+      setCustomInputError('請先輸入至少一個國字再按「自訂練字」喔！');
+      return;
+    }
+    setCustomInputError(null);
     setCustomChars(chars);
     setSelectedIndex(0);
     setStageMode('demo');
@@ -677,9 +683,13 @@ export function HanziPractice({
             <input
               type="text"
               value={customInput}
-              onChange={(e) => setCustomInput(e.target.value)}
+              onChange={(e) => {
+                setCustomInput(e.target.value);
+                if (customInputError) setCustomInputError(null);
+              }}
               placeholder="貼上聯絡簿生字（如：春風雨花）"
               aria-label="自訂聯絡簿生字"
+              aria-invalid={Boolean(customInputError)}
               className="min-h-[40px] w-56 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:border-sky-400 focus:bg-white focus:outline-none"
             />
             <button
@@ -688,6 +698,11 @@ export function HanziPractice({
             >
               自訂練字
             </button>
+            {customInputError && (
+              <p role="alert" className="w-full text-xs font-bold text-rose-600">
+                {customInputError}
+              </p>
+            )}
             {isCustomMode && (
               <>
                 {onSaveCustomList && (

@@ -228,7 +228,10 @@ export function useWrongBookData(
       if (b.mistakeCount !== a.mistakeCount) {
         return b.mistakeCount - a.mistakeCount;
       }
-      return a.dueTimestamp - b.dueTimestamp;
+      if (a.dueTimestamp !== b.dueTimestamp) {
+        return a.dueTimestamp - b.dueTimestamp;
+      }
+      return a.question.id.localeCompare(b.question.id);
     });
 
     const deduped: WrongQuestionItem[] = [];

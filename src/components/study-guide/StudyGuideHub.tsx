@@ -553,7 +553,7 @@ export function StudyGuideHub({
                         {unit.title}
                       </h3>
                       {previewText && (
-                        <p className="mt-1 line-clamp-2 text-sm text-slate-600">
+                        <p className="mt-1 line-clamp-3 text-sm text-slate-600">
                           {previewText}
                         </p>
                       )}

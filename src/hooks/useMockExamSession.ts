@@ -239,7 +239,7 @@ export function useMockExamSession({
 
   const handleRequestExit = () => {
     playTap();
-    if (answeredCount > 0 && !submittedPayload) {
+    if (!submittedPayload) {
       setConfirmExitOpen(true);
       return;
     }

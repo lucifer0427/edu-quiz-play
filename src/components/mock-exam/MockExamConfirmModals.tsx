@@ -135,8 +135,16 @@ export function MockExamConfirmModals({
               <h3 className="text-lg font-black">確定要離開模擬考嗎？</h3>
             </div>
             <p className="text-sm font-medium leading-relaxed text-slate-600">
-              你目前已經作答了 <strong className="text-indigo-700">{answeredCount}/{totalCount}</strong> 題。
-              你可以暫存進度稍後回來續作，或放棄本次作答進度。
+              {answeredCount > 0 ? (
+                <>
+                  你目前已經作答了 <strong className="text-indigo-700">{answeredCount}/{totalCount}</strong> 題。
+                  你可以暫存進度稍後回來續作，或放棄本次作答進度。
+                </>
+              ) : (
+                <>
+                  本份模擬考共有 <strong className="text-indigo-700">{totalCount}</strong> 題，目前尚未作答。確定要現在離開考場嗎？
+                </>
+              )}
             </p>
             <div className="flex flex-wrap justify-end gap-2 pt-2">
               <button
@@ -149,13 +157,15 @@ export function MockExamConfirmModals({
               >
                 繼續作答
               </button>
-              <button
-                type="button"
-                onClick={onSaveAndExit}
-                className="min-h-[44px] rounded-xl bg-amber-500 px-4 py-2 text-xs font-black text-white hover:bg-amber-600"
-              >
-                暫存並離開
-              </button>
+              {answeredCount > 0 && (
+                <button
+                  type="button"
+                  onClick={onSaveAndExit}
+                  className="min-h-[44px] rounded-xl bg-amber-500 px-4 py-2 text-xs font-black text-white hover:bg-amber-600"
+                >
+                  暫存並離開
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onDiscardAndExit}
