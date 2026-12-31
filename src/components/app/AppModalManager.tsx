@@ -32,6 +32,7 @@ interface AppModalManagerProps {
   onCreateProfile: (name: string, grade?: Grade) => void;
   onCloseProfileSelector: () => void;
   onAwardCoins: (amount: number) => void;
+  onAwardDuoCoins?: (amount: number) => void;
 }
 
 export function AppModalManager({
@@ -57,6 +58,7 @@ export function AppModalManager({
   onCreateProfile,
   onCloseProfileSelector,
   onAwardCoins,
+  onAwardDuoCoins,
 }: AppModalManagerProps) {
   return (
     <>
@@ -119,7 +121,7 @@ export function AppModalManager({
             defaultNameB={
               profiles.find((p) => (p.defaultGrade ?? 9) <= 2)?.nickname ?? '二寶'
             }
-            onAwardCoins={onAwardCoins}
+            onAwardCoins={onAwardDuoCoins ?? onAwardCoins}
             onClose={onCloseDuo}
           />
         )}
@@ -133,6 +135,8 @@ export function AppModalManager({
         {eyeCareOpen && (
           <EyeCareModal
             open={eyeCareOpen}
+            intervalMinutes={progress.eyeCareIntervalMinutes ?? 25}
+            equippedCosmetics={progress.equippedCosmetics}
             onComplete={onCompleteEyeCare}
             onSkip={onSkipEyeCare}
           />

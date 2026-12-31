@@ -660,6 +660,7 @@ export function HanziPractice({
                 onClick={() => {
                   playTap();
                   setCustomChars([]);
+                  setCustomInputError(null);
                   setGrade(g);
                   resetGradeFilters();
                   setStageMode('demo');

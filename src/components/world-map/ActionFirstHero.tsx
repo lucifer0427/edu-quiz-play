@@ -14,6 +14,7 @@ import type { Semester, Stage } from '../../types/quiz';
 import type { ExamSprintSummary } from '../../utils/examPlanner';
 import { playTap } from '../../utils/sound';
 import { HeroSprite } from '../GameSprites';
+import { MascotCompanion, type EquippedCosmetics } from '../MascotCompanion';
 
 interface ActionFirstHeroProps {
   selectedAvatarId: string;
@@ -35,6 +36,9 @@ interface ActionFirstHeroProps {
     streakDays: number;
   };
   dueWrongCount: number;
+  equippedCosmetics?: EquippedCosmetics;
+  dailyTasksDone?: number;
+  dailyTasksTotal?: number;
   recommendedNext: {
     stage: Stage;
     lesson: LessonScript;
@@ -64,6 +68,9 @@ export function ActionFirstHero({
   accuracy,
   todayStats,
   dueWrongCount,
+  equippedCosmetics,
+  dailyTasksDone,
+  dailyTasksTotal = 3,
   recommendedNext,
   examSprint,
   onStartStage,
@@ -80,20 +87,30 @@ export function ActionFirstHero({
   const isDuePriority = dueWrongCount > 0;
   const estMinutes = Math.max(2, Math.min(10, Math.ceil(dueWrongCount * 0.7)));
   const semText = activeSemester === 1 ? '上' : '下';
+  const mascotState = todayStats.goalReached
+    ? 'victory'
+    : todayStats.answeredToday > 0
+      ? 'correct'
+      : 'idle';
 
   return (
     <section
       aria-label="今日學習建議"
-      className="overflow-hidden rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-[var(--surface-card,#ffffff)] shadow-[0_1px_3px_rgba(15,23,42,0.06)]"
+      className="animate-page-fade overflow-hidden rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-[var(--surface-card,#ffffff)] shadow-[0_1px_3px_rgba(15,23,42,0.06)]"
     >
       <div className="flex flex-col gap-5 p-5 lg:flex-row lg:items-center lg:justify-between lg:p-6">
         <div className="flex min-w-0 flex-1 items-start gap-4">
-          <div
-            className={`${
-              focusMode ? '' : 'animate-bob '
-            }hidden shrink-0 rounded-2xl bg-[var(--surface-subtle,#f3f0e8)] p-2 sm:block`}
-          >
-            <HeroSprite avatarId={selectedAvatarId} size={64} />
+          <div className="hidden shrink-0 flex-col items-center gap-1 rounded-2xl bg-[var(--surface-subtle,#f3f0e8)] p-2 sm:flex">
+            <MascotCompanion
+              state={mascotState}
+              size={64}
+              cosmetics={equippedCosmetics}
+              focusMode={focusMode}
+            />
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-600">
+              <HeroSprite avatarId={selectedAvatarId} size={18} />
+              阿福陪伴
+            </span>
           </div>
 
           <div className="min-w-0 flex-1 space-y-2">
@@ -106,6 +123,11 @@ export function ActionFirstHero({
                 <Flame className="h-3.5 w-3.5 text-orange-600" />
                 連續 {todayStats.streakDays} 天
               </span>
+              {dailyTasksDone !== undefined && (
+                <span className="inline-flex items-center gap-1 rounded-md bg-sky-100 px-2 py-0.5 text-xs font-black text-sky-900">
+                  今日任務 {dailyTasksDone}/{dailyTasksTotal}
+                </span>
+              )}
               <span className="text-xs font-bold text-slate-500">
                 今日 {todayStats.answeredToday}/{todayStats.goal} 題（{todayStats.goalPercent}%）
               </span>
@@ -114,14 +136,14 @@ export function ActionFirstHero({
             {isDuePriority ? (
               <>
                 <h2 className="text-xl font-black tracking-tight text-slate-900 sm:text-2xl">
-                  {nickname}，今日有{' '}
+                  {nickname}，魔王來襲！今日有{' '}
                   <span className="text-rose-600 tabular-nums">
                     {dueWrongCount}
                   </span>{' '}
                   題記憶樹到期複習
                 </h2>
                 <p className="text-sm font-medium text-slate-600">
-                  預計約 {estMinutes} 分鐘完成，趁記憶還溫熱先補強弱點，效率最高！
+                  預計約 {estMinutes} 分鐘清空魔王 HP，趁記憶還溫熱先補強弱點，效率最高！
                 </p>
               </>
             ) : recommendedNext ? (

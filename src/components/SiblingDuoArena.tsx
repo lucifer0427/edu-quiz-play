@@ -1,11 +1,12 @@
 import { ArrowLeft, Clock, FlipVertical2, Heart, Users, Zap } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Grade, LocalProfileMeta, Question } from '../types/quiz';
-import { playCorrect, playTap, playVictory, playWrong } from '../utils/sound';
+import { playBuzzer, playCorrect, playTap, playVictory, playWrong } from '../utils/sound';
 import {
   DuoFinishedCard,
   DuoSpeedBuzzPanel,
   DuoSplitPanel,
+  recordDuoMatchResult,
 } from './duo/DuoPlayPanels';
 import { DuoSetupPanel } from './duo/DuoSetupPanel';
 import { loadQuestionsForGrade } from './duo/duoQuestionLoader';
@@ -54,6 +55,7 @@ export function SiblingDuoArena({
   const [nameErrorA, setNameErrorA] = useState<string | null>(null);
   const [nameErrorB, setNameErrorB] = useState<string | null>(null);
   const [leaveConfirmOpen, setLeaveConfirmOpen] = useState(false);
+  const [lastReactionSec, setLastReactionSec] = useState<number | null>(null);
 
   const [questionsA, setQuestionsA] = useState<Question[]>([]);
   const [questionsB, setQuestionsB] = useState<Question[]>([]);
@@ -97,6 +99,7 @@ export function SiblingDuoArena({
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const startSeqRef = useRef(0);
+  const speedRoundStartRef = useRef(Date.now());
   const dialogRef = useRef<HTMLDivElement>(null);
 
   const clearTimers = useCallback(() => {
@@ -120,7 +123,22 @@ export function SiblingDuoArena({
     if (phase !== 'playing') {
       setLeaveConfirmOpen(false);
     }
-  }, [phase]);
+    if (phase === 'finished') {
+      recordDuoMatchResult(
+        nameA || '大寶',
+        playerA.score,
+        nameB || '二寶',
+        playerB.score,
+        duoMode === 'coop',
+      );
+    }
+  }, [phase, duoMode, nameA, nameB, playerA.score, playerB.score]);
+
+  useEffect(() => {
+    if (phase === 'playing' && duoMode === 'speed' && speedState.winnerThisRound === null) {
+      speedRoundStartRef.current = Date.now();
+    }
+  }, [phase, duoMode, speedState.questionIndex, speedState.winnerThisRound]);
 
   useEffect(() => {
     if (!open) {
@@ -323,12 +341,17 @@ export function SiblingDuoArena({
       const pName = who === 'A' ? nameA || '大寶' : nameB || '二寶';
 
       if (isCorrect) {
+        playBuzzer();
         playCorrect();
         const curCombo = who === 'A' ? playerA.combo : playerB.combo;
         const nextCombo = curCombo + 1;
         const pts = nextCombo >= 2 ? 3 : 2;
         const nextScoreA = who === 'A' ? playerA.score + pts : playerA.score;
         const nextScoreB = who === 'B' ? playerB.score + pts : playerB.score;
+        const reactionSec = Math.max(
+          0.1,
+          Math.round((Date.now() - speedRoundStartRef.current) / 100) / 10,
+        );
 
         if (who === 'A') {
           setPlayerA((prev) => ({
@@ -346,6 +369,7 @@ export function SiblingDuoArena({
           setPlayerA((prev) => ({ ...prev, combo: 0 }));
         }
 
+        setLastReactionSec(reactionSec);
         setSpeedState((prev) => ({
           ...prev,
           winnerThisRound: who,
@@ -675,8 +699,15 @@ export function SiblingDuoArena({
                 題
               </div>
 
-              <div className="flex-1 text-center text-xs font-black text-slate-700 sm:text-sm">
-                {speedState.lastMessage ?? '誰先答對就得 +2 分！（答錯 -1 分）'}
+              <div className="flex flex-1 flex-wrap items-center justify-center gap-1.5 text-center text-xs font-black text-slate-700 sm:text-sm">
+                <span>{speedState.lastMessage ?? '誰先答對就得 +2 分！（答錯 -1 分）'}</span>
+                {speedState.winnerThisRound !== null &&
+                  speedState.winnerThisRound !== 'none' &&
+                  lastReactionSec !== null && (
+                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-black text-amber-800 tabular-nums">
+                      反應約 {lastReactionSec} 秒
+                    </span>
+                  )}
               </div>
 
               <div

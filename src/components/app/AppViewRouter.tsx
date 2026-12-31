@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import type { BattleResult } from '../BattleArena';
 import type { MockExamFinishPayload } from '../MockExamArena';
+import { MascotCompanion } from '../MascotCompanion';
 import { ReviewHubHeader } from '../ReviewHubHeader';
 import { ToolkitHub } from '../ToolkitHub';
 import { WorldMap } from '../WorldMap';
@@ -21,6 +22,7 @@ import type {
 } from '../../types/quiz';
 import { countDueWrongQuestions } from '../../utils/fsrs';
 import { playTap } from '../../utils/sound';
+import type { CosmeticSlot } from '../../data/mascotCosmetics';
 import type {
   ActiveBattleState,
   ActiveLessonState,
@@ -50,12 +52,14 @@ function PageSkeleton({ label }: { label: string }) {
       aria-label={label}
       className="mx-auto min-h-[420px] max-w-5xl space-y-4 px-4 py-6"
     >
-      <div className="h-24 animate-pulse rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-white p-5" />
+      <div className="flex flex-col items-center gap-2 rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-white p-5">
+        <MascotCompanion state="idle" size={64} />
+        <p className="text-center text-xs font-bold text-slate-500">{label}</p>
+      </div>
       <div className="grid gap-4 md:grid-cols-2">
         <div className="h-44 animate-pulse rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-white" />
         <div className="h-44 animate-pulse rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-white" />
       </div>
-      <p className="text-center text-xs font-bold text-slate-500">{label}</p>
     </div>
   );
 }
@@ -137,6 +141,15 @@ interface AppViewRouterProps {
   onMarkExported: (exportedAt?: string) => void;
   onAddCustomStage: (stage: Stage) => void;
   onDeleteCustomStage: (stageId: string) => void;
+  onBuyCosmetic?: (itemId: string, slot: CosmeticSlot, price: number) => void;
+  onEquipCosmetic?: (slot: CosmeticSlot, itemId: string | undefined) => void;
+  onBuyMapTheme?: (themeId: string, price: number) => void;
+  onSelectMapTheme?: (themeId: string) => void;
+  onBuyConsumable?: (kind: 'makeup' | 'analysis', price: number) => void;
+  onFeedPet?: (costCoins: number) => void;
+  onClaimDailyTask?: (taskId: string, rewardCoins: number) => void;
+  onMakeupCheckin?: (dateKey: string, costCoins: number, useCard: boolean) => void;
+  onOpenInteractivePractice?: () => void;
 }
 
 export function AppViewRouter({
@@ -200,6 +213,15 @@ export function AppViewRouter({
   onMarkExported,
   onAddCustomStage,
   onDeleteCustomStage,
+  onBuyCosmetic,
+  onEquipCosmetic,
+  onBuyMapTheme,
+  onSelectMapTheme,
+  onBuyConsumable,
+  onFeedPet,
+  onClaimDailyTask,
+  onMakeupCheckin,
+  onOpenInteractivePractice,
 }: AppViewRouterProps) {
   const resolveZhuyinEnabled = (stage: Stage) =>
     progress.showZhuyin !== undefined
@@ -269,6 +291,7 @@ export function AppViewRouter({
           isOverlayOpen={isOverlayOpen}
           wrongMistakeCounts={progress.wrongMistakeCounts}
           fsrsCards={progress.fsrsCards}
+          equippedCosmetics={progress.equippedCosmetics}
           onScheduleRetry24h={onScheduleRetry24h}
           onToggleFocusMode={onToggleFocusMode}
           onToggleSpeechSlow={onToggleSpeechSlow}
@@ -371,6 +394,8 @@ export function AppViewRouter({
           playTap();
           onSetActiveTab('shop');
         }}
+        onClaimDailyTask={onClaimDailyTask}
+        onMakeupCheckin={onMakeupCheckin}
         onOpenDuoMode={() => {
           playTap();
           onOpenDuoMode();
@@ -438,6 +463,7 @@ export function AppViewRouter({
         onOpenMathTools={onOpenMathTools}
         onOpenDuoMode={onOpenDuoMode}
         onOpenShop={() => onSetActiveTab('shop')}
+        onOpenInteractivePractice={onOpenInteractivePractice}
       />
     );
   }
@@ -582,6 +608,12 @@ export function AppViewRouter({
             onImportProgress={onImportProgress}
             onExportBackup={onExportBackup}
             onMarkExported={onMarkExported}
+            onBuyCosmetic={onBuyCosmetic}
+            onEquipCosmetic={onEquipCosmetic}
+            onBuyMapTheme={onBuyMapTheme}
+            onSelectMapTheme={onSelectMapTheme}
+            onBuyConsumable={onBuyConsumable}
+            onFeedPet={onFeedPet}
           />
         </Suspense>
       </>

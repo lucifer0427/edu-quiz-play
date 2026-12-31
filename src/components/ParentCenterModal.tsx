@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalProfileMeta, PlayerProgress } from '../types/quiz';
+import { getAnalyticsSummary } from '../utils/localAnalytics';
 import { playTap } from '../utils/sound';
 import { DEFAULT_PROFILE_ID, getBackupReminderStatus } from '../utils/storage';
 import { HeroSprite } from './GameSprites';
@@ -43,6 +44,19 @@ interface ParentCenterModalProps {
   onMarkRewardUsed?: (redeemedId: string) => void;
   onRefundRewardVoucher?: (redeemedId: string) => void;
   onUpdateParentPin?: (pin: string | undefined) => void;
+  onUpdatePreferences?: (
+    patch: Partial<
+      Pick<
+        PlayerProgress,
+        | 'dailyGoalQuestions'
+        | 'dailyGoalMinutes'
+        | 'eyeCareIntervalMinutes'
+        | 'fontScale'
+        | 'roundedFont'
+        | 'highContrastFeedback'
+      >
+    >,
+  ) => void;
   onToggleFocusMode: () => void;
   onToggleEyeCare: () => void;
 }
@@ -65,6 +79,7 @@ export function ParentCenterModal({
   onMarkRewardUsed,
   onRefundRewardVoucher,
   onUpdateParentPin,
+  onUpdatePreferences,
   onToggleFocusMode,
   onToggleEyeCare,
 }: ParentCenterModalProps) {
@@ -497,6 +512,148 @@ export function ParentCenterModal({
               </div>
             )}
           </section>
+
+          {/* 護眼間隔、每日目標與無障礙設定 */}
+          {onUpdatePreferences && (
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+              <div className="text-sm font-black text-slate-800">
+                護眼間隔、每日目標與無障礙閱讀
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <div className="text-xs font-bold text-slate-600">護眼提醒間隔（分鐘）</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {([15, 20, 25, 30] as const).map((min) => (
+                      <button
+                        key={min}
+                        type="button"
+                        onClick={() => {
+                          playTap();
+                          onUpdatePreferences({ eyeCareIntervalMinutes: min });
+                        }}
+                        className={`min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-black ${
+                          (progress.eyeCareIntervalMinutes ?? 25) === min
+                            ? 'bg-emerald-600 text-white'
+                            : 'bg-white text-slate-700 ring-1 ring-slate-200'
+                        }`}
+                      >
+                        {min} 分鐘
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="text-xs font-bold text-slate-600">每日目標題數</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {([5, 10, 15, 20] as const).map((q) => (
+                      <button
+                        key={q}
+                        type="button"
+                        onClick={() => {
+                          playTap();
+                          onUpdatePreferences({
+                            dailyGoalQuestions: q,
+                          });
+                        }}
+                        className={`min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-black ${
+                          (progress.dailyGoalQuestions ?? 10) === q
+                            ? 'bg-sky-600 text-white'
+                            : 'bg-white text-slate-700 ring-1 ring-slate-200'
+                        }`}
+                      >
+                        {q} 題
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="text-xs font-bold text-slate-600">全站閱讀字體大小</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {([
+                      ['sm', '標準'],
+                      ['md', '舒適'],
+                      ['lg', '加大'],
+                    ] as const).map(([val, label]) => (
+                      <button
+                        key={val}
+                        type="button"
+                        onClick={() => {
+                          playTap();
+                          onUpdatePreferences({ fontScale: val });
+                        }}
+                        className={`min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-black ${
+                          (progress.fontScale ?? 'md') === val
+                            ? 'bg-slate-900 text-white'
+                            : 'bg-white text-slate-700 ring-1 ring-slate-200'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="text-xs font-bold text-slate-600">字體風格（圓體優先）</div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playTap();
+                      onUpdatePreferences({ roundedFont: !progress.roundedFont });
+                    }}
+                    className={`min-h-[40px] rounded-xl px-3.5 py-1.5 text-xs font-black ${
+                      progress.roundedFont
+                        ? 'bg-amber-400 text-slate-900'
+                        : 'bg-white text-slate-700 ring-1 ring-slate-200'
+                    }`}
+                  >
+                    {progress.roundedFont ? '已開啟圓體優先' : '切換為圓體優先'}
+                  </button>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* 本機留存與學習統計（零個資，僅儲存於此裝置） */}
+          {(() => {
+            const analytics = getAnalyticsSummary();
+            return (
+              <section className="space-y-2 rounded-2xl border border-indigo-200 bg-indigo-50/50 p-4">
+                <div className="text-xs font-black text-indigo-950">
+                  📈 本機使用統計（零追蹤・僅儲存於此裝置）
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
+                  <div className="rounded-xl bg-white p-2 shadow-2xs">
+                    <div className="text-base font-black text-indigo-700 tabular-nums">
+                      {analytics.activeDaysTotal}
+                    </div>
+                    <div className="text-xs font-bold text-slate-500">活躍天數</div>
+                  </div>
+                  <div className="rounded-xl bg-white p-2 shadow-2xs">
+                    <div className="text-base font-black text-emerald-700 tabular-nums">
+                      {analytics.unitsCompleted}
+                    </div>
+                    <div className="text-xs font-bold text-slate-500">完成單元</div>
+                  </div>
+                  <div className="rounded-xl bg-white p-2 shadow-2xs">
+                    <div className="text-base font-black text-amber-700 tabular-nums">
+                      {analytics.avgSummaryDwellSec}s
+                    </div>
+                    <div className="text-xs font-bold text-slate-500">結算平均停留</div>
+                  </div>
+                  <div className="rounded-xl bg-white p-2 shadow-2xs">
+                    <div className="text-base font-black text-violet-700 tabular-nums">
+                      {analytics.tasksCompleted + analytics.cosmeticsBought}
+                    </div>
+                    <div className="text-xs font-bold text-slate-500">任務／換裝次數</div>
+                  </div>
+                </div>
+              </section>
+            );
+          })()}
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
             <button

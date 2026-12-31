@@ -13,10 +13,12 @@ import { ActionFirstHero } from './world-map/ActionFirstHero';
 import { ClassicStageList } from './world-map/ClassicStageList';
 import { CurriculumFilterBar } from './world-map/CurriculumFilterBar';
 import { CurriculumStageList } from './world-map/CurriculumStageList';
+import { DailyTasksStrip } from './world-map/DailyTasksStrip';
 import { FamilyEffortWall } from './world-map/FamilyEffortWall';
 import { InteractiveExplainerList } from './world-map/InteractiveExplainerList';
 import { LowGradeFocusHome } from './world-map/LowGradeFocusHome';
 import { GRADE_LABELS } from './world-map/worldMapConstants';
+import { getDailyThreeTasks } from '../utils/dailyTasks';
 
 const EnglishSpellingModal = lazy(() => import('./EnglishSpellingModal'));
 
@@ -38,6 +40,8 @@ interface WorldMapProps {
   onOpenCertificate?: () => void;
   onGoTeacher: () => void;
   onUpdateDailyGoal?: (goal: number) => void;
+  onClaimDailyTask?: (taskId: string, rewardCoins: number) => void;
+  onMakeupCheckin?: (dateKey: string, costCoins: number, useCard: boolean) => void;
   onUpdatePreferences?: (
     patch: Partial<
       Pick<
@@ -78,10 +82,13 @@ export function WorldMap({
   onOpenWeeklyReport,
   onOpenCertificate,
   onGoTeacher,
+  onClaimDailyTask,
+  onMakeupCheckin,
   onUpdatePreferences,
   onUpdateMapFilter,
 }: WorldMapProps) {
   const data = useWorldMapData(progress);
+  const dailyTasksDone = getDailyThreeTasks(progress).filter((t) => t.completed).length;
   const interactiveCount = getAllInteractiveExplainers().length;
   const [interactiveOnly, setInteractiveOnly] = useState(false);
   const [toolsDrawerOpen, setToolsDrawerOpen] = useState(false);
@@ -169,6 +176,8 @@ export function WorldMap({
             accuracy={data.accuracy}
             todayStats={data.todayStats}
             dueWrongCount={data.dueWrongCount}
+            equippedCosmetics={progress.equippedCosmetics}
+            dailyTasksDone={dailyTasksDone}
             recommendedNext={data.recommendedNext}
             examSprint={data.examSprint}
             onStartStage={onStartStage}
@@ -178,6 +187,14 @@ export function WorldMap({
             onGoExamReview={onGoExamReview}
             onOpenCertificate={onOpenCertificate}
           />
+
+          {onClaimDailyTask && onMakeupCheckin && (
+            <DailyTasksStrip
+              progress={progress}
+              onClaimDailyTask={onClaimDailyTask}
+              onMakeupCheckin={onMakeupCheckin}
+            />
+          )}
 
           {profiles && profiles.length >= 2 && (
             <div className="space-y-2">

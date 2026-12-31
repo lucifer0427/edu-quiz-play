@@ -90,9 +90,11 @@ export function AppBanners({
 
       {recentBadges.length > 0 && (
         <div className="mx-auto mt-3 max-w-4xl px-4 print:hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-violet-300 bg-gradient-to-r from-violet-50 to-amber-50 px-4 py-3 shadow-sm">
+          <div className="animate-pop-in flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-violet-300 bg-gradient-to-r from-violet-50 to-amber-50 px-4 py-3 shadow-sm">
             <div className="flex items-center gap-2.5 text-sm font-black text-slate-800">
-              <span className="text-xl">{recentBadges[0].emoji}</span>
+              <span className="text-2xl" aria-hidden="true">
+                {recentBadges[0].emoji}
+              </span>
               <span>
                 🎉 恭喜解鎖新徽章：
                 {recentBadges

@@ -19,6 +19,7 @@ import {
   applyNewBadges,
   applyRetreatWrongsToProgress,
 } from '../utils/learningMutations';
+import { trackUnitCompleted } from '../utils/localAnalytics';
 import { playTap, setSoundEnabled } from '../utils/sound';
 import { exportProgressJson, markProfileExported } from '../utils/storage';
 
@@ -196,8 +197,25 @@ export function useLearningActions({
 
   const handleFinishBattle = useCallback(
     (result: BattleResult) => {
+      if (result.battleMode === 'stage' && result.stars > 0) {
+        trackUnitCompleted();
+      }
       const now = new Date();
       setProgress((prev) => applyBattleResultToProgress(prev, result, now));
+    },
+    [setProgress],
+  );
+
+  const handleRecordDuoMatch = useCallback(
+    (coins: number) => {
+      setProgress((prev) =>
+        applyNewBadges({
+          ...prev,
+          coins: prev.coins + Math.max(0, coins),
+          duoGamesPlayed: (prev.duoGamesPlayed ?? 0) + 1,
+          duoWinsCount: (prev.duoWinsCount ?? 0) + 1,
+        }),
+      );
     },
     [setProgress],
   );
@@ -504,6 +522,7 @@ export function useLearningActions({
     handleToggleZhuyin,
     handleUpdatePreferences,
     handleAwardCoins,
+    handleRecordDuoMatch,
     handleSaveCustomHanziList,
     handleDeleteCustomHanziList,
     handleUpdateExamPlan,

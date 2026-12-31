@@ -1,4 +1,5 @@
 import { BookOpen, Sparkles } from 'lucide-react';
+import { useState } from 'react';
 import type { SubjectMeta } from '../../data/subjects';
 import type { LessonPack, LessonScript } from '../../types/lesson';
 import type {
@@ -15,6 +16,8 @@ import { resolveLessonForStage } from '../../utils/lessonSynthesizer';
 import { computeUnitMastery } from '../../utils/mastery';
 import { playTap } from '../../utils/sound';
 import { StageCard } from '../StageCard';
+import { AdventureJourneyStrip } from './AdventureJourneyStrip';
+import { Grade1StoryModal } from './Grade1StoryModal';
 import { GRADE_LABELS } from './worldMapConstants';
 
 interface CurriculumStageListProps {
@@ -59,9 +62,32 @@ export function CurriculumStageList({
   onPracticeHanzi,
 }: CurriculumStageListProps) {
   const CurriculumIcon = curriculumMeta.icon;
+  const [storyOpen, setStoryOpen] = useState(false);
+  const allLoadedStages = loadedPack?.stages ?? [];
+  const bossStage =
+    allLoadedStages.length > 0 ? allLoadedStages[allLoadedStages.length - 1] : null;
 
   return (
     <section className="space-y-5">
+      {!packLoading && allLoadedStages.length > 0 && (
+        <AdventureJourneyStrip
+          activeGrade={activeGrade}
+          subjectShortName={curriculumMeta.shortName}
+          stages={allLoadedStages}
+          progress={progress}
+          onStartStage={onStartStage}
+          onOpenStory={activeGrade === 1 ? () => setStoryOpen(true) : undefined}
+        />
+      )}
+
+      <Grade1StoryModal
+        open={storyOpen}
+        progress={progress}
+        bossStage={bossStage}
+        onClose={() => setStoryOpen(false)}
+        onStartBoss={onStartStage}
+      />
+
       <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle,#e5e0d5)] bg-[var(--surface-card,#ffffff)] shadow-[0_1px_3px_rgba(15,23,42,0.06)]">
         <div className={`h-1 w-full ${curriculumMeta.topBarClass}`} />
         <div className="p-5">

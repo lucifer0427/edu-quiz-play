@@ -26,6 +26,7 @@
     "audit:assets": "node scripts/audit-orphan-assets.mjs",
     "audit:explainers": "node scripts/validate-explainers.mjs",
     "audit:copyright": "node scripts/audit-copyright-compliance.mjs",
+    "report:quality": "node scripts/report-content-quality.mjs",
     "check:ids": "node scripts/check-question-ids.mjs",
     "check:deploy:workers": "node scripts/check-deploy-safety.mjs --target=workers",
     "deploy:workers": "npm run build && npm run check:deploy:workers && npx wrangler deploy",

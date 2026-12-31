@@ -180,30 +180,42 @@ export function BattleFeedbackPanel({
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="min-w-0 flex-1 space-y-1">
           <div
-            className={`text-base font-black ${
+            className={`flex items-center gap-1.5 text-base font-black ${
               isAnswerCorrect ? 'text-emerald-800' : 'text-rose-800'
             }`}
           >
-            {isAnswerCorrect
-              ? isRetry
-                ? '🎉 太棒了！你成功修復這題的觀念囉！'
-                : combo >= 3
-                  ? `🔥 太神啦！${combo} 連擊大爆擊！`
-                  : '✨ 答對了！漂亮的一擊！'
-              : isRetry
-                ? '💪 沒關係！先記進錯題本，之後我們再慢慢練熟：'
-                : hearts > 0
-                  ? '💪 看懂解析了嗎？這題等一下還會再考一次喔！'
-                  : '💪 沒關係！看看小老師解析就會了：'}
+            <span aria-hidden="true">{isAnswerCorrect ? '✓' : '△'}</span>
+            <span>
+              {isAnswerCorrect
+                ? isRetry
+                  ? '太棒了！你成功修復這題的觀念囉！'
+                  : combo >= 3
+                    ? `太神啦！${combo} 連擊大爆擊！`
+                    : '答對了！漂亮的一擊！'
+                : isRetry
+                  ? '差一點！先記進怪獸圖鑑，之後我們再慢慢練熟：'
+                  : hearts > 0
+                    ? '差一點！看看解析就懂了，這題等一下還會再出現一次喔！'
+                    : '差一點！先休息一下深呼吸，看看小老師解析就會了：'}
+            </span>
           </div>
-          {!isAnswerCorrect &&
-            selectedOption !== null &&
-            currentQuestion.distractorNotes?.[selectedOption as 0 | 1 | 2 | 3] && (
-              <div className="mb-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-900">
-                🎯 錯因診斷：
-                {currentQuestion.distractorNotes[selectedOption as 0 | 1 | 2 | 3]}
-              </div>
-            )}
+          {!isAnswerCorrect && selectedOption !== null && (
+            <div className="mb-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-950">
+              {currentQuestion.distractorNotes?.[selectedOption as 0 | 1 | 2 | 3] ? (
+                <>
+                  🎯 針對你選的「{currentQuestion.options[selectedOption]}」：
+                  {currentQuestion.distractorNotes[selectedOption as 0 | 1 | 2 | 3]}
+                </>
+              ) : (
+                <>
+                  🎯 你剛選了「{currentQuestion.options[selectedOption]}」，
+                  {currentQuestion.hint
+                    ? `提示一下：${currentQuestion.hint}`
+                    : `再對照一下題目關鍵詞與正確答案「${currentQuestion.options[currentQuestion.answerIndex]}」的差別喔！`}
+                </>
+              )}
+            </div>
+          )}
           <p className="text-sm leading-relaxed font-medium text-slate-700">
             {currentQuestion.explanation}
           </p>

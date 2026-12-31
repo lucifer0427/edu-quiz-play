@@ -67,7 +67,7 @@ export function WrongBookHeader({
             <button
               type="button"
               onClick={onPrint}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-2xl border-2 border-slate-300 bg-white px-3.5 py-2.5 text-xs font-black text-slate-700 shadow-xs hover:bg-slate-50"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-2xl border-2 border-slate-300 bg-white px-3.5 py-2.5 text-xs font-black text-slate-700 shadow-xs hover:bg-slate-50"
             >
               <Printer className="h-4 w-4" />
               <span>列印 A4 錯題卷</span>
@@ -77,7 +77,7 @@ export function WrongBookHeader({
             <button
               type="button"
               onClick={onLaunchDueReview}
-              className="btn-3d inline-flex shrink-0 items-center gap-2 rounded-2xl bg-rose-500 px-5 py-3 text-base font-black text-white shadow-[0_4px_0_#be123c] hover:bg-rose-400"
+              className="btn-3d inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-2xl bg-rose-500 px-5 py-3 text-base font-black text-white shadow-[0_4px_0_#be123c] hover:bg-rose-400"
             >
               <Play className="h-5 w-5 fill-white" />
               <span>
@@ -90,7 +90,7 @@ export function WrongBookHeader({
               <button
                 type="button"
                 onClick={onLaunchEarlyReview}
-                className="btn-3d inline-flex shrink-0 items-center gap-2 rounded-2xl border-2 border-emerald-400 bg-white px-4 py-2.5 text-sm font-black text-emerald-800 shadow-[0_3px_0_#34d399] hover:bg-emerald-50"
+                className="btn-3d inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-2xl border-2 border-emerald-400 bg-white px-4 py-2.5 text-sm font-black text-emerald-800 shadow-[0_3px_0_#34d399] hover:bg-emerald-50"
               >
                 <Play className="h-4 w-4 fill-emerald-600 text-emerald-600" />
                 <span>
@@ -102,6 +102,52 @@ export function WrongBookHeader({
           )}
         </div>
       </div>
+
+      {/* 魔王來襲 HP 條 & 怪獸圖鑑收服包裝（完全沿用 FSRS 排程數值） */}
+      {totalWrongCount > 0 && (
+        <div className="grid gap-3 rounded-2xl border border-rose-200/80 bg-white/90 p-3.5 sm:grid-cols-2">
+          <div>
+            <div className="flex items-center justify-between text-xs font-black text-rose-800">
+              <span>{totalDueCount > 0 ? '👹 魔王來襲 HP' : '🎁 魔王寶箱已解鎖！'}</span>
+              <span className="tabular-nums">
+                {totalDueCount} / {Math.max(1, totalWrongCount)} HP
+              </span>
+            </div>
+            <div className="mt-1.5 h-3 w-full overflow-hidden rounded-full bg-rose-100">
+              <div
+                className={`h-full rounded-full transition-all duration-500 ${
+                  totalDueCount > 0 ? 'progress-shimmer bg-rose-500' : 'bg-emerald-500'
+                }`}
+                style={{
+                  width: `${
+                    totalDueCount > 0
+                      ? Math.max(8, Math.round((totalDueCount / Math.max(1, totalWrongCount)) * 100))
+                      : 0
+                  }%`,
+                }}
+              />
+            </div>
+            <p className="mt-1 text-xs font-medium text-slate-600">
+              {totalDueCount > 0
+                ? '每答對 1 題就削弱魔王 1 點血量，清空即可開啟寶箱！'
+                : '今日到期魔王已全數擊敗，記憶正在穩固成長中！'}
+            </p>
+          </div>
+          <div className="flex items-center justify-between gap-2 rounded-xl bg-emerald-50 px-3.5 py-2.5">
+            <div>
+              <div className="text-xs font-black text-emerald-900">
+                🐾 怪獸圖鑑收服進度
+              </div>
+              <div className="text-xs font-medium text-emerald-800">
+                每道錯題都是一隻小怪獸，複習精熟就能收服！
+              </div>
+            </div>
+            <span className="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-black text-emerald-800 shadow-2xs tabular-nums">
+              已收服 {totalMasteredCount} 隻
+            </span>
+          </div>
+        </div>
+      )}
 
       {totalWrongCount > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-rose-200/80 bg-white/80 px-3.5 py-2.5">

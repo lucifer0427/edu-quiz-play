@@ -1,5 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { loadLessonPack } from '../data/curriculum/lessonLoader';
 import {
   findStudyGuideForUnit,
@@ -14,11 +14,17 @@ import { resolveLessonForStage } from '../utils/lessonSynthesizer';
 import { playTap } from '../utils/sound';
 import { stopSpeech } from '../utils/speech';
 import { BattleSummary, type BattleResult } from './BattleSummary';
+import { MascotCompanion, type EquippedCosmetics } from './MascotCompanion';
 import { BattleQuestionCard } from './battle/BattleQuestionCard';
 import { BattleStageVisual } from './battle/BattleStageVisual';
 import { BattleTopBar } from './battle/BattleTopBar';
 import { RetreatConfirmModal } from './battle/RetreatConfirmModal';
 import { StudyGuideDrawer } from './study-guide/StudyGuideDrawer';
+import {
+  createAdaptiveState,
+  DIFFICULTY_LABEL,
+  updateAdaptiveState,
+} from '../utils/adaptiveDifficulty';
 
 export type { BattleResult };
 
@@ -36,6 +42,8 @@ interface BattleArenaProps {
   isOverlayOpen?: boolean;
   wrongMistakeCounts?: Record<string, number>;
   fsrsCards?: Record<string, FsrsCardState>;
+  equippedCosmetics?: EquippedCosmetics;
+  challengeMode?: boolean;
   onScheduleRetry24h?: (question: Question, stage: Stage) => void;
   onToggleFocusMode?: () => void;
   onToggleSpeechSlow?: () => void;
@@ -62,6 +70,8 @@ export function BattleArena({
   isOverlayOpen = false,
   wrongMistakeCounts,
   fsrsCards,
+  equippedCosmetics,
+  challengeMode = false,
   onScheduleRetry24h,
   onToggleFocusMode,
   onToggleSpeechSlow,
@@ -119,6 +129,7 @@ export function BattleArena({
     conceptDrawerOpen,
     wrongMistakeCounts,
     fsrsCards,
+    challengeMode,
     onCloseConceptDrawer: closeConceptDrawer,
     onResetConceptDrawer: resetConceptDrawer,
     onFinishBattle,
@@ -198,6 +209,51 @@ export function BattleArena({
     onExit();
   };
 
+  const [adaptiveState, setAdaptiveState] = useState(() =>
+    createAdaptiveState(stage.difficulty),
+  );
+  const prevAnsweredRef = useRef(0);
+  const currentAdaptiveMode = battleMode ?? (isWrongReviewMode ? 'wrong-review' : 'stage');
+  const isMockMode = currentAdaptiveMode === 'mock-exam';
+
+  const currentAnsweredTotal = session.attemptOutcomes.length;
+  useEffect(() => {
+    if (currentAnsweredTotal === prevAnsweredRef.current) return;
+    if (currentAnsweredTotal < prevAnsweredRef.current) {
+      setAdaptiveState(createAdaptiveState(stage.difficulty));
+    } else {
+      const latest = session.attemptOutcomes[currentAnsweredTotal - 1];
+      if (latest) {
+        setAdaptiveState((prev) =>
+          updateAdaptiveState(prev, latest.wasCorrect, { isFixed: isMockMode }),
+        );
+      }
+    }
+    prevAnsweredRef.current = currentAnsweredTotal;
+  }, [currentAnsweredTotal, isMockMode, session.attemptOutcomes, stage.difficulty]);
+
+  const mascotState = session.isAnswered
+    ? session.isAnswerCorrect
+      ? session.combo >= 3
+        ? 'combo'
+        : 'correct'
+      : 'wrong'
+    : session.hearts <= 0
+      ? 'sleep'
+      : 'idle';
+
+  const adaptiveLabel = isMockMode
+    ? undefined
+    : challengeMode
+      ? `⚡ 挑戰模式 · 雙倍金幣`
+      : `自適應：${DIFFICULTY_LABEL[adaptiveState.currentDifficulty]}${
+          adaptiveState.lastShift === 'up'
+            ? ' ↑'
+            : adaptiveState.lastShift === 'down'
+              ? ' ↓'
+              : ''
+        }`;
+
   if (session.finishedResult) {
     return (
       <BattleSummary
@@ -209,6 +265,7 @@ export function BattleArena({
         maxCombo={session.maxCombo}
         focusMode={focusMode}
         speechSlowMode={speechSlowMode}
+        equippedCosmetics={equippedCosmetics}
         onRetry={session.handleRetry}
         onReviewLesson={onReviewLesson}
         onOpenCertificate={onOpenCertificate}
@@ -221,9 +278,16 @@ export function BattleArena({
     return (
       <div className="mx-auto max-w-2xl px-4 py-12">
         <div className="rounded-3xl border-2 border-amber-200 bg-white p-8 text-center shadow-lg">
-          <div className="mx-auto flex h-14 w-14 animate-spin items-center justify-center rounded-full border-4 border-amber-200 border-t-amber-500" />
+          <div className="flex justify-center">
+            <MascotCompanion
+              state="idle"
+              size={88}
+              cosmetics={equippedCosmetics}
+              focusMode={focusMode}
+            />
+          </div>
           <p className="mt-4 text-lg font-black text-slate-800">
-            正在為你準備數學新題目...
+            黑熊阿福正在為你準備題目...
           </p>
           <p className="mt-1 text-sm font-bold text-slate-500">{stage.title}</p>
         </div>
@@ -245,7 +309,7 @@ export function BattleArena({
               stopSpeech();
               onExit();
             }}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-2xl bg-slate-800 px-5 py-2.5 text-sm font-black text-white hover:bg-slate-700"
+            className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl bg-slate-800 px-5 py-2.5 text-sm font-black text-white hover:bg-slate-700"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>返回地圖</span>
@@ -256,7 +320,7 @@ export function BattleArena({
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-5 px-4 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+    <div className="animate-page-fade mx-auto max-w-4xl space-y-5 px-4 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
       <BattleTopBar
         isRetry={session.currentItem.isRetry}
         currentBaseNumber={session.currentBaseNumber}
@@ -275,6 +339,24 @@ export function BattleArena({
         onToggleFocusMode={onToggleFocusMode}
       />
 
+      {session.allowHeartElimination && session.hearts <= 0 && (
+        <div
+          role="status"
+          className="flex items-center gap-3 rounded-2xl border-2 border-amber-300 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-950 sm:text-sm"
+        >
+          <MascotCompanion
+            state="wrong"
+            size={44}
+            cosmetics={equippedCosmetics}
+            focusMode={focusMode}
+          />
+          <div>
+            <div className="font-black">休息一下沒關係！</div>
+            <div>深呼吸喝口水，看完這題解析就能進入結算領取努力金幣喔。</div>
+          </div>
+        </div>
+      )}
+
       <BattleStageVisual
         selectedAvatarId={selectedAvatarId}
         monsterId={stage.monsterId}
@@ -287,6 +369,9 @@ export function BattleArena({
         monsterAnimClass={session.monsterAnimClass}
         focusMode={focusMode}
         floatingDmg={session.floatingDmg}
+        mascotState={mascotState}
+        equippedCosmetics={equippedCosmetics}
+        adaptiveLabel={adaptiveLabel}
       />
 
       <BattleQuestionCard

@@ -33,6 +33,7 @@ interface UseBattleSessionParams {
   conceptDrawerOpen: boolean;
   wrongMistakeCounts?: Record<string, number>;
   fsrsCards?: Record<string, FsrsCardState>;
+  challengeMode?: boolean;
   onCloseConceptDrawer: () => void;
   onResetConceptDrawer: () => void;
   onFinishBattle: (result: BattleResult) => void;
@@ -49,6 +50,7 @@ export function useBattleSession({
   conceptDrawerOpen,
   wrongMistakeCounts,
   fsrsCards,
+  challengeMode = false,
   onCloseConceptDrawer,
   onResetConceptDrawer,
   onFinishBattle,
@@ -309,12 +311,16 @@ export function useBattleSession({
     clearReadLock();
     stopSpeech();
     const durationSec = Math.max(1, Math.round((Date.now() - roundStartRef.current) / 1000));
-    const { result, survived } = buildBattleResult({
+    const { result: rawResult, survived } = buildBattleResult({
       stage, baseQuestionCount, correctCount, hearts, maxCombo, allowHeartElimination,
       isWrongReview, effectiveBattleMode, isDynamic, initialPrevStars: initialPrevStarsRef.current,
       wrongQuestions, solvedWrongIds, attemptOutcomes, repairedCount: repairedIds.length,
       durationSec,
     });
+    const result: BattleResult =
+      challengeMode && effectiveBattleMode !== 'mock-exam'
+        ? { ...rawResult, coinsEarned: rawResult.coinsEarned * 2 }
+        : rawResult;
     const isPerfect = baseQuestionCount > 0 && correctCount >= baseQuestionCount;
     const leveledUp =
       getLevelFromXp(initialXp + result.xpEarned).level >
@@ -332,7 +338,7 @@ export function useBattleSession({
       playDefeat();
     }
   }, [
-    allowHeartElimination, attemptOutcomes, baseQuestionCount, clearReadLock, correctCount,
+    allowHeartElimination, attemptOutcomes, baseQuestionCount, challengeMode, clearReadLock, correctCount,
     effectiveBattleMode, focusMode, hearts, initialXp, isDynamic, isWrongReview, maxCombo,
     onFinishBattle, repairedIds.length, solvedWrongIds, stage, wrongQuestions,
   ]);

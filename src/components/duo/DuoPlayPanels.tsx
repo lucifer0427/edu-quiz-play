@@ -250,6 +250,63 @@ interface DuoFinishedCardProps {
   onClose: () => void;
 }
 
+import { MascotCompanion } from '../MascotCompanion';
+
+export interface DuoLeaderboardEntry {
+  name: string;
+  wins: number;
+  bestScore: number;
+}
+
+export const DUO_LEADERBOARD_KEY = 'edu_quiz_duo_leaderboard_v1';
+
+export function readDuoLeaderboard(): DuoLeaderboardEntry[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(DUO_LEADERBOARD_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function recordDuoMatchResult(
+  nameA: string,
+  scoreA: number,
+  nameB: string,
+  scoreB: number,
+  isCoop: boolean,
+): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const list = readDuoLeaderboard();
+    const map = new Map<string, DuoLeaderboardEntry>();
+    for (const item of list) {
+      if (item && typeof item.name === 'string') map.set(item.name, item);
+    }
+    const update = (name: string, score: number, won: boolean) => {
+      const clean = name.trim();
+      if (!clean) return;
+      const prev = map.get(clean) ?? { name: clean, wins: 0, bestScore: 0 };
+      map.set(clean, {
+        name: clean,
+        wins: prev.wins + (won ? 1 : 0),
+        bestScore: Math.max(prev.bestScore, score),
+      });
+    };
+    update(nameA, scoreA, isCoop || scoreA > scoreB);
+    update(nameB, scoreB, isCoop || scoreB > scoreA);
+    const sorted = Array.from(map.values())
+      .sort((a, b) => b.wins - a.wins || b.bestScore - a.bestScore)
+      .slice(0, 6);
+    window.localStorage.setItem(DUO_LEADERBOARD_KEY, JSON.stringify(sorted));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export function DuoFinishedCard({
   duoMode,
   nameA,
@@ -262,10 +319,14 @@ export function DuoFinishedCard({
   onBackToLobby,
   onClose,
 }: DuoFinishedCardProps) {
+  const leaderboard = readDuoLeaderboard();
   return (
     <div className="mx-auto my-auto w-full max-w-md rounded-3xl border-4 border-amber-300 bg-white p-6 text-center shadow-lg">
-      <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-amber-100 text-amber-500">
-        <Trophy className="h-9 w-9" />
+      <div className="mx-auto mb-2 flex items-center justify-center gap-2">
+        <MascotCompanion state="victory" size={64} />
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 text-amber-500">
+          <Trophy className="h-8 w-8" />
+        </div>
       </div>
       <h2 className="text-2xl font-black text-slate-800">
         {duoMode === 'coop'
@@ -284,6 +345,28 @@ export function DuoFinishedCard({
         已為目前帳號加上 +
         {duoMode === 'coop' ? 40 : duoMode === 'speed' ? 50 : 30} 金幣！
       </div>
+      {leaderboard.length > 0 && (
+        <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50/60 p-3 text-left">
+          <div className="mb-1.5 text-xs font-black text-amber-900">
+            🏆 家庭同機對戰排行榜
+          </div>
+          <div className="space-y-1">
+            {leaderboard.slice(0, 4).map((entry, idx) => (
+              <div
+                key={entry.name}
+                className="flex items-center justify-between text-xs font-bold text-slate-700"
+              >
+                <span>
+                  {idx + 1}. {entry.name}
+                </span>
+                <span className="tabular-nums text-amber-800">
+                  {entry.wins} 勝 · 最高 {entry.bestScore} 分
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           type="button"

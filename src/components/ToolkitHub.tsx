@@ -1,4 +1,4 @@
-import { PenTool, ShoppingBag, Swords, Wrench, Zap } from 'lucide-react';
+import { Gamepad2, PenTool, ShoppingBag, Swords, Wrench, Zap } from 'lucide-react';
 import { playTap } from '../utils/sound';
 
 interface ToolkitHubProps {
@@ -8,6 +8,7 @@ interface ToolkitHubProps {
   onOpenMathTools: () => void;
   onOpenDuoMode: () => void;
   onOpenShop: () => void;
+  onOpenInteractivePractice?: () => void;
 }
 
 export function ToolkitHub({
@@ -17,8 +18,23 @@ export function ToolkitHub({
   onOpenMathTools,
   onOpenDuoMode,
   onOpenShop,
+  onOpenInteractivePractice,
 }: ToolkitHubProps) {
   const cards = [
+    ...(onOpenInteractivePractice
+      ? [
+          {
+            id: 'interactive-modes',
+            title: '互動多元題型練習館',
+            description: '跳脫純四選一！支援配對題、聽音選字、排序重組與植物構造圖形點選，390px 手機也能順暢操作。',
+            cta: '開始挑戰',
+            icon: Gamepad2,
+            topBar: 'bg-indigo-600',
+            iconBg: 'bg-indigo-100 text-indigo-800',
+            onClick: onOpenInteractivePractice,
+          },
+        ]
+      : []),
     {
       id: 'hanzi',
       title: '手寫國字練字坊',
@@ -53,7 +69,7 @@ export function ToolkitHub({
     {
       id: 'shop',
       title: '英雄商店與獎勵',
-      description: `目前持有 ${coins} 冒險金幣，可解鎖勇者造型或兌換家庭約定獎勵。`,
+      description: `目前持有 ${coins} 冒險金幣，可解鎖勇者造型、黑熊裝扮、小藍鵲養成或兌換家庭獎勵。`,
       cta: '逛逛商店',
       icon: ShoppingBag,
       topBar: 'bg-[var(--brand-primary,#d97706)]',

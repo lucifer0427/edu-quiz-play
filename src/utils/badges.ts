@@ -1,8 +1,18 @@
 import type { FamilyRewardItem, PlayerProgress } from '../types/quiz.ts';
 import { getMasteryStage } from './fsrs.ts';
 
+export type BadgeCategory = 'learning' | 'persistence' | 'exploration' | 'battle';
+
+export const BADGE_CATEGORY_LABEL: Record<BadgeCategory, string> = {
+  learning: '學習',
+  persistence: '堅持',
+  exploration: '探索',
+  battle: '對戰',
+};
+
 export interface BadgeDefinition {
   id: string;
+  category: BadgeCategory;
   title: string;
   description: string;
   emoji: string;
@@ -41,6 +51,7 @@ export const DEFAULT_FAMILY_REWARDS: FamilyRewardItem[] = [
 export const BADGE_DEFINITIONS: BadgeDefinition[] = [
   {
     id: 'first-lesson',
+    category: 'learning',
     title: '小小學者',
     description: '完成第 1 堂先學觀念微課程',
     emoji: '📖',
@@ -50,6 +61,7 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
   },
   {
     id: 'lesson-explorer',
+    category: 'exploration',
     title: '觀念探索家',
     description: '累計完成 10 堂微課程',
     emoji: '🧭',
@@ -59,6 +71,7 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
   },
   {
     id: 'hanzi-starter',
+    category: 'learning',
     title: '練字小新星',
     description: '在平板手寫練完 5 個國字',
     emoji: '✍️',
@@ -68,6 +81,7 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
   },
   {
     id: 'hanzi-master',
+    category: 'learning',
     title: '小小書法家',
     description: '在平板手寫練完 20 個國字',
     emoji: '🖌️',
@@ -77,6 +91,7 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
   },
   {
     id: 'error-healer',
+    category: 'learning',
     title: '錯題修復師',
     description: '回合內成功修復 10 題錯題',
     emoji: '🔧',
@@ -85,7 +100,22 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
     getCurrent: (p) => p.totalRepairedCount ?? 0,
   },
   {
+    id: 'perfect-scholar',
+    category: 'learning',
+    title: '滿分之星',
+    description: '累計獲得 3 次 3 顆星滿分通關',
+    emoji: '🌟',
+    rewardCoins: 50,
+    target: 3,
+    getCurrent: (p) =>
+      Math.max(
+        p.perfectStageCount ?? 0,
+        Object.values(p.stageStars ?? {}).filter((s) => s >= 3).length,
+      ),
+  },
+  {
     id: 'streak-3',
+    category: 'persistence',
     title: '堅持小火苗',
     description: '連續學習達 3 天',
     emoji: '🔥',
@@ -95,6 +125,7 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
   },
   {
     id: 'streak-7',
+    category: 'persistence',
     title: '一週不間斷',
     description: '連續學習達 7 天',
     emoji: '🏅',
@@ -104,6 +135,7 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
   },
   {
     id: 'tree-planter',
+    category: 'persistence',
     title: '知識園丁',
     description: '在錯題知識花園種出 5 棵長期記憶大樹',
     emoji: '🌳',
@@ -117,6 +149,7 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
   },
   {
     id: 'subject-allrounder',
+    category: 'exploration',
     title: '全科探險家',
     description: '在 4 個以上不同科目拿過星星',
     emoji: '🌈',
@@ -141,12 +174,23 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
   },
   {
     id: 'hero-collector',
+    category: 'exploration',
     title: '英雄夥伴團',
     description: '解鎖 3 位以上冒險英雄',
     emoji: '🛡️',
     rewardCoins: 40,
     target: 3,
     getCurrent: (p) => p.unlockedAvatarIds?.length ?? 1,
+  },
+  {
+    id: 'duo-champion',
+    category: 'battle',
+    title: '對戰小達人',
+    description: '完成 1 場雙人同機對戰或搶答賽',
+    emoji: '⚔️',
+    rewardCoins: 35,
+    target: 1,
+    getCurrent: (p) => Math.max(p.duoGamesPlayed ?? 0, p.duoWinsCount ?? 0),
   },
 ];
 

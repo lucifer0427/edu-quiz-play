@@ -1,9 +1,12 @@
-import { Eye, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { playTap, playUnlock } from '../utils/sound';
+import { MascotCompanion, type EquippedCosmetics } from './MascotCompanion';
 
 interface EyeCareModalProps {
   open: boolean;
+  intervalMinutes?: number;
+  equippedCosmetics?: EquippedCosmetics;
   onComplete: (bonusCoins: number) => void;
   onSkip: () => void;
 }
@@ -11,7 +14,13 @@ interface EyeCareModalProps {
 const REST_SECONDS = 30;
 const BONUS_COINS = 20;
 
-export function EyeCareModal({ open, onComplete, onSkip }: EyeCareModalProps) {
+export function EyeCareModal({
+  open,
+  intervalMinutes = 25,
+  equippedCosmetics,
+  onComplete,
+  onSkip,
+}: EyeCareModalProps) {
   const [secondsLeft, setSecondsLeft] = useState(REST_SECONDS);
   const dialogRef = useRef<HTMLDivElement>(null);
   const onSkipRef = useRef(onSkip);
@@ -59,14 +68,18 @@ export function EyeCareModal({ open, onComplete, onSkip }: EyeCareModalProps) {
         tabIndex={-1}
         className="w-full max-w-md rounded-3xl border-4 border-emerald-300 bg-gradient-to-b from-emerald-50 to-white p-6 text-center shadow-2xl focus:outline-none"
       >
-        <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 shadow-inner">
-          <Eye className="h-8 w-8" />
+        <div className="mx-auto mb-3 flex justify-center">
+          <MascotCompanion
+            state={done ? 'victory' : 'sleep'}
+            size={84}
+            cosmetics={equippedCosmetics}
+          />
         </div>
         <h2 className="text-2xl font-black text-slate-800">
           護眼休息時間到囉！
         </h2>
         <p className="mt-2 text-sm font-medium leading-relaxed text-slate-600">
-          已經連續專心學習 20 分鐘了，請看看窗外遠方或閉上眼睛休息{' '}
+          已經連續專心學習 {intervalMinutes} 分鐘了，請看看窗外遠方或閉上眼睛休息{' '}
           <span className="font-black text-emerald-700">30 秒</span>，保護好視力！
         </p>
 

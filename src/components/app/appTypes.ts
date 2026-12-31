@@ -45,6 +45,12 @@ export type PreferencePatch = Partial<
     | 'lowerGradeNudgeDismissed'
     | 'showZhuyin'
     | 'lowerGradeSimpleHome'
+    | 'dailyGoalQuestions'
+    | 'dailyGoalMinutes'
+    | 'eyeCareIntervalMinutes'
+    | 'fontScale'
+    | 'roundedFont'
+    | 'highContrastFeedback'
   >
 >;
 

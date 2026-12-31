@@ -7,12 +7,20 @@ let bgmFocusMuted = false;
 let bgmTimer: ReturnType<typeof setInterval> | null = null;
 let bgmStep = 0;
 
-// 輕柔五聲音階（C 大調）循環旋律，音量極低以免干擾閱讀與朗讀
-const BGM_NOTES = [
+// 輕柔五聲音階（C 大調）循環旋律：首頁／地圖活潑明亮，答題中更輕柔以免干擾閱讀
+export type BgmMood = 'home' | 'battle';
+let bgmMood: BgmMood = 'home';
+
+const BGM_NOTES_HOME = [
   261.63, 329.63, 392.0, 523.25,
   392.0, 329.63, 293.66, 392.0,
   329.63, 440.0, 523.25, 440.0,
   392.0, 329.63, 293.66, 261.63,
+];
+
+const BGM_NOTES_BATTLE = [
+  261.63, 293.66, 329.63, 392.0,
+  329.63, 293.66, 261.63, 220.0,
 ];
 
 function readStoredBgmEnabled(): boolean {
@@ -38,6 +46,14 @@ function stopBgmLoop(): void {
   }
 }
 
+export function setBgmMood(mood: BgmMood): void {
+  if (bgmMood === mood) return;
+  bgmMood = mood;
+  bgmStep = 0;
+  stopBgmLoop();
+  syncBgmPlayback();
+}
+
 function syncBgmPlayback(): void {
   const shouldPlay =
     typeof window !== 'undefined' &&
@@ -49,15 +65,18 @@ function syncBgmPlayback(): void {
     return;
   }
   if (bgmTimer !== null) return;
+  const intervalMs = bgmMood === 'battle' ? 920 : 680;
   bgmTimer = setInterval(() => {
     if (!soundEnabled || bgmFocusMuted || !getBgmEnabledInternal()) {
       stopBgmLoop();
       return;
     }
-    const freq = BGM_NOTES[bgmStep % BGM_NOTES.length];
-    bgmStep = (bgmStep + 1) % BGM_NOTES.length;
-    playTone(freq, 0.55, 'sine', 0.025, 0);
-  }, 680);
+    const notes = bgmMood === 'battle' ? BGM_NOTES_BATTLE : BGM_NOTES_HOME;
+    const freq = notes[bgmStep % notes.length];
+    bgmStep = (bgmStep + 1) % notes.length;
+    const vol = bgmMood === 'battle' ? 0.015 : 0.025;
+    playTone(freq, bgmMood === 'battle' ? 0.72 : 0.55, 'sine', vol, 0);
+  }, intervalMs);
 }
 
 function getAudioContext(): AudioContext | null {

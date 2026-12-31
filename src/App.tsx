@@ -10,7 +10,9 @@ import type {
   HanziContextState,
 } from './components/app/appTypes';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { InteractivePracticeModal } from './components/InteractivePracticeModal';
 import { LegalAttributionModal } from './components/LegalAttributionModal';
+import { MascotCompanion } from './components/MascotCompanion';
 import { Navbar } from './components/Navbar';
 import { ParentCenterModal } from './components/ParentCenterModal';
 import { ParentGateModal } from './components/ParentGateModal';
@@ -23,6 +25,7 @@ import {
   loadStudyNotePack,
 } from './data/curriculum/studyNoteLoader';
 import { extractHanziCharacters } from './data/hanziVocab';
+import { resolvePetStage, type CosmeticSlot } from './data/mascotCosmetics';
 import { useEyeCareTimer } from './hooks/useEyeCareTimer';
 import { useLearningActions } from './hooks/useLearningActions';
 import { useProfileStorage } from './hooks/useProfileStorage';
@@ -37,8 +40,15 @@ import type {
 } from './types/quiz';
 import type { UnitStudyGuide } from './types/studyNote';
 import { BADGE_DEFINITIONS, type BadgeDefinition } from './utils/badges';
+import { getLocalDateKey, recomputeStudyStreak } from './utils/dailyStudy';
 import { resolveLessonForStage } from './utils/lessonSynthesizer';
-import { playTap, playUnlock, setBgmFocusMuted } from './utils/sound';
+import {
+  trackCosmeticBought,
+  trackDailyOpen,
+  trackPetFed,
+  trackTaskCompleted,
+} from './utils/localAnalytics';
+import { playTap, playUnlock, setBgmFocusMuted, setBgmMood } from './utils/sound';
 import { isSpeechSupported } from './utils/speech';
 import { decodeCustomStageFromHash } from './utils/storage';
 
@@ -97,6 +107,7 @@ export function App() {
   });
   const [duoOpen, setDuoOpen] = useState(false);
   const [mathToolsOpen, setMathToolsOpen] = useState(false);
+  const [interactivePracticeOpen, setInteractivePracticeOpen] = useState(false);
   const [weeklyReportOpen, setWeeklyReportOpen] = useState(false);
   const [parentCenterOpen, setParentCenterOpen] = useState(false);
   const [teacherGateOpen, setTeacherGateOpen] = useState(false);
@@ -123,6 +134,21 @@ export function App() {
     setProgress,
     onMockExamSubmitted,
   });
+
+  useEffect(() => {
+    trackDailyOpen();
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.fontScale = progress.fontScale ?? 'md';
+    document.documentElement.dataset.roundedFont = progress.roundedFont
+      ? 'true'
+      : 'false';
+  }, [progress.fontScale, progress.roundedFont]);
+
+  useEffect(() => {
+    setBgmMood(activeBattle ? 'battle' : 'home');
+  }, [activeBattle]);
 
   useEffect(() => {
     const tick = () => setFsrsClockTick((prev) => prev + 1);
@@ -152,8 +178,10 @@ export function App() {
   })();
 
   const { eyeCareOpen, setEyeCareOpen } = useEyeCareTimer({
-    enabled: progress.eyeCareEnabled !== false && !activeMockExam,
+    enabled: progress.eyeCareEnabled !== false,
+    paused: Boolean(activeMockExam || activeBattle),
     resetKey: activeProfileId,
+    intervalSeconds: (progress.eyeCareIntervalMinutes ?? 25) * 60,
   });
 
   useEffect(() => {
@@ -649,6 +677,137 @@ export function App() {
             onMarkExported={actions.handleMarkExported}
             onAddCustomStage={actions.handleAddCustomStage}
             onDeleteCustomStage={actions.handleDeleteCustomStage}
+            onOpenInteractivePractice={() => setInteractivePracticeOpen(true)}
+            onBuyCosmetic={(itemId, slot: CosmeticSlot, price) => {
+              setProgress((prev) => {
+                if (prev.coins < price) return prev;
+                const unlocked = prev.unlockedCosmeticIds ?? [];
+                if (unlocked.includes(itemId)) return prev;
+                trackCosmeticBought();
+                return {
+                  ...prev,
+                  coins: prev.coins - price,
+                  unlockedCosmeticIds: [...unlocked, itemId],
+                  equippedCosmetics: {
+                    ...(prev.equippedCosmetics ?? {}),
+                    [slot]: itemId,
+                  },
+                };
+              });
+            }}
+            onEquipCosmetic={(slot: CosmeticSlot, itemId) => {
+              setProgress((prev) => ({
+                ...prev,
+                equippedCosmetics: {
+                  ...(prev.equippedCosmetics ?? {}),
+                  [slot]: itemId,
+                },
+              }));
+            }}
+            onBuyMapTheme={(themeId, price) => {
+              setProgress((prev) => {
+                if (prev.coins < price) return prev;
+                const unlocked = prev.unlockedMapThemeIds ?? [];
+                if (unlocked.includes(themeId)) return prev;
+                trackCosmeticBought();
+                return {
+                  ...prev,
+                  coins: prev.coins - price,
+                  unlockedMapThemeIds: [...unlocked, themeId],
+                  selectedMapThemeId: themeId,
+                };
+              });
+            }}
+            onSelectMapTheme={(themeId) => {
+              setProgress((prev) => ({ ...prev, selectedMapThemeId: themeId }));
+            }}
+            onBuyConsumable={(kind, price) => {
+              setProgress((prev) => {
+                if (prev.coins < price) return prev;
+                return kind === 'makeup'
+                  ? {
+                      ...prev,
+                      coins: prev.coins - price,
+                      makeupCardCount: (prev.makeupCardCount ?? 0) + 1,
+                    }
+                  : {
+                      ...prev,
+                      coins: prev.coins - price,
+                      analysisCardCount: (prev.analysisCardCount ?? 0) + 1,
+                    };
+              });
+            }}
+            onFeedPet={(costCoins) => {
+              setProgress((prev) => {
+                if (prev.coins < costCoins) return prev;
+                const currentPet = prev.petState ?? {
+                  name: '小藍鵲',
+                  stage: 'egg' as const,
+                  exp: 0,
+                  fedCount: 0,
+                };
+                const nextExp = currentPet.exp + 20;
+                const nextStage = resolvePetStage(nextExp).stage;
+                trackPetFed();
+                return {
+                  ...prev,
+                  coins: prev.coins - costCoins,
+                  petState: {
+                    ...currentPet,
+                    exp: nextExp,
+                    stage: nextStage,
+                    fedCount: currentPet.fedCount + 1,
+                    lastFedAt: new Date().toISOString(),
+                  },
+                };
+              });
+            }}
+            onClaimDailyTask={(taskId, rewardCoins) => {
+              const key = getLocalDateKey();
+              setProgress((prev) => {
+                const map = prev.claimedDailyTaskIds ?? {};
+                const list = map[key] ?? [];
+                if (list.includes(taskId)) return prev;
+                trackTaskCompleted();
+                return {
+                  ...prev,
+                  coins: prev.coins + rewardCoins,
+                  claimedDailyTaskIds: {
+                    ...map,
+                    [key]: [...list, taskId],
+                  },
+                };
+              });
+            }}
+            onMakeupCheckin={(dateKey, costCoins, useCard) => {
+              setProgress((prev) => {
+                const madeUp = prev.makeupCheckinDates ?? [];
+                if (madeUp.includes(dateKey)) return prev;
+                if (useCard && (prev.makeupCardCount ?? 0) <= 0) return prev;
+                if (!useCard && prev.coins < costCoins) return prev;
+                const nextDailyHistory = {
+                  ...(prev.dailyHistory ?? {}),
+                  [dateKey]: {
+                    answered: prev.dailyHistory?.[dateKey]?.answered ?? 0,
+                    correct: prev.dailyHistory?.[dateKey]?.correct ?? 0,
+                    studied: true,
+                  },
+                };
+                const nextDraft: PlayerProgress = {
+                  ...prev,
+                  coins: useCard ? prev.coins : prev.coins - costCoins,
+                  makeupCardCount: useCard
+                    ? Math.max(0, (prev.makeupCardCount ?? 0) - 1)
+                    : prev.makeupCardCount,
+                  makeupCheckinDates: [...madeUp, dateKey],
+                  dailyHistory: nextDailyHistory,
+                };
+                return {
+                  ...nextDraft,
+                  studyStreakDays: recomputeStudyStreak(nextDraft),
+                };
+              });
+            }}
           />
         </main>
       </ErrorBoundary>
@@ -699,6 +858,7 @@ export function App() {
           setProfileSelectorOpen(false);
         }}
         onAwardCoins={actions.handleAwardCoins}
+        onAwardDuoCoins={actions.handleRecordDuoMatch}
       />
 
       <ParentCenterModal
@@ -722,6 +882,9 @@ export function App() {
         onMarkRewardUsed={actions.handleMarkRewardUsed}
         onRefundRewardVoucher={actions.handleRefundRewardVoucher}
         onUpdateParentPin={actions.handleUpdateParentPin}
+        onUpdatePreferences={(patch) =>
+          setProgress((prev) => ({ ...prev, ...patch }))
+        }
         onToggleFocusMode={actions.handleToggleFocusMode}
         onToggleEyeCare={actions.handleToggleEyeCare}
       />
@@ -775,6 +938,38 @@ export function App() {
         open={legalModalOpen}
         onClose={() => setLegalModalOpen(false)}
       />
+
+      <InteractivePracticeModal
+        open={interactivePracticeOpen}
+        onClose={() => setInteractivePracticeOpen(false)}
+        onReward={(coins, xp) =>
+          setProgress((prev) => ({
+            ...prev,
+            coins: prev.coins + coins,
+            xp: prev.xp + xp,
+          }))
+        }
+      />
+
+      {recentBadges.length > 0 && (
+        <div
+          aria-live="polite"
+          className="animate-pop-in pointer-events-none fixed right-4 bottom-4 z-40 flex max-w-xs items-center gap-3 rounded-2xl border-2 border-amber-300 bg-white/95 p-3 shadow-xl backdrop-blur-xs print:hidden"
+        >
+          <MascotCompanion
+            state="victory"
+            size={48}
+            cosmetics={progress.equippedCosmetics}
+            focusMode={progress.focusMode}
+          />
+          <div className="min-w-0 text-xs font-black text-slate-800">
+            <div className="text-amber-700">徽章解鎖慶祝！</div>
+            <div className="truncate">
+              {recentBadges[0].emoji} {recentBadges[0].title}
+            </div>
+          </div>
+        </div>
+      )}
 
       <PwaUpdateBanner />
 

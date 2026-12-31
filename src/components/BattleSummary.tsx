@@ -20,8 +20,10 @@ import type {
 import { isDynamicStage } from '../utils/generators/registry';
 import { playCoin, playFanfare, playStarChime, playTap } from '../utils/sound';
 import { isSpeechSupported, speakText, stopSpeech } from '../utils/speech';
+import { trackSummaryDwell } from '../utils/localAnalytics';
 import { getLevelFromXp } from '../utils/storage';
 import { HeroSprite } from './GameSprites';
+import { MascotCompanion, type EquippedCosmetics } from './MascotCompanion';
 
 export interface BattleResult {
   stageId: string;
@@ -50,6 +52,7 @@ interface BattleSummaryProps {
   maxCombo: number;
   focusMode: boolean;
   speechSlowMode: boolean;
+  equippedCosmetics?: EquippedCosmetics;
   onRetry: () => void;
   onReviewLesson?: () => void;
   onOpenCertificate?: () => void;
@@ -80,11 +83,18 @@ export function BattleSummary({
   maxCombo,
   focusMode,
   speechSlowMode,
+  equippedCosmetics,
   onRetry,
   onReviewLesson,
   onOpenCertificate,
   onExit,
 }: BattleSummaryProps) {
+  useEffect(() => {
+    const enterMs = Date.now();
+    return () => {
+      trackSummaryDwell(Date.now() - enterMs);
+    };
+  }, [result.stageId]);
   const beforeLevelInfo = getLevelFromXp(initialXp);
   const afterLevelInfo = getLevelFromXp(initialXp + result.xpEarned);
   const beforeLevel = beforeLevelInfo.level;
@@ -241,8 +251,14 @@ export function BattleSummary({
         data-testid="battle-summary-card"
         className={`${focusMode ? '' : 'animate-pop-in '}rounded-3xl border-2 border-amber-200 bg-white p-6 text-center shadow-lg sm:p-8`}
       >
-        <div className="flex justify-center">
-          <HeroSprite avatarId={selectedAvatarId} size={96} />
+        <div className="flex items-end justify-center gap-3">
+          <MascotCompanion
+            state={won ? 'victory' : 'wrong'}
+            size={84}
+            cosmetics={equippedCosmetics}
+            focusMode={focusMode}
+          />
+          <HeroSprite avatarId={selectedAvatarId} size={84} />
         </div>
 
         <h2 className="mt-3 text-3xl font-black text-slate-800">

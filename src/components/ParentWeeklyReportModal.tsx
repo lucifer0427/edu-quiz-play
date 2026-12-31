@@ -323,7 +323,26 @@ export default function ParentWeeklyReportModal({
             <p className="mt-1 text-xs font-bold text-slate-500">
               目前等級 Lv.{stats.levelInfo.level} · 目標年級{' '}
               {progress.selectedGrade ?? progress.defaultGrade ?? 5} 年級 ·
-              統計資料完全儲存於本機裝置
+              本週活躍{' '}
+              <span className="text-emerald-700 tabular-nums">
+                {stats.weekly.days.filter((d) => d.answered > 0).length} 天
+              </span>
+              {stats.weekly.prevWeekAnswered > 0 && stats.weekly.thisWeekAnswered > 0 && (
+                <>
+                  {' · 較上週正確率 '}
+                  <span
+                    className={`tabular-nums ${
+                      stats.weekly.thisWeekAccuracy >= stats.weekly.prevWeekAccuracy
+                        ? 'text-emerald-700'
+                        : 'text-amber-700'
+                    }`}
+                  >
+                    {stats.weekly.thisWeekAccuracy >= stats.weekly.prevWeekAccuracy ? '+' : ''}
+                    {stats.weekly.thisWeekAccuracy - stats.weekly.prevWeekAccuracy}%
+                  </span>
+                </>
+              )}{' '}
+              · 統計資料完全儲存於本機裝置
             </p>
           </div>
 

@@ -208,6 +208,8 @@ export interface DailyStudyActivity {
   answeredCount: number;
   lessonsCompleted: number;
   reviewsCompleted: number;
+  /** 本日於記憶樹錯題複習中累計作答題數 */
+  reviewedQuestionsCount?: number;
 }
 
 export interface HanziPracticeRecord {
@@ -335,6 +337,49 @@ export interface PlayerProgress {
   >;
   lastExportedAt?: string;
   answeredSinceBackup?: number;
+  /** 吉祥物裝扮系統（帽子／眼鏡／衣服／背景） */
+  unlockedCosmeticIds?: string[];
+  equippedCosmetics?: {
+    hat?: string;
+    glasses?: string;
+    outfit?: string;
+    backdrop?: string;
+  };
+  /** 冒險地圖主題（如 default / forest / ocean / mountain / space / taiwan / castle） */
+  unlockedMapThemeIds?: string[];
+  selectedMapThemeId?: string;
+  /** 商店購買之消耗道具（補簽卡、解析卡） */
+  makeupCardCount?: number;
+  analysisCardCount?: number;
+  /** 每日三任務已領取紀錄（key: YYYY-MM-DD -> taskId[]） */
+  claimedDailyTaskIds?: Record<string, string[]>;
+  /** 補簽過之日期（YYYY-MM-DD） */
+  makeupCheckinDates?: string[];
+  /** 小寵養成狀態（可選） */
+  petState?: {
+    name: string;
+    stage: 'egg' | 'baby' | 'junior' | 'evolved';
+    exp: number;
+    fedCount: number;
+    lastFedAt?: string;
+  };
+  /** 雙人對戰累計勝場與場次（供徽章與排行榜） */
+  duoGamesPlayed?: number;
+  duoWinsCount?: number;
+  /** 滿分通關次數（供徽章） */
+  perfectStageCount?: number;
+  /** 自訂每日學習分鐘目標 */
+  dailyGoalMinutes?: number;
+  /** 護眼提醒間隔（分鐘，預設 25） */
+  eyeCareIntervalMinutes?: 15 | 20 | 25 | 30;
+  /** 無障礙字級縮放 */
+  fontScale?: 'sm' | 'md' | 'lg';
+  /** 色盲友善強化圖示模式（預設開啟圖示輔助，此欄位可強化高對比樣式） */
+  highContrastFeedback?: boolean;
+  /** 圓體優先字型開關 */
+  roundedFont?: boolean;
+  /** 已看過之一年級劇情格 ID */
+  unlockedStoryPanelIds?: string[];
 }
 
 export interface LocalProfileMeta {

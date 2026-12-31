@@ -792,6 +792,14 @@ export function normalizeProgress(
               parsed.dailyActivity.reviewsCompleted,
               0,
             ),
+            ...(typeof parsed.dailyActivity.reviewedQuestionsCount === 'number'
+              ? {
+                  reviewedQuestionsCount: nonNegativeInt(
+                    parsed.dailyActivity.reviewedQuestionsCount,
+                    0,
+                  ),
+                }
+              : {}),
           }
         : undefined,
     dailyHistory:
@@ -833,6 +841,165 @@ export function normalizeProgress(
             return entries.length > 0 ? Object.fromEntries(entries) : undefined;
           })()
         : undefined,
+    unlockedCosmeticIds: Array.isArray(parsed.unlockedCosmeticIds)
+      ? Array.from(
+          new Set(
+            parsed.unlockedCosmeticIds.filter(
+              (id): id is string =>
+                typeof id === 'string' && isSafeObjectKey(id),
+            ),
+          ),
+        )
+      : undefined,
+    equippedCosmetics:
+      parsed.equippedCosmetics &&
+      typeof parsed.equippedCosmetics === 'object' &&
+      !Array.isArray(parsed.equippedCosmetics)
+        ? {
+            ...(typeof parsed.equippedCosmetics.hat === 'string' &&
+            isSafeObjectKey(parsed.equippedCosmetics.hat)
+              ? { hat: parsed.equippedCosmetics.hat }
+              : {}),
+            ...(typeof parsed.equippedCosmetics.glasses === 'string' &&
+            isSafeObjectKey(parsed.equippedCosmetics.glasses)
+              ? { glasses: parsed.equippedCosmetics.glasses }
+              : {}),
+            ...(typeof parsed.equippedCosmetics.outfit === 'string' &&
+            isSafeObjectKey(parsed.equippedCosmetics.outfit)
+              ? { outfit: parsed.equippedCosmetics.outfit }
+              : {}),
+            ...(typeof parsed.equippedCosmetics.backdrop === 'string' &&
+            isSafeObjectKey(parsed.equippedCosmetics.backdrop)
+              ? { backdrop: parsed.equippedCosmetics.backdrop }
+              : {}),
+          }
+        : undefined,
+    unlockedMapThemeIds: Array.isArray(parsed.unlockedMapThemeIds)
+      ? Array.from(
+          new Set(
+            parsed.unlockedMapThemeIds.filter(
+              (id): id is string =>
+                typeof id === 'string' && isSafeObjectKey(id),
+            ),
+          ),
+        )
+      : undefined,
+    selectedMapThemeId:
+      typeof parsed.selectedMapThemeId === 'string' &&
+      isSafeObjectKey(parsed.selectedMapThemeId)
+        ? parsed.selectedMapThemeId
+        : undefined,
+    makeupCardCount:
+      typeof parsed.makeupCardCount === 'number'
+        ? nonNegativeInt(parsed.makeupCardCount, 0)
+        : undefined,
+    analysisCardCount:
+      typeof parsed.analysisCardCount === 'number'
+        ? nonNegativeInt(parsed.analysisCardCount, 0)
+        : undefined,
+    claimedDailyTaskIds:
+      parsed.claimedDailyTaskIds &&
+      typeof parsed.claimedDailyTaskIds === 'object' &&
+      !Array.isArray(parsed.claimedDailyTaskIds)
+        ? (() => {
+            const entries: Array<[string, string[]]> = [];
+            for (const [dateKey, list] of Object.entries(
+              parsed.claimedDailyTaskIds,
+            )) {
+              if (
+                !isSafeObjectKey(dateKey) ||
+                !/^\d{4}-\d{2}-\d{2}$/.test(dateKey) ||
+                !Array.isArray(list)
+              ) {
+                continue;
+              }
+              const valid = Array.from(
+                new Set(
+                  list.filter(
+                    (id): id is string =>
+                      typeof id === 'string' && isSafeObjectKey(id),
+                  ),
+                ),
+              );
+              if (valid.length > 0) entries.push([dateKey, valid]);
+            }
+            return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+          })()
+        : undefined,
+    makeupCheckinDates: Array.isArray(parsed.makeupCheckinDates)
+      ? Array.from(
+          new Set(
+            parsed.makeupCheckinDates.filter(
+              (d): d is string =>
+                typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d),
+            ),
+          ),
+        )
+      : undefined,
+    petState:
+      parsed.petState &&
+      typeof parsed.petState === 'object' &&
+      !Array.isArray(parsed.petState) &&
+      typeof parsed.petState.name === 'string' &&
+      ['egg', 'baby', 'junior', 'evolved'].includes(parsed.petState.stage)
+        ? {
+            name: parsed.petState.name.slice(0, 20),
+            stage: parsed.petState.stage,
+            exp: nonNegativeInt(parsed.petState.exp, 0),
+            fedCount: nonNegativeInt(parsed.petState.fedCount, 0),
+            ...(typeof parsed.petState.lastFedAt === 'string' &&
+            !Number.isNaN(Date.parse(parsed.petState.lastFedAt))
+              ? { lastFedAt: parsed.petState.lastFedAt }
+              : {}),
+          }
+        : undefined,
+    duoGamesPlayed:
+      typeof parsed.duoGamesPlayed === 'number'
+        ? nonNegativeInt(parsed.duoGamesPlayed, 0)
+        : undefined,
+    duoWinsCount:
+      typeof parsed.duoWinsCount === 'number'
+        ? nonNegativeInt(parsed.duoWinsCount, 0)
+        : undefined,
+    perfectStageCount:
+      typeof parsed.perfectStageCount === 'number'
+        ? nonNegativeInt(parsed.perfectStageCount, 0)
+        : undefined,
+    dailyGoalMinutes:
+      typeof parsed.dailyGoalMinutes === 'number' &&
+      Number.isFinite(parsed.dailyGoalMinutes) &&
+      parsed.dailyGoalMinutes > 0
+        ? Math.floor(parsed.dailyGoalMinutes)
+        : undefined,
+    eyeCareIntervalMinutes:
+      parsed.eyeCareIntervalMinutes === 15 ||
+      parsed.eyeCareIntervalMinutes === 20 ||
+      parsed.eyeCareIntervalMinutes === 25 ||
+      parsed.eyeCareIntervalMinutes === 30
+        ? parsed.eyeCareIntervalMinutes
+        : undefined,
+    fontScale:
+      parsed.fontScale === 'sm' ||
+      parsed.fontScale === 'md' ||
+      parsed.fontScale === 'lg'
+        ? parsed.fontScale
+        : undefined,
+    highContrastFeedback:
+      typeof parsed.highContrastFeedback === 'boolean'
+        ? parsed.highContrastFeedback
+        : undefined,
+    roundedFont:
+      typeof parsed.roundedFont === 'boolean' ? parsed.roundedFont : undefined,
+    unlockedStoryPanelIds: Array.isArray(parsed.unlockedStoryPanelIds)
+      ? Array.from(
+          new Set(
+            parsed.unlockedStoryPanelIds.filter(
+              (id): id is string =>
+                typeof id === 'string' && isSafeObjectKey(id),
+            ),
+          ),
+        )
+      : undefined,
   };
 }
 
@@ -1058,6 +1225,26 @@ export function mergePlayerProgress(
   const wrongSet = new Set([...local.wrongQuestionIds, ...incoming.wrongQuestionIds]);
   const union = (a?: string[], b?: string[]) => Array.from(new Set([...(a ?? []), ...(b ?? [])]));
 
+  const claimedDailyTaskIds: NonNullable<PlayerProgress['claimedDailyTaskIds']> = {};
+  const allClaimDates = new Set([
+    ...Object.keys(local.claimedDailyTaskIds ?? {}),
+    ...Object.keys(incoming.claimedDailyTaskIds ?? {}),
+  ]);
+  for (const dateKey of allClaimDates) {
+    if (!isSafeObjectKey(dateKey)) continue;
+    claimedDailyTaskIds[dateKey] = union(
+      local.claimedDailyTaskIds?.[dateKey],
+      incoming.claimedDailyTaskIds?.[dateKey],
+    );
+  }
+
+  const mergedPet =
+    local.petState && incoming.petState
+      ? incoming.petState.exp > local.petState.exp
+        ? incoming.petState
+        : local.petState
+      : local.petState ?? incoming.petState;
+
   return {
     ...local,
     xp: Math.max(local.xp, incoming.xp),
@@ -1080,6 +1267,20 @@ export function mergePlayerProgress(
     fsrsCards,
     unlockedAvatarIds: union(local.unlockedAvatarIds, incoming.unlockedAvatarIds),
     unlockedBadgeIds: union(local.unlockedBadgeIds, incoming.unlockedBadgeIds),
+    unlockedCosmeticIds: union(local.unlockedCosmeticIds, incoming.unlockedCosmeticIds),
+    unlockedMapThemeIds: union(local.unlockedMapThemeIds, incoming.unlockedMapThemeIds),
+    unlockedStoryPanelIds: union(local.unlockedStoryPanelIds, incoming.unlockedStoryPanelIds),
+    makeupCheckinDates: union(local.makeupCheckinDates, incoming.makeupCheckinDates),
+    claimedDailyTaskIds:
+      Object.keys(claimedDailyTaskIds).length > 0 ? claimedDailyTaskIds : undefined,
+    equippedCosmetics: local.equippedCosmetics ?? incoming.equippedCosmetics,
+    selectedMapThemeId: local.selectedMapThemeId ?? incoming.selectedMapThemeId,
+    makeupCardCount: Math.max(local.makeupCardCount ?? 0, incoming.makeupCardCount ?? 0),
+    analysisCardCount: Math.max(local.analysisCardCount ?? 0, incoming.analysisCardCount ?? 0),
+    petState: mergedPet,
+    duoGamesPlayed: Math.max(local.duoGamesPlayed ?? 0, incoming.duoGamesPlayed ?? 0),
+    duoWinsCount: Math.max(local.duoWinsCount ?? 0, incoming.duoWinsCount ?? 0),
+    perfectStageCount: Math.max(local.perfectStageCount ?? 0, incoming.perfectStageCount ?? 0),
     completedLessonIds: union(local.completedLessonIds, incoming.completedLessonIds),
     readStudyGuideUnitIds: union(local.readStudyGuideUnitIds, incoming.readStudyGuideUnitIds),
     studyGuideReadAt,

@@ -1,5 +1,6 @@
 import type { BattleResult } from '../components/BattleArena';
 import type { MockExamFinishPayload } from '../components/MockExamArena';
+import { resolvePetStage } from '../data/mascotCosmetics';
 import type { PlayerProgress, Question, Stage } from '../types/quiz';
 import { findNewlyEarnedBadges } from './badges';
 import { recordDailyStudyActivity } from './dailyStudy';
@@ -92,17 +93,33 @@ export function applyBattleResultToProgress(
       answered: result.totalCount,
       correct: result.correctCount,
       reviewCompleted: result.isReviewMode,
+      reviewedQuestions: result.isReviewMode ? result.totalCount : 0,
     },
     now,
   );
 
+  const petBoostPct = prev.petState
+    ? resolvePetStage(prev.petState.exp).xpBoostPercent
+    : 0;
+  const boostedXp =
+    petBoostPct > 0
+      ? Math.round(result.xpEarned * (1 + petBoostPct / 100))
+      : result.xpEarned;
+  const isPerfectStage =
+    result.battleMode === 'stage' &&
+    result.stars >= 3 &&
+    result.totalCount > 0 &&
+    result.correctCount >= result.totalCount;
+
   return applyNewBadges({
     ...prev,
     ...dailyPatch,
-    xp: prev.xp + result.xpEarned,
+    xp: prev.xp + boostedXp,
     coins: prev.coins + result.coinsEarned,
     totalCorrect: prev.totalCorrect + result.correctCount,
     totalAnswered: prev.totalAnswered + result.totalCount,
+    perfectStageCount:
+      (prev.perfectStageCount ?? 0) + (isPerfectStage ? 1 : 0),
     answeredSinceBackup:
       (prev.answeredSinceBackup ?? (prev.lastExportedAt ? 0 : prev.totalAnswered)) +
       result.totalCount,

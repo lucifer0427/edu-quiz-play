@@ -1,5 +1,10 @@
 import type { MonsterId } from '../../types/quiz';
 import { HeroSprite, MonsterSprite } from '../GameSprites';
+import {
+  MascotCompanion,
+  type EquippedCosmetics,
+  type MascotState,
+} from '../MascotCompanion';
 import type { FloatingDamage } from './battleTypes';
 
 interface BattleStageVisualProps {
@@ -14,6 +19,9 @@ interface BattleStageVisualProps {
   monsterAnimClass: string;
   focusMode: boolean;
   floatingDmg: FloatingDamage | null;
+  mascotState?: MascotState;
+  equippedCosmetics?: EquippedCosmetics;
+  adaptiveLabel?: string;
 }
 
 export function BattleStageVisual({
@@ -28,13 +36,31 @@ export function BattleStageVisual({
   monsterAnimClass,
   focusMode,
   floatingDmg,
+  mascotState = 'idle',
+  equippedCosmetics,
+  adaptiveLabel,
 }: BattleStageVisualProps) {
   return (
     <section className="relative rounded-3xl border-2 border-sky-200 bg-gradient-to-b from-sky-100 via-sky-50 to-emerald-100 p-5 shadow-sm">
+      {adaptiveLabel && (
+        <span className="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-black text-indigo-800 shadow-2xs">
+          {adaptiveLabel}
+        </span>
+      )}
       <div className="grid grid-cols-2 items-center gap-4">
         <div className="flex flex-col items-center">
-          <div className={heroAnimClass}>
-            <HeroSprite avatarId={selectedAvatarId} size={96} />
+          <div className="flex items-end gap-2">
+            <div className="hidden sm:block">
+              <MascotCompanion
+                state={mascotState}
+                size={52}
+                cosmetics={equippedCosmetics}
+                focusMode={focusMode}
+              />
+            </div>
+            <div className={heroAnimClass}>
+              <HeroSprite avatarId={selectedAvatarId} size={96} />
+            </div>
           </div>
           <span className="mt-1 rounded-full bg-white/85 px-3 py-0.5 text-xs font-black text-slate-700 shadow-2xs">
             我方勇者

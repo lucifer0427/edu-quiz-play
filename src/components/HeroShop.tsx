@@ -1,5 +1,4 @@
 import {
-  Award,
   Check,
   Coins,
   Copy,
@@ -14,10 +13,10 @@ import {
   Unlock,
   Users,
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { HERO_AVATARS } from '../data/avatars';
 import type { FamilyRewardItem, Grade, PlayerProgress } from '../types/quiz';
-import { DEFAULT_FAMILY_REWARDS, evaluateBadges } from '../utils/badges';
+import { DEFAULT_FAMILY_REWARDS } from '../utils/badges';
 import {
   decodeProgressSyncCode,
   encodeProgressSyncCode,
@@ -32,7 +31,11 @@ import {
   loadProgress,
 } from '../utils/storage';
 import { HeroSprite } from './GameSprites';
+import { BadgeEncyclopedia } from './BadgeEncyclopedia';
 import { ParentGateModal } from './ParentGateModal';
+import { PetCompanionPanel } from './PetCompanionPanel';
+import { ShopCosmeticsPanel } from './ShopCosmeticsPanel';
+import type { CosmeticSlot } from '../data/mascotCosmetics';
 
 interface HeroShopProps {
   progress: PlayerProgress;
@@ -48,6 +51,12 @@ interface HeroShopProps {
   onImportProgress?: (imported: PlayerProgress) => void;
   onExportBackup?: () => void;
   onMarkExported?: () => void;
+  onBuyCosmetic?: (itemId: string, slot: CosmeticSlot, price: number) => void;
+  onEquipCosmetic?: (slot: CosmeticSlot, itemId: string | undefined) => void;
+  onBuyMapTheme?: (themeId: string, price: number) => void;
+  onSelectMapTheme?: (themeId: string) => void;
+  onBuyConsumable?: (kind: 'makeup' | 'analysis', price: number) => void;
+  onFeedPet?: (costCoins: number) => void;
 }
 
 export function HeroShop({
@@ -64,7 +73,16 @@ export function HeroShop({
   onImportProgress,
   onExportBackup,
   onMarkExported,
+  onBuyCosmetic,
+  onEquipCosmetic,
+  onBuyMapTheme,
+  onSelectMapTheme,
+  onBuyConsumable,
+  onFeedPet,
 }: HeroShopProps) {
+  const [shopSection, setShopSection] = useState<
+    'all' | 'cosmetics' | 'heroes' | 'pet' | 'badges'
+  >('all');
   const [nameInput, setNameInput] = useState(progress.nickname);
   const [nameError, setNameError] = useState<string | null>(null);
   const [savedNotice, setSavedNotice] = useState(false);
@@ -107,8 +125,6 @@ export function HeroShop({
     };
   }, []);
 
-  const badges = useMemo(() => evaluateBadges(progress), [progress]);
-  const unlockedBadgeCount = badges.filter((b) => b.unlocked).length;
   const familyRewards = progress.familyRewards ?? DEFAULT_FAMILY_REWARDS;
   const redeemedRewards = progress.redeemedRewards ?? [];
 
@@ -138,7 +154,7 @@ export function HeroShop({
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-6">
+    <div className="animate-page-fade mx-auto max-w-6xl space-y-6 px-4 py-6">
       <section className="rounded-3xl border-2 border-amber-200 bg-white p-5 shadow-xs sm:p-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
@@ -146,7 +162,7 @@ export function HeroShop({
               英雄基地與換裝商店
             </h2>
             <p className="mt-1 text-sm font-medium text-slate-500">
-              用答題賺來的金幣解鎖可愛新夥伴，還能自訂你的冒險者暱稱！
+              用答題賺來的金幣解鎖可愛新夥伴、黑熊裝扮、地圖主題與小藍鵲夥伴！
             </p>
           </div>
           <div className="inline-flex items-center gap-2 self-start rounded-2xl border border-yellow-300 bg-yellow-50 px-4 py-2.5 text-base font-black text-yellow-800">
@@ -198,8 +214,59 @@ export function HeroShop({
             </span>
           )}
         </form>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {([
+            ['all', '全部瀏覽'],
+            ['cosmetics', '🐻 黑熊換裝與主題'],
+            ['heroes', '🛡️ 英雄夥伴'],
+            ['pet', '🐦 小藍鵲養成'],
+            ['badges', '🏅 徽章圖鑑'],
+          ] as const).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => {
+                playTap();
+                setShopSection(key);
+              }}
+              className={`min-h-[40px] rounded-xl px-3.5 py-1.5 text-xs font-black transition ${
+                shopSection === key
+                  ? 'bg-slate-900 text-white'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </section>
 
+      {(shopSection === 'all' || shopSection === 'cosmetics') &&
+        onBuyCosmetic &&
+        onEquipCosmetic &&
+        onBuyMapTheme &&
+        onSelectMapTheme &&
+        onBuyConsumable && (
+          <ShopCosmeticsPanel
+            progress={progress}
+            onBuyCosmetic={onBuyCosmetic}
+            onEquipCosmetic={onEquipCosmetic}
+            onBuyMapTheme={onBuyMapTheme}
+            onSelectMapTheme={onSelectMapTheme}
+            onBuyConsumable={onBuyConsumable}
+          />
+        )}
+
+      {(shopSection === 'all' || shopSection === 'pet') && onFeedPet && (
+        <PetCompanionPanel progress={progress} onFeedPet={onFeedPet} />
+      )}
+
+      {(shopSection === 'all' || shopSection === 'badges') && (
+        <BadgeEncyclopedia progress={progress} />
+      )}
+
+      {(shopSection === 'all' || shopSection === 'heroes') && (
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {HERO_AVATARS.map((hero) => {
           const isUnlocked = progress.unlockedAvatarIds.includes(hero.id);
@@ -290,76 +357,7 @@ export function HeroShop({
           );
         })}
       </div>
-
-      {/* 努力導向成就徽章牆 */}
-      <section className="space-y-4 rounded-3xl border-2 border-violet-200 bg-white p-5 shadow-xs sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Award className="h-6 w-6 text-violet-600" />
-            <div>
-              <h3 className="text-xl font-black text-slate-800">
-                冒險成就徽章牆（累積努力就有獎！）
-              </h3>
-              <p className="text-xs font-medium text-slate-500">
-                不用考滿分也能收集！完成微課程、手寫練字、修復錯題或連續打卡即可解鎖
-              </p>
-            </div>
-          </div>
-          <span className="rounded-full bg-violet-100 px-3 py-1 text-xs font-black text-violet-800">
-            已解鎖 {unlockedBadgeCount} / {badges.length}
-          </span>
-        </div>
-
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {badges.map((badge) => (
-            <div
-              key={badge.id}
-              className={`flex flex-col justify-between rounded-2xl border-2 p-3.5 transition ${
-                badge.unlocked
-                  ? 'border-amber-300 bg-gradient-to-b from-amber-50 to-white shadow-2xs'
-                  : 'border-slate-200 bg-slate-50/70 opacity-85'
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl">{badge.emoji}</span>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-xs font-black ${
-                      badge.unlocked
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : 'bg-slate-200 text-slate-600'
-                    }`}
-                  >
-                    {badge.unlocked ? '✓ 已獲得' : `+${badge.rewardCoins} 幣`}
-                  </span>
-                </div>
-                <div className="mt-2 text-sm font-black text-slate-800">
-                  {badge.title}
-                </div>
-                <p className="mt-0.5 text-xs leading-snug font-medium text-slate-500">
-                  {badge.description}
-                </p>
-              </div>
-              <div className="mt-3">
-                <div className="mb-1 flex justify-between text-xs font-black text-slate-500">
-                  <span>進度</span>
-                  <span>
-                    {badge.current} / {badge.target}
-                  </span>
-                </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
-                  <div
-                    className={`h-full rounded-full ${
-                      badge.unlocked ? 'bg-emerald-500' : 'bg-violet-400'
-                    }`}
-                    style={{ width: `${badge.percent}%` }}
-                  />
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      )}
 
       {/* 家長自訂家庭實體獎勵兌換券 */}
       {onRedeemFamilyReward && (

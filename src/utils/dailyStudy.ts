@@ -129,6 +129,17 @@ function computeStreakFromHistory(
   return { streakDays, graceUsedInStreak };
 }
 
+export function recomputeStudyStreak(
+  progress: PlayerProgress,
+  now: Date = new Date(),
+): number {
+  const todayKey = getLocalDateKey(now);
+  const yesterdayKey = getPreviousDateKey(todayKey);
+  const currentWeekKey = getIsoWeekKey(todayKey);
+  return computeStreakFromHistory(progress, todayKey, yesterdayKey, currentWeekKey)
+    .streakDays;
+}
+
 export function getTodayStudyStats(
   progress: PlayerProgress,
   now: Date = new Date(),
@@ -137,6 +148,7 @@ export function getTodayStudyStats(
   answeredToday: number;
   lessonsToday: number;
   reviewsToday: number;
+  reviewedQuestionsToday: number;
   goal: number;
   goalPercent: number;
   goalReached: boolean;
@@ -154,6 +166,7 @@ export function getTodayStudyStats(
   const answeredToday = activity?.answeredCount ?? 0;
   const lessonsToday = activity?.lessonsCompleted ?? 0;
   const reviewsToday = activity?.reviewsCompleted ?? 0;
+  const reviewedQuestionsToday = activity?.reviewedQuestionsCount ?? 0;
   const goal =
     typeof progress.dailyGoalQuestions === 'number' &&
     progress.dailyGoalQuestions > 0
@@ -176,6 +189,7 @@ export function getTodayStudyStats(
     answeredToday,
     lessonsToday,
     reviewsToday,
+    reviewedQuestionsToday,
     goal,
     goalPercent,
     goalReached,
@@ -303,6 +317,7 @@ export function recordDailyStudyActivity(
     correct?: number;
     lessonCompleted?: boolean;
     reviewCompleted?: boolean;
+    reviewedQuestions?: number;
   },
   now: Date = new Date(),
 ): Pick<
@@ -326,6 +341,7 @@ export function recordDailyStudyActivity(
           answeredCount: 0,
           lessonsCompleted: 0,
           reviewsCompleted: 0,
+          reviewedQuestionsCount: 0,
         };
 
   const addedAnswered =
@@ -338,15 +354,24 @@ export function recordDailyStudyActivity(
       : 0;
   const addedLessons = delta.lessonCompleted ? 1 : 0;
   const addedReviews = delta.reviewCompleted ? 1 : 0;
+  const addedReviewedQuestions =
+    typeof delta.reviewedQuestions === 'number' && delta.reviewedQuestions > 0
+      ? Math.floor(delta.reviewedQuestions)
+      : 0;
 
   const didStudy =
-    addedAnswered > 0 || addedLessons > 0 || addedReviews > 0;
+    addedAnswered > 0 ||
+    addedLessons > 0 ||
+    addedReviews > 0 ||
+    addedReviewedQuestions > 0;
 
   const nextActivity: DailyStudyActivity = {
     date: todayKey,
     answeredCount: prevActivity.answeredCount + addedAnswered,
     lessonsCompleted: prevActivity.lessonsCompleted + addedLessons,
     reviewsCompleted: prevActivity.reviewsCompleted + addedReviews,
+    reviewedQuestionsCount:
+      (prevActivity.reviewedQuestionsCount ?? 0) + addedReviewedQuestions,
   };
 
   const prevHistory = pruneDailyHistory(progress.dailyHistory ?? {}, todayKey);
