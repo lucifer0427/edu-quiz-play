@@ -840,5 +840,93 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       tracker.dispose();
     }
   });
+
+  test('10. v42 計算草稿板（復原／疊題／右側分割）與 44px 熱區防溢位檢查', async ({
+    page,
+    baseURL,
+  }) => {
+    const origin = new URL(baseURL ?? 'http://127.0.0.1:4173').origin;
+    const tracker = attachHealthTracker(page, origin);
+    try {
+      await page.setViewportSize({ width: 1024, height: 768 });
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      await waitForHomeReady(page);
+      const main = page.locator('main');
+      await main.getByRole('button', { name: '一年級' }).click();
+      await main.getByRole('button', { name: '上學期' }).click();
+      await main.getByRole('button', { name: /^數學/ }).first().click();
+      const g1MathHeading = main.getByRole('heading', { name: /10以內的數|10 以內的數/ }).first();
+      await expect(g1MathHeading).toBeVisible();
+      const g1MathCard = g1MathHeading.locator('xpath=ancestor::article[1]').first();
+      await g1MathCard.getByRole('button', { name: /直接測驗|開始挑戰/ }).first().click();
+
+      const scratchBtn = page.getByRole('button', { name: /計算草稿板/ });
+      await expect(scratchBtn).toBeVisible();
+      expect((await scratchBtn.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+      await scratchBtn.click();
+
+      const undoBtn = page.getByRole('button', { name: '復原一步' });
+      await expect(undoBtn).toBeVisible();
+      expect((await undoBtn.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+
+      // 右側分割模式（1024px 橫屏）
+      await page.getByRole('button', { name: '切換為右側分割草稿區' }).click();
+      await assertNoHorizontalOverflow(page, '1024x768-scratchpad-split');
+
+      // 半透明疊題模式
+      await page.getByRole('button', { name: '切換為半透明疊題計算' }).click();
+      const overlay = page.getByRole('region', { name: '半透明疊題計算草稿板' });
+      await expect(overlay).toBeVisible();
+      const touchAction = await overlay.locator('canvas').evaluate((el) => getComputedStyle(el).touchAction);
+      expect(touchAction).toBe('none');
+      await overlay.getByRole('button', { name: '退出疊題模式' }).click();
+      await expect(overlay).toBeHidden();
+
+      expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
+    } finally {
+      tracker.dispose();
+    }
+  });
+
+  test('11. v43-v44 動線收斂、深連結、數學新教具與家長中心跨機同步 UI 檢查', async ({
+    page,
+    baseURL,
+  }) => {
+    const origin = new URL(baseURL ?? 'http://127.0.0.1:4173').origin;
+    const tracker = attachHealthTracker(page, origin);
+    try {
+      await page.setViewportSize({ width: 1024, height: 768 });
+      await page.goto('/#study-guide?grade=5&sem=1&subject=math', {
+        waitUntil: 'domcontentloaded',
+      });
+      await expect(page.locator('main').getByText(/重點整理/).first()).toBeVisible();
+      await assertNoHorizontalOverflow(page, '1024x768-study-guide-deeplink');
+
+      // 考前與錯題 → 考前複習：確認 SSOT 引導提示存在且無重複「遮罩背誦」鈕
+      await page.getByRole('button', { name: /考前與錯題/ }).first().click();
+      await page.getByRole('button', { name: /考前複習|考前衝刺/ }).first().click();
+      await expect(page.getByText(/已集中至「重點整理」分頁/)).toBeVisible();
+
+      // 工具箱 → 數學小教具：實測三個新分頁皆可切換且零溢位
+      await page.getByRole('button', { name: '工具箱' }).first().click();
+      await page.getByRole('button', { name: /開啟教具|數學小教具/ }).first().click();
+      await page.getByRole('button', { name: '分數視覺條' }).click();
+      await expect(page.getByText(/分數通分與約分視覺條/)).toBeVisible();
+      await page.getByRole('button', { name: '面積切割板' }).click();
+      await expect(page.getByText(/面積切割與公式推導板/)).toBeVisible();
+      await page.getByRole('button', { name: '速率數線' }).click();
+      await expect(page.getByText(/時間與速率數線模擬器/)).toBeVisible();
+      await page.getByRole('button', { name: '關閉數學小教具' }).click();
+
+      // 家長與教師中心：確認跨機同步與家庭獎勵核銷入口
+      await page.getByRole('button', { name: /家長與教師中心/ }).first().click();
+      await expect(page.getByText(/跨裝置同步（QR Code／壓縮短碼）/)).toBeVisible();
+      await expect(page.getByText(/家庭獎勵核銷/)).toBeVisible();
+
+      expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
+    } finally {
+      tracker.dispose();
+    }
+  });
 });
 

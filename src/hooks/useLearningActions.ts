@@ -12,6 +12,7 @@ import type {
   WrongReasonTag,
 } from '../types/quiz';
 import { recordDailyStudyActivity } from '../utils/dailyStudy';
+import { scheduleCardFor24hRetry } from '../utils/fsrs';
 import {
   applyBattleResultToProgress,
   applyMockExamResultToProgress,
@@ -296,7 +297,18 @@ export function useLearningActions({
   const handleRedeemFamilyReward = useCallback(
     (reward: FamilyRewardItem) => {
       setProgress((prev) => {
+        if (reward.enabled === false) return prev;
         if (prev.coins < reward.costCoins) return prev;
+        if (reward.weeklyLimit && reward.weeklyLimit > 0) {
+          const weekAgoMs = Date.now() - 7 * 86_400_000;
+          const usedThisWeek = (prev.redeemedRewards ?? []).filter(
+            (r) =>
+              r.rewardId === reward.id &&
+              r.status !== 'REFUNDED' &&
+              Date.parse(r.redeemedAt) >= weekAgoMs,
+          ).length;
+          if (usedThisWeek >= reward.weeklyLimit) return prev;
+        }
         return {
           ...prev,
           coins: prev.coins - reward.costCoins,
@@ -309,23 +321,57 @@ export function useLearningActions({
               costCoins: reward.costCoins,
               redeemedAt: new Date().toISOString(),
               used: false,
+              status: 'PENDING_PARENT',
+              profileId: activeProfileId,
             },
             ...(prev.redeemedRewards ?? []),
           ],
         };
       });
     },
-    [setProgress],
+    [activeProfileId, setProgress],
   );
 
   const handleMarkRewardUsed = useCallback(
     (redeemedId: string) => {
+      const fulfilledAt = new Date().toISOString();
       setProgress((prev) => ({
         ...prev,
         redeemedRewards: (prev.redeemedRewards ?? []).map((item) =>
-          item.id === redeemedId ? { ...item, used: true } : item,
+          item.id === redeemedId && item.status !== 'REFUNDED'
+            ? { ...item, used: true, status: 'FULFILLED', fulfilledAt }
+            : item,
         ),
       }));
+    },
+    [setProgress],
+  );
+
+  const handleRefundRewardVoucher = useCallback(
+    (redeemedId: string) => {
+      const refundedAt = new Date().toISOString();
+      setProgress((prev) => {
+        const target = (prev.redeemedRewards ?? []).find(
+          (item) => item.id === redeemedId,
+        );
+        if (
+          !target ||
+          target.used ||
+          target.status === 'FULFILLED' ||
+          target.status === 'REFUNDED'
+        ) {
+          return prev;
+        }
+        return {
+          ...prev,
+          coins: prev.coins + target.costCoins,
+          redeemedRewards: (prev.redeemedRewards ?? []).map((item) =>
+            item.id === redeemedId
+              ? { ...item, used: true, status: 'REFUNDED', refundedAt }
+              : item,
+          ),
+        };
+      });
     },
     [setProgress],
   );
@@ -347,9 +393,49 @@ export function useLearningActions({
   const handleMarkExported = useCallback(
     (exportedAt: string = new Date().toISOString()) => {
       markProfileExported(activeProfileId, exportedAt);
-      setProgress((prev) => ({ ...prev, lastExportedAt: exportedAt }));
+      setProgress((prev) => ({
+        ...prev,
+        lastExportedAt: exportedAt,
+        answeredSinceBackup: 0,
+      }));
     },
     [activeProfileId, setProgress],
+  );
+
+  const handleScheduleRetry24h = useCallback(
+    (question: Question, stage: Stage) => {
+      setProgress((prev) => {
+        const wrongSet = new Set(prev.wrongQuestionIds);
+        wrongSet.add(question.id);
+        const fallbackGrade = prev.selectedGrade ?? 5;
+        const fallbackSemester = prev.selectedSemester ?? 1;
+        const nextSnapshots = {
+          ...(prev.wrongQuestionSnapshots ?? {}),
+          [question.id]: {
+            ...question,
+            subjectId: question.subjectId ?? stage.subjectId,
+            stageTitle: question.stageTitle ?? stage.title,
+            sourceGrade: question.sourceGrade ?? fallbackGrade,
+            sourceSemester: question.sourceSemester ?? fallbackSemester,
+            sourceStageId: question.sourceStageId ?? stage.id,
+          },
+        };
+        const nextFsrsCards = {
+          ...(prev.fsrsCards ?? {}),
+          [question.id]: scheduleCardFor24hRetry(
+            prev.fsrsCards?.[question.id],
+            question.id,
+          ),
+        };
+        return {
+          ...prev,
+          wrongQuestionIds: Array.from(wrongSet),
+          wrongQuestionSnapshots: nextSnapshots,
+          fsrsCards: nextFsrsCards,
+        };
+      });
+    },
+    [setProgress],
   );
 
   const handleExportBackup = useCallback(() => {
@@ -428,6 +514,7 @@ export function useLearningActions({
     markStudyGuideRead,
     handleFinishBattle,
     handleRetreatWithWrongs,
+    handleScheduleRetry24h,
     handleFinishMockExam,
     handleSetWrongReasonTag,
     handleSelectAvatar,
@@ -436,6 +523,7 @@ export function useLearningActions({
     handleCompleteHanzi,
     handleRedeemFamilyReward,
     handleMarkRewardUsed,
+    handleRefundRewardVoucher,
     handleUpdateFamilyRewards,
     handleUpdateParentPin,
     handleMarkExported,

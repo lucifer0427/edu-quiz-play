@@ -18,7 +18,7 @@ import type {
   PlayerProgress,
 } from '../types/quiz';
 import { countDueWrongQuestions } from '../utils/fsrs';
-import { getLevelFromXp } from '../utils/storage';
+import { getBackupReminderStatus, getLevelFromXp } from '../utils/storage';
 import { HeroSprite } from './GameSprites';
 
 interface NavbarProps {
@@ -59,6 +59,7 @@ export function Navbar({
 }: NavbarProps) {
   const levelInfo = getLevelFromXp(progress.xp);
   const dueWrongCount = countDueWrongQuestions(progress);
+  const backupReminder = getBackupReminderStatus(progress);
   const isFocusMode = Boolean(progress.focusMode);
   const activeAxis = resolvePrimaryAxis(activeTab);
 
@@ -175,10 +176,25 @@ export function Navbar({
               if (onOpenParentCenter) onOpenParentCenter();
               else if (onOpenProfileSelector) onOpenProfileSelector();
             }}
-            title="家長與教師中心（週報、老師出題、角色切換、備份）"
-            aria-label="開啟家長與教師中心"
-            className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--border-subtle,#e5e0d5)] bg-white px-2.5 py-1.5 text-xs font-black text-slate-700 transition hover:bg-[var(--surface-subtle,#f3f0e8)]"
+            title={
+              backupReminder.shouldRemind
+                ? `家長與教師中心（建議備份：${backupReminder.message}）`
+                : '家長與教師中心（週報、老師出題、角色切換、備份）'
+            }
+            aria-label={
+              backupReminder.shouldRemind
+                ? '開啟家長與教師中心（有備份提醒）'
+                : '開啟家長與教師中心'
+            }
+            className="relative flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--border-subtle,#e5e0d5)] bg-white px-2.5 py-1.5 text-xs font-black text-slate-700 transition hover:bg-[var(--surface-subtle,#f3f0e8)]"
           >
+            {backupReminder.shouldRemind && (
+              <span
+                aria-hidden="true"
+                data-testid="backup-reminder-dot"
+                className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-amber-500 ring-2 ring-white"
+              />
+            )}
             <HeroSprite avatarId={progress.selectedAvatarId} size={26} />
             <span className="hidden max-w-[72px] truncate sm:inline">
               {progress.nickname}

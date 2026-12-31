@@ -1,3 +1,4 @@
+import LZString from 'lz-string';
 import type {
   Grade,
   HanziPracticeRecord,
@@ -5,6 +6,7 @@ import type {
   MonsterId,
   PlayerProgress,
   Question,
+  RewardVoucherStatus,
   Semester,
   Stage,
   SubjectId,
@@ -533,6 +535,13 @@ export function normalizeProgress(
               typeof item.emoji === 'string' && item.emoji.trim() !== ''
                 ? item.emoji.trim()
                 : '🎁',
+            weeklyLimit:
+              typeof item.weeklyLimit === 'number' &&
+              Number.isInteger(item.weeklyLimit) &&
+              item.weeklyLimit >= 1
+                ? item.weeklyLimit
+                : undefined,
+            enabled: typeof item.enabled === 'boolean' ? item.enabled : undefined,
           }))
       : undefined,
     redeemedRewards: Array.isArray(parsed.redeemedRewards)
@@ -547,22 +556,35 @@ export function normalizeProgress(
               typeof item.title === 'string' &&
               item.title.trim() !== '',
           )
-          .map((item) => ({
-            id: item.id.trim(),
-            rewardId:
-              typeof item.rewardId === 'string' ? item.rewardId.trim() : item.id.trim(),
-            title: item.title.trim(),
-            emoji:
-              typeof item.emoji === 'string' && item.emoji.trim() !== ''
-                ? item.emoji.trim()
-                : '🎁',
-            costCoins: nonNegativeInt(item.costCoins, 0),
-            redeemedAt:
-              typeof item.redeemedAt === 'string'
-                ? item.redeemedAt
-                : new Date(0).toISOString(),
-            used: Boolean(item.used),
-          }))
+          .map((item) => {
+            const rawStatus = item.status;
+            const status: RewardVoucherStatus | undefined =
+              rawStatus === 'PENDING_PARENT' ||
+              rawStatus === 'FULFILLED' ||
+              rawStatus === 'REFUNDED'
+                ? rawStatus
+                : undefined;
+            return {
+              id: item.id.trim(),
+              rewardId:
+                typeof item.rewardId === 'string' ? item.rewardId.trim() : item.id.trim(),
+              title: item.title.trim(),
+              emoji:
+                typeof item.emoji === 'string' && item.emoji.trim() !== ''
+                  ? item.emoji.trim()
+                  : '🎁',
+              costCoins: nonNegativeInt(item.costCoins, 0),
+              redeemedAt:
+                typeof item.redeemedAt === 'string'
+                  ? item.redeemedAt
+                  : new Date(0).toISOString(),
+              used: Boolean(item.used),
+              status,
+              fulfilledAt: typeof item.fulfilledAt === 'string' ? item.fulfilledAt : undefined,
+              refundedAt: typeof item.refundedAt === 'string' ? item.refundedAt : undefined,
+              profileId: typeof item.profileId === 'string' ? item.profileId : undefined,
+            };
+          })
       : undefined,
     parentPin:
       typeof parsed.parentPin === 'string' && /^\d{4}$/.test(parsed.parentPin)
@@ -606,6 +628,12 @@ export function normalizeProgress(
       typeof parsed.lastExportedAt === 'string' &&
       !Number.isNaN(Date.parse(parsed.lastExportedAt))
         ? parsed.lastExportedAt
+        : undefined,
+    answeredSinceBackup:
+      typeof parsed.answeredSinceBackup === 'number' &&
+      Number.isInteger(parsed.answeredSinceBackup) &&
+      parsed.answeredSinceBackup >= 0
+        ? parsed.answeredSinceBackup
         : undefined,
     customHanziLists: Array.isArray(parsed.customHanziLists)
       ? parsed.customHanziLists
@@ -870,19 +898,29 @@ export function parseImportedProgressJson(
   };
 }
 
-const SYNC_CODE_PREFIX = 'EQP1:';
+const SYNC_CODE_PREFIX_V1 = 'EQP1:';
+const SYNC_CODE_PREFIX_V2 = 'EQP2:';
+export const QR_SAFE_MAX_BYTES = 2200;
 
 export function encodeProgressSyncCode(progress: PlayerProgress): string {
   const json = JSON.stringify({
     exportedAt: new Date().toISOString(),
     progress,
   });
-  const bytes = new TextEncoder().encode(json);
-  let binary = '';
-  for (let i = 0; i < bytes.length; i++) {
-    binary += String.fromCharCode(bytes[i]);
-  }
-  return `${SYNC_CODE_PREFIX}${btoa(binary)}`;
+  return `${SYNC_CODE_PREFIX_V2}${LZString.compressToEncodedURIComponent(json)}`;
+}
+
+/**
+ * 產生適合靜態 QR Code 傳輸的精簡壓縮同步碼（略去大型錯題題幹快照，完整保留星數、FSRS、金幣、徽章、進度與獎勵券）。
+ */
+export function encodeCompactSyncCode(progress: PlayerProgress): string {
+  const compact: PlayerProgress = {
+    ...progress,
+    wrongQuestionSnapshots: undefined,
+    mockExamHistory: progress.mockExamHistory?.slice(0, 5),
+    customStages: progress.customStages?.slice(0, 3),
+  };
+  return encodeProgressSyncCode(compact);
 }
 
 export function decodeProgressSyncCode(code: string): ImportProgressResult {
@@ -890,11 +928,23 @@ export function decodeProgressSyncCode(code: string): ImportProgressResult {
   if (!trimmed) {
     return { ok: false, error: '請先貼上同步碼。' };
   }
-  if (!trimmed.startsWith(SYNC_CODE_PREFIX)) {
+  if (trimmed.startsWith(SYNC_CODE_PREFIX_V2)) {
+    try {
+      const payload = trimmed.slice(SYNC_CODE_PREFIX_V2.length).replace(/\s+/g, '');
+      const json = LZString.decompressFromEncodedURIComponent(payload);
+      if (!json) {
+        return { ok: false, error: '壓縮同步碼無法解壓縮，請確認是否複製完整。' };
+      }
+      return parseImportedProgressJson(json);
+    } catch {
+      return { ok: false, error: '同步碼格式無效或已損毀，請重新複製。' };
+    }
+  }
+  if (!trimmed.startsWith(SYNC_CODE_PREFIX_V1)) {
     return parseImportedProgressJson(trimmed);
   }
   try {
-    const b64 = trimmed.slice(SYNC_CODE_PREFIX.length).replace(/\s+/g, '');
+    const b64 = trimmed.slice(SYNC_CODE_PREFIX_V1.length).replace(/\s+/g, '');
     const binary = atob(b64);
     const bytes = new Uint8Array(binary.length);
     for (let i = 0; i < binary.length; i++) {
@@ -905,4 +955,141 @@ export function decodeProgressSyncCode(code: string): ImportProgressResult {
   } catch {
     return { ok: false, error: '同步碼格式無效或已損毀，請重新複製。' };
   }
+}
+
+/**
+ * 智慧合併兩份學習紀錄：取較高星數、聯集徽章與已讀／已完成單元、依較新時間戳合併 FSRS 卡片與核銷狀態。
+ */
+export function mergePlayerProgress(
+  local: PlayerProgress,
+  incoming: PlayerProgress,
+): PlayerProgress {
+  const stageStars: Record<string, number> = { ...local.stageStars };
+  for (const [k, v] of Object.entries(incoming.stageStars ?? {})) {
+    if (!isSafeObjectKey(k)) continue;
+    stageStars[k] = Math.max(stageStars[k] ?? 0, v);
+  }
+
+  const wrongMistakeCounts: Record<string, number> = { ...(local.wrongMistakeCounts ?? {}) };
+  for (const [k, v] of Object.entries(incoming.wrongMistakeCounts ?? {})) {
+    if (!isSafeObjectKey(k)) continue;
+    wrongMistakeCounts[k] = Math.max(wrongMistakeCounts[k] ?? 0, v);
+  }
+
+  const fsrsCards: NonNullable<PlayerProgress['fsrsCards']> = { ...(local.fsrsCards ?? {}) };
+  for (const [id, incCard] of Object.entries(incoming.fsrsCards ?? {})) {
+    if (!isSafeObjectKey(id)) continue;
+    const locCard = fsrsCards[id];
+    if (!locCard) {
+      fsrsCards[id] = incCard;
+      continue;
+    }
+    const locTime = locCard.lastReviewedAt ? Date.parse(locCard.lastReviewedAt) : 0;
+    const incTime = incCard.lastReviewedAt ? Date.parse(incCard.lastReviewedAt) : 0;
+    if (incTime > locTime || (incTime === locTime && incCard.reps > locCard.reps)) {
+      fsrsCards[id] = incCard;
+    }
+  }
+
+  const dailyHistory: NonNullable<PlayerProgress['dailyHistory']> = { ...(local.dailyHistory ?? {}) };
+  for (const [day, incDay] of Object.entries(incoming.dailyHistory ?? {})) {
+    if (!isSafeObjectKey(day)) continue;
+    const locDay = dailyHistory[day];
+    dailyHistory[day] = locDay
+      ? {
+          answered: Math.max(locDay.answered, incDay.answered),
+          correct: Math.max(locDay.correct, incDay.correct),
+          studied: Boolean(locDay.studied || incDay.studied),
+        }
+      : incDay;
+  }
+
+  const practicedHanzi: NonNullable<PlayerProgress['practicedHanzi']> = { ...(local.practicedHanzi ?? {}) };
+  for (const [ch, incRec] of Object.entries(incoming.practicedHanzi ?? {})) {
+    if (!isSafeObjectKey(ch)) continue;
+    const locRec = practicedHanzi[ch];
+    practicedHanzi[ch] = locRec
+      ? {
+          count: Math.max(locRec.count, incRec.count),
+          masteredAt: locRec.masteredAt || incRec.masteredAt,
+        }
+      : incRec;
+  }
+
+  const studyGuideReadAt: NonNullable<PlayerProgress['studyGuideReadAt']> = {
+    ...(local.studyGuideReadAt ?? {}),
+  };
+  for (const [uid, ts] of Object.entries(incoming.studyGuideReadAt ?? {})) {
+    if (!isSafeObjectKey(uid)) continue;
+    if (!studyGuideReadAt[uid] || Date.parse(ts) > Date.parse(studyGuideReadAt[uid])) {
+      studyGuideReadAt[uid] = ts;
+    }
+  }
+
+  const rewardMap = new Map<string, NonNullable<PlayerProgress['redeemedRewards']>[number]>();
+  for (const r of [...(local.redeemedRewards ?? []), ...(incoming.redeemedRewards ?? [])]) {
+    const prev = rewardMap.get(r.id);
+    if (!prev) {
+      rewardMap.set(r.id, r);
+      continue;
+    }
+    const prevDone = prev.used || prev.status === 'FULFILLED' || prev.status === 'REFUNDED';
+    const nextDone = r.used || r.status === 'FULFILLED' || r.status === 'REFUNDED';
+    if (!prevDone && nextDone) {
+      rewardMap.set(r.id, r);
+    }
+  }
+
+  const stageMap = new Map<string, Stage>();
+  for (const s of [...local.customStages, ...incoming.customStages]) {
+    if (!stageMap.has(s.id)) stageMap.set(s.id, s);
+  }
+
+  const hanziListMap = new Map<string, NonNullable<PlayerProgress['customHanziLists']>[number]>();
+  for (const list of [...(local.customHanziLists ?? []), ...(incoming.customHanziLists ?? [])]) {
+    if (!hanziListMap.has(list.id)) hanziListMap.set(list.id, list);
+  }
+
+  const latestExportCandidates = [local.lastExportedAt, incoming.lastExportedAt].filter(
+    (x): x is string => typeof x === 'string' && !Number.isNaN(Date.parse(x)),
+  );
+  const lastExportedAt = latestExportCandidates.sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+
+  const wrongSet = new Set([...local.wrongQuestionIds, ...incoming.wrongQuestionIds]);
+  const union = (a?: string[], b?: string[]) => Array.from(new Set([...(a ?? []), ...(b ?? [])]));
+
+  return {
+    ...local,
+    xp: Math.max(local.xp, incoming.xp),
+    coins: Math.max(local.coins, incoming.coins),
+    totalCorrect: Math.max(local.totalCorrect, incoming.totalCorrect),
+    totalAnswered: Math.max(local.totalAnswered, incoming.totalAnswered),
+    totalRepairedCount: Math.max(local.totalRepairedCount ?? 0, incoming.totalRepairedCount ?? 0),
+    studyStreakDays: Math.max(local.studyStreakDays ?? 0, incoming.studyStreakDays ?? 0),
+    stageStars,
+    wrongQuestionIds: Array.from(wrongSet),
+    wrongQuestionSnapshots: {
+      ...(incoming.wrongQuestionSnapshots ?? {}),
+      ...(local.wrongQuestionSnapshots ?? {}),
+    },
+    wrongMistakeCounts,
+    wrongReasonTags: {
+      ...(incoming.wrongReasonTags ?? {}),
+      ...(local.wrongReasonTags ?? {}),
+    },
+    fsrsCards,
+    unlockedAvatarIds: union(local.unlockedAvatarIds, incoming.unlockedAvatarIds),
+    unlockedBadgeIds: union(local.unlockedBadgeIds, incoming.unlockedBadgeIds),
+    completedLessonIds: union(local.completedLessonIds, incoming.completedLessonIds),
+    readStudyGuideUnitIds: union(local.readStudyGuideUnitIds, incoming.readStudyGuideUnitIds),
+    studyGuideReadAt,
+    practicedHanzi,
+    dailyHistory,
+    redeemedRewards: Array.from(rewardMap.values()),
+    customStages: Array.from(stageMap.values()),
+    customHanziLists: Array.from(hanziListMap.values()),
+    examPlan: local.examPlan ?? incoming.examPlan,
+    lastExportedAt,
+    answeredSinceBackup: Math.min(local.answeredSinceBackup ?? 0, incoming.answeredSinceBackup ?? 0),
+  };
 }

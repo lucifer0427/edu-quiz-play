@@ -6,6 +6,7 @@ import type {
   SubjectId,
 } from '../types/quiz.ts';
 import { getLocalDateKey } from './dailyStudy.ts';
+import { isCardDue, isStubbornQuestion } from './fsrs.ts';
 
 export type ExamSprintPhase =
   | 'foundation'
@@ -13,6 +14,16 @@ export type ExamSprintPhase =
   | 'final-mock'
   | 'today'
   | 'expired';
+
+export interface DailyPrescriptionSlot {
+  id: 'warmup' | 'focus' | 'cooldown';
+  label: string;
+  minutes: number;
+  description: string;
+  action: 'wrong-book' | 'stage' | 'mock-exam';
+  subjectId?: SubjectId;
+  stage?: Stage;
+}
 
 export interface SubjectReadinessSummary {
   subjectId: SubjectId;
@@ -22,6 +33,7 @@ export interface SubjectReadinessSummary {
   wrongInScopeCount: number;
   readinessPercent: number;
   weakStages: Stage[];
+  daysLeft?: number;
 }
 
 export interface ExamSprintSummary {
@@ -34,12 +46,34 @@ export interface ExamSprintSummary {
   overallReadinessPercent: number;
   totalWrongInScope: number;
   dailyTargetUnits: number;
+  dailyMinutes: number;
   priorityTask: {
     subjectId: SubjectId;
     stage: Stage;
     reason: string;
+    priorityScore: number;
   } | null;
+  dailyPrescription: DailyPrescriptionSlot[];
   subjectReadiness: SubjectReadinessSummary[];
+}
+
+/**
+ * 考前單元優先權分數公式：
+ * (1.5 × DueFSRS + 2.0 × StubbornCount + (1 - Mastery)) / max(1, DaysUntilExam)
+ */
+export function computeUnitPriorityScore(input: {
+  dueFsrsCount: number;
+  stubbornCount: number;
+  mastery: number;
+  daysUntilExam: number;
+}): number {
+  const clampedMastery = Math.max(0, Math.min(1, input.mastery));
+  const denominator = Math.max(1, input.daysUntilExam);
+  const numerator =
+    1.5 * Math.max(0, input.dueFsrsCount) +
+    2.0 * Math.max(0, input.stubbornCount) +
+    (1 - clampedMastery);
+  return Number((numerator / denominator).toFixed(4));
 }
 
 export function getDaysUntilExam(
@@ -90,6 +124,7 @@ export function buildExamSprintSummary(
   now: Date = new Date(),
 ): ExamSprintSummary {
   const daysLeft = getDaysUntilExam(examPlan.examDate, now);
+  const dailyMinutes = Math.max(5, Math.min(90, Math.round(examPlan.dailyMinutes ?? 15)));
   const wrongSet = new Set(progress.wrongQuestionIds);
   const snapshots = Object.values(progress.wrongQuestionSnapshots ?? {});
 
@@ -113,7 +148,9 @@ export function buildExamSprintSummary(
   let totalUnits = 0;
   let totalWeakUnits = 0;
   let totalWrongInScope = 0;
+  let totalDueFsrsInScope = 0;
   let priorityTask: ExamSprintSummary['priorityTask'] = null;
+  let bestScore = -1;
 
   for (const subjectId of examPlan.subjectIds) {
     const pack = packsBySubject[subjectId];
@@ -125,6 +162,9 @@ export function buildExamSprintSummary(
       examPlan.stageIdsBySubject?.[subjectId],
     );
     if (scopedStages.length === 0) continue;
+
+    const subjectDate = examPlan.subjectExamDates?.[subjectId];
+    const subjectDaysLeft = subjectDate ? getDaysUntilExam(subjectDate, now) : daysLeft;
 
     let threeStarCount = 0;
     let attemptedCount = 0;
@@ -138,9 +178,9 @@ export function buildExamSprintSummary(
       if (stars > 0) attemptedCount += 1;
       starPoints += Math.min(3, stars);
 
-      let stageWrong = 0;
+      const stageWrongIds = new Set<string>();
       for (const q of stage.questions) {
-        if (wrongSet.has(q.id)) stageWrong += 1;
+        if (wrongSet.has(q.id)) stageWrongIds.add(q.id);
       }
       for (const snap of snapshots) {
         if (!wrongSet.has(snap.id) || stage.questions.some((q) => q.id === snap.id)) {
@@ -160,23 +200,46 @@ export function buildExamSprintSummary(
             stage.curriculum?.semester === undefined ||
             snap.sourceSemester === stage.curriculum.semester);
         if (matchedById || matchedLegacy) {
-          stageWrong += 1;
+          stageWrongIds.add(snap.id);
+        }
+      }
+      const stageWrong = stageWrongIds.size;
+      let dueFsrsCount = 0;
+      let stubbornCount = 0;
+      for (const qid of stageWrongIds) {
+        const card = progress.fsrsCards?.[qid];
+        if (isCardDue(card, now)) dueFsrsCount += 1;
+        if (isStubbornQuestion(card, progress.wrongMistakeCounts?.[qid])) {
+          stubbornCount += 1;
         }
       }
       wrongInScopeCount += stageWrong;
+      totalDueFsrsInScope += dueFsrsCount;
+
+      const mastery = Math.min(1, stars / 3);
+      const priorityScore = computeUnitPriorityScore({
+        dueFsrsCount,
+        stubbornCount,
+        mastery,
+        daysUntilExam: Math.max(1, subjectDaysLeft >= 0 ? subjectDaysLeft : daysLeft),
+      });
 
       if (stars < 3 || stageWrong > 0) {
         weakStages.push(stage);
-        if (!priorityTask) {
+        if (priorityScore > bestScore) {
+          bestScore = priorityScore;
           priorityTask = {
             subjectId,
             stage,
+            priorityScore,
             reason:
-              stageWrong > 0
-                ? `有 ${stageWrong} 題錯題待補強`
-                : stars === 0
-                  ? '尚未挑戰過此單元'
-                  : `目前 ${stars} 顆星，衝刺滿星`,
+              stubbornCount > 0
+                ? `有 ${stubbornCount} 題頑固錯題、${dueFsrsCount} 題今日到期`
+                : stageWrong > 0
+                  ? `有 ${stageWrong} 題錯題待補強`
+                  : stars === 0
+                    ? '尚未挑戰過此單元'
+                    : `目前 ${stars} 顆星，衝刺滿星`,
           };
         }
       }
@@ -202,6 +265,7 @@ export function buildExamSprintSummary(
       wrongInScopeCount,
       readinessPercent,
       weakStages,
+      daysLeft: subjectDaysLeft,
     });
   }
 
@@ -218,6 +282,41 @@ export function buildExamSprintSummary(
     totalWeakUnits > 0
       ? Math.max(1, Math.ceil(totalWeakUnits / effectiveDays))
       : Math.max(1, Math.ceil(totalUnits / effectiveDays));
+
+  const warmupMin = Math.max(2, Math.round((dailyMinutes * 3) / 15));
+  const focusMin = Math.max(3, Math.round((dailyMinutes * 7) / 15));
+  const cooldownMin = Math.max(2, dailyMinutes - warmupMin - focusMin);
+
+  const dailyPrescription: DailyPrescriptionSlot[] = [
+    {
+      id: 'warmup',
+      label: '熱身',
+      minutes: warmupMin,
+      description:
+        totalDueFsrsInScope > 0
+          ? `先清空今日到期記憶樹錯題（上限 5 題，目前 ${totalDueFsrsInScope} 題到期）`
+          : '快速複習錯題本暖身，喚醒記憶',
+      action: 'wrong-book',
+    },
+    {
+      id: 'focus',
+      label: '攻堅',
+      minutes: focusMin,
+      description: priorityTask
+        ? `優先補強《${priorityTask.stage.title}》（${priorityTask.reason}）`
+        : '挑選 1 個單元看紅綠易錯對照並練習核心題',
+      action: priorityTask ? 'stage' : 'mock-exam',
+      subjectId: priorityTask?.subjectId,
+      stage: priorityTask?.stage,
+    },
+    {
+      id: 'cooldown',
+      label: '收尾',
+      minutes: cooldownMin,
+      description: '跨單元混題小測或模擬考分段練習，保持考場手感',
+      action: 'mock-exam',
+    },
+  ];
 
   let recommendationText = '先瀏覽核心重點，再挑弱點單元練題！';
   if (phase === 'expired') {
@@ -250,7 +349,9 @@ export function buildExamSprintSummary(
     overallReadinessPercent,
     totalWrongInScope,
     dailyTargetUnits,
+    dailyMinutes,
     priorityTask,
+    dailyPrescription,
     subjectReadiness,
   };
 }

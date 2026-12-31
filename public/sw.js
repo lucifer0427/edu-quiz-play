@@ -1,4 +1,4 @@
-const CACHE_NAME = 'edu-quiz-play-v41';
+const CACHE_NAME = 'edu-quiz-play-v44';
 const APP_SHELL = [
   './',
   './index.html',
@@ -19,7 +19,6 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).catch(() => undefined),
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {

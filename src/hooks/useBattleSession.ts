@@ -10,11 +10,14 @@ import {
   type BattleQueueItem,
 } from '../components/battle/battleTypes';
 import type { BattleResult } from '../components/BattleSummary';
-import type { BattleMode, Question, QuestionAttemptOutcome, Stage, WorkedExampleData } from '../types/quiz';
+import type { ScratchpadLayout } from '../components/MathScratchpad';
+import type { BattleMode, FsrsCardState, Question, QuestionAttemptOutcome, Stage, WorkedExampleData } from '../types/quiz';
+import { isStubbornQuestion } from '../utils/fsrs';
 import { DEFAULT_DYNAMIC_COUNT, isDynamicStage, resolveStageQuestionsAsync } from '../utils/generators/registry';
 import { playCorrect, playCrit, playDefeat, playTap, playVictory, playWrong } from '../utils/sound';
 import { stopSpeech } from '../utils/speech';
-import { buildHintLevels, buildWorkedExampleFromQuestion, pickEliminatedOptionIndices } from '../utils/workedExample';
+import { substituteStubbornVariants } from '../utils/variantSelector';
+import { buildHintLevels, buildWorkedExampleFromQuestion, resolveHintEliminatedIndices } from '../utils/workedExample';
 import { useBattleEffects } from './useBattleEffects';
 import { useBattleKeyboard } from './useBattleKeyboard';
 
@@ -27,6 +30,8 @@ interface UseBattleSessionParams {
   focusMode: boolean;
   isOverlayOpen: boolean;
   conceptDrawerOpen: boolean;
+  wrongMistakeCounts?: Record<string, number>;
+  fsrsCards?: Record<string, FsrsCardState>;
   onCloseConceptDrawer: () => void;
   onResetConceptDrawer: () => void;
   onFinishBattle: (result: BattleResult) => void;
@@ -41,6 +46,8 @@ export function useBattleSession({
   focusMode,
   isOverlayOpen,
   conceptDrawerOpen,
+  wrongMistakeCounts,
+  fsrsCards,
   onCloseConceptDrawer,
   onResetConceptDrawer,
   onFinishBattle,
@@ -74,6 +81,9 @@ export function useBattleSession({
   const [attemptOutcomes, setAttemptOutcomes] = useState<QuestionAttemptOutcome[]>([]);
   const [finishedResult, setFinishedResult] = useState<BattleResult | null>(null);
   const [scratchpadOpen, setScratchpadOpen] = useState(false);
+  const [scratchpadLayout, setScratchpadLayout] = useState<ScratchpadLayout>('inline');
+  const [retry24hScheduledIds, setRetry24hScheduledIds] = useState<string[]>([]);
+  const [variantOriginMap, setVariantOriginMap] = useState<Record<string, string>>({});
   const [numericFillMode, setNumericFillMode] = useState(false);
   const [numericInput, setNumericInput] = useState('');
   const [listeningMode, setListeningMode] = useState(false);
@@ -105,6 +115,13 @@ export function useBattleSession({
   );
   const manualEliminatedSet = useMemo(() => new Set(manualEliminatedIndices), [manualEliminatedIndices]);
   const hintLevels = useMemo(() => (currentQuestion ? buildHintLevels(currentQuestion) : null), [currentQuestion]);
+  const isStubbornCurrent = useMemo(
+    () =>
+      currentQuestion
+        ? isStubbornQuestion(fsrsCards?.[currentQuestion.id], wrongMistakeCounts?.[currentQuestion.id])
+        : false,
+    [currentQuestion, fsrsCards, wrongMistakeCounts],
+  );
   const hasInterleavedQuestions = useMemo(
     () => queue.some((item) => item.question.interleavingOriginTag === 'PREVIOUS_UNIT_REVIEW'),
     [queue],
@@ -113,6 +130,14 @@ export function useBattleSession({
     () => queue.filter((item) => !item.isRetry && item.question.interleavingOriginTag === 'PREVIOUS_UNIT_REVIEW').length,
     [queue],
   );
+
+  // 頑固錯題自動展開第一層觀念錨點（不標記為手動使用提示以免懲罰學習者）
+  useEffect(() => {
+    if (!currentQuestion || selectedOption !== null) return;
+    if (isStubbornCurrent) {
+      setHintLevel((prev) => (prev === 0 ? 1 : prev));
+    }
+  }, [currentIndex, currentQuestion, isStubbornCurrent, selectedOption]);
 
   const resetRoundState = useCallback(() => {
     setInitialXp(latestCurrentXpRef.current);
@@ -139,6 +164,9 @@ export function useBattleSession({
     onResetConceptDrawerRef.current();
     setNumericInput('');
     setScratchpadOpen(false);
+    setScratchpadLayout('inline');
+    setRetry24hScheduledIds([]);
+    setVariantOriginMap({});
     consecutiveWrongRef.current = 0;
     pendingScaffoldRef.current = null;
     hintUsedRef.current = false;
@@ -146,12 +174,25 @@ export function useBattleSession({
   }, [resetVisualEffects]);
 
   const applyLoadedQuestions = useCallback((nextQuestions: Question[]) => {
-    setQueue(toInitialQueue(nextQuestions));
-    setBaseQuestionCount(nextQuestions.length);
-    setMonsterHp(Math.max(stage.monsterHp, nextQuestions.length * 20));
+    let finalQuestions = nextQuestions;
+    if (isWrongReview && stage.questions.length > 1) {
+      const result = substituteStubbornVariants(
+        nextQuestions,
+        stage.questions,
+        fsrsCards,
+        wrongMistakeCounts,
+      );
+      finalQuestions = result.questions;
+      setVariantOriginMap(result.replacedOriginMap);
+    } else {
+      setVariantOriginMap({});
+    }
+    setQueue(toInitialQueue(finalQuestions));
+    setBaseQuestionCount(finalQuestions.length);
+    setMonsterHp(Math.max(stage.monsterHp, finalQuestions.length * 20));
     setIsLoadingQuestions(false);
     questionStartRef.current = Date.now();
-  }, [stage.monsterHp]);
+  }, [fsrsCards, isWrongReview, stage.monsterHp, stage.questions, wrongMistakeCounts]);
 
   useEffect(() => {
     const seq = ++requestSeqRef.current;
@@ -300,6 +341,7 @@ export function useBattleSession({
     setManualEliminatedIndices([]);
     setNumericInput('');
     setListeningRevealed(false);
+    setScratchpadLayout((prev) => (prev === 'overlay' ? 'inline' : prev));
     hintUsedRef.current = false;
     questionStartRef.current = Date.now();
     if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
@@ -341,7 +383,7 @@ export function useBattleSession({
     }
     setIsLoadingQuestions(true);
     try {
-      const nextQuestions = await resolveStageQuestionsAsync(stage, 6, {
+      const nextQuestions = await resolveStageQuestionsAsync(stage, DEFAULT_DYNAMIC_COUNT, {
         enableInterleaving: true,
         prevStars: latestPrevStarsRef.current,
         isReviewMode: isWrongReview,
@@ -356,13 +398,26 @@ export function useBattleSession({
     if (!currentQuestion) return;
     playTap();
     hintUsedRef.current = true;
-    setManualEliminatedIndices(pickEliminatedOptionIndices(currentQuestion, isLowerGrade ? 1 : 2));
+    setManualEliminatedIndices(resolveHintEliminatedIndices(currentQuestion, isLowerGrade ? 1 : 2));
   }, [currentQuestion, isLowerGrade]);
 
   const handleRevealNextHint = useCallback(() => {
     playTap();
     hintUsedRef.current = true;
-    setHintLevel((prev) => (prev < 3 ? ((prev + 1) as 0 | 1 | 2 | 3) : 3));
+    setHintLevel((prev) => {
+      const next = prev < 3 ? ((prev + 1) as 0 | 1 | 2 | 3) : 3;
+      if (next === 2 && currentQuestion) {
+        const autoElim = resolveHintEliminatedIndices(currentQuestion, isLowerGrade ? 1 : 2);
+        setManualEliminatedIndices((existing) =>
+          existing.length > 0 ? existing : autoElim,
+        );
+      }
+      return next;
+    });
+  }, [currentQuestion, isLowerGrade]);
+
+  const markRetry24hScheduled = useCallback((questionId: string) => {
+    setRetry24hScheduledIds((prev) => (prev.includes(questionId) ? prev : [...prev, questionId]));
   }, []);
 
   const hpPercent = Math.round((monsterHp / maxMonsterHp) * 100);
@@ -377,6 +432,8 @@ export function useBattleSession({
     activeScaffold, setActiveScaffold, wrongQuestions, attemptOutcomes,
     readLockRemainingMs: effects.readLockRemainingMs, monsterHit: effects.monsterHit,
     floatingDmg: effects.floatingDmg, finishedResult, scratchpadOpen, setScratchpadOpen,
+    scratchpadLayout, setScratchpadLayout, retry24hScheduledIds, markRetry24hScheduled,
+    isStubbornCurrent, variantOriginMap,
     numericFillMode, setNumericFillMode, numericInput, setNumericInput,
     listeningMode, setListeningMode, listeningRevealed, setListeningRevealed,
     initialXp, initialPrevStars, currentItem, currentQuestion, stageGrade, isLowerGrade,

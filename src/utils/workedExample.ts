@@ -180,7 +180,9 @@ export function buildWorkedExampleFromQuestion(
 export function buildHintLevels(question: Question): [string, string, string] {
   const keyTerms = extractKeyTerms(question.prompt);
   const correctOption = question.options[question.answerIndex] ?? '';
-  const specificHintRaw = question.hint?.trim();
+  const specificHintRaw = (
+    question.hints?.conceptCue?.trim() || question.hint?.trim()
+  );
   const specificHint = specificHintRaw
     ? maskAnswerInText(specificHintRaw, correctOption).trim()
     : '';
@@ -240,4 +242,32 @@ export function pickEliminatedOptionIndices(
     picked.push(wrongIndices[(start + offset) % wrongIndices.length]);
   }
   return picked.sort((a, b) => a - b);
+}
+
+/**
+ * 優先使用題目擴充欄位 `hints.eliminateOptionIdx` 挑選干擾選項（過濾無效與正解索引），
+ * 未填寫時自動降級至確定性挑選 `pickEliminatedOptionIndices`。
+ */
+export function resolveHintEliminatedIndices(
+  question: Question,
+  removeCount: 1 | 2,
+): number[] {
+  const configured = question.hints?.eliminateOptionIdx;
+  if (Array.isArray(configured) && configured.length > 0) {
+    const uniqueValid = Array.from(
+      new Set(
+        configured.filter(
+          (idx) =>
+            Number.isInteger(idx) &&
+            idx >= 0 &&
+            idx < question.options.length &&
+            idx !== question.answerIndex,
+        ),
+      ),
+    )
+      .slice(0, removeCount)
+      .sort((a, b) => a - b);
+    if (uniqueValid.length > 0) return uniqueValid;
+  }
+  return pickEliminatedOptionIndices(question, removeCount);
 }

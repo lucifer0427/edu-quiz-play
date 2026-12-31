@@ -153,7 +153,7 @@ export function MockExamArena({
               playTap();
               session.setScratchpadOpen((v) => !v);
             }}
-            className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-black ${
+            className={`inline-flex min-h-[44px] items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-black ${
               session.scratchpadOpen
                 ? 'border-sky-400 bg-sky-50 text-sky-800'
                 : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'

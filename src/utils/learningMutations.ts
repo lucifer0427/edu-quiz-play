@@ -103,6 +103,9 @@ export function applyBattleResultToProgress(
     coins: prev.coins + result.coinsEarned,
     totalCorrect: prev.totalCorrect + result.correctCount,
     totalAnswered: prev.totalAnswered + result.totalCount,
+    answeredSinceBackup:
+      (prev.answeredSinceBackup ?? (prev.lastExportedAt ? 0 : prev.totalAnswered)) +
+      result.totalCount,
     totalRepairedCount:
       (prev.totalRepairedCount ?? 0) + (result.repairedCount ?? 0),
     stageStars: nextStageStars,
@@ -212,6 +215,9 @@ export function applyMockExamResultToProgress(
     coins: prev.coins + payload.coinsEarned,
     totalCorrect: prev.totalCorrect + payload.record.correctCount,
     totalAnswered: prev.totalAnswered + payload.record.totalCount,
+    answeredSinceBackup:
+      (prev.answeredSinceBackup ?? (prev.lastExportedAt ? 0 : prev.totalAnswered)) +
+      payload.record.totalCount,
     wrongQuestionIds: Array.from(wrongSet),
     wrongQuestionSnapshots: nextSnapshots,
     wrongMistakeCounts: nextMistakeCounts,

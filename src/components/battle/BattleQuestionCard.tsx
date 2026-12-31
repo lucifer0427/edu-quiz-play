@@ -7,9 +7,10 @@ import {
   Volume2,
 } from 'lucide-react';
 import type { Question, Stage, WorkedExampleData } from '../../types/quiz';
+import { shouldShowScratchpadForQuestion } from '../../utils/questionUtils';
 import { playTap } from '../../utils/sound';
 import { shouldSuppressZhuyinForQuestion } from '../../utils/zhuyinRuby';
-import { MathScratchpad } from '../MathScratchpad';
+import { MathScratchpad, type ScratchpadLayout } from '../MathScratchpad';
 import { QuestionVisual } from '../QuestionVisual';
 import { RubyText } from '../RubyText';
 import { WorkedExampleSplit } from '../WorkedExampleSplit';
@@ -39,6 +40,8 @@ interface BattleQuestionCardProps {
   onToggleSpeechSlow?: () => void;
   onToggleAutoRead?: () => void;
   scratchpadOpen: boolean;
+  scratchpadLayout?: ScratchpadLayout;
+  onScratchpadLayoutChange?: (next: ScratchpadLayout) => void;
   onToggleScratchpad: () => void;
   numericFillMode: boolean;
   isNumericFillActive: boolean;
@@ -55,6 +58,10 @@ interface BattleQuestionCardProps {
   onEliminateOptions: () => void;
   hintLevel: 0 | 1 | 2 | 3;
   hintLevels: [string, string, string] | null;
+  isStubbornQuestion?: boolean;
+  isVariantQuestion?: boolean;
+  retry24hScheduled?: boolean;
+  onScheduleRetry24h?: (question: Question) => void;
   onRevealNextHint: () => void;
   visibleOptionEntries: Array<{ option: string; origIndex: number }>;
   selectedOption: number | null;
@@ -92,6 +99,8 @@ export function BattleQuestionCard({
   onToggleSpeechSlow,
   onToggleAutoRead,
   scratchpadOpen,
+  scratchpadLayout = 'inline',
+  onScratchpadLayoutChange,
   onToggleScratchpad,
   numericFillMode,
   isNumericFillActive,
@@ -108,6 +117,10 @@ export function BattleQuestionCard({
   onEliminateOptions,
   hintLevel,
   hintLevels,
+  isStubbornQuestion = false,
+  isVariantQuestion = false,
+  retry24hScheduled = false,
+  onScheduleRetry24h,
   onRevealNextHint,
   visibleOptionEntries,
   selectedOption,
@@ -125,6 +138,10 @@ export function BattleQuestionCard({
   const suppressZhuyin = shouldSuppressZhuyinForQuestion(currentQuestion);
   const isMathQuestion =
     stageSubjectId === 'math' || currentQuestion.subjectId === 'math';
+  const canShowScratchpad = shouldShowScratchpadForQuestion(
+    stageSubjectId,
+    currentQuestion,
+  );
   const isNumericOption = /^-?\d+(?:\.\d+)?$/.test(
     currentQuestion.options[currentQuestion.answerIndex]?.trim() ?? '',
   );
@@ -149,6 +166,12 @@ export function BattleQuestionCard({
       )}
 
       <div className="flex flex-wrap items-center gap-2">
+        {isVariantQuestion && (
+          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-fuchsia-300 bg-fuchsia-50 px-3 py-1 text-xs font-black text-fuchsia-900">
+            <Shuffle className="h-3.5 w-3.5" />
+            <span>🔄 同觀念變體挑戰（防止背答案）</span>
+          </div>
+        )}
         {isRetry && (
           <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-teal-300 bg-teal-50 px-3 py-1 text-xs font-black text-teal-800">
             <RefreshCw className="h-3.5 w-3.5" />
@@ -231,44 +254,42 @@ export function BattleQuestionCard({
         )}
 
         <div className="flex max-w-full flex-wrap items-center gap-2">
-          {isMathQuestion && (
-            <>
-              <button
-                type="button"
-                onClick={() => {
-                  playTap();
-                  onToggleScratchpad();
-                }}
-                aria-pressed={scratchpadOpen}
-                className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-2 text-xs font-black transition ${
-                  scratchpadOpen
-                    ? 'border-sky-400 bg-sky-100 text-sky-900'
-                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-sky-50'
-                }`}
-                title="開啟／收合計算草稿板"
-              >
-                <PenTool className="h-3.5 w-3.5" />
-                <span>{scratchpadOpen ? '收合草稿板' : '計算草稿板'}</span>
-              </button>
-              {isNumericOption && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    playTap();
-                    onToggleNumericFill();
-                  }}
-                  aria-pressed={numericFillMode}
-                  className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-2 text-xs font-black transition ${
-                    numericFillMode
-                      ? 'border-amber-400 bg-amber-100 text-amber-900'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-amber-50'
-                  }`}
-                  title="隱藏選項，改用數字鍵盤直接填答"
-                >
-                  <span>🔢 {numericFillMode ? '直填挑戰中' : '直填挑戰'}</span>
-                </button>
-              )}
-            </>
+          {canShowScratchpad && (
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                onToggleScratchpad();
+              }}
+              aria-pressed={scratchpadOpen}
+              className={`inline-flex min-h-[44px] items-center gap-1 rounded-xl border px-3 py-2 text-xs font-black transition ${
+                scratchpadOpen
+                  ? 'border-sky-400 bg-sky-100 text-sky-900'
+                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-sky-50'
+              }`}
+              title="開啟／收合計算草稿板"
+            >
+              <PenTool className="h-3.5 w-3.5" />
+              <span>{scratchpadOpen ? '收合草稿板' : '計算草稿板'}</span>
+            </button>
+          )}
+          {isMathQuestion && isNumericOption && (
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                onToggleNumericFill();
+              }}
+              aria-pressed={numericFillMode}
+              className={`inline-flex min-h-[44px] items-center gap-1 rounded-xl border px-2.5 py-2 text-xs font-black transition ${
+                numericFillMode
+                  ? 'border-amber-400 bg-amber-100 text-amber-900'
+                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-amber-50'
+              }`}
+              title="隱藏選項，改用數字鍵盤直接填答"
+            >
+              <span>🔢 {numericFillMode ? '直填挑戰中' : '直填挑戰'}</span>
+            </button>
           )}
 
           {canPlayQuestionAudio &&
@@ -432,84 +453,118 @@ export function BattleQuestionCard({
 
       <QuestionVisual question={currentQuestion} />
 
-      {scratchpadOpen && isMathQuestion && (
-        <MathScratchpad questionKey={`${currentQuestion.id}-${currentIndex}`} />
-      )}
-
-      {hintLevel > 0 && hintLevels && !isAnswered && (
-        <div className="mt-3 space-y-2">
-          <div className="text-xs font-bold text-slate-500">
-            💡 免費漸進提示（不扣金幣、不扣愛心，可依序開啟最多 3 層）
-          </div>
-          {hintLevels.slice(0, hintLevel).map((hintText, levelIdx) => (
-            <div
-              key={levelIdx}
-              className={`${focusMode ? '' : 'animate-pop-in '}rounded-2xl border px-4 py-2.5 text-sm font-bold ${
-                levelIdx === 0
-                  ? 'border-sky-200 bg-sky-50 text-sky-900'
-                  : levelIdx === 1
-                    ? 'border-amber-200 bg-amber-50 text-amber-900'
-                    : 'border-emerald-200 bg-emerald-50 text-emerald-900'
-              }`}
-            >
-              {hintText}
-            </div>
-          ))}
-        </div>
-      )}
-
-      {numericFillMode && !isAnswered && isMathQuestion && isNumericOption ? (
-        <BattleNumericKeypad
-          numericInput={numericInput}
-          onNumericInputChange={onNumericInputChange}
-          onSubmitNumericInput={onSubmitNumericInput}
+      {scratchpadOpen && canShowScratchpad && scratchpadLayout !== 'split' && (
+        <MathScratchpad
+          questionKey={`${currentQuestion.id}-${currentIndex}`}
+          layout={scratchpadLayout}
+          onLayoutChange={onScratchpadLayoutChange}
+          onClose={onToggleScratchpad}
         />
-      ) : (
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {visibleOptionEntries.map(({ option, origIndex }, visIdx) => {
-            const isEliminated = manualEliminatedSet.has(origIndex);
-            const isThisSelected = selectedOption === origIndex;
-            const isCorrectOption = origIndex === currentQuestion.answerIndex;
-
-            let buttonStyle = OPTION_COLORS[visIdx % OPTION_COLORS.length];
-            if (isEliminated && !isAnswered) {
-              buttonStyle =
-                'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 opacity-40 line-through';
-            } else if (isAnswered) {
-              if (isCorrectOption) {
-                buttonStyle =
-                  'bg-emerald-500 border-emerald-600 text-white shadow-[0_4px_0_#047857]';
-              } else if (isThisSelected) {
-                buttonStyle =
-                  'bg-rose-500 border-rose-600 text-white shadow-[0_4px_0_#be123c]';
-              } else {
-                buttonStyle =
-                  'bg-slate-100 border-slate-200 text-slate-400 opacity-75';
-              }
-            }
-
-            return (
-              <button
-                key={origIndex}
-                type="button"
-                disabled={isAnswered || isEliminated}
-                onClick={() => onSelectOption(origIndex)}
-                className={`btn-3d flex items-center gap-3 rounded-2xl border-2 px-4 py-4 text-left text-base font-black transition sm:text-lg ${buttonStyle}`}
-              >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/80 text-sm font-black text-slate-800">
-                  {OPTION_LABELS[visIdx]}
-                </span>
-                <span className="flex-1">
-                  <RubyText
-                    text={option}
-                    enabled={effectiveShowZhuyin && !suppressZhuyin}
-                  />
-                </span>
-              </button>
-            );
-          })}
-        </div>
       )}
+
+      <div
+        className={
+          scratchpadOpen && canShowScratchpad && scratchpadLayout === 'split'
+            ? 'mt-3 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(290px,360px)] lg:items-start'
+            : ''
+        }
+      >
+        <div className="min-w-0">
+          {hintLevel > 0 && hintLevels && !isAnswered && (
+            <div className="mt-3 space-y-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500">
+                <span>💡 免費漸進提示（不扣金幣、不扣愛心，可依序開啟最多 3 層）</span>
+                {isStubbornQuestion && (
+                  <span className="rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-xs font-black text-amber-900">
+                    🧭 頑固錯題階梯引導：已自動開啟觀念錨點
+                  </span>
+                )}
+              </div>
+              {hintLevels.slice(0, hintLevel).map((hintText, levelIdx) => (
+                <div
+                  key={levelIdx}
+                  className={`${focusMode ? '' : 'animate-pop-in '}rounded-2xl border px-4 py-2.5 text-sm font-bold ${
+                    levelIdx === 0
+                      ? 'border-sky-200 bg-sky-50 text-sky-900'
+                      : levelIdx === 1
+                        ? 'border-amber-200 bg-amber-50 text-amber-900'
+                        : 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                  }`}
+                >
+                  {hintText}
+                </div>
+              ))}
+              {hintLevel >= 2 && manualEliminatedIndices.length > 0 && (
+                <div className="text-xs font-bold text-amber-800">
+                  已協助淡化 {manualEliminatedIndices.length} 個干擾選項，請再確認單位與題幹關鍵詞！
+                </div>
+              )}
+            </div>
+          )}
+
+          {numericFillMode && !isAnswered && isMathQuestion && isNumericOption ? (
+            <BattleNumericKeypad
+              numericInput={numericInput}
+              onNumericInputChange={onNumericInputChange}
+              onSubmitNumericInput={onSubmitNumericInput}
+            />
+          ) : (
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {visibleOptionEntries.map(({ option, origIndex }, visIdx) => {
+                const isEliminated = manualEliminatedSet.has(origIndex);
+                const isThisSelected = selectedOption === origIndex;
+                const isCorrectOption = origIndex === currentQuestion.answerIndex;
+
+                let buttonStyle = OPTION_COLORS[visIdx % OPTION_COLORS.length];
+                if (isEliminated && !isAnswered) {
+                  buttonStyle =
+                    'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 opacity-40 line-through';
+                } else if (isAnswered) {
+                  if (isCorrectOption) {
+                    buttonStyle =
+                      'bg-emerald-500 border-emerald-600 text-white shadow-[0_4px_0_#047857]';
+                  } else if (isThisSelected) {
+                    buttonStyle =
+                      'bg-rose-500 border-rose-600 text-white shadow-[0_4px_0_#be123c]';
+                  } else {
+                    buttonStyle =
+                      'bg-slate-100 border-slate-200 text-slate-400 opacity-75';
+                  }
+                }
+
+                return (
+                  <button
+                    key={origIndex}
+                    type="button"
+                    disabled={isAnswered || isEliminated}
+                    onClick={() => onSelectOption(origIndex)}
+                    className={`btn-3d flex items-center gap-3 rounded-2xl border-2 px-4 py-4 text-left text-base font-black transition sm:text-lg ${buttonStyle}`}
+                  >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/80 text-sm font-black text-slate-800">
+                      {OPTION_LABELS[visIdx]}
+                    </span>
+                    <span className="flex-1">
+                      <RubyText
+                        text={option}
+                        enabled={effectiveShowZhuyin && !suppressZhuyin}
+                      />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {scratchpadOpen && canShowScratchpad && scratchpadLayout === 'split' && (
+          <MathScratchpad
+            questionKey={`${currentQuestion.id}-${currentIndex}`}
+            layout="split"
+            onLayoutChange={onScratchpadLayoutChange}
+            onClose={onToggleScratchpad}
+          />
+        )}
+      </div>
 
       {isAnswered && (
         <BattleFeedbackPanel
@@ -529,6 +584,9 @@ export function BattleQuestionCard({
           canPlayQuestionAudio={canPlayQuestionAudio}
           isNextLocked={isNextLocked}
           readLockRemainingMs={readLockRemainingMs}
+          isStubbornQuestion={isStubbornQuestion}
+          retry24hScheduled={retry24hScheduled}
+          onScheduleRetry24h={onScheduleRetry24h}
           onOpenConceptDrawer={onOpenConceptDrawer}
           onNext={onNext}
         />

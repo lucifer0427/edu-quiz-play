@@ -1,7 +1,8 @@
-import { BookOpen, Volume2 } from 'lucide-react';
+import { BookOpen, Clock, ExternalLink, Volume2 } from 'lucide-react';
 import { getPostAnswerSpeech } from '../../hooks/useQuestionAudio';
 import type { Question, Stage } from '../../types/quiz';
 import { speakText } from '../../utils/speech';
+import { ShadowReadRecorder } from './ShadowReadRecorder';
 
 interface BattleFeedbackPanelProps {
   stageSubjectId: Stage['subjectId'];
@@ -20,8 +21,25 @@ interface BattleFeedbackPanelProps {
   canPlayQuestionAudio: boolean;
   isNextLocked: boolean;
   readLockRemainingMs: number;
+  isStubbornQuestion?: boolean;
+  retry24hScheduled?: boolean;
+  onScheduleRetry24h?: (question: Question) => void;
   onOpenConceptDrawer: () => void;
   onNext: () => void;
+}
+
+function resolveSafePapermorphUrl(slug?: string): string | null {
+  if (!slug) return null;
+  const cleaned = slug.trim().replace(/^\/+/, '');
+  if (!/^[a-z0-9][a-z0-9/_-]*$/i.test(cleaned) || cleaned.includes('..')) {
+    return null;
+  }
+  const base = import.meta.env.BASE_URL || '/';
+  const normalized = cleaned.startsWith('papermorph/')
+    ? cleaned
+    : `papermorph/${cleaned}`;
+  const suffix = normalized.endsWith('.html') ? normalized : `${normalized}/index.html`;
+  return `${base}${suffix}`;
 }
 
 export function BattleFeedbackPanel({
@@ -41,6 +59,9 @@ export function BattleFeedbackPanel({
   canPlayQuestionAudio,
   isNextLocked,
   readLockRemainingMs,
+  isStubbornQuestion = false,
+  retry24hScheduled = false,
+  onScheduleRetry24h,
   onOpenConceptDrawer,
   onNext,
 }: BattleFeedbackPanelProps) {
@@ -48,6 +69,9 @@ export function BattleFeedbackPanel({
     stageSubjectId === 'hakka' || stageSubjectId === 'minnan';
   const demoAudioUrl =
     currentQuestion.audioUrl || currentQuestion.answerAudioUrl;
+  const papermorphUrl = resolveSafePapermorphUrl(
+    currentQuestion.hints?.papermorphSlug,
+  );
 
   const renderAudioControl = () => {
     if (isLocalLangStage && demoAudioUrl) {
@@ -195,7 +219,61 @@ export function BattleFeedbackPanel({
                 <span>查看對應重點與圖解</span>
               </button>
             )}
+            {!isAnswerCorrect && papermorphUrl && (
+              <a
+                href={papermorphUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-indigo-300 bg-white px-3 py-1.5 text-xs font-black text-indigo-800 shadow-2xs hover:bg-indigo-50"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                <span>看互動圖解</span>
+              </a>
+            )}
+            {!isAnswerCorrect &&
+              (isStubbornQuestion || isRetry) &&
+              onScheduleRetry24h && (
+                <button
+                  type="button"
+                  disabled={retry24hScheduled}
+                  onClick={() => onScheduleRetry24h(currentQuestion)}
+                  className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-black shadow-2xs transition ${
+                    retry24hScheduled
+                      ? 'cursor-default border-emerald-300 bg-emerald-100 text-emerald-900'
+                      : 'border-amber-300 bg-white text-amber-900 hover:bg-amber-50'
+                  }`}
+                >
+                  <Clock className="h-3.5 w-3.5" />
+                  <span>
+                    {retry24hScheduled ? '已排入 24 小時後重測' : '24 小時後重測'}
+                  </span>
+                </button>
+              )}
           </div>
+          {(stageSubjectId === 'english' ||
+            currentQuestion.subjectId === 'english' ||
+            isLocalLangStage) &&
+            (Boolean(demoAudioUrl) || canPlayQuestionAudio) && (
+              <ShadowReadRecorder
+                questionId={currentQuestion.id}
+                onPlayModel={() => {
+                  const postSpeech = getPostAnswerSpeech(currentQuestion, stageSubjectId);
+                  speakText(
+                    currentQuestion.answerSpeechText ||
+                      postSpeech?.text ||
+                      currentQuestion.explanation,
+                    isLocalLangStage
+                      ? 'zh-TW'
+                      : postSpeech?.lang || currentQuestion.speechLang || 'en-US',
+                    {
+                      grade: stageGrade,
+                      slowMode: speechSlowMode,
+                      audioUrl: demoAudioUrl,
+                    },
+                  );
+                }}
+              />
+            )}
         </div>
 
         <button

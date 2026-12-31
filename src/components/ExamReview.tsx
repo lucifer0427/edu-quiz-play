@@ -7,8 +7,6 @@ import {
   ChevronUp,
   ClipboardCheck,
   Clock,
-  Eye,
-  EyeOff,
   Filter,
   Lightbulb,
   Play,
@@ -65,6 +63,7 @@ interface ExamReviewProps {
   ) => void;
   onStartStage: (stage: Stage) => void;
   onStartLesson: (lesson: LessonScript, stage: Stage) => void;
+  onOpenStudyGuideForStage?: (stage: Stage) => void;
   onUpdateExamPlan?: (plan: ExamPlan | undefined) => void;
   onUpdateMapFilter: (
     patch: Partial<
@@ -161,6 +160,7 @@ export function ExamReview({
   onStartRealMockExam,
   onStartStage,
   onStartLesson,
+  onOpenStudyGuideForStage,
   onUpdateExamPlan,
   onUpdateMapFilter,
 }: ExamReviewProps) {
@@ -265,7 +265,6 @@ export function ExamReview({
   const [selectedStageIds, setSelectedStageIds] = useState<string[]>([]);
   const [mode, setMode] = useState<ReviewMode>('notes');
   const [onlyWeakUnits, setOnlyWeakUnits] = useState(false);
-  const [clozeMode, setClozeMode] = useState(false);
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [speakingId, setSpeakingId] = useState<string | null>(null);
 
@@ -1399,35 +1398,15 @@ export function ExamReview({
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  playTap();
-                  setClozeMode((v) => !v);
-                }}
-                aria-pressed={clozeMode}
-                className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-black transition ${
-                  clozeMode
-                    ? 'border-indigo-400 bg-indigo-50 text-indigo-800'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-                }`}
-              >
-                {clozeMode ? (
-                  <EyeOff className="h-3.5 w-3.5" />
-                ) : (
-                  <Eye className="h-3.5 w-3.5" />
-                )}
-                {clozeMode ? '遮罩背誦中（點關鍵字翻開）' : '遮罩背誦'}
-              </button>
-              <button
-                type="button"
                 onClick={() => handleToggleExpandAll(true)}
-                className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50"
+                className="min-h-[40px] rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50"
               >
                 全部展開
               </button>
               <button
                 type="button"
                 onClick={() => handleToggleExpandAll(false)}
-                className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50"
+                className="min-h-[40px] rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50"
               >
                 全部收合
               </button>
@@ -1440,11 +1419,18 @@ export function ExamReview({
                 handleToggleExpandAll(true);
                 setTimeout(() => window.print(), 100);
               }}
-              className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-black text-slate-700 shadow-sm hover:bg-slate-50"
+              className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-black text-slate-700 shadow-sm hover:bg-slate-50"
             >
               <Printer className="h-3.5 w-3.5" />
-              列印考前重點／診斷單
+              列印考前診斷單
             </button>
+          </div>
+
+          <div
+            role="note"
+            className="rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-2.5 text-xs font-bold text-amber-950 print:hidden"
+          >
+            💡 完整一頁式公式表、紅綠易錯對照、背誦遮罩與 A4 挖空自測卷已集中至「重點整理」分頁，點選下方單元卡的「補強觀念」即可直達！
           </div>
 
           <div className="rounded-3xl border-2 border-indigo-200 bg-gradient-to-r from-indigo-50/80 to-sky-50/80 p-5 shadow-2xs">
@@ -1548,7 +1534,7 @@ export function ExamReview({
                               {digest.stage.title}
                             </h3>
                             {digest.wrongCount > 0 && (
-                              <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-black text-rose-700">
+                              <span className="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-black text-rose-700">
                                 {digest.wrongCount} 題待複習
                               </span>
                             )}
@@ -1565,12 +1551,12 @@ export function ExamReview({
                         </div>
                       </button>
 
-                      <div className="flex items-center gap-1.5 print:hidden">
+                      <div className="flex flex-wrap items-center gap-1.5 print:hidden">
                         {speechAvailable && (
                           <button
                             type="button"
                             onClick={() => handleSpeakDigest(digest)}
-                            className={`flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-black transition ${
+                            className={`flex min-h-[40px] items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-black transition ${
                               isSpeaking
                                 ? 'bg-sky-500 text-white'
                                 : 'border border-slate-200 bg-white text-slate-600 hover:bg-sky-50'
@@ -1578,6 +1564,19 @@ export function ExamReview({
                           >
                             <Volume2 className="h-3.5 w-3.5" />
                             {isSpeaking ? '停止' : '聽重點'}
+                          </button>
+                        )}
+                        {onOpenStudyGuideForStage && digest.stage.subjectId !== 'custom' && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              stopSpeech();
+                              setSpeakingId(null);
+                              onOpenStudyGuideForStage(digest.stage);
+                            }}
+                            className="min-h-[40px] rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-black text-emerald-800 hover:bg-emerald-100"
+                          >
+                            補強觀念
                           </button>
                         )}
                         {digest.lesson && (
@@ -1588,7 +1587,7 @@ export function ExamReview({
                               setSpeakingId(null);
                               onStartLesson(digest.lesson!, digest.stage);
                             }}
-                            className="rounded-xl border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-black text-indigo-700 hover:bg-indigo-100"
+                            className="min-h-[40px] rounded-xl border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-black text-indigo-700 hover:bg-indigo-100"
                           >
                             微課程
                           </button>
@@ -1600,10 +1599,10 @@ export function ExamReview({
                             setSpeakingId(null);
                             onStartStage(digest.stage);
                           }}
-                          className="flex items-center gap-1 rounded-xl bg-amber-400 px-2.5 py-1.5 text-xs font-black text-slate-900 hover:bg-amber-300"
+                          className="flex min-h-[40px] items-center gap-1 rounded-xl bg-amber-400 px-3 py-1.5 text-xs font-black text-slate-900 hover:bg-amber-300"
                         >
                           <Play className="h-3 w-3" />
-                          練這關
+                          立即刷題
                         </button>
                         <button
                           type="button"
@@ -1642,10 +1641,10 @@ export function ExamReview({
                                   key={idx}
                                   className="flex items-start gap-2 rounded-2xl border border-sky-100 bg-sky-50/60 px-3.5 py-2.5 text-sm font-bold text-slate-700"
                                 >
-                                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-500 text-[11px] font-black text-white">
+                                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-500 text-xs font-black text-white">
                                     {idx + 1}
                                   </span>
-                                  <ClozeText text={point} enabled={clozeMode} />
+                                  <ClozeText text={point} enabled={false} />
                                 </li>
                               ))}
                             </ul>

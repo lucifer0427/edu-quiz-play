@@ -294,6 +294,38 @@ export function countDueWrongQuestions(
   return dueCount;
 }
 
+/**
+ * 判斷是否為頑固錯題（連續／累計答錯 ≥ 2 次，或 FSRS 遺忘 ≥ 2 次／重學多次）。
+ */
+export function isStubbornQuestion(
+  card: FsrsCardState | undefined,
+  mistakeCount?: number,
+): boolean {
+  if ((mistakeCount ?? 0) >= 2) return true;
+  if (!card) return false;
+  if (card.lapses >= 2) return true;
+  return card.state === 'relearning' && card.reps >= 2;
+}
+
+/**
+ * 手動排程題目於 24 小時後重測（不覆蓋既有 reps/lapses 歷史）。
+ */
+export function scheduleCardFor24hRetry(
+  existing: FsrsCardState | undefined,
+  questionId: string,
+  now: Date = new Date(),
+): FsrsCardState {
+  const base = existing ?? createInitialFsrsCard(questionId, now);
+  return {
+    ...base,
+    questionId,
+    scheduledDays: 1,
+    dueAt: new Date(now.getTime() + MS_PER_DAY).toISOString(),
+    lastReviewedAt: now.toISOString(),
+    state: base.state === 'review' ? 'relearning' : 'learning',
+  };
+}
+
 const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 export function migrateWrongIdsToFsrs(

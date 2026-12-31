@@ -241,7 +241,8 @@ export function syncActiveProfileMeta(
 }
 
 export const BACKUP_REMINDER_MIN_ANSWERED = 30;
-export const BACKUP_REMINDER_INTERVAL_DAYS = 14;
+export const BACKUP_REMINDER_INTERVAL_DAYS = 7;
+export const BACKUP_REMINDER_QUESTIONS = 50;
 
 export function markProfileExported(
   profileId?: string,
@@ -272,6 +273,8 @@ export function getBackupReminderStatus(
   shouldRemind: boolean;
   daysSinceExport: number | null;
   lastExportedAt?: string;
+  answeredSinceBackup: number;
+  message: string;
 } {
   const candidates = [progress.lastExportedAt, profileMeta?.lastExportedAt].filter(
     (ts): ts is string => typeof ts === 'string' && !Number.isNaN(Date.parse(ts)),
@@ -280,20 +283,52 @@ export function getBackupReminderStatus(
   const daysSinceExport = latestExport
     ? Math.max(0, Math.floor((now.getTime() - Date.parse(latestExport)) / 86_400_000))
     : null;
+  const answeredSinceBackup =
+    typeof progress.answeredSinceBackup === 'number' &&
+    Number.isFinite(progress.answeredSinceBackup) &&
+    progress.answeredSinceBackup >= 0
+      ? Math.floor(progress.answeredSinceBackup)
+      : daysSinceExport === null
+        ? Math.max(0, progress.totalAnswered ?? 0)
+        : 0;
 
-  if ((progress.totalAnswered ?? 0) <= BACKUP_REMINDER_MIN_ANSWERED) {
+  if (
+    (progress.totalAnswered ?? 0) <= BACKUP_REMINDER_MIN_ANSWERED &&
+    answeredSinceBackup < BACKUP_REMINDER_QUESTIONS
+  ) {
     return {
       shouldRemind: false,
       daysSinceExport,
       lastExportedAt: latestExport,
+      answeredSinceBackup,
+      message: '',
     };
   }
 
+  const overDays =
+    daysSinceExport !== null && daysSinceExport >= BACKUP_REMINDER_INTERVAL_DAYS;
+  const overQuestions = answeredSinceBackup >= BACKUP_REMINDER_QUESTIONS;
+  const shouldRemind = daysSinceExport === null || overDays || overQuestions;
+
+  let message = '';
+  if (shouldRemind) {
+    if (daysSinceExport === null) {
+      message = `已累積作答 ${answeredSinceBackup} 題且尚未備份，建議 3 秒匯出備份以防清除快取遺失紀錄。`;
+    } else if (overQuestions && overDays) {
+      message = `距上次備份已過 ${daysSinceExport} 天並新增 ${answeredSinceBackup} 題紀錄，建議 3 秒匯出備份。`;
+    } else if (overQuestions) {
+      message = `距上次備份已新增 ${answeredSinceBackup} 題紀錄，建議 3 秒匯出備份。`;
+    } else {
+      message = `距上次備份已超過 ${daysSinceExport} 天，建議 3 秒匯出備份。`;
+    }
+  }
+
   return {
-    shouldRemind:
-      daysSinceExport === null || daysSinceExport >= BACKUP_REMINDER_INTERVAL_DAYS,
+    shouldRemind,
     daysSinceExport,
     lastExportedAt: latestExport,
+    answeredSinceBackup,
+    message,
   };
 }
 
@@ -468,6 +503,7 @@ export function exportProgressJson(progress: PlayerProgress): string {
     progress: {
       ...progress,
       lastExportedAt: exportedAt,
+      answeredSinceBackup: 0,
     },
   };
 

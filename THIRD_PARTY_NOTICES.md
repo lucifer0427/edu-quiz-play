@@ -36,7 +36,7 @@
 
 ## 4. 軟體依賴套件授權
 
-本專案透過 `npm` 引入之開源依賴（涵蓋 `react`、`tailwindcss`、`lucide-react`、`three`、`ts-fsrs`、`canvas-confetti`、`vite`、`vitest`、`@playwright/test` 等）均已由 `scripts/audit-copyright-compliance.mjs` 自動驗證屬於寬鬆相容白名單（`MIT`、`Apache-2.0`、`BSD-2-Clause`、`BSD-3-Clause`、`ISC`、`0BSD`、`BlueOak-1.0.0`、`MPL-2.0`、`CC-BY-4.0`），不含 `GPL`、`AGPL`、`SSPL` 或 `CC-BY-NC` 套件。
+本專案透過 `npm` 引入之開源依賴（涵蓋 `react`、`tailwindcss`、`lucide-react`、`three`、`ts-fsrs`、`canvas-confetti`、`lz-string`、`qrcode`、`vite`、`vitest`、`@playwright/test` 等）均已由 `scripts/audit-copyright-compliance.mjs` 自動驗證屬於寬鬆相容白名單（`MIT`、`Apache-2.0`、`BSD-2-Clause`、`BSD-3-Clause`、`ISC`、`0BSD`、`BlueOak-1.0.0`、`MPL-2.0`、`CC-BY-4.0`），不含 `GPL`、`AGPL`、`SSPL` 或 `CC-BY-NC` 套件。
 
 ---
 

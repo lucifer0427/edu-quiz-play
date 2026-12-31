@@ -1,14 +1,20 @@
-import { Clock, Flame, RotateCcw, Sparkles, X, Zap } from 'lucide-react';
+import { Clock, Flame, Gauge, LayoutGrid, RotateCcw, Sparkles, SplitSquareHorizontal, X, Zap } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { playCorrect, playTap, playVictory, playWrong } from '../utils/sound';
+import { AreaCutoutTool } from './math-tools/AreaCutoutTool';
+import { FractionVisualTool } from './math-tools/FractionVisualTool';
+import { SpeedNumberLineTool } from './math-tools/SpeedNumberLineTool';
+
+export type MathToolTab = 'blitz' | 'clock' | 'fraction' | 'area' | 'speed';
 
 interface MathToolsModalProps {
   open: boolean;
+  initialTab?: MathToolTab;
   onAwardCoins: (coins: number) => void;
   onClose: () => void;
 }
 
-type ToolTab = 'blitz' | 'clock';
+type ToolTab = MathToolTab;
 
 interface MulProblem {
   a: number;
@@ -40,10 +46,16 @@ function formatClock(hour: number, minute: number): string {
 
 export function MathToolsModal({
   open,
+  initialTab,
   onAwardCoins,
   onClose,
 }: MathToolsModalProps) {
-  const [tab, setTab] = useState<ToolTab>('blitz');
+  const [tab, setTab] = useState<ToolTab>(initialTab ?? 'blitz');
+  useEffect(() => {
+    if (open && initialTab) {
+      setTab(initialTab);
+    }
+  }, [initialTab, open]);
   const dialogRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -208,7 +220,7 @@ export function MathToolsModal({
                 playTap();
                 setTab('clock');
               }}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition ${
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition ${
                 tab === 'clock'
                   ? 'bg-sky-500 text-white shadow-sm'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -216,6 +228,51 @@ export function MathToolsModal({
             >
               <Clock className="h-4 w-4" />
               互動時鐘教具
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                setTab('fraction');
+              }}
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition ${
+                tab === 'fraction'
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              <SplitSquareHorizontal className="h-4 w-4" />
+              分數視覺條
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                setTab('area');
+              }}
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition ${
+                tab === 'area'
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              <LayoutGrid className="h-4 w-4" />
+              面積切割板
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                setTab('speed');
+              }}
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition ${
+                tab === 'speed'
+                  ? 'bg-rose-600 text-white shadow-sm'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              <Gauge className="h-4 w-4" />
+              速率數線
             </button>
           </div>
           <button
@@ -225,11 +282,38 @@ export function MathToolsModal({
               onClose();
             }}
             aria-label="關閉數學小教具"
-            className="rounded-xl p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="min-h-[40px] min-w-[40px] rounded-xl p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
+
+        {tab === 'fraction' && (
+          <div className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 p-4">
+            <h3 className="mb-2 text-base font-black text-emerald-950">
+              分數通分與約分視覺條（三至六年級）
+            </h3>
+            <FractionVisualTool />
+          </div>
+        )}
+
+        {tab === 'area' && (
+          <div className="rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 p-4">
+            <h3 className="mb-2 text-base font-black text-indigo-950">
+              面積切割與公式推導板（五至六年級）
+            </h3>
+            <AreaCutoutTool />
+          </div>
+        )}
+
+        {tab === 'speed' && (
+          <div className="rounded-2xl border-2 border-rose-200 bg-rose-50/40 p-4">
+            <h3 className="mb-2 text-base font-black text-rose-950">
+              時間與速率數線模擬器（五至六年級）
+            </h3>
+            <SpeedNumberLineTool />
+          </div>
+        )}
 
         {tab === 'blitz' && (
           <div className="rounded-2xl border-2 border-amber-200 bg-amber-50/50 p-5 text-center">

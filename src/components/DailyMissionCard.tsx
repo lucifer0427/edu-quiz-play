@@ -114,12 +114,40 @@ export function DailyMissionCard({
                   playTap();
                   onGoExamReview();
                 }}
-                className="rounded-xl border border-indigo-200 bg-white px-3 py-1.5 text-xs font-black text-indigo-700 hover:bg-indigo-100"
+                className="min-h-[40px] rounded-xl border border-indigo-200 bg-white px-3 py-1.5 text-xs font-black text-indigo-700 hover:bg-indigo-100"
               >
                 考前中心
               </button>
             )}
           </div>
+
+          {examSprint.dailyPrescription.length > 0 && (
+            <div className="grid w-full gap-2 border-t border-indigo-200/70 pt-2.5 sm:grid-cols-3">
+              {examSprint.dailyPrescription.map((slot) => (
+                <button
+                  key={slot.id}
+                  type="button"
+                  onClick={() => {
+                    playTap();
+                    if (slot.action === 'wrong-book') onGoWrongBook();
+                    else if (slot.action === 'stage' && slot.stage) onStartStage(slot.stage);
+                    else if (onGoExamReview) onGoExamReview();
+                  }}
+                  className="flex min-h-[44px] flex-col items-start rounded-xl border border-indigo-100 bg-white/90 px-3 py-2 text-left transition hover:border-indigo-300 hover:bg-white"
+                >
+                  <div className="flex w-full items-center justify-between gap-1 text-xs font-black text-indigo-900">
+                    <span>{slot.label}</span>
+                    <span className="rounded-md bg-indigo-50 px-1.5 py-0.5 text-xs text-indigo-700">
+                      {slot.minutes} 分鐘
+                    </span>
+                  </div>
+                  <p className="mt-0.5 line-clamp-2 text-xs font-medium text-slate-600">
+                    {slot.description}
+                  </p>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
       <div className="flex flex-wrap items-center justify-between gap-3">

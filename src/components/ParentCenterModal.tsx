@@ -4,11 +4,14 @@ import {
   Download,
   Eye,
   Focus,
+  Gift,
   GraduationCap,
   Lock,
   Scale,
   ShieldCheck,
   Trash2,
+  Undo2,
+  Unlock,
   UserPlus,
   Users,
   WifiOff,
@@ -17,8 +20,10 @@ import {
 import { useEffect, useState } from 'react';
 import type { LocalProfileMeta, PlayerProgress } from '../types/quiz';
 import { playTap } from '../utils/sound';
-import { DEFAULT_PROFILE_ID } from '../utils/storage';
+import { DEFAULT_PROFILE_ID, getBackupReminderStatus } from '../utils/storage';
 import { HeroSprite } from './GameSprites';
+import { ParentGateModal } from './ParentGateModal';
+import { SyncQrPanel } from './SyncQrPanel';
 
 interface ParentCenterModalProps {
   open: boolean;
@@ -34,6 +39,10 @@ interface ParentCenterModalProps {
   onCreateProfile: (nickname: string) => void;
   onDeleteProfile: (profileId: string) => void;
   onExportBackup: () => void;
+  onImportProgress?: (imported: PlayerProgress) => void;
+  onMarkRewardUsed?: (redeemedId: string) => void;
+  onRefundRewardVoucher?: (redeemedId: string) => void;
+  onUpdateParentPin?: (pin: string | undefined) => void;
   onToggleFocusMode: () => void;
   onToggleEyeCare: () => void;
 }
@@ -52,15 +61,23 @@ export function ParentCenterModal({
   onCreateProfile,
   onDeleteProfile,
   onExportBackup,
+  onImportProgress,
+  onMarkRewardUsed,
+  onRefundRewardVoucher,
+  onUpdateParentPin,
   onToggleFocusMode,
   onToggleEyeCare,
 }: ParentCenterModalProps) {
   const [newProfileName, setNewProfileName] = useState('');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [rewardUnlocked, setRewardUnlocked] = useState(false);
+  const [rewardGateOpen, setRewardGateOpen] = useState(false);
 
   useEffect(() => {
     if (!open) {
       setConfirmDeleteId(null);
+      setRewardUnlocked(false);
+      setRewardGateOpen(false);
       return;
     }
     const onKeyDown = (e: KeyboardEvent) => {
@@ -77,6 +94,7 @@ export function ParentCenterModal({
 
   const isFocusMode = Boolean(progress.focusMode);
   const eyeCareEnabled = progress.eyeCareEnabled !== false;
+  const backupReminder = getBackupReminderStatus(progress);
   const lastExportLabel = progress.lastExportedAt
     ? new Date(progress.lastExportedAt).toLocaleDateString('zh-TW')
     : '尚未備份';
@@ -136,6 +154,25 @@ export function ParentCenterModal({
         </div>
 
         <div className="mt-4 space-y-5">
+          {backupReminder.shouldRemind && (
+            <div
+              role="note"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-950"
+            >
+              <span className="min-w-0 flex-1">{backupReminder.message}</span>
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  onExportBackup();
+                }}
+                className="inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-black text-slate-900 hover:bg-amber-400"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>立即備份</span>
+              </button>
+            </div>
+          )}
           {/* Quick Actions (Tiered unlock: reports free, teacher management gated) */}
           <div className="grid gap-2.5 sm:grid-cols-2">
             <button
@@ -354,6 +391,111 @@ export function ParentCenterModal({
                 <span>匯出 JSON 備份</span>
               </button>
             </div>
+
+            {onImportProgress && (
+              <SyncQrPanel
+                progress={progress}
+                onImportProgress={onImportProgress}
+              />
+            )}
+
+            {(onMarkRewardUsed || onRefundRewardVoucher) && (
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-xs font-black text-emerald-950">
+                    <Gift className="h-4 w-4 text-emerald-700" />
+                    <span>
+                      家庭獎勵核銷（待核銷{' '}
+                      {
+                        (progress.redeemedRewards ?? []).filter(
+                          (r) => !r.used && r.status !== 'FULFILLED' && r.status !== 'REFUNDED',
+                        ).length
+                      }{' '}
+                      張）
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playTap();
+                      if (rewardUnlocked) setRewardUnlocked(false);
+                      else setRewardGateOpen(true);
+                    }}
+                    className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-emerald-300 bg-white px-3 py-1.5 text-xs font-black text-emerald-900 hover:bg-emerald-100"
+                  >
+                    {rewardUnlocked ? <Unlock className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
+                    <span>{rewardUnlocked ? '已解鎖（點擊鎖定）' : '解鎖核銷'}</span>
+                  </button>
+                </div>
+
+                {(progress.redeemedRewards ?? []).length === 0 ? (
+                  <p className="mt-2 text-xs font-medium text-slate-600">
+                    目前尚無兌換券紀錄，孩子可在「工具箱 → 英雄商店」以金幣兌換家庭獎勵。
+                  </p>
+                ) : (
+                  <div className="mt-2.5 max-h-48 space-y-1.5 overflow-y-auto">
+                    {(progress.redeemedRewards ?? []).slice(0, 8).map((v) => {
+                      const isRefunded = v.status === 'REFUNDED';
+                      const isFulfilled = v.status === 'FULFILLED' || (v.used && !isRefunded);
+                      return (
+                        <div
+                          key={v.id}
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs"
+                        >
+                          <div className="min-w-0 flex-1 font-bold text-slate-800">
+                            {v.emoji} {v.title}（{v.costCoins} 金幣）
+                          </div>
+                          {!isFulfilled && !isRefunded ? (
+                            rewardUnlocked ? (
+                              <div className="flex shrink-0 items-center gap-1.5">
+                                {onMarkRewardUsed && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      playTap();
+                                      onMarkRewardUsed(v.id);
+                                    }}
+                                    className="inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-black text-white hover:bg-emerald-500"
+                                  >
+                                    <Check className="h-3.5 w-3.5" />
+                                    <span>確認已兌現</span>
+                                  </button>
+                                )}
+                                {onRefundRewardVoucher && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      playTap();
+                                      onRefundRewardVoucher(v.id);
+                                    }}
+                                    className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-sky-300 bg-sky-50 px-2.5 py-1 text-xs font-black text-sky-800 hover:bg-sky-100"
+                                  >
+                                    <Undo2 className="h-3.5 w-3.5" />
+                                    <span>退回金幣</span>
+                                  </button>
+                                )}
+                              </div>
+                            ) : (
+                              <span className="shrink-0 font-black text-amber-800">
+                                待家長核銷
+                              </span>
+                            )
+                          ) : (
+                            <span
+                              className={`shrink-0 font-black ${
+                                isRefunded ? 'text-sky-700' : 'text-slate-400 line-through'
+                              }`}
+                            >
+                              {isRefunded ? '已退回金幣' : '已兌現'}
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
           </section>
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
@@ -382,6 +524,18 @@ export function ParentCenterModal({
           </div>
         </div>
       </div>
+
+      <ParentGateModal
+        open={rewardGateOpen}
+        savedPin={progress.parentPin}
+        description="核銷或退回家庭獎勵券需完成家長驗證，避免誤操作。"
+        onSuccess={() => {
+          setRewardGateOpen(false);
+          setRewardUnlocked(true);
+        }}
+        onClose={() => setRewardGateOpen(false)}
+        onResetPin={onUpdateParentPin ? () => onUpdateParentPin(undefined) : undefined}
+      />
     </div>
   );
 }

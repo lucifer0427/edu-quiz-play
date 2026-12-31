@@ -30,9 +30,50 @@ import {
 } from './StudyGuidePrintSheet';
 import { StudyGuideUnitView } from './StudyGuideUnitView';
 
+export interface StudyGuideDeepLink {
+  grade?: Grade;
+  semester?: Semester;
+  subjectId?: Exclude<SubjectId, 'custom'>;
+  unit?: string;
+  highlight?: string;
+}
+
+export function parseStudyGuideHash(hash: string): StudyGuideDeepLink | null {
+  if (!hash.startsWith('#study-guide')) return null;
+  const qIdx = hash.indexOf('?');
+  if (qIdx === -1) return {};
+  const sp = new URLSearchParams(hash.slice(qIdx + 1));
+  const out: StudyGuideDeepLink = {};
+  const g = Number(sp.get('grade'));
+  if (g >= 1 && g <= 6 && Number.isInteger(g)) out.grade = g as Grade;
+  const sem = Number(sp.get('sem') ?? sp.get('semester'));
+  if (sem === 1 || sem === 2) out.semester = sem as Semester;
+  const sub = sp.get('subject')?.trim();
+  if (sub && sub !== 'custom' && sub in SUBJECT_META) {
+    out.subjectId = sub as Exclude<SubjectId, 'custom'>;
+  }
+  const unit = sp.get('unit')?.trim();
+  if (unit) out.unit = unit;
+  const highlight = sp.get('highlight')?.trim();
+  if (highlight) out.highlight = highlight;
+  return out;
+}
+
+export function buildStudyGuideHash(params: StudyGuideDeepLink): string {
+  const sp = new URLSearchParams();
+  if (params.grade) sp.set('grade', String(params.grade));
+  if (params.semester) sp.set('sem', String(params.semester));
+  if (params.subjectId) sp.set('subject', params.subjectId);
+  if (params.unit) sp.set('unit', params.unit);
+  if (params.highlight) sp.set('highlight', params.highlight);
+  const qs = sp.toString();
+  return qs ? `#study-guide?${qs}` : '#study-guide';
+}
+
 interface StudyGuideHubProps {
   progress: PlayerProgress;
   initialUnitId?: string | null;
+  initialHighlightNoteId?: string | null;
   onClearInitialUnit?: () => void;
   onMarkRead: (unitId: string) => void;
   onToggleZhuyin?: (currentEffective: boolean) => void;
@@ -49,6 +90,7 @@ interface StudyGuideHubProps {
 export function StudyGuideHub({
   progress,
   initialUnitId,
+  initialHighlightNoteId,
   onClearInitialUnit,
   onMarkRead,
   onToggleZhuyin,
@@ -58,10 +100,17 @@ export function StudyGuideHub({
   onUpdateMapFilter,
 }: StudyGuideHubProps) {
   const catalog = useMemo(() => getCurriculumCatalog(), []);
-  const [grade, setGrade] = useState<Grade>(progress.selectedGrade ?? 5);
-  const [semester, setSemester] = useState<Semester>(progress.selectedSemester ?? 1);
+  const initialHash = useMemo(
+    () => (typeof window !== 'undefined' ? parseStudyGuideHash(window.location.hash) : null),
+    [],
+  );
+  const [grade, setGrade] = useState<Grade>(initialHash?.grade ?? progress.selectedGrade ?? 5);
+  const [semester, setSemester] = useState<Semester>(
+    initialHash?.semester ?? progress.selectedSemester ?? 1,
+  );
   const gradeSubjects = useMemo(() => getGradeSubjects(grade), [grade]);
   const [subjectId, setSubjectId] = useState<Exclude<SubjectId, 'custom'>>(() => {
+    if (initialHash?.subjectId) return initialHash.subjectId;
     const sel = progress.selectedSubject;
     if (sel && sel !== 'all' && sel !== 'custom' && gradeSubjects.includes(sel)) {
       return sel;
@@ -69,7 +118,12 @@ export function StudyGuideHub({
     return gradeSubjects.includes('math') ? 'math' : gradeSubjects[0];
   });
   const [scopeFilter, setScopeFilter] = useState<'all' | 'midterm' | 'final'>('all');
-  const [activeUnitId, setActiveUnitId] = useState<string | null>(initialUnitId ?? null);
+  const [activeUnitId, setActiveUnitId] = useState<string | null>(
+    initialUnitId ?? initialHash?.unit ?? null,
+  );
+  const [highlightNoteId, setHighlightNoteId] = useState<string | null>(
+    initialHighlightNoteId ?? initialHash?.highlight ?? null,
+  );
   const [selectedForPrint, setSelectedForPrint] = useState<Set<string>>(new Set());
   const [batchPrintMode, setBatchPrintMode] = useState<StudyGuidePrintMode>('full');
   const [includeAnswerKey, setIncludeAnswerKey] = useState(true);
@@ -87,9 +141,24 @@ export function StudyGuideHub({
   useEffect(() => {
     if (initialUnitId) {
       setActiveUnitId(initialUnitId);
+      setHighlightNoteId(initialHighlightNoteId ?? null);
       onClearInitialUnit?.();
     }
-  }, [initialUnitId, onClearInitialUnit]);
+  }, [initialHighlightNoteId, initialUnitId, onClearInitialUnit]);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const parsed = parseStudyGuideHash(window.location.hash);
+      if (!parsed) return;
+      if (parsed.grade) setGrade(parsed.grade);
+      if (parsed.semester) setSemester(parsed.semester);
+      if (parsed.subjectId) setSubjectId(parsed.subjectId);
+      if (parsed.unit) setActiveUnitId(parsed.unit);
+      setHighlightNoteId(parsed.highlight ?? null);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   useEffect(() => {
     if (!gradeSubjects.includes(subjectId)) {
@@ -151,16 +220,41 @@ export function StudyGuideHub({
     return list.filter((u) => u.examScope === scopeFilter);
   }, [notePack, scopeFilter]);
 
-  const activeUnit: UnitStudyGuide | null = useMemo(
-    () => (activeUnitId ? (notePack?.units.find((u) => u.unitId === activeUnitId) ?? null) : null),
-    [activeUnitId, notePack],
-  );
+  const activeUnit: UnitStudyGuide | null = useMemo(() => {
+    if (!activeUnitId || !notePack) return null;
+    const exact = notePack.units.find((u) => u.unitId === activeUnitId);
+    if (exact) return exact;
+    const unitMatch = /^u0*(\d+)$/i.exec(activeUnitId.trim());
+    if (unitMatch) {
+      const targetNo = Number(unitMatch[1]);
+      return (
+        notePack.units.find((u) => u.unitId.endsWith(`-u${targetNo}`)) ??
+        notePack.units[targetNo - 1] ??
+        null
+      );
+    }
+    return null;
+  }, [activeUnitId, notePack]);
 
   if (activeUnit) {
     const matchedStage = quizPack?.stages.find((s) => s.id === activeUnit.unitId) ?? null;
     const matchedLesson =
       lessonPack?.lessons.find((l) => l.stageId === activeUnit.unitId) ??
       (matchedStage ? resolveLessonForStage(lessonPack, matchedStage).lesson : null);
+    let resolvedHighlightNoteId: string | undefined;
+    if (highlightNoteId) {
+      const exactCard = activeUnit.cards.find((c) => c.noteId === highlightNoteId);
+      if (exactCard) {
+        resolvedHighlightNoteId = exactCard.noteId;
+      } else {
+        const trapMatch = /^trap-?(\d+)$/i.exec(highlightNoteId);
+        if (trapMatch) {
+          const traps = activeUnit.cards.filter((c) => c.type === 'trap_contrast');
+          const idx = Math.max(0, Number(trapMatch[1]) - 1);
+          resolvedHighlightNoteId = traps[idx]?.noteId ?? traps[0]?.noteId;
+        }
+      }
+    }
 
     return (
       <StudyGuideUnitView
@@ -169,6 +263,7 @@ export function StudyGuideHub({
         isRead={Boolean(progress.readStudyGuideUnitIds?.includes(activeUnit.unitId))}
         showZhuyin={effectiveZhuyin}
         speechSlowMode={speechSlowMode}
+        highlightNoteId={resolvedHighlightNoteId}
         onToggleZhuyin={onToggleZhuyin ? () => onToggleZhuyin(effectiveZhuyin) : undefined}
         onMarkRead={onMarkRead}
         onStartLesson={
@@ -178,7 +273,10 @@ export function StudyGuideHub({
         }
         onStartQuiz={matchedStage ? () => onStartStage(matchedStage) : undefined}
         onPracticeHanziChar={onPracticeHanziChar}
-        onBack={() => setActiveUnitId(null)}
+        onBack={() => {
+          setActiveUnitId(null);
+          setHighlightNoteId(null);
+        }}
       />
     );
   }

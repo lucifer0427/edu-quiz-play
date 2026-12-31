@@ -105,6 +105,12 @@ export interface VisualDiagramSpec {
   params: Record<string, number | string>;
 }
 
+export interface QuestionHintExtension {
+  conceptCue?: string;
+  eliminateOptionIdx?: number[];
+  papermorphSlug?: string;
+}
+
 export interface Question {
   id: string;
   prompt: string;
@@ -112,6 +118,7 @@ export interface Question {
   answerIndex: number;
   explanation: string;
   hint?: string;
+  hints?: QuestionHintExtension;
   /** 題組共用短文、實驗紀錄表或背景情境 */
   passage?: string;
   /** 針對特定干擾選項（key 為 option index 0-3）的精準迷思診斷 */
@@ -213,7 +220,11 @@ export interface FamilyRewardItem {
   title: string;
   costCoins: number;
   emoji: string;
+  weeklyLimit?: number;
+  enabled?: boolean;
 }
+
+export type RewardVoucherStatus = 'PENDING_PARENT' | 'FULFILLED' | 'REFUNDED';
 
 export interface RedeemedRewardRecord {
   id: string;
@@ -223,6 +234,10 @@ export interface RedeemedRewardRecord {
   costCoins: number;
   redeemedAt: string;
   used: boolean;
+  status?: RewardVoucherStatus;
+  fulfilledAt?: string;
+  refundedAt?: string;
+  profileId?: string;
 }
 
 export interface CustomHanziList {
@@ -240,6 +255,8 @@ export interface ExamPlan {
   preset?: 'midterm' | 'final' | 'all' | 'custom';
   subjectIds: SubjectId[];
   stageIdsBySubject?: Record<string, string[]>;
+  subjectExamDates?: Partial<Record<SubjectId, string>>;
+  dailyMinutes?: number;
 }
 
 export interface MockExamUnitScore {
@@ -317,6 +334,7 @@ export interface PlayerProgress {
     { answered: number; correct: number; studied?: boolean }
   >;
   lastExportedAt?: string;
+  answeredSinceBackup?: number;
 }
 
 export interface LocalProfileMeta {

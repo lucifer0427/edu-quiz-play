@@ -131,12 +131,41 @@ export function shuffleQuestionOptions(
     });
   }
 
+  let remappedHints: Question['hints'];
+  if (question.hints) {
+    remappedHints = { ...question.hints };
+    if (Array.isArray(question.hints.eliminateOptionIdx)) {
+      remappedHints.eliminateOptionIdx = question.hints.eliminateOptionIdx
+        .map((oldIdx) => origEntries.findIndex((item) => item.origIdx === oldIdx))
+        .filter((newIdx) => newIdx >= 0);
+    }
+  }
+
   return {
     ...question,
     options: origEntries.map((item) => item.text) as Question['options'],
     answerIndex: nextAnswerIndex >= 0 ? nextAnswerIndex : question.answerIndex,
     ...(remappedNotes ? { distractorNotes: remappedNotes } : {}),
+    ...(remappedHints ? { hints: remappedHints } : {}),
   };
+}
+
+/**
+ * 判斷是否需要顯示計算草稿板：數學科一律開啟；自然科僅於計算／數量題按需顯示。
+ */
+export function shouldShowScratchpadForQuestion(
+  subjectId: SubjectId | undefined,
+  question: Pick<Question, 'subjectId' | 'prompt' | 'explanation'> | undefined,
+): boolean {
+  if (!question) return false;
+  if (subjectId === 'math' || question.subjectId === 'math') return true;
+  if (subjectId === 'science' || question.subjectId === 'science') {
+    const text = `${question.prompt} ${question.explanation}`;
+    return /計算|算算看|換算|倍率|幾(?:公|秒|分|小時|度|牛頓|公克|公斤|公尺|公分|毫米|毫升|公升|元|倍|年|天)|(?:\d+(?:\.\d+)?\s*(?:×|÷|\+|=|公尺|公分|公里|公斤|公克|毫升|公升|秒|分鐘|小時|°C|℃|N|V|A|W))/.test(
+      text,
+    );
+  }
+  return false;
 }
 
 /**

@@ -8,7 +8,7 @@ import {
 import { useBattleSession } from '../hooks/useBattleSession';
 import { useQuestionAudio } from '../hooks/useQuestionAudio';
 import type { LessonScript } from '../types/lesson';
-import type { BattleMode, Question, Stage } from '../types/quiz';
+import type { BattleMode, FsrsCardState, Question, Stage } from '../types/quiz';
 import type { UnitStudyGuide } from '../types/studyNote';
 import { resolveLessonForStage } from '../utils/lessonSynthesizer';
 import { playTap } from '../utils/sound';
@@ -34,6 +34,9 @@ interface BattleArenaProps {
   autoReadQuestion?: boolean;
   showZhuyin?: boolean;
   isOverlayOpen?: boolean;
+  wrongMistakeCounts?: Record<string, number>;
+  fsrsCards?: Record<string, FsrsCardState>;
+  onScheduleRetry24h?: (question: Question, stage: Stage) => void;
   onToggleFocusMode?: () => void;
   onToggleSpeechSlow?: () => void;
   onToggleAutoRead?: () => void;
@@ -57,6 +60,9 @@ export function BattleArena({
   autoReadQuestion = false,
   showZhuyin,
   isOverlayOpen = false,
+  wrongMistakeCounts,
+  fsrsCards,
+  onScheduleRetry24h,
   onToggleFocusMode,
   onToggleSpeechSlow,
   onToggleAutoRead,
@@ -111,6 +117,8 @@ export function BattleArena({
     focusMode,
     isOverlayOpen,
     conceptDrawerOpen,
+    wrongMistakeCounts,
+    fsrsCards,
     onCloseConceptDrawer: closeConceptDrawer,
     onResetConceptDrawer: resetConceptDrawer,
     onFinishBattle,
@@ -303,6 +311,8 @@ export function BattleArena({
         onToggleSpeechSlow={onToggleSpeechSlow}
         onToggleAutoRead={onToggleAutoRead}
         scratchpadOpen={session.scratchpadOpen}
+        scratchpadLayout={session.scratchpadLayout}
+        onScratchpadLayoutChange={session.setScratchpadLayout}
         onToggleScratchpad={() => session.setScratchpadOpen((prev) => !prev)}
         numericFillMode={session.numericFillMode}
         isNumericFillActive={session.isNumericFillActive}
@@ -325,6 +335,22 @@ export function BattleArena({
         onEliminateOptions={session.handleEliminateOptions}
         hintLevel={session.hintLevel}
         hintLevels={session.hintLevels}
+        isStubbornQuestion={session.isStubbornCurrent}
+        isVariantQuestion={Boolean(
+          session.variantOriginMap[session.currentQuestion.id],
+        )}
+        retry24hScheduled={session.retry24hScheduledIds.includes(
+          session.currentQuestion.id,
+        )}
+        onScheduleRetry24h={
+          onScheduleRetry24h
+            ? (q) => {
+                playTap();
+                onScheduleRetry24h(q, stage);
+                session.markRetry24hScheduled(q.id);
+              }
+            : undefined
+        }
         onRevealNextHint={session.handleRevealNextHint}
         visibleOptionEntries={session.visibleOptionEntries}
         selectedOption={session.selectedOption}

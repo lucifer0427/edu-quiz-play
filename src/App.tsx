@@ -14,6 +14,7 @@ import { LegalAttributionModal } from './components/LegalAttributionModal';
 import { Navbar } from './components/Navbar';
 import { ParentCenterModal } from './components/ParentCenterModal';
 import { ParentGateModal } from './components/ParentGateModal';
+import { PwaUpdateBanner } from './components/PwaUpdateBanner';
 import { StudyGuideDrawer } from './components/study-guide/StudyGuideDrawer';
 import { loadLessonPack } from './data/curriculum/lessonLoader';
 import { getCurriculumCatalog, loadQuizPack } from './data/curriculum/loader';
@@ -372,7 +373,7 @@ export function App() {
   );
 
   const handleOpenStudyGuideForStage = useCallback(
-    (stage: Stage) => {
+    (stage: Stage, highlight?: string) => {
       if (stage.subjectId === 'custom') return;
       playTap();
       const ref = stage.curriculum;
@@ -383,11 +384,31 @@ export function App() {
           selectedSubject: stage.subjectId,
         });
       }
+      if (typeof window !== 'undefined') {
+        const sp = new URLSearchParams();
+        if (ref?.grade) sp.set('grade', String(ref.grade));
+        if (ref?.semester) sp.set('sem', String(ref.semester));
+        sp.set('subject', stage.subjectId);
+        sp.set('unit', stage.id);
+        if (highlight) sp.set('highlight', highlight);
+        window.history.replaceState(null, '', `#study-guide?${sp.toString()}`);
+      }
       setStudyGuideInitialUnitId(stage.id);
       setActiveTab('study-guide');
     },
     [actions],
   );
+
+  useEffect(() => {
+    const syncHashTab = () => {
+      if (window.location.hash.startsWith('#study-guide')) {
+        setActiveTab('study-guide');
+      }
+    };
+    syncHashTab();
+    window.addEventListener('hashchange', syncHashTab);
+    return () => window.removeEventListener('hashchange', syncHashTab);
+  }, []);
 
   const handleReviewStageLesson = useCallback(async (stage: Stage) => {
     const ref = stage.curriculum;
@@ -598,6 +619,7 @@ export function App() {
             onReviewStageLesson={handleReviewStageLesson}
             onFinishBattle={actions.handleFinishBattle}
             onRetreatWithWrongs={actions.handleRetreatWithWrongs}
+            onScheduleRetry24h={actions.handleScheduleRetry24h}
             onFinishMockExam={actions.handleFinishMockExam}
             onOpenLessonForWrongQuestion={handleOpenLessonForWrongQuestion}
             onMarkLessonCompleted={actions.markLessonCompleted}
@@ -692,6 +714,10 @@ export function App() {
         onCreateProfile={handleCreateProfile}
         onDeleteProfile={handleDeleteProfile}
         onExportBackup={actions.handleExportBackup}
+        onImportProgress={handleImportProgress}
+        onMarkRewardUsed={actions.handleMarkRewardUsed}
+        onRefundRewardVoucher={actions.handleRefundRewardVoucher}
+        onUpdateParentPin={actions.handleUpdateParentPin}
         onToggleFocusMode={actions.handleToggleFocusMode}
         onToggleEyeCare={actions.handleToggleEyeCare}
       />
@@ -745,6 +771,8 @@ export function App() {
         open={legalModalOpen}
         onClose={() => setLegalModalOpen(false)}
       />
+
+      <PwaUpdateBanner />
 
       <footer className="mt-8 space-y-2 pb-6 text-center text-xs font-medium text-slate-500 print:hidden">
         <div>

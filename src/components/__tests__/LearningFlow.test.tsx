@@ -823,7 +823,7 @@ describe('Engagement, Hanzi & Deep Teaching Features', () => {
       coins: 320,
     };
     const code = encodeProgressSyncCode(sample);
-    expect(code.startsWith('EQP1:')).toBe(true);
+    expect(code.startsWith('EQP2:')).toBe(true);
     const decoded = decodeProgressSyncCode(code);
     expect(decoded.ok).toBe(true);
     if (decoded.ok) {

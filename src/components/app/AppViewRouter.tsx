@@ -102,6 +102,7 @@ interface AppViewRouterProps {
   onReviewStageLesson: (stage: Stage) => Promise<void>;
   onFinishBattle: (result: BattleResult) => void;
   onRetreatWithWrongs: (wrongQuestions: Question[], stage: Stage) => void;
+  onScheduleRetry24h?: (question: Question, stage: Stage) => void;
   onFinishMockExam: (payload: MockExamFinishPayload) => void;
   onOpenLessonForWrongQuestion: (
     subjectId: SubjectId,
@@ -173,6 +174,7 @@ export function AppViewRouter({
   onReviewStageLesson,
   onFinishBattle,
   onRetreatWithWrongs,
+  onScheduleRetry24h,
   onFinishMockExam,
   onOpenLessonForWrongQuestion,
   onMarkLessonCompleted,
@@ -265,6 +267,9 @@ export function AppViewRouter({
           autoReadQuestion={Boolean(progress.autoReadQuestion)}
           showZhuyin={resolveZhuyinEnabled(activeBattle.stage)}
           isOverlayOpen={isOverlayOpen}
+          wrongMistakeCounts={progress.wrongMistakeCounts}
+          fsrsCards={progress.fsrsCards}
+          onScheduleRetry24h={onScheduleRetry24h}
           onToggleFocusMode={onToggleFocusMode}
           onToggleSpeechSlow={onToggleSpeechSlow}
           onToggleAutoRead={onToggleAutoRead}
@@ -507,6 +512,7 @@ export function AppViewRouter({
                 playTap();
                 onSetActiveLesson({ lesson, stage });
               }}
+              onOpenStudyGuideForStage={onOpenStudyGuideForStage}
               onUpdateExamPlan={onUpdateExamPlan}
               onUpdateMapFilter={onUpdateMapFilter}
             />
