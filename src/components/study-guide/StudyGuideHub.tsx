@@ -553,9 +553,14 @@ export function StudyGuideHub({
                         {unit.title}
                       </h3>
                       {previewText && (
-                        <p className="mt-1 line-clamp-3 text-sm text-slate-600">
-                          {previewText}
-                        </p>
+                        <>
+                          <p className="mt-1 line-clamp-3 text-sm text-slate-600">
+                            {previewText}
+                          </p>
+                          <p className="mt-0.5 text-xs font-medium text-slate-400">
+                            單元摘要預覽 · 點「開啟重點」看完整內容
+                          </p>
+                        </>
                       )}
                     </div>
 

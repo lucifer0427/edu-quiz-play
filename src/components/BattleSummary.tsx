@@ -278,8 +278,11 @@ export function BattleSummary({
         </p>
 
         {!animationDone && (
-          <p className="mt-1 text-xs font-bold text-amber-700">
-            點擊卡片可立即跳過慶祝動畫
+          <p
+            data-testid="battle-summary-animating-hint"
+            className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-0.5 text-xs font-bold text-amber-800"
+          >
+            結算動畫中，跳動完成後為最終獎勵（點擊卡片可立即跳過慶祝動畫）
           </p>
         )}
 

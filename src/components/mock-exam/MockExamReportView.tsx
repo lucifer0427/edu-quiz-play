@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, RotateCcw, Volume2 } from 'lucide-react';
+import { ArrowLeft, BookOpen, ChevronDown, RotateCcw, Volume2 } from 'lucide-react';
 import type { Grade, MockExamRecord, Question } from '../../types/quiz';
 import { playTap } from '../../utils/sound';
 import { speakText, stopSpeech } from '../../utils/speech';
@@ -151,9 +151,9 @@ export function MockExamReportView({
                         )?.sourceStageId;
                         onOpenUnitLesson(u.stageTitle, sourceStageId);
                       }}
-                      className="mt-2 inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-black text-sky-700 shadow-2xs hover:bg-sky-50"
+                      className="mt-2 inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-black text-sky-700 shadow-2xs hover:bg-sky-50"
                     >
-                      <BookOpen className="h-3 w-3" />
+                      <BookOpen className="h-3.5 w-3.5" />
                       <span>回看微課程補觀念</span>
                     </button>
                   )}
@@ -229,6 +229,72 @@ export function MockExamReportView({
           <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-center text-sm font-black text-emerald-800">
             🎉 太強了！本次模擬考 100 分全對！
           </div>
+        )}
+
+        {/* 逐題回顧清單（全部題目） */}
+        {questions.length > 0 && (
+          <details className="group mt-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+            <summary className="flex min-h-[40px] cursor-pointer list-none select-none items-center justify-between gap-2 text-sm font-black text-slate-800 [&::-webkit-details-marker]:hidden">
+              <span>📋 逐題回顧清單（共 {questions.length} 題）</span>
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500">
+                <span>點擊展開／收合</span>
+                <ChevronDown
+                  className="h-4 w-4 transition-transform duration-200 group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </span>
+            </summary>
+            <div className="mt-3 space-y-2.5">
+              {questions.map((q, idx) => {
+                const chosen = answers[idx];
+                const isCorrect = chosen === q.answerIndex;
+                return (
+                  <div
+                    key={`review-${q.id}-${idx}`}
+                    className={`rounded-xl border p-3 text-left ${
+                      isCorrect
+                        ? 'border-emerald-200 bg-white'
+                        : 'border-rose-200 bg-rose-50/60'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2 text-xs font-black text-slate-800">
+                      <span>
+                        <span
+                          className={`mr-1.5 inline-block rounded px-1.5 py-0.5 ${
+                            isCorrect
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : 'bg-rose-100 text-rose-700'
+                          }`}
+                        >
+                          {isCorrect ? '✓' : '✗'} 第 {idx + 1} 題
+                        </span>
+                        {q.prompt}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 flex flex-wrap gap-3 text-xs font-bold">
+                      <span className={isCorrect ? 'text-emerald-700' : 'text-rose-600'}>
+                        你的作答：
+                        {chosen !== undefined
+                          ? `${OPTION_LABELS[chosen]}. ${q.options[chosen]}`
+                          : '未作答'}
+                      </span>
+                      {!isCorrect && (
+                        <span className="text-emerald-700">
+                          正確答案：{OPTION_LABELS[q.answerIndex]}.{' '}
+                          {q.options[q.answerIndex]}
+                        </span>
+                      )}
+                    </div>
+                    {q.explanation && (
+                      <p className="mt-1 text-xs font-medium text-slate-600">
+                        解析：{q.explanation}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </details>
         )}
 
         <div className="mt-6 flex flex-wrap justify-center gap-3">

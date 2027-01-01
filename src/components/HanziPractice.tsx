@@ -284,7 +284,7 @@ export function HanziPractice({
       });
     }
     const query = searchQuery.trim();
-    return gradeEntries.filter((entry) => {
+    const filtered = gradeEntries.filter((entry) => {
       if (semesterFilter !== 'all' && entry.semester !== semesterFilter) {
         return false;
       }
@@ -305,6 +305,10 @@ export function HanziPractice({
       }
       return true;
     });
+    if (semesterFilter === 'all') {
+      return [...filtered].sort((a, b) => (a.semester ?? 9) - (b.semester ?? 9));
+    }
+    return filtered;
   }, [
     customChars,
     gradeEntries,

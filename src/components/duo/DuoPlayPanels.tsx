@@ -245,6 +245,7 @@ interface DuoFinishedCardProps {
   gradeB: Grade;
   scoreA: number;
   scoreB: number;
+  leaderboard?: DuoLeaderboardEntry[];
   onReplay: () => void;
   onBackToLobby?: () => void;
   onClose: () => void;
@@ -278,8 +279,8 @@ export function recordDuoMatchResult(
   nameB: string,
   scoreB: number,
   isCoop: boolean,
-): void {
-  if (typeof window === 'undefined') return;
+): DuoLeaderboardEntry[] {
+  if (typeof window === 'undefined') return [];
   try {
     const list = readDuoLeaderboard();
     const map = new Map<string, DuoLeaderboardEntry>();
@@ -302,8 +303,9 @@ export function recordDuoMatchResult(
       .sort((a, b) => b.wins - a.wins || b.bestScore - a.bestScore)
       .slice(0, 6);
     window.localStorage.setItem(DUO_LEADERBOARD_KEY, JSON.stringify(sorted));
+    return sorted;
   } catch {
-    // Ignore storage errors
+    return readDuoLeaderboard();
   }
 }
 
@@ -315,11 +317,12 @@ export function DuoFinishedCard({
   gradeB,
   scoreA,
   scoreB,
+  leaderboard: leaderboardProp,
   onReplay,
   onBackToLobby,
   onClose,
 }: DuoFinishedCardProps) {
-  const leaderboard = readDuoLeaderboard();
+  const leaderboard = leaderboardProp ?? readDuoLeaderboard();
   return (
     <div className="mx-auto my-auto w-full max-w-md rounded-3xl border-4 border-amber-300 bg-white p-6 text-center shadow-lg">
       <div className="mx-auto mb-2 flex items-center justify-center gap-2">

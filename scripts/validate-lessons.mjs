@@ -201,9 +201,20 @@ function checkQuoteAndTruncation(text, where, errors) {
   }
 }
 
+const LESSON_TYPO_RE = /(?:分刂|只要只看|(?<![一-龥])塩(?![一-龥])|塩巴)/;
+const DUP_CONTRAST_CLAUSE_RE = /而[^「]{0,6}(「[^」]{4,}」)[^，。！；]{0,16}[，；]\s*而[^「]{0,6}\1/;
+
 function checkRawMarkdown(text, where, errors) {
-  if (typeof text === 'string' && text.includes('**')) {
+  if (typeof text !== 'string') return;
+  if (text.includes('**')) {
     errors.push(`${where} 含未解析 Markdown 粗體標記（**）`);
+  }
+  const typo = text.match(LESSON_TYPO_RE);
+  if (typo) {
+    errors.push(`${where} 含破字或疊詞「${typo[0]}」`);
+  }
+  if (DUP_CONTRAST_CLAUSE_RE.test(text)) {
+    errors.push(`${where} 含疑似 replaceAll 拼貼重複子句`);
   }
 }
 

@@ -7,6 +7,7 @@ import {
   DuoSpeedBuzzPanel,
   DuoSplitPanel,
   recordDuoMatchResult,
+  type DuoLeaderboardEntry,
 } from './duo/DuoPlayPanels';
 import { DuoSetupPanel } from './duo/DuoSetupPanel';
 import { loadQuestionsForGrade } from './duo/duoQuestionLoader';
@@ -56,6 +57,9 @@ export function SiblingDuoArena({
   const [nameErrorB, setNameErrorB] = useState<string | null>(null);
   const [leaveConfirmOpen, setLeaveConfirmOpen] = useState(false);
   const [lastReactionSec, setLastReactionSec] = useState<number | null>(null);
+  const [finishedLeaderboard, setFinishedLeaderboard] = useState<
+    DuoLeaderboardEntry[] | undefined
+  >(undefined);
 
   const [questionsA, setQuestionsA] = useState<Question[]>([]);
   const [questionsB, setQuestionsB] = useState<Question[]>([]);
@@ -101,6 +105,29 @@ export function SiblingDuoArena({
   const startSeqRef = useRef(0);
   const speedRoundStartRef = useRef(Date.now());
   const dialogRef = useRef<HTMLDivElement>(null);
+  const scoreARef = useRef(0);
+  scoreARef.current = playerA.score;
+  const scoreBRef = useRef(0);
+  scoreBRef.current = playerB.score;
+
+  const finalizeDuoMatch = useCallback(
+    (coins: number, explicitScoreA?: number, explicitScoreB?: number) => {
+      const finalA = explicitScoreA ?? scoreARef.current;
+      const finalB = explicitScoreB ?? scoreBRef.current;
+      const updated = recordDuoMatchResult(
+        nameA || '大寶',
+        finalA,
+        nameB || '二寶',
+        finalB,
+        duoMode === 'coop',
+      );
+      setFinishedLeaderboard(updated);
+      playVictory();
+      onAwardCoins(coins);
+      setPhase('finished');
+    },
+    [duoMode, nameA, nameB, onAwardCoins],
+  );
 
   const clearTimers = useCallback(() => {
     for (const id of timersRef.current) {
@@ -123,16 +150,7 @@ export function SiblingDuoArena({
     if (phase !== 'playing') {
       setLeaveConfirmOpen(false);
     }
-    if (phase === 'finished') {
-      recordDuoMatchResult(
-        nameA || '大寶',
-        playerA.score,
-        nameB || '二寶',
-        playerB.score,
-        duoMode === 'coop',
-      );
-    }
-  }, [phase, duoMode, nameA, nameB, playerA.score, playerB.score]);
+  }, [phase]);
 
   useEffect(() => {
     if (phase === 'playing' && duoMode === 'speed' && speedState.winnerThisRound === null) {
@@ -252,9 +270,7 @@ export function SiblingDuoArena({
       if ((reachedTarget || outOfQuestions) && !roundFinishedRef.current) {
         roundFinishedRef.current = true;
         const t = window.setTimeout(() => {
-          playVictory();
-          onAwardCoins(50);
-          setPhase('finished');
+          finalizeDuoMatch(50, nextScoreA, nextScoreB);
         }, 700);
         timersRef.current.push(t);
         return;
@@ -276,7 +292,7 @@ export function SiblingDuoArena({
       }, 900);
       timersRef.current.push(t);
     },
-    [onAwardCoins, questionsA.length],
+    [finalizeDuoMatch, questionsA.length],
   );
 
   // Speed mode countdown timer
@@ -497,10 +513,14 @@ export function SiblingDuoArena({
       setBossHp(nextHp);
       if (nextHp === 0 && !roundFinishedRef.current) {
         roundFinishedRef.current = true;
+        const capturedA = who === 'A' ? nextScore : scoreARef.current;
+        const capturedB = who === 'B' ? nextScore : scoreBRef.current;
         const t = window.setTimeout(() => {
-          playVictory();
-          onAwardCoins(40);
-          setPhase('finished');
+          finalizeDuoMatch(
+            40,
+            Math.max(capturedA, scoreARef.current),
+            Math.max(capturedB, scoreBRef.current),
+          );
         }, 450);
         timersRef.current.push(t);
         return;
@@ -511,10 +531,14 @@ export function SiblingDuoArena({
       !roundFinishedRef.current
     ) {
       roundFinishedRef.current = true;
+      const capturedA = who === 'A' ? nextScore : scoreARef.current;
+      const capturedB = who === 'B' ? nextScore : scoreBRef.current;
       const t = window.setTimeout(() => {
-        playVictory();
-        onAwardCoins(30);
-        setPhase('finished');
+        finalizeDuoMatch(
+          30,
+          Math.max(capturedA, scoreARef.current),
+          Math.max(capturedB, scoreBRef.current),
+        );
       }, 450);
       timersRef.current.push(t);
       return;
@@ -744,6 +768,7 @@ export function SiblingDuoArena({
             gradeB={gradeB}
             scoreA={playerA.score}
             scoreB={playerB.score}
+            leaderboard={finishedLeaderboard}
             onReplay={startDuoGame}
             onBackToLobby={() => {
               playTap();

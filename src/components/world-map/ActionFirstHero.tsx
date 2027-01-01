@@ -128,8 +128,12 @@ export function ActionFirstHero({
                   今日任務 {dailyTasksDone}/{dailyTasksTotal}
                 </span>
               )}
-              <span className="text-xs font-bold text-slate-500">
+              <span
+                title="僅統計已完成輪次（單元測驗、模擬考與到期複習），不含中途撤退與雙人對戰"
+                className="text-xs font-bold text-slate-500"
+              >
                 今日 {todayStats.answeredToday}/{todayStats.goal} 題（{todayStats.goalPercent}%）
+                <span className="ml-1 text-slate-400">· 已完成輪次</span>
               </span>
             </div>
 

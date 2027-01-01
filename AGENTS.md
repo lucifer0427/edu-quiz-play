@@ -87,4 +87,5 @@
 | **`edu-quiz-review`** | `.agents/skills/edu-quiz-review/SKILL.md` | **審查**：六大維度程式碼／PR Review（含著作權合規維度 F）、題庫與注音資產稽核、PWA／雙站台安全與防復發審查條款（P1／P2／P3 分級） |
 | **`edu-quiz-test`** | `.agents/skills/edu-quiz-test/SKILL.md` | **測試**：完整 `npm run build` 驗證流程、變更觸發矩陣、著作權稽核、題目 `id` 鎖定、注音／音檔／互動解說稽核、Vitest UI 測試與 Playwright 五視口 E2E 巡檢 |
 | **`curriculum-content-collector`** | `.agents/skills/curriculum-content-collector/SKILL.md` | **課綱蒐集**：證據優先蒐集並結構化各年級、科目與出版社版本之課綱目次與教材素材 |
+| **`edu-quiz-content-qa`** | `.agents/skills/edu-quiz-content-qa/SKILL.md` | **內容深度檢驗**：成對標點／巢狀引號、破字疊詞（`分刂`、`只要只看`）、`replaceAll` 重複子句、`distractorNotes` 精煉度、非同步結算快照競態與 `<summary>` 可視化檢查 |
 | **`edu-quiz-unguessable`** | `.agents/skills/edu-quiz-unguessable/SKILL.md` | **防猜題重塑**：偵測與重寫可猜破綻（字數／語氣／荒謬干擾項／語音與提示洩題）、執行盲猜基準驗證（全站 ≤28%、單科 ≤30%） |

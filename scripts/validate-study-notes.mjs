@@ -42,6 +42,9 @@ let packCount = 0;
 let unitCount = 0;
 let clozeCount = 0;
 
+const CONTENT_TYPO_RE = /(?:分刂|只要只看|塩巴)/;
+const DUP_CONTRAST_CLAUSE_RE = /而[^「]{0,6}(「[^」]{4,}」)[^，。！；]{0,16}[，；]\s*而[^「]{0,6}\1/;
+
 function checkText(label, val) {
   const s = String(val ?? '');
   if (RESIDUAL_TOKEN_RE.test(s)) {
@@ -50,6 +53,13 @@ function checkText(label, val) {
   const simp = s.match(SIMPLIFIED_CHAR_RE);
   if (simp) {
     errors.push(`簡體字「${simp[0]}」（${label}）：${s.slice(0, 80)}`);
+  }
+  const typo = s.match(CONTENT_TYPO_RE);
+  if (typo) {
+    errors.push(`破字或冗詞「${typo[0]}」（${label}）：${s.slice(0, 80)}`);
+  }
+  if (DUP_CONTRAST_CLAUSE_RE.test(s)) {
+    errors.push(`疑似重複子句（${label}）：${s.slice(0, 80)}`);
   }
 }
 
@@ -79,7 +89,7 @@ function checkBalancedPairs(label, val) {
 }
 
 const TRUNCATED_BULLET_RE =
-  /(?:別落入「[^」]{1,6}」$|解析「[^」]+」關鍵：.{0,45}(?:讓|從|把|將|被|對|向|在|的|是|有|會|能|要|不|很|都|也|就|而|但|或|與|和|及|造成|導致|需要|必須|可以|因為|所以)$)/;
+  /(?:別落入「[^」]{1,6}」$|解析「[^」]+」關鍵：.{0,45}(?:讓|從|把|將|被|對|向|在|的|是|有|會|能|要|不|很|都|也|就|而|但|或|與|和|及|造成|導致|需要|必須|可以|因為|所以)$|[───—]$)/;
 
 function checkTruncatedBullet(label, val) {
   const s = String(val ?? '').trim();
