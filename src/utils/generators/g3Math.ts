@@ -1,5 +1,12 @@
 import type { Question } from '../../types/quiz';
 
+let seedSeq = 0;
+
+function nextSeed(): number {
+  seedSeq += 1;
+  return Date.now() * 1000 + seedSeq;
+}
+
 function randomInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
@@ -166,7 +173,7 @@ function makeQuestion(
 
 /** 三上第1章：10000 以內的數 */
 export function generateG3S1U1Numbers10000(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -332,7 +339,7 @@ export function generateG3S1U1Numbers10000(count = 6): Question[] {
 
 /** 三上第2章：10000 以內的加減 */
 export function generateG3S1U2AddSub4Digits(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -476,7 +483,7 @@ export function generateG3S1U2AddSub4Digits(count = 6): Question[] {
 
 /** 三上第3章：毫米與數線 */
 export function generateG3S1U3Millimeters(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -656,7 +663,7 @@ export function generateG3S1U3Millimeters(count = 6): Question[] {
 
 /** 三上第4章：乘法（二／三位數乘以一位數與估算） */
 export function generateG3S1U4Multiplication(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -746,7 +753,7 @@ export function generateG3S1U4Multiplication(count = 6): Question[] {
 
 /** 三上第6章：除法（九九乘法內一位數除法、餘數與奇偶數判別） */
 export function generateG3S1U6Division(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -878,7 +885,7 @@ export function generateG3S1U6Division(count = 6): Question[] {
 
 /** 三上第7章：公斤與公克 */
 export function generateG3S1U7KilogramsGrams(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1030,7 +1037,7 @@ export function generateG3S1U7KilogramsGrams(count = 6): Question[] {
 
 /** 三上第8章：認識幾分之幾與同分母比較 */
 export function generateG3S1U8BasicFractions(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1167,7 +1174,7 @@ export function generateG3S1U8BasicFractions(count = 6): Question[] {
 
 /** 三下第1章：二／三位數除以一位數 */
 export function generateG3S2U1Division(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1295,7 +1302,7 @@ export function generateG3S2U1Division(count = 6): Question[] {
 
 /** 三下第2章：公升與毫升 */
 export function generateG3S2U2LitersMl(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1472,7 +1479,7 @@ export function generateG3S2U2LitersMl(count = 6): Question[] {
 
 /** 三下第3章：同分母分數加減 */
 export function generateG3S2U3FractionAddSub(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1590,7 +1597,7 @@ export function generateG3S2U3FractionAddSub(count = 6): Question[] {
 
 /** 三下第5章：兩步驟應用問題 */
 export function generateG3S2U5TwoStepApps(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1727,7 +1734,7 @@ export function generateG3S2U5TwoStepApps(count = 6): Question[] {
 
 /** 三下第6章：一位小數 */
 export function generateG3S2U6OnePlaceDecimals(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1917,7 +1924,7 @@ export function generateG3S2U6OnePlaceDecimals(count = 6): Question[] {
 
 /** 三下第7章：時間的換算與加減 */
 export function generateG3S2U7TimeAddSub(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -2087,7 +2094,7 @@ export function generateG3S2U7TimeAddSub(count = 6): Question[] {
 
 /** 三下第8章：乘除互逆求未知數與驗算 */
 export function generateG3S2U8MulDivInverse(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -2230,7 +2237,7 @@ export function generateG3S2U8MulDivInverse(count = 6): Question[] {
 
 /** 三下第9章：平方公分面積計算與拼補 */
 export function generateG3S2U9AreaSqCm(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -2374,7 +2381,7 @@ export function generateG3S2U9AreaSqCm(count = 6): Question[] {
 // 三上 第5章：角與形狀
 // ============================================================
 export function generateG3S1U5AnglesAndShapes(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;
@@ -2438,7 +2445,7 @@ export function generateG3S1U5AnglesAndShapes(count = 6): Question[] {
 // 三上 第9章：列表與規律
 // ============================================================
 export function generateG3S1U9TablesAndPatterns(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;
@@ -2503,7 +2510,7 @@ export function generateG3S1U9TablesAndPatterns(count = 6): Question[] {
 // 三下 第4章：圓
 // ============================================================
 export function generateG3S2U4Circles(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;
