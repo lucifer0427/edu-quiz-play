@@ -20,6 +20,17 @@ import type { CustomHanziList, Grade, PlayerProgress } from '../types/quiz';
 import { playCorrect, playTap, playVictory } from '../utils/sound';
 import { isSpeechSupported, speakText, stopSpeech } from '../utils/speech';
 
+export function resolveHanziMistakeMessage(
+  mistakesOnStroke: number | undefined,
+  hintThreshold: number,
+): string {
+  // hanzi-writer increments _mistakesOnStroke BEFORE invoking onMistake (1-indexed)
+  const misses = typeof mistakesOnStroke === 'number' ? mistakesOnStroke : 1;
+  return misses >= hintThreshold
+    ? '💡 筆畫順序差一點點，跟著藍色提示再試一次！'
+    : '💡 筆畫順序或方向差一點點，再試一次！（再錯會出現筆順提示）';
+}
+
 export interface HanziPracticeProps {
   progress: PlayerProgress;
   initialChars?: string[];
@@ -497,14 +508,11 @@ export function HanziPractice({
       } else {
         void writer.quiz({
           onMistake: (strokeData) => {
-            const misses =
-              typeof strokeData?.mistakesOnStroke === 'number'
-                ? strokeData.mistakesOnStroke + 1
-                : 1;
             setStatusMessage(
-              misses >= hintThreshold
-                ? '💡 筆畫順序差一點點，跟著藍色提示再試一次！'
-                : '💡 筆畫順序或方向差一點點，再試一次！（再錯會出現筆順提示）',
+              resolveHanziMistakeMessage(
+                strokeData?.mistakesOnStroke,
+                hintThreshold,
+              ),
             );
           },
           onCorrectStroke: () => {

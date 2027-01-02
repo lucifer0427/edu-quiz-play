@@ -155,18 +155,24 @@ function extractKeyTerms(prompt: string, subjectId?: Question['subjectId']): str
 }
 
 function hasHighAnswerOverlap(hintText: string, correctOption: string): boolean {
-  const cleanA = hintText.replace(/[\s，。！？、；：「」『』（）()]+/g, '');
-  const cleanB = correctOption.replace(/[\s，。！？、；：「」『』（）()]+/g, '');
+  const stopRe = /(?:臺灣|台灣|我們|他們|大家|可以|應該|必須|需要|因為|所以|加上|而且|以及|沒有|不會|不是|這個|那個|這些|那些|一種|一個|主要|最主要|其中|同時|但是|不過|如果|當時|現代|非常|特別|明顯|影響|原因|特色|功能|原則|方法|的|了|是|在|有|和|與|及|或|讓|使|會|能|可|要|不|很|也|都|就|而|於|之|被|把|將)/g;
+  const cleanA = hintText
+    .replace(/[\s，。！？、；：「」『』（）()]+/g, '')
+    .replace(stopRe, '');
+  const cleanB = correctOption
+    .replace(/[\s，。！？、；：「」『』（）()]+/g, '')
+    .replace(stopRe, '');
   if (cleanA.length < 4 || cleanB.length < 4) return false;
-  if (cleanA.includes(cleanB)) return true;
+  if (cleanA.includes(cleanB) || cleanB.includes(cleanA)) return true;
   const bigramsB = new Set<string>();
   for (let i = 0; i < cleanB.length - 1; i++) bigramsB.add(cleanB.slice(i, i + 2));
-  let hit = 0;
+  const hitSet = new Set<string>();
   for (let i = 0; i < cleanA.length - 1; i++) {
-    if (bigramsB.has(cleanA.slice(i, i + 2))) hit++;
+    const bg = cleanA.slice(i, i + 2);
+    if (bigramsB.has(bg)) hitSet.add(bg);
   }
   const denom = Math.max(1, Math.min(cleanA.length - 1, bigramsB.size));
-  return hit >= 2 || hit / denom >= 0.2;
+  return hitSet.size / denom >= 0.18;
 }
 
 /**
@@ -232,16 +238,25 @@ export function buildHintLevels(question: Question): [string, string, string] {
   const clauses = splitExplanationClauses(
     question.explanation.replace(/（(?:完整重點|原補充)[：:][^）]*）/g, '').trim(),
   );
-  const firstStepRaw = clauses[0] ?? question.explanation;
-  const maskedFirstStep = maskAnswerInText(firstStepRaw, correctOption).trim();
-  const spoilsAnswer =
-    !isMathQuestion && hasHighAnswerOverlap(maskedFirstStep, correctOption);
-  const level3 =
-    maskedFirstStep && maskedFirstStep !== '（？）' && !spoilsAnswer
-      ? `🪜 第一步示範：先從「${maskedFirstStep}」出發，推敲出正確答案！`
-      : isMathQuestion
-        ? '🪜 第一步示範：先把題目的已知數字與條件寫成算式，再比對四個選項中哪一個符合計算結果！'
-        : '🪜 第一步示範：逐一檢查四個選項，排除年代、因果或生活常識明顯不符的敘述，留下最完整符合題意的答案！';
+  const safeMaskedClause = isMathQuestion
+    ? (() => {
+        const firstStepRaw = clauses[0] ?? question.explanation;
+        const m = maskAnswerInText(firstStepRaw, correctOption).trim();
+        return m && m !== '（？）' ? m : '';
+      })()
+    : clauses
+        .map((c) => maskAnswerInText(c, correctOption).trim())
+        .find(
+          (m) =>
+            m.length >= 8 &&
+            m !== '（？）' &&
+            !hasHighAnswerOverlap(m, correctOption),
+        ) ?? '';
+  const level3 = safeMaskedClause
+    ? `🪜 第一步示範：先從「${safeMaskedClause}」出發，推敲出正確答案！`
+    : isMathQuestion
+      ? '🪜 第一步示範：先把題目的已知數字與條件寫成算式，再比對四個選項中哪一個符合計算結果！'
+      : '🪜 第一步示範：逐一檢查四個選項，排除年代、因果或生活常識明顯不符的敘述，留下最完整符合題意的答案！';
 
   return [level1, level2, level3];
 }

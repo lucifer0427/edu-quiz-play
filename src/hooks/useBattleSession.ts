@@ -50,6 +50,7 @@ interface UseBattleSessionParams {
   petExp?: number;
   openingBuffFirstStrike2x?: boolean;
   initialShieldBonus?: number;
+  adventureBonusCoins?: number;
   onCloseConceptDrawer: () => void;
   onResetConceptDrawer: () => void;
   onFinishBattle: (result: BattleResult) => void;
@@ -71,6 +72,7 @@ export function useBattleSession({
   petExp = 0,
   openingBuffFirstStrike2x = false,
   initialShieldBonus = 0,
+  adventureBonusCoins = 0,
   onCloseConceptDrawer,
   onResetConceptDrawer,
   onFinishBattle,
@@ -427,16 +429,24 @@ export function useBattleSession({
     if (challengeBonus > 0) {
       coinBreakdown.push({ label: '雙倍挑戰加成', coins: challengeBonus });
     }
+    const appliedAdventureBonus =
+      survived && adventureBonusCoins > 0 ? adventureBonusCoins : 0;
+    if (appliedAdventureBonus > 0) {
+      coinBreakdown.push({ label: '冒險事件加成', coins: appliedAdventureBonus });
+    }
     const bountyBonus =
       effectiveBattleMode === 'wrong-review' && solvedWrongIds.length > 0 ? 15 : 0;
     if (bountyBonus > 0) {
       coinBreakdown.push({ label: '錯題懸賞任務', coins: bountyBonus });
     }
-    const totalCoins = baseCoinsWithBonus + challengeBonus + bountyBonus;
+    const totalCoins = baseCoinsWithBonus + challengeBonus + appliedAdventureBonus + bountyBonus;
     const result: BattleResult = {
       ...rawResult,
       coinsEarned: totalCoins,
-      coinBreakdown: coinBreakdown.length > 1 || bountyBonus > 0 ? coinBreakdown : undefined,
+      coinBreakdown:
+        coinBreakdown.length > 1 || bountyBonus > 0 || appliedAdventureBonus > 0
+          ? coinBreakdown
+          : undefined,
     };
     const isPerfect = baseQuestionCount > 0 && correctCount >= baseQuestionCount;
     const leveledUp =
@@ -455,7 +465,7 @@ export function useBattleSession({
       playDefeat();
     }
   }, [
-    allowHeartElimination, attemptOutcomes, baseQuestionCount, challengeMode, clearReadLock, correctCount,
+    adventureBonusCoins, allowHeartElimination, attemptOutcomes, baseQuestionCount, challengeMode, clearReadLock, correctCount,
     effectiveBattleMode, focusMode, hearts, initialXp, isDynamic, isWrongReview, maxCombo,
     onFinishBattle, perkMode, petSkill.coinBonusRatio, repairedIds.length, solvedWrongIds, stage,
     ultBonusCoins, wrongQuestions,

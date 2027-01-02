@@ -7,6 +7,7 @@ import { buildHintLevels } from '../../utils/workedExample';
 import { BattleSummary, type BattleResult } from '../BattleSummary';
 import { DuoSpeedBuzzPanel } from '../duo/DuoPlayPanels';
 import { DuoSetupPanel } from '../duo/DuoSetupPanel';
+import { resolveHanziMistakeMessage } from '../HanziPractice';
 import { ParentCenterModal } from '../ParentCenterModal';
 
 const ROOT = path.resolve(__dirname, '../../..');
@@ -220,5 +221,54 @@ describe('V54 QA report fixes & anti-regression guards', () => {
       />,
     );
     expect(screen.getByText('積分：11（先達 10 分勝）')).toBeTruthy();
+  });
+
+  it('v56 P1: App.tsx routes ALL weekly report entries through weeklyReportGateOpen PIN gate', () => {
+    const appSrc = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
+    const directCalls = appSrc.match(/setWeeklyReportOpen\(true\)/g) ?? [];
+    expect(directCalls).toHaveLength(1);
+    const gateCalls = appSrc.match(/setWeeklyReportGateOpen\(true\)/g) ?? [];
+    expect(gateCalls.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('v56 P2: resolveHanziMistakeMessage matches 1-indexed hanzi-writer mistakesOnStroke', () => {
+    // Trace mode threshold = 2: first miss must NOT mention blue hint; second miss DOES
+    expect(resolveHanziMistakeMessage(1, 2)).not.toContain('藍色提示');
+    expect(resolveHanziMistakeMessage(2, 2)).toContain('藍色提示');
+    // Dictation mode threshold = 3
+    expect(resolveHanziMistakeMessage(2, 3)).not.toContain('藍色提示');
+    expect(resolveHanziMistakeMessage(3, 3)).toContain('藍色提示');
+  });
+
+  it('v56 P2: minnan u1-q2 explanation and speechText align with peh-suann Tâi-lô options', () => {
+    const minnanPack = JSON.parse(
+      fs.readFileSync(
+        path.join(ROOT, 'src/data/curriculum/packs/115-s2/g3/minnan.json'),
+        'utf8',
+      ),
+    );
+    const q2 = minnanPack.stages[0].questions[1];
+    expect(q2.explanation).toContain('peh-suann');
+    expect(q2.explanation).not.toContain('peh 山');
+    expect(q2.speechText).toContain('臺羅拼音');
+  });
+
+  it('v56 P2: workedExample Level 3 fallback rate stays reasonable on social & mandarin packs', () => {
+    const g5s1Social = JSON.parse(
+      fs.readFileSync(
+        path.join(ROOT, 'src/data/curriculum/packs/115-s1/g5/social.json'),
+        'utf8',
+      ),
+    );
+    let total = 0;
+    let generic = 0;
+    for (const st of g5s1Social.stages) {
+      for (const q of st.questions) {
+        total += 1;
+        const [, , level3] = buildHintLevels({ ...q, subjectId: 'social' });
+        if (level3.includes('逐一檢查四個選項，排除年代')) generic += 1;
+      }
+    }
+    expect(generic / total).toBeLessThan(0.4);
   });
 });

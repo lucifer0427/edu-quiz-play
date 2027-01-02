@@ -46,6 +46,7 @@ interface BattleArenaProps {
   petExp?: number;
   openingBuffFirstStrike2x?: boolean;
   initialShieldBonus?: number;
+  adventureBonusCoins?: number;
   challengeMode?: boolean;
   onScheduleRetry24h?: (question: Question, stage: Stage) => void;
   onToggleFocusMode?: () => void;
@@ -77,6 +78,7 @@ export function BattleArena({
   petExp = 0,
   openingBuffFirstStrike2x = false,
   initialShieldBonus = 0,
+  adventureBonusCoins = 0,
   challengeMode = false,
   onScheduleRetry24h,
   onToggleFocusMode,
@@ -140,6 +142,7 @@ export function BattleArena({
     petExp,
     openingBuffFirstStrike2x,
     initialShieldBonus,
+    adventureBonusCoins,
     onCloseConceptDrawer: closeConceptDrawer,
     onResetConceptDrawer: resetConceptDrawer,
     onFinishBattle,

@@ -578,7 +578,7 @@ export function App() {
         }}
         onOpenWeeklyReport={() => {
           playTap();
-          setWeeklyReportOpen(true);
+          setWeeklyReportGateOpen(true);
         }}
         onOpenProfileSelector={() => {
           playTap();
@@ -659,7 +659,7 @@ export function App() {
             onSetCertificateState={setCertificateState}
             onOpenDuoMode={() => setDuoOpen(true)}
             onOpenMathTools={() => setMathToolsOpen(true)}
-            onOpenWeeklyReport={() => setWeeklyReportOpen(true)}
+            onOpenWeeklyReport={() => setWeeklyReportGateOpen(true)}
             onOpenTeacherGated={() => setTeacherGateOpen(true)}
             onToggleFocusMode={actions.handleToggleFocusMode}
             onToggleSpeechSlow={actions.handleToggleSpeechSlow}
@@ -683,7 +683,7 @@ export function App() {
                       activeAdventure.run,
                       activeAdventure.battleNodeIndex,
                       {
-                        rewardCoins: result.coinsEarned + (hadBonusCoins15 ? 15 : 0),
+                        rewardCoins: result.coinsEarned,
                         consumeBuff: 'armor_break_2x',
                       },
                     )
@@ -704,9 +704,6 @@ export function App() {
               }
               setProgress((prev) => {
                 let next = prev;
-                if (hadBonusCoins15) {
-                  next = { ...next, coins: next.coins + 15 };
-                }
                 if (
                   result.battleMode === 'stage' &&
                   (result.stars >= 3 || result.wrongQuestions.length === 0)

@@ -324,6 +324,12 @@ export function AppViewRouter({
           initialShieldBonus={
             activeBattle.mode === 'stage' ? (activeAdventureRun?.shield ?? 0) : 0
           }
+          adventureBonusCoins={
+            activeBattle.mode === 'stage' &&
+            activeAdventureRun?.buffs.includes('bonus_coins_15')
+              ? 15
+              : 0
+          }
           onScheduleRetry24h={onScheduleRetry24h}
           onToggleFocusMode={onToggleFocusMode}
           onToggleSpeechSlow={onToggleSpeechSlow}
