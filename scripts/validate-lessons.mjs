@@ -391,8 +391,8 @@ export function validateLessonPack(
       checkSeductiveTokens(scene.topicSignalTitle, sceneWhere, errors);
       const isNonMathLesson = lesson.subject !== 'MATH';
       const MATH_TEMPLATE_LEAK_RE = /已知數字|最終要問的單位|算出的結果|確認單位與選項/;
-      const VISUAL_REF_RE = /搭配圖解|上方圖解|先點上方圖解/;
-      const hasSceneVisual = Boolean(scene.visualSpec || scene.interactiveExplainer || scene.mediaUrl);
+      const VISUAL_REF_RE = /搭配圖解|上方圖解|先點上方圖解|如下圖|看圖解/;
+      const hasSceneVisual = Boolean(scene.visualSpec);
       const checkCrossSubjectAndVisual = (txt, where) => {
         if (typeof txt !== 'string' || !txt) return;
         if (isNonMathLesson && MATH_TEMPLATE_LEAK_RE.test(txt)) {

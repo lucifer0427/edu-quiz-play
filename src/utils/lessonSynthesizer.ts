@@ -534,7 +534,7 @@ function buildAnchorVisualSpec(
 
 function buildWorkedExampleSceneData(
   stage: Stage,
-  lessonSubject: LessonSubject,
+  _lessonSubject: LessonSubject,
   ageBand: AgeBand,
   exampleQuestion?: Question,
 ): WorkedExampleData {
@@ -552,14 +552,7 @@ function buildWorkedExampleSceneData(
       .filter(Boolean)
       .slice(0, 4);
 
-    let commonErrorContrast = sanitizeLessonText(built.commonErrorContrast);
-    if (lessonSubject === 'LANGUAGE') {
-      commonErrorContrast =
-        '常見錯誤：只看局部字詞就匆忙作答，沒有回頭核對整句語意、字形或題幹條件。';
-    } else if (lessonSubject === 'SCIENCE_SOCIAL') {
-      commonErrorContrast =
-        '常見錯誤：把題目中的因果條件或比較對象看反，憑直覺作答而未核對關鍵事實。';
-    }
+    const commonErrorContrast = sanitizeLessonText(built.commonErrorContrast);
 
     return {
       problemStatement:
@@ -901,9 +894,11 @@ export function synthesizeLessonForStage(
         subject === 'MATH'
           ? '先圈出已知條件與單位再動手列式'
           : '先圈出題目關鍵詞與上下文語境',
-        workedExampleData?.commonErrorContrast
-          ? `常見陷阱提醒：${workedExampleData.commonErrorContrast.replace(/^常見錯誤[：:]\s*/, '')}`
-          : '常見陷阱提醒：對照「易錯陷阱對比」避開容易混淆的選項',
+        subject === 'MATH'
+          ? '作答後核對單位並避開上方紅框易錯陷阱'
+          : subject === 'LANGUAGE'
+            ? '作答前放回原句默念並核對紅框易錯提醒'
+            : '逐一比對關鍵條件並避開紅框易錯誤區',
       ],
       visualSpec: exampleVisualSpec,
       workedExampleData,

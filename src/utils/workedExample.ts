@@ -48,7 +48,7 @@ function splitExplanationClauses(explanation: string): string[] {
 
 function detectCommonErrorContrast(question: Question): string {
   const sid = question.subjectId;
-  const isMath = sid === 'math' || sid === undefined;
+  const isMath = sid === 'math';
   const text = `${question.prompt} ${question.explanation}`;
 
   if (isMath) {
@@ -198,7 +198,7 @@ export function buildWorkedExampleFromQuestion(
   grade?: Grade,
 ): WorkedExampleData {
   const clauses = splitExplanationClauses(question.explanation);
-  const isMath = !question.subjectId || question.subjectId === 'math';
+  const isMath = question.subjectId === 'math';
   const isLanguage =
     question.subjectId === 'mandarin' ||
     question.subjectId === 'minnan' ||

@@ -158,7 +158,9 @@ export function AdventureLobby({
         <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/90 px-4 py-2 shadow-xs">
           <div className="min-w-0">
             <p className="text-xs font-black text-slate-700 sm:text-sm">
-              探索活動（每日冷知識與家庭營地）
+              {progress.focusMode
+                ? '探索活動（家庭營地）'
+                : '探索活動（每日冷知識與家庭營地）'}
             </p>
             <p className="text-xs font-medium text-slate-500">
               {exploreExpanded ? '已展開次要探索區' : '已收合，專注下方單元關卡'}

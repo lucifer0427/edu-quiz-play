@@ -179,7 +179,7 @@ describe('QA Report Regression Fixes (QA-01, QA-03, QA-04)', () => {
 
     const hintLabel = screen.getByText('💡 生活想像一下：');
     const hintBox = hintLabel.closest('div.rounded-2xl');
-    expect(hintBox).toHaveClass('pt-4', 'leading-[2.15]');
+    expect(hintBox).toHaveClass('pt-4', 'leading-[2.3]');
     expect(container.querySelector('h2')).toHaveClass('pt-1', 'leading-[2.15]');
   });
 

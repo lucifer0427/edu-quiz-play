@@ -144,6 +144,13 @@ export function AppModalManager({
         {mathToolsOpen && (
           <MathToolsModal
             open={mathToolsOpen}
+            initialTab={
+              (progress.selectedGrade ?? 3) <= 2
+                ? 'clock'
+                : (progress.selectedGrade ?? 3) <= 4
+                  ? 'blitz'
+                  : 'fraction'
+            }
             onAwardCoins={onAwardCoins}
             onClose={onCloseMathTools}
           />

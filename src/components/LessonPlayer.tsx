@@ -347,7 +347,9 @@ export function LessonPlayer({
     if (currentScene.cognitiveChunks.length > 0) {
       const targetIdx = firstUncheckedChunkIdx >= 0 ? firstUncheckedChunkIdx : 0;
       parts.push(
-        `先看上方圖解，再點讀第 ${targetIdx + 1} 條規則：「${currentScene.cognitiveChunks[targetIdx]}」。`,
+        currentScene.visualSpec
+          ? `先看上方圖解，再點讀第 ${targetIdx + 1} 條規則：「${currentScene.cognitiveChunks[targetIdx]}」。`
+          : `先點讀第 ${targetIdx + 1} 條規則：「${currentScene.cognitiveChunks[targetIdx]}」。`,
       );
     }
     return parts.join(' ');
@@ -650,7 +652,7 @@ export function LessonPlayer({
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
               <p
                 className={`font-bold text-slate-800 ${
-                  effectiveShowZhuyin ? 'leading-[2.15]' : 'leading-relaxed'
+                  effectiveShowZhuyin ? 'leading-[2.3]' : 'leading-relaxed'
                 } ${
                   isLowerGrade ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
                 }`}
@@ -666,7 +668,7 @@ export function LessonPlayer({
               <div
                 className={`flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/90 px-4 text-xs font-bold text-amber-950 sm:text-sm ${
                   effectiveShowZhuyin
-                    ? 'pt-4 pb-3 leading-[2.15]'
+                    ? 'pt-4 pb-3 leading-[2.3]'
                     : 'py-3 leading-relaxed'
                 }`}
               >
@@ -813,7 +815,7 @@ export function LessonPlayer({
                       }
                     }}
                     aria-pressed={checked}
-                    className={`rounded-xl border px-3 py-1.5 text-xs font-black transition ${
+                    className={`min-h-[40px] rounded-xl border px-3 py-1.5 text-xs font-black transition ${
                       checked
                         ? 'border-emerald-400 bg-emerald-100 text-emerald-900'
                         : 'border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'

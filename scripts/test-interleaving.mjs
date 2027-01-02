@@ -12,6 +12,7 @@ import {
 
 const baseStaticQuestion = {
   id: 'sample-q1',
+  subjectId: 'math',
   prompt: '下列哪一個數是 6 的倍數？',
   options: ['22', '24', '25', '26'],
   answerIndex: 1,
