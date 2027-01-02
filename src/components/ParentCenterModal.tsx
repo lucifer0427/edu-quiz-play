@@ -200,10 +200,13 @@ export function ParentCenterModal({
               className="flex min-h-[44px] items-center gap-2.5 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-left text-sm font-black text-amber-900 hover:bg-amber-100"
             >
               <BarChart3 className="h-5 w-5 shrink-0 text-amber-700" />
-              <div>
-                <div>家長學習週報</div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1">
+                  <span>家長學習週報</span>
+                  <Lock className="h-3.5 w-3.5 text-amber-700" />
+                </div>
                 <div className="text-xs font-medium text-amber-800">
-                  弱點與本週進度
+                  弱點與本週進度（需家長驗證解鎖）
                 </div>
               </div>
             </button>

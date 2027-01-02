@@ -121,7 +121,7 @@ export function DuoSetupPanel({
             同題即時搶答
           </div>
           <p className="mt-1 text-xs font-medium text-slate-500">
-            12 秒限時搶答同一題！答對 +2 分、答錯 -1 分，共享 +50 金幣！
+            12 秒限時搶答同一題！答對 +2 分（2 連擊以上 +3 分）、答錯 -1 分，共享 +50 金幣！
           </p>
         </button>
       </div>

@@ -491,12 +491,21 @@ export function HanziPractice({
 
       writerInstanceRef.current = writer;
 
+      const hintThreshold = stageMode === 'trace' ? 2 : 3;
       if (stageMode === 'demo') {
         void writer.animateCharacter();
       } else {
         void writer.quiz({
-          onMistake: () => {
-            setStatusMessage('💡 筆畫順序差一點點，跟著藍色提示再試一次！');
+          onMistake: (strokeData) => {
+            const misses =
+              typeof strokeData?.mistakesOnStroke === 'number'
+                ? strokeData.mistakesOnStroke + 1
+                : 1;
+            setStatusMessage(
+              misses >= hintThreshold
+                ? '💡 筆畫順序差一點點，跟著藍色提示再試一次！'
+                : '💡 筆畫順序或方向差一點點，再試一次！（再錯會出現筆順提示）',
+            );
           },
           onCorrectStroke: () => {
             setHasDrawnStroke(true);

@@ -116,21 +116,33 @@ function maskAnswerInText(text: string, correctOption: string): string {
   return masked;
 }
 
-function extractKeyTerms(prompt: string): string[] {
+function extractKeyTerms(prompt: string, subjectId?: Question['subjectId']): string[] {
   const terms: string[] = [];
-  const matches = prompt.match(
-    /\d+(?:\.\d+)?(?:\/\d+)?(?:\s*[元顆條朵張個隻公分公尺公里毫米公升毫升公斤公克平方立方小時分鐘秒歲折%]+)?/g,
-  );
-  if (matches) {
-    for (const m of matches) {
-      const clean = m.trim();
-      if (clean && !terms.includes(clean)) {
-        terms.push(clean);
+  if (subjectId === 'math' || subjectId === 'science') {
+    const matches = prompt.match(
+      /\d+(?:\.\d+)?(?:\/\d+)?(?:\s*[元顆條朵張個隻公分公尺公里毫米公升毫升公斤公克平方立方小時分鐘秒歲折%]+)?/g,
+    );
+    if (matches) {
+      for (const m of matches) {
+        const clean = m.trim();
+        if (clean && !terms.includes(clean)) {
+          terms.push(clean);
+        }
+      }
+    }
+  } else {
+    const quoted = prompt.match(/[「『]([^「」『』]{2,12})[」』]/g);
+    if (quoted) {
+      for (const q of quoted) {
+        const inner = q.slice(1, -1).trim();
+        if (inner && !/^\d+(?:\.\d+)?$/.test(inner) && !terms.includes(inner)) {
+          terms.push(inner);
+        }
       }
     }
   }
   const keywords = prompt.match(
-    /(共|剩下|相差|平均|倍數|因數|最大|最小|周長|面積|體積|表面積|打\S+折|原來|至少|最多)/g,
+    /(共|剩下|相差|平均|倍數|因數|最大|最小|周長|面積|體積|表面積|打\S+折|原來|至少|最多|原因|特色|影響|功能|原則|方法)/g,
   );
   if (keywords) {
     for (const k of keywords) {
@@ -140,6 +152,21 @@ function extractKeyTerms(prompt: string): string[] {
     }
   }
   return terms.slice(0, 5);
+}
+
+function hasHighAnswerOverlap(hintText: string, correctOption: string): boolean {
+  const cleanA = hintText.replace(/[\s，。！？、；：「」『』（）()]+/g, '');
+  const cleanB = correctOption.replace(/[\s，。！？、；：「」『』（）()]+/g, '');
+  if (cleanA.length < 4 || cleanB.length < 4) return false;
+  if (cleanA.includes(cleanB)) return true;
+  const bigramsB = new Set<string>();
+  for (let i = 0; i < cleanB.length - 1; i++) bigramsB.add(cleanB.slice(i, i + 2));
+  let hit = 0;
+  for (let i = 0; i < cleanA.length - 1; i++) {
+    if (bigramsB.has(cleanA.slice(i, i + 2))) hit++;
+  }
+  const denom = Math.max(1, Math.min(cleanA.length - 1, bigramsB.size));
+  return hit >= 2 || hit / denom >= 0.2;
 }
 
 /**
@@ -178,7 +205,8 @@ export function buildWorkedExampleFromQuestion(
  * 產生三層漸進提示：Level 1（高亮關鍵條件）→ Level 2（引導思考）→ Level 3（第一步示範，遮蔽正解）。
  */
 export function buildHintLevels(question: Question): [string, string, string] {
-  const keyTerms = extractKeyTerms(question.prompt);
+  const isMathQuestion = question.subjectId === 'math';
+  const keyTerms = extractKeyTerms(question.prompt, question.subjectId);
   const correctOption = question.options[question.answerIndex] ?? '';
   const specificHintRaw = (
     question.hints?.conceptCue?.trim() || question.hint?.trim()
@@ -195,22 +223,25 @@ export function buildHintLevels(question: Question): [string, string, string] {
     ? `💡 思考方向：${specificHint}`
     : keyTermHint;
 
-  const isMathQuestion = question.subjectId === 'math';
   const level2 = specificHint
     ? keyTermHint
     : isMathQuestion
       ? '💡 思考方向：想想看題目條件之間是「合起來、拿走、平分成幾份，還是倍數／幾何關係」？'
       : '💡 思考方向：回想課文或單元重點，先找出題目最核心的人物、現象或概念！';
 
-  const clauses = splitExplanationClauses(question.explanation);
+  const clauses = splitExplanationClauses(
+    question.explanation.replace(/（(?:完整重點|原補充)[：:][^）]*）/g, '').trim(),
+  );
   const firstStepRaw = clauses[0] ?? question.explanation;
   const maskedFirstStep = maskAnswerInText(firstStepRaw, correctOption).trim();
+  const spoilsAnswer =
+    !isMathQuestion && hasHighAnswerOverlap(maskedFirstStep, correctOption);
   const level3 =
-    maskedFirstStep && maskedFirstStep !== '（？）'
+    maskedFirstStep && maskedFirstStep !== '（？）' && !spoilsAnswer
       ? `🪜 第一步示範：先從「${maskedFirstStep}」出發，推敲出正確答案！`
       : isMathQuestion
         ? '🪜 第一步示範：先把題目的已知數字與條件寫成算式，再比對四個選項中哪一個符合計算結果！'
-        : '🪜 第一步示範：先對照題目敘述與單元觀念，把明顯不符合事實的選項逐一排除！';
+        : '🪜 第一步示範：逐一檢查四個選項，排除年代、因果或生活常識明顯不符的敘述，留下最完整符合題意的答案！';
 
   return [level1, level2, level3];
 }

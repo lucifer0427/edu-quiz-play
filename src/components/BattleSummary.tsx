@@ -41,6 +41,7 @@ export interface BattleResult {
   attemptOutcomes: QuestionAttemptOutcome[];
   repairedCount: number;
   durationSec?: number;
+  coinBreakdown?: Array<{ label: string; coins: number }>;
 }
 
 interface BattleSummaryProps {
@@ -351,6 +352,23 @@ export function BattleSummary({
           </div>
         </div>
 
+        {result.coinBreakdown && result.coinBreakdown.length > 0 && (
+          <div
+            data-testid="battle-summary-coin-breakdown"
+            className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl border border-amber-200 bg-amber-50/60 px-3 py-1.5 text-xs font-bold text-amber-900"
+          >
+            <span className="text-amber-700">金幣明細：</span>
+            {result.coinBreakdown.map((item) => (
+              <span key={item.label} className="tabular-nums">
+                {item.label} +{item.coins}
+              </span>
+            ))}
+            <span className="font-black text-amber-800 tabular-nums">
+              （合計 +{result.coinsEarned}）
+            </span>
+          </div>
+        )}
+
         <div className="mt-3 rounded-2xl border border-violet-200 bg-violet-50/70 px-4 py-3 text-left">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-violet-900">
             <span>
@@ -555,7 +573,7 @@ export function BattleSummary({
             className="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 text-base font-black text-slate-700 shadow-[0_4px_0_#cbd5e1] hover:bg-slate-50"
           >
             <ArrowLeft className="h-5 w-5" />
-            <span>返回主畫面</span>
+            <span>{isWrongReview ? '返回錯題本' : '返回主畫面'}</span>
           </button>
         </div>
       </div>

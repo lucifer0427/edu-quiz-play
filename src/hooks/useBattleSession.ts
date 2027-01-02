@@ -407,15 +407,37 @@ export function useBattleSession({
       wrongQuestions, solvedWrongIds, attemptOutcomes, repairedCount: repairedIds.length,
       durationSec,
     });
-    const baseCoinsWithBonus =
+    const coinBreakdown: Array<{ label: string; coins: number }> = [];
+    if (rawResult.coinsEarned > 0) {
+      coinBreakdown.push({ label: '答題與通關獎勵', coins: rawResult.coinsEarned });
+    }
+    const petExtraCoins =
       perkMode === 'full' && survived
-        ? Math.round(rawResult.coinsEarned * (1 + petSkill.coinBonusRatio)) + ultBonusCoins
-        : rawResult.coinsEarned;
-    const adjustedRaw: BattleResult = { ...rawResult, coinsEarned: baseCoinsWithBonus };
-    const result: BattleResult =
-      challengeMode && effectiveBattleMode !== 'mock-exam'
-        ? { ...adjustedRaw, coinsEarned: adjustedRaw.coinsEarned * 2 }
-        : adjustedRaw;
+        ? Math.round(rawResult.coinsEarned * (1 + petSkill.coinBonusRatio)) - rawResult.coinsEarned
+        : 0;
+    if (petExtraCoins > 0) {
+      coinBreakdown.push({ label: '夥伴技能加成', coins: petExtraCoins });
+    }
+    if (perkMode === 'full' && survived && ultBonusCoins > 0) {
+      coinBreakdown.push({ label: '大招獎勵', coins: ultBonusCoins });
+    }
+    const baseCoinsWithBonus = rawResult.coinsEarned + petExtraCoins + (perkMode === 'full' && survived ? ultBonusCoins : 0);
+    const challengeBonus =
+      challengeMode && effectiveBattleMode !== 'mock-exam' ? baseCoinsWithBonus : 0;
+    if (challengeBonus > 0) {
+      coinBreakdown.push({ label: '雙倍挑戰加成', coins: challengeBonus });
+    }
+    const bountyBonus =
+      effectiveBattleMode === 'wrong-review' && solvedWrongIds.length > 0 ? 15 : 0;
+    if (bountyBonus > 0) {
+      coinBreakdown.push({ label: '錯題懸賞任務', coins: bountyBonus });
+    }
+    const totalCoins = baseCoinsWithBonus + challengeBonus + bountyBonus;
+    const result: BattleResult = {
+      ...rawResult,
+      coinsEarned: totalCoins,
+      coinBreakdown: coinBreakdown.length > 1 || bountyBonus > 0 ? coinBreakdown : undefined,
+    };
     const isPerfect = baseQuestionCount > 0 && correctCount >= baseQuestionCount;
     const leveledUp =
       getLevelFromXp(initialXp + result.xpEarned).level >

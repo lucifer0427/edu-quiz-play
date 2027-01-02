@@ -190,8 +190,8 @@ function normalizeBulletKey(text) {
   return String(text || '')
     .trim()
     .replace(BULLET_PREFIX_RE, '')
-    .replace(/\s+/g, '')
-    .replace(/[。！；，,.!;:]+$/, '');
+    .replace(/[＝=]/g, '是')
+    .replace(/[\s「」『』《》（）()【】、，。！？；：,.!?;:'"`~\-–—]+/g, '');
 }
 
 function clampBulletCleanly(text, maxLen = 72) {
@@ -237,10 +237,39 @@ function clampBulletCleanly(text, maxLen = 72) {
   return cut && !/[。！？]$/.test(cut) ? `${cut}。` : cut;
 }
 
+function bigramSimilarity(a, b) {
+  if (!a || !b) return 0;
+  if (a.length < 2 || b.length < 2) return a === b ? 1 : 0;
+  const setA = new Set();
+  for (let i = 0; i < a.length - 1; i++) setA.add(a.slice(i, i + 2));
+  const setB = new Set();
+  for (let i = 0; i < b.length - 1; i++) setB.add(b.slice(i, i + 2));
+  let inter = 0;
+  for (const bg of setA) if (setB.has(bg)) inter++;
+  const union = setA.size + setB.size - inter;
+  return union === 0 ? 0 : inter / union;
+}
+
+function charOverlap(a, b) {
+  if (!a || !b) return 0;
+  const setA = new Set(a);
+  const setB = new Set(b);
+  const minSize = Math.min(setA.size, setB.size);
+  if (minSize < 6) return 0;
+  let inter = 0;
+  for (const ch of setA) if (setB.has(ch)) inter++;
+  return inter / minSize;
+}
+
 function synthesizeUnit(lesson, stage, meta, idx, total) {
   const unitId = lesson.stageId;
   const scenes = Array.isArray(lesson.scenes) ? lesson.scenes : [];
   const tags = cleanTags(stage?.questions);
+  const trapKey = normalizeBulletKey(
+    scenes
+      .find((s) => s.workedExampleData?.commonErrorContrast)
+      ?.workedExampleData?.commonErrorContrast?.replace(/^常見錯誤[:：]?\s*/, '') || '',
+  );
 
   // Collect TL;DR bullets from cognitiveChunks (3-5 concise, non-duplicate bullets)
   const chunkPool = [];
@@ -250,8 +279,23 @@ function synthesizeUnit(lesson, stage, meta, idx, total) {
       const trimmed = String(c || '').trim();
       const key = normalizeBulletKey(trimmed);
       if (trimmed.length < 4 || key.length < 4) continue;
+      if (
+        trapKey &&
+        trapKey.length >= 8 &&
+        (key === trapKey ||
+          key.includes(trapKey) ||
+          trapKey.includes(key) ||
+          bigramSimilarity(key, trapKey) >= 0.6)
+      ) {
+        continue;
+      }
       const dupIdx = chunkKeys.findIndex(
-        (existing) => existing === key || existing.includes(key) || key.includes(existing),
+        (existing) =>
+          existing === key ||
+          existing.includes(key) ||
+          key.includes(existing) ||
+          bigramSimilarity(existing, key) >= 0.45 ||
+          (existing.length >= 8 && key.length >= 8 && charOverlap(existing, key) >= 0.72),
       );
       if (dupIdx !== -1) {
         if (key.length > chunkKeys[dupIdx].length && trimmed.length <= 76) {

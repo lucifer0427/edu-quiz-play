@@ -183,7 +183,7 @@ export function DuoSpeedBuzzPanel({
           )}
         </div>
         <div className="text-sm font-black text-slate-700">
-          積分：{score} / {SPEED_TARGET_SCORE}
+          積分：{score}（先達 {SPEED_TARGET_SCORE} 分勝）
         </div>
       </div>
 

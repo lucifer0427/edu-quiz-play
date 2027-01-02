@@ -308,6 +308,7 @@ export function SiblingDuoArena({
       !open ||
       phase !== 'playing' ||
       duoMode !== 'speed' ||
+      leaveConfirmOpen ||
       speedState.winnerThisRound !== null ||
       roundFinishedRef.current
     ) {
@@ -336,6 +337,7 @@ export function SiblingDuoArena({
     open,
     phase,
     duoMode,
+    leaveConfirmOpen,
     speedState.timeLeft,
     speedState.winnerThisRound,
     speedState.questionIndex,

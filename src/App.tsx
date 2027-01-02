@@ -119,6 +119,7 @@ export function App() {
   const [mathToolsOpen, setMathToolsOpen] = useState(false);
   const [interactivePracticeOpen, setInteractivePracticeOpen] = useState(false);
   const [weeklyReportOpen, setWeeklyReportOpen] = useState(false);
+  const [weeklyReportGateOpen, setWeeklyReportGateOpen] = useState(false);
   const [parentCenterOpen, setParentCenterOpen] = useState(false);
   const [teacherGateOpen, setTeacherGateOpen] = useState(false);
   const [legalModalOpen, setLegalModalOpen] = useState(false);
@@ -724,7 +725,6 @@ export function App() {
                 ) {
                   next = {
                     ...next,
-                    coins: next.coins + 15,
                     bountyClearedCount: (next.bountyClearedCount ?? 0) + 1,
                   };
                 }
@@ -1060,7 +1060,7 @@ export function App() {
         profiles={profiles}
         activeProfileId={activeProfileId}
         onClose={() => setParentCenterOpen(false)}
-        onOpenWeeklyReport={() => setWeeklyReportOpen(true)}
+        onOpenWeeklyReport={() => setWeeklyReportGateOpen(true)}
         onOpenTeacherPanel={() => {
           if (!guardExamLeave()) return;
           setTeacherGateOpen(true);
@@ -1080,6 +1080,18 @@ export function App() {
         }
         onToggleFocusMode={actions.handleToggleFocusMode}
         onToggleEyeCare={actions.handleToggleEyeCare}
+      />
+
+      <ParentGateModal
+        open={weeklyReportGateOpen}
+        savedPin={progress.parentPin}
+        description="查看「家長學習週報」需完成家長驗證，保護學習紀錄與診斷資料。"
+        onSuccess={() => {
+          setWeeklyReportGateOpen(false);
+          setWeeklyReportOpen(true);
+        }}
+        onClose={() => setWeeklyReportGateOpen(false)}
+        onResetPin={() => actions.handleUpdateParentPin(undefined)}
       />
 
       <ParentGateModal

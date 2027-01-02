@@ -94,7 +94,7 @@ describe('SiblingDuoArena gameplay & duoQuestionLoader', () => {
     // Player B steals with correct answer (option index 0 -> "2") -> +2 points
     fireEvent.click(within(panelB).getByText('2'));
     expect(screen.getByText('妹妹 搶答成功！+2 分')).toBeInTheDocument();
-    expect(within(panelB).getByText('積分：2 / 10')).toBeInTheDocument();
+    expect(within(panelB).getByText('積分：2（先達 10 分勝）')).toBeInTheDocument();
 
     // Advance to Round 2 (900ms)
     act(() => {
@@ -107,7 +107,7 @@ describe('SiblingDuoArena gameplay & duoQuestionLoader', () => {
       fireEvent.keyDown(window, { key: '7' });
     });
     expect(screen.getByText('妹妹 搶答成功！+3 分（連擊加分！）')).toBeInTheDocument();
-    expect(within(panelB).getByText('積分：5 / 10')).toBeInTheDocument();
+    expect(within(panelB).getByText('積分：5（先達 10 分勝）')).toBeInTheDocument();
 
     // Advance to Round 3
     act(() => {
