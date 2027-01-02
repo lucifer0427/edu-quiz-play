@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ClozeSegment } from '../../../types/studyNote';
 import { playTap } from '../../../utils/sound';
-import { RubyText } from '../../RubyText';
+import { RareGlyphText, RubyText } from '../../RubyText';
 
 interface ClozeTextProps {
   segments: ClozeSegment[];
@@ -42,7 +42,7 @@ export function ClozeText({
   }, [clozeEnabled]);
 
   const renderText = (txt: string) =>
-    showZhuyin ? <RubyText text={txt} enabled={true} /> : txt;
+    showZhuyin ? <RubyText text={txt} enabled={true} /> : <RareGlyphText text={txt} />;
 
   return (
     <span className={showZhuyin ? 'zhuyin-ruby-wrap' : undefined}>

@@ -186,7 +186,9 @@ export function DailyMissionCard({
               )}
             </div>
             <p className="text-xs font-bold text-slate-500">
-              今日已練習 {todayStats.answeredToday} / {todayStats.goal} 題
+              {todayStats.answeredToday > todayStats.goal
+                ? `今日已練習 ${todayStats.answeredToday} 題（已超過目標 ${todayStats.goal} 題）`
+                : `今日已練習 ${todayStats.answeredToday} / ${todayStats.goal} 題`}
               {todayStats.lessonsToday > 0
                 ? ` · 完成 ${todayStats.lessonsToday} 堂微課程`
                 : ''}

@@ -375,6 +375,9 @@ export function DuoFinishedCard({
           </div>
           <p className="mt-2 text-xs font-medium text-amber-800/80">
             排序規則：依勝場、最高分；兩者相同時按暱稱順序排列。
+            {leaderboard.some((entry) => entry.bestScore > SPEED_TARGET_SCORE)
+              ? `（註：超過 ${SPEED_TARGET_SCORE} 分之紀錄為舊版賽制歷史成績）`
+              : ''}
           </p>
         </div>
       )}

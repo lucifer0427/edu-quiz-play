@@ -1193,7 +1193,7 @@ export function App() {
           {typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'}) ·
           非出版社官方教材
         </div>
-        <div>
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"
             onClick={() => {
@@ -1203,6 +1203,16 @@ export function App() {
             className="inline-flex min-h-[40px] items-center rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 underline decoration-slate-300 underline-offset-4 hover:bg-slate-100 hover:text-slate-900"
           >
             授權與著作權聲明（含教育部 CC BY-ND 3.0 TW）
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              playTap();
+              window.dispatchEvent(new CustomEvent('edu-quiz-check-update'));
+            }}
+            className="inline-flex min-h-[40px] items-center rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 underline decoration-slate-300 underline-offset-4 hover:bg-slate-100 hover:text-slate-900"
+          >
+            檢查更新
           </button>
         </div>
       </footer>

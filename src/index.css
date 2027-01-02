@@ -58,12 +58,18 @@
   body {
     font-family:
       'Noto Sans TC',
+      'Noto Sans HK',
       'PingFang TC',
       'Microsoft JhengHei',
       'TW-Sung-Ext-B',
       'TW-Kai-Ext-B',
+      'TW-Sung-Ext-C',
+      'TW-Kai-Ext-C',
       'TH-Tshyn-P0',
+      'Plangothic P1',
+      'Plangothic P2',
       'HanaMinB',
+      'HanaMinC',
       'BabelStone Han',
       'Fredoka',
       system-ui,
@@ -375,3 +381,50 @@
   }
 }
 
+/* Zero-tofu CSS composite fallback for U+2AE5A (𪹚 = ⿰火旁) */
+.rare-glyph-bong {
+  position: relative;
+  display: inline-block;
+  width: 1em;
+  height: 1.08em;
+  line-height: 1;
+  vertical-align: -0.14em;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.rare-glyph-bong .rare-glyph-char {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  color: transparent;
+  pointer-events: none;
+  user-select: text;
+}
+
+.rare-glyph-bong::before {
+  content: '火' / '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-block;
+  width: 1em;
+  line-height: 1;
+  transform: scaleX(0.42);
+  transform-origin: left center;
+}
+
+.rare-glyph-bong::after {
+  content: '旁' / '';
+  position: absolute;
+  left: 0.34em;
+  top: 0;
+  display: inline-block;
+  width: 1em;
+  line-height: 1;
+  transform: scaleX(0.66);
+  transform-origin: left center;
+}

@@ -10,7 +10,7 @@ import {
 } from '../data/curriculum/loader';
 import { BUILTIN_STAGES } from '../data/quizzes';
 import { getGradeSubjects, SUBJECT_META, SUBJECT_ORDER } from '../data/subjects';
-import type { LessonPack } from '../types/lesson';
+import type { LessonPack, LessonScript } from '../types/lesson';
 import type {
   CurriculumSubjectEntry,
   Grade,
@@ -309,6 +309,12 @@ export function useWorldMapData(progress: PlayerProgress) {
 
   const recommendedNext = useMemo(() => {
     const candidates = loadedPack?.stages ?? [];
+    let fallbackUnviewedMastered: {
+      stage: Stage;
+      lesson: LessonScript;
+      lessonCompleted: boolean;
+      stars: number;
+    } | null = null;
     for (const stage of candidates) {
       const unitNo = stage.curriculum?.unitNo;
       const unit =
@@ -320,11 +326,17 @@ export function useWorldMapData(progress: PlayerProgress) {
         progress.completedLessonIds?.includes(lesson.lessonId),
       );
       const stars = progress.stageStars[stage.id] ?? 0;
-      if (!lessonCompleted || stars === 0) {
+      if (stars >= 3) {
+        if (!lessonCompleted && !fallbackUnviewedMastered) {
+          fallbackUnviewedMastered = { stage, lesson, lessonCompleted, stars };
+        }
+        continue;
+      }
+      if (!lessonCompleted || stars < 3) {
         return { stage, lesson, lessonCompleted, stars };
       }
     }
-    return null;
+    return fallbackUnviewedMastered;
   }, [
     curriculumEntry,
     loadedLessonPack,

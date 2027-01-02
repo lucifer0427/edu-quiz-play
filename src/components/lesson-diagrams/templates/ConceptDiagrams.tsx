@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import type { SpatialLabel } from '../../../types/lesson';
+import { RareGlyphText } from '../../RubyText';
 import {
   compactDiagramLabel,
   listParam,
@@ -1385,15 +1386,22 @@ export function PhraseAudioCardsTemplate({
                 className="min-h-[44px] w-full text-left"
               >
                 <div className="text-base font-black text-slate-900">
-                  {card.phrase}
+                  <RareGlyphText text={card.phrase} />
                 </div>
                 {card.pronunciation && (
                   <div className="mt-0.5 text-xs font-bold text-indigo-700">
-                    {card.pronunciation}
+                    <RareGlyphText text={card.pronunciation} />
                   </div>
                 )}
                 <div className="mt-2 text-xs font-bold text-slate-600">
-                  {flipped ? `中文意思：${card.meaning}` : '👆 點一下翻看中文意思'}
+                  {flipped ? (
+                    <>
+                      中文意思：
+                      <RareGlyphText text={card.meaning} />
+                    </>
+                  ) : (
+                    '👆 點一下翻看中文意思'
+                  )}
                 </div>
               </button>
               <div className="mt-2 flex flex-wrap gap-1.5">

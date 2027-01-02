@@ -42,6 +42,7 @@ export function BattleTopBar({
       <button
         type="button"
         onClick={onRequestRetreat}
+        title="作答前可直接返回；開始作答後撤退會跳出確認視窗"
         className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-200"
       >
         <ArrowLeft className="h-4 w-4" />

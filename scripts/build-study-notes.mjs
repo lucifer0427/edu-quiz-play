@@ -264,12 +264,20 @@ function synthesizeUnit(lesson, stage, meta, idx, total) {
       ?.workedExampleData?.commonErrorContrast?.replace(/^常見錯誤[:：]?\s*/, '') || '',
   );
 
+  const isBoilerplateChunk = (text) =>
+    /^梳理「核心概念：.*」觀察重點，連結前幕原理加深理解[。！]?$/.test(text) ||
+    /^確認「.*」細節：別落入「/.test(text);
+  const stripBoilerplatePrefix = (text) =>
+    text.replace(/^核心觀念與應用[:：]\s*/, '').trim();
+
   // Collect TL;DR bullets from cognitiveChunks (3-5 concise, non-duplicate bullets)
   const chunkPool = [];
   const chunkKeys = [];
   for (const s of scenes) {
     for (const c of s.cognitiveChunks || []) {
-      const trimmed = String(c || '').trim();
+      const rawTrimmed = String(c || '').trim();
+      if (isBoilerplateChunk(rawTrimmed)) continue;
+      const trimmed = stripBoilerplatePrefix(rawTrimmed);
       const key = normalizeBulletKey(trimmed);
       if (trimmed.length < 4 || key.length < 4) continue;
       if (
@@ -287,8 +295,8 @@ function synthesizeUnit(lesson, stage, meta, idx, total) {
           existing === key ||
           existing.includes(key) ||
           key.includes(existing) ||
-          bigramSimilarity(existing, key) >= 0.45 ||
-          (existing.length >= 8 && key.length >= 8 && charOverlap(existing, key) >= 0.72),
+          bigramSimilarity(existing, key) >= 0.42 ||
+          (existing.length >= 6 && key.length >= 6 && charOverlap(existing, key) >= 0.68),
       );
       if (dupIdx !== -1) {
         if (key.length > chunkKeys[dupIdx].length && trimmed.length <= 76) {
@@ -521,12 +529,22 @@ function synthesizeUnit(lesson, stage, meta, idx, total) {
           if (altChunk) return `考前快檢：${altChunk.trim()}`;
           if (rawErr) {
             const firstClause = rawErr.split(/[。！？；]/)[0]?.trim() ?? '';
+            const hasBalancedPairs = (str) =>
+              [
+                ['「', '」'],
+                ['『', '』'],
+                ['（', '）'],
+              ].every(([o, c]) => str.split(o).length === str.split(c).length);
+            const hasNestedSame = /「[^」]*「|『[^』]*『/.test(firstClause);
             const plainSafe =
               firstClause.length >= 6 &&
-              firstClause.length <= 36 &&
-              !/[「」『』（）()──]/.test(firstClause);
+              firstClause.length <= 44 &&
+              !/[『』──]/.test(firstClause) &&
+              hasBalancedPairs(firstClause) &&
+              !hasNestedSame;
             if (plainSafe && !isDupOfTldr(firstClause)) {
-              return `避錯口訣：別落入「${firstClause}」的常見誤區。`;
+              const normalized = firstClause.replace(/[「」]/g, (m) => (m === '「' ? '『' : '』'));
+              return `避錯口訣：別落入「${normalized}」的常見誤區。`;
             }
           }
           return meta.subjectId === 'math'

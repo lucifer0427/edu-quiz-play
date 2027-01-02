@@ -1,3 +1,4 @@
+import { RareGlyphText } from '../RubyText';
 import {
   BookMarked,
   CheckCircle2,
@@ -577,7 +578,7 @@ export function StudyGuideHub({
                       </div>
 
                       <h3 className="mt-2.5 text-lg font-black text-slate-900">
-                        {unit.title}
+                        <RareGlyphText text={unit.title} />
                       </h3>
                       {previewText && (
                         <>

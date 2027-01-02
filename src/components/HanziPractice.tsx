@@ -440,6 +440,7 @@ export function HanziPractice({
   // 初始化或切換 HanziWriter / 降級畫布
   useEffect(() => {
     let cancelled = false;
+    const highlightTimers: number[] = [];
     const host = writerHostRef.current;
     writerInstanceRef.current = null;
     if (host) {
@@ -483,10 +484,10 @@ export function HanziPractice({
         delayBetweenStrokes: 240,
         strokeColor: '#0f172a',
         outlineColor: '#cbd5e1',
-        drawingColor: '#0284c7',
+        drawingColor: '#0369a1',
         drawingWidth: 16,
         highlightColor: '#0284c7',
-        strokeHighlightSpeed: 1.5,
+        strokeHighlightSpeed: 0.65,
         showHintAfterMisses: false,
         highlightOnComplete: true,
         onLoadCharDataError: () => {
@@ -504,7 +505,7 @@ export function HanziPractice({
 
       writerInstanceRef.current = writer;
 
-      const hintThreshold = stageMode === 'trace' ? 2 : 3;
+      const hintThreshold = 2;
       if (stageMode === 'demo') {
         void writer.animateCharacter();
       } else {
@@ -520,6 +521,15 @@ export function HanziPractice({
             if (misses >= hintThreshold && typeof strokeData?.strokeNum === 'number') {
               try {
                 writer.highlightStroke(strokeData.strokeNum);
+                const timerId = window.setTimeout(() => {
+                  if (cancelled) return;
+                  try {
+                    writer.highlightStroke(strokeData.strokeNum);
+                  } catch {
+                    // Ignore if writer was torn down
+                  }
+                }, 900);
+                highlightTimers.push(timerId);
               } catch {
                 // Ignore if hanzi-writer animation is tearing down
               }
@@ -556,6 +566,9 @@ export function HanziPractice({
 
     return () => {
       cancelled = true;
+      for (const id of highlightTimers) {
+        window.clearTimeout(id);
+      }
       if (host) {
         host.innerHTML = '';
       }

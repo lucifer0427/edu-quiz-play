@@ -106,6 +106,7 @@ export function LessonPlayer({
   const [warmupSelected, setWarmupSelected] = useState<number | null>(null);
   const [warmupStepIndex, setWarmupStepIndex] = useState<number>(0);
   const [warmupPassedOnce, setWarmupPassedOnce] = useState(false);
+  const [warmupFirstResults, setWarmupFirstResults] = useState<Record<number, boolean>>({});
   const [checkedChunks, setCheckedChunks] = useState<Record<string, boolean>>(
     {},
   );
@@ -228,7 +229,9 @@ export function LessonPlayer({
   useEffect(() => {
     setSceneIndex(0);
     setWarmupSelected(null);
+    setWarmupStepIndex(0);
     setWarmupPassedOnce(false);
+    setWarmupFirstResults({});
     setCheckedChunks({});
     setTutorHelpOpen(false);
     setWorkedExampleActiveStep(0);
@@ -378,8 +381,14 @@ export function LessonPlayer({
 
   const handleSelectWarmup = (idx: number) => {
     if (!activeWarmup) return;
+    const isCorrect = idx === activeWarmup.answerIndex;
+    setWarmupFirstResults((prev) =>
+      Object.prototype.hasOwnProperty.call(prev, safeWarmupStep)
+        ? prev
+        : { ...prev, [safeWarmupStep]: isCorrect },
+    );
     setWarmupSelected(idx);
-    if (idx === activeWarmup.answerIndex) {
+    if (isCorrect) {
       if (isLastWarmupStep) {
         setWarmupPassedOnce(true);
       }
@@ -999,6 +1008,24 @@ export function LessonPlayer({
                         ? `✅ 小智老師：${activeWarmup.feedbackCorrect}`
                         : `💡 小智老師陪你再想想（零扣血，可直接重選）：${activeWarmup.feedbackRetry}`}
                     </span>
+                    {warmupSelected === activeWarmup.answerIndex &&
+                      isLastWarmupStep &&
+                      activeWarmupList.length > 0 && (() => {
+                        const firstCorrect = activeWarmupList.reduce(
+                          (sum, _w, i) => sum + (warmupFirstResults[i] ? 1 : 0),
+                          0,
+                        );
+                        return (
+                          <span
+                            data-testid="warmup-first-score"
+                            className="inline-flex items-center rounded-full border border-emerald-300 bg-white px-2.5 py-0.5 text-xs font-black text-emerald-800"
+                          >
+                            {firstCorrect === activeWarmupList.length
+                              ? `首次全對 ${firstCorrect} / ${activeWarmupList.length} 題`
+                              : `首次答對 ${firstCorrect} / ${activeWarmupList.length} 題`}
+                          </span>
+                        );
+                      })()}
                     {warmupSelected === activeWarmup.answerIndex &&
                       !isLastWarmupStep && (
                         <button

@@ -225,11 +225,6 @@
         ],
         [
           {
-            "text": "問年齡：How old are you?"
-          }
-        ],
-        [
-          {
             "text": "答年齡：I am + 數字 + years old."
           }
         ],
@@ -278,6 +273,18 @@
           },
           {
             "text": ")"
+          }
+        ],
+        [
+          {
+            "text": "This is for you.＝"
+          },
+          {
+            "text": "這是給你的",
+            "cloze": true
+          },
+          {
+            "text": "。"
           }
         ]
       ],
@@ -374,18 +381,6 @@
               ],
               [
                 {
-                  "text": "問年齡：How old are you?"
-                }
-              ]
-            ],
-            [
-              [
-                {
-                  "text": "重點 3"
-                }
-              ],
-              [
-                {
                   "text": "答年齡：I am + 數字 + years old."
                 }
               ]
@@ -393,7 +388,7 @@
             [
               [
                 {
-                  "text": "重點 4"
+                  "text": "重點 3"
                 }
               ],
               [
@@ -414,6 +409,37 @@
                 },
                 {
                   "text": "7"
+                },
+                {
+                  "text": ")"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "重點 4"
+                }
+              ],
+              [
+                {
+                  "text": "eight("
+                },
+                {
+                  "text": "8"
+                },
+                {
+                  "text": "), nine("
+                },
+                {
+                  "text": "9"
+                },
+                {
+                  "text": "), ten("
+                },
+                {
+                  "text": "10",
+                  "cloze": true
                 },
                 {
                   "text": ")"
@@ -450,7 +476,7 @@
               "第 2 步：找出數字 8 的英文單字「eight」",
               "第 3 步：套入句型回答「I am eight years old.」"
             ],
-            "memoryTip": "考前快檢：This is for you.＝這是給你的。"
+            "memoryTip": "考前快檢：Thank you!＝謝謝你！"
           },
           "linkedQuestionTags": [
             "The Birthday Party",

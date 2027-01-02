@@ -262,8 +262,13 @@ export function buildHintLevels(question: Question): [string, string, string] {
         ? `🔍 關鍵線索：本題聚焦「${tagCue.join('、')}」，先圈出題幹的條件再比較選項差異。`
         : '🔍 關鍵線索：再核對一次題目中的已知條件，確認問題主體與時間範圍。';
 
-  const level1 = specificHint
-    ? `💡 思考方向：${specificHint}`
+  const specificHintSafe =
+    specificHint && !hasHighAnswerOverlap(specificHint, correctOption)
+      ? specificHint
+      : '';
+
+  const level1 = specificHintSafe
+    ? `💡 思考方向：${specificHintSafe}`
     : keyTermHint;
 
   const level2 = specificHint

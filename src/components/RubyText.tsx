@@ -12,6 +12,36 @@ interface RubyTextProps {
   className?: string;
 }
 
+const RARE_GLYPH_MAP: Record<string, { className: string; title: string }> = {
+  '𪹚': {
+    className: 'rare-glyph-bong',
+    title: '𪹚（火旁，客語 bong，苗栗元宵炸龍）',
+  },
+};
+
+const RARE_GLYPH_SPLIT_RE = /(𪹚)/g;
+
+export function RareGlyphText({ text }: { text: string }) {
+  if (!text || !RARE_GLYPH_SPLIT_RE.test(text)) {
+    return <>{text}</>;
+  }
+  RARE_GLYPH_SPLIT_RE.lastIndex = 0;
+  const parts = text.split(RARE_GLYPH_SPLIT_RE);
+  return (
+    <>
+      {parts.map((part, idx) => {
+        const meta = RARE_GLYPH_MAP[part];
+        if (!meta) return part;
+        return (
+          <span key={idx} className={meta.className} title={meta.title}>
+            <span className="rare-glyph-char">{part}</span>
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
 export function RubyText({ text, enabled, className }: RubyTextProps) {
   const [dict, setDict] = useState<ZhuyinDict | null>(() =>
     enabled ? getLoadedZhuyinDictSync() : null,
@@ -39,7 +69,7 @@ export function RubyText({ text, enabled, className }: RubyTextProps) {
   }, [enabled, dict, text]);
 
   if (!enabled || !segments) {
-    return <>{text}</>;
+    return <RareGlyphText text={text} />;
   }
 
   return (
@@ -47,7 +77,9 @@ export function RubyText({ text, enabled, className }: RubyTextProps) {
       {segments.map((seg, idx) =>
         seg.zhuyin ? (
           <ruby key={idx} className="zhuyin-ruby zy-word">
-            <span className="zy-char">{seg.text}</span>
+            <span className="zy-char">
+              <RareGlyphText text={seg.text} />
+            </span>
             <rt className="zy-bopomofo" aria-hidden="true">
               {seg.zhuyin}
             </rt>
@@ -62,7 +94,9 @@ export function RubyText({ text, enabled, className }: RubyTextProps) {
                     {part}
                   </span>
                 ) : (
-                  <span key={`${idx}-${pIdx}`}>{part}</span>
+                  <span key={`${idx}-${pIdx}`}>
+                    <RareGlyphText text={part} />
+                  </span>
                 )
               ) : null,
             )

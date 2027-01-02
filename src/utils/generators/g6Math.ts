@@ -370,15 +370,24 @@ export function generateG6S1U2FractionDiv(count = 6): Question[] {
       const ans = qVal * den;
       const wrong1 = Math.max(1, Math.floor((total * num) / den));
       const wrong2 = qVal * num;
-      const built = buildNumericOptions(ans, [wrong1, wrong2, ans + den], ' 段');
+      const ctxList = [
+        { measure: '一條長', item: '彩帶', unit: '公尺', step: '剪成一段', verb: '剪成', qUnit: '段' },
+        { measure: '一條長', item: '繩子', unit: '公尺', step: '切成一段', verb: '切成', qUnit: '段' },
+        { measure: '一根長', item: '木條', unit: '公尺', step: '鋸成一段', verb: '鋸成', qUnit: '段' },
+        { measure: '一條長', item: '緞帶', unit: '公尺', step: '裁成一條', verb: '裁成', qUnit: '條' },
+        { measure: '一塊長', item: '布料', unit: '公尺', step: '剪成一塊', verb: '剪成', qUnit: '塊' },
+        { measure: '一桶有', item: '果汁', unit: '公升', step: '裝成一瓶', verb: '裝成', qUnit: '瓶' },
+      ];
+      const ctx = ctxList[(seed + i) % ctxList.length];
+      const built = buildNumericOptions(ans, [wrong1, wrong2, ans + den], ` ${ctx.qUnit}`);
       questions.push(
         makeQuestion(
           'g6s1-u2',
           seed,
           i,
-          `一條長 ${total} 公尺的彩帶，每 ${num}/${den} 公尺剪成一段，全部可以剪成多少段？`,
+          `${ctx.measure} ${total} ${ctx.unit}的${ctx.item}，每 ${num}/${den} ${ctx.unit}${ctx.step}，全部可以${ctx.verb}多少${ctx.qUnit}？`,
           built,
-          `${total} ÷ (${num}/${den}) = ${total} × (${den}/${num}) = ${ans} 段。`,
+          `${total} ÷ (${num}/${den}) = ${total} × (${den}/${num}) = ${ans} ${ctx.qUnit}。`,
           '除以一個分數，等於乘以它的倒數（分子分母顛倒）喔！',
         ),
       );

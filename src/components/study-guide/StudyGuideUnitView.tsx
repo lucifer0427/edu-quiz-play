@@ -1,3 +1,4 @@
+import { RareGlyphText } from '../RubyText';
 import {
   ArrowLeft,
   BookOpen,
@@ -132,7 +133,7 @@ export function StudyGuideUnitView({
             </div>
 
             <h2 className="mt-3 text-xl font-black text-slate-900 sm:text-2xl">
-              {unit.title}
+              <RareGlyphText text={unit.title} />
             </h2>
 
             {/* 控制列：背誦遮罩、全部顯示/遮罩、注音、列印 */}

@@ -5,7 +5,7 @@ import {
   findStudyGuideForUnit,
   loadStudyNotePack,
 } from '../data/curriculum/studyNoteLoader';
-import { useBattleSession } from '../hooks/useBattleSession';
+import { clearBattleSnapshot, useBattleSession } from '../hooks/useBattleSession';
 import { useQuestionAudio } from '../hooks/useQuestionAudio';
 import type { LessonScript } from '../types/lesson';
 import type { BattleMode, FsrsCardState, Question, Stage } from '../types/quiz';
@@ -217,6 +217,7 @@ export function BattleArena({
     playTap();
     session.clearReadLock();
     stopSpeech();
+    clearBattleSnapshot(stage.id);
     if (session.wrongQuestions.length > 0) {
       onRetreatWithWrongs?.(session.wrongQuestions, stage);
     }
@@ -354,6 +355,15 @@ export function BattleArena({
         onToggleZhuyin={handleToggleZhuyinClick}
         onToggleFocusMode={onToggleFocusMode}
       />
+
+      {session.restoredNotice && (
+        <div
+          role="status"
+          className="rounded-2xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-xs font-bold text-sky-900"
+        >
+          🔄 {session.restoredNotice}（作答中關閉或重整分頁時會提醒並暫存進度）
+        </div>
+      )}
 
       {session.allowHeartElimination && session.hearts <= 0 && (
         <div

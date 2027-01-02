@@ -16,7 +16,7 @@ import { isStubbornQuestion } from '../utils/fsrs';
 import { DEFAULT_DYNAMIC_COUNT, isDynamicStage, resolveStageQuestionsAsync } from '../utils/generators/registry';
 import { playCorrect, playCrit, playDefeat, playTap, playVictory, playWrong } from '../utils/sound';
 import { stopSpeech } from '../utils/speech';
-import { getLevelFromXp } from '../utils/storage';
+import { getActiveProfileId, getLevelFromXp } from '../utils/storage';
 import { substituteStubbornVariants } from '../utils/variantSelector';
 import { buildHintLevels, buildWorkedExampleFromQuestion, resolveHintEliminatedIndices } from '../utils/workedExample';
 import {
@@ -33,6 +33,102 @@ import {
 } from '../utils/adventurePerks';
 import { useBattleEffects } from './useBattleEffects';
 import { useBattleKeyboard } from './useBattleKeyboard';
+
+const BATTLE_SNAPSHOT_PREFIX = 'edu_quiz_battle_snapshot_v1:';
+const BATTLE_SNAPSHOT_MAX_AGE_MS = 2 * 60 * 60 * 1000;
+
+interface BattleSessionSnapshot {
+  profileId: string;
+  stageId: string;
+  savedAt: number;
+  queue: BattleQueueItem[];
+  baseQuestionCount: number;
+  currentIndex: number;
+  hearts: number;
+  shield: number;
+  monsterHp: number;
+  combo: number;
+  comboGauge: number;
+  maxCombo: number;
+  petSkillUsedCount?: number;
+  ultBonusCoins?: number;
+  firstStrikeAvailable?: boolean;
+  initialXp?: number;
+  correctCount: number;
+  wrongQuestions: Question[];
+  solvedWrongIds: string[];
+  repairedIds: string[];
+  attemptOutcomes: QuestionAttemptOutcome[];
+  selectedOption: number | null;
+}
+
+function getBattleSnapshotKey(stageId: string): string {
+  const profileId = getActiveProfileId();
+  return `${BATTLE_SNAPSHOT_PREFIX}${profileId}:${stageId}`;
+}
+
+function isValidQueueItem(item: unknown): item is BattleQueueItem {
+  if (!item || typeof item !== 'object') return false;
+  const q = (item as BattleQueueItem).question;
+  return Boolean(
+    q &&
+      typeof q.id === 'string' &&
+      Array.isArray(q.options) &&
+      q.options.length >= 2 &&
+      typeof q.answerIndex === 'number' &&
+      q.answerIndex >= 0 &&
+      q.answerIndex < q.options.length,
+  );
+}
+
+function readBattleSnapshot(stageId: string): BattleSessionSnapshot | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const profileId = getActiveProfileId();
+    const raw = window.sessionStorage.getItem(getBattleSnapshotKey(stageId));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<BattleSessionSnapshot>;
+    if (
+      !parsed ||
+      parsed.profileId !== profileId ||
+      parsed.stageId !== stageId ||
+      typeof parsed.savedAt !== 'number' ||
+      Date.now() - parsed.savedAt > BATTLE_SNAPSHOT_MAX_AGE_MS ||
+      !Array.isArray(parsed.queue) ||
+      parsed.queue.length === 0 ||
+      !parsed.queue.every(isValidQueueItem) ||
+      typeof parsed.currentIndex !== 'number' ||
+      parsed.currentIndex < 0 ||
+      parsed.currentIndex >= parsed.queue.length
+    ) {
+      return null;
+    }
+    return parsed as BattleSessionSnapshot;
+  } catch {
+    return null;
+  }
+}
+
+function writeBattleSnapshot(snapshot: BattleSessionSnapshot): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(
+      `${BATTLE_SNAPSHOT_PREFIX}${snapshot.profileId}:${snapshot.stageId}`,
+      JSON.stringify(snapshot),
+    );
+  } catch {
+    // Ignore storage quota or private-mode errors
+  }
+}
+
+export function clearBattleSnapshot(stageId: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.removeItem(getBattleSnapshotKey(stageId));
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 interface UseBattleSessionParams {
   stage: Stage;
@@ -141,6 +237,7 @@ export function useBattleSession({
   const [listeningRevealed, setListeningRevealed] = useState(false);
   const [initialXp, setInitialXp] = useState(currentXp);
   const [initialPrevStars, setInitialPrevStars] = useState(previousStars);
+  const [restoredNotice, setRestoredNotice] = useState<string | null>(null);
 
   const latestCurrentXpRef = useRef(currentXp);
   latestCurrentXpRef.current = currentXp;
@@ -265,6 +362,38 @@ export function useBattleSession({
   useEffect(() => {
     const seq = ++requestSeqRef.current;
     resetRoundState();
+    setRestoredNotice(null);
+    if (effectiveBattleMode === 'stage') {
+      const saved = readBattleSnapshot(stage.id);
+      if (saved) {
+        queuedRetryIdsRef.current = new Set(
+          saved.queue.filter((item) => item.isRetry).map((item) => item.question.id),
+        );
+        setQueue(saved.queue);
+        setBaseQuestionCount(saved.baseQuestionCount || saved.queue.length);
+        setCurrentIndex(Math.min(saved.currentIndex, saved.queue.length - 1));
+        setHearts(typeof saved.hearts === 'number' ? saved.hearts : 3);
+        setShield(typeof saved.shield === 'number' ? saved.shield : startingShield);
+        setMonsterHp(typeof saved.monsterHp === 'number' ? Math.max(1, saved.monsterHp) : Math.max(stage.monsterHp, saved.queue.length * 20));
+        setCombo(typeof saved.combo === 'number' ? saved.combo : 0);
+        setComboGauge(typeof saved.comboGauge === 'number' ? saved.comboGauge : 0);
+        setMaxCombo(typeof saved.maxCombo === 'number' ? saved.maxCombo : 0);
+        if (typeof saved.petSkillUsedCount === 'number') setPetSkillUsedCount(saved.petSkillUsedCount);
+        if (typeof saved.ultBonusCoins === 'number') setUltBonusCoins(saved.ultBonusCoins);
+        if (typeof saved.firstStrikeAvailable === 'boolean') setFirstStrikeAvailable(saved.firstStrikeAvailable);
+        if (typeof saved.initialXp === 'number') setInitialXp(saved.initialXp);
+        setCorrectCount(typeof saved.correctCount === 'number' ? saved.correctCount : 0);
+        setWrongQuestions(Array.isArray(saved.wrongQuestions) ? saved.wrongQuestions : []);
+        setSolvedWrongIds(Array.isArray(saved.solvedWrongIds) ? saved.solvedWrongIds : []);
+        setRepairedIds(Array.isArray(saved.repairedIds) ? saved.repairedIds : []);
+        setAttemptOutcomes(Array.isArray(saved.attemptOutcomes) ? saved.attemptOutcomes : []);
+        setSelectedOption(typeof saved.selectedOption === 'number' ? saved.selectedOption : null);
+        setIsLoadingQuestions(false);
+        const resumedNo = Math.min(saved.currentIndex + 1, saved.baseQuestionCount || saved.queue.length);
+        setRestoredNotice(`已恢復上次作答進度（第 ${resumedNo} 題）`);
+        return;
+      }
+    }
     if (!isDynamicStage(stage)) {
       applyLoadedQuestions(stage.questions);
       return;
@@ -285,7 +414,81 @@ export function useBattleSession({
     return () => {
       cancelled = true;
     };
-  }, [applyLoadedQuestions, isWrongReview, resetRoundState, stage]);
+  }, [applyLoadedQuestions, effectiveBattleMode, isWrongReview, resetRoundState, stage, startingShield]);
+
+  // 儲存單元測驗中途進度（供重新進入或重整後續答）
+  useEffect(() => {
+    if (effectiveBattleMode !== 'stage' || finishedResult || isLoadingQuestions || queue.length === 0) {
+      return;
+    }
+    if (currentIndex === 0 && selectedOption === null && attemptOutcomes.length === 0) {
+      return;
+    }
+    writeBattleSnapshot({
+      profileId: getActiveProfileId(),
+      stageId: stage.id,
+      savedAt: Date.now(),
+      queue,
+      baseQuestionCount,
+      currentIndex,
+      hearts,
+      shield,
+      monsterHp,
+      combo,
+      comboGauge,
+      maxCombo,
+      petSkillUsedCount,
+      ultBonusCoins,
+      firstStrikeAvailable,
+      initialXp,
+      correctCount,
+      wrongQuestions,
+      solvedWrongIds,
+      repairedIds,
+      attemptOutcomes,
+      selectedOption,
+    });
+  }, [
+    attemptOutcomes,
+    baseQuestionCount,
+    combo,
+    comboGauge,
+    correctCount,
+    currentIndex,
+    effectiveBattleMode,
+    finishedResult,
+    firstStrikeAvailable,
+    hearts,
+    initialXp,
+    isLoadingQuestions,
+    maxCombo,
+    monsterHp,
+    petSkillUsedCount,
+    queue,
+    repairedIds,
+    selectedOption,
+    shield,
+    solvedWrongIds,
+    stage.id,
+    ultBonusCoins,
+    wrongQuestions,
+  ]);
+
+  // 作答途中提醒使用者重新整理或關閉分頁前先確認
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const hasUnsavedMidBattle =
+      effectiveBattleMode === 'stage' &&
+      !finishedResult &&
+      (attemptOutcomes.length > 0 || selectedOption !== null);
+    if (!hasUnsavedMidBattle) return;
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [attemptOutcomes.length, effectiveBattleMode, finishedResult, selectedOption]);
 
   const recordMathAnswerStreak = useCallback((isCorrect: boolean, question: Question) => {
     if (isCorrect) {
@@ -372,7 +575,7 @@ export function useBattleSession({
         : isFirstStrike
           ? `破防 -${scaledDmg}!`
           : isCritDisplay
-            ? `CRIT -${scaledDmg}!`
+            ? `暴擊 CRIT -${scaledDmg}!`
             : `-${scaledDmg}`;
       triggerHitAnimation(hitLabel, isCritDisplay);
       if (isWrongReview) {
@@ -465,6 +668,8 @@ export function useBattleSession({
     const leveledUp =
       getLevelFromXp(initialXp + result.xpEarned).level >
       getLevelFromXp(initialXp).level;
+    clearBattleSnapshot(stage.id);
+    setRestoredNotice(null);
     setFinishedResult(result);
     onFinishBattle(result);
     if (survived) {
@@ -498,6 +703,7 @@ export function useBattleSession({
       pendingScaffoldRef.current = null;
     }
     setCurrentIndex((prev) => prev + 1);
+    setRestoredNotice(null);
     setSelectedOption(null);
     setHintLevel(0);
     setManualEliminatedIndices([]);
@@ -537,6 +743,8 @@ export function useBattleSession({
 
   const handleRetry = useCallback(async () => {
     playTap();
+    clearBattleSnapshot(stage.id);
+    setRestoredNotice(null);
     const seq = ++requestSeqRef.current;
     resetRoundState();
     if (!isDynamicStage(stage)) {
@@ -612,7 +820,7 @@ export function useBattleSession({
     isStubbornCurrent, variantOriginMap,
     numericFillMode, setNumericFillMode, numericInput, setNumericInput,
     listeningMode, setListeningMode, listeningRevealed, setListeningRevealed,
-    initialXp, initialPrevStars, currentItem, currentQuestion, stageGrade, isLowerGrade,
+    initialXp, initialPrevStars, restoredNotice, currentItem, currentQuestion, stageGrade, isLowerGrade,
     visibleOptionEntries, hintLevels, hasInterleavedQuestions, interleavedReviewCount,
     isNextLocked, isNumericFillActive, hpPercent, currentBaseNumber, progressPercent,
     isAnswered: selectedOption !== null,

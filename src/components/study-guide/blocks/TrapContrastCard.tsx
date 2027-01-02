@@ -1,6 +1,6 @@
 import { CheckCircle2, Lightbulb, XCircle } from 'lucide-react';
 import type { StudyNoteCard } from '../../../types/studyNote';
-import { RubyText } from '../../RubyText';
+import { RareGlyphText, RubyText } from '../../RubyText';
 
 interface TrapContrastCardProps {
   card: StudyNoteCard;
@@ -17,7 +17,7 @@ export function TrapContrastCard({
   if (!trap) return null;
 
   const renderTxt = (txt: string) =>
-    showZhuyin ? <RubyText text={txt} enabled={true} /> : txt;
+    showZhuyin ? <RubyText text={txt} enabled={true} /> : <RareGlyphText text={txt} />;
 
   return (
     <section
