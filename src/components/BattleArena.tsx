@@ -57,6 +57,7 @@ interface BattleArenaProps {
   onOpenCertificate?: () => void;
   onFinishBattle: (result: BattleResult) => void;
   onRetreatWithWrongs?: (wrongQuestions: Question[], stage: Stage) => void;
+  exitLabel?: string;
   onExit: () => void;
 }
 
@@ -89,6 +90,7 @@ export function BattleArena({
   onOpenCertificate,
   onFinishBattle,
   onRetreatWithWrongs,
+  exitLabel,
   onExit,
 }: BattleArenaProps) {
   const [localZhuyin, setLocalZhuyin] = useState(
@@ -282,6 +284,7 @@ export function BattleArena({
         onRetry={session.handleRetry}
         onReviewLesson={onReviewLesson}
         onOpenCertificate={onOpenCertificate}
+        exitLabel={exitLabel}
         onExit={onExit}
       />
     );

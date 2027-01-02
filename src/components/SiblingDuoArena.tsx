@@ -108,6 +108,15 @@ export function SiblingDuoArena({
   onCloseRef.current = onClose;
   const startSeqRef = useRef(0);
   const speedRoundStartRef = useRef(Date.now());
+  const pausedAtRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (leaveConfirmOpen) {
+      if (pausedAtRef.current === null) pausedAtRef.current = Date.now();
+    } else if (pausedAtRef.current !== null) {
+      speedRoundStartRef.current += Date.now() - pausedAtRef.current;
+      pausedAtRef.current = null;
+    }
+  }, [leaveConfirmOpen]);
   const dialogRef = useRef<HTMLDivElement>(null);
   const scoreARef = useRef(0);
   scoreARef.current = playerA.score;
@@ -736,7 +745,7 @@ export function SiblingDuoArena({
               </div>
 
               <div className="flex flex-1 flex-wrap items-center justify-center gap-1.5 text-center text-xs font-black text-slate-700 sm:text-sm">
-                <span>{speedState.lastMessage ?? '誰先答對就得 +2 分！（答錯 -1 分）'}</span>
+                <span>{speedState.lastMessage ?? '誰先答對就得 +2 分（2 連擊以上 +3 分）！答錯 -1 分'}</span>
                 {speedState.winnerThisRound !== null &&
                   speedState.winnerThisRound !== 'none' &&
                   lastReactionSec !== null && (

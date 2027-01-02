@@ -300,7 +300,12 @@ export function recordDuoMatchResult(
     update(nameA, scoreA, isCoop || scoreA > scoreB);
     update(nameB, scoreB, isCoop || scoreB > scoreA);
     const sorted = Array.from(map.values())
-      .sort((a, b) => b.wins - a.wins || b.bestScore - a.bestScore)
+      .sort(
+        (a, b) =>
+          b.wins - a.wins ||
+          b.bestScore - a.bestScore ||
+          a.name.localeCompare(b.name, 'zh-Hant'),
+      )
       .slice(0, 6);
     window.localStorage.setItem(DUO_LEADERBOARD_KEY, JSON.stringify(sorted));
     return sorted;

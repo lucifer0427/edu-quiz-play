@@ -353,6 +353,15 @@ export function AppViewRouter({
           }
           onFinishBattle={onFinishBattle}
           onRetreatWithWrongs={onRetreatWithWrongs}
+          exitLabel={
+            activeBattle.mode === 'wrong-review'
+              ? '返回錯題本'
+              : activeAdventureRun
+                ? '返回探險路徑'
+                : activeTab === 'study-guide'
+                  ? '返回重點頁'
+                  : '返回主畫面'
+          }
           onExit={() => onSetActiveBattle(null)}
         />
       </Suspense>

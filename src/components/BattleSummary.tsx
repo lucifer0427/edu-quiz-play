@@ -57,6 +57,7 @@ interface BattleSummaryProps {
   onRetry: () => void;
   onReviewLesson?: () => void;
   onOpenCertificate?: () => void;
+  exitLabel?: string;
   onExit: () => void;
 }
 
@@ -88,6 +89,7 @@ export function BattleSummary({
   onRetry,
   onReviewLesson,
   onOpenCertificate,
+  exitLabel,
   onExit,
 }: BattleSummaryProps) {
   useEffect(() => {
@@ -573,7 +575,7 @@ export function BattleSummary({
             className="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 text-base font-black text-slate-700 shadow-[0_4px_0_#cbd5e1] hover:bg-slate-50"
           >
             <ArrowLeft className="h-5 w-5" />
-            <span>{isWrongReview ? '返回錯題本' : '返回主畫面'}</span>
+            <span>{exitLabel ?? (isWrongReview ? '返回錯題本' : '返回主畫面')}</span>
           </button>
         </div>
       </div>

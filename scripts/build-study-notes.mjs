@@ -379,19 +379,64 @@ function synthesizeUnit(lesson, stage, meta, idx, total) {
       }
       return -1;
     };
-    const rows = chunkPool.slice(0, 4).map((line, i) => {
-      const sepIdx = findTopLevelSep(line);
-      if (sepIdx > 0 && sepIdx < line.length - 1) {
+    const tldrKeySet = new Set(chunkPool.slice(0, 5).map((line) => normalizeBulletKey(line)));
+    const extraChunks = chunkPool.slice(5);
+    let rows = [];
+    if (extraChunks.length >= 2) {
+      rows = extraChunks.slice(0, 4).map((line, i) => {
+        const sepIdx = findTopLevelSep(line);
+        if (sepIdx > 0 && sepIdx < line.length - 1) {
+          return [
+            [{ text: line.slice(0, sepIdx).trim() }],
+            buildClozeSegments(line.slice(sepIdx + 1).trim()),
+          ];
+        }
         return [
-          [{ text: line.slice(0, sepIdx).trim() }],
-          buildClozeSegments(line.slice(sepIdx + 1).trim()),
+          [{ text: `延伸重點 ${i + 1}` }],
+          buildClozeSegments(line),
         ];
-      }
-      return [
-        [{ text: `重點 ${i + 1}` }],
-        buildClozeSegments(line),
-      ];
-    });
+      });
+    } else if (
+      visualScene?.visualSpec?.params?.leftTitle &&
+      Array.isArray(visualScene.visualSpec.params.leftPoints) &&
+      Array.isArray(visualScene.visualSpec.params.rightPoints)
+    ) {
+      const vp = visualScene.visualSpec.params;
+      const leftPts = vp.leftPoints.slice(0, 3);
+      const rightPts = vp.rightPoints.slice(0, 3);
+      rows = leftPts.map((lp, idx) => [
+        [{ text: `${vp.leftTitle.replace(/（.*）/, '')}：${lp}` }],
+        buildClozeSegments(`${vp.rightTitle.replace(/（.*）/, '')}：${rightPts[idx] || ''}`),
+      ]).filter((r) => !tldrKeySet.has(normalizeBulletKey(r[1].map((s) => s.text).join(''))));
+    }
+    const workedSteps = scenes.find((s) => s.workedExampleData?.steps?.length)?.workedExampleData?.steps || [];
+    if (rows.length === 0 && workedSteps.length > 0) {
+      rows = workedSteps.slice(0, 4).map((step, i) => {
+        const sepIdx = findTopLevelSep(step);
+        if (sepIdx > 0 && sepIdx < step.length - 1) {
+          return [
+            [{ text: step.slice(0, sepIdx).trim() }],
+            buildClozeSegments(step.slice(sepIdx + 1).trim()),
+          ];
+        }
+        return [[{ text: `步驟 ${i + 1}` }], buildClozeSegments(step)];
+      });
+    }
+    if (rows.length === 0) {
+      rows = chunkPool.slice(0, 4).map((line, i) => {
+        const sepIdx = findTopLevelSep(line);
+        if (sepIdx > 0 && sepIdx < line.length - 1) {
+          return [
+            [{ text: line.slice(0, sepIdx).trim() }],
+            buildClozeSegments(line.slice(sepIdx + 1).trim()),
+          ];
+        }
+        return [
+          [{ text: `重點 ${i + 1}` }],
+          buildClozeSegments(line),
+        ];
+      });
+    }
     if (rows.length > 0) {
       cards.push({
         noteId: nextNoteId(),
