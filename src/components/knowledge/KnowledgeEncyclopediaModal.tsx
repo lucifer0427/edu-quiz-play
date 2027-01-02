@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, CheckCircle2, ExternalLink, Lock, MessageCircleHeart, Volume2, X } from 'lucide-react';
 import {
   EXTRA_KNOWLEDGE_THEME_MAP,
@@ -39,6 +39,15 @@ export function KnowledgeEncyclopediaModal({
   const [selectedTheme, setSelectedTheme] = useState<ExtraKnowledgeThemeId | 'all'>('all');
   const [selectedBand, setSelectedBand] = useState<ExtraKnowledgeGradeBand | 'all'>(initialBand);
   const [activeCard, setActiveCard] = useState<ExtraKnowledgeCard | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
 
   const collectedSet = useMemo(() => new Set(collectedTriviaIds), [collectedTriviaIds]);
   const themeStats = useMemo(() => countCollectedByTheme(collectedTriviaIds), [collectedTriviaIds]);
@@ -125,11 +134,12 @@ export function KnowledgeEncyclopediaModal({
               <button
                 key={band}
                 type="button"
+                aria-pressed={selectedBand === band}
                 onClick={() => {
                   playTap();
                   setSelectedBand(band);
                 }}
-                className={`min-h-[36px] rounded-lg border px-2.5 font-black transition ${
+                className={`min-h-[40px] rounded-lg border px-3 font-black transition ${
                   selectedBand === band
                     ? 'border-sky-500 bg-sky-100 text-sky-900'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'

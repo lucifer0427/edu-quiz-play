@@ -22,6 +22,7 @@ import { InteractiveExplainerList } from './world-map/InteractiveExplainerList';
 import { LowGradeFocusHome } from './world-map/LowGradeFocusHome';
 import { GRADE_LABELS } from './world-map/worldMapConstants';
 import { getDailyThreeTasks } from '../utils/dailyTasks';
+import { resolveHomeMode } from '../utils/homeMode';
 
 const EnglishSpellingModal = lazy(() => import('./EnglishSpellingModal'));
 
@@ -111,18 +112,14 @@ export function WorldMap({
     words: SpellingWordItem[];
   } | null>(null);
 
-  const isBrandNewProfile =
-    Object.keys(progress.stageStars ?? {}).length === 0 && progress.totalAnswered === 0;
   const explicitFullStudyHome =
     data.isLowerGrade &&
     (localSimpleHome === false || progress.lowerGradeSimpleHome === false);
-  const effectiveHomeMode: 'adventure' | 'study' =
-    progress.preferredHomeMode ??
-    (explicitFullStudyHome
-      ? 'study'
-      : data.activeGrade <= 4 || isBrandNewProfile
-        ? 'adventure'
-        : 'study');
+  const effectiveHomeMode = resolveHomeMode(
+    progress,
+    data.activeGrade,
+    explicitFullStudyHome,
+  );
 
   const handleUpdateMapFilter: WorldMapProps['onUpdateMapFilter'] = (patch) => {
     setInteractiveOnly(false);

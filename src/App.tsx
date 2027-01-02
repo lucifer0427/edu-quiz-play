@@ -43,6 +43,8 @@ import type { UnitStudyGuide } from './types/studyNote';
 import { applyNodeOutcome, generateUnitRun } from './utils/adventurePathEngine';
 import { BADGE_DEFINITIONS, type BadgeDefinition } from './utils/badges';
 import { getLocalDateKey, recomputeStudyStreak } from './utils/dailyStudy';
+import { resolveHomeMode } from './utils/homeMode';
+import { applyNewBadges } from './utils/learningMutations';
 import { resolveLessonForStage } from './utils/lessonSynthesizer';
 import {
   trackCosmeticBought,
@@ -547,9 +549,7 @@ export function App() {
         onToggleFocusMode={actions.handleToggleFocusMode}
         onToggleHomeMode={() => {
           setProgress((prev) => {
-            const current =
-              prev.preferredHomeMode ??
-              ((prev.selectedGrade ?? 5) <= 4 ? 'adventure' : 'study');
+            const current = resolveHomeMode(prev);
             return {
               ...prev,
               preferredHomeMode: current === 'adventure' ? 'study' : 'adventure',
@@ -670,18 +670,30 @@ export function App() {
             onReviewStageLesson={handleReviewStageLesson}
             onFinishBattle={(result) => {
               actions.handleFinishBattle(result);
-              const updatedRun =
+              const hadBonusCoins15 = Boolean(
+                activeAdventure &&
+                  typeof activeAdventure.battleNodeIndex === 'number' &&
+                  activeAdventure.run.buffs.includes('bonus_coins_15'),
+              );
+              let updatedRun =
                 activeAdventure &&
                 typeof activeAdventure.battleNodeIndex === 'number'
                   ? applyNodeOutcome(
                       activeAdventure.run,
                       activeAdventure.battleNodeIndex,
                       {
-                        rewardCoins: result.coinsEarned,
+                        rewardCoins: result.coinsEarned + (hadBonusCoins15 ? 15 : 0),
                         consumeBuff: 'armor_break_2x',
                       },
                     )
                   : null;
+              if (updatedRun && hadBonusCoins15) {
+                updatedRun = applyNodeOutcome(
+                  updatedRun,
+                  activeAdventure!.battleNodeIndex!,
+                  { consumeBuff: 'bonus_coins_15' },
+                );
+              }
               if (activeAdventure && updatedRun) {
                 setActiveAdventure({
                   ...activeAdventure,
@@ -691,6 +703,9 @@ export function App() {
               }
               setProgress((prev) => {
                 let next = prev;
+                if (hadBonusCoins15) {
+                  next = { ...next, coins: next.coins + 15 };
+                }
                 if (
                   result.battleMode === 'stage' &&
                   (result.stars >= 3 || result.wrongQuestions.length === 0)
@@ -719,7 +734,7 @@ export function App() {
                     activeAdventureRun: updatedRun.completed ? undefined : updatedRun,
                   };
                 }
-                return next;
+                return applyNewBadges(next);
               });
             }}
             onRetreatWithWrongs={actions.handleRetreatWithWrongs}
@@ -866,15 +881,8 @@ export function App() {
                 };
                 const nextPetExp =
                   currentPet.exp + (grantReward ? rewardExp : 0);
-                const nextPetStage =
-                  nextPetExp >= 300
-                    ? 'evolved'
-                    : nextPetExp >= 140
-                      ? 'junior'
-                      : nextPetExp >= 40
-                        ? 'baby'
-                        : 'egg';
-                return {
+                const nextPetStage = resolvePetStage(nextPetExp).stage;
+                return applyNewBadges({
                   ...prev,
                   coins: prev.coins + (grantReward ? rewardCoins : 0),
                   collectedTriviaIds: nextCollected,
@@ -888,7 +896,7 @@ export function App() {
                         stage: nextPetStage,
                       }
                     : prev.petState,
-                };
+                });
               });
             }}
             onMakeupCheckin={(dateKey, costCoins, useCard) => {
@@ -1037,10 +1045,10 @@ export function App() {
           setProgress((prev) => {
             const list = prev.collectedTriviaIds ?? [];
             if (list.includes(cardId)) return prev;
-            return {
+            return applyNewBadges({
               ...prev,
               collectedTriviaIds: [...list, cardId],
-            };
+            });
           });
         }}
         onAwardDuoCoins={actions.handleRecordDuoMatch}

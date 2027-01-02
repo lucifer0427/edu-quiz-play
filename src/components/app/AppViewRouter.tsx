@@ -317,6 +317,13 @@ export function AppViewRouter({
           fsrsCards={progress.fsrsCards}
           equippedCosmetics={progress.equippedCosmetics}
           petExp={progress.petState?.exp ?? 0}
+          openingBuffFirstStrike2x={Boolean(
+            activeBattle.mode === 'stage' &&
+              activeAdventureRun?.buffs.includes('armor_break_2x'),
+          )}
+          initialShieldBonus={
+            activeBattle.mode === 'stage' ? (activeAdventureRun?.shield ?? 0) : 0
+          }
           onScheduleRetry24h={onScheduleRetry24h}
           onToggleFocusMode={onToggleFocusMode}
           onToggleSpeechSlow={onToggleSpeechSlow}

@@ -1030,14 +1030,7 @@ export function normalizeProgress(
           ),
         )
       : undefined,
-    activeAdventureRun:
-      parsed.activeAdventureRun &&
-      typeof parsed.activeAdventureRun === 'object' &&
-      !Array.isArray(parsed.activeAdventureRun) &&
-      typeof (parsed.activeAdventureRun as { stageId?: unknown }).stageId === 'string' &&
-      Array.isArray((parsed.activeAdventureRun as { nodes?: unknown }).nodes)
-        ? (parsed.activeAdventureRun as PlayerProgress['activeAdventureRun'])
-        : undefined,
+    activeAdventureRun: validateImportedAdventureRun(parsed.activeAdventureRun),
     bountyClearedCount: nonNegativeInt(parsed.bountyClearedCount, 0),
     unlockedWeeklyBossIds: Array.isArray(parsed.unlockedWeeklyBossIds)
       ? Array.from(
@@ -1049,6 +1042,106 @@ export function normalizeProgress(
           ),
         )
       : undefined,
+  };
+}
+
+const VALID_ADVENTURE_NODE_TYPES = new Set([
+  'monument',
+  'battle',
+  'puzzle_chest',
+  'event',
+  'campfire',
+  'boss',
+]);
+const VALID_ADVENTURE_BUFFS = new Set([
+  'armor_break_2x',
+  'bonus_coins_15',
+  'campfire_shield_2',
+]);
+
+function validateImportedAdventureRun(
+  raw: unknown,
+): PlayerProgress['activeAdventureRun'] {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+  const obj = raw as Record<string, unknown>;
+  if (
+    typeof obj.stageId !== 'string' ||
+    !isSafeObjectKey(obj.stageId) ||
+    !Array.isArray(obj.nodes) ||
+    obj.nodes.length === 0 ||
+    obj.nodes.length > 10
+  ) {
+    return undefined;
+  }
+  const nodes = [];
+  for (let i = 0; i < obj.nodes.length; i += 1) {
+    const n = obj.nodes[i] as Record<string, unknown> | null;
+    if (
+      !n ||
+      typeof n !== 'object' ||
+      typeof n.type !== 'string' ||
+      !VALID_ADVENTURE_NODE_TYPES.has(n.type) ||
+      typeof n.label !== 'string' ||
+      typeof n.description !== 'string'
+    ) {
+      return undefined;
+    }
+    nodes.push({
+      index: i,
+      type: n.type as NonNullable<PlayerProgress['activeAdventureRun']>['nodes'][number]['type'],
+      label: n.label.slice(0, 40),
+      description: n.description.slice(0, 120),
+      cleared: Boolean(n.cleared),
+      unlocked: Boolean(n.unlocked),
+      questionOffset:
+        typeof n.questionOffset === 'number' && Number.isFinite(n.questionOffset) && n.questionOffset >= 0
+          ? Math.floor(n.questionOffset)
+          : undefined,
+      questionCount:
+        typeof n.questionCount === 'number' && Number.isFinite(n.questionCount) && n.questionCount >= 1
+          ? Math.min(50, Math.floor(n.questionCount))
+          : undefined,
+      eventId: typeof n.eventId === 'string' && isSafeObjectKey(n.eventId) ? n.eventId : undefined,
+      triviaCardId:
+        typeof n.triviaCardId === 'string' && isSafeObjectKey(n.triviaCardId)
+          ? n.triviaCardId
+          : undefined,
+    });
+  }
+  const maxHearts = Math.max(1, Math.min(5, nonNegativeInt(obj.maxHearts, 3)));
+  const hearts = Math.max(1, Math.min(maxHearts, nonNegativeInt(obj.hearts, maxHearts)));
+  const shield = Math.min(2, nonNegativeInt(obj.shield, 0));
+  const buffs = Array.isArray(obj.buffs)
+    ? Array.from(
+        new Set(
+          obj.buffs.filter(
+            (b): b is NonNullable<PlayerProgress['activeAdventureRun']>['buffs'][number] =>
+              typeof b === 'string' && VALID_ADVENTURE_BUFFS.has(b),
+          ),
+        ),
+      )
+    : [];
+  return {
+    runId:
+      typeof obj.runId === 'string' && obj.runId.trim() !== ''
+        ? obj.runId.slice(0, 80)
+        : `run-${obj.stageId}`,
+    stageId: obj.stageId,
+    stageTitle:
+      typeof obj.stageTitle === 'string' ? obj.stageTitle.slice(0, 60) : obj.stageId,
+    seed: typeof obj.seed === 'number' && Number.isFinite(obj.seed) ? Math.floor(Math.abs(obj.seed)) : 0,
+    currentNodeIndex: Math.min(nodes.length - 1, nonNegativeInt(obj.currentNodeIndex, 0)),
+    nodes,
+    hearts,
+    maxHearts,
+    shield,
+    buffs,
+    coinsEarned: Math.min(999, nonNegativeInt(obj.coinsEarned, 0)),
+    startedAt:
+      typeof obj.startedAt === 'string' && !Number.isNaN(Date.parse(obj.startedAt))
+        ? obj.startedAt
+        : new Date().toISOString(),
+    completed: Boolean(obj.completed),
   };
 }
 

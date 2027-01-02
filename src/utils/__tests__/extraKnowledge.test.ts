@@ -59,4 +59,18 @@ describe('extraKnowledge dataset & helpers', () => {
       ),
     ).toBe(true);
   });
+
+  it('maintains balanced answerIndex distribution and zero simplified characters', () => {
+    const dist: Record<number, number> = { 0: 0, 1: 0, 2: 0 };
+    const simplifiedRe =
+      /[双学点东进隐为体国发实对关时这们经动过还样机现种当从头开问声车书电马鱼鸟龙鸡风飞饭饮馆岁气门间闻铁银铜锅钟乐习买亚产亲亿仅优会伟传伤伦侦侧侨俭债倾储儿兑党兰兴养兽写军农决况冻净减凑凭凯击凿刘则刚创删剂剑剧劝办务励劲劳势勋区医华协单卖卫厂厅历厉压厌厕厢厦厨县参变叙叠号叹吓吗吨听启呐呕员呛呜哑哗响唤啮啸喷丢内摆径]/;
+    for (const card of EXTRA_KNOWLEDGE_CARDS) {
+      dist[card.answerIndex] = (dist[card.answerIndex] ?? 0) + 1;
+      expect(JSON.stringify(card)).not.toMatch(simplifiedRe);
+      expect(new Set(card.options).size).toBe(card.options.length);
+    }
+    expect(dist[0]).toBe(16);
+    expect(dist[1]).toBe(16);
+    expect(dist[2]).toBe(16);
+  });
 });

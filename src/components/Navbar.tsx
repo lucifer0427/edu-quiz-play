@@ -19,6 +19,7 @@ import type {
   PlayerProgress,
 } from '../types/quiz';
 import { countDueWrongQuestions } from '../utils/fsrs';
+import { resolveHomeMode } from '../utils/homeMode';
 import { isBgmEnabled, playTap, toggleBgm } from '../utils/sound';
 import { getBackupReminderStatus, getLevelFromXp } from '../utils/storage';
 import { HeroSprite } from './GameSprites';
@@ -155,6 +156,23 @@ export function Navbar({
               </button>
             );
           })}
+          {onToggleHomeMode && !isFocusMode && (
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                setMobileNavOpen(false);
+                onToggleHomeMode();
+              }}
+              aria-label="切換冒險模式與自修模式"
+              className="flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-sm font-bold text-emerald-900 sm:hidden"
+            >
+              <Compass className="h-4 w-4 shrink-0" />
+              <span className="whitespace-nowrap">
+                {resolveHomeMode(progress) === 'adventure' ? '冒險模式' : '自修模式'}
+              </span>
+            </button>
+          )}
         </nav>
 
         <div className="order-2 flex items-center gap-1.5 sm:gap-2 lg:order-3">
@@ -231,7 +249,7 @@ export function Navbar({
               className="hidden min-h-[40px] shrink-0 items-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50 px-2.5 text-xs font-black text-emerald-900 transition hover:bg-emerald-100 sm:inline-flex"
             >
               <Compass className="h-3.5 w-3.5" />
-              <span>{progress.preferredHomeMode === 'adventure' ? '冒險模式' : '自修模式'}</span>
+              <span>{resolveHomeMode(progress) === 'adventure' ? '冒險模式' : '自修模式'}</span>
             </button>
           )}
 
