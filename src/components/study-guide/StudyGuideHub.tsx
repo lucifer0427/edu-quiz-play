@@ -166,6 +166,20 @@ export function StudyGuideHub({
     }
   }, [gradeSubjects, subjectId]);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const nextHash = buildStudyGuideHash({
+      grade,
+      semester,
+      subjectId,
+      unit: activeUnitId ?? undefined,
+      highlight: highlightNoteId ?? undefined,
+    });
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', nextHash);
+    }
+  }, [activeUnitId, grade, highlightNoteId, semester, subjectId]);
+
   const packKey = `${catalog.academicYear}-s${semester}-g${grade}-${subjectId}`;
 
   useEffect(() => {

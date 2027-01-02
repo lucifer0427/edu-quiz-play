@@ -107,6 +107,7 @@ export async function loadQuestionsForGrade(
 
   const pushUnique = (batch: Question[]) => {
     for (const q of batch) {
+      if (q.passage?.trim() || q.tags?.includes('reading-passage')) continue;
       const key = q.prompt.trim();
       if (!key || seenPrompts.has(key)) continue;
       seenPrompts.add(key);

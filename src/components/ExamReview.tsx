@@ -42,7 +42,7 @@ import type {
   SubjectId,
   WorkedExampleData,
 } from '../types/quiz';
-import { buildExamSprintSummary } from '../utils/examPlanner';
+import { buildExamSprintSummary, selectPresetStages } from '../utils/examPlanner';
 import { resolveStageQuestionsAsync } from '../utils/generators/registry';
 import { buildSubjectDiagnostics } from '../utils/learningDiagnostics';
 import { playTap } from '../utils/sound';
@@ -414,17 +414,9 @@ export function ExamReview({
       return;
     }
     const stages = quizPack.stages;
-    const half = Math.ceil(stages.length / 2);
     let nextIds: string[] = [];
-    if (preset === 'midterm') {
-      nextIds = stages.slice(0, half).map((s) => s.id);
-    } else if (preset === 'final') {
-      nextIds =
-        stages.length <= 1
-          ? stages.map((s) => s.id)
-          : stages.slice(half).map((s) => s.id);
-    } else if (preset === 'all') {
-      nextIds = stages.map((s) => s.id);
+    if (preset === 'midterm' || preset === 'final' || preset === 'all') {
+      nextIds = selectPresetStages(stages, preset).map((s) => s.id);
     } else {
       return;
     }

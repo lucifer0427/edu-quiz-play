@@ -170,7 +170,7 @@ describe('v42 Phase 1 upgrades', () => {
     expect(new Date(scheduled.dueAt).getTime() - now.getTime()).toBe(86_400_000);
   });
 
-  it('BattleArena auto-opens Hint 1 for stubborn wrongs, dims distractors on Hint 2, and offers 24h retry + papermorph link', () => {
+  it('BattleArena auto-opens Hint 1 for stubborn wrongs, keeps Hint 2 text-only until manual 50/50, and offers 24h retry + papermorph link', () => {
     const onScheduleRetry24h = vi.fn();
     render(
       <BattleArena
@@ -190,8 +190,14 @@ describe('v42 Phase 1 upgrades', () => {
     expect(screen.getByText(/頑固錯題階梯引導/)).toBeInTheDocument();
     expect(screen.getByText(/「平分」要使用除法/)).toBeInTheDocument();
 
-    // Advance to Hint 2 → auto-dims configured distractors [0, 3]
+    // Advance to Hint 2 → stays pure text clue without auto-eliminating options (v61 / V60 P3-1)
     fireEvent.click(screen.getByRole('button', { name: /再提示 \(剩 2 次\)/ }));
+    expect(screen.queryByText(/已協助淡化 2 個干擾選項/)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /3 片/ })).not.toBeDisabled();
+    expect(screen.getByRole('button', { name: /6 片/ })).not.toBeDisabled();
+
+    // Manual 50/50 button dims configured distractors [0, 3]
+    fireEvent.click(screen.getByRole('button', { name: '50/50 減壓' }));
     expect(screen.getByText(/已協助淡化 2 個干擾選項/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /3 片/ })).toBeDisabled();
     expect(screen.getByRole('button', { name: /6 片/ })).toBeDisabled();

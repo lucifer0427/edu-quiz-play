@@ -485,6 +485,8 @@ export function HanziPractice({
         outlineColor: '#cbd5e1',
         drawingColor: '#0284c7',
         drawingWidth: 16,
+        highlightColor: '#0284c7',
+        strokeHighlightSpeed: 1.5,
         showHintAfterMisses: stageMode === 'trace' ? 2 : 3,
         highlightOnComplete: true,
         onLoadCharDataError: () => {
@@ -508,12 +510,20 @@ export function HanziPractice({
       } else {
         void writer.quiz({
           onMistake: (strokeData) => {
+            const misses = typeof strokeData?.mistakesOnStroke === 'number' ? strokeData.mistakesOnStroke : 1;
             setStatusMessage(
               resolveHanziMistakeMessage(
                 strokeData?.mistakesOnStroke,
                 hintThreshold,
               ),
             );
+            if (misses >= hintThreshold && typeof strokeData?.strokeNum === 'number') {
+              try {
+                writer.highlightStroke(strokeData.strokeNum);
+              } catch {
+                // Ignore if hanzi-writer animation is tearing down
+              }
+            }
           },
           onCorrectStroke: () => {
             setHasDrawnStroke(true);

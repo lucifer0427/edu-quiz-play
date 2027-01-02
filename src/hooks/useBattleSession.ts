@@ -566,17 +566,8 @@ export function useBattleSession({
   const handleRevealNextHint = useCallback(() => {
     playTap();
     hintUsedRef.current = true;
-    setHintLevel((prev) => {
-      const next = prev < 3 ? ((prev + 1) as 0 | 1 | 2 | 3) : 3;
-      if (next === 2 && currentQuestion) {
-        const autoElim = resolveHintEliminatedIndices(currentQuestion, isLowerGrade ? 1 : 2);
-        setManualEliminatedIndices((existing) =>
-          existing.length > 0 ? existing : autoElim,
-        );
-      }
-      return next;
-    });
-  }, [currentQuestion, isLowerGrade]);
+    setHintLevel((prev) => (prev < 3 ? ((prev + 1) as 0 | 1 | 2 | 3) : 3));
+  }, []);
 
   const markRetry24hScheduled = useCallback((questionId: string) => {
     setRetry24hScheduledIds((prev) => (prev.includes(questionId) ? prev : [...prev, questionId]));

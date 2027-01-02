@@ -504,23 +504,32 @@ export function LessonPlayer({
                   {speechSlowMode ? '語速：慢速' : '語速：標準'}
                 </button>
               )}
-              {!isInteractiveMode && onToggleAutoRead && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    playTap();
-                    onToggleAutoRead();
-                  }}
-                  aria-pressed={autoReadQuestion}
-                  className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs font-black transition ${
-                    autoReadQuestion
-                      ? 'border-emerald-300 bg-emerald-100 text-emerald-800'
-                      : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
-                  }`}
-                >
-                  {autoReadQuestion ? '自動朗讀中' : '自動朗讀'}
-                </button>
-              )}
+              {!isInteractiveMode && onToggleAutoRead && (() => {
+                const isLocalLesson = stage.subjectId === 'minnan' || stage.subjectId === 'hakka';
+                return (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playTap();
+                      onToggleAutoRead();
+                    }}
+                    aria-pressed={isLocalLesson ? false : autoReadQuestion}
+                    className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs font-black transition ${
+                      isLocalLesson
+                        ? 'border-amber-300 bg-amber-50 text-amber-900'
+                        : autoReadQuestion
+                          ? 'border-emerald-300 bg-emerald-100 text-emerald-800'
+                          : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                    }`}
+                  >
+                    {isLocalLesson
+                      ? '本課已暫停自動朗讀'
+                      : autoReadQuestion
+                        ? '自動朗讀中'
+                        : '自動朗讀'}
+                  </button>
+                );
+              })()}
             </>
           )}
           {onChangeFontScale && (

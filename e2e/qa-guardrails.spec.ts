@@ -1087,5 +1087,55 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       tracker.dispose();
     }
   });
+
+  test('14. V60 回歸護欄：從重點頁進入客語／數學挑戰後撤退須精準回到原科目原單元', async ({
+    page,
+    baseURL,
+  }) => {
+    const origin = new URL(baseURL ?? 'http://127.0.0.1:4173').origin;
+    const tracker = attachHealthTracker(page, origin);
+    try {
+      await page.setViewportSize({ width: 1280, height: 800 });
+
+      // Hakka g5 s2 u1 -> start quiz -> answer 1 -> retreat -> still hakka u1
+      await page.goto('/#study-guide?grade=5&sem=2&subject=hakka&unit=115-s2-g5-hakka-u1', {
+        waitUntil: 'domcontentloaded',
+      });
+      await expect(page.getByText(/藝術摎文化/).first()).toBeVisible({ timeout: 10000 });
+      await page.getByRole('button', { name: /開始挑戰|直接測驗/ }).first().click();
+      await page.locator('section button.btn-3d').first().click({ timeout: 8000 });
+      await page.getByRole('button', { name: '撤退' }).click();
+      const confirmBtn = page.getByRole('button', { name: '確定撤退' });
+      await expect(confirmBtn).toBeVisible({ timeout: 5000 });
+      await confirmBtn.click();
+
+      await expect(page).toHaveURL(/subject=hakka/);
+      await expect(page).toHaveURL(/unit=115-s2-g5-hakka-u1/);
+      await expect(page.getByText(/藝術摎文化/).first()).toBeVisible({ timeout: 10000 });
+
+      // Math g6 s1 u1 -> start quiz -> answer 1 -> retreat -> still math u1
+      await page.goto('/#study-guide?grade=6&sem=1&subject=math&unit=115-s1-g6-math-u1', {
+        waitUntil: 'domcontentloaded',
+      });
+      await expect(page).toHaveURL(/subject=math/);
+      await expect(page.getByText(/最大公因數與最小公倍數/).first()).toBeVisible({ timeout: 10000 });
+      const mathStart = page.getByRole('button', { name: /開始挑戰|直接測驗/ }).first();
+      await expect(mathStart).toBeVisible({ timeout: 10000 });
+      await mathStart.click();
+      await page.locator('section button.btn-3d').first().click({ timeout: 8000 });
+      await page.getByRole('button', { name: '撤退' }).click();
+      const confirmBtn2 = page.getByRole('button', { name: '確定撤退' });
+      await expect(confirmBtn2).toBeVisible({ timeout: 5000 });
+      await confirmBtn2.click();
+
+      await expect(page).toHaveURL(/subject=math/);
+      await expect(page).toHaveURL(/unit=115-s1-g6-math-u1/);
+      await expect(page.getByText(/最大公因數與最小公倍數/).first()).toBeVisible({ timeout: 10000 });
+
+      expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
+    } finally {
+      tracker.dispose();
+    }
+  });
 });
 

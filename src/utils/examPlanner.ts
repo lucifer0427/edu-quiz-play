@@ -111,6 +111,32 @@ export function selectPresetStages(
     if (matched.length > 0) return matched;
   }
   if (stages.length <= 1) return stages;
+  const distinctUnits = Array.from(
+    new Set(
+      stages
+        .map((s) => s.curriculum?.unitNo)
+        .filter((u): u is number => typeof u === 'number' && Number.isFinite(u)),
+    ),
+  ).sort((a, b) => a - b);
+  if (distinctUnits.length >= 3) {
+    // Keep odd 5-unit courses balanced by thematic semester break (e.g. U1–U2 vs U3–U5)
+    const cutCount =
+      distinctUnits.length >= 5
+        ? Math.floor(distinctUnits.length / 2)
+        : Math.ceil(distinctUnits.length / 2);
+    const midtermUnits = new Set(distinctUnits.slice(0, cutCount));
+    const midtermStages = stages.filter(
+      (s) => s.curriculum?.unitNo !== undefined && midtermUnits.has(s.curriculum.unitNo),
+    );
+    const finalStages = stages.filter(
+      (s) => s.curriculum?.unitNo === undefined || !midtermUnits.has(s.curriculum.unitNo),
+    );
+    if (midtermStages.length > 0 && finalStages.length > 0) {
+      if (preset === 'midterm') return midtermStages;
+      if (preset === 'final') return finalStages;
+      return stages;
+    }
+  }
   const half = Math.ceil(stages.length / 2);
   if (preset === 'midterm') return stages.slice(0, half);
   if (preset === 'final') return stages.slice(half);
