@@ -1,0 +1,124 @@
+[
+  {
+    "id": "ev-blue-magpie",
+    "title": "臺灣藍鵲的樹梢暗號",
+    "icon": "🐦",
+    "prompt": "樹梢上一群臺灣藍鵲正在合作趕走松鼠，牠們留下一根閃亮的藍色羽毛給你。",
+    "triviaCardId": "ek-nat-03",
+    "choices": [
+      {
+        "label": "輕輕吹哨道謝，收下羽毛當護身符",
+        "outcomeText": "藍鵲點點頭！牠的哥哥姊姊也送你 1 層「羽毛護盾」。",
+        "grantShield": 1,
+        "rewardCoins": 10
+      },
+      {
+        "label": "在樹下安靜觀察，記下家族合作秘密",
+        "outcomeText": "你學到一個好棒的自然知識，獲得 +15 金幣鼓勵！",
+        "rewardCoins": 15
+      }
+    ]
+  },
+  {
+    "id": "ev-black-bear",
+    "title": "山徑上的白色 V 字足跡",
+    "icon": "🐻",
+    "prompt": "你在迷霧森林邊看見遠方有臺灣黑熊留下的腳印與堅果殼。",
+    "triviaCardId": "ek-nat-01",
+    "choices": [
+      {
+        "label": "保持安靜距離、慢慢繞道尊重野生動物",
+        "outcomeText": "山神稱讚你的保育精神，回復 1 顆愛心並獲得 +10 金幣。",
+        "healHearts": 1,
+        "rewardCoins": 10
+      },
+      {
+        "label": "把掉在地上的垃圾撿回背包帶下山",
+        "outcomeText": "無痕山林超讚！獲得「額外金幣祝福 +15」。",
+        "grantBuff": "bonus_coins_15",
+        "rewardCoins": 10
+      }
+    ]
+  },
+  {
+    "id": "ev-turtle-beach",
+    "title": "月光沙灘與海龜巡守隊",
+    "icon": "🐢",
+    "prompt": "海邊志工阿姨請你幫忙把路邊飄落的小塑膠袋撿起來。",
+    "triviaCardId": "ek-nat-07",
+    "choices": [
+      {
+        "label": "立刻彎腰撿起，守護綠蠵龜的家",
+        "outcomeText": "沙灘變乾淨囉！志工送你 1 層護盾與 +15 金幣。",
+        "grantShield": 1,
+        "rewardCoins": 15
+      },
+      {
+        "label": "一起記住友善賞龜守則並分享給阿福",
+        "outcomeText": "知識就是力量！你獲得破防祝福（下一戰首擊 2x）。",
+        "grantBuff": "armor_break_2x"
+      }
+    ]
+  },
+  {
+    "id": "ev-starry-night",
+    "title": "玉山北峰的星空望遠鏡",
+    "icon": "🔭",
+    "prompt": "山屋管理員借你用望遠鏡看夜空，你一眼就找到了亮晶晶的火星！",
+    "triviaCardId": "ek-sci-04",
+    "choices": [
+      {
+        "label": "仔細記錄星星位置，當個小小天文學家",
+        "outcomeText": "你的專注力爆表！獲得「破防祝福（下一戰首擊 2x）」。",
+        "grantBuff": "armor_break_2x",
+        "rewardCoins": 10
+      },
+      {
+        "label": "泡杯溫熱開水暖暖身子再繼續前進",
+        "outcomeText": "精神滿滿！回復 1 顆愛心。",
+        "healHearts": 1
+      }
+    ]
+  },
+  {
+    "id": "ev-eq-drill",
+    "title": "部落防災小營長考驗",
+    "icon": "⛑️",
+    "prompt": "村口喇叭響起防災演習信號，阿福緊張地問你該先躲哪裡？",
+    "triviaCardId": "ek-aid-01",
+    "choices": [
+      {
+        "label": "帶阿福「趴下、掩護、穩住」躲進堅固桌下",
+        "outcomeText": "動作又快又標準！村長送你 1 層護盾和 +15 金幣。",
+        "grantShield": 1,
+        "rewardCoins": 15
+      },
+      {
+        "label": "先檢查身邊的避難包裡有沒有水和哨子",
+        "outcomeText": "有備無患最安心！回復 1 顆愛心並獲得 +10 金幣。",
+        "healHearts": 1,
+        "rewardCoins": 10
+      }
+    ]
+  },
+  {
+    "id": "ev-165-shield",
+    "title": "神秘傳訊與防詐暗號",
+    "icon": "🛡️",
+    "prompt": "森林裡飛來一隻假貓頭鷹，說「輸入密碼就送你十箱金幣！」",
+    "triviaCardId": "ek-fin-04",
+    "choices": [
+      {
+        "label": "立刻拒絕不給密碼，並提醒阿福打 165 查證",
+        "outcomeText": "成功識破釣魚陷阱！獲得 +20 金幣防詐獎勵。",
+        "rewardCoins": 20
+      },
+      {
+        "label": "冷靜畫下可疑信件交給大人處理",
+        "outcomeText": "機警又冷靜！獲得 1 層護盾與 +10 金幣。",
+        "grantShield": 1,
+        "rewardCoins": 10
+      }
+    ]
+  }
+]

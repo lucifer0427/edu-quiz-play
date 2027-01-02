@@ -1,4 +1,4 @@
-import { BookMarked, BookOpen, PenTool, Play, Sparkles, Star, Swords, Zap } from 'lucide-react';
+import { BookMarked, BookOpen, Compass, PenTool, Play, Sparkles, Star, Swords, Zap } from 'lucide-react';
 import { resolveInteractiveExplainer } from '../data/curriculum/papermorphManifest';
 import { SUBJECT_META } from '../data/subjects';
 import type { LessonScript } from '../types/lesson';
@@ -29,7 +29,9 @@ export interface StageCardProps {
   studyGuideRead?: boolean;
   mastery?: UnitMasteryResult;
   gradeContextLabel?: string;
+  preferredHomeMode?: 'adventure' | 'study';
   onStartStage: (stage: Stage) => void;
+  onStartAdventurePath?: (stage: Stage) => void;
   onStartLesson?: (lesson: LessonScript, stage: Stage) => void;
   onOpenStudyGuide?: (stage: Stage) => void;
   onPracticeHanzi?: (stage: Stage) => void;
@@ -45,7 +47,9 @@ export function StageCard({
   studyGuideRead = false,
   mastery,
   gradeContextLabel,
+  preferredHomeMode = 'study',
   onStartStage,
+  onStartAdventurePath,
   onStartLesson,
   onOpenStudyGuide,
   onPracticeHanzi,
@@ -216,10 +220,28 @@ export function StageCard({
                 <BookOpen className="h-3.5 w-3.5" />
                 <span>{earnedStars === 0 ? '先學觀念' : '複習觀念'}</span>
               </button>
+              {onStartAdventurePath && (
+                <button
+                  type="button"
+                  onClick={() => onStartAdventurePath(stage)}
+                  className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-black transition ${
+                    preferredHomeMode === 'adventure'
+                      ? 'bg-[var(--brand-primary,#d97706)] text-sm text-white shadow-xs hover:bg-[var(--brand-primary-hover,#b45309)]'
+                      : 'border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
+                  }`}
+                >
+                  <Compass className="h-3.5 w-3.5" />
+                  <span>進入探險路徑</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => onStartStage(stage)}
-                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-[var(--brand-primary,#d97706)] px-4 py-2 text-sm font-black text-white shadow-xs transition hover:bg-[var(--brand-primary-hover,#b45309)]"
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-black transition ${
+                  preferredHomeMode === 'adventure' && onStartAdventurePath
+                    ? 'border border-[var(--border-subtle,#e5e0d5)] bg-white text-slate-700 hover:bg-slate-50'
+                    : 'bg-[var(--brand-primary,#d97706)] text-white shadow-xs hover:bg-[var(--brand-primary-hover,#b45309)]'
+                }`}
               >
                 {earnedStars === 0 ? (
                   <>
@@ -235,14 +257,26 @@ export function StageCard({
               </button>
             </>
           ) : (
-            <button
-              type="button"
-              onClick={() => onStartStage(stage)}
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-[var(--brand-primary,#d97706)] px-4 py-2 text-sm font-black text-white shadow-xs transition hover:bg-[var(--brand-primary-hover,#b45309)]"
-            >
-              <Play className="h-4 w-4 fill-white" />
-              <span>開始挑戰</span>
-            </button>
+            <>
+              {onStartAdventurePath && (
+                <button
+                  type="button"
+                  onClick={() => onStartAdventurePath(stage)}
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2 text-xs font-black text-emerald-900 transition hover:bg-emerald-100"
+                >
+                  <Compass className="h-3.5 w-3.5" />
+                  <span>進入探險路徑</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => onStartStage(stage)}
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-[var(--brand-primary,#d97706)] px-4 py-2 text-sm font-black text-white shadow-xs transition hover:bg-[var(--brand-primary-hover,#b45309)]"
+              >
+                <Play className="h-4 w-4 fill-white" />
+                <span>開始挑戰</span>
+              </button>
+            </>
           )}
         </div>
 

@@ -11,6 +11,7 @@ interface ClassicStageListProps {
   visibleClassicStages: Stage[];
   progress: PlayerProgress;
   onStartStage: (stage: Stage) => void;
+  onStartAdventurePath?: (stage: Stage) => void;
   onStartLesson?: (lesson: LessonScript, stage: Stage) => void;
   onOpenStudyGuide?: (stage: Stage) => void;
   onGoTeacher: () => void;
@@ -22,6 +23,7 @@ export function ClassicStageList({
   visibleClassicStages,
   progress,
   onStartStage,
+  onStartAdventurePath,
   onStartLesson,
   onOpenStudyGuide,
   onGoTeacher,
@@ -90,7 +92,9 @@ export function ClassicStageList({
                       isCuratedLesson={isCurated}
                       lessonCompleted={lessonCompleted}
                       mastery={mastery}
+                      preferredHomeMode={progress.preferredHomeMode}
                       onStartStage={onStartStage}
+                      onStartAdventurePath={onStartAdventurePath}
                       onStartLesson={onStartLesson}
                       onOpenStudyGuide={onOpenStudyGuide}
                     />

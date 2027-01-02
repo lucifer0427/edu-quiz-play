@@ -58,7 +58,7 @@ export function isSafeObjectKey(key: string): boolean {
 
 export function createDefaultProgress(): PlayerProgress {
   return {
-    schemaVersion: 3,
+    schemaVersion: 4,
     nickname: '小勇者',
     selectedAvatarId: 'hero-knight',
     unlockedAvatarIds: ['hero-knight'],
@@ -426,7 +426,7 @@ export function normalizeProgress(
     : [];
 
   return {
-    schemaVersion: 3,
+    schemaVersion: 4,
     nickname:
       typeof parsed.nickname === 'string' && parsed.nickname.trim() !== ''
         ? parsed.nickname.trim().slice(0, 20)
@@ -1015,6 +1015,40 @@ export function normalizeProgress(
       /^\d{4}-\d{2}-\d{2}$/.test(parsed.lastTriviaRewardDate)
         ? parsed.lastTriviaRewardDate
         : undefined,
+    preferredHomeMode:
+      parsed.preferredHomeMode === 'adventure' ||
+      parsed.preferredHomeMode === 'study'
+        ? parsed.preferredHomeMode
+        : undefined,
+    purifiedMonsterIds: Array.isArray(parsed.purifiedMonsterIds)
+      ? Array.from(
+          new Set(
+            parsed.purifiedMonsterIds.filter(
+              (id): id is string =>
+                typeof id === 'string' && isSafeObjectKey(id),
+            ),
+          ),
+        )
+      : undefined,
+    activeAdventureRun:
+      parsed.activeAdventureRun &&
+      typeof parsed.activeAdventureRun === 'object' &&
+      !Array.isArray(parsed.activeAdventureRun) &&
+      typeof (parsed.activeAdventureRun as { stageId?: unknown }).stageId === 'string' &&
+      Array.isArray((parsed.activeAdventureRun as { nodes?: unknown }).nodes)
+        ? (parsed.activeAdventureRun as PlayerProgress['activeAdventureRun'])
+        : undefined,
+    bountyClearedCount: nonNegativeInt(parsed.bountyClearedCount, 0),
+    unlockedWeeklyBossIds: Array.isArray(parsed.unlockedWeeklyBossIds)
+      ? Array.from(
+          new Set(
+            parsed.unlockedWeeklyBossIds.filter(
+              (id): id is string =>
+                typeof id === 'string' && isSafeObjectKey(id),
+            ),
+          ),
+        )
+      : undefined,
   };
 }
 
@@ -1292,6 +1326,11 @@ export function mergePlayerProgress(
           ? local.lastTriviaRewardDate
           : incoming.lastTriviaRewardDate
         : local.lastTriviaRewardDate ?? incoming.lastTriviaRewardDate,
+    preferredHomeMode: local.preferredHomeMode ?? incoming.preferredHomeMode,
+    purifiedMonsterIds: union(local.purifiedMonsterIds, incoming.purifiedMonsterIds),
+    activeAdventureRun: local.activeAdventureRun ?? incoming.activeAdventureRun,
+    bountyClearedCount: Math.max(local.bountyClearedCount ?? 0, incoming.bountyClearedCount ?? 0),
+    unlockedWeeklyBossIds: union(local.unlockedWeeklyBossIds, incoming.unlockedWeeklyBossIds),
     makeupCheckinDates: union(local.makeupCheckinDates, incoming.makeupCheckinDates),
     claimedDailyTaskIds:
       Object.keys(claimedDailyTaskIds).length > 0 ? claimedDailyTaskIds : undefined,

@@ -67,7 +67,7 @@ const v2BackupPayload = JSON.stringify({
 const importedWrapped = parseImportedProgressJson(v2BackupPayload);
 assert.equal(importedWrapped.ok, true);
 if (importedWrapped.ok) {
-  assert.equal(importedWrapped.progress.schemaVersion, 3);
+  assert.equal(importedWrapped.progress.schemaVersion, 4);
   assert.equal(importedWrapped.progress.nickname, '小晴');
   assert.equal(importedWrapped.progress.xp, 420);
   assert.equal(importedWrapped.progress.speechRateMode, 'normal');

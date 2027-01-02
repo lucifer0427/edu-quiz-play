@@ -384,6 +384,16 @@ export interface PlayerProgress {
   collectedTriviaIds?: string[];
   /** 上次領取每日冷知識獎勵之日期（YYYY-MM-DD） */
   lastTriviaRewardDate?: string;
+  /** 首頁偏好模式：冒險模式或自修模式 */
+  preferredHomeMode?: 'adventure' | 'study';
+  /** 已淨化收服的守護獸 ID（3★ 或無錯題解鎖） */
+  purifiedMonsterIds?: string[];
+  /** 進行中的單元迷霧探險路徑快照 */
+  activeAdventureRun?: import('./adventure').AdventureRunState;
+  /** 完成 FSRS 迷霧懸賞次數 */
+  bountyClearedCount?: number;
+  /** 已擊敗之每週世界魔王週次 key（例如 2027-W01） */
+  unlockedWeeklyBossIds?: string[];
 }
 
 export interface LocalProfileMeta {

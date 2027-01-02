@@ -29,6 +29,7 @@ import { resolvePetStage, type CosmeticSlot } from './data/mascotCosmetics';
 import { useEyeCareTimer } from './hooks/useEyeCareTimer';
 import { useLearningActions } from './hooks/useLearningActions';
 import { useProfileStorage } from './hooks/useProfileStorage';
+import type { AdventureNode, AdventureRunState } from './types/adventure';
 import type { LessonScript } from './types/lesson';
 import type {
   ActiveTab,
@@ -39,6 +40,7 @@ import type {
   SubjectId,
 } from './types/quiz';
 import type { UnitStudyGuide } from './types/studyNote';
+import { applyNodeOutcome, generateUnitRun } from './utils/adventurePathEngine';
 import { BADGE_DEFINITIONS, type BadgeDefinition } from './utils/badges';
 import { getLocalDateKey, recomputeStudyStreak } from './utils/dailyStudy';
 import { resolveLessonForStage } from './utils/lessonSynthesizer';
@@ -73,6 +75,11 @@ export function App() {
   const [activeMockExam, setActiveMockExam] =
     useState<ActiveMockExamState | null>(null);
   const [activeLesson, setActiveLesson] = useState<ActiveLessonState | null>(null);
+  const [activeAdventure, setActiveAdventure] = useState<{
+    stage: Stage;
+    run: AdventureRunState;
+    battleNodeIndex?: number;
+  } | null>(null);
   const [sharedStage, setSharedStage] = useState<Stage | null>(() =>
     typeof window !== 'undefined'
       ? decodeCustomStageFromHash(window.location.hash)
@@ -649,7 +656,60 @@ export function App() {
             onUpdateMapFilter={actions.handleUpdateMapFilter}
             onUpdateDailyGoal={actions.handleUpdateDailyGoal}
             onReviewStageLesson={handleReviewStageLesson}
-            onFinishBattle={actions.handleFinishBattle}
+            onFinishBattle={(result) => {
+              actions.handleFinishBattle(result);
+              const updatedRun =
+                activeAdventure &&
+                typeof activeAdventure.battleNodeIndex === 'number'
+                  ? applyNodeOutcome(
+                      activeAdventure.run,
+                      activeAdventure.battleNodeIndex,
+                      {
+                        rewardCoins: result.coinsEarned,
+                        consumeBuff: 'armor_break_2x',
+                      },
+                    )
+                  : null;
+              if (activeAdventure && updatedRun) {
+                setActiveAdventure({
+                  ...activeAdventure,
+                  run: updatedRun,
+                  battleNodeIndex: undefined,
+                });
+              }
+              setProgress((prev) => {
+                let next = prev;
+                if (
+                  result.battleMode === 'stage' &&
+                  (result.stars >= 3 || result.wrongQuestions.length === 0)
+                ) {
+                  const mId = activeBattle?.stage.monsterId;
+                  if (mId && !(next.purifiedMonsterIds ?? []).includes(mId)) {
+                    next = {
+                      ...next,
+                      purifiedMonsterIds: [...(next.purifiedMonsterIds ?? []), mId],
+                    };
+                  }
+                }
+                if (
+                  result.battleMode === 'wrong-review' &&
+                  result.solvedWrongIds.length > 0
+                ) {
+                  next = {
+                    ...next,
+                    coins: next.coins + 15,
+                    bountyClearedCount: (next.bountyClearedCount ?? 0) + 1,
+                  };
+                }
+                if (updatedRun) {
+                  next = {
+                    ...next,
+                    activeAdventureRun: updatedRun.completed ? undefined : updatedRun,
+                  };
+                }
+                return next;
+              });
+            }}
             onRetreatWithWrongs={actions.handleRetreatWithWrongs}
             onScheduleRetry24h={actions.handleScheduleRetry24h}
             onFinishMockExam={actions.handleFinishMockExam}
@@ -848,6 +908,56 @@ export function App() {
                 };
               });
             }}
+            activeAdventureStage={activeAdventure?.stage ?? null}
+            activeAdventureRun={activeAdventure?.run ?? null}
+            onStartAdventurePath={(stage) => {
+              const saved = progress.activeAdventureRun;
+              const run =
+                saved && saved.stageId === stage.id && !saved.completed
+                  ? saved
+                  : generateUnitRun(stage);
+              setActiveAdventure({ stage, run });
+              setProgress((prev) => ({ ...prev, activeAdventureRun: run }));
+            }}
+            onUpdateAdventureRun={(nextRun, rewardCoinsDelta = 0) => {
+              setActiveAdventure((prev) =>
+                prev ? { ...prev, run: nextRun } : null,
+              );
+              setProgress((prev) => ({
+                ...prev,
+                coins: prev.coins + rewardCoinsDelta,
+                activeAdventureRun: nextRun.completed ? undefined : nextRun,
+              }));
+            }}
+            onOpenAdventureMonumentLesson={() => {
+              if (activeAdventure) {
+                void handleReviewStageLesson(activeAdventure.stage);
+              }
+            }}
+            onLaunchAdventureNodeBattle={(node: AdventureNode) => {
+              if (!activeAdventure) return;
+              const baseStage = activeAdventure.stage;
+              const offset = node.questionOffset ?? 0;
+              const count = node.questionCount ?? baseStage.questions.length;
+              const slicedQuestions =
+                baseStage.questions.length > 0
+                  ? baseStage.questions.slice(offset, offset + count)
+                  : [];
+              const nodeStage: Stage =
+                slicedQuestions.length > 0
+                  ? {
+                      ...baseStage,
+                      title: `${baseStage.title} · ${node.label}`,
+                      questions: slicedQuestions,
+                    }
+                  : baseStage;
+              setActiveAdventure({
+                ...activeAdventure,
+                battleNodeIndex: node.index,
+              });
+              setActiveBattle({ stage: nodeStage, mode: 'stage' });
+            }}
+            onExitAdventurePath={() => setActiveAdventure(null)}
           />
         </main>
       </ErrorBoundary>

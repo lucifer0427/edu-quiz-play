@@ -28,6 +28,7 @@ interface WorldMapProps {
   profiles?: LocalProfileMeta[];
   activeProfileId?: string;
   onStartStage: (stage: Stage) => void;
+  onStartAdventurePath?: (stage: Stage) => void;
   onStartLesson?: (lesson: LessonScript, stage: Stage) => void;
   onOpenStudyGuide?: (stage: Stage) => void;
   onPracticeHanzi?: (stage: Stage) => void;
@@ -72,6 +73,7 @@ export function WorldMap({
   profiles,
   activeProfileId,
   onStartStage,
+  onStartAdventurePath,
   onStartLesson,
   onOpenStudyGuide,
   onPracticeHanzi,
@@ -289,6 +291,7 @@ export function WorldMap({
           visibleClassicStages={data.visibleClassicStages}
           progress={progress}
           onStartStage={onStartStage}
+          onStartAdventurePath={onStartAdventurePath}
           onStartLesson={onStartLesson}
           onOpenStudyGuide={onOpenStudyGuide}
           onGoTeacher={onGoTeacher}
@@ -312,6 +315,7 @@ export function WorldMap({
           }
           onPracticeStageSpelling={handlePracticeStageSpelling}
           onStartStage={onStartStage}
+          onStartAdventurePath={onStartAdventurePath}
           onStartLesson={onStartLesson}
           onOpenStudyGuide={onOpenStudyGuide}
           onPracticeHanzi={onPracticeHanzi}

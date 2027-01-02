@@ -36,6 +36,7 @@ interface CurriculumStageListProps {
   onOpenPackSpelling: (title: string, words: SpellingWordItem[]) => void;
   onPracticeStageSpelling: (stage: Stage) => void;
   onStartStage: (stage: Stage) => void;
+  onStartAdventurePath?: (stage: Stage) => void;
   onStartLesson?: (lesson: LessonScript, stage: Stage) => void;
   onOpenStudyGuide?: (stage: Stage) => void;
   onPracticeHanzi?: (stage: Stage) => void;
@@ -57,6 +58,7 @@ export function CurriculumStageList({
   onOpenPackSpelling,
   onPracticeStageSpelling,
   onStartStage,
+  onStartAdventurePath,
   onStartLesson,
   onOpenStudyGuide,
   onPracticeHanzi,
@@ -198,7 +200,9 @@ export function CurriculumStageList({
                   progress.readStudyGuideUnitIds?.includes(stage.id),
                 )}
                 mastery={mastery}
+                preferredHomeMode={progress.preferredHomeMode}
                 onStartStage={onStartStage}
+                onStartAdventurePath={onStartAdventurePath}
                 onStartLesson={onStartLesson}
                 onOpenStudyGuide={onOpenStudyGuide}
                 onPracticeHanzi={onPracticeHanzi}
@@ -270,7 +274,9 @@ export function CurriculumStageList({
                       progress.readStudyGuideUnitIds?.includes(stage.id),
                     )}
                     mastery={mastery}
+                    preferredHomeMode={progress.preferredHomeMode}
                     onStartStage={onStartStage}
+                    onStartAdventurePath={onStartAdventurePath}
                     onStartLesson={onStartLesson}
                     onOpenStudyGuide={onOpenStudyGuide}
                     onPracticeHanzi={onPracticeHanzi}

@@ -6,6 +6,7 @@ import { MascotCompanion } from '../MascotCompanion';
 import { ReviewHubHeader } from '../ReviewHubHeader';
 import { ToolkitHub } from '../ToolkitHub';
 import { WorldMap } from '../WorldMap';
+import type { AdventureNode, AdventureRunState } from '../../types/adventure';
 import type { LessonScript } from '../../types/lesson';
 import type {
   ActiveTab,
@@ -35,6 +36,11 @@ import type {
 
 const BattleArena = lazy(() =>
   import('../BattleArena').then((m) => ({ default: m.BattleArena })),
+);
+const AdventurePathView = lazy(() =>
+  import('../adventure/AdventurePathView').then((m) => ({
+    default: m.AdventurePathView,
+  })),
 );
 const MockExamArena = lazy(() => import('../MockExamArena'));
 const ExamReview = lazy(() => import('../ExamReview'));
@@ -151,6 +157,13 @@ interface AppViewRouterProps {
   onCompleteTrivia?: (cardId: string, rewardCoins: number, rewardExp: number, dateKey: string) => void;
   onMakeupCheckin?: (dateKey: string, costCoins: number, useCard: boolean) => void;
   onOpenInteractivePractice?: () => void;
+  activeAdventureStage?: Stage | null;
+  activeAdventureRun?: AdventureRunState | null;
+  onStartAdventurePath?: (stage: Stage) => void;
+  onUpdateAdventureRun?: (nextRun: AdventureRunState, rewardCoinsDelta?: number) => void;
+  onOpenAdventureMonumentLesson?: () => void;
+  onLaunchAdventureNodeBattle?: (node: AdventureNode) => void;
+  onExitAdventurePath?: () => void;
 }
 
 export function AppViewRouter({
@@ -224,6 +237,13 @@ export function AppViewRouter({
   onCompleteTrivia,
   onMakeupCheckin,
   onOpenInteractivePractice,
+  activeAdventureStage,
+  activeAdventureRun,
+  onStartAdventurePath,
+  onUpdateAdventureRun,
+  onOpenAdventureMonumentLesson,
+  onLaunchAdventureNodeBattle,
+  onExitAdventurePath,
 }: AppViewRouterProps) {
   const resolveZhuyinEnabled = (stage: Stage) =>
     progress.showZhuyin !== undefined
@@ -368,6 +388,33 @@ export function AppViewRouter({
     );
   }
 
+  if (activeAdventureStage && activeAdventureRun && onUpdateAdventureRun && onLaunchAdventureNodeBattle && onExitAdventurePath) {
+    return (
+      <Suspense fallback={<PageSkeleton label="正在展開迷霧探險路徑..." />}>
+        <AdventurePathView
+          stage={activeAdventureStage}
+          run={activeAdventureRun}
+          dueWrongCount={countDueWrongQuestions(progress)}
+          showZhuyin={resolveZhuyinEnabled(activeAdventureStage)}
+          onUpdateRun={onUpdateAdventureRun}
+          onOpenMonumentLesson={() => {
+            if (onOpenAdventureMonumentLesson) {
+              onOpenAdventureMonumentLesson();
+            } else {
+              void onReviewStageLesson(activeAdventureStage);
+            }
+          }}
+          onLaunchNodeBattle={onLaunchAdventureNodeBattle}
+          onOpenWrongReviewForCampfire={() => {
+            onExitAdventurePath();
+            onSetActiveTab('wrong');
+          }}
+          onExit={onExitAdventurePath}
+        />
+      </Suspense>
+    );
+  }
+
   if (activeTab === 'map') {
     return (
       <WorldMap
@@ -378,6 +425,7 @@ export function AppViewRouter({
           playTap();
           onSetActiveBattle({ stage, mode: 'stage' });
         }}
+        onStartAdventurePath={onStartAdventurePath}
         onStartLesson={(lesson: LessonScript, stage: Stage) => {
           playTap();
           onSetActiveLesson({ lesson, stage });
