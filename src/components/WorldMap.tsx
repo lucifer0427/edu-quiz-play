@@ -10,6 +10,8 @@ import {
 } from '../utils/englishSpelling';
 import { playTap } from '../utils/sound';
 import { ActionFirstHero } from './world-map/ActionFirstHero';
+import { AdventureLobby } from './adventure/AdventureLobby';
+import { MonsterCodexModal } from './adventure/MonsterCodexModal';
 import { ClassicStageList } from './world-map/ClassicStageList';
 import { CurriculumFilterBar } from './world-map/CurriculumFilterBar';
 import { CurriculumStageList } from './world-map/CurriculumStageList';
@@ -44,6 +46,7 @@ interface WorldMapProps {
   onUpdateDailyGoal?: (goal: number) => void;
   onClaimDailyTask?: (taskId: string, rewardCoins: number) => void;
   onCompleteTrivia?: (cardId: string, rewardCoins: number, rewardExp: number, dateKey: string) => void;
+  onOpenEncyclopedia?: () => void;
   onMakeupCheckin?: (dateKey: string, costCoins: number, useCard: boolean) => void;
   onUpdatePreferences?: (
     patch: Partial<
@@ -88,6 +91,7 @@ export function WorldMap({
   onGoTeacher,
   onClaimDailyTask,
   onCompleteTrivia,
+  onOpenEncyclopedia,
   onMakeupCheckin,
   onUpdatePreferences,
   onUpdateMapFilter,
@@ -98,6 +102,7 @@ export function WorldMap({
   const [interactiveOnly, setInteractiveOnly] = useState(false);
   const [toolsDrawerOpen, setToolsDrawerOpen] = useState(false);
   const [familyWallExpanded, setFamilyWallExpanded] = useState(false);
+  const [codexOpen, setCodexOpen] = useState(false);
   const [localSimpleHome, setLocalSimpleHome] = useState<boolean | undefined>(
     undefined,
   );
@@ -105,6 +110,19 @@ export function WorldMap({
     title: string;
     words: SpellingWordItem[];
   } | null>(null);
+
+  const isBrandNewProfile =
+    Object.keys(progress.stageStars ?? {}).length === 0 && progress.totalAnswered === 0;
+  const explicitFullStudyHome =
+    data.isLowerGrade &&
+    (localSimpleHome === false || progress.lowerGradeSimpleHome === false);
+  const effectiveHomeMode: 'adventure' | 'study' =
+    progress.preferredHomeMode ??
+    (explicitFullStudyHome
+      ? 'study'
+      : data.activeGrade <= 4 || isBrandNewProfile
+        ? 'adventure'
+        : 'study');
 
   const handleUpdateMapFilter: WorldMapProps['onUpdateMapFilter'] = (patch) => {
     setInteractiveOnly(false);
@@ -165,6 +183,28 @@ export function WorldMap({
           onOpenWeeklyReport={onOpenWeeklyReport}
           onGoTeacher={onGoTeacher}
         />
+      ) : effectiveHomeMode === 'adventure' ? (
+        <AdventureLobby
+          progress={progress}
+          profiles={profiles ?? []}
+          activeProfileId={activeProfileId}
+          activeGrade={data.activeGrade}
+          dueWrongCount={data.dueWrongCount}
+          recommendedStage={data.recommendedNext?.stage ?? null}
+          onContinueAdventure={() => {
+            const target = data.recommendedNext?.stage;
+            if (target && onStartAdventurePath) {
+              onStartAdventurePath(target);
+            } else {
+              handleGoToCurriculum();
+            }
+          }}
+          onOpenCodex={() => setCodexOpen(true)}
+          onOpenDuoMode={onOpenDuoMode}
+          onOpenWrongBook={onGoWrongBook}
+          onOpenEncyclopedia={() => onOpenEncyclopedia?.()}
+          onCompleteTrivia={onCompleteTrivia}
+        />
       ) : (
         <>
           <ActionFirstHero
@@ -208,6 +248,7 @@ export function WorldMap({
               collectedTriviaIds={progress.collectedTriviaIds}
               lastTriviaRewardDate={progress.lastTriviaRewardDate}
               onCompleteTrivia={onCompleteTrivia}
+              onOpenEncyclopedia={onOpenEncyclopedia}
             />
           )}
 
@@ -347,6 +388,11 @@ export function WorldMap({
           />
         </Suspense>
       )}
+      <MonsterCodexModal
+        open={codexOpen}
+        purifiedMonsterIds={progress.purifiedMonsterIds}
+        onClose={() => setCodexOpen(false)}
+      />
     </div>
   );
 }

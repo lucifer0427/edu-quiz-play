@@ -219,6 +219,12 @@ export function BattleFeedbackPanel({
           <p className="text-sm leading-relaxed font-medium text-slate-700">
             {currentQuestion.explanation}
           </p>
+          {!isAnswerCorrect && !focusMode && (
+            <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-amber-100/90 px-3 py-1 text-xs font-black text-amber-900">
+              <span aria-hidden="true">🌫️</span>
+              <span>迷霧小怪逃進記憶樹森林了！到懸賞公告討伐可領 +15 金幣</span>
+            </p>
+          )}
           <div className="mt-2 flex flex-wrap items-center gap-2">
             {renderAudioControl()}
             {!isAnswerCorrect && stageSubjectId !== 'custom' && (

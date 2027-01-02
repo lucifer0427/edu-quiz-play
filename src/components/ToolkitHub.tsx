@@ -1,26 +1,44 @@
-import { Gamepad2, PenTool, ShoppingBag, Swords, Wrench, Zap } from 'lucide-react';
+import { BookOpen, Gamepad2, PenTool, ShoppingBag, Swords, Wrench, Zap } from 'lucide-react';
 import { playTap } from '../utils/sound';
 
 interface ToolkitHubProps {
   coins: number;
   focusMode?: boolean;
+  collectedTriviaCount?: number;
   onOpenHanzi: () => void;
   onOpenMathTools: () => void;
   onOpenDuoMode: () => void;
   onOpenShop: () => void;
   onOpenInteractivePractice?: () => void;
+  onOpenEncyclopedia?: () => void;
 }
 
 export function ToolkitHub({
   coins,
   focusMode = false,
+  collectedTriviaCount = 0,
   onOpenHanzi,
   onOpenMathTools,
   onOpenDuoMode,
   onOpenShop,
   onOpenInteractivePractice,
+  onOpenEncyclopedia,
 }: ToolkitHubProps) {
   const cards = [
+    ...(onOpenEncyclopedia
+      ? [
+          {
+            id: 'encyclopedia',
+            title: '課外知識百科館',
+            description: `已收錄 ${collectedTriviaCount} / 48 則臺灣生態、太空科學、地理文化、防詐理財、成語故事與防災急救冷知識！零壓力純探索。`,
+            cta: '翻閱百科',
+            icon: BookOpen,
+            topBar: 'bg-emerald-600',
+            iconBg: 'bg-emerald-100 text-emerald-800',
+            onClick: onOpenEncyclopedia,
+          },
+        ]
+      : []),
     ...(onOpenInteractivePractice
       ? [
           {

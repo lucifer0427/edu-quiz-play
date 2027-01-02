@@ -80,6 +80,7 @@ export function App() {
     run: AdventureRunState;
     battleNodeIndex?: number;
   } | null>(null);
+  const [encyclopediaOpen, setEncyclopediaOpen] = useState(false);
   const [sharedStage, setSharedStage] = useState<Stage | null>(() =>
     typeof window !== 'undefined'
       ? decodeCustomStageFromHash(window.location.hash)
@@ -544,6 +545,17 @@ export function App() {
         }}
         onToggleSound={actions.handleToggleSound}
         onToggleFocusMode={actions.handleToggleFocusMode}
+        onToggleHomeMode={() => {
+          setProgress((prev) => {
+            const current =
+              prev.preferredHomeMode ??
+              ((prev.selectedGrade ?? 5) <= 4 ? 'adventure' : 'study');
+            return {
+              ...prev,
+              preferredHomeMode: current === 'adventure' ? 'study' : 'adventure',
+            };
+          });
+        }}
         onSwitchProfile={handleSwitchProfile}
         onCreateProfile={handleCreateProfile}
         onDeleteProfile={handleDeleteProfile}
@@ -958,6 +970,7 @@ export function App() {
               setActiveBattle({ stage: nodeStage, mode: 'stage' });
             }}
             onExitAdventurePath={() => setActiveAdventure(null)}
+            onOpenEncyclopedia={() => setEncyclopediaOpen(true)}
           />
         </main>
       </ErrorBoundary>
@@ -1008,6 +1021,28 @@ export function App() {
           setProfileSelectorOpen(false);
         }}
         onAwardCoins={actions.handleAwardCoins}
+        onWeeklyBossDefeated={(weekKey) => {
+          setProgress((prev) => {
+            const list = prev.unlockedWeeklyBossIds ?? [];
+            if (list.includes(weekKey)) return prev;
+            return {
+              ...prev,
+              unlockedWeeklyBossIds: [...list, weekKey],
+            };
+          });
+        }}
+        encyclopediaOpen={encyclopediaOpen}
+        onCloseEncyclopedia={() => setEncyclopediaOpen(false)}
+        onCollectTrivia={(cardId) => {
+          setProgress((prev) => {
+            const list = prev.collectedTriviaIds ?? [];
+            if (list.includes(cardId)) return prev;
+            return {
+              ...prev,
+              collectedTriviaIds: [...list, cardId],
+            };
+          });
+        }}
         onAwardDuoCoins={actions.handleRecordDuoMatch}
       />
 

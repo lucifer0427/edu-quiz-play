@@ -4,6 +4,11 @@ import type { Grade, LocalProfileMeta, PlayerProgress } from '../../types/quiz';
 import type { CertificateState } from './appTypes';
 
 const EyeCareModal = lazy(() => import('../EyeCareModal'));
+const KnowledgeEncyclopediaModal = lazy(() =>
+  import('../knowledge/KnowledgeEncyclopediaModal').then((m) => ({
+    default: m.KnowledgeEncyclopediaModal,
+  })),
+);
 const MathToolsModal = lazy(() => import('../MathToolsModal'));
 const ParentWeeklyReportModal = lazy(() => import('../ParentWeeklyReportModal'));
 const ProfileSelectorModal = lazy(() => import('../ProfileSelectorModal'));
@@ -33,6 +38,10 @@ interface AppModalManagerProps {
   onCloseProfileSelector: () => void;
   onAwardCoins: (amount: number) => void;
   onAwardDuoCoins?: (amount: number) => void;
+  onWeeklyBossDefeated?: (weekKey: string) => void;
+  encyclopediaOpen?: boolean;
+  onCloseEncyclopedia?: () => void;
+  onCollectTrivia?: (cardId: string) => void;
 }
 
 export function AppModalManager({
@@ -59,6 +68,10 @@ export function AppModalManager({
   onCloseProfileSelector,
   onAwardCoins,
   onAwardDuoCoins,
+  onWeeklyBossDefeated,
+  encyclopediaOpen = false,
+  onCloseEncyclopedia,
+  onCollectTrivia,
 }: AppModalManagerProps) {
   return (
     <>
@@ -72,7 +85,7 @@ export function AppModalManager({
 
       <Suspense
         fallback={
-          duoOpen || mathToolsOpen || weeklyReportOpen || eyeCareOpen ? (
+          duoOpen || mathToolsOpen || weeklyReportOpen || eyeCareOpen || encyclopediaOpen ? (
             <div
               role="status"
               aria-live="polite"
@@ -87,7 +100,9 @@ export function AppModalManager({
                       ? '載入數學教具中⋯'
                       : weeklyReportOpen
                         ? '載入家長學習週報中⋯'
-                        : '載入護眼提醒中⋯'}
+                        : encyclopediaOpen
+                          ? '載入課外知識百科館中⋯'
+                          : '載入護眼提醒中⋯'}
                 </span>
               </div>
             </div>
@@ -122,6 +137,7 @@ export function AppModalManager({
               profiles.find((p) => (p.defaultGrade ?? 9) <= 2)?.nickname ?? '二寶'
             }
             onAwardCoins={onAwardDuoCoins ?? onAwardCoins}
+            onWeeklyBossDefeated={onWeeklyBossDefeated}
             onClose={onCloseDuo}
           />
         )}
@@ -149,6 +165,16 @@ export function AppModalManager({
             onSelectProfile={onSelectProfile}
             onCreateProfile={onCreateProfile}
             onClose={onCloseProfileSelector}
+          />
+        )}
+        {encyclopediaOpen && onCloseEncyclopedia && (
+          <KnowledgeEncyclopediaModal
+            open={encyclopediaOpen}
+            defaultGrade={progress.selectedGrade}
+            showZhuyin={Boolean(progress.showZhuyin)}
+            collectedTriviaIds={progress.collectedTriviaIds}
+            onCollectTrivia={onCollectTrivia}
+            onClose={onCloseEncyclopedia}
           />
         )}
       </Suspense>

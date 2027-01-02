@@ -2,6 +2,7 @@ import { ArrowLeft, Clock, FlipVertical2, Heart, Users, Zap } from 'lucide-react
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Grade, LocalProfileMeta, Question } from '../types/quiz';
 import { playBuzzer, playCorrect, playTap, playVictory, playWrong } from '../utils/sound';
+import { getWeeklyWorldBoss } from '../utils/weeklyBoss';
 import {
   DuoFinishedCard,
   DuoSpeedBuzzPanel,
@@ -31,6 +32,7 @@ interface SiblingDuoArenaProps {
   defaultNameB?: string;
   questionLoader?: (grade: Grade, subject: DuoSubject) => Promise<Question[]>;
   onAwardCoins: (coins: number) => void;
+  onWeeklyBossDefeated?: (weekKey: string) => void;
   onClose: () => void;
 }
 
@@ -43,8 +45,10 @@ export function SiblingDuoArena({
   defaultNameB = '二寶',
   questionLoader = loadQuestionsForGrade,
   onAwardCoins,
+  onWeeklyBossDefeated,
   onClose,
 }: SiblingDuoArenaProps) {
+  const { weekKey: weeklyBossKey, boss: weeklyBoss } = getWeeklyWorldBoss();
   const [phase, setPhase] = useState<'setup' | 'playing' | 'finished'>('setup');
   const [duoMode, setDuoMode] = useState<DuoMode>('coop');
   const [subject, setSubject] = useState<DuoSubject>('math');
@@ -124,9 +128,12 @@ export function SiblingDuoArena({
       setFinishedLeaderboard(updated);
       playVictory();
       onAwardCoins(coins);
+      if (duoMode === 'coop') {
+        onWeeklyBossDefeated?.(weeklyBossKey);
+      }
       setPhase('finished');
     },
-    [duoMode, nameA, nameB, onAwardCoins],
+    [duoMode, nameA, nameB, onAwardCoins, onWeeklyBossDefeated, weeklyBossKey],
   );
 
   const clearTimers = useCallback(() => {
@@ -656,9 +663,12 @@ export function SiblingDuoArena({
             <div className="flex items-center justify-between gap-3 rounded-2xl border-2 border-amber-300 bg-white px-4 py-2.5 shadow-sm">
               {duoMode === 'coop' ? (
                 <>
-                  <div className="flex items-center gap-2 text-sm font-black text-rose-600">
+                  <div className="flex flex-wrap items-center gap-2 text-sm font-black text-rose-600">
                     <Heart className="h-5 w-5 fill-rose-500 text-rose-500" />
-                    魔王血量：{bossHp} / 100
+                    <span className="rounded-lg bg-rose-100 px-2 py-0.5 text-xs font-black text-rose-800">
+                      本週魔王：{weeklyBoss.name}
+                    </span>
+                    <span>魔王血量：{bossHp} / 100</span>
                   </div>
                   <div className="h-3 flex-1 overflow-hidden rounded-full bg-rose-100">
                     <div

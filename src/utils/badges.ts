@@ -192,6 +192,36 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
     target: 1,
     getCurrent: (p) => Math.max(p.duoGamesPlayed ?? 0, p.duoWinsCount ?? 0),
   },
+  {
+    id: 'trivia-explorer',
+    category: 'exploration',
+    title: '好奇探索家',
+    description: '在課外知識百科館收藏 10 則冷知識',
+    emoji: '🔍',
+    rewardCoins: 25,
+    target: 10,
+    getCurrent: (p) => p.collectedTriviaIds?.length ?? 0,
+  },
+  {
+    id: 'trivia-master',
+    category: 'exploration',
+    title: '小小百科家',
+    description: '在課外知識百科館收藏 30 則冷知識',
+    emoji: '📚',
+    rewardCoins: 60,
+    target: 30,
+    getCurrent: (p) => p.collectedTriviaIds?.length ?? 0,
+  },
+  {
+    id: 'codex-purifier',
+    category: 'battle',
+    title: '守護獸之友',
+    description: '以 3★ 滿星或零錯題淨化收服 3 隻守護獸',
+    emoji: '✨',
+    rewardCoins: 50,
+    target: 3,
+    getCurrent: (p) => p.purifiedMonsterIds?.length ?? 0,
+  },
 ];
 
 export function evaluateBadges(progress: PlayerProgress): EvaluatedBadge[] {

@@ -32,6 +32,7 @@ interface NavbarProps {
   onChangeTab: (tab: ActiveTab) => void;
   onToggleSound: () => void;
   onToggleFocusMode?: () => void;
+  onToggleHomeMode?: () => void;
   onSwitchProfile?: (profileId: string) => void;
   onCreateProfile?: (nickname: string) => void;
   onDeleteProfile?: (profileId: string) => void;
@@ -56,6 +57,7 @@ export function Navbar({
   inSession = false,
   onChangeTab,
   onToggleSound,
+  onToggleHomeMode,
   onOpenParentCenter,
   onOpenProfileSelector,
 }: NavbarProps) {
@@ -216,6 +218,22 @@ export function Navbar({
             <Coins className="h-4 w-4 shrink-0 text-amber-500" />
             <span className="tabular-nums">{progress.coins}</span>
           </div>
+
+          {onToggleHomeMode && !isFocusMode && (
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                onToggleHomeMode();
+              }}
+              aria-label="切換冒險模式與自修模式"
+              title="一鍵切換首頁「冒險模式」與「自修模式」"
+              className="hidden min-h-[40px] shrink-0 items-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50 px-2.5 text-xs font-black text-emerald-900 transition hover:bg-emerald-100 sm:inline-flex"
+            >
+              <Compass className="h-3.5 w-3.5" />
+              <span>{progress.preferredHomeMode === 'adventure' ? '冒險模式' : '自修模式'}</span>
+            </button>
+          )}
 
           {!isFocusMode && (
             <button

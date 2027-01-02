@@ -164,6 +164,7 @@ interface AppViewRouterProps {
   onOpenAdventureMonumentLesson?: () => void;
   onLaunchAdventureNodeBattle?: (node: AdventureNode) => void;
   onExitAdventurePath?: () => void;
+  onOpenEncyclopedia?: () => void;
 }
 
 export function AppViewRouter({
@@ -244,6 +245,7 @@ export function AppViewRouter({
   onOpenAdventureMonumentLesson,
   onLaunchAdventureNodeBattle,
   onExitAdventurePath,
+  onOpenEncyclopedia,
 }: AppViewRouterProps) {
   const resolveZhuyinEnabled = (stage: Stage) =>
     progress.showZhuyin !== undefined
@@ -451,6 +453,7 @@ export function AppViewRouter({
         }}
         onClaimDailyTask={onClaimDailyTask}
         onCompleteTrivia={onCompleteTrivia}
+        onOpenEncyclopedia={onOpenEncyclopedia}
         onMakeupCheckin={onMakeupCheckin}
         onOpenDuoMode={() => {
           playTap();
@@ -519,7 +522,9 @@ export function AppViewRouter({
         onOpenMathTools={onOpenMathTools}
         onOpenDuoMode={onOpenDuoMode}
         onOpenShop={() => onSetActiveTab('shop')}
+        collectedTriviaCount={progress.collectedTriviaIds?.length ?? 0}
         onOpenInteractivePractice={onOpenInteractivePractice}
+        onOpenEncyclopedia={onOpenEncyclopedia}
       />
     );
   }
