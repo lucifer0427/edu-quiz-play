@@ -487,7 +487,7 @@ export function HanziPractice({
         drawingWidth: 16,
         highlightColor: '#0284c7',
         strokeHighlightSpeed: 1.5,
-        showHintAfterMisses: stageMode === 'trace' ? 2 : 3,
+        showHintAfterMisses: false,
         highlightOnComplete: true,
         onLoadCharDataError: () => {
           if (cancelled) return;

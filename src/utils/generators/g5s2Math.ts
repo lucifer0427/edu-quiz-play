@@ -1,5 +1,11 @@
 import type { Question } from '../../types/quiz';
 
+let seedSeq = 0;
+function nextSeed(): number {
+  seedSeq = (seedSeq + 1) % 1_000_000;
+  return Date.now() * 1000 + seedSeq;
+}
+
 function randomInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
@@ -289,7 +295,7 @@ function twoDigitToZh(n: number): string {
 
 /** 五下第1章：數的十進位結構（大數讀寫、10倍與1/10倍移位、位值換算、大數乘除） */
 export function generateG5S2U1DecimalPlace(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -562,7 +568,7 @@ export function generateG5S2U1DecimalPlace(count = 6): Question[] {
 
 /** 五下第2章：分數的計算（帶分數/假分數乘法、分數除以整數、乘數與積大小關係） */
 export function generateG5S2U2FractionMulDiv(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -771,7 +777,7 @@ export function generateG5S2U2FractionMulDiv(count = 6): Question[] {
 
 /** 五下第3章：長方體與正方體的體積（體積計算、複合體積、cm³ ↔ m³） */
 export function generateG5S2U3CuboidVolume(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -997,7 +1003,7 @@ export function generateG5S2U3CuboidVolume(count = 6): Question[] {
 
 /** 五下第4章：小數（三位小數加減、小數乘整數與小數、小數點移位） */
 export function generateG5S2U4Decimals(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1172,7 +1178,7 @@ export function generateG5S2U4Decimals(count = 6): Question[] {
 
 /** 五下第5章：生活中的大單位（公噸↔公斤、公畝/公頃/平方公里↔平方公尺換算） */
 export function generateG5S2U5LargeUnits(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1488,7 +1494,7 @@ export function generateG5S2U5LargeUnits(count = 6): Question[] {
 
 /** 五下第6章：時間的乘除（日時分秒複名數乘除法與應用） */
 export function generateG5S2U6TimeMulDiv(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1716,7 +1722,7 @@ export function generateG5S2U6TimeMulDiv(count = 6): Question[] {
 
 /** 五下第7章：容積（公升/毫升/立方公分換算、有蓋與無蓋容器容積、不規則物體體積） */
 export function generateG5S2U7Capacity(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1922,7 +1928,7 @@ export function generateG5S2U7Capacity(count = 6): Question[] {
 
 /** 五下第8章：比率與百分率（比率與百分率互換、打折、加成應用） */
 export function generateG5S2U8RatioPercent(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -2168,7 +2174,7 @@ export function generateG5S2U8RatioPercent(count = 6): Question[] {
 
 /** 五下第9章：表面積（長方體、正方體、簡單複合體表面積與切開合併變化） */
 export function generateG5S2U9SurfaceArea(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -2366,7 +2372,7 @@ export function generateG5S2U9SurfaceArea(count = 6): Question[] {
 // 五下 第10章：線對稱圖形
 // ============================================================
 export function generateG5S2U10LineSymmetry(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;

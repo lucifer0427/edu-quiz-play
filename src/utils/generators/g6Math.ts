@@ -1,5 +1,11 @@
 import type { Question } from '../../types/quiz';
 
+let seedSeq = 0;
+function nextSeed(): number {
+  seedSeq = (seedSeq + 1) % 1_000_000;
+  return Date.now() * 1000 + seedSeq;
+}
+
 function randomInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
@@ -178,7 +184,7 @@ function makeQuestion(
 
 /** 六上第1單元：最大公因數與最小公倍數 */
 export function generateG6S1U1GcdLcm(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
   const primesUnder20 = [2, 3, 5, 7, 11, 13, 17, 19];
   const compositesUnder30 = [4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 21, 22, 24, 25, 26, 27, 28];
@@ -312,7 +318,7 @@ export function generateG6S1U1GcdLcm(count = 6): Question[] {
 
 /** 六上第2單元：分數除法 */
 export function generateG6S1U2FractionDiv(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -457,7 +463,7 @@ export function generateG6S1U2FractionDiv(count = 6): Question[] {
 
 /** 六上第3單元：數量關係 */
 export function generateG6S1U3NumberPatterns(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -593,7 +599,7 @@ export function generateG6S1U3NumberPatterns(count = 6): Question[] {
 
 /** 六上第4單元：小數除法 */
 export function generateG6S1U4DecimalDiv(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -726,7 +732,7 @@ export function generateG6S1U4DecimalDiv(count = 6): Question[] {
 
 /** 六上第5單元：比與比值 */
 export function generateG6S1U5Ratio(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -843,7 +849,7 @@ export function generateG6S1U5Ratio(count = 6): Question[] {
 
 /** 六上第6單元：圓周長與扇形周長（圓周率以 3.14 計算） */
 export function generateG6S1U6CirclePerimeter(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -950,7 +956,7 @@ export function generateG6S1U6CirclePerimeter(count = 6): Question[] {
 
 /** 六上第7單元：圓面積與扇形面積（圓周率以 3.14 計算） */
 export function generateG6S1U7CircleArea(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1060,7 +1066,7 @@ export function generateG6S1U7CircleArea(count = 6): Question[] {
 
 /** 六上第8單元：認識速率 */
 export function generateG6S1U8Speed(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1198,7 +1204,7 @@ export function generateG6S1U8Speed(count = 6): Question[] {
 
 /** 六上第9單元：放大圖、縮圖與比例尺 */
 export function generateG6S1U9Scale(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1300,7 +1306,7 @@ export function generateG6S1U9Scale(count = 6): Question[] {
 
 /** 六下第1單元：小數與分數的計算（四則混合與分配律簡化計算） */
 export function generateG6S2U1MixedOps(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1620,7 +1626,7 @@ export function generateG6S2U1MixedOps(count = 6): Question[] {
 
 /** 六下第2單元：速率的應用（相向相遇、同向追趕、順流逆流船速） */
 export function generateG6S2U2SpeedApps(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1838,7 +1844,7 @@ export function generateG6S2U2SpeedApps(count = 6): Question[] {
 
 /** 六下第3單元：柱體體積與表面積（三角柱、長方柱、圓柱，圓周率以 3.14 計算） */
 export function generateG6S2U3PrismCylinder(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -2014,7 +2020,7 @@ export function generateG6S2U3PrismCylinder(count = 6): Question[] {
 
 /** 六下第4單元：基準量與比較量（母子和、母子差、比值應用） */
 export function generateG6S2U4BaseComparison(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -2249,7 +2255,7 @@ export function generateG6S2U4BaseComparison(count = 6): Question[] {
 
 /** 六下第5單元：怎樣解題（雞兔同籠、年齡問題、間隔與規律） */
 export function generateG6S2U5ProblemSolving(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -2440,7 +2446,7 @@ export function generateG6S2U5ProblemSolving(count = 6): Question[] {
 // 六下 第六單元：圓形圖
 // ============================================================
 export function generateG6S2U6PieCharts(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;

@@ -544,6 +544,17 @@ export function App() {
           setNavToast(null);
           resetActiveSessions();
           if (tab === 'hanzi') setHanziContext(null);
+          if (
+            tab !== 'study-guide' &&
+            typeof window !== 'undefined' &&
+            window.location.hash.startsWith('#study-guide')
+          ) {
+            window.history.replaceState(
+              null,
+              '',
+              `${window.location.pathname}${window.location.search}`,
+            );
+          }
           setActiveTab(tab);
         }}
         onToggleSound={actions.handleToggleSound}

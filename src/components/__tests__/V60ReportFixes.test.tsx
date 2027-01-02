@@ -60,77 +60,85 @@ describe('V60 QA Report Regression Fixes', () => {
   });
 
   it('P2-5: BattleQuestionCard shows paused auto-read label for local-language questions without native audio', () => {
-    render(
-      <BattleQuestionCard
-        stageSubjectId="hakka"
-        stageGrade={5}
-        currentQuestion={{
-          id: '115-s2-g5-hakka-u1-q1',
-          subjectId: 'hakka',
-          prompt: '請問「𪹚龍」的意思是什麼？',
-          options: ['苗栗元宵舞龍活動', '端午划龍舟', '中秋賞月', '冬至吃湯圓'],
-          answerIndex: 0,
-          explanation: '𪹚龍是苗栗元宵迎龍慶典。',
-          speechLang: 'zh-TW',
-        }}
-        currentIndex={0}
-        queueLength={1}
-        isRetry={false}
-        isLowerGrade={false}
-        hasInterleavedQuestions={false}
-        activeScaffold={null}
-        onDismissScaffold={vi.fn()}
-        effectiveShowZhuyin={false}
-        focusMode={false}
-        speechSlowMode={false}
-        autoReadQuestion={true}
-        canPlayQuestionAudio={true}
-        isLocalLang={true}
-        onSpeakPrompt={vi.fn()}
-        onSpeakListeningPrompt={vi.fn()}
-        onToggleSpeechSlow={vi.fn()}
-        onToggleAutoRead={vi.fn()}
-        scratchpadOpen={false}
-        onToggleScratchpad={vi.fn()}
-        numericFillMode={false}
-        isNumericFillActive={false}
-        numericInput=""
-        onToggleNumericFill={vi.fn()}
-        onNumericInputChange={vi.fn()}
-        onSubmitNumericInput={vi.fn()}
-        listeningMode={false}
-        listeningRevealed={false}
-        onToggleListeningMode={vi.fn()}
-        onRevealListening={vi.fn()}
-        manualEliminatedIndices={[]}
-        manualEliminatedSet={new Set()}
-        onEliminateOptions={vi.fn()}
-        hintLevel={0}
-        hintLevels={['提示1', '提示2', '提示3']}
-        onRevealNextHint={vi.fn()}
-        visibleOptionEntries={[
-          { option: '苗栗元宵舞龍活動', origIndex: 0 },
-          { option: '端午划龍舟', origIndex: 1 },
-          { option: '中秋賞月', origIndex: 2 },
-          { option: '冬至吃湯圓', origIndex: 3 },
-        ]}
-        selectedOption={null}
-        isAnswered={false}
-        isAnswerCorrect={false}
-        combo={0}
-        hearts={3}
-        allowHeartElimination={true}
-        isNextLocked={false}
-        readLockRemainingMs={0}
-        onSelectOption={vi.fn()}
-        onOpenConceptDrawer={vi.fn()}
-        onNext={vi.fn()}
-      />,
-    );
-    const btn = screen.getByRole('button', { name: '本題已暫停自動朗讀' });
-    expect(btn).toBeInTheDocument();
-    expect(btn).toHaveAttribute('aria-pressed', 'false');
+    const baseProps = {
+      stageSubjectId: 'hakka' as const,
+      stageGrade: 5,
+      currentQuestion: {
+        id: '115-s2-g5-hakka-u1-q1',
+        subjectId: 'hakka' as const,
+        prompt: '請問「𪹚龍」的意思是什麼？',
+        options: ['苗栗元宵舞龍活動', '端午划龍舟', '中秋賞月', '冬至吃湯圓'] as [
+          string,
+          string,
+          string,
+          string,
+        ],
+        answerIndex: 0,
+        explanation: '𪹚龍是苗栗元宵迎龍慶典。',
+        speechLang: 'zh-TW' as const,
+      },
+      currentIndex: 0,
+      queueLength: 1,
+      isRetry: false,
+      isLowerGrade: false,
+      hasInterleavedQuestions: false,
+      activeScaffold: null,
+      onDismissScaffold: vi.fn(),
+      effectiveShowZhuyin: false,
+      focusMode: false,
+      speechSlowMode: false,
+      canPlayQuestionAudio: true,
+      isLocalLang: true,
+      onSpeakPrompt: vi.fn(),
+      onSpeakListeningPrompt: vi.fn(),
+      onToggleSpeechSlow: vi.fn(),
+      onToggleAutoRead: vi.fn(),
+      scratchpadOpen: false,
+      onToggleScratchpad: vi.fn(),
+      numericFillMode: false,
+      isNumericFillActive: false,
+      numericInput: '',
+      onToggleNumericFill: vi.fn(),
+      onNumericInputChange: vi.fn(),
+      onSubmitNumericInput: vi.fn(),
+      listeningMode: false,
+      listeningRevealed: false,
+      onToggleListeningMode: vi.fn(),
+      onRevealListening: vi.fn(),
+      manualEliminatedIndices: [],
+      manualEliminatedSet: new Set<number>(),
+      onEliminateOptions: vi.fn(),
+      hintLevel: 0 as const,
+      hintLevels: ['提示1', '提示2', '提示3'] as [string, string, string],
+      onRevealNextHint: vi.fn(),
+      visibleOptionEntries: [
+        { option: '苗栗元宵舞龍活動', origIndex: 0 },
+        { option: '端午划龍舟', origIndex: 1 },
+        { option: '中秋賞月', origIndex: 2 },
+        { option: '冬至吃湯圓', origIndex: 3 },
+      ],
+      selectedOption: null,
+      isAnswered: false,
+      isAnswerCorrect: false,
+      combo: 0,
+      hearts: 3,
+      allowHeartElimination: true,
+      isNextLocked: false,
+      readLockRemainingMs: 0,
+      onSelectOption: vi.fn(),
+      onOpenConceptDrawer: vi.fn(),
+      onNext: vi.fn(),
+    };
+    const { rerender } = render(<BattleQuestionCard {...baseProps} autoReadQuestion={true} />);
+    const btnOn = screen.getByRole('button', { name: '本題暫停（他科：開）' });
+    expect(btnOn).toBeInTheDocument();
+    expect(btnOn).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByRole('button', { name: '自動朗讀中' })).not.toBeInTheDocument();
+
+    rerender(<BattleQuestionCard {...baseProps} autoReadQuestion={false} />);
+    const btnOff = screen.getByRole('button', { name: '本題暫停（他科：關）' });
+    expect(btnOff).toBeInTheDocument();
+    expect(btnOff).toHaveAttribute('aria-pressed', 'false');
   });
 
   it('P3-1: Hint level 2 stays pure text clue without auto-eliminating options', () => {

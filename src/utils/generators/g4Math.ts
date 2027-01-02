@@ -1,5 +1,11 @@
 import type { Question } from '../../types/quiz';
 
+let seedSeq = 0;
+function nextSeed(): number {
+  seedSeq = (seedSeq + 1) % 1_000_000;
+  return Date.now() * 1000 + seedSeq;
+}
+
 function randomInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
@@ -156,7 +162,7 @@ function makeQuestion(
 
 /** 四上第1章：一億以內的數 */
 export function generateG4S1U1BigNumbers(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -269,7 +275,7 @@ export function generateG4S1U1BigNumbers(count = 6): Question[] {
 
 /** 四上第2章：乘法 */
 export function generateG4S1U2Multiplication(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -364,7 +370,7 @@ export function generateG4S1U2Multiplication(count = 6): Question[] {
 
 /** 四上第4章：假分數與帶分數 */
 export function generateG4S1U4Fractions(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -464,7 +470,7 @@ export function generateG4S1U4Fractions(count = 6): Question[] {
 
 /** 四上第5章：公里 */
 export function generateG4S1U5Kilometers(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -566,7 +572,7 @@ export function generateG4S1U5Kilometers(count = 6): Question[] {
 
 /** 四上第6章：除法 */
 export function generateG4S1U6Division(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -667,7 +673,7 @@ export function generateG4S1U6Division(count = 6): Question[] {
 
 /** 四上第8章：兩步驟問題與併式 */
 export function generateG4S1U8TwoStepOps(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -760,7 +766,7 @@ export function generateG4S1U8TwoStepOps(count = 6): Question[] {
 
 /** 四上第9章：二位小數 */
 export function generateG4S1U9TwoPlaceDecimals(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -938,7 +944,7 @@ function buildDistinctMixedFractionOptions(
 
 /** 四下第1章：概數 */
 export function generateG4S2U1Rounding(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1114,7 +1120,7 @@ export function generateG4S2U1Rounding(count = 6): Question[] {
 
 /** 四下第2章：四則運算 */
 export function generateG4S2U2FourOps(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1304,7 +1310,7 @@ export function generateG4S2U2FourOps(count = 6): Question[] {
 
 /** 四下第4章：分數（一） */
 export function generateG4S2U4Fractions1(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1423,7 +1429,7 @@ export function generateG4S2U4Fractions1(count = 6): Question[] {
 
 /** 四下第6章：小數乘法 */
 export function generateG4S2U6DecimalMul(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1560,7 +1566,7 @@ export function generateG4S2U6DecimalMul(count = 6): Question[] {
 
 /** 四下第7章：周長與面積 */
 export function generateG4S2U7PerimeterArea(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -1774,7 +1780,7 @@ export function generateG4S2U7PerimeterArea(count = 6): Question[] {
 
 /** 四下第8章：分數（二） */
 export function generateG4S2U8Fractions2(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -2009,7 +2015,7 @@ export function generateG4S2U8Fractions2(count = 6): Question[] {
 
 /** 四下第9章：時間的計算 */
 export function generateG4S2U9TimeCalc(count = 6): Question[] {
-  const seed = Date.now() + randomInt(1, 9999);
+  const seed = nextSeed();
   const questions: Question[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -2225,7 +2231,7 @@ export function generateG4S2U9TimeCalc(count = 6): Question[] {
 // 四上 第3章：角度
 // ============================================================
 export function generateG4S1U3Angles(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;
@@ -2283,7 +2289,7 @@ export function generateG4S1U3Angles(count = 6): Question[] {
 // 四上 第7章：三角形與全等
 // ============================================================
 export function generateG4S1U7Triangles(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;
@@ -2344,7 +2350,7 @@ export function generateG4S1U7Triangles(count = 6): Question[] {
 // 四上 第10章：統計圖表
 // ============================================================
 export function generateG4S1U10Charts(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;
@@ -2407,7 +2413,7 @@ export function generateG4S1U10Charts(count = 6): Question[] {
 // 四下 第3章：垂直、平行與四邊形
 // ============================================================
 export function generateG4S2U3Quadrilaterals(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;
@@ -2470,7 +2476,7 @@ export function generateG4S2U3Quadrilaterals(count = 6): Question[] {
 // 四下 第5章：形體的大小（體積）
 // ============================================================
 export function generateG4S2U5Volume(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;
@@ -2528,7 +2534,7 @@ export function generateG4S2U5Volume(count = 6): Question[] {
 // 四下 第10章：規律
 // ============================================================
 export function generateG4S2U10Patterns(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;

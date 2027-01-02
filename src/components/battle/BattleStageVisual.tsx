@@ -178,7 +178,7 @@ export function BattleStageVisual({
             </div>
             <p
               className="mt-1 text-center text-xs font-bold text-slate-500"
-              title="每題答對依剩餘血量平均扣血；連續答對 3 題以上觸發 CRIT 暴擊（×1.2）"
+              title="每題答對依剩餘血量平均扣血；倍率優先序：必殺技 > 首擊 ×2.0 > 連擊 3+ 暴擊 ×1.2"
             >
               依剩餘血量扣血 · 連擊 3+ 暴擊 ×1.2
             </p>

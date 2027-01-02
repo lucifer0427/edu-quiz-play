@@ -3,8 +3,8 @@ import type { Question } from '../../types/quiz';
 let seedSeq = 0;
 
 function nextSeed(): number {
-  seedSeq += 1;
-  return Date.now() + seedSeq * 1000 + randomInt(1, 999);
+  seedSeq = (seedSeq + 1) % 1_000_000;
+  return Date.now() * 1000 + seedSeq;
 }
 
 function randomInt(min: number, max: number): number {
@@ -2223,7 +2223,7 @@ export function generateG1S2U9CalendarDate(count = 6): Question[] {
 // 一上 第二單元：比長短
 // ============================================================
 export function generateG1S1U2CompareLength(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;
@@ -2297,7 +2297,7 @@ export function generateG1S1U2CompareLength(count = 6): Question[] {
 // 一上 第五單元：方盒、圓罐、球
 // ============================================================
 export function generateG1S1U5SolidShapes(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;
@@ -2364,7 +2364,7 @@ export function generateG1S1U5SolidShapes(count = 6): Question[] {
 // 一下 第三單元：圖形與分類
 // ============================================================
 export function generateG1S2U3PlaneShapes(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;
@@ -2433,7 +2433,7 @@ export function generateG1S2U3PlaneShapes(count = 6): Question[] {
 // 一下 第五單元：有多長
 // ============================================================
 export function generateG1S2U5LengthMeasure(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const questions: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;

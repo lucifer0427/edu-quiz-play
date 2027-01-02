@@ -714,8 +714,8 @@ const DANGLING_NOT_ONLY_RE = /^不僅/;
 const FACTUAL_REGRESSION_RE =
   /(高雄山界|花蓮礁溪溫泉|花蓮礁溪|嘉南大圳[^。！？]*濁水溪|二十歲選舉罷免創制複決)/;
 const ANACHRONISTIC_ABSURD_RE =
-  /(臺北一零一|潛水提煉|太陽能精密矽晶片|高速光纖寬頻|兩萬顆高麗菜|選任警察出任民主最高大法官|進階詞彙辨析先描寫眼前的自然|言論與政；)/;
-const HAKKA_DONG_PLUS_RE = /\b(?:dong\+|iu\+|pháng-liùng|sang-tshì|yù-chṳ́-san)/i;
+  /(臺北一零一|潛水提煉|太陽能精密矽晶片|高速光纖寬頻|兩萬顆高麗菜|選任警察出任民主最高大法官|進階詞彙辨析先描寫眼前的自然|言論與政；|生字詞義重點[\u4e00-\u9fff]+[\u3105-\u3129ˊˇˋ˙]+)/;
+const HAKKA_DONG_PLUS_RE = /\b(?:[a-z]+\+|pháng-liùng|sang-tshì|yù-chṳ́-san)/i;
 const NESTED_DOUBLE_QUOTE_RE = /『[^』]*『/;
 for (const file of walkJsonFiles(PACKS_DIR)) {
   const pack = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -734,7 +734,7 @@ for (const file of walkJsonFiles(PACKS_DIR)) {
         errors.push(`[${q.id}] 偵測到已移除之穿越時代／荒謬干擾詞`);
       }
       if (isHakkaPack && HAKKA_DONG_PLUS_RE.test(combined)) {
-        errors.push(`[${q.id}] 客語拼音誤含大埔調號 dong+（應核對四縣腔 dongˊ）`);
+        errors.push(`[${q.id}] 客語題庫誤含大埔調號（+）或非四縣腔舊拼寫，請依教育部辭典核對`);
       }
       for (const fieldVal of [q.prompt, q.passage, q.hint, exp, ...opts]) {
         if (typeof fieldVal === 'string' && NESTED_DOUBLE_QUOTE_RE.test(fieldVal)) {

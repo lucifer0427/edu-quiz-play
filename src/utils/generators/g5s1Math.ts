@@ -682,7 +682,7 @@ export function generateG5S1U9UnitFraction(count = 6): Question[] {
 // 五上 第1章：折線圖
 // ============================================================
 export function generateG5S1U1LineChart(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const results: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;
@@ -755,7 +755,7 @@ export function generateG5S1U1LineChart(count = 6): Question[] {
 // 五上 第3章：平面圖形
 // ============================================================
 export function generateG5S1U3PlaneFigures(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const results: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;
@@ -824,7 +824,7 @@ export function generateG5S1U3PlaneFigures(count = 6): Question[] {
 // 五上 第5章：立體形體
 // ============================================================
 export function generateG5S1U5SolidFigures(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const results: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;
@@ -887,7 +887,7 @@ export function generateG5S1U5SolidFigures(count = 6): Question[] {
 // 五上 第10章：扇形
 // ============================================================
 export function generateG5S1U10Sectors(count = 6): Question[] {
-  const seed = Date.now() + Math.floor(Math.random() * 100000);
+  const seed = nextSeed();
   const results: Question[] = [];
   for (let i = 0; i < count; i++) {
     const type = i % 3;

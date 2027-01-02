@@ -236,6 +236,22 @@ for (const generatorId of generatorIds) {
   }
 }
 
+// 連呼 5 次同一出題器（壓測同毫秒 monotonic seed 防撞號）
+for (const generatorId of generatorIds) {
+  const generate = generators[generatorId];
+  const seenIds = new Set();
+  for (let burst = 0; burst < 5; burst++) {
+    const batch = generate(6);
+    for (const q of batch) {
+      if (seenIds.has(q.id)) {
+        errors.push(`同毫秒連呼撞號（${generatorId}#burst${burst}）：${q.id}`);
+      } else {
+        seenIds.add(q.id);
+      }
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error(`動態出題器抽測失敗（共 ${errors.length} 項，涵蓋 ${generatorIds.length} 個出題器）：`);
   for (const error of errors.slice(0, 40)) {
