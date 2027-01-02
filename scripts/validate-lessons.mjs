@@ -389,6 +389,20 @@ export function validateLessonPack(
       checkSeductiveTokens(scene.narrationText, sceneWhere, errors);
       checkSeductiveTokens(scene.analogyAnchor, sceneWhere, errors);
       checkSeductiveTokens(scene.topicSignalTitle, sceneWhere, errors);
+      const isNonMathLesson = lesson.subject !== 'MATH';
+      const MATH_TEMPLATE_LEAK_RE = /已知數字|最終要問的單位|算出的結果|確認單位與選項/;
+      const VISUAL_REF_RE = /搭配圖解|上方圖解|先點上方圖解/;
+      const hasSceneVisual = Boolean(scene.visualSpec || scene.interactiveExplainer || scene.mediaUrl);
+      const checkCrossSubjectAndVisual = (txt, where) => {
+        if (typeof txt !== 'string' || !txt) return;
+        if (isNonMathLesson && MATH_TEMPLATE_LEAK_RE.test(txt)) {
+          errors.push(`${where} 非數學科微課程不可混用數學模板用語（「${txt.match(MATH_TEMPLATE_LEAK_RE)?.[0]}」）`);
+        }
+        if (!hasSceneVisual && VISUAL_REF_RE.test(txt)) {
+          errors.push(`${where} 提及圖解但該幕缺少 visualSpec / interactiveExplainer`);
+        }
+      };
+
       checkRawMarkdown(lesson.title, lessonWhere, errors);
       checkRawMarkdown(scene.title, `${sceneWhere} title`, errors);
       checkRawMarkdown(scene.narrationText, `${sceneWhere} narrationText`, errors);
@@ -398,11 +412,14 @@ export function validateLessonPack(
       checkHollowBoilerplate(scene.narrationText, `${sceneWhere} narrationText`, errors);
       checkQuoteAndTruncation(scene.narrationText, `${sceneWhere} narrationText`, errors);
       checkHollowBoilerplate(scene.analogyAnchor, `${sceneWhere} analogyAnchor`, errors);
+      checkCrossSubjectAndVisual(scene.narrationText, `${sceneWhere} narrationText`);
+      checkCrossSubjectAndVisual(scene.analogyAnchor, `${sceneWhere} analogyAnchor`);
       if (Array.isArray(scene.cognitiveChunks)) {
         scene.cognitiveChunks.forEach((c, idx) => {
           checkRawMarkdown(c, `${sceneWhere} cognitiveChunks[${idx}]`, errors);
           checkHollowBoilerplate(c, `${sceneWhere} cognitiveChunks[${idx}]`, errors);
           checkQuoteAndTruncation(c, `${sceneWhere} cognitiveChunks[${idx}]`, errors);
+          checkCrossSubjectAndVisual(c, `${sceneWhere} cognitiveChunks[${idx}]`);
         });
       }
       if (scene.workedExampleData) {
@@ -426,10 +443,15 @@ export function validateLessonPack(
           `${sceneWhere} workedExampleData.commonErrorContrast`,
           errors,
         );
+        checkCrossSubjectAndVisual(
+          scene.workedExampleData.commonErrorContrast,
+          `${sceneWhere} workedExampleData.commonErrorContrast`,
+        );
         (scene.workedExampleData.steps || []).forEach((st, idx) => {
           checkRawMarkdown(st, `${sceneWhere} steps[${idx}]`, errors);
           checkHollowBoilerplate(st, `${sceneWhere} steps[${idx}]`, errors);
           checkNestedQuotes(st, `${sceneWhere} steps[${idx}]`, errors);
+          checkCrossSubjectAndVisual(st, `${sceneWhere} steps[${idx}]`);
         });
       }
       if (scene.warmupCheck) {

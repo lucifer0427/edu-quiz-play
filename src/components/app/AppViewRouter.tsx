@@ -536,6 +536,7 @@ export function AppViewRouter({
     return (
       <ToolkitHub
         coins={progress.coins}
+        activeGrade={progress.selectedGrade}
         focusMode={Boolean(progress.focusMode)}
         onOpenHanzi={() => {
           onClearHanziContext();

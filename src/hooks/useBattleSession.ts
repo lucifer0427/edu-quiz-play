@@ -295,7 +295,10 @@ export function useBattleSession({
     const nextWrongStreak = consecutiveWrongRef.current + 1;
     consecutiveWrongRef.current = nextWrongStreak;
     if (nextWrongStreak >= 2 && (stage.subjectId === 'math' || question.subjectId === 'math')) {
-      pendingScaffoldRef.current = buildWorkedExampleFromQuestion(question, stage.curriculum?.grade);
+      pendingScaffoldRef.current = buildWorkedExampleFromQuestion(
+        question.subjectId ? question : { ...question, subjectId: stage.subjectId },
+        stage.curriculum?.grade,
+      );
       setActiveScaffold(null);
     }
   }, [stage.curriculum?.grade, stage.subjectId]);

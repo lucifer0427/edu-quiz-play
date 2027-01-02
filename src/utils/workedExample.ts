@@ -47,36 +47,51 @@ function splitExplanationClauses(explanation: string): string[] {
 }
 
 function detectCommonErrorContrast(question: Question): string {
+  const sid = question.subjectId;
+  const isMath = sid === 'math' || sid === undefined;
   const text = `${question.prompt} ${question.explanation}`;
 
-  if (/約分|通分|分母|分子|帶分數|假分數|分數/.test(text)) {
-    return '常見錯誤：分數加減時忘記先通分就把分母直接相加減，或計算後忘記化為最簡分數。';
+  if (isMath) {
+    if (/約分|通分|分母|分子|帶分數|假分數|分數/.test(text)) {
+      return '常見錯誤：分數加減時忘記先通分就把分母直接相加減，或計算後忘記化為最簡分數。';
+    }
+    if (/小數點|三位小數|二位小數|一位小數|小數/.test(text)) {
+      return '常見錯誤：小數加減沒有對齊小數點，或小數乘法算完忘記點上正確位數的小數點。';
+    }
+    if (/最大公因數|最小公倍數|因數|倍數|質因數/.test(text)) {
+      return '常見錯誤：把「因數（能整除的較小數）」和「倍數（乘出來的較大數）」搞混，或漏算 1 與數字本身。';
+    }
+    if (/表面積|體積|周長|面積|立方|平方/.test(text)) {
+      return '常見錯誤：把「周長（外圍邊長總和）」和「面積（內部大小）」搞混，或漏乘正方形／三角形／長方體的成對面數。';
+    }
+    if (/括號|先乘除|後加減|四則|併式/.test(text)) {
+      return '常見錯誤：沒有遵守「括號優先、先乘除後加減」，直接由左往右硬算導致結果錯誤。';
+    }
+    if (/公升|毫升|公斤|公克|公里|公尺|公分|毫米|公噸|公頃|公畝/.test(text)) {
+      return '常見錯誤：單位換算倍率記錯（如 10、100、1000 倍）或大單位換小單位時方向乘反。';
+    }
+    if (/小時|分鐘|秒|點|上午|下午|星期|天/.test(text)) {
+      return '常見錯誤：把時間計算當成十進位來進位／借位（正確應為 1 小時 = 60 分、1 分 = 60 秒）。';
+    }
+    if (/百分率|比率|折|加成|速率|距離|時間/.test(text)) {
+      return '常見錯誤：打折時把「打八折（× 0.8）」和「省下兩成（× 0.2）」搞反，或速率公式沒有對齊相同時間單位。';
+    }
+    if (/進位|退位|借位|乘|除|餘數/.test(text)) {
+      return '常見錯誤：直式計算時忘記加進位或減去借位，或除法餘數沒有小於除數。';
+    }
+    return '常見錯誤：沒有先圈出題目要問的目標與單位，急著把出現的數字直接相加或相乘。';
   }
-  if (/小數點|三位小數|二位小數|一位小數|小數/.test(text)) {
-    return '常見錯誤：小數加減沒有對齊小數點，或小數乘法算完忘記點上正確位數的小數點。';
+
+  if (sid === 'mandarin' || sid === 'minnan' || sid === 'hakka' || sid === 'english') {
+    return '常見錯誤：只憑字形表面或熟悉讀音作答，沒有放進句子語境、部首或詞義對照檢查。';
   }
-  if (/最大公因數|最小公倍數|因數|倍數|質因數/.test(text)) {
-    return '常見錯誤：把「因數（能整除的較小數）」和「倍數（乘出來的較大數）」搞混，或漏算 1 與數字本身。';
+  if (sid === 'science') {
+    return '常見錯誤：沒有先區分「觀察到的現象」與「操作／控制變因」，憑直覺猜測結果。';
   }
-  if (/表面積|體積|周長|面積|立方|平方/.test(text)) {
-    return '常見錯誤：把「周長（外圍邊長總和）」和「面積（內部大小）」搞混，或漏乘正方形／三角形／長方體的成對面數。';
+  if (sid === 'social') {
+    return '常見錯誤：把不同時期、地區或制度的特色混淆，未核對題幹中的時間與因果線索。';
   }
-  if (/括號|先乘除|後加減|四則|併式/.test(text)) {
-    return '常見錯誤：沒有遵守「括號優先、先乘除後加減」，直接由左往右硬算導致結果錯誤。';
-  }
-  if (/公升|毫升|公斤|公克|公里|公尺|公分|毫米|公噸|公頃|公畝/.test(text)) {
-    return '常見錯誤：單位換算倍率記錯（如 10、100、1000 倍）或大單位換小單位時方向乘反。';
-  }
-  if (/小時|分鐘|秒|點|上午|下午|星期|天/.test(text)) {
-    return '常見錯誤：把時間計算當成十進位來進位／借位（正確應為 1 小時 = 60 分、1 分 = 60 秒）。';
-  }
-  if (/百分率|比率|折|加成|速率|距離|時間/.test(text)) {
-    return '常見錯誤：打折時把「打八折（× 0.8）」和「省下兩成（× 0.2）」搞反，或速率公式沒有對齊相同時間單位。';
-  }
-  if (/進位|退位|借位|乘|除|餘數/.test(text)) {
-    return '常見錯誤：直式計算時忘記加進位或減去借位，或除法餘數沒有小於除數。';
-  }
-  return '常見錯誤：沒有先圈出題目要問的目標與單位，急著把出現的數字直接相加或相乘。';
+  return '常見錯誤：沒有先圈出題目關鍵條件與問法，就直接挑選看起來順眼的選項。';
 }
 
 function escapeRegExp(value: string): string {
@@ -183,14 +198,33 @@ export function buildWorkedExampleFromQuestion(
   grade?: Grade,
 ): WorkedExampleData {
   const clauses = splitExplanationClauses(question.explanation);
+  const isMath = !question.subjectId || question.subjectId === 'math';
+  const isLanguage =
+    question.subjectId === 'mandarin' ||
+    question.subjectId === 'minnan' ||
+    question.subjectId === 'hakka' ||
+    question.subjectId === 'english';
+
   const steps =
     clauses.length >= 2
       ? clauses.map((c, idx) => `第 ${idx + 1} 步：${c}`)
-      : [
-          '第 1 步：先圈出題目中的已知數字、條件與最終要問的單位。',
-          `第 2 步：建立解題關係 → ${clauses[0] ?? question.explanation}`,
-          '第 3 步：核對算出的結果是否合理，並確認單位與選項完全一致。',
-        ];
+      : isMath
+        ? [
+            '第 1 步：先圈出題目中的已知數字、條件與最終要問的單位。',
+            `第 2 步：建立解題關係 → ${clauses[0] ?? question.explanation}`,
+            '第 3 步：核對算出的結果是否合理，並確認單位與選項完全一致。',
+          ]
+        : isLanguage
+          ? [
+              '第 1 步：先圈出題目中的關鍵字詞、讀音線索與上下文語境。',
+              `第 2 步：對照詞義、部首或句型用法 → ${clauses[0] ?? question.explanation}`,
+              '第 3 步：將選好的答案放回原句默念一次，確認語意與用字通順。',
+            ]
+          : [
+              '第 1 步：先圈出題目中的關鍵條件、時間或觀察現象。',
+              `第 2 步：連結單元核心概念 → ${clauses[0] ?? question.explanation}`,
+              '第 3 步：逐一比對四個選項，排除與事實或因果不符的敘述。',
+            ];
 
   const isLowerGrade = grade !== undefined && grade <= 2;
 

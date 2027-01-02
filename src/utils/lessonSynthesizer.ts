@@ -542,7 +542,9 @@ function buildWorkedExampleSceneData(
 
   if (exampleQuestion) {
     const built = buildWorkedExampleFromQuestion(
-      exampleQuestion,
+      exampleQuestion.subjectId
+        ? exampleQuestion
+        : { ...exampleQuestion, subjectId: stage.subjectId },
       stage.curriculum?.grade,
     );
     const cleanedSteps = built.steps
@@ -852,13 +854,17 @@ export function synthesizeLessonForStage(
   const anchorNarration = clampNarrationText(
     rawDesc && rawDesc.length >= 12
       ? rawDesc
-      : `透過上方圖解看懂「${cleanTitle}」的核心規則：${chunks[0]}`,
+      : anchorVisualSpec
+        ? `透過上方圖解看懂「${cleanTitle}」的核心規則：${chunks[0]}`
+        : `先抓住「${cleanTitle}」的核心規則：${chunks[0]}`,
     maxNarrationLen,
   );
 
   const exampleNarration = clampNarrationText(
     subject === 'MATH'
-      ? '實際帶算一題看看！先點上方圖解或「正確思考步驟」對照運算，再留意「易錯陷阱對比」最常錯的地方。'
+      ? exampleVisualSpec
+        ? '實際帶算一題看看！先點上方圖解或「正確思考步驟」對照運算，再留意「易錯陷阱對比」最常錯的地方。'
+        : '實際帶算一題看看！先對照「正確思考步驟」拆解運算，再留意「易錯陷阱對比」最常錯的地方。'
       : '用真實例題練習判斷！先對照「正確思考步驟」找出線索，再檢查「易錯陷阱對比」容易混淆的陷阱。',
     maxNarrationLen,
   );
@@ -879,7 +885,9 @@ export function synthesizeLessonForStage(
       cognitiveChunks: chunks,
       analogyAnchor:
         chunks.length > 1
-          ? `記住關鍵對照：${chunks[0]}（搭配圖解更好記）`
+          ? anchorVisualSpec
+            ? `記住關鍵對照：${chunks[0]}（搭配圖解更好記）`
+            : `記住關鍵對照：${chunks[0]}`
           : undefined,
       visualSpec: anchorVisualSpec,
       factGroundingSourceId,
@@ -890,8 +898,12 @@ export function synthesizeLessonForStage(
       title: '跟著做一題與易錯對比',
       narrationText: exampleNarration,
       cognitiveChunks: [
-        '先圈出已知條件再動手判斷',
-        '對照「易錯陷阱對比」避開常見陷阱',
+        subject === 'MATH'
+          ? '先圈出已知條件與單位再動手列式'
+          : '先圈出題目關鍵詞與上下文語境',
+        workedExampleData?.commonErrorContrast
+          ? `常見陷阱提醒：${workedExampleData.commonErrorContrast.replace(/^常見錯誤[：:]\s*/, '')}`
+          : '常見陷阱提醒：對照「易錯陷阱對比」避開容易混淆的選項',
       ],
       visualSpec: exampleVisualSpec,
       workedExampleData,

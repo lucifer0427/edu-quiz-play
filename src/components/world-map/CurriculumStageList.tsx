@@ -173,7 +173,7 @@ export function CurriculumStageList({
         </div>
       </div>
 
-      {stagesByUnit.unmapped.length > 0 && (
+      {!catalogLoading && !packLoading && stagesByUnit.unmapped.length > 0 && (
         <div className="grid gap-4 md:grid-cols-2">
           {stagesByUnit.unmapped.map((stage) => {
             const { lesson, isCurated } = resolveLessonForStage(
@@ -217,7 +217,7 @@ export function CurriculumStageList({
         </div>
       )}
 
-      {catalogLoading || (packLoading && !loadedPack) ? (
+      {catalogLoading || packLoading ? (
         <div
           className="grid min-h-[420px] gap-4 md:grid-cols-2"
           role="status"

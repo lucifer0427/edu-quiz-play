@@ -1,4 +1,5 @@
-import { BookOpen, Compass, Flame, ShieldAlert, Sparkles, Swords, Tent } from 'lucide-react';
+import { BookOpen, ChevronDown, ChevronUp, Compass, Flame, ShieldAlert, Sparkles, Swords, Tent } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import type { Grade, LocalProfileMeta, PlayerProgress, Stage } from '../../types/quiz';
 import { playTap } from '../../utils/sound';
 import { DailyTriviaCard } from '../knowledge/DailyTriviaCard';
@@ -35,6 +36,11 @@ export function AdventureLobby({
   onCompleteTrivia,
 }: AdventureLobbyProps) {
   const purifiedCount = progress.purifiedMonsterIds?.length ?? 0;
+  const [exploreExpanded, setExploreExpanded] = useState(!progress.focusMode);
+
+  useEffect(() => {
+    setExploreExpanded(!progress.focusMode);
+  }, [progress.focusMode]);
 
   return (
     <div className="space-y-4">
@@ -148,23 +154,62 @@ export function AdventureLobby({
         </button>
       )}
 
-      {!progress.focusMode && (
-        <DailyTriviaCard
-          grade={activeGrade}
-          showZhuyin={Boolean(progress.showZhuyin)}
-          collectedTriviaIds={progress.collectedTriviaIds}
-          lastTriviaRewardDate={progress.lastTriviaRewardDate}
-          onCompleteTrivia={onCompleteTrivia}
-          onOpenEncyclopedia={onOpenEncyclopedia}
-        />
-      )}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/90 px-4 py-2 shadow-xs">
+          <div className="min-w-0">
+            <p className="text-xs font-black text-slate-700 sm:text-sm">
+              探索活動（每日冷知識與家庭營地）
+            </p>
+            <p className="text-xs font-medium text-slate-500">
+              {exploreExpanded ? '已展開次要探索區' : '已收合，專注下方單元關卡'}
+            </p>
+          </div>
+          <button
+            type="button"
+            aria-expanded={exploreExpanded}
+            aria-controls="adventure-explore-panel"
+            onClick={() => {
+              playTap();
+              setExploreExpanded((prev) => !prev);
+            }}
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-black text-slate-700 transition hover:bg-slate-100"
+          >
+            {exploreExpanded ? (
+              <>
+                <ChevronUp className="h-4 w-4" />
+                <span>收合探索活動</span>
+              </>
+            ) : (
+              <>
+                <ChevronDown className="h-4 w-4" />
+                <span>展開探索活動</span>
+              </>
+            )}
+          </button>
+        </div>
 
-      <FamilyCampPanel
-        profiles={profiles}
-        activeProfileId={activeProfileId}
-        activeProgress={progress}
-        unlockedWeeklyBossIds={progress.unlockedWeeklyBossIds}
-      />
+        {exploreExpanded && (
+          <div id="adventure-explore-panel" className="space-y-4">
+            {!progress.focusMode && (
+              <DailyTriviaCard
+                grade={activeGrade}
+                showZhuyin={Boolean(progress.showZhuyin)}
+                collectedTriviaIds={progress.collectedTriviaIds}
+                lastTriviaRewardDate={progress.lastTriviaRewardDate}
+                onCompleteTrivia={onCompleteTrivia}
+                onOpenEncyclopedia={onOpenEncyclopedia}
+              />
+            )}
+
+            <FamilyCampPanel
+              profiles={profiles}
+              activeProfileId={activeProfileId}
+              activeProgress={progress}
+              unlockedWeeklyBossIds={progress.unlockedWeeklyBossIds}
+            />
+          </div>
+        )}
+      </div>
     </div>
   );
 }

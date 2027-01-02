@@ -1,8 +1,10 @@
 import { BookOpen, Gamepad2, PenTool, ShoppingBag, Swords, Wrench, Zap } from 'lucide-react';
+import type { Grade } from '../types/quiz';
 import { playTap } from '../utils/sound';
 
 interface ToolkitHubProps {
   coins: number;
+  activeGrade?: Grade;
   focusMode?: boolean;
   collectedTriviaCount?: number;
   onOpenHanzi: () => void;
@@ -13,8 +15,40 @@ interface ToolkitHubProps {
   onOpenEncyclopedia?: () => void;
 }
 
+function getMathToolsCopy(activeGrade?: Grade): {
+  badge?: string;
+  description: string;
+} {
+  if (!activeGrade) {
+    return {
+      description:
+        '內建九九乘法閃電戰、互動時鐘教具、分數視覺條、面積切割板與速率數線，隨開隨練培養數感與幾何概念。',
+    };
+  }
+  if (activeGrade <= 2) {
+    return {
+      badge: `推薦給 ${activeGrade} 年級`,
+      description:
+        '低年級優先試玩互動時鐘教具與九九乘法暖身；另附分數視覺條、面積切割板與速率數線，可依進度進階探索。',
+    };
+  }
+  if (activeGrade <= 4) {
+    return {
+      badge: `推薦給 ${activeGrade} 年級`,
+      description:
+        '中年級首推九九乘法 60 秒閃電戰、分數視覺條與面積切割板；也提供互動時鐘教具與速率數線隨時複習。',
+    };
+  }
+  return {
+    badge: `推薦給 ${activeGrade} 年級`,
+    description:
+      '高年級首推分數視覺條、面積切割板與速率數線；並保留九九乘法閃電戰與互動時鐘教具作為基礎快練。',
+  };
+}
+
 export function ToolkitHub({
   coins,
+  activeGrade,
   focusMode = false,
   collectedTriviaCount = 0,
   onOpenHanzi,
@@ -24,7 +58,20 @@ export function ToolkitHub({
   onOpenInteractivePractice,
   onOpenEncyclopedia,
 }: ToolkitHubProps) {
-  const cards = [
+  const mathToolsCopy = getMathToolsCopy(activeGrade);
+
+  const cards: Array<{
+    id: string;
+    title: string;
+    description: string;
+    badge?: string;
+    cta: string;
+    icon: typeof BookOpen;
+    topBar: string;
+    iconBg: string;
+    onClick: () => void;
+    hiddenInFocus?: boolean;
+  }> = [
     ...(onOpenEncyclopedia
       ? [
           {
@@ -66,7 +113,8 @@ export function ToolkitHub({
     {
       id: 'math-tools',
       title: '數學互動教具',
-      description: '九九乘法閃電戰與互動撥動時鐘，隨開隨練培養數感與時間概念。',
+      badge: mathToolsCopy.badge,
+      description: mathToolsCopy.description,
       cta: '開啟教具',
       icon: Zap,
       topBar: 'bg-[var(--subject-math,#1d4ed8)]',
@@ -125,15 +173,22 @@ export function ToolkitHub({
               <div className={`h-1 w-full ${card.topBar}`} />
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${card.iconBg}`}
-                    >
-                      <Icon className="h-5 w-5" />
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${card.iconBg}`}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <h3 className="text-lg font-black text-slate-800">
+                        {card.title}
+                      </h3>
                     </div>
-                    <h3 className="text-lg font-black text-slate-800">
-                      {card.title}
-                    </h3>
+                    {card.badge && (
+                      <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-black text-blue-700 ring-1 ring-blue-200">
+                        {card.badge}
+                      </span>
+                    )}
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">
                     {card.description}
