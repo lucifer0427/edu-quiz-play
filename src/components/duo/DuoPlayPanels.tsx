@@ -373,6 +373,9 @@ export function DuoFinishedCard({
               </div>
             ))}
           </div>
+          <p className="mt-2 text-xs font-medium text-amber-800/80">
+            排序規則：依勝場、最高分；兩者相同時按暱稱順序排列。
+          </p>
         </div>
       )}
       <div className="mt-4 flex flex-wrap gap-2">

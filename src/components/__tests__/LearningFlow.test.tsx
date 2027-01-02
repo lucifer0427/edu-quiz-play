@@ -164,28 +164,39 @@ describe('BattleSummary', () => {
   };
 
   it('renders mock-exam messaging, retry button, and wrong question review', () => {
-    const onRetry = vi.fn();
-    render(
-      <BattleSummary
-        result={{ ...baseResult, battleMode: 'mock-exam' }}
-        stage={SAMPLE_STAGE}
-        selectedAvatarId="hero-knight"
-        initialXp={0}
-        maxCombo={1}
-        focusMode={true}
-        speechSlowMode={false}
-        onRetry={onRetry}
-        onExit={vi.fn()}
-      />,
-    );
+    vi.useFakeTimers();
+    try {
+      const onRetry = vi.fn();
+      render(
+        <BattleSummary
+          result={{ ...baseResult, battleMode: 'mock-exam' }}
+          stage={SAMPLE_STAGE}
+          selectedAvatarId="hero-knight"
+          initialXp={0}
+          maxCombo={1}
+          focusMode={true}
+          speechSlowMode={false}
+          onRetry={onRetry}
+          onExit={vi.fn()}
+        />,
+      );
 
-    expect(screen.getByText('模擬考完成！')).toBeInTheDocument();
-    expect(screen.getByText('15 + 5 = ?')).toBeInTheDocument();
-    expect(screen.getByText('✓ 正確答案：20')).toBeInTheDocument();
+      expect(screen.getByText('模擬考完成！')).toBeInTheDocument();
+      expect(screen.getByText('15 + 5 = ?')).toBeInTheDocument();
+      expect(screen.getByText('✓ 正確答案：20')).toBeInTheDocument();
 
-    const retryBtn = screen.getByRole('button', { name: '再練一次同份試卷' });
-    fireEvent.click(retryBtn);
-    expect(onRetry).toHaveBeenCalledTimes(1);
+      const retryBtn = screen.getByRole('button', { name: '再練一次同份試卷' });
+      fireEvent.click(retryBtn);
+      expect(onRetry).toHaveBeenCalledTimes(0);
+
+      act(() => {
+        vi.advanceTimersByTime(520);
+      });
+      fireEvent.click(retryBtn);
+      expect(onRetry).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('hides retry button and shows FSRS advancement in wrong-review mode', () => {

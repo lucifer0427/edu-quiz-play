@@ -92,9 +92,13 @@ export function BattleSummary({
   exitLabel,
   onExit,
 }: BattleSummaryProps) {
+  const [summaryReady, setSummaryReady] = useState(false);
   useEffect(() => {
+    setSummaryReady(false);
+    const readyTimer = window.setTimeout(() => setSummaryReady(true), 500);
     const enterMs = Date.now();
     return () => {
+      window.clearTimeout(readyTimer);
       trackSummaryDwell(Date.now() - enterMs);
     };
   }, [result.stageId]);
@@ -525,12 +529,14 @@ export function BattleSummary({
           {needsLessonReview && onReviewLesson && (
             <button
               type="button"
+              disabled={!summaryReady}
               onClick={() => {
+                if (!summaryReady) return;
                 playTap();
                 stopSpeech();
                 onReviewLesson();
               }}
-              className="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-base font-black text-white shadow-[0_4px_0_#0284c7] hover:bg-sky-400"
+              className="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-base font-black text-white shadow-[0_4px_0_#0284c7] hover:bg-sky-400 disabled:cursor-wait disabled:opacity-75"
             >
               <BookOpen className="h-5 w-5" />
               <span>回到微課程再看一次關鍵步驟</span>
@@ -539,8 +545,12 @@ export function BattleSummary({
           {!isWrongReview && (
             <button
               type="button"
-              onClick={onRetry}
-              className="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 text-base font-black text-slate-900 shadow-[0_4px_0_#d97706] hover:bg-amber-300"
+              disabled={!summaryReady}
+              onClick={() => {
+                if (!summaryReady) return;
+                onRetry();
+              }}
+              className="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 text-base font-black text-slate-900 shadow-[0_4px_0_#d97706] hover:bg-amber-300 disabled:cursor-wait disabled:opacity-75"
             >
               <RotateCcw className="h-5 w-5" />
               <span>
@@ -555,11 +565,13 @@ export function BattleSummary({
           {won && onOpenCertificate && (
             <button
               type="button"
+              disabled={!summaryReady}
               onClick={() => {
+                if (!summaryReady) return;
                 playTap();
                 onOpenCertificate();
               }}
-              className="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-2xl border-2 border-amber-300 bg-amber-50 px-5 py-3 text-base font-black text-amber-900 shadow-[0_4px_0_#fcd34d] hover:bg-amber-100"
+              className="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-2xl border-2 border-amber-300 bg-amber-50 px-5 py-3 text-base font-black text-amber-900 shadow-[0_4px_0_#fcd34d] hover:bg-amber-100 disabled:cursor-wait disabled:opacity-75"
             >
               <Award className="h-5 w-5 text-amber-600" />
               <span>領取冒險小獎狀</span>
@@ -567,12 +579,14 @@ export function BattleSummary({
           )}
           <button
             type="button"
+            disabled={!summaryReady}
             onClick={() => {
+              if (!summaryReady) return;
               playTap();
               stopSpeech();
               onExit();
             }}
-            className="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 text-base font-black text-slate-700 shadow-[0_4px_0_#cbd5e1] hover:bg-slate-50"
+            className="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-5 py-3 text-base font-black text-slate-700 shadow-[0_4px_0_#cbd5e1] hover:bg-slate-50 disabled:cursor-wait disabled:opacity-75"
           >
             <ArrowLeft className="h-5 w-5" />
             <span>{exitLabel ?? (isWrongReview ? '返回錯題本' : '返回主畫面')}</span>

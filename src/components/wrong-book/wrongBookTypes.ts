@@ -109,6 +109,9 @@ export function readStoredWrongBookFilters(): StoredWrongBookFilters {
 export function normalizeWrongPrompt(prompt: string): string {
   return prompt
     .replace(/^配合「[^」]+」[^：:]*[：:]\s*/, '')
+    .replace(/^【[^】]+】\s*/, '')
+    .replace(/^在〈[^〉]+〉[^，：:]*[，：:]\s*/, '')
+    .replace(/[\s「」『』《》〈〉（）()，。！？；：、,.!?;:'"`~\-–—]+/g, '')
     .trim();
 }
 

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   buildBattleResult,
   computeBattleProgress,
-  computeNormalHit,
+  computeHitDamage,
   insertRetryQuestion,
   isNumericAnswerQuestion,
   toInitialQueue,
@@ -148,6 +148,7 @@ export function useBattleSession({
   latestPrevStarsRef.current = previousStars;
   const initialPrevStarsRef = useRef(previousStars);
   const requestSeqRef = useRef(0);
+  const finishedRef = useRef(false);
   const queuedRetryIdsRef = useRef<Set<string>>(new Set());
   const roundStartRef = useRef<number>(Date.now());
   const questionStartRef = useRef<number>(Date.now());
@@ -199,6 +200,7 @@ export function useBattleSession({
     setInitialXp(latestCurrentXpRef.current);
     setInitialPrevStars(latestPrevStarsRef.current);
     initialPrevStarsRef.current = latestPrevStarsRef.current;
+    finishedRef.current = false;
     queuedRetryIdsRef.current.clear();
     resetVisualEffects();
     stopSpeech();
@@ -338,11 +340,16 @@ export function useBattleSession({
       const isUltReady = perkMode !== 'disabled' && comboGauge >= COMBO_GAUGE_MAX;
       const isFirstStrike = perkMode === 'full' && firstStrikeAvailable;
       const isCrit = isUltReady || isFirstStrike || nextCombo >= 3;
-      const { targetHpAfter, damage: baseDamage } = computeNormalHit(queue.length, currentIndex, monsterHp, maxMonsterHp);
-      const dmgMult = isUltReady ? ultMultiplier : isFirstStrike ? 2.0 : 1.0;
-      const scaledDmg = Math.max(1, Math.round(baseDamage * dmgMult));
-      const isLastQ = currentIndex >= queue.length - 1;
-      const nextHp = isLastQ ? 0 : Math.max(1, Math.min(targetHpAfter, monsterHp - scaledDmg));
+      const { scaledDmg, nextHp } = computeHitDamage({
+        queueLength: queue.length,
+        currentIndex,
+        monsterHp,
+        maxMonsterHp,
+        nextCombo,
+        isUltReady,
+        isFirstStrike,
+        ultMultiplier,
+      });
 
       setCombo(nextCombo);
       setMaxCombo((prev) => Math.max(prev, nextCombo));
@@ -404,6 +411,8 @@ export function useBattleSession({
   ]);
 
   const finalizeBattle = useCallback(() => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
     clearReadLock();
     stopSpeech();
     const durationSec = Math.max(1, Math.round((Date.now() - roundStartRef.current) / 1000));

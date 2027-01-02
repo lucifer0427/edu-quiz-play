@@ -12,6 +12,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  MIN_BULLET_EXACT_KEY_LEN,
+  normalizeBulletKey,
+} from './study-note-utils.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -63,17 +67,6 @@ function checkText(label, val) {
   }
 }
 
-const BULLET_PREFIX_RE =
-  /^(?:核心抓重點|核心觀念與應用|核心觀念|重點整理|避錯提醒|記住口訣|關鍵規則|解題關鍵|本課重點|關鍵詞)：\s*/;
-
-function normalizeBulletKey(val) {
-  return String(val ?? '')
-    .trim()
-    .replace(BULLET_PREFIX_RE, '')
-    .replace(/\s+/g, '')
-    .replace(/[。！；，,.!;:]+$/, '');
-}
-
 function checkBalancedPairs(label, val) {
   const s = String(val ?? '');
   for (const [open, close, name] of [
@@ -86,10 +79,13 @@ function checkBalancedPairs(label, val) {
       errors.push(`成對標點未閉合（${name}）於 ${label}：${s.slice(0, 80)}`);
     }
   }
+  if (/『[^』]*『/.test(s) || /』[^『]*』/.test(s)) {
+    errors.push(`巢狀雙引號異常於 ${label}：${s.slice(0, 80)}`);
+  }
 }
 
 const TRUNCATED_BULLET_RE =
-  /(?:別落入「[^」]{1,6}」$|解析「[^」]+」關鍵：.{0,45}(?:讓|從|把|將|被|對|向|在|的|是|有|會|能|要|不|很|都|也|就|而|但|或|與|和|及|造成|導致|需要|必須|可以|因為|所以)$|[───—]$)/;
+  /(?:別落入「[^」]{1,6}」$|解析「[^」]+」關鍵：.{0,45}(?:讓|從|把|將|被|對|向|在|的|是|有|會|能|要|不|很|都|也|就|而|但|或|與|和|及|造成|導致|需要|必須|可以|因為|所以)$|(?:極端隔閡下|普通勞動男女|絕大多數日子)[。！]?$|[───—]$)/;
 
 function checkTruncatedBullet(label, val) {
   const s = String(val ?? '').trim();
@@ -207,7 +203,7 @@ for (const lf of lessonFiles) {
         checkText(`${c.noteId}.trap.tip`, c.trapExample.memoryTip);
         checkBalancedPairs(`${c.noteId}.trap.tip`, c.trapExample.memoryTip);
         const tipKey = normalizeBulletKey(c.trapExample.memoryTip);
-        if (tipKey.length >= 8 && seenBulletKeys.has(tipKey)) {
+        if (tipKey.length >= MIN_BULLET_EXACT_KEY_LEN && seenBulletKeys.has(tipKey)) {
           errors.push(`trapExample.memoryTip 逐字重複 tldrBullets：${c.noteId} -> "${String(c.trapExample.memoryTip).slice(0, 50)}"`);
         }
         (c.trapExample.correctSteps || []).forEach((st, i) => {

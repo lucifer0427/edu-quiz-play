@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "academic_year": 115,
+  "semester": 2,
+  "grade": 5,
+  "subject": "social",
+  "checked_at": "2027-01-02T09:46:00Z",
+  "status": "verified",
+  "summary": "核驗五下社會「開港通商」單元中馬雅各醫師與巴克禮牧師之事蹟歸屬，修正 115-s2-g5-social-u2-l2-q14 混淆兩人貢獻之錯誤。",
+  "sources": [
+    {
+      "id": "src-cirn-maxwell",
+      "source_tier": "tier1",
+      "source_title": "教育部國教署 CIRN — 馬雅各典範人物介紹",
+      "source_url": "https://cirn.k12ea.gov.tw/web1228/List.aspx?fid=12705",
+      "retrieved_at": "2027-01-02T09:44:00Z"
+    },
+    {
+      "id": "src-takao-maxwell",
+      "source_tier": "tier1",
+      "source_title": "高雄市政府《高雄畫刊》— 愛與堅持之所在紅毛仔醫生馬雅各在打狗",
+      "source_url": "https://takao.kcg.gov.tw/article/1804",
+      "retrieved_at": "2027-01-02T09:44:00Z"
+    },
+    {
+      "id": "src-tnc-kansei",
+      "source_tier": "tier1",
+      "source_title": "臺南研究資料庫 — 看西街醫館與舊樓（新樓醫院前身）",
+      "source_url": "https://trd.tnc.gov.tw/detail/fec1ee9ae5551e47841aa7c625003cda/",
+      "retrieved_at": "2027-01-02T09:44:00Z"
+    }
+  ],
+  "checks": [
+    {
+      "id": "g5s2-social-u2-l2-q14-barclay-maxwell",
+      "target_path": "src/data/curriculum/packs/115-s2/g5/social.json",
+      "category": "historical_person",
+      "claim": "馬雅各於 1865 年在臺南看西街開設醫館（後於二老口街設舊樓，為新樓醫院前身）；巴克禮於 1875 年抵臺接續白話字推廣，1885 年創辦臺灣第一份報紙《臺灣府城教會報》並協助創設臺南神學院。",
+      "verdict": "incorrect",
+      "fix_status": "fixed",
+      "before": "題幹將《臺灣府城教會報》與「新樓醫院前身」併寫並以巴克禮作單一答案。",
+      "after": "題幹聚焦於創辦《臺灣府城教會報》並創設臺南神學院的巴克禮牧師；詳解清楚區分馬雅各醫師（1865 年設醫館，新樓醫院前身）與巴克禮牧師（1885 年創刊《臺灣府城教會報》）。",
+      "note": "原題幹將新樓醫院前身與《臺灣府城教會報》併寫並以巴克禮作單一正解，已修正題幹聚焦《臺灣府城教會報》與臺南神學院，並同步更新 speechText 與 explanation 區分兩人貢獻。",
+      "source_refs": [
+        "src-cirn-maxwell",
+        "src-takao-maxwell",
+        "src-tnc-kansei"
+      ]
+    }
+  ]
+}

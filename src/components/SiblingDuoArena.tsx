@@ -152,6 +152,19 @@ export function SiblingDuoArena({
     timersRef.current = [];
   }, []);
 
+  const resetToLobby = useCallback(() => {
+    startSeqRef.current += 1;
+    clearTimers();
+    roundFinishedRef.current = false;
+    bossHpRef.current = 100;
+    setLoading(false);
+    setNameErrorA(null);
+    setNameErrorB(null);
+    setLeaveConfirmOpen(false);
+    setLastReactionSec(null);
+    setPhase('setup');
+  }, [clearTimers]);
+
   const handleRequestClose = useCallback(() => {
     playTap();
     if (phaseRef.current === 'playing') {
@@ -176,13 +189,7 @@ export function SiblingDuoArena({
 
   useEffect(() => {
     if (!open) {
-      clearTimers();
-      roundFinishedRef.current = false;
-      bossHpRef.current = 100;
-      setNameErrorA(null);
-      setNameErrorB(null);
-      setLeaveConfirmOpen(false);
-      setPhase('setup');
+      resetToLobby();
       return () => clearTimers();
     }
     dialogRef.current?.focus();
@@ -203,7 +210,7 @@ export function SiblingDuoArena({
       window.removeEventListener('keydown', onKeyDown);
       clearTimers();
     };
-  }, [open, clearTimers]);
+  }, [open, clearTimers, resetToLobby]);
 
   const startDuoGame = useCallback(async () => {
     const cleanA = nameA.trim();
@@ -222,14 +229,23 @@ export function SiblingDuoArena({
     bossHpRef.current = 100;
     setLoading(true);
     try {
+      const loadWithTimeout = (g: Grade, s: DuoSubject) =>
+        new Promise<Question[]>((resolve) => {
+          let settled = false;
+          const finish = (qs: Question[]) => {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(timerId);
+            resolve(qs);
+          };
+          const timerId = window.setTimeout(() => finish([]), 8000);
+          questionLoader(g, s)
+            .then((qs) => finish(qs))
+            .catch(() => finish([]));
+        });
       if (duoMode === 'speed') {
         const sharedGrade = (Math.min(gradeA, gradeB) as Grade) || gradeA;
-        let sharedQs: Question[];
-        try {
-          sharedQs = await questionLoader(sharedGrade, subject);
-        } catch {
-          sharedQs = [];
-        }
+        let sharedQs = await loadWithTimeout(sharedGrade, subject);
         if (sharedQs.length === 0) {
           const { buildFallbackMathQuestions } = await import('./duo/duoQuestionLoader');
           sharedQs = buildFallbackMathQuestions(sharedGrade, 12);
@@ -239,8 +255,8 @@ export function SiblingDuoArena({
         setQuestionsB(sharedQs);
       } else {
         const [qA, qB] = await Promise.all([
-          questionLoader(gradeA, subject).catch(() => [] as Question[]),
-          questionLoader(gradeB, subject).catch(() => [] as Question[]),
+          loadWithTimeout(gradeA, subject),
+          loadWithTimeout(gradeB, subject),
         ]);
         const needFallback = qA.length === 0 || qB.length === 0;
         const { buildFallbackMathQuestions } = needFallback
@@ -409,12 +425,17 @@ export function SiblingDuoArena({
           setPlayerA((prev) => ({ ...prev, combo: 0 }));
         }
 
+        const prevScore = who === 'A' ? playerA.score : playerB.score;
+        const capped = prevScore + pts > SPEED_TARGET_SCORE;
+        const actualDelta = Math.max(0, Math.min(SPEED_TARGET_SCORE, prevScore + pts) - prevScore);
         setLastReactionSec(reactionSec);
         setSpeedState((prev) => ({
           ...prev,
           winnerThisRound: who,
           pickedOptIdx: optIdx,
-          lastMessage: `${pName} 搶答成功！+${pts} 分${nextCombo >= 2 ? '（連擊加分！）' : ''}`,
+          lastMessage: capped
+            ? `${pName} 搶答成功！+${actualDelta} 分（原 +${pts}，已封頂 ${SPEED_TARGET_SCORE} 分！）`
+            : `${pName} 搶答成功！+${pts} 分${nextCombo >= 2 ? '（連擊加分！）' : ''}`,
         }));
         advanceSpeedRound(nextScoreA, nextScoreB, speedState.questionIndex);
       } else {
@@ -799,10 +820,7 @@ export function SiblingDuoArena({
             onReplay={startDuoGame}
             onBackToLobby={() => {
               playTap();
-              clearTimers();
-              roundFinishedRef.current = false;
-              bossHpRef.current = 100;
-              setPhase('setup');
+              resetToLobby();
             }}
             onClose={onClose}
           />

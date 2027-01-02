@@ -183,8 +183,25 @@ export function generateG6S1U1GcdLcm(count = 6): Question[] {
   const primesUnder20 = [2, 3, 5, 7, 11, 13, 17, 19];
   const compositesUnder30 = [4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 21, 22, 24, 25, 26, 27, 28];
 
+  const baseModes = [0, 1, 2, 3, 4];
+  const modeSchedule: number[] = [];
+  while (modeSchedule.length < count) {
+    modeSchedule.push(...shuffle(baseModes));
+  }
+  const usedTriples = new Set<number>();
+  const triples: [number, string, string[]][] = [
+    [24, '2×2×2×3', ['2×3×4', '2×2×6', '1×2×2×2×3']],
+    [36, '2×2×3×3', ['2×3×6', '4×3×3', '2×2×9']],
+    [45, '3×3×5', ['3×15', '5×9', '1×3×3×5']],
+    [60, '2×2×3×5', ['2×5×6', '4×3×5', '2×2×15']],
+    [72, '2×2×2×3×3', ['2×4×9', '2×2×2×9', '8×3×3']],
+    [90, '2×3×3×5', ['2×5×9', '3×5×6', '2×3×15']],
+    [84, '2×2×3×7', ['4×3×7', '2×6×7', '2×2×21']],
+    [105, '3×5×7', ['5×21', '3×35', '1×3×5×7']],
+  ];
+
   for (let i = 0; i < count; i++) {
-    const mode = i % 4;
+    const mode = modeSchedule[i];
     if (mode === 0) {
       // 20 以內的質數辨識
       const targetPrime = pickRandom(primesUnder20);
@@ -203,18 +220,10 @@ export function generateG6S1U1GcdLcm(count = 6): Question[] {
         ),
       );
     } else if (mode === 1) {
-      // 質因數分解表達式
-      const triples: [number, string, string[]][] = [
-        [24, '2×2×2×3', ['2×3×4', '2×2×6', '1×2×2×2×3']],
-        [36, '2×2×3×3', ['2×3×6', '4×3×3', '2×2×9']],
-        [45, '3×3×5', ['3×15', '5×9', '1×3×3×5']],
-        [60, '2×2×3×5', ['2×5×6', '4×3×5', '2×2×15']],
-        [72, '2×2×2×3×3', ['2×4×9', '2×2×2×9', '8×3×3']],
-        [90, '2×3×3×5', ['2×5×9', '3×5×6', '2×3×15']],
-        [84, '2×2×3×7', ['4×3×7', '2×6×7', '2×2×21']],
-        [105, '3×5×7', ['5×21', '3×35', '1×3×5×7']],
-      ];
-      const [num, correctExpr, wrongExprs] = pickRandom(triples);
+      // 質因數分解表達式（同回不重複數字）
+      const avail = triples.filter(([n]) => !usedTriples.has(n));
+      const [num, correctExpr, wrongExprs] = pickRandom(avail.length > 0 ? avail : triples);
+      usedTriples.add(num);
       const built = buildStringOptions(correctExpr, wrongExprs);
       questions.push(
         makeQuestion(
@@ -251,8 +260,8 @@ export function generateG6S1U1GcdLcm(count = 6): Question[] {
         ),
       );
     } else {
-      // 最大公因數或最小公倍數應用
-      if (randomInt(0, 1) === 0) {
+      // 最大公因數 (mode === 3) 與 最小公倍數 (mode === 4) 各別出題
+      if (mode === 3) {
         const g = pickRandom([4, 6, 8, 9, 12]);
         const m1 = pickRandom([2, 3, 5]);
         let m2 = pickRandom([3, 4, 5, 7]);

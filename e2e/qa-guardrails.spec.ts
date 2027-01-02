@@ -990,5 +990,102 @@ test.describe('EduQuiz Play QA Guardrails', () => {
       tracker.dispose();
     }
   });
+
+  test('13. V59 回歸護欄：雙擊「查看結算」不跳過結算頁 + 雙人三模式連開與切科免重整', async ({
+    page,
+    baseURL,
+  }) => {
+    const origin = new URL(baseURL ?? 'http://127.0.0.1:4173').origin;
+    const tracker = attachHealthTracker(page, origin);
+
+    try {
+      // P2-4: dblclick 查看結算 must remain on BattleSummary
+      const stage = {
+        id: 'e2e-v60-dblclick-stage',
+        subjectId: 'math',
+        title: 'E2E 雙擊結算防呆',
+        description: '驗證雙擊查看結算不會跳過結算頁',
+        difficulty: 'easy',
+        monsterId: 'slime',
+        monsterName: '小史萊姆',
+        monsterHp: 20,
+        questions: [
+          {
+            id: 'e2e-v60-q1',
+            prompt: '6 + 4 等於多少？',
+            options: ['8', '9', '10', '11'],
+            answerIndex: 2,
+            explanation: '6 加 4 等於 10。',
+          },
+        ],
+      };
+      const encoded = Buffer.from(JSON.stringify(stage), 'utf8').toString('base64url');
+      await page.goto(`/#quiz=${encoded}`, { waitUntil: 'domcontentloaded' });
+      await page.getByRole('button', { name: '儲存並立即開戰' }).click();
+      await expect(page.getByText('6 + 4 等於多少？')).toBeVisible();
+
+      await page.getByRole('button', { name: /10$/ }).click();
+      await page.getByRole('button', { name: /查看結算/ }).dblclick();
+
+      const summaryCard = page.getByTestId('battle-summary-card');
+      await expect(summaryCard).toBeVisible();
+      await page.waitForTimeout(600);
+      await expect(summaryCard).toBeVisible();
+      await expect(summaryCard.getByRole('button', { name: /再挑戰一次/ })).toBeEnabled();
+
+      // P2-5: duo 3-mode sequential launch + subject switching without page reload
+      await summaryCard.getByRole('button', { name: /返回主畫面|返回地圖/ }).click();
+      await waitForHomeReady(page);
+      await page.getByRole('button', { name: '工具箱' }).first().click();
+      await page.getByRole('button', { name: '進入對戰' }).first().click();
+      const dialog = page.getByRole('dialog', { name: '雙人同機對戰大廳' });
+      await expect(dialog).toBeVisible();
+
+      const playUntilEnd = async () => {
+        const backToLobby = dialog.getByRole('button', { name: /回大廳換模式/ });
+        for (let i = 0; i < 40; i++) {
+          if (await backToLobby.isVisible()) return;
+          for (const testId of ['duo-panel-A', 'duo-panel-B']) {
+            const btn = dialog.getByTestId(testId).locator('button:not([disabled])').first();
+            if ((await btn.count()) > 0 && (await btn.isVisible()) && (await btn.isEnabled())) {
+              await btn.click({ timeout: 2000 }).catch((err: unknown) => {
+                // Only ignore transition detachments when the round finishes between check and click
+                const msg = err instanceof Error ? err.message : String(err);
+                if (!/detached|not enabled|not visible|Timeout/i.test(msg)) throw err;
+              });
+            }
+          }
+          await page.waitForTimeout(580);
+        }
+        await expect(backToLobby).toBeVisible();
+      };
+
+      // Match 1: coop (社會)
+      await dialog.getByRole('button', { name: /合作打魔王/ }).click();
+      await dialog.getByRole('button', { name: '社會', exact: true }).click();
+      await dialog.getByRole('button', { name: /開始雙人對戰/ }).click();
+      await expect(dialog.getByTestId('duo-panel-A')).toBeVisible();
+      await playUntilEnd();
+      await dialog.getByRole('button', { name: /回大廳換模式/ }).click();
+
+      // Match 2: versus (國語)
+      await dialog.getByRole('button', { name: /公平競速賽/ }).click();
+      await dialog.getByRole('button', { name: '國語', exact: true }).click();
+      await dialog.getByRole('button', { name: /開始雙人對戰/ }).click();
+      await expect(dialog.getByTestId('duo-panel-A')).toBeVisible();
+      await playUntilEnd();
+      await dialog.getByRole('button', { name: /回大廳換模式/ }).click();
+
+      // Match 3: speed (全科綜合)
+      await dialog.getByRole('button', { name: /同題即時搶答/ }).click();
+      await dialog.getByRole('button', { name: '全科綜合', exact: true }).click();
+      await dialog.getByRole('button', { name: /開始即時搶答賽/ }).click();
+      await expect(dialog.getByTestId('speed-panel-A')).toBeVisible();
+
+      expect(tracker.errors, `Runtime/network errors detected:\n${tracker.errors.join('\n')}`).toEqual([]);
+    } finally {
+      tracker.dispose();
+    }
+  });
 });
 

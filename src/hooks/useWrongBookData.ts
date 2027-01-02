@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   buildWrongReviewStage,
   normalizeWrongPrompt,
@@ -36,14 +36,56 @@ export function useWrongBookData(
   }, []);
 
   const [revealedIds, setRevealedIds] = useState<Set<string>>(() => new Set());
+  const [lockedSnapshots, setLockedSnapshots] = useState<Map<string, Question>>(
+    () => new Map(),
+  );
+  const latestMergedRef = useRef(new Map<string, Question>());
+
+  useEffect(() => {
+    const activeIds = new Set(progress.wrongQuestionIds);
+    setLockedSnapshots((prev) => {
+      let removed = false;
+      for (const k of prev.keys()) {
+        if (!activeIds.has(k)) {
+          removed = true;
+          break;
+        }
+      }
+      if (!removed) return prev;
+      const next = new Map<string, Question>();
+      for (const [k, v] of prev) {
+        if (activeIds.has(k)) next.set(k, v);
+      }
+      return next;
+    });
+  }, [progress.wrongQuestionIds]);
+
   const toggleReveal = (id: string) => {
     playTap();
+    const isCurrentlyRevealed = revealedIds.has(id);
     setRevealedIds((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
+      if (isCurrentlyRevealed) next.delete(id);
       else next.add(id);
       return next;
     });
+    if (isCurrentlyRevealed) {
+      setLockedSnapshots((mapPrev) => {
+        if (!mapPrev.has(id)) return mapPrev;
+        const mapNext = new Map(mapPrev);
+        mapNext.delete(id);
+        return mapNext;
+      });
+    } else {
+      const cur = latestMergedRef.current.get(id);
+      if (cur) {
+        setLockedSnapshots((mapPrev) => {
+          const mapNext = new Map(mapPrev);
+          mapNext.set(id, cur);
+          return mapNext;
+        });
+      }
+    }
   };
 
   const [filters, setFilters] = useState<StoredWrongBookFilters>(
@@ -187,7 +229,7 @@ export function useWrongBookData(
       const snap = progress.wrongQuestionSnapshots?.[id];
       const fallback = fallbackLookup.get(id);
       const live = liveQuestionMap.get(id);
-      const question = live
+      const mergedQuestion = live
         ? {
             ...snap,
             ...live,
@@ -198,7 +240,11 @@ export function useWrongBookData(
             sourceStageId: snap?.sourceStageId ?? live.sourceStageId,
           }
         : snap ?? fallback?.question;
-      if (!question) continue;
+      if (!mergedQuestion) continue;
+      const question =
+        revealedIds.has(id) && lockedSnapshots.has(id)
+          ? lockedSnapshots.get(id)!
+          : mergedQuestion;
 
       const card = progress.fsrsCards?.[id];
       const due = isCardDue(card, now);
@@ -264,13 +310,23 @@ export function useWrongBookData(
     return deduped;
   }, [
     liveQuestionMap,
+    lockedSnapshots,
     progress.customStages,
     progress.fsrsCards,
     progress.wrongMistakeCounts,
     progress.wrongQuestionIds,
     progress.wrongQuestionSnapshots,
     progress.wrongReasonTags,
+    revealedIds,
   ]);
+
+  useEffect(() => {
+    const map = new Map<string, Question>();
+    for (const item of wrongItems) {
+      map.set(item.question.id, item.question);
+    }
+    latestMergedRef.current = map;
+  }, [wrongItems]);
 
   const subjectCounts = useMemo(() => {
     const counts = new Map<SubjectId, number>();

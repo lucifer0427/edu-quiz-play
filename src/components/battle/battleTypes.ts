@@ -42,15 +42,65 @@ export function computeNormalHit(
   monsterHp: number,
   maxMonsterHp: number,
 ): { targetHpAfter: number; damage: number } {
+  const remainingQuestions = Math.max(1, queueLength - currentIndex);
   const remainingAfter = Math.max(0, queueLength - 1 - currentIndex);
-  const targetHpAfter =
-    remainingAfter === 0
-      ? 0
-      : Math.max(
-          1,
-          Math.round((remainingAfter / Math.max(1, queueLength)) * maxMonsterHp),
-        );
+  if (remainingAfter === 0) {
+    return { targetHpAfter: 0, damage: Math.max(1, monsterHp) };
+  }
+  // Reserve at least 1 HP per remaining question so even after crit/ult spikes,
+  // follow-up hits stay proportional instead of clamping to -1.
+  const usablePool = Math.max(0, monsterHp - remainingAfter);
+  const evenStep = Math.round(usablePool / remainingQuestions);
+  const minStep = Math.min(usablePool, Math.max(1, Math.round(maxMonsterHp * 0.02)));
+  const damage = usablePool > 0 ? Math.max(minStep, evenStep) : 1;
+  const targetHpAfter = Math.max(1, monsterHp - damage);
   return { targetHpAfter, damage: Math.max(1, monsterHp - targetHpAfter) };
+}
+
+export interface ComputeHitDamageParams {
+  queueLength: number;
+  currentIndex: number;
+  monsterHp: number;
+  maxMonsterHp: number;
+  nextCombo: number;
+  isUltReady: boolean;
+  isFirstStrike: boolean;
+  ultMultiplier: number;
+}
+
+export function computeHitDamage({
+  queueLength,
+  currentIndex,
+  monsterHp,
+  maxMonsterHp,
+  nextCombo,
+  isUltReady,
+  isFirstStrike,
+  ultMultiplier,
+}: ComputeHitDamageParams): { scaledDmg: number; nextHp: number; isLastQ: boolean } {
+  const { damage: baseDamage } = computeNormalHit(
+    queueLength,
+    currentIndex,
+    monsterHp,
+    maxMonsterHp,
+  );
+  const dmgMult = isUltReady
+    ? ultMultiplier
+    : isFirstStrike
+      ? 2.0
+      : nextCombo >= 3
+        ? 1.2
+        : 1.0;
+  const isLastQ = currentIndex >= queueLength - 1;
+  const rawScaled = Math.max(1, Math.round(baseDamage * dmgMult));
+  const scaledDmg = isLastQ
+    ? Math.max(monsterHp, rawScaled)
+    : Math.max(
+        1,
+        Math.min(monsterHp - Math.max(1, queueLength - 1 - currentIndex), rawScaled),
+      );
+  const nextHp = isLastQ ? 0 : Math.max(1, monsterHp - scaledDmg);
+  return { scaledDmg, nextHp, isLastQ };
 }
 
 export function insertRetryQuestion(

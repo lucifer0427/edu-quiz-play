@@ -713,16 +713,34 @@ const DANGLING_OPT_END_RE =
 const DANGLING_NOT_ONLY_RE = /^不僅/;
 const FACTUAL_REGRESSION_RE =
   /(高雄山界|花蓮礁溪溫泉|花蓮礁溪|嘉南大圳[^。！？]*濁水溪|二十歲選舉罷免創制複決)/;
+const ANACHRONISTIC_ABSURD_RE =
+  /(臺北一零一|潛水提煉|太陽能精密矽晶片|高速光纖寬頻)/;
+const HAKKA_DONG_PLUS_RE = /\bdong\+/i;
+const NESTED_DOUBLE_QUOTE_RE = /『[^』]*『/;
 for (const file of walkJsonFiles(PACKS_DIR)) {
   const pack = JSON.parse(fs.readFileSync(file, 'utf8'));
   const isComputerPack = path.basename(file) === 'computer.json';
   const isMathPack = path.basename(file) === 'math.json';
+  const isHakkaPack = path.basename(file) === 'hakka.json';
   for (const stage of pack.stages || []) {
     for (const q of stage.questions || []) {
       const exp = String(q.explanation ?? '');
       const opts = Array.isArray(q.options) ? q.options : [];
-      if (FACTUAL_REGRESSION_RE.test(`${q.prompt ?? ''}${opts.join('')}${exp}`)) {
+      const combined = `${q.prompt ?? ''}${opts.join('')}${exp}`;
+      if (FACTUAL_REGRESSION_RE.test(combined)) {
         errors.push(`[${q.id}] 偵測到已修正之事實錯誤回歸`);
+      }
+      if (!isComputerPack && ANACHRONISTIC_ABSURD_RE.test(combined)) {
+        errors.push(`[${q.id}] 偵測到已移除之穿越時代／荒謬干擾詞`);
+      }
+      if (isHakkaPack && HAKKA_DONG_PLUS_RE.test(combined)) {
+        errors.push(`[${q.id}] 客語拼音誤含大埔調號 dong+（應核對四縣腔 dongˊ）`);
+      }
+      for (const fieldVal of [q.prompt, q.passage, q.hint, exp, ...opts]) {
+        if (typeof fieldVal === 'string' && NESTED_DOUBLE_QUOTE_RE.test(fieldVal)) {
+          errors.push(`[${q.id}] 偵測到巢狀雙引號「『…『…」`);
+          break;
+        }
       }
       if (typeof q.passage === 'string' && /(?:連結前幕原理|前幕)/.test(q.passage)) {
         errors.push(`[${q.id}] passage 殘留微課程內部用語（前幕）`);

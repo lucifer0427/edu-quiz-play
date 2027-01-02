@@ -14,6 +14,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  MIN_BULLET_EXACT_KEY_LEN,
+  normalizeBulletKey,
+} from './study-note-utils.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -181,17 +185,6 @@ function cleanTags(questions) {
 function inferExamScope(idx, total) {
   if (total <= 1) return 'midterm';
   return idx < Math.ceil(total / 2) ? 'midterm' : 'final';
-}
-
-const BULLET_PREFIX_RE =
-  /^(?:核心抓重點|核心觀念與應用|核心觀念|重點整理|避錯提醒|記住口訣|關鍵規則|解題關鍵|本課重點|關鍵詞)：\s*/;
-
-function normalizeBulletKey(text) {
-  return String(text || '')
-    .trim()
-    .replace(BULLET_PREFIX_RE, '')
-    .replace(/[＝=]/g, '是')
-    .replace(/[\s「」『』《》（）()【】、，。！？；：,.!?;:'"`~\-–—]+/g, '');
 }
 
 function clampBulletCleanly(text, maxLen = 72) {
@@ -509,9 +502,21 @@ function synthesizeUnit(lesson, stage, meta, idx, total) {
         wrongApproach: rawErr || '未依題目條件分步驟檢查，容易忽略單位或關鍵字。',
         correctSteps: (we.steps || []).slice(0, 5),
         memoryTip: (() => {
-          const tldrFirst = tldrBullets[0]?.map((s) => s.text).join('').trim() ?? '';
+          const tldrTexts = tldrBullets.map((b) => b.map((s) => s.text).join('').trim()).filter(Boolean);
+          const tldrKeySet = new Set(tldrTexts.map((t) => normalizeBulletKey(t)));
+          const isDupOfTldr = (cand) => {
+            const key = normalizeBulletKey(cand);
+            if (!key || key.length < MIN_BULLET_EXACT_KEY_LEN) return false;
+            if (tldrKeySet.has(key)) return true;
+            if (key.length < 6) return false;
+            return tldrTexts.some((t) => bigramSimilarity(key, normalizeBulletKey(t)) >= 0.72);
+          };
           const altChunk = chunkPool.find(
-            (c) => c && c.trim() !== tldrFirst && c.trim().length >= 8 && c.trim().length <= 42,
+            (c) =>
+              c &&
+              c.trim().length >= 8 &&
+              c.trim().length <= 42 &&
+              !isDupOfTldr(c.trim()),
           );
           if (altChunk) return `考前快檢：${altChunk.trim()}`;
           if (rawErr) {
@@ -520,11 +525,13 @@ function synthesizeUnit(lesson, stage, meta, idx, total) {
               firstClause.length >= 6 &&
               firstClause.length <= 36 &&
               !/[「」『』（）()──]/.test(firstClause);
-            if (plainSafe && firstClause !== tldrFirst) {
+            if (plainSafe && !isDupOfTldr(firstClause)) {
               return `避錯口訣：別落入「${firstClause}」的常見誤區。`;
             }
           }
-          return '考前快檢：作答前先圈出題目關鍵條件，再按步驟驗算與排除。';
+          return meta.subjectId === 'math'
+            ? '考前快檢：作答前先圈出題目關鍵條件，再按步驟驗算與排除。'
+            : '考前快檢：作答前先圈出題幹關鍵詞與時間範圍，核對條件後再排除不合理選項。';
         })(),
       },
       linkedQuestionTags: tags,

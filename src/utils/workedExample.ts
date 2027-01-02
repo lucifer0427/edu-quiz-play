@@ -254,10 +254,13 @@ export function buildHintLevels(question: Question): [string, string, string] {
   const specificHint = specificHintRaw
     ? maskAnswerInText(specificHintRaw, correctOption).trim()
     : '';
+  const tagCue = (question.tags || []).filter((t) => t && !/^第\d+課|核心素養|Unit\s*\d+/i.test(t)).slice(0, 2);
   const keyTermHint =
     keyTerms.length > 0
       ? `🔍 關鍵線索：留意題目裡的 ${keyTerms.map((t) => `「${t}」`).join('、')}，確認題目最後要問的目標。`
-      : '🔍 關鍵線索：再核對一次題目中的已知條件，排除明顯不符合題意的選項。';
+      : tagCue.length > 0
+        ? `🔍 關鍵線索：本題聚焦「${tagCue.join('、')}」，先圈出題幹的條件再比較選項差異。`
+        : '🔍 關鍵線索：再核對一次題目中的已知條件，確認問題主體與時間範圍。';
 
   const level1 = specificHint
     ? `💡 思考方向：${specificHint}`
@@ -267,7 +270,9 @@ export function buildHintLevels(question: Question): [string, string, string] {
     ? keyTermHint
     : isMathQuestion
       ? '💡 思考方向：想想看題目條件之間是「合起來、拿走、平分成幾份，還是倍數／幾何關係」？'
-      : '💡 思考方向：回想課文或單元重點，先找出題目最核心的人物、現象或概念！';
+      : tagCue.length > 0
+        ? `💡 思考方向：試著把「${tagCue.join('、')}」對應的因果或定義套回題幹，排除矛盾敘述。`
+        : '💡 思考方向：對照題幹問的是「原因、結果、時間還是人物」，先排除答非所問的選項。';
 
   const clauses = splitExplanationClauses(
     question.explanation.replace(/（(?:完整重點|原補充)[：:][^）]*）/g, '').trim(),
@@ -290,7 +295,9 @@ export function buildHintLevels(question: Question): [string, string, string] {
     ? `🪜 第一步示範：先從「${safeMaskedClause}」出發，推敲出正確答案！`
     : isMathQuestion
       ? '🪜 第一步示範：先把題目的已知數字與條件寫成算式，再比對四個選項中哪一個符合計算結果！'
-      : '🪜 第一步示範：逐一檢查四個選項，排除年代、因果或生活常識明顯不符的敘述，留下最完整符合題意的答案！';
+      : tagCue.length > 0
+        ? `🪜 第一步示範：檢視四個選項中哪一項真正符合「${tagCue[0]}」的定義或史實條件！`
+        : '🪜 第一步示範：逐一檢查四個選項，排除年代、因果或生活常識明顯不符的敘述，留下最完整符合題意的答案！';
 
   return [level1, level2, level3];
 }

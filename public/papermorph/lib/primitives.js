@@ -245,6 +245,7 @@
     var selectedItemId = null;
     var wrongItemId = null;
     var placedByItem = {};
+    var wrongByItem = {};
     var attempts = 0;
     var mistakes = 0;
     var completed = false;
@@ -281,13 +282,17 @@
         onAttempt({ itemId: itemId, categoryId: categoryId, correct: true, attempts: attempts, mistakes: mistakes });
         if (Object.keys(placedByItem).length === items.length) {
           completed = true;
-          var doneMsg = opts.completeText || '全部歸類正確！已解鎖 +10 XP，可以進入實戰測驗。';
+          var firstTryCount = items.length - Object.keys(wrongByItem).length;
+          var doneMsg = mistakes === 0
+            ? (opts.completeText || '全部歸類正確！已解鎖 +10 XP，可以進入實戰測驗。')
+            : ('完成 ' + items.length + ' 題歸類！首次答對 ' + firstTryCount + ' / ' + items.length + ' 題（共修正 ' + mistakes + ' 次），已解鎖 +10 XP，可以進入實戰測驗。');
           feedbackEl.className = 'exp-clf-feedback is-ok';
           setText(feedbackEl, 'clf-done', doneMsg);
-          onComplete({ attempts: attempts, mistakes: mistakes, firstTryClean: mistakes === 0 });
+          onComplete({ attempts: attempts, mistakes: mistakes, firstTryClean: mistakes === 0, firstTryCount: firstTryCount });
         }
       } else {
         mistakes += 1;
+        wrongByItem[itemId] = true;
         wrongItemId = itemId;
         selectedItemId = itemId;
         if (bridge) bridge.sfx.wrong();
