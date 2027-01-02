@@ -28,6 +28,22 @@
   box-sizing: border-box;
 }
 
+:root {
+  --base-font: 15px;
+}
+
+html[data-font-scale='sm'] {
+  --base-font: 14px;
+}
+
+html[data-font-scale='md'] {
+  --base-font: 15.5px;
+}
+
+html[data-font-scale='lg'] {
+  --base-font: 19px;
+}
+
 html,
 body {
   margin: 0;
@@ -37,8 +53,16 @@ body {
   background: transparent;
   color: var(--text);
   font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: var(--base-font);
+  line-height: 1.65;
+}
+
+html {
+  font-size: var(--base-font);
+}
+
+.is-takeaway-hidden {
+  display: none !important;
 }
 
 .exp-shell {

@@ -2,6 +2,20 @@ import type { Grade } from '../types/quiz.ts';
 
 export type CosmeticSlot = 'hat' | 'glasses' | 'outfit' | 'backdrop';
 
+export type CosmeticPerkId =
+  | 'chest_bonus_15'
+  | 'heal_on_clear_1'
+  | 'extra_hint_1'
+  | 'speed_grace_2s'
+  | 'ult_mult_2_2'
+  | 'ult_bonus_coin_5';
+
+export interface CosmeticPerk {
+  id: CosmeticPerkId;
+  label: string;
+  description: string;
+}
+
 export interface MascotCosmeticItem {
   id: string;
   slot: CosmeticSlot;
@@ -11,6 +25,7 @@ export interface MascotCosmeticItem {
   price: number;
   accentHex: string;
   emoji: string;
+  perk?: CosmeticPerk;
 }
 
 export interface MapThemeItem {
@@ -43,6 +58,11 @@ export const MASCOT_COSMETICS: MascotCosmeticItem[] = [
     price: 60,
     accentHex: '#facc15',
     emoji: '🧢',
+    perk: {
+      id: 'chest_bonus_15',
+      label: '寶箱事件 +15%',
+      description: '戰鬥結束額外觸發寶箱獎勵機率 +15%。',
+    },
   },
   {
     id: 'hat-leaf',
@@ -53,6 +73,11 @@ export const MASCOT_COSMETICS: MascotCosmeticItem[] = [
     price: 90,
     accentHex: '#22c55e',
     emoji: '🌱',
+    perk: {
+      id: 'heal_on_clear_1',
+      label: '過關回 1 心',
+      description: '冒險路徑過關時若愛心未滿，自動回復 1 顆愛心。',
+    },
   },
   {
     id: 'hat-grad',
@@ -85,6 +110,11 @@ export const MASCOT_COSMETICS: MascotCosmeticItem[] = [
     price: 70,
     accentHex: '#475569',
     emoji: '👓',
+    perk: {
+      id: 'extra_hint_1',
+      label: '免費提示 +1',
+      description: '每場戰鬥免費提示次數 +1（由 3 次增為 4 次）。',
+    },
   },
   {
     id: 'glasses-sun',
@@ -95,6 +125,11 @@ export const MASCOT_COSMETICS: MascotCosmeticItem[] = [
     price: 160,
     accentHex: '#0ea5e9',
     emoji: '🕶️',
+    perk: {
+      id: 'speed_grace_2s',
+      label: '限時寬限 +2 秒',
+      description: '搶答／限時題型寬限時間額外增加 2 秒。',
+    },
   },
   {
     id: 'glasses-star',
@@ -117,6 +152,11 @@ export const MASCOT_COSMETICS: MascotCosmeticItem[] = [
     price: 80,
     accentHex: '#ef4444',
     emoji: '🧣',
+    perk: {
+      id: 'ult_mult_2_2',
+      label: '必殺技 2.2x',
+      description: '連擊蓄滿的阿福必殺技傷害倍率由 2.0x 提升至 2.2x。',
+    },
   },
   {
     id: 'outfit-bowtie',
@@ -137,6 +177,11 @@ export const MASCOT_COSMETICS: MascotCosmeticItem[] = [
     price: 1400,
     accentHex: '#6366f1',
     emoji: '🦸',
+    perk: {
+      id: 'ult_bonus_coin_5',
+      label: '必殺技 +5 金幣',
+      description: '每次觸發阿福連擊必殺技額外獲得 +5 金幣。',
+    },
   },
 
   // 背景
@@ -270,13 +315,14 @@ export interface PetStageMeta {
   minExp: number;
   xpBoostPercent: number;
   hint: string;
+  battleSkill: string;
 }
 
 export const PET_STAGES: PetStageMeta[] = [
-  { stage: 'egg', label: '藍鵲暖暖蛋', emoji: '🥚', minExp: 0, xpBoostPercent: 0, hint: '再餵食 1 次就會破殼喔！' },
-  { stage: 'baby', label: '小藍鵲雛鳥', emoji: '🐣', minExp: 20, xpBoostPercent: 5, hint: '陪你答題，經驗值 +5%' },
-  { stage: 'junior', label: '展翅藍鵲少年', emoji: '🐦', minExp: 80, xpBoostPercent: 10, hint: '活力滿滿，經驗值 +10%' },
-  { stage: 'evolved', label: '守護台灣藍鵲', emoji: '🦚', minExp: 180, xpBoostPercent: 15, hint: '完全體夥伴！經驗值 +15%' },
+  { stage: 'egg', label: '藍鵲暖暖蛋', emoji: '🥚', minExp: 0, xpBoostPercent: 0, hint: '再餵食 1 次就會破殼喔！', battleSkill: '暖暖陪伴（破殼解鎖護盾）' },
+  { stage: 'baby', label: '小藍鵲雛鳥', emoji: '🐣', minExp: 20, xpBoostPercent: 5, hint: '陪你答題，經驗值 +5%', battleSkill: '羽毛護盾：開場 +1 層護盾' },
+  { stage: 'junior', label: '展翅藍鵲少年', emoji: '🐦', minExp: 80, xpBoostPercent: 10, hint: '活力滿滿，經驗值 +10%', battleSkill: '藍鵲啄擊：每 4 題自動刪 1 錯項' },
+  { stage: 'evolved', label: '守護台灣藍鵲', emoji: '🦚', minExp: 180, xpBoostPercent: 15, hint: '完全體夥伴！經驗值 +15%', battleSkill: '守護破防：Boss 扣 20% 血 & 金幣 +15%' },
 ];
 
 export function resolvePetStage(exp: number): PetStageMeta {

@@ -51,6 +51,9 @@ export function PetCompanionPanel({
           <Sparkles className="h-3.5 w-3.5" />
           經驗值加成 +{stageMeta.xpBoostPercent}%
         </span>
+        <span className="mt-2 inline-flex items-center rounded-xl border border-sky-200 bg-sky-50 px-2.5 py-1 text-xs font-black text-sky-900">
+          {stageMeta.battleSkill}
+        </span>
       </div>
 
       <div className="flex flex-col justify-between gap-4">
@@ -59,7 +62,7 @@ export function PetCompanionPanel({
             小寵養成屋 · 台灣藍鵲夥伴
           </h3>
           <p className="mt-1 text-sm font-medium text-slate-600">
-            用答題金幣餵養小藍鵲，從暖暖蛋一路孵蛋、成長、進化成守護台灣藍鵲，陪你一起刷題拿更多經驗值！
+            用答題金幣餵養小藍鵲，從暖暖蛋一路孵蛋、成長、進化成守護台灣藍鵲，解鎖護盾、啄擊刪選項與 Boss 破防等實戰技能！
           </p>
 
           <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4">
@@ -77,7 +80,7 @@ export function PetCompanionPanel({
                 style={{ width: `${pct}%` }}
               />
             </div>
-            <div className="mt-3 grid grid-cols-4 gap-2 text-center">
+            <div className="mt-3 grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
               {PET_STAGES.map((st, i) => {
                 const reached = i <= currentIdx;
                 return (
@@ -94,6 +97,9 @@ export function PetCompanionPanel({
                     </div>
                     <div className="mt-0.5 text-xs font-black">
                       +{st.xpBoostPercent}%
+                    </div>
+                    <div className="mt-1 text-xs font-bold leading-snug">
+                      {st.battleSkill.split('：')[0]}
                     </div>
                   </div>
                 );

@@ -12,6 +12,7 @@
     "build:study-notes": "node scripts/build-study-notes.mjs",
     "validate:study-notes": "node scripts/validate-study-notes.mjs",
     "validate:lessons": "node scripts/validate-lessons.mjs",
+    "validate:factcheck": "node scripts/validate-factcheck-logs.mjs",
     "validate:content": "node scripts/sync-curriculum.mjs --check && node scripts/validate-lessons.mjs && node scripts/validate-study-notes.mjs",
     "test:generators": "node scripts/test-generators.mjs",
     "test:fsrs": "node scripts/test-fsrs.mjs",

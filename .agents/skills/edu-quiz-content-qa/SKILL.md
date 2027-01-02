@@ -11,7 +11,7 @@ description: >-
 ---
 # EduQuiz Play — 內容深度檢驗與品質防復發指引
 
-本 skill 補充 `edu-quiz-review` 與 `edu-quiz-unguessable`，專門針對「通過結構與編譯、但容易藏在文字細節或非同步渲染時序」的隱蔽缺陷建立系統化檢驗流程與 CI 自動守門規則。
+本 skill 補充 `edu-quiz-review` 與 `edu-quiz-unguessable`，專門針對「通過結構與編譯、但容易藏在文字細節或非同步渲染時序」的隱蔽缺陷建立系統化檢驗流程與 CI 自動守門規則；若涉及**外部權威事實查核（部首／破音／史實／科學）或白話補充說明強化**，請搭配 [`edu-quiz-factcheck-enrich`](../edu-quiz-factcheck-enrich/SKILL.md) 執行。
 
 ## 1. 內容深度檢驗七大紅線（文字與語意層）
 

@@ -240,6 +240,14 @@ export function ShopCosmeticsPanel({
                 <p className="mt-0.5 text-xs font-medium text-slate-500">
                   {SLOT_LABELS[item.slot]} · {item.description}
                 </p>
+                {item.perk && (
+                  <div
+                    className="mt-2 inline-flex items-center rounded-lg border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-black text-amber-900"
+                    title={item.perk.description}
+                  >
+                    ⚡ {item.perk.label}
+                  </div>
+                )}
               </div>
 
               <div className="mt-3">

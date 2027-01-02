@@ -94,4 +94,5 @@ description: >-
 ### 銜接命題、著作權與防猜題規範
 - **著作權紅線（`edu-quiz-copyright`）**：`verbatim_excerpt` 僅限擷取公開行政課程計畫書之單元編號、課次名稱、授課週次等事實資訊（單筆 ≤ 250 字元）；引用 `exam.naer.edu.tw` 僅能整理概念與迷思類型，**嚴禁存錄課文全文／段落、習作題目、段考原題或出版社插圖**。當 `source_url` 存在時，`local_file` 設為 `null`（不保留無意義本機暫存檔名）。
 - 當本 skill 產出的課程素材進入題庫命題或改寫階段時，**必須同步載入並遵循 [`edu-quiz-unguessable`](../edu-quiz-unguessable/SKILL.md)** 之「防猜題 10 大鐵律」（干擾項須來自真實學生迷思、嚴禁反派／荒謬選項、詳解與選項分離、四選項字數差 ±30% 內、非聽力題示範發音改放 `answerSpeechText`）。
+- 進入既有／新增內容的**外部事實查核**（字音部首、史實年代、科學概念、課綱編碼）與**白話補充說明強化**階段時，請銜接載入 [`edu-quiz-factcheck-enrich`](../edu-quiz-factcheck-enrich/SKILL.md) 並留存 `content/factcheck-logs/` 紀錄。
 

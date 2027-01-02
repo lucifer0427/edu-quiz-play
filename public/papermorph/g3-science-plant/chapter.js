@@ -18,20 +18,25 @@
             ariaLabel: '植物身體構造探索圖',
             setZhuyinText: ctx.setZhuyinText,
             hotspots: [
-              { id: 'flower', label: '花與果實', title: '花、果實與種子（繁殖）', body: '花授粉後會發育成果實，果實裡藏著種子，幫助植物長出下一代。', x: 320, y: 62, badge: '花' },
-              { id: 'leaf', label: '葉片', title: '葉子（製造養分）', body: '觀察葉形、葉緣與葉脈排列時，用眼睛看就好，不要隨意摘折植物！', x: 220, y: 128, badge: '葉' },
-              { id: 'stem', label: '莖幹', title: '莖（支撐與輸送）', body: '撐起枝葉並輸送水分與養分；可分為柔軟的草本莖和堅硬的木本莖。', x: 320, y: 162, badge: '莖' },
-              { id: 'root', label: '根部', title: '根（固定與吸水）', body: '深入土壤穩固植株，並吸收水分和礦物質。', x: 320, y: 228, badge: '根' },
+              { id: 'flower', label: '花', title: '花（繁殖起點）', body: '吸引昆蟲或藉著風幫忙傳送花粉（授粉），成功後會慢慢長成果實。', x: 320, y: 54, badge: '花' },
+              { id: 'fruit', label: '果實', title: '果實（保護種子）', body: '像果肉或豆莢一樣包住種子，有些香甜能吸引動物幫忙帶去遠方。', x: 404, y: 98, badge: '果' },
+              { id: 'seed', label: '種子', title: '種子（下一代）', body: '藏在果實裡面，找到合適的泥土、陽光與水分就會發芽長大！', x: 448, y: 140, badge: '種' },
+              { id: 'leaf', label: '葉', title: '葉子（製造養分）', body: '吸收陽光製造養分；觀察葉形、葉緣與葉脈時用眼睛看，不要摘折！', x: 222, y: 122, badge: '葉' },
+              { id: 'stem', label: '莖', title: '莖（支撐與輸送）', body: '撐起枝葉並輸送水分與養分；有柔軟的草本莖，也有粗硬的木本莖。', x: 320, y: 162, badge: '莖' },
+              { id: 'root', label: '根', title: '根（固定與吸水）', body: '像地下抓手一樣抓緊土壤穩固植物，並吸收水分和礦物質。', x: 320, y: 228, badge: '根' },
             ],
             renderScene: function (svg, api) {
               var svgEl = api.svgEl;
               svg.appendChild(svgEl('rect', { x: 14, y: 10, width: 612, height: 245, rx: 16, fill: '#f0fdf4', stroke: '#86efac', 'stroke-width': 2 }));
               svg.appendChild(svgEl('rect', { x: 14, y: 198, width: 612, height: 57, rx: 12, fill: '#fde68a' }));
               svg.appendChild(svgEl('line', { x1: 320, y1: 68, x2: 320, y2: 202, stroke: '#15803d', 'stroke-width': 12, 'stroke-linecap': 'round' }));
-              svg.appendChild(svgEl('ellipse', { cx: 244, cy: 130, rx: 52, ry: 22, fill: '#22c55e', transform: 'rotate(-20 244 130)' }));
-              svg.appendChild(svgEl('ellipse', { cx: 396, cy: 130, rx: 52, ry: 22, fill: '#22c55e', transform: 'rotate(20 396 130)' }));
-              svg.appendChild(svgEl('circle', { cx: 320, cy: 62, r: 28, fill: '#fb7185', stroke: '#fff1f2', 'stroke-width': 4 }));
-              svg.appendChild(svgEl('circle', { cx: 320, cy: 62, r: 10, fill: '#facc15' }));
+              svg.appendChild(svgEl('line', { x1: 320, y1: 128, x2: 392, y2: 104, stroke: '#16a34a', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+              svg.appendChild(svgEl('ellipse', { cx: 244, cy: 124, rx: 52, ry: 22, fill: '#22c55e', transform: 'rotate(-20 244 124)' }));
+              svg.appendChild(svgEl('circle', { cx: 320, cy: 54, r: 26, fill: '#fb7185', stroke: '#fff1f2', 'stroke-width': 4 }));
+              svg.appendChild(svgEl('circle', { cx: 320, cy: 54, r: 9, fill: '#facc15' }));
+              svg.appendChild(svgEl('circle', { cx: 404, cy: 98, r: 18, fill: '#f97316', stroke: '#fff7ed', 'stroke-width': 3 }));
+              svg.appendChild(svgEl('path', { d: 'M420 112 L444 134', stroke: '#9a3412', 'stroke-width': 2.5, 'stroke-dasharray': '4 3' }));
+              svg.appendChild(svgEl('ellipse', { cx: 448, cy: 140, rx: 10, ry: 13, fill: '#78350f', stroke: '#fde68a', 'stroke-width': 2 }));
               svg.appendChild(svgEl('path', { d: 'M320 202 C292 222 268 230 248 240 M320 202 C348 222 372 230 392 240 M320 202 L320 244', stroke: '#92400e', 'stroke-width': 4, fill: 'none' }));
             },
           });
@@ -46,7 +51,7 @@
         render: function (stageEl, controlsEl, ctx) {
           var svgEl = ctx.primitives.svgAnim.svgEl;
           var clearEl = ctx.primitives.clearEl;
-          var svg = svgEl('svg', { viewBox: '0 0 640 190', role: 'img', 'aria-label': '陸生與水生植物對照' });
+          var svg = svgEl('svg', { viewBox: '0 0 640 210', role: 'img', 'aria-label': '陸生與水生植物對照' });
           stageEl.appendChild(svg);
           ctx.primitives.createExperimentToggle(controlsEl, {
             label: '切換植物家園',
@@ -58,11 +63,28 @@
             onChange: function (v) {
               clearEl(svg);
               var land = v === 'land';
-              svg.appendChild(svgEl('rect', { x: 14, y: 12, width: 612, height: 166, rx: 16, fill: land ? '#fefce8' : '#e0f2fe', stroke: land ? '#fde047' : '#38bdf8', 'stroke-width': 2 }));
-              svg.appendChild(svgEl('text', { x: 320, y: 78, 'text-anchor': 'middle', fill: land ? '#854d0e' : '#0c4a6e', 'font-size': 22, 'font-weight': 900 },
+              svg.appendChild(svgEl('rect', { x: 14, y: 12, width: 612, height: 186, rx: 16, fill: land ? '#fefce8' : '#e0f2fe', stroke: land ? '#fde047' : '#38bdf8', 'stroke-width': 2 }));
+              if (land) {
+                svg.appendChild(svgEl('rect', { x: 14, y: 144, width: 612, height: 54, rx: 10, fill: '#d6a46c' }));
+                svg.appendChild(svgEl('rect', { x: 128, y: 84, width: 24, height: 64, rx: 6, fill: '#78350f' }));
+                svg.appendChild(svgEl('circle', { cx: 140, cy: 70, r: 34, fill: '#16a34a' }));
+                svg.appendChild(svgEl('circle', { cx: 112, cy: 86, r: 22, fill: '#22c55e' }));
+                svg.appendChild(svgEl('circle', { cx: 168, cy: 86, r: 22, fill: '#15803d' }));
+                svg.appendChild(svgEl('line', { x1: 500, y1: 146, x2: 500, y2: 96, stroke: '#15803d', 'stroke-width': 6 }));
+                svg.appendChild(svgEl('circle', { cx: 500, cy: 88, r: 18, fill: '#facc15', stroke: '#eab308', 'stroke-width': 3 }));
+                svg.appendChild(svgEl('circle', { cx: 500, cy: 88, r: 7, fill: '#78350f' }));
+              } else {
+                svg.appendChild(svgEl('rect', { x: 14, y: 118, width: 612, height: 80, rx: 10, fill: '#38bdf8' }));
+                svg.appendChild(svgEl('ellipse', { cx: 150, cy: 118, rx: 46, ry: 12, fill: '#22c55e', stroke: '#15803d', 'stroke-width': 2 }));
+                svg.appendChild(svgEl('circle', { cx: 150, cy: 106, r: 13, fill: '#f472b6', stroke: '#fdf2f8', 'stroke-width': 2 }));
+                svg.appendChild(svgEl('ellipse', { cx: 486, cy: 120, rx: 28, ry: 8, fill: '#4ade80' }));
+                svg.appendChild(svgEl('ellipse', { cx: 520, cy: 116, rx: 20, ry: 7, fill: '#22c55e' }));
+                svg.appendChild(svgEl('path', { d: 'M150 128 C142 150 132 162 126 176 M150 128 L152 178', stroke: '#0c4a6e', 'stroke-width': 3, fill: 'none' }));
+              }
+              svg.appendChild(svgEl('text', { x: 320, y: 66, 'text-anchor': 'middle', fill: land ? '#854d0e' : '#0c4a6e', 'font-size': 20, 'font-weight': 900 },
                 land ? '陸生植物：榕樹、樟樹、朱槿、向日葵' : '水生植物：浮萍、布袋蓮、睡蓮、荷花'));
-              svg.appendChild(svgEl('text', { x: 320, y: 124, 'text-anchor': 'middle', fill: '#334155', 'font-size': 15, 'font-weight': 800 },
-                land ? '根部抓牢土壤吸收水分，有些莖粗壯（木本），有些柔軟（草本）。' : '許多水生植物具有膨大氣室或飄浮葉片，能浮在水面上！'));
+              svg.appendChild(svgEl('text', { x: 320, y: 102, 'text-anchor': 'middle', fill: '#334155', 'font-size': 14, 'font-weight': 800 },
+                land ? '根抓牢土壤吸水，分木本（硬莖）和草本（軟莖）。' : '許多水生植物有氣室或浮葉，能穩穩浮在水面！'));
             },
           });
         },

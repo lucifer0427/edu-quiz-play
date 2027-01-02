@@ -27,6 +27,7 @@ export function sanitizeForSpeech(text: string): string {
     .replace(/__([^_]+)__/g, '$1')
     .replace(/~~([^~]+)~~/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
+    .replace(/[\u3105-\u312F\u02D9\u02CA\u02C7\u02CB]/g, '')
     .replace(/_{2,}/g, ' 空格 ')
     .replace(/□+/g, ' 空格 ')
     .replace(/→|->/g, ' 變成 ')

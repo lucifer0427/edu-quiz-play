@@ -56,12 +56,16 @@
   function renderAnchorOrTopic(scene, stageEl, controlsEl, ctx) {
     var spec = scene.visualSpec;
     if (spec && spec.templateId && REGISTRY[spec.templateId]) {
+      stageEl.hidden = false;
       REGISTRY[spec.templateId](stageEl, controlsEl, spec, ctx);
       renderSpatialLabels(controlsEl, spec, ctx);
     } else if (scene.analogyAnchor) {
+      stageEl.hidden = false;
       var card = el('div', { className: 'univ-analogy' });
       ctx.setZhuyinText(card, 'aa-' + scene.sceneId, '生活聯想：' + scene.analogyAnchor);
       stageEl.appendChild(card);
+    } else {
+      stageEl.hidden = true;
     }
     if (scene.analogyAnchor && spec && spec.templateId) {
       var ana = el('div', { className: 'univ-analogy' });
@@ -77,6 +81,7 @@
       renderAnchorOrTopic(scene, stageEl, controlsEl, ctx);
       return;
     }
+    stageEl.hidden = false;
     var problem = el('div', { className: 'univ-problem-box' });
     ctx.setZhuyinText(problem, 'we-prob', '例題：' + String(we.problemStatement || ''));
     stageEl.appendChild(problem);
@@ -87,9 +92,11 @@
     var steps = Array.isArray(we.steps) ? we.steps : [];
     var currentMode = 'good';
     var activeStep = 0;
+    var sliderWrap = el('div');
 
     function paintPanel() {
       clearEl(panelWrap);
+      sliderWrap.hidden = currentMode === 'trap';
       if (currentMode === 'trap' && we.commonErrorContrast) {
         var trap = el('div', { className: 'univ-worked-panel is-trap' });
         var tHead = el('div', { className: 'univ-compare-title' }, '常見陷阱避錯提醒');
@@ -132,7 +139,8 @@
     });
 
     if (steps.length > 1) {
-      ctx.primitives.createSliderLab(controlsEl, {
+      controlsEl.appendChild(sliderWrap);
+      ctx.primitives.createSliderLab(sliderWrap, {
         label: '跟著點亮解題步驟',
         min: 1,
         max: steps.length,
@@ -150,6 +158,7 @@
   }
 
   function renderSpatial3DPreview(scene, stageEl, controlsEl, ctx) {
+    stageEl.hidden = false;
     var svgEl = ctx.primitives.svgAnim.svgEl;
     var modelType = (scene.spatial3dSpec && scene.spatial3dSpec.modelType) || 'CUBOID_BLOCKS';
     var wrap = el('div', { className: 'univ-3d-wrap' });
@@ -195,6 +204,7 @@
   }
 
   function renderWarmupCheck(scene, stageEl, controlsEl, ctx) {
+    stageEl.hidden = false;
     var rawList = Array.isArray(scene.warmupChecks) && scene.warmupChecks.length > 0
       ? scene.warmupChecks
       : (scene.warmupCheck ? [scene.warmupCheck] : []);
@@ -297,16 +307,33 @@
           }
         });
         controlsEl.appendChild(helpBtn);
+
+        var hintBtn = el('button', { type: 'button', className: 'exp-btn' }, '💡 看提示重點');
+        hintBtn.addEventListener('click', function () {
+          ctx.bridge.sfx.tap();
+          if (typeof ctx.revealTakeaway === 'function') {
+            ctx.revealTakeaway();
+          }
+        });
+        controlsEl.appendChild(hintBtn);
       }
     }
 
     paintQuestion();
   }
 
+  function sceneOrderRank(scene) {
+    if (scene.componentType === 'ANCHOR_SCENE') return 0;
+    if (scene.componentType === 'WORKED_EXAMPLE_SPLIT') return 1;
+    if (scene.componentType === 'TOPIC_SIGNAL_BOX' || scene.componentType === 'SPATIAL_3D_SCENE') return 2;
+    if (scene.componentType === 'WARMUP_CHECK') return 3;
+    return 2;
+  }
+
   function sceneLabel(scene, idx) {
     if (scene.componentType === 'WORKED_EXAMPLE_SPLIT') return '跟著做';
     if (scene.componentType === 'WARMUP_CHECK') return '小試身手';
-    if (scene.componentType === 'TOPIC_SIGNAL_BOX') return '延伸補充';
+    if (scene.componentType === 'TOPIC_SIGNAL_BOX') return '抓錯與延伸';
     if (scene.componentType === 'SPATIAL_3D_SCENE') return '立體觀察';
     return idx === 0 ? '看懂原理' : '重點整理';
   }
@@ -320,18 +347,25 @@
     }
     mounted = true;
 
+    var orderedScenes = lp.scenes
+      .map(function (sc, i) { return { sc: sc, i: i, r: sceneOrderRank(sc) }; })
+      .sort(function (a, b) { return a.r !== b.r ? a.r - b.r : a.i - b.i; })
+      .map(function (x) { return x.sc; });
+
     var steps = [];
     var checkpoint = null;
-    lp.scenes.forEach(function (scene, idx) {
+    orderedScenes.forEach(function (scene, idx) {
       var isWarmup = scene.componentType === 'WARMUP_CHECK';
+      var takeawayText = Array.isArray(scene.cognitiveChunks) && scene.cognitiveChunks[0]
+        ? String(scene.cognitiveChunks[0])
+        : '';
       var beat = {
         id: scene.sceneId || ('beat-' + idx),
         label: sceneLabel(scene, idx),
         title: scene.title || lp.stageTitle || '觀念探索',
         caption: scene.narrationText || '',
-        takeaway: Array.isArray(scene.cognitiveChunks) && scene.cognitiveChunks[0]
-          ? String(scene.cognitiveChunks[0])
-          : '',
+        takeaway: isWarmup ? takeawayText : (scene.takeaway || ''),
+        hideTakeawayUntilAnswered: isWarmup,
         render: function (stageEl, controlsEl, ctx) {
           if (scene.componentType === 'WORKED_EXAMPLE_SPLIT') {
             renderWorkedExample(scene, stageEl, controlsEl, ctx);
@@ -362,6 +396,7 @@
         alreadyCompleted: msg.alreadyCompleted,
         showZhuyin: msg.showZhuyin,
         speechSlowMode: msg.speechSlowMode,
+        fontScale: msg.fontScale,
       },
     });
   }

@@ -19,6 +19,18 @@ import { stopSpeech } from '../utils/speech';
 import { getLevelFromXp } from '../utils/storage';
 import { substituteStubbornVariants } from '../utils/variantSelector';
 import { buildHintLevels, buildWorkedExampleFromQuestion, resolveHintEliminatedIndices } from '../utils/workedExample';
+import {
+  COMBO_GAUGE_MAX,
+  MAX_SHIELD,
+  computeBossOpeningShred,
+  computeShieldHit,
+  computeUltimateMultiplier,
+  hasPerk,
+  resolveActivePerks,
+  resolveBattlePerkMode,
+  resolvePetBattleSkill,
+  type EquippedCosmeticsMap,
+} from '../utils/adventurePerks';
 import { useBattleEffects } from './useBattleEffects';
 import { useBattleKeyboard } from './useBattleKeyboard';
 
@@ -34,6 +46,10 @@ interface UseBattleSessionParams {
   wrongMistakeCounts?: Record<string, number>;
   fsrsCards?: Record<string, FsrsCardState>;
   challengeMode?: boolean;
+  equippedCosmetics?: EquippedCosmeticsMap;
+  petExp?: number;
+  openingBuffFirstStrike2x?: boolean;
+  initialShieldBonus?: number;
   onCloseConceptDrawer: () => void;
   onResetConceptDrawer: () => void;
   onFinishBattle: (result: BattleResult) => void;
@@ -51,6 +67,10 @@ export function useBattleSession({
   wrongMistakeCounts,
   fsrsCards,
   challengeMode = false,
+  equippedCosmetics,
+  petExp = 0,
+  openingBuffFirstStrike2x = false,
+  initialShieldBonus = 0,
   onCloseConceptDrawer,
   onResetConceptDrawer,
   onFinishBattle,
@@ -58,6 +78,27 @@ export function useBattleSession({
   const effectiveBattleMode: BattleMode = battleMode ?? (isWrongReviewMode ? 'wrong-review' : 'stage');
   const isWrongReview = effectiveBattleMode === 'wrong-review';
   const allowHeartElimination = effectiveBattleMode === 'stage';
+  const perkMode = resolveBattlePerkMode(effectiveBattleMode);
+  const activePerks = useMemo(
+    () => resolveActivePerks(equippedCosmetics, effectiveBattleMode),
+    [effectiveBattleMode, equippedCosmetics],
+  );
+  const petSkill = useMemo(
+    () => resolvePetBattleSkill(petExp, effectiveBattleMode),
+    [effectiveBattleMode, petExp],
+  );
+  const ultMultiplier = useMemo(() => computeUltimateMultiplier(activePerks), [activePerks]);
+  const ultBonusCoinsPerCast = useMemo(
+    () => (hasPerk(activePerks, 'ult_bonus_coin_5') ? 5 : 0),
+    [activePerks],
+  );
+  const startingShield = useMemo(
+    () =>
+      perkMode === 'full'
+        ? Math.min(MAX_SHIELD, petSkill.startingShield + Math.max(0, initialShieldBonus))
+        : 0,
+    [initialShieldBonus, perkMode, petSkill.startingShield],
+  );
   const isDynamic = isDynamicStage(stage);
 
   const effects = useBattleEffects(focusMode);
@@ -70,9 +111,14 @@ export function useBattleSession({
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [hearts, setHearts] = useState(3);
+  const [shield, setShield] = useState(startingShield);
   const [monsterHp, setMonsterHp] = useState(() => Math.max(stage.monsterHp, (isDynamic ? DEFAULT_DYNAMIC_COUNT : stage.questions.length) * 20));
   const [combo, setCombo] = useState(0);
+  const [comboGauge, setComboGauge] = useState(0);
   const [maxCombo, setMaxCombo] = useState(0);
+  const [petSkillUsedCount, setPetSkillUsedCount] = useState(0);
+  const [ultBonusCoins, setUltBonusCoins] = useState(0);
+  const [firstStrikeAvailable, setFirstStrikeAvailable] = useState(openingBuffFirstStrike2x);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [hintLevel, setHintLevel] = useState<0 | 1 | 2 | 3>(0);
   const [manualEliminatedIndices, setManualEliminatedIndices] = useState<number[]>([]);
@@ -156,8 +202,13 @@ export function useBattleSession({
     stopSpeech();
     setCurrentIndex(0);
     setHearts(3);
+    setShield(startingShield);
     setCombo(0);
+    setComboGauge(0);
     setMaxCombo(0);
+    setPetSkillUsedCount(0);
+    setUltBonusCoins(0);
+    setFirstStrikeAvailable(openingBuffFirstStrike2x);
     setSelectedOption(null);
     setListeningRevealed(false);
     setCorrectCount(0);
@@ -180,7 +231,7 @@ export function useBattleSession({
     hintUsedRef.current = false;
     roundStartRef.current = Date.now();
     questionStartRef.current = Date.now();
-  }, [resetVisualEffects]);
+  }, [openingBuffFirstStrike2x, resetVisualEffects, startingShield]);
 
   const applyLoadedQuestions = useCallback((nextQuestions: Question[]) => {
     let finalQuestions = nextQuestions;
@@ -196,13 +247,16 @@ export function useBattleSession({
     } else {
       setVariantOriginMap({});
     }
+    const maxHp = Math.max(stage.monsterHp, finalQuestions.length * 20);
+    const openingShred = perkMode === 'full' ? computeBossOpeningShred(maxHp, petSkill) : 0;
     setQueue(toInitialQueue(finalQuestions));
     setBaseQuestionCount(finalQuestions.length);
-    setMonsterHp(Math.max(stage.monsterHp, finalQuestions.length * 20));
+    setMonsterHp(Math.max(1, maxHp - openingShred));
+    if (openingShred > 0) setPetSkillUsedCount(1);
     setIsLoadingQuestions(false);
     roundStartRef.current = Date.now();
     questionStartRef.current = Date.now();
-  }, [isWrongReview, stage.monsterHp, stage.questions]);
+  }, [isWrongReview, perkMode, petSkill, stage.monsterHp, stage.questions]);
 
   useEffect(() => {
     const seq = ++requestSeqRef.current;
@@ -276,35 +330,71 @@ export function useBattleSession({
     setAttemptOutcomes((prev) => [...prev, { question, wasCorrect: isCorrect, usedHint, responseTimeMs }]);
     if (isCorrect) {
       const nextCombo = combo + 1;
-      const isCrit = nextCombo >= 3;
-      const { targetHpAfter, damage } = computeNormalHit(queue.length, currentIndex, monsterHp, maxMonsterHp);
+      const isUltReady = perkMode !== 'disabled' && comboGauge >= COMBO_GAUGE_MAX;
+      const isFirstStrike = perkMode === 'full' && firstStrikeAvailable;
+      const isCrit = isUltReady || isFirstStrike || nextCombo >= 3;
+      const { targetHpAfter, damage: baseDamage } = computeNormalHit(queue.length, currentIndex, monsterHp, maxMonsterHp);
+      const dmgMult = isUltReady ? ultMultiplier : isFirstStrike ? 2.0 : 1.0;
+      const scaledDmg = Math.max(1, Math.round(baseDamage * dmgMult));
+      const isLastQ = currentIndex >= queue.length - 1;
+      const nextHp = isLastQ ? 0 : Math.max(1, Math.min(targetHpAfter, monsterHp - scaledDmg));
+
       setCombo(nextCombo);
       setMaxCombo((prev) => Math.max(prev, nextCombo));
       setCorrectCount((prev) => prev + 1);
-      setMonsterHp(targetHpAfter);
-      triggerHitAnimation(isCrit ? `CRIT -${damage}!` : `-${damage}`, isCrit);
+      setMonsterHp(nextHp);
+      if (isFirstStrike) setFirstStrikeAvailable(false);
+      if (perkMode !== 'disabled') {
+        if (isUltReady) {
+          setComboGauge(0);
+          if (perkMode === 'full' && ultBonusCoinsPerCast > 0) {
+            setUltBonusCoins((prev) => prev + ultBonusCoinsPerCast);
+          }
+        } else {
+          setComboGauge((prev) => Math.min(COMBO_GAUGE_MAX, prev + 1));
+        }
+      }
+      const hitLabel = isUltReady
+        ? `必殺 -${scaledDmg}!`
+        : isFirstStrike
+          ? `破防 -${scaledDmg}!`
+          : isCrit
+            ? `CRIT -${scaledDmg}!`
+            : `-${scaledDmg}`;
+      triggerHitAnimation(hitLabel, isCrit);
       if (isWrongReview) {
         setSolvedWrongIds((prev) => (prev.includes(question.id) ? prev : [...prev, question.id]));
       }
       if (isCrit) playCrit();
       else playCorrect(nextCombo);
     } else {
-      const nextHearts = allowHeartElimination ? Math.max(0, hearts - 1) : hearts;
-      setCombo(0);
-      if (allowHeartElimination) setHearts(nextHearts);
+      const shieldResult =
+        allowHeartElimination && perkMode === 'full'
+          ? computeShieldHit(shield, hearts)
+          : { blocked: false, nextShield: shield, nextHearts: allowHeartElimination ? Math.max(0, hearts - 1) : hearts };
+      if (shieldResult.blocked) {
+        setShield(shieldResult.nextShield);
+        setPetSkillUsedCount((prev) => prev + 1);
+        triggerHitAnimation('護盾抵銷!', true);
+      } else {
+        setCombo(0);
+        setComboGauge(0);
+        if (allowHeartElimination) setHearts(shieldResult.nextHearts);
+        triggerHurtAnimation();
+      }
       setWrongQuestions((prev) => [...prev, question]);
-      triggerHurtAnimation();
       playWrong();
       startReadLock();
-      if ((nextHearts > 0 || !allowHeartElimination) && !queuedRetryIdsRef.current.has(currentItem.originId)) {
+      if ((shieldResult.nextHearts > 0 || !allowHeartElimination) && !queuedRetryIdsRef.current.has(currentItem.originId)) {
         queuedRetryIdsRef.current.add(currentItem.originId);
         setQueue((prev) => insertRetryQuestion(prev, currentIndex, question, currentItem.originId));
       }
     }
   }, [
-    allowHeartElimination, baseQuestionCount, combo, currentIndex, currentItem, finishedResult,
-    hearts, isWrongReview, maxMonsterHp, monsterHp, queue.length, recordMathAnswerStreak,
-    selectedOption, startReadLock, triggerHitAnimation, triggerHurtAnimation,
+    allowHeartElimination, baseQuestionCount, combo, comboGauge, currentIndex, currentItem,
+    finishedResult, firstStrikeAvailable, hearts, isWrongReview, maxMonsterHp, monsterHp,
+    perkMode, queue.length, recordMathAnswerStreak, selectedOption, shield, startReadLock,
+    triggerHitAnimation, triggerHurtAnimation, ultBonusCoinsPerCast, ultMultiplier,
   ]);
 
   const finalizeBattle = useCallback(() => {
@@ -317,10 +407,15 @@ export function useBattleSession({
       wrongQuestions, solvedWrongIds, attemptOutcomes, repairedCount: repairedIds.length,
       durationSec,
     });
+    const baseCoinsWithBonus =
+      perkMode === 'full' && survived
+        ? Math.round(rawResult.coinsEarned * (1 + petSkill.coinBonusRatio)) + ultBonusCoins
+        : rawResult.coinsEarned;
+    const adjustedRaw: BattleResult = { ...rawResult, coinsEarned: baseCoinsWithBonus };
     const result: BattleResult =
       challengeMode && effectiveBattleMode !== 'mock-exam'
-        ? { ...rawResult, coinsEarned: rawResult.coinsEarned * 2 }
-        : rawResult;
+        ? { ...adjustedRaw, coinsEarned: adjustedRaw.coinsEarned * 2 }
+        : adjustedRaw;
     const isPerfect = baseQuestionCount > 0 && correctCount >= baseQuestionCount;
     const leveledUp =
       getLevelFromXp(initialXp + result.xpEarned).level >
@@ -340,7 +435,8 @@ export function useBattleSession({
   }, [
     allowHeartElimination, attemptOutcomes, baseQuestionCount, challengeMode, clearReadLock, correctCount,
     effectiveBattleMode, focusMode, hearts, initialXp, isDynamic, isWrongReview, maxCombo,
-    onFinishBattle, repairedIds.length, solvedWrongIds, stage, wrongQuestions,
+    onFinishBattle, perkMode, petSkill.coinBonusRatio, repairedIds.length, solvedWrongIds, stage,
+    ultBonusCoins, wrongQuestions,
   ]);
 
   const handleNext = useCallback(() => {
@@ -441,14 +537,37 @@ export function useBattleSession({
     setRetry24hScheduledIds((prev) => (prev.includes(questionId) ? prev : [...prev, questionId]));
   }, []);
 
+  // 台灣藍鵲 Stage 2+「藍鵲啄擊」：每累積第 4 題自動刪去 1 個錯誤選項（僅一般關卡／探險模式）
+  useEffect(() => {
+    if (perkMode !== 'full' || !petSkill.autoPeckEvery || !currentQuestion || selectedOption !== null) return;
+    if (currentIndex > 0 && (currentIndex + 1) % petSkill.autoPeckEvery === 0) {
+      const elim = resolveHintEliminatedIndices(currentQuestion, 1);
+      if (elim.length > 0) {
+        setManualEliminatedIndices((prev) => (prev.length > 0 ? prev : elim));
+        setPetSkillUsedCount((prev) => prev + 1);
+      }
+    }
+  }, [currentIndex, currentQuestion, perkMode, petSkill.autoPeckEvery, selectedOption]);
+
   const hpPercent = Math.round((monsterHp / maxMonsterHp) * 100);
+  const ultReady = perkMode !== 'disabled' && comboGauge >= COMBO_GAUGE_MAX;
+  const bossEnraged = hpPercent > 0 && hpPercent <= 50;
+  const activePerkLabels = useMemo(() => activePerks.map((p) => p.label), [activePerks]);
+  const petBadge = useMemo(
+    () =>
+      perkMode !== 'disabled'
+        ? { emoji: petSkill.emoji, skillName: petSkill.skillName, usedCount: petSkillUsedCount }
+        : undefined,
+    [perkMode, petSkill.emoji, petSkill.skillName, petSkillUsedCount],
+  );
   const { currentBaseNumber, progressPercent } = computeBattleProgress(
     queue, currentIndex, baseQuestionCount, selectedOption,
   );
 
   return {
     effectiveBattleMode, isWrongReview, allowHeartElimination, queue, baseQuestionCount,
-    isLoadingQuestions, maxMonsterHp, currentIndex, hearts, monsterHp, combo, maxCombo,
+    isLoadingQuestions, maxMonsterHp, currentIndex, hearts, shield, monsterHp, combo, comboGauge, maxCombo,
+    ultReady, bossEnraged, petBadge, activePerkLabels,
     selectedOption, hintLevel, manualEliminatedIndices, manualEliminatedSet,
     activeScaffold, setActiveScaffold, wrongQuestions, attemptOutcomes,
     readLockRemainingMs: effects.readLockRemainingMs, monsterHit: effects.monsterHit,

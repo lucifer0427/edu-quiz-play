@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "academic_year": 115,
+  "semester": 1,
+  "grade": 5,
+  "subject": "math",
+  "checked_at": "2027-01-02T07:55:00+08:00",
+  "status": "partial",
+  "sources": [
+    {
+      "id": "src-naer-math",
+      "source_tier": "tier1",
+      "source_title": "國家教育研究院《十二年國民基本教育課程綱要－數學領域》（D-5-1）",
+      "source_url": "https://www.naer.edu.tw/upload/1/16/doc/815/%E5%8D%81%E4%BA%8C%E5%B9%B4%E5%9C%8B%E6%B0%91%E5%9F%BA%E6%9C%AC%E6%95%99%E8%82%B2%E8%AA%B2%E7%A8%8B%E7%B6%B1%E8%A6%81%E5%9C%8B%E6%B0%91%E4%B8%AD%E5%B0%8F%E5%AD%B8%E6%9A%A8%E6%99%AE%E9%80%9A%E5%9E%8B%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E5%AD%B8%E6%A0%A1-%E6%95%B8%E5%AD%B8%E9%A0%98%E5%9F%9F.pdf",
+      "local_file": null,
+      "license_note": "政府公開法規／課綱文件（僅摘錄指標說明核對教學範圍）",
+      "retrieved_at": "2027-01-02T07:53:00+08:00"
+    },
+    {
+      "id": "src-local-g5-math",
+      "source_tier": "tier1",
+      "source_title": "本專案五上數學微課程原始檔（內部跨拍一致性實測）",
+      "source_url": null,
+      "local_file": "src/data/curriculum/lessons/115-s1/g5/math.json",
+      "license_note": "本專案原創課程資料",
+      "retrieved_at": "2027-01-02T07:53:00+08:00"
+    }
+  ],
+  "checks": [
+    {
+      "id": "fc-g5-math-u1-01",
+      "target_path": "src/data/curriculum/lessons/115-s1/g5/math.json",
+      "item_id": "lesson-115-s1-g5-math-u1#u1-s1,u1-s2",
+      "category": "data_consistency",
+      "claim": "第 1 拍與第 2 拍共用 1～4 月氣溫折線圖，4 月數值應完全一致",
+      "verdict": "inconsistent",
+      "fix_status": "fixed",
+      "source_refs": ["src-local-g5-math"],
+      "verbatim_excerpt": "u1-s1: \"4月:25\"；u1-s2: \"1月到4月氣溫依序是 16℃、18℃、21℃、26℃\" 及 \"4月:26\"",
+      "before": "u1-s1 points 含 \"4月:25\"，u1-s2 為 \"4月:26\"（算式 26 - 21 = 5℃）",
+      "after": "統一採 sharedData：[\"1月:16\", \"2月:18\", \"3月:21\", \"4月:26\"]",
+      "enrichment_note": "搭配「長條圖 ↔ 折線圖」一鍵切換，讓孩子親眼比較多寡與趨勢差異，再無縫銜接第 2 拍差值計算。",
+      "recommended_action": "於 Wave 1 統一 u1-s1 為 4月:26，並於 Wave 2 導入 sharedData 單一資料源。"
+    },
+    {
+      "id": "fc-g5-math-u1-02",
+      "target_path": "src/data/curriculum/lessons/115-s1/g5/math.json",
+      "item_id": "lesson-115-s1-g5-math-u1#u1-s4",
+      "category": "curriculum_alignment",
+      "claim": "五上折線圖單元符合課綱 D-5-1 範圍，且第 4 拍暖身確認不應同頁洩漏答案",
+      "verdict": "misleading",
+      "fix_status": "fixed",
+      "source_refs": ["src-naer-math", "src-local-g5-math"],
+      "verbatim_excerpt": "D-5-1 製作長條圖和折線圖：製作生活中的長條圖和折線圖（d-III-1）。",
+      "before": "u1-s4 cognitiveChunks 直接輸出 \"上升＝增加、下降＝減少、平線＝不變\" 作為底部結論條",
+      "after": "預設隱藏底部結論條，僅在答對最後一題或點擊「看提示」後才解鎖顯示",
+      "enrichment_note": "趨勢：像坐雲霄飛車一樣，看出數據是往上升、往下降，還是平平的。",
+      "recommended_action": "於 Wave 1 在 explainer-core.js 與 universal-chapter.js 強制啟用第 4 拍防洩題鎖定。"
+    },
+    {
+      "id": "fc-g5-math-u1-03",
+      "target_path": "src/data/curriculum/lessons/115-s1/g5/math.json",
+      "item_id": "lesson-115-s1-g5-math-u1#u1-s3",
+      "category": "math_formula",
+      "claim": "縱軸波浪省略記號只可縮略 0 附近無資料區段，不可任意省略中間區間",
+      "verdict": "unverified",
+      "fix_status": "needs_user_review",
+      "source_refs": ["src-naer-math"],
+      "verbatim_excerpt": null,
+      "before": null,
+      "after": null,
+      "enrichment_note": "當身高全都集中在 140～155 cm 時，把 0～140 這段空地用波浪折線摺起來，起伏就一目了然囉！",
+      "recommended_action": "請於後續補查《數學領域課程手冊（112年5月更新版）》D-5-1 條目原文，確認省略記號教學細則並補齊互動視覺元件。"
+    }
+  ]
+}

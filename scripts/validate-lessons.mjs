@@ -1155,6 +1155,45 @@ function main() {
     });
   }
 
+  const DUP_CHUNK_RATCHET_MAX = 41;
+  let dupChunkCount = 0;
+  let emptyVisualSpecCount = 0;
+  for (const filePath of files) {
+    const pJson = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    for (const l of pJson.lessons || []) {
+      for (const sc of l.scenes || []) {
+        const chunks = Array.isArray(sc.cognitiveChunks) ? sc.cognitiveChunks : [];
+        for (let i = 0; i < chunks.length; i += 1) {
+          for (let j = i + 1; j < chunks.length; j += 1) {
+            const setA = new Set(String(chunks[i]));
+            const setB = new Set(String(chunks[j]));
+            let inter = 0;
+            for (const ch of setA) {
+              if (setB.has(ch)) inter += 1;
+            }
+            const union = new Set([...setA, ...setB]).size;
+            if (union > 0 && inter / union > 0.65) {
+              dupChunkCount += 1;
+            }
+          }
+        }
+        if (sc.visualSpec && sc.visualSpec.params && typeof sc.visualSpec.params === 'object') {
+          for (const [k, v] of Object.entries(sc.visualSpec.params)) {
+            if (Array.isArray(v) && v.length === 0) {
+              emptyVisualSpecCount += 1;
+              allErrors.push(`QA-02 視覺參數陣列不可為空：${l.lessonId}#${sc.sceneId}.${k}`);
+            }
+          }
+        }
+      }
+    }
+  }
+  if (dupChunkCount > DUP_CHUNK_RATCHET_MAX) {
+    allErrors.push(
+      `QA-03 同幕 cognitiveChunks 高重疊（>65%）數量惡化：${dupChunkCount} > 棘輪上限 ${DUP_CHUNK_RATCHET_MAX}`,
+    );
+  }
+
   if (allErrors.length > 0) {
     console.error(`微課程雙層認知護欄驗證失敗（共 ${allErrors.length} 項）：`);
     for (const err of allErrors) {
@@ -1164,7 +1203,7 @@ function main() {
   }
 
   console.log(
-    `微課程雙層護欄驗證通過：${files.length} 份課程包、${totalLessons} 個單元微課程、${totalScenes} 幕（0 錯誤，含護欄自測）`,
+    `微課程雙層護欄驗證通過：${files.length} 份課程包、${totalLessons} 個單元微課程、${totalScenes} 幕（0 錯誤，QA-03 重疊棘輪 ${dupChunkCount}/${DUP_CHUNK_RATCHET_MAX}，QA-02 空參數 ${emptyVisualSpecCount}，含護欄自測）`,
   );
 }
 

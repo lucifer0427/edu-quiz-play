@@ -268,7 +268,8 @@
       ctx.setZhuyinText(h, 'wp-h-' + idx, word);
       card.appendChild(h);
       if (note) {
-        var sub = el('div', { className: 'univ-phrase-sub' }, note);
+        var sub = el('div', { className: 'univ-phrase-sub' });
+        ctx.setZhuyinText(sub, 'wp-n-' + idx, note);
         card.appendChild(sub);
       }
       if (ex) {
@@ -285,7 +286,9 @@
       grid.appendChild(card);
     });
     stageEl.appendChild(grid);
-    controlsEl.appendChild(el('div', { className: 'univ-analogy' }, '點選字卡的「唸一遍」聽發音與例詞，記住部件與讀音。'));
+    var tip = el('div', { className: 'univ-analogy' });
+    ctx.setZhuyinText(tip, 'wp-tip', '點選字卡的「唸一遍」聽發音與例詞，記住部件與讀音。');
+    controlsEl.appendChild(tip);
   }
 
   window.EduUnivConcept = {

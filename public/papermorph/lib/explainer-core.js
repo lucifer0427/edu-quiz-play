@@ -48,10 +48,12 @@
       index: 0,
       visited: { 0: true },
       checkpointPassed: false,
+      takeawayRevealed: false,
       alreadyCompleted: false,
       showZhuyin: false,
       autoPlaying: false,
       speechSlowMode: false,
+      fontScale: 'md',
     };
 
     var autoTimer = null;
@@ -286,6 +288,35 @@
       cleanupFns = [];
     }
 
+    function syncFontScale(scale) {
+      var val = scale === 'sm' || scale === 'lg' ? scale : 'md';
+      state.fontScale = val;
+      document.documentElement.dataset.fontScale = val;
+    }
+
+    function updateTakeawayVisibility(beat) {
+      if (!beat || !beat.takeaway) {
+        takeawayEl.hidden = true;
+        takeawayEl.classList.add('is-takeaway-hidden');
+        takeawayEl.textContent = '';
+        return;
+      }
+      var locked = Boolean(
+        (beat.isCheckpoint || beat.hideTakeawayUntilAnswered) &&
+        !state.checkpointPassed &&
+        !state.takeawayRevealed,
+      );
+      if (locked) {
+        takeawayEl.hidden = true;
+        takeawayEl.classList.add('is-takeaway-hidden');
+        takeawayEl.textContent = '';
+      } else {
+        takeawayEl.hidden = false;
+        takeawayEl.classList.remove('is-takeaway-hidden');
+        registerZhuyinText(takeawayEl, 'beat-tk-' + beat.id, '一句話記住：' + beat.takeaway);
+      }
+    }
+
     function goTo(nextIdx) {
       var clamped = Math.max(0, Math.min(allBeats.length - 1, nextIdx));
       runCleanup();
@@ -302,14 +333,7 @@
       registerZhuyinText(titleEl, 'main-title', config.title || '互動微課程');
       registerZhuyinText(stepHeading, 'beat-title-' + beat.id, beat.title || beat.label);
       registerZhuyinText(captionEl, 'beat-cap-' + beat.id, beat.caption || '');
-
-      if (beat.takeaway) {
-        takeawayEl.hidden = false;
-        registerZhuyinText(takeawayEl, 'beat-tk-' + beat.id, '重點：' + beat.takeaway);
-      } else {
-        takeawayEl.hidden = true;
-        takeawayEl.textContent = '';
-      }
+      updateTakeawayVisibility(beat);
 
       clearEl(stageEl);
       clearEl(controlsEl);
@@ -324,6 +348,12 @@
         setZhuyinText: function (node, key, text) {
           registerZhuyinText(node, beat.id + ':' + key, text);
         },
+        revealTakeaway: function () {
+          state.takeawayRevealed = true;
+          updateTakeawayVisibility(beat);
+          applyZhuyin();
+          reportSize();
+        },
         notifyCheckpointAttempt: function (info) {
           bridge.post('CHECKPOINT_RESULT', Object.assign({ slug: config.slug, beatId: beat.id }, info || {}));
         },
@@ -332,6 +362,7 @@
             state.checkpointPassed = true;
             bridge.post('COMPLETED', { slug: config.slug, summary: summary || {} });
           }
+          updateTakeawayVisibility(beat);
           renderFooter();
           reportSize();
         },
@@ -361,7 +392,12 @@
     speakBtn.addEventListener('click', function () {
       bridge.sfx.tap();
       var beat = allBeats[state.index];
-      var speech = [beat.title, beat.caption, beat.takeaway].filter(Boolean).join('。');
+      var includeTakeaway = beat.takeaway && !(
+        (beat.isCheckpoint || beat.hideTakeawayUntilAnswered) &&
+        !state.checkpointPassed &&
+        !state.takeawayRevealed
+      );
+      var speech = [beat.title, beat.caption, includeTakeaway ? beat.takeaway : ''].filter(Boolean).join('。');
       bridge.speak(speech);
     });
 
@@ -398,6 +434,10 @@
         if (typeof payload.speechSlowMode === 'boolean') {
           state.speechSlowMode = payload.speechSlowMode;
         }
+        if (payload.fontScale) {
+          syncFontScale(payload.fontScale);
+          reportSize();
+        }
         if (typeof payload.showZhuyin === 'boolean' && payload.showZhuyin !== state.showZhuyin) {
           state.showZhuyin = payload.showZhuyin;
           applyZhuyin();
@@ -422,6 +462,7 @@
     if (typeof initPrefs.showZhuyin === 'boolean') {
       state.showZhuyin = initPrefs.showZhuyin;
     }
+    syncFontScale(initPrefs.fontScale);
 
     goTo(0);
     if (!config.skipReady) {

@@ -43,6 +43,9 @@ interface BattleArenaProps {
   wrongMistakeCounts?: Record<string, number>;
   fsrsCards?: Record<string, FsrsCardState>;
   equippedCosmetics?: EquippedCosmetics;
+  petExp?: number;
+  openingBuffFirstStrike2x?: boolean;
+  initialShieldBonus?: number;
   challengeMode?: boolean;
   onScheduleRetry24h?: (question: Question, stage: Stage) => void;
   onToggleFocusMode?: () => void;
@@ -71,6 +74,9 @@ export function BattleArena({
   wrongMistakeCounts,
   fsrsCards,
   equippedCosmetics,
+  petExp = 0,
+  openingBuffFirstStrike2x = false,
+  initialShieldBonus = 0,
   challengeMode = false,
   onScheduleRetry24h,
   onToggleFocusMode,
@@ -130,6 +136,10 @@ export function BattleArena({
     wrongMistakeCounts,
     fsrsCards,
     challengeMode,
+    equippedCosmetics,
+    petExp,
+    openingBuffFirstStrike2x,
+    initialShieldBonus,
     onCloseConceptDrawer: closeConceptDrawer,
     onResetConceptDrawer: resetConceptDrawer,
     onFinishBattle,
@@ -372,6 +382,12 @@ export function BattleArena({
         mascotState={mascotState}
         equippedCosmetics={equippedCosmetics}
         adaptiveLabel={adaptiveLabel}
+        comboGauge={session.comboGauge}
+        shield={session.shield}
+        ultReady={session.ultReady}
+        petBadge={session.petBadge}
+        activePerkLabels={session.activePerkLabels}
+        bossEnraged={session.bossEnraged}
       />
 
       <BattleQuestionCard

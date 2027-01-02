@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "academic_year": 115,
+  "semester": 1,
+  "grade": 3,
+  "subject": "mandarin",
+  "checked_at": "2027-01-02T07:55:00+08:00",
+  "status": "verified",
+  "sources": [
+    {
+      "id": "src-moe-hui-hand",
+      "source_tier": "tier1",
+      "source_title": "教育部《重編國語辭典修訂本》—〈揮〉",
+      "source_url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=5103&la=0&powerMode=0",
+      "local_file": null,
+      "license_note": "CC BY-ND 3.0 TW（僅核對部首與讀音事實，不抄錄原文作為教材）",
+      "retrieved_at": "2027-01-02T07:53:30+08:00"
+    },
+    {
+      "id": "src-moe-hui-car",
+      "source_tier": "tier1",
+      "source_title": "教育部《重編國語辭典修訂本》—〈輝〉",
+      "source_url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=5106&la=0&powerMode=0",
+      "local_file": null,
+      "license_note": "CC BY-ND 3.0 TW（僅核對部首與讀音事實，不抄錄原文作為教材）",
+      "retrieved_at": "2027-01-02T07:53:30+08:00"
+    },
+    {
+      "id": "src-moe-yong",
+      "source_tier": "tier1",
+      "source_title": "教育部《重編國語辭典修訂本》—〈勇〉",
+      "source_url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=11919&la=1&powerMode=0",
+      "local_file": null,
+      "license_note": "CC BY-ND 3.0 TW（僅核對讀音事實）",
+      "retrieved_at": "2027-01-02T07:53:00+08:00"
+    },
+    {
+      "id": "src-moe-gan",
+      "source_tier": "tier1",
+      "source_title": "教育部《重編國語辭典修訂本》—〈敢〉",
+      "source_url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=4075&la=0&powerMode=0",
+      "local_file": null,
+      "license_note": "CC BY-ND 3.0 TW（僅核對讀音事實）",
+      "retrieved_at": "2027-01-02T07:53:30+08:00"
+    },
+    {
+      "id": "src-moe-yonggan",
+      "source_tier": "tier1",
+      "source_title": "教育部《重編國語辭典修訂本》—〈勇敢〉",
+      "source_url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=166013&la=0&powerMode=0",
+      "local_file": null,
+      "license_note": "CC BY-ND 3.0 TW（僅核對詞音與詞義事實）",
+      "retrieved_at": "2027-01-02T07:53:00+08:00"
+    }
+  ],
+  "checks": [
+    {
+      "id": "fc-g3-mandarin-u1-01",
+      "target_path": "src/data/curriculum/lessons/115-s1/g3/mandarin.json",
+      "item_id": "lesson-115-s1-g3-mandarin-u1-l1#s1-anchor",
+      "category": "radical_stroke",
+      "claim": "課程文字將「輝」字標記為「光部」",
+      "verdict": "incorrect",
+      "fix_status": "fixed",
+      "source_refs": ["src-moe-hui-hand", "src-moe-hui-car"],
+      "verbatim_excerpt": "揮 [手部-9畫-共12畫] ㄏㄨㄟ；輝 [車部-8畫-共15畫] ㄏㄨㄟ，名光彩、光芒，如光輝。",
+      "before": "形近字口訣：扌部跟手部動作有關（揮手），光部跟亮光有關（光輝）",
+      "after": "形近字辨析：「揮」是手部（扌，與動作有關）；「輝」依教育部辭典屬車部，左邊「光」偏旁提示與亮光有關（光輝）",
+      "enrichment_note": "偏旁：國字旁邊提示意思或讀音的小部件，不一定等於辭典部首。查「輝」字要找車部喔！",
+      "recommended_action": "於 Wave 1 同步修正 s1-anchor、s2-example 與 word_parts 中的「光部」誤標。"
+    },
+    {
+      "id": "fc-g3-mandarin-u1-02",
+      "target_path": "src/data/curriculum/lessons/115-s1/g3/mandarin.json",
+      "item_id": "lesson-115-s1-g3-mandarin-u1-l1#s1-anchor",
+      "category": "polyphone",
+      "claim": "課程將「勇敢（ㄩㄥˇ ㄍㄢˇ）」列為多音字",
+      "verdict": "incorrect",
+      "fix_status": "fixed",
+      "source_refs": ["src-moe-yong", "src-moe-gan", "src-moe-yonggan"],
+      "verbatim_excerpt": "勇：ㄩㄥˇ（單音）；敢 [攴部-8畫-共12畫] ㄍㄢˇ（單音）；勇敢：ㄩㄥˇ ㄍㄢˇ，有勇氣，敢於作為。",
+      "before": "多音字留意「勇敢（ㄩㄥˇ ㄍㄢˇ）」、「思」想",
+      "after": "讀音留意：「勇敢（ㄩㄥˇ ㄍㄢˇ）」、「思（ㄙ）想」（非多音字辨析）",
+      "enrichment_note": "「勇」與「敢」在教育部辭典都只有一個常見讀音，不可誤稱為多音字；建議改用於詞義與部首辨析。",
+      "recommended_action": "於 Wave 1 移除「多音字」標籤並合併重複的因果句 cognitiveChunks。"
+    }
+  ]
+}

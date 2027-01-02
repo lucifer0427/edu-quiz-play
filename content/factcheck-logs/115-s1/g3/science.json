@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "academic_year": 115,
+  "semester": 1,
+  "grade": 3,
+  "subject": "science",
+  "checked_at": "2027-01-02T07:55:00+08:00",
+  "status": "verified",
+  "sources": [
+    {
+      "id": "src-mhups-plant",
+      "source_tier": "tier2",
+      "source_title": "臺北市明湖國小植物教學網《植物的構造》",
+      "source_url": "https://mhups-cloud2.mhups.tp.edu.tw/school_plant/plant_knowledge/a2.html",
+      "local_file": null,
+      "license_note": "公立學校教育資源（僅核對科學分類事實，原創重寫解說）",
+      "retrieved_at": "2027-01-02T07:53:30+08:00"
+    },
+    {
+      "id": "src-moc-botany",
+      "source_tier": "tier2",
+      "source_title": "文化部閱讀推廣平台《植物學百科圖典（最新分類法 APG IV 增訂版）》簡介",
+      "source_url": "https://book.moc.gov.tw/book/new/books-detail/?id=23024",
+      "local_file": null,
+      "license_note": "政府公開書目簡介（僅核對六大器官分類事實）",
+      "retrieved_at": "2027-01-02T07:54:00+08:00"
+    },
+    {
+      "id": "src-local-g3-plant",
+      "source_tier": "tier1",
+      "source_title": "本專案三上自然互動探索章節原始檔（內部熱點數量實測）",
+      "source_url": null,
+      "local_file": "public/papermorph/g3-science-plant/chapter.js",
+      "license_note": "本專案原創互動解說檔案",
+      "retrieved_at": "2027-01-02T07:53:30+08:00"
+    }
+  ],
+  "checks": [
+    {
+      "id": "fc-g3-science-u1-01",
+      "target_path": "public/papermorph/g3-science-plant/chapter.js",
+      "item_id": "g3-science-plant#organs",
+      "category": "quantity_match",
+      "claim": "頁籤標示「六大器官」，畫面與熱點按鈕應對應根、莖、葉、花、果實、種子共 6 個獨立項目",
+      "verdict": "misleading",
+      "fix_status": "fixed",
+      "source_refs": ["src-mhups-plant", "src-moc-botany", "src-local-g3-plant"],
+      "verbatim_excerpt": "常見的開花植物都具有六大器官：根、莖、葉、花、果實、種子。根、莖、葉是營養器官；花、果實、種子是生殖器官。",
+      "before": "頁籤寫「六大器官」，但 hotspots 僅 4 項（flower 合併花、果實與種子）",
+      "after": "拆分為 6 個獨立 SVG 熱點：根、莖、葉、花、果實、種子，並標明前三者負責生長、後三者負責繁殖",
+      "enrichment_note": "授粉：蜜蜂或風像送信員，把花粉送到另一朵花幫忙長出果實。記得提醒孩子不是四季都能同時看到花和果實喔！",
+      "recommended_action": "於 Wave 1 擴充 chapter.js 為 6 個獨立熱點並為「陸生與水生」加上原創 SVG 植物示意圖。"
+    },
+    {
+      "id": "fc-g3-science-u1-02",
+      "target_path": "public/papermorph/g3-science-plant/chapter.js",
+      "item_id": "g3-science-plant#safe-obs",
+      "category": "science_concept",
+      "claim": "常見植物可分為負責生長的營養器官與負責繁殖的生殖器官",
+      "verdict": "verified",
+      "fix_status": "none",
+      "source_refs": ["src-mhups-plant", "src-moc-botany"],
+      "verbatim_excerpt": "依照根、莖、葉、花、果實、種子六大器官分類詞條",
+      "before": null,
+      "after": null,
+      "enrichment_note": "觀察校園植物記得三不原則：不摘折、不亂碰汁液、不放入口中，多用眼睛與放大鏡記錄。",
+      "recommended_action": null
+    }
+  ]
+}

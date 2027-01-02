@@ -88,4 +88,5 @@
 | **`edu-quiz-test`** | `.agents/skills/edu-quiz-test/SKILL.md` | **測試**：完整 `npm run build` 驗證流程、變更觸發矩陣、著作權稽核、題目 `id` 鎖定、注音／音檔／互動解說稽核、Vitest UI 測試與 Playwright 五視口 E2E 巡檢 |
 | **`curriculum-content-collector`** | `.agents/skills/curriculum-content-collector/SKILL.md` | **課綱蒐集**：證據優先蒐集並結構化各年級、科目與出版社版本之課綱目次與教材素材 |
 | **`edu-quiz-content-qa`** | `.agents/skills/edu-quiz-content-qa/SKILL.md` | **內容深度檢驗**：成對標點／巢狀引號、破字疊詞（`分刂`、`只要只看`）、`replaceAll` 重複子句、`distractorNotes` 精煉度、非同步結算快照競態與 `<summary>` 可視化檢查 |
+| **`edu-quiz-factcheck-enrich`** | `.agents/skills/edu-quiz-factcheck-enrich/SKILL.md` | **事實查核與補充強化**：全 12 科臺灣官方權威來源核對（`tier1`/`tier2`）、結構化查核紀錄（`content/factcheck-logs/` ＋ `npm run validate:factcheck`）、兩段式白話轉譯、年級字數控制、迷思避錯對比與 `glossary` 強化 |
 | **`edu-quiz-unguessable`** | `.agents/skills/edu-quiz-unguessable/SKILL.md` | **防猜題重塑**：偵測與重寫可猜破綻（字數／語氣／荒謬干擾項／語音與提示洩題）、執行盲猜基準驗證（全站 ≤28%、單科 ≤30%） |

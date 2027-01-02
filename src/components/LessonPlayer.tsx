@@ -42,9 +42,11 @@ export interface LessonPlayerProps {
   speechSlowMode?: boolean;
   autoReadQuestion?: boolean;
   showZhuyin?: boolean;
+  fontScale?: 'sm' | 'md' | 'lg';
   onToggleSpeechSlow?: () => void;
   onToggleAutoRead?: () => void;
   onToggleZhuyin?: () => void;
+  onChangeFontScale?: (scale: 'sm' | 'md' | 'lg') => void;
   onCompleteAndStartQuiz: () => void;
   onCompleteAndExit: () => void;
   onSkipToQuizWithoutReward?: () => void;
@@ -66,9 +68,11 @@ export function LessonPlayer({
   speechSlowMode = false,
   autoReadQuestion = false,
   showZhuyin,
+  fontScale = 'md',
   onToggleSpeechSlow,
   onToggleAutoRead,
   onToggleZhuyin,
+  onChangeFontScale,
   onCompleteAndStartQuiz,
   onCompleteAndExit,
   onSkipToQuizWithoutReward,
@@ -481,13 +485,14 @@ export function LessonPlayer({
                     onToggleSpeechSlow();
                   }}
                   aria-pressed={speechSlowMode}
+                  title="切換語音朗讀速度"
                   className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs font-black transition ${
                     speechSlowMode
                       ? 'border-violet-300 bg-violet-100 text-violet-800'
                       : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
                   }`}
                 >
-                  {speechSlowMode ? '慢速' : '標準'}
+                  {speechSlowMode ? '語速：慢速' : '語速：標準'}
                 </button>
               )}
               {!isInteractiveMode && onToggleAutoRead && (
@@ -509,6 +514,24 @@ export function LessonPlayer({
               )}
             </>
           )}
+          {onChangeFontScale && (
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                const next = fontScale === 'sm' ? 'md' : fontScale === 'md' ? 'lg' : 'sm';
+                onChangeFontScale(next);
+              }}
+              title="循環切換微課程字體大小（小／中／大）"
+              className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs font-black transition ${
+                fontScale === 'lg'
+                  ? 'border-sky-400 bg-sky-100 text-sky-900'
+                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              {fontScale === 'sm' ? '字體：小' : fontScale === 'lg' ? '字體：大' : '字體：中'}
+            </button>
+          )}
         </div>
       </div>
 
@@ -529,6 +552,7 @@ export function LessonPlayer({
           alreadyCompleted={alreadyCompleted}
           showZhuyin={effectiveShowZhuyin}
           speechSlowMode={speechSlowMode}
+          fontScale={fontScale}
           onSpeakText={(text) => speakLessonText(text)}
           onStopSpeech={() => stopSpeech()}
           onCompleteAndStartQuiz={onCompleteAndStartQuiz}

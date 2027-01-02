@@ -33,7 +33,7 @@
                 "1月:16",
                 "2月:18",
                 "3月:21",
-                "4月:25"
+                "4月:26"
               ]
             },
             "spatialLabels": [
@@ -124,6 +124,28 @@
             "縮短空白後，每格刻度可以放得更細",
             "不可任意把中間有資料的區間省略"
           ],
+          "visualSpec": {
+            "templateId": "line_chart",
+            "params": {
+              "unit": "cm",
+              "axisBreak": true,
+              "breakMin": 140,
+              "breakMax": 156,
+              "points": [
+                "1年級:142",
+                "2年級:145",
+                "3年級:149",
+                "4年級:154"
+              ]
+            },
+            "spatialLabels": [
+              {
+                "id": "l1",
+                "text": "省略記號縮起0～140",
+                "anchorPointId": "bottom"
+              }
+            ]
+          },
           "factGroundingSourceId": "115-s1/g5/math#u1"
         },
         {

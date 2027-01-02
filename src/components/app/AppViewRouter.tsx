@@ -292,6 +292,7 @@ export function AppViewRouter({
           wrongMistakeCounts={progress.wrongMistakeCounts}
           fsrsCards={progress.fsrsCards}
           equippedCosmetics={progress.equippedCosmetics}
+          petExp={progress.petState?.exp ?? 0}
           onScheduleRetry24h={onScheduleRetry24h}
           onToggleFocusMode={onToggleFocusMode}
           onToggleSpeechSlow={onToggleSpeechSlow}
@@ -335,10 +336,14 @@ export function AppViewRouter({
           speechSlowMode={progress.speechRateMode === 'slow'}
           autoReadQuestion={Boolean(progress.autoReadQuestion)}
           showZhuyin={resolveZhuyinEnabled(activeLesson.stage)}
+          fontScale={progress.fontScale ?? 'md'}
           onToggleSpeechSlow={onToggleSpeechSlow}
           onToggleAutoRead={onToggleAutoRead}
           onToggleZhuyin={() =>
             onToggleZhuyin(resolveZhuyinEnabled(activeLesson.stage))
+          }
+          onChangeFontScale={(nextScale) =>
+            onUpdatePreferences({ fontScale: nextScale })
           }
           onCompleteAndStartQuiz={() => {
             onMarkLessonCompleted(activeLesson.lesson.lessonId);

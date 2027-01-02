@@ -23,6 +23,7 @@ export interface PapermorphLessonFrameProps {
   alreadyCompleted: boolean;
   showZhuyin: boolean;
   speechSlowMode: boolean;
+  fontScale?: 'sm' | 'md' | 'lg';
   onSpeakText: (text: string) => void;
   onStopSpeech: () => void;
   onCompleteAndStartQuiz: () => void;
@@ -60,6 +61,7 @@ export function PapermorphLessonFrame({
   alreadyCompleted,
   showZhuyin,
   speechSlowMode,
+  fontScale = 'md',
   onSpeakText,
   onStopSpeech,
   onCompleteAndStartQuiz,
@@ -79,6 +81,7 @@ export function PapermorphLessonFrame({
     alreadyCompleted,
     showZhuyin,
     speechSlowMode,
+    fontScale,
     onSpeakText,
     onStopSpeech,
     onCompleteAndStartQuiz,
@@ -92,6 +95,7 @@ export function PapermorphLessonFrame({
     alreadyCompleted,
     showZhuyin,
     speechSlowMode,
+    fontScale,
     onSpeakText,
     onStopSpeech,
     onCompleteAndStartQuiz,
@@ -155,12 +159,14 @@ export function PapermorphLessonFrame({
             alreadyCompleted: cb.alreadyCompleted,
             showZhuyin: cb.showZhuyin,
             speechSlowMode: cb.speechSlowMode,
+            fontScale: cb.fontScale,
           });
         }
         postToFrame('INIT_PREFS', {
           alreadyCompleted: cb.alreadyCompleted,
           showZhuyin: cb.showZhuyin,
           speechSlowMode: cb.speechSlowMode,
+          fontScale: cb.fontScale,
         });
         return;
       }
@@ -251,8 +257,9 @@ export function PapermorphLessonFrame({
       alreadyCompleted,
       showZhuyin,
       speechSlowMode,
+      fontScale,
     });
-  }, [alreadyCompleted, isReady, showZhuyin, speechSlowMode]);
+  }, [alreadyCompleted, fontScale, isReady, showZhuyin, speechSlowMode]);
 
   const handleIframeLoad = () => {
     try {
