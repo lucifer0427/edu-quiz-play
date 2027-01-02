@@ -32,7 +32,35 @@
 
   function renderChunksGrid(container, chunks, sceneId, ctx) {
     if (!Array.isArray(chunks) || chunks.length === 0) return;
+    var enh = window.EduUnivEnhancements;
     var checked = {};
+    var karaokeNodes = [];
+    var karaokeBtn = null;
+    if (enh && chunks.length >= 2) {
+      var karaokeRow = el('div', { style: 'margin-bottom:8px; display:flex; gap:8px; flex-wrap:wrap;' });
+      karaokeBtn = el('button', { type: 'button', className: 'exp-btn' }, '🎵 逐句高亮朗讀');
+      var playing = false;
+      karaokeBtn.addEventListener('click', function () {
+        ctx.bridge.sfx.tap();
+        if (playing) {
+          playing = false;
+          karaokeBtn.textContent = '🎵 逐句高亮朗讀';
+          enh.stopKaraoke();
+          return;
+        }
+        playing = true;
+        karaokeBtn.textContent = '⏹ 停止逐句朗讀';
+        enh.playKaraokeSequence(karaokeNodes, ctx.bridge, {
+          slowMode: Boolean(ctx.state && ctx.state.speechSlowMode),
+          onDone: function () {
+            playing = false;
+            karaokeBtn.textContent = '🎵 逐句高亮朗讀';
+          },
+        });
+      });
+      karaokeRow.appendChild(karaokeBtn);
+      container.appendChild(karaokeRow);
+    }
     var grid = el('div', { className: 'univ-card-grid' });
     chunks.forEach(function (chunk, idx) {
       var card = el('button', { type: 'button', className: 'univ-chunk-card' });
@@ -41,7 +69,9 @@
       ctx.setZhuyinText(body, sceneId + '-chk-' + idx, String(chunk));
       card.appendChild(meta);
       card.appendChild(body);
+      karaokeNodes.push({ el: card, text: String(chunk) });
       card.addEventListener('click', function () {
+        if (enh) enh.stopKaraoke();
         checked[idx] = true;
         card.className = 'univ-chunk-card is-checked';
         meta.textContent = '✓ 已掌握重點 ' + (idx + 1);
@@ -53,12 +83,30 @@
     container.appendChild(grid);
   }
 
-  function renderAnchorOrTopic(scene, stageEl, controlsEl, ctx) {
+  function renderAnchorOrTopic(scene, stageEl, controlsEl, ctx, lessonMeta) {
     var spec = scene.visualSpec;
+    var enh = window.EduUnivEnhancements;
     if (spec && spec.templateId && REGISTRY[spec.templateId]) {
       stageEl.hidden = false;
-      REGISTRY[spec.templateId](stageEl, controlsEl, spec, ctx);
-      renderSpatialLabels(controlsEl, spec, ctx);
+      var effectiveSpec = spec;
+      if (
+        spec.templateId === 'line_chart' &&
+        lessonMeta &&
+        lessonMeta.sharedData &&
+        Array.isArray(lessonMeta.sharedData.series) &&
+        (!spec.params || !Array.isArray(spec.params.points))
+      ) {
+        effectiveSpec = Object.assign({}, spec, {
+          params: Object.assign({}, spec.params || {}, {
+            unit: lessonMeta.sharedData.unit || '',
+            points: lessonMeta.sharedData.series.map(function (pt) {
+              return pt.label + ':' + pt.value;
+            }),
+          }),
+        });
+      }
+      REGISTRY[spec.templateId](stageEl, controlsEl, effectiveSpec, ctx);
+      renderSpatialLabels(controlsEl, effectiveSpec, ctx);
     } else if (scene.analogyAnchor) {
       stageEl.hidden = false;
       var card = el('div', { className: 'univ-analogy' });
@@ -71,6 +119,12 @@
       var ana = el('div', { className: 'univ-analogy' });
       ctx.setZhuyinText(ana, 'aa2-' + scene.sceneId, '生活聯想：' + scene.analogyAnchor);
       controlsEl.appendChild(ana);
+    }
+    if (enh && lessonMeta && lessonMeta.glossary && scene.componentType === 'ANCHOR_SCENE') {
+      enh.createGlossaryStrip(controlsEl, lessonMeta.glossary, ctx);
+    }
+    if (enh && scene.errorHunt) {
+      enh.createErrorHuntWidget(controlsEl, scene.errorHunt, ctx);
     }
     renderChunksGrid(controlsEl, scene.cognitiveChunks, scene.sceneId, ctx);
   }
@@ -367,6 +421,7 @@
         takeaway: isWarmup ? takeawayText : (scene.takeaway || ''),
         hideTakeawayUntilAnswered: isWarmup,
         render: function (stageEl, controlsEl, ctx) {
+          if (window.EduUnivEnhancements) window.EduUnivEnhancements.stopKaraoke();
           if (scene.componentType === 'WORKED_EXAMPLE_SPLIT') {
             renderWorkedExample(scene, stageEl, controlsEl, ctx);
           } else if (scene.componentType === 'SPATIAL_3D_SCENE') {
@@ -374,7 +429,7 @@
           } else if (isWarmup) {
             renderWarmupCheck(scene, stageEl, controlsEl, ctx);
           } else {
-            renderAnchorOrTopic(scene, stageEl, controlsEl, ctx);
+            renderAnchorOrTopic(scene, stageEl, controlsEl, ctx, lp);
           }
         },
       };

@@ -307,48 +307,138 @@
       var parts = String(item).split(':');
       return { label: parts[0] || ('項' + (idx + 1)), value: num(parts[1], 0) };
     });
-    var maxVal = Math.max.apply(null, pts.map(function (x) { return x.value; }).concat([10]));
-    var minVal = Math.min.apply(null, pts.map(function (x) { return x.value; }).concat([0]));
-    if (maxVal === minVal) maxVal = minVal + 10;
+    var rawMax = Math.max.apply(null, pts.map(function (x) { return x.value; }).concat([10]));
+    var rawMin = Math.min.apply(null, pts.map(function (x) { return x.value; }));
+    var hasAxisBreakCapable = Boolean(p.axisBreak || (rawMin >= 50 && rawMax - rawMin < rawMin * 0.5));
+    var breakMin = typeof p.breakMin === 'number' ? p.breakMin : Math.max(0, Math.floor((rawMin - 2) / 5) * 5);
+    var breakMax = typeof p.breakMax === 'number' ? p.breakMax : rawMax + 2;
 
-    var svg = svgEl('svg', { viewBox: '0 0 640 220', role: 'img', 'aria-label': '互動折線圖' });
+    var chartMode = 'line';
+    var useAxisBreak = Boolean(p.axisBreak);
+    var activeIdx = Math.min(Math.max(0, pts.length - 1), Math.round(num(p.highlightSegment, 0)));
+
+    var svg = svgEl('svg', { viewBox: '0 0 640 232', role: 'img', 'aria-label': '互動統計圖表' });
     stageEl.appendChild(svg);
 
-    function draw(idxVal) {
+    function draw() {
       clearEl(svg);
-      var activeIdx = Math.max(0, Math.min(pts.length - 1, Math.round(idxVal)));
-      svg.appendChild(svgEl('rect', { x: 14, y: 12, width: 612, height: 196, rx: 16, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
-      var x0 = 84;
-      var x1 = 568;
-      var y0 = 166;
-      var y1 = 54;
+      var minVal = useAxisBreak && hasAxisBreakCapable ? breakMin : Math.min(0, rawMin);
+      var maxVal = useAxisBreak && hasAxisBreakCapable ? breakMax : Math.max(rawMax, minVal + 10);
+      if (maxVal === minVal) maxVal = minVal + 10;
+
+      svg.appendChild(svgEl('rect', { x: 14, y: 10, width: 612, height: 212, rx: 16, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      var x0 = 92;
+      var x1 = 562;
+      var y0 = 176;
+      var y1 = 56;
       svg.appendChild(svgEl('line', { x1: x0, y1: y1, x2: x0, y2: y0, stroke: '#64748b', 'stroke-width': 2.5 }));
       svg.appendChild(svgEl('line', { x1: x0, y1: y0, x2: x1, y2: y0, stroke: '#64748b', 'stroke-width': 2.5 }));
 
+      // Axis ticks (min / mid / max)
+      [minVal, Math.round((minVal + maxVal) / 2), maxVal].forEach(function (tv) {
+        var ty = y0 - ((tv - minVal) / (maxVal - minVal)) * (y0 - y1);
+        svg.appendChild(svgEl('line', { x1: x0 - 6, y1: ty, x2: x1, y2: ty, stroke: '#e2e8f0', 'stroke-width': 1, 'stroke-dasharray': '4 4' }));
+        svg.appendChild(svgEl('text', { x: x0 - 10, y: ty + 4, 'text-anchor': 'end', fill: '#475569', 'font-size': 12, 'font-weight': 700 }, String(tv)));
+      });
+
+      // Zigzag axis-break mark when folded
+      if (useAxisBreak && hasAxisBreakCapable) {
+        svg.appendChild(svgEl('path', {
+          d: 'M' + (x0 - 8) + ' ' + (y0 - 20) + ' L' + (x0 + 8) + ' ' + (y0 - 15) + ' L' + (x0 - 8) + ' ' + (y0 - 10) + ' L' + (x0 + 8) + ' ' + (y0 - 5),
+          fill: 'none',
+          stroke: '#f97316',
+          'stroke-width': 3.5,
+          'stroke-linejoin': 'round',
+        }));
+      }
+
       function getPos(i) {
         var rx = pts.length === 1 ? (x0 + x1) / 2 : x0 + (i / (pts.length - 1)) * (x1 - x0);
-        var ry = y0 - ((pts[i].value - minVal) / (maxVal - minVal)) * (y0 - y1);
+        if (chartMode === 'bar') {
+          rx = x0 + ((i + 0.5) / Math.max(1, pts.length)) * (x1 - x0);
+        }
+        var clamped = Math.max(minVal, Math.min(maxVal, pts[i].value));
+        var ry = y0 - ((clamped - minVal) / (maxVal - minVal)) * (y0 - y1);
         return { x: rx, y: ry };
       }
 
-      var pathPts = [];
-      for (var i = 0; i < pts.length; i += 1) {
-        var pt = getPos(i);
-        pathPts.push(pt.x + ',' + pt.y);
-      }
-      svg.appendChild(svgEl('polyline', { fill: 'none', stroke: '#0284c7', 'stroke-width': 4, points: pathPts.join(' ') }));
-
-      for (var j = 0; j < pts.length; j += 1) {
-        var pos = getPos(j);
-        var isSel = j === activeIdx;
-        svg.appendChild(svgEl('circle', { cx: pos.x, cy: pos.y, r: isSel ? 10 : 7, fill: isSel ? '#f59e0b' : '#0284c7', stroke: '#ffffff', 'stroke-width': 2.5 }));
-        svg.appendChild(svgEl('text', { x: pos.x, y: pos.y - 14, 'text-anchor': 'middle', fill: isSel ? '#b45309' : '#0f172a', 'font-size': 13, 'font-weight': 900 }, pts[j].value + unit));
-        svg.appendChild(svgEl('text', { x: pos.x, y: y0 + 22, 'text-anchor': 'middle', fill: '#334155', 'font-size': 13, 'font-weight': 800 }, pts[j].label));
+      if (chartMode === 'bar') {
+        var barW = Math.min(64, ((x1 - x0) / Math.max(1, pts.length)) * 0.58);
+        for (var b = 0; b < pts.length; b += 1) {
+          var bp = getPos(b);
+          var isSelB = b === activeIdx;
+          svg.appendChild(svgEl('rect', {
+            x: bp.x - barW / 2,
+            y: bp.y,
+            width: barW,
+            height: Math.max(4, y0 - bp.y),
+            rx: 8,
+            fill: isSelB ? '#f59e0b' : '#38bdf8',
+            stroke: isSelB ? '#b45309' : '#0284c7',
+            'stroke-width': 2,
+            class: 'svg-morph-el',
+          }));
+          svg.appendChild(svgEl('text', { x: bp.x, y: bp.y - 8, 'text-anchor': 'middle', fill: isSelB ? '#b45309' : '#0f172a', 'font-size': 13, 'font-weight': 900 }, pts[b].value + unit));
+          svg.appendChild(svgEl('text', { x: bp.x, y: y0 + 22, 'text-anchor': 'middle', fill: '#334155', 'font-size': 13, 'font-weight': 800 }, pts[b].label));
+        }
+      } else {
+        var pathPts = [];
+        for (var i = 0; i < pts.length; i += 1) {
+          var pt = getPos(i);
+          pathPts.push(pt.x + ',' + pt.y);
+        }
+        svg.appendChild(svgEl('polyline', { fill: 'none', stroke: '#0284c7', 'stroke-width': 4, points: pathPts.join(' '), class: 'svg-morph-el' }));
+        if (activeIdx > 0 && pts[activeIdx - 1]) {
+          var pPrev = getPos(activeIdx - 1);
+          var pCur = getPos(activeIdx);
+          var delta = pts[activeIdx].value - pts[activeIdx - 1].value;
+          svg.appendChild(svgEl('line', { x1: pPrev.x, y1: pPrev.y, x2: pCur.x, y2: pCur.y, stroke: '#f97316', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+          var sign = delta > 0 ? '+' : '';
+          svg.appendChild(svgEl('text', { x: (pPrev.x + pCur.x) / 2, y: Math.min(pPrev.y, pCur.y) - 18, 'text-anchor': 'middle', fill: '#c2410c', 'font-size': 13, 'font-weight': 900 }, sign + delta + unit));
+        }
+        for (var j = 0; j < pts.length; j += 1) {
+          var pos = getPos(j);
+          var isSel = j === activeIdx;
+          svg.appendChild(svgEl('circle', { cx: pos.x, cy: pos.y, r: isSel ? 10 : 7, fill: isSel ? '#f59e0b' : '#0284c7', stroke: '#ffffff', 'stroke-width': 2.5, class: 'svg-morph-el' }));
+          svg.appendChild(svgEl('text', { x: pos.x, y: pos.y - 14, 'text-anchor': 'middle', fill: isSel ? '#b45309' : '#0f172a', 'font-size': 13, 'font-weight': 900 }, pts[j].value + unit));
+          svg.appendChild(svgEl('text', { x: pos.x, y: y0 + 22, 'text-anchor': 'middle', fill: '#334155', 'font-size': 13, 'font-weight': 800 }, pts[j].label));
+        }
       }
 
       var cur = pts[activeIdx];
-      svg.appendChild(svgEl('text', { x: 320, y: 34, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': 15, 'font-weight': 900 },
-        '目前觀察：' + cur.label + ' → ' + cur.value + unit));
+      var headerTxt = chartMode === 'bar'
+        ? '長條圖比多寡：' + cur.label + ' ＝ ' + cur.value + unit
+        : (useAxisBreak && hasAxisBreakCapable ? '已摺疊 0～' + breakMin + '：' : '折線圖看趨勢：') + cur.label + ' → ' + cur.value + unit;
+      svg.appendChild(svgEl('text', { x: 320, y: 34, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': 15, 'font-weight': 900 }, headerTxt));
+    }
+
+    ctx.primitives.createExperimentToggle(controlsEl, {
+      label: '切換圖表型態對比',
+      initial: 'line',
+      options: [
+        { value: 'line', label: '折線圖（看趨勢）' },
+        { value: 'bar', label: '長條圖（比多寡）' },
+      ],
+      onChange: function (v) {
+        chartMode = v;
+        draw();
+      },
+    });
+
+    if (hasAxisBreakCapable) {
+      ctx.primitives.createExperimentToggle(controlsEl, {
+        label: '縱軸省略記號實驗',
+        initial: useAxisBreak ? 'on' : 'off',
+        options: [
+          { value: 'off', label: '從 0 開始（平緩）' },
+          { value: 'on', label: '加波浪省略記號（放大）' },
+        ],
+        onChange: function (v) {
+          useAxisBreak = v === 'on';
+          chartMode = 'line';
+          draw();
+        },
+      });
     }
 
     ctx.primitives.createSliderLab(controlsEl, {
@@ -356,12 +446,15 @@
       min: 0,
       max: Math.max(0, pts.length - 1),
       step: 1,
-      initial: Math.min(Math.max(0, pts.length - 1), Math.round(num(p.highlightSegment, 0))),
+      initial: activeIdx,
       format: function (v) {
         var item = pts[Math.round(v)] || pts[0];
         return item ? item.label + '：' + item.value + unit : '';
       },
-      onChange: draw,
+      onChange: function (v) {
+        activeIdx = Math.max(0, Math.min(pts.length - 1, Math.round(v)));
+        draw();
+      },
     });
   }
 

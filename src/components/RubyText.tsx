@@ -46,9 +46,11 @@ export function RubyText({ text, enabled, className }: RubyTextProps) {
     <span className={`zhuyin-ruby-wrap ${className ?? ''}`}>
       {segments.map((seg, idx) =>
         seg.zhuyin ? (
-          <ruby key={idx} className="zhuyin-ruby">
-            {seg.text}
-            <rt aria-hidden="true">{seg.zhuyin}</rt>
+          <ruby key={idx} className="zhuyin-ruby zy-word">
+            <span className="zy-char">{seg.text}</span>
+            <rt className="zy-bopomofo" aria-hidden="true">
+              {seg.zhuyin}
+            </rt>
           </ruby>
         ) : (
           seg.text

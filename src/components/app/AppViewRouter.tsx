@@ -148,6 +148,7 @@ interface AppViewRouterProps {
   onBuyConsumable?: (kind: 'makeup' | 'analysis', price: number) => void;
   onFeedPet?: (costCoins: number) => void;
   onClaimDailyTask?: (taskId: string, rewardCoins: number) => void;
+  onCompleteTrivia?: (cardId: string, rewardCoins: number, rewardExp: number, dateKey: string) => void;
   onMakeupCheckin?: (dateKey: string, costCoins: number, useCard: boolean) => void;
   onOpenInteractivePractice?: () => void;
 }
@@ -220,6 +221,7 @@ export function AppViewRouter({
   onBuyConsumable,
   onFeedPet,
   onClaimDailyTask,
+  onCompleteTrivia,
   onMakeupCheckin,
   onOpenInteractivePractice,
 }: AppViewRouterProps) {
@@ -400,6 +402,7 @@ export function AppViewRouter({
           onSetActiveTab('shop');
         }}
         onClaimDailyTask={onClaimDailyTask}
+        onCompleteTrivia={onCompleteTrivia}
         onMakeupCheckin={onMakeupCheckin}
         onOpenDuoMode={() => {
           playTap();

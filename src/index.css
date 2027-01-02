@@ -199,15 +199,47 @@
 }
 
 .zhuyin-ruby-wrap {
-  line-height: 2.25;
+  line-height: 2.15;
 }
 
-.zhuyin-ruby {
+.zhuyin-ruby.zy-word,
+.zy-word {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.15;
+  margin-inline: 0.04em;
+}
+
+.zy-char {
+  display: inline-block;
+}
+
+.zhuyin-ruby rt.zy-bopomofo,
+.zy-bopomofo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 0.44em;
+  line-height: 0.92;
+  font-weight: 700;
+  color: currentColor;
+  opacity: 0.85;
+  margin-left: 0.06em;
+  letter-spacing: -0.04em;
+  user-select: none;
+  max-height: 2.4em;
+}
+
+.zhuyin-ruby:not(.zy-word) {
   ruby-position: over;
   ruby-align: center;
 }
 
-.zhuyin-ruby rt {
+.zhuyin-ruby:not(.zy-word) rt {
   font-size: 0.48em;
   line-height: 1.1;
   font-weight: 700;

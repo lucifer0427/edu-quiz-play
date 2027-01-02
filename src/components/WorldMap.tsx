@@ -14,6 +14,7 @@ import { ClassicStageList } from './world-map/ClassicStageList';
 import { CurriculumFilterBar } from './world-map/CurriculumFilterBar';
 import { CurriculumStageList } from './world-map/CurriculumStageList';
 import { DailyTasksStrip } from './world-map/DailyTasksStrip';
+import { DailyTriviaCard } from './knowledge/DailyTriviaCard';
 import { FamilyEffortWall } from './world-map/FamilyEffortWall';
 import { InteractiveExplainerList } from './world-map/InteractiveExplainerList';
 import { LowGradeFocusHome } from './world-map/LowGradeFocusHome';
@@ -41,6 +42,7 @@ interface WorldMapProps {
   onGoTeacher: () => void;
   onUpdateDailyGoal?: (goal: number) => void;
   onClaimDailyTask?: (taskId: string, rewardCoins: number) => void;
+  onCompleteTrivia?: (cardId: string, rewardCoins: number, rewardExp: number, dateKey: string) => void;
   onMakeupCheckin?: (dateKey: string, costCoins: number, useCard: boolean) => void;
   onUpdatePreferences?: (
     patch: Partial<
@@ -83,6 +85,7 @@ export function WorldMap({
   onOpenCertificate,
   onGoTeacher,
   onClaimDailyTask,
+  onCompleteTrivia,
   onMakeupCheckin,
   onUpdatePreferences,
   onUpdateMapFilter,
@@ -193,6 +196,16 @@ export function WorldMap({
               progress={progress}
               onClaimDailyTask={onClaimDailyTask}
               onMakeupCheckin={onMakeupCheckin}
+            />
+          )}
+
+          {!progress.focusMode && (
+            <DailyTriviaCard
+              grade={data.activeGrade}
+              showZhuyin={Boolean(progress.showZhuyin)}
+              collectedTriviaIds={progress.collectedTriviaIds}
+              lastTriviaRewardDate={progress.lastTriviaRewardDate}
+              onCompleteTrivia={onCompleteTrivia}
             />
           )}
 

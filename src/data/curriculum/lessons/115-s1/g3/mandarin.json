@@ -7,12 +7,16 @@
   "subjectId": "mandarin",
   "lessons": [
     {
-      "schemaVersion": "2026.1",
+      "schemaVersion": "2.0",
       "lessonId": "lesson-115-s1-g3-mandarin-u1-l1",
       "stageId": "115-s1-g3-mandarin-u1-l1",
       "title": "第一課 字的小旅行",
       "ageBand": "AGE_9_12_UPPER",
       "subject": "LANGUAGE",
+      "glossary": {
+        "偏旁": "國字旁邊提示意思或讀音的小部件，不一定等於辭典部首。",
+        "因果句": "先講為什麼發生（原因），再講結果怎麼樣的句子。"
+      },
       "scenes": [
         {
           "sceneId": "s1-anchor",
@@ -55,6 +59,16 @@
             "應用檢核：因果句可用「由於……因此……」清楚交代原因與結果",
             "避錯提醒：只背字音 ㄏㄨㄟ 卻不管部件與部首，容易錯寫成「輝手」或把「由於……因此……」錯選成轉折「雖然……但是……」。"
           ],
+          "errorHunt": {
+            "prompt": "小智寫筆記時犯了一個錯，點出哪一句說錯了？",
+            "steps": [
+              "「揮手」要用手部（扌），跟手部動作有關",
+              "「光輝」的「輝」查教育部字典要找「光部」",
+              "「勇敢」的「勇」與「敢」都屬於單音字"
+            ],
+            "wrongStepIndex": 1,
+            "explanation": "抓到了！「輝」依教育部辭典屬「車部」，左邊「光」是提示意思的偏旁喔！"
+          },
           "factGroundingSourceId": "115-s1/g3/mandarin#u1"
         },
         {

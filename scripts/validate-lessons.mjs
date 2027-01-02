@@ -263,8 +263,8 @@ export function validateLessonPack(
 
   for (const lesson of pack.lessons) {
     const lessonWhere = `${relPath} (${lesson?.lessonId || 'unknown'})`;
-    if (lesson.schemaVersion !== '2026.1') {
-      errors.push(`${lessonWhere} schemaVersion 應為 "2026.1"`);
+    if (lesson.schemaVersion !== '2026.1' && lesson.schemaVersion !== '2.0') {
+      errors.push(`${lessonWhere} schemaVersion 應為 "2026.1" 或 "2.0"`);
     }
     if (typeof lesson.lessonId !== 'string' || lesson.lessonId.trim() === '') {
       errors.push(`${lessonWhere} 缺少 lessonId`);

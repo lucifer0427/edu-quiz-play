@@ -79,6 +79,19 @@ export interface Spatial3DSpec {
   allowedControls: Array<'UNFOLD_SLIDER' | 'LAYER_SLICE' | 'ORBIT_RESET'>;
 }
 
+export interface LessonSharedData {
+  chartTitle?: string;
+  unit?: string;
+  series: Array<{ label: string; value: number; note?: string }>;
+}
+
+export interface LessonErrorHunt {
+  prompt: string;
+  steps: string[];
+  wrongStepIndex: number;
+  explanation: string;
+}
+
 export interface LessonScene {
   sceneId: string;
   componentType: SceneComponentType;
@@ -93,16 +106,19 @@ export interface LessonScene {
   /** 雙題階梯暖身（向後相容既有單題 warmupCheck） */
   warmupChecks?: WarmupCheckData[];
   spatial3dSpec?: Spatial3DSpec;
+  errorHunt?: LessonErrorHunt;
   factGroundingSourceId: string;
 }
 
 export interface LessonScript {
-  schemaVersion: '2026.1';
+  schemaVersion: '2026.1' | '2.0';
   lessonId: string;
   stageId: string;
   title: string;
   ageBand: AgeBand;
   subject: LessonSubject;
+  sharedData?: LessonSharedData;
+  glossary?: Record<string, string>;
   scenes: LessonScene[];
 }
 

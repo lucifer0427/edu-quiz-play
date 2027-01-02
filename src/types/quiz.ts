@@ -380,6 +380,10 @@ export interface PlayerProgress {
   roundedFont?: boolean;
   /** 已看過之一年級劇情格 ID */
   unlockedStoryPanelIds?: string[];
+  /** 已收錄之課外知識百科卡 ID */
+  collectedTriviaIds?: string[];
+  /** 上次領取每日冷知識獎勵之日期（YYYY-MM-DD） */
+  lastTriviaRewardDate?: string;
 }
 
 export interface LocalProfileMeta {

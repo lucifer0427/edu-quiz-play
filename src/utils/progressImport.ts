@@ -1000,6 +1000,21 @@ export function normalizeProgress(
           ),
         )
       : undefined,
+    collectedTriviaIds: Array.isArray(parsed.collectedTriviaIds)
+      ? Array.from(
+          new Set(
+            parsed.collectedTriviaIds.filter(
+              (id): id is string =>
+                typeof id === 'string' && isSafeObjectKey(id),
+            ),
+          ),
+        )
+      : undefined,
+    lastTriviaRewardDate:
+      typeof parsed.lastTriviaRewardDate === 'string' &&
+      /^\d{4}-\d{2}-\d{2}$/.test(parsed.lastTriviaRewardDate)
+        ? parsed.lastTriviaRewardDate
+        : undefined,
   };
 }
 
@@ -1270,6 +1285,13 @@ export function mergePlayerProgress(
     unlockedCosmeticIds: union(local.unlockedCosmeticIds, incoming.unlockedCosmeticIds),
     unlockedMapThemeIds: union(local.unlockedMapThemeIds, incoming.unlockedMapThemeIds),
     unlockedStoryPanelIds: union(local.unlockedStoryPanelIds, incoming.unlockedStoryPanelIds),
+    collectedTriviaIds: union(local.collectedTriviaIds, incoming.collectedTriviaIds),
+    lastTriviaRewardDate:
+      local.lastTriviaRewardDate && incoming.lastTriviaRewardDate
+        ? local.lastTriviaRewardDate >= incoming.lastTriviaRewardDate
+          ? local.lastTriviaRewardDate
+          : incoming.lastTriviaRewardDate
+        : local.lastTriviaRewardDate ?? incoming.lastTriviaRewardDate,
     makeupCheckinDates: union(local.makeupCheckinDates, incoming.makeupCheckinDates),
     claimedDailyTaskIds:
       Object.keys(claimedDailyTaskIds).length > 0 ? claimedDailyTaskIds : undefined,

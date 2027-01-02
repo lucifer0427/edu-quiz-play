@@ -14,14 +14,18 @@
       var seg = segments[i];
       if (!seg || typeof seg.text !== 'string') continue;
       if (seg.zhuyin) {
-        var ruby = document.createElement('ruby');
-        ruby.className = 'zhuyin-ruby';
-        ruby.appendChild(document.createTextNode(seg.text));
-        var rt = document.createElement('rt');
-        rt.setAttribute('aria-hidden', 'true');
-        rt.textContent = seg.zhuyin;
-        ruby.appendChild(rt);
-        el.appendChild(ruby);
+        var wrap = document.createElement('ruby');
+        wrap.className = 'zhuyin-ruby zy-word';
+        var ch = document.createElement('span');
+        ch.className = 'zy-char';
+        ch.textContent = seg.text;
+        var bp = document.createElement('rt');
+        bp.className = 'zy-bopomofo';
+        bp.setAttribute('aria-hidden', 'true');
+        bp.textContent = seg.zhuyin;
+        wrap.appendChild(ch);
+        wrap.appendChild(bp);
+        el.appendChild(wrap);
       } else {
         el.appendChild(document.createTextNode(seg.text));
       }

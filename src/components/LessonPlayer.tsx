@@ -163,8 +163,10 @@ export function LessonPlayer({
       isLocalLanguage,
       has3DScene: spatial3DIndex >= 0,
       scenes: shuffledScenes,
+      sharedData: lesson.sharedData,
+      glossary: lesson.glossary,
     };
-  }, [interactiveExplainer, isLocalLanguage, lesson.scenes, spatial3DIndex, stage.id, stage.subjectId, stage.title]);
+  }, [interactiveExplainer, isLocalLanguage, lesson.glossary, lesson.scenes, lesson.sharedData, spatial3DIndex, stage.id, stage.subjectId, stage.title]);
 
   const activeWarmupList = useMemo(() => {
     const rawList =
@@ -201,7 +203,11 @@ export function LessonPlayer({
       isLastWarmupStep &&
       warmupSelected === activeWarmup.answerIndex);
 
-  const speakLessonText = (text: string, forceSlow?: boolean) => {
+  const speakLessonText = (
+    text: string,
+    forceSlow?: boolean,
+    onEnd?: () => void,
+  ) => {
     const lang = isLocalLanguage
       ? 'zh-TW'
       : resolveTextSpeechLang(text, stage.subjectId);
@@ -209,6 +215,7 @@ export function LessonPlayer({
       grade: speechGrade,
       slowMode: forceSlow ?? speechSlowMode,
       bilingual: !isLocalLanguage,
+      onEnd,
     });
   };
 
@@ -553,7 +560,7 @@ export function LessonPlayer({
           showZhuyin={effectiveShowZhuyin}
           speechSlowMode={speechSlowMode}
           fontScale={fontScale}
-          onSpeakText={(text) => speakLessonText(text)}
+          onSpeakText={(text, onEnd) => speakLessonText(text, undefined, onEnd)}
           onStopSpeech={() => stopSpeech()}
           onCompleteAndStartQuiz={onCompleteAndStartQuiz}
           onCompleteAndExit={onCompleteAndExit}

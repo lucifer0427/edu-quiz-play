@@ -15,6 +15,12 @@ export interface UniversalExplainerPayload {
   isLocalLanguage: boolean;
   has3DScene: boolean;
   scenes: LessonScene[];
+  sharedData?: {
+    chartTitle?: string;
+    unit?: string;
+    series: Array<{ label: string; value: number; note?: string }>;
+  };
+  glossary?: Record<string, string>;
 }
 
 export interface PapermorphLessonFrameProps {
@@ -24,7 +30,7 @@ export interface PapermorphLessonFrameProps {
   showZhuyin: boolean;
   speechSlowMode: boolean;
   fontScale?: 'sm' | 'md' | 'lg';
-  onSpeakText: (text: string) => void;
+  onSpeakText: (text: string, onEnd?: () => void) => void;
   onStopSpeech: () => void;
   onCompleteAndStartQuiz: () => void;
   onCompleteAndExit: () => void;
@@ -186,6 +192,17 @@ export function PapermorphLessonFrame({
       if (data.type === 'SPEAK_TEXT') {
         const text = String(payload.text ?? '').trim();
         if (text) cb.onSpeakText(text);
+        return;
+      }
+
+      if (data.type === 'SPEAK_CHUNK') {
+        const chunkId = String(payload.chunkId ?? '');
+        const text = String(payload.text ?? '').trim();
+        if (text && chunkId) {
+          cb.onSpeakText(text, () => {
+            postToFrame('SPEECH_CHUNK_ENDED', { chunkId });
+          });
+        }
         return;
       }
 

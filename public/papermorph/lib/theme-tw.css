@@ -580,19 +580,51 @@ html {
   color: #0369a1;
 }
 
-/* Zhuyin Ruby Rendering (防裁切與對齊外框 RubyText.tsx) */
+/* Zhuyin Vertical Right-Side Rendering (臺灣國小課本右側直式注音) */
 .zhuyin-ruby-wrap {
-  line-height: 2.3;
+  line-height: 2.15;
   display: inline-block;
-  padding-top: 0.25em;
+  padding-top: 0.15em;
 }
 
-.zhuyin-ruby {
+.zhuyin-ruby.zy-word,
+.zy-word {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.15;
+  margin-inline: 0.04em;
+}
+
+.zy-char {
+  display: inline-block;
+}
+
+.zhuyin-ruby rt.zy-bopomofo,
+.zy-bopomofo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 0.44em;
+  line-height: 0.92;
+  font-weight: 700;
+  color: currentColor;
+  opacity: 0.85;
+  margin-left: 0.06em;
+  letter-spacing: -0.04em;
+  user-select: none;
+  max-height: 2.4em;
+}
+
+.zhuyin-ruby:not(.zy-word) {
   ruby-position: over;
   ruby-align: center;
 }
 
-.zhuyin-ruby rt {
+.zhuyin-ruby:not(.zy-word) rt {
   font-size: 0.48em;
   line-height: 1.1;
   font-weight: 700;
@@ -600,6 +632,164 @@ html {
   opacity: 0.85;
   letter-spacing: -0.02em;
   user-select: none;
+}
+
+.svg-morph-el {
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.karaoke-active {
+  background: #fef08a !important;
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
+}
+
+.univ-glossary-wrap {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1.5px dashed #38bdf8;
+  background: #f0f9ff;
+}
+
+.univ-glossary-label {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #0369a1;
+  margin-bottom: 6px;
+}
+
+.univ-glossary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.glossary-term {
+  min-height: 40px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px dashed #0284c7;
+  background: #ffffff;
+  color: #0c4a6e;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.univ-glossary-popover {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1.5px solid #fbbf24;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #78350f;
+}
+
+.univ-glossary-close {
+  min-height: 40px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  border: 0;
+  background: #f59e0b;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.eh-wrap {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2px solid #fdba74;
+  background: #fff7ed;
+}
+
+.eh-title {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #9a3412;
+  margin-bottom: 8px;
+}
+
+.eh-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eh-step-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px solid #fed7aa;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+.eh-step-btn.is-caught {
+  border-color: #059669;
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.eh-step-btn.is-clean {
+  border-color: #94a3b8;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.eh-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #f97316;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.eh-feedback {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.eh-feedback.is-ok {
+  background: #d1fae5;
+  border: 1.5px solid #34d399;
+  color: #065f46;
+}
+
+.eh-feedback.is-hint {
+  background: #fef3c7;
+  border: 1.5px solid #fbbf24;
+  color: #92400e;
 }
 
 .exp-hotspot-meta {

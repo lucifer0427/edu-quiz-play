@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0.0",
+  "academic_year": 115,
+  "semester": 1,
+  "grade": 5,
+  "subject": "integrative",
+  "checked_at": "2027-01-02T00:10:00Z",
+  "status": "verified",
+  "summary": "核驗課外知識庫 src/data/extraKnowledge.json 六大主題 48 則原創卡片之主要官方權威出處（含臺灣保育物種、天文氣象、玉山高度、原住民族文化、165 反詐騙、教育部辭典、地震與燙傷急救口訣、1953 反霸凌專線）。",
+  "sources": [
+    {
+      "id": "src-tbri",
+      "source_tier": "tier1",
+      "source_title": "農業部生物多樣性研究所—野生動物急救站",
+      "source_url": "https://www.tbri.gov.tw/WRRC/view.php?theme=web_structure&id=77",
+      "retrieved_at": "2027-01-02T00:08:00Z"
+    },
+    {
+      "id": "src-oca-turtle",
+      "source_tier": "tier1",
+      "source_title": "海洋委員會海洋保育署—綠蠵龜圖鑑與友善賞龜",
+      "source_url": "https://www.oca.gov.tw/ch/home.jsp?id=193&parentpath=0,6,190",
+      "retrieved_at": "2027-01-02T00:08:00Z"
+    },
+    {
+      "id": "src-forest-salmon",
+      "source_tier": "tier1",
+      "source_title": "農業部林業及自然保育署—臺灣櫻花鉤吻鮭保護區",
+      "source_url": "https://www.forest.gov.tw/0007996",
+      "retrieved_at": "2027-01-02T00:08:00Z"
+    },
+    {
+      "id": "src-tam-solar",
+      "source_tier": "tier1",
+      "source_title": "臺北市立天文科學教育館—太陽系家族與問答",
+      "source_url": "https://tam.gov.taipei/News_Content.aspx?n=BF52EEAEF6381035&sms=1259972E3E0FD670&s=707C94D0BCCBCA7F",
+      "retrieved_at": "2027-01-02T00:08:00Z"
+    },
+    {
+      "id": "src-cwa-eq",
+      "source_tier": "tier1",
+      "source_title": "交通部中央氣象署—數位展場與地震避難指南",
+      "source_url": "https://south.cwa.gov.tw/digital_show",
+      "retrieved_at": "2027-01-02T00:08:00Z"
+    },
+    {
+      "id": "src-nps-yushan",
+      "source_tier": "tier1",
+      "source_title": "內政部國家公園署—玉山高度最新測量說明",
+      "source_url": "https://www.nps.gov.tw/ch/titlelist/parknews/1270",
+      "retrieved_at": "2027-01-02T00:08:00Z"
+    },
+    {
+      "id": "src-cip",
+      "source_tier": "tier1",
+      "source_title": "原住民族委員會—原住民族介紹",
+      "source_url": "https://www.cip.gov.tw/zh-tw/menu/data-list/6726E5B80C8822F9-info.html?cumid=6726E5B80C8822F9",
+      "retrieved_at": "2027-01-02T00:08:00Z"
+    },
+    {
+      "id": "src-fsc",
+      "source_tier": "tier1",
+      "source_title": "金融監督管理委員會—金融教育宣導與金融智慧網",
+      "source_url": "https://moneywise.fsc.gov.tw/home.jsp?id=9&parentpath=0,1",
+      "retrieved_at": "2027-01-02T00:08:00Z"
+    },
+    {
+      "id": "src-npa-165",
+      "source_tier": "tier1",
+      "source_title": "內政部警政署—165 全民防騙網",
+      "source_url": "https://165.npa.gov.tw/",
+      "retrieved_at": "2027-01-02T00:08:00Z"
+    },
+    {
+      "id": "src-moe-dict",
+      "source_tier": "tier1",
+      "source_title": "教育部《國語辭典簡編本》與《重編國語辭典修訂本》",
+      "source_url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=5106&la=0&powerMode=0",
+      "retrieved_at": "2027-01-02T00:08:00Z"
+    },
+    {
+      "id": "src-nfa",
+      "source_tier": "tier1",
+      "source_title": "內政部消防署—地震趴下掩護穩住與避難包",
+      "source_url": "https://www.nfa.gov.tw/cht/index.php?code=list&flag=detail&ids=1468&article_id=10534",
+      "retrieved_at": "2027-01-02T00:08:00Z"
+    },
+    {
+      "id": "src-hpa-burn",
+      "source_tier": "tier1",
+      "source_title": "衛生福利部國民健康署—燒燙傷急救 5 字訣",
+      "source_url": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=5020&pid=20457",
+      "retrieved_at": "2027-01-02T00:08:00Z"
+    },
+    {
+      "id": "src-moe-1953",
+      "source_tier": "tier1",
+      "source_title": "教育部防制校園霸凌專區—1953 專線",
+      "source_url": "https://bully.moe.edu.tw/details/208",
+      "retrieved_at": "2027-01-02T00:08:00Z"
+    }
+  ],
+  "checks": [
+    {
+      "id": "ek-check-nat",
+      "target_path": "src/data/extraKnowledge.json",
+      "category": "science_concept",
+      "claim": "臺灣黑熊、綠蠵龜、臺灣藍鵲、櫻花鉤吻鮭、石虎與珊瑚礁保育事實與臺灣周邊常見 5 種海龜。",
+      "verdict": "verified",
+      "fix_status": "none",
+      "source_refs": ["src-tbri", "src-oca-turtle", "src-forest-salmon"]
+    },
+    {
+      "id": "ek-check-sci",
+      "target_path": "src/data/extraKnowledge.json",
+      "category": "science_concept",
+      "claim": "海王星為太陽系最遠行星、1960 年 TIROS-1 氣象衛星、臺灣年均約 35,000–40,000 次地震、水結冰密度變小。",
+      "verdict": "verified",
+      "fix_status": "none",
+      "source_refs": ["src-tam-solar", "src-cwa-eq"]
+    },
+    {
+      "id": "ek-check-geo",
+      "target_path": "src/data/extraKnowledge.json",
+      "category": "fact_date",
+      "claim": "玉山主峰海拔 3,952 公尺（日治曾稱新高山）、阿美族豐年祭與泰雅族 gaga；避開易變動的族數宣稱。",
+      "verdict": "verified",
+      "fix_status": "none",
+      "source_refs": ["src-nps-yushan", "src-cip"]
+    },
+    {
+      "id": "ek-check-fin",
+      "target_path": "src/data/extraKnowledge.json",
+      "category": "law_civics",
+      "claim": "儲蓄公式「收入 − 儲蓄 ＝ 支出」、165 反詐騙專線、釣魚連結與假投資警語。",
+      "verdict": "verified",
+      "fix_status": "none",
+      "source_refs": ["src-fsc", "src-npa-165"]
+    },
+    {
+      "id": "ek-check-idi",
+      "target_path": "src/data/extraKnowledge.json",
+      "category": "radical_stroke",
+      "claim": "「輝」依教育部辭典屬車部；畫蛇添足與守株待兔典故與別名「守株伺兔」。",
+      "verdict": "verified",
+      "fix_status": "none",
+      "source_refs": ["src-moe-dict"]
+    },
+    {
+      "id": "ek-check-aid",
+      "target_path": "src/data/extraKnowledge.json",
+      "category": "health_safety",
+      "claim": "地震「趴下、掩護、穩住」、燒燙傷「沖、脫、泡、蓋、送」（沖水 15–30 分鐘）與教育部反霸凌專線 1953。",
+      "verdict": "verified",
+      "fix_status": "none",
+      "source_refs": ["src-nfa", "src-hpa-burn", "src-moe-1953"]
+    }
+  ]
+}

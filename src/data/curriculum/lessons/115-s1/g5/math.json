@@ -7,12 +7,26 @@
   "subjectId": "math",
   "lessons": [
     {
-      "schemaVersion": "2026.1",
+      "schemaVersion": "2.0",
       "lessonId": "lesson-115-s1-g5-math-u1",
       "stageId": "115-s1-g5-math-u1",
       "title": "第1章 折線圖",
       "ageBand": "AGE_9_12_UPPER",
       "subject": "MATH",
+      "sharedData": {
+        "chartTitle": "1～4 月平均氣溫變化",
+        "unit": "℃",
+        "series": [
+          { "label": "1月", "value": 16, "note": "起點 16℃" },
+          { "label": "2月", "value": 18, "note": "比 1 月多 2℃" },
+          { "label": "3月", "value": 21, "note": "比 2 月多 3℃" },
+          { "label": "4月", "value": 26, "note": "比 3 月多 5℃，爬坡最陡" }
+        ]
+      },
+      "glossary": {
+        "趨勢": "像坐雲霄飛車一樣，看出數據是往上升、下降，還是平平的。",
+        "省略記號": "把 0 附近沒有資料的空地摺起來的波浪折線標記。"
+      },
       "scenes": [
         {
           "sceneId": "u1-s1",
@@ -145,6 +159,16 @@
                 "anchorPointId": "bottom"
               }
             ]
+          },
+          "errorHunt": {
+            "prompt": "小智看 1～4 月氣溫（16、18、21、26℃）想找「變化最大」的區間，哪一步偷懶寫錯了？",
+            "steps": [
+              "先看縱軸刻度與單位是不是 ℃",
+              "只挑最高點 4 月（26℃）就認定它變化最大",
+              "算出相鄰差值：26 - 21 = 5℃"
+            ],
+            "wrongStepIndex": 1,
+            "explanation": "抓到了！變化最大要看「相鄰兩點相減的差值」，不能只看哪個點最高喔！"
           },
           "factGroundingSourceId": "115-s1/g5/math#u1"
         },

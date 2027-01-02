@@ -310,6 +310,7 @@ const requiredUnivFiles = [
   'stage-math.js',
   'stage-science.js',
   'stage-concept.js',
+  'universal-enhancements.js',
   'universal-chapter.js',
 ];
 let univBytes = 0;

@@ -779,6 +779,46 @@ export function App() {
                 };
               });
             }}
+            onCompleteTrivia={(cardId, rewardCoins, rewardExp, dateKey) => {
+              setProgress((prev) => {
+                const collected = prev.collectedTriviaIds ?? [];
+                const nextCollected = collected.includes(cardId)
+                  ? collected
+                  : [...collected, cardId];
+                const grantReward = prev.lastTriviaRewardDate !== dateKey;
+                const currentPet = prev.petState ?? {
+                  name: '小藍鵲',
+                  stage: 'egg' as const,
+                  exp: 0,
+                  fedCount: 0,
+                };
+                const nextPetExp =
+                  currentPet.exp + (grantReward ? rewardExp : 0);
+                const nextPetStage =
+                  nextPetExp >= 300
+                    ? 'evolved'
+                    : nextPetExp >= 140
+                      ? 'junior'
+                      : nextPetExp >= 40
+                        ? 'baby'
+                        : 'egg';
+                return {
+                  ...prev,
+                  coins: prev.coins + (grantReward ? rewardCoins : 0),
+                  collectedTriviaIds: nextCollected,
+                  lastTriviaRewardDate: grantReward
+                    ? dateKey
+                    : prev.lastTriviaRewardDate,
+                  petState: grantReward
+                    ? {
+                        ...currentPet,
+                        exp: nextPetExp,
+                        stage: nextPetStage,
+                      }
+                    : prev.petState,
+                };
+              });
+            }}
             onMakeupCheckin={(dateKey, costCoins, useCard) => {
               setProgress((prev) => {
                 const madeUp = prev.makeupCheckinDates ?? [];
