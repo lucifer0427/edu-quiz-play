@@ -73,4 +73,35 @@ describe('extraKnowledge dataset & helpers', () => {
     expect(dist[1]).toBe(16);
     expect(dist[2]).toBe(16);
   });
+
+  it('guards against longest/shortest option length bias (bidirectional blind-guess)', () => {
+    let strictlyLongest = 0;
+    let strictlyShortest = 0;
+    let tieLongCorrect = 0;
+    let tieShortCorrect = 0;
+
+    for (const card of EXTRA_KNOWLEDGE_CARDS) {
+      const lens = card.options.map((o) => o.length);
+      const max = Math.max(...lens);
+      const min = Math.min(...lens);
+      expect(max - min, `${card.id} option length spread`).toBeLessThanOrEqual(5);
+
+      const maxCount = lens.filter((l) => l === max).length;
+      const minCount = lens.filter((l) => l === min).length;
+      if (lens[card.answerIndex] === max) {
+        tieLongCorrect += 1 / maxCount;
+        if (maxCount === 1) strictlyLongest += 1;
+      }
+      if (lens[card.answerIndex] === min) {
+        tieShortCorrect += 1 / minCount;
+        if (minCount === 1) strictlyShortest += 1;
+      }
+    }
+
+    const total = EXTRA_KNOWLEDGE_CARDS.length;
+    expect(strictlyLongest).toBeLessThanOrEqual(Math.floor(total / 3));
+    expect(strictlyShortest).toBeLessThanOrEqual(Math.floor(total / 3));
+    expect(tieLongCorrect / total).toBeLessThanOrEqual(0.38);
+    expect(tieShortCorrect / total).toBeLessThanOrEqual(0.38);
+  });
 });
