@@ -380,8 +380,14 @@ export function SiblingDuoArena({
         const curCombo = who === 'A' ? playerA.combo : playerB.combo;
         const nextCombo = curCombo + 1;
         const pts = nextCombo >= 2 ? 3 : 2;
-        const nextScoreA = who === 'A' ? playerA.score + pts : playerA.score;
-        const nextScoreB = who === 'B' ? playerB.score + pts : playerB.score;
+        const nextScoreA =
+          who === 'A'
+            ? Math.min(SPEED_TARGET_SCORE, playerA.score + pts)
+            : playerA.score;
+        const nextScoreB =
+          who === 'B'
+            ? Math.min(SPEED_TARGET_SCORE, playerB.score + pts)
+            : playerB.score;
         const reactionSec = Math.max(
           0.1,
           Math.round((Date.now() - speedRoundStartRef.current) / 100) / 10,
@@ -390,14 +396,14 @@ export function SiblingDuoArena({
         if (who === 'A') {
           setPlayerA((prev) => ({
             ...prev,
-            score: prev.score + pts,
+            score: Math.min(SPEED_TARGET_SCORE, prev.score + pts),
             combo: nextCombo,
           }));
           setPlayerB((prev) => ({ ...prev, combo: 0 }));
         } else {
           setPlayerB((prev) => ({
             ...prev,
-            score: prev.score + pts,
+            score: Math.min(SPEED_TARGET_SCORE, prev.score + pts),
             combo: nextCombo,
           }));
           setPlayerA((prev) => ({ ...prev, combo: 0 }));

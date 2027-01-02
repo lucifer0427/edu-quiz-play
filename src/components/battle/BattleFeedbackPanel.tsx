@@ -97,7 +97,7 @@ export function BattleFeedbackPanel({
           <span>
             {currentQuestion.audioUrl
               ? '🔊 聽教育部真人原音'
-              : '🔊 聽核心詞原音'}
+              : '🔊 聽單詞原音示範'}
           </span>
         </button>
       );

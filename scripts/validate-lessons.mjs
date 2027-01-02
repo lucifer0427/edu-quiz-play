@@ -201,7 +201,7 @@ function checkQuoteAndTruncation(text, where, errors) {
   }
 }
 
-const LESSON_TYPO_RE = /(?:分刂|只要只看|(?<![一-龥])塩(?![一-龥])|塩巴)/;
+const LESSON_TYPO_RE = /(?:分刂|只要只看|(?<![一-龥])塩(?![一-龥])|塩巴|納稅難救助|lô-la̍t)/;
 const DUP_CONTRAST_CLAUSE_RE = /而[^「]{0,6}(「[^」]{4,}」)[^，。！；]{0,16}[，；]\s*而[^「]{0,6}\1/;
 
 function checkRawMarkdown(text, where, errors) {

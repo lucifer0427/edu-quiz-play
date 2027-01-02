@@ -204,7 +204,7 @@ describe('V54 QA report fixes & anti-regression guards', () => {
       <DuoSpeedBuzzPanel
         who="A"
         playerName="哥哥"
-        score={11}
+        score={10}
         combo={3}
         question={undefined}
         speedState={{
@@ -220,7 +220,7 @@ describe('V54 QA report fixes & anti-regression guards', () => {
         onBuzzAnswer={vi.fn()}
       />,
     );
-    expect(screen.getByText('積分：11（先達 10 分勝）')).toBeTruthy();
+    expect(screen.getByText('積分：10（先達 10 分勝）')).toBeTruthy();
   });
 
   it('v56 P1: App.tsx routes ALL weekly report entries through weeklyReportGateOpen PIN gate', () => {

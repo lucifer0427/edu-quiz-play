@@ -359,14 +359,15 @@ export function useBattleSession({
           setComboGauge((prev) => Math.min(COMBO_GAUGE_MAX, prev + 1));
         }
       }
+      const isCritDisplay = isCrit && scaledDmg > 1;
       const hitLabel = isUltReady
         ? `必殺 -${scaledDmg}!`
         : isFirstStrike
           ? `破防 -${scaledDmg}!`
-          : isCrit
+          : isCritDisplay
             ? `CRIT -${scaledDmg}!`
             : `-${scaledDmg}`;
-      triggerHitAnimation(hitLabel, isCrit);
+      triggerHitAnimation(hitLabel, isCritDisplay);
       if (isWrongReview) {
         setSolvedWrongIds((prev) => (prev.includes(question.id) ? prev : [...prev, question.id]));
       }

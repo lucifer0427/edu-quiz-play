@@ -496,7 +496,9 @@ export function BattleQuestionCard({
               ))}
               {hintLevel >= 2 && manualEliminatedIndices.length > 0 && (
                 <div className="text-xs font-bold text-amber-800">
-                  已協助淡化 {manualEliminatedIndices.length} 個干擾選項，請再確認單位與題幹關鍵詞！
+                  {isMathQuestion
+                    ? `已協助淡化 ${manualEliminatedIndices.length} 個干擾選項，請再確認單位與題幹關鍵詞！`
+                    : `已協助淡化 ${manualEliminatedIndices.length} 個干擾選項，請再對照題幹關鍵詞與選項條件！`}
                 </div>
               )}
             </div>

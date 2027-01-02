@@ -429,6 +429,13 @@ export function canInterleaveStage(
   return getPreviousUnitGeneratorIds(stage, 1).length > 0;
 }
 
+function normalizeGenPromptKey(prompt: string): string {
+  return String(prompt ?? '')
+    .replace(/\s+/g, '')
+    .replace(/[，。！？、；：「」『』（）()]+/g, '')
+    .trim();
+}
+
 async function generateByGeneratorId(
   generatorId: string,
   count: number,
@@ -437,7 +444,30 @@ async function generateByGeneratorId(
   if (!group) return [];
   const generators = await loadGeneratorGroup(group);
   const generate = generators[generatorId];
-  return generate ? generate(count) : [];
+  if (!generate) return [];
+
+  const picked: Question[] = [];
+  const seenPrompts = new Set<string>();
+  const seenIds = new Set<string>();
+  const maxAttempts = 6;
+
+  for (let attempt = 0; attempt < maxAttempts && picked.length < count; attempt += 1) {
+    const needed = count - picked.length;
+    const batch = generate(attempt === 0 ? count : Math.max(needed * 2, count));
+    for (const q of batch) {
+      if (picked.length >= count) break;
+      const pKey = normalizeGenPromptKey(q.prompt);
+      if (seenPrompts.has(pKey)) continue;
+      seenPrompts.add(pKey);
+      const uniqueId = seenIds.has(q.id)
+        ? `${q.id}-d${picked.length + 1}`
+        : q.id;
+      seenIds.add(uniqueId);
+      picked.push(uniqueId === q.id ? q : { ...q, id: uniqueId });
+    }
+  }
+
+  return picked;
 }
 
 function interleaveQuestions(

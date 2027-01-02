@@ -508,9 +508,24 @@ function synthesizeUnit(lesson, stage, meta, idx, total) {
         question: we.problemStatement,
         wrongApproach: rawErr || '未依題目條件分步驟檢查，容易忽略單位或關鍵字。',
         correctSteps: (we.steps || []).slice(0, 5),
-        memoryTip:
-          chunkPool[0] ||
-          (topicScene?.topicSignalTitle ?? '作答前先圈出題目關鍵條件，再按步驟驗算一次。'),
+        memoryTip: (() => {
+          const tldrFirst = tldrBullets[0]?.map((s) => s.text).join('').trim() ?? '';
+          const altChunk = chunkPool.find(
+            (c) => c && c.trim() !== tldrFirst && c.trim().length >= 8 && c.trim().length <= 42,
+          );
+          if (altChunk) return `考前快檢：${altChunk.trim()}`;
+          if (rawErr) {
+            const firstClause = rawErr.split(/[。！？；]/)[0]?.trim() ?? '';
+            const plainSafe =
+              firstClause.length >= 6 &&
+              firstClause.length <= 36 &&
+              !/[「」『』（）()──]/.test(firstClause);
+            if (plainSafe && firstClause !== tldrFirst) {
+              return `避錯口訣：別落入「${firstClause}」的常見誤區。`;
+            }
+          }
+          return '考前快檢：作答前先圈出題目關鍵條件，再按步驟驗算與排除。';
+        })(),
       },
       linkedQuestionTags: tags,
     });

@@ -24,7 +24,10 @@ export function DailyTasksStrip({
   const claimableCount = tasks.filter((t) => t.completed && !t.claimed).length;
   const calendar = getCheckinCalendar(progress, 7);
   const makeupCards = progress.makeupCardCount ?? 0;
-  const streakDays = getTodayStudyStats(progress).streakDays;
+  const todayStats = getTodayStudyStats(progress);
+  const streakDays = todayStats.streakDays;
+  const graceUsedInStreak = todayStats.graceUsedInStreak;
+  const graceDateKey = graceUsedInStreak ? progress.streakGraceDate : undefined;
   const todayKey = getLocalDateKey();
 
   const handleMakeup = (dateKey: string) => {
@@ -61,7 +64,7 @@ export function DailyTasksStrip({
           </span>
           <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-black text-orange-800">
             <Flame className="h-3.5 w-3.5" />
-            連續 {streakDays} 天
+            連續 {streakDays} 天{graceUsedInStreak ? '（含 1 天寬限保護）' : ''}
           </span>
           {claimableCount > 0 && (
             <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-black text-slate-900">
@@ -148,26 +151,38 @@ export function DailyTasksStrip({
               </div>
               <div className="text-xs font-bold text-slate-500">
                 補簽卡：{makeupCards} 張 · 直接補簽 {DIRECT_MAKEUP_CHECKIN_PRICE} 金幣
+                {graceUsedInStreak ? ' · 本週寬限保護已使用 1/1' : ''}
               </div>
             </div>
 
             <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
-              {calendar.map((day) => (
+              {calendar.map((day) => {
+                const isGraceProtected = Boolean(
+                  graceDateKey && day.dateKey === graceDateKey && !day.active,
+                );
+                return (
                 <div
                   key={day.dateKey}
                   className={`flex flex-col items-center rounded-xl border p-2 text-center ${
                     day.active
                       ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
-                      : day.isToday
-                        ? 'border-amber-300 bg-amber-50 text-amber-900'
-                        : 'border-slate-200 bg-white text-slate-500'
+                      : isGraceProtected
+                        ? 'border-sky-300 bg-sky-50 text-sky-900'
+                        : day.isToday
+                          ? 'border-amber-300 bg-amber-50 text-amber-900'
+                          : 'border-slate-200 bg-white text-slate-500'
                   }`}
                 >
                   <span className="text-xs font-bold">週{day.weekdayLabel}</span>
                   <span className="text-xs font-black tabular-nums">{day.label}</span>
                   <span className="mt-1 text-base" aria-hidden="true">
-                    {day.madeUp ? '🩹' : day.active ? '🔥' : day.isToday ? '⏳' : '·'}
+                    {day.madeUp ? '🩹' : day.active ? '🔥' : isGraceProtected ? '🛡️' : day.isToday ? '⏳' : '·'}
                   </span>
+                  {isGraceProtected && (
+                    <span className="mt-0.5 text-xs font-black text-sky-700">
+                      寬限保護
+                    </span>
+                  )}
                   {day.canMakeup && (
                     <button
                       type="button"
@@ -179,7 +194,8 @@ export function DailyTasksStrip({
                     </button>
                   )}
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

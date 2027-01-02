@@ -42,7 +42,7 @@ let packCount = 0;
 let unitCount = 0;
 let clozeCount = 0;
 
-const CONTENT_TYPO_RE = /(?:分刂|只要只看|塩巴)/;
+const CONTENT_TYPO_RE = /(?:分刂|只要只看|塩巴|納稅難救助|全部來自[^。！]{0,12}全部來自)/;
 const DUP_CONTRAST_CLAUSE_RE = /而[^「]{0,6}(「[^」]{4,}」)[^，。！；]{0,16}[，；]\s*而[^「]{0,6}\1/;
 
 function checkText(label, val) {
@@ -156,10 +156,10 @@ for (const lf of lessonFiles) {
     const lesson = lessonByStage.get(u.unitId);
     const validSceneIds = new Set((lesson?.scenes || []).map((s) => s.sceneId));
 
+    const seenBulletKeys = new Set();
     if (!Array.isArray(u.tldrBullets) || u.tldrBullets.length === 0) {
       errors.push(`tldrBullets 為空：${u.unitId}`);
     } else {
-      const seenBulletKeys = new Set();
       u.tldrBullets.forEach((b, i) => {
         checkClozeArray(`${u.unitId}.tldr[${i}]`, b);
         const joined = (b || []).map((seg) => String(seg.text ?? '')).join('');
@@ -206,6 +206,10 @@ for (const lf of lessonFiles) {
         checkBalancedPairs(`${c.noteId}.trap.wrong`, c.trapExample.wrongApproach);
         checkText(`${c.noteId}.trap.tip`, c.trapExample.memoryTip);
         checkBalancedPairs(`${c.noteId}.trap.tip`, c.trapExample.memoryTip);
+        const tipKey = normalizeBulletKey(c.trapExample.memoryTip);
+        if (tipKey.length >= 8 && seenBulletKeys.has(tipKey)) {
+          errors.push(`trapExample.memoryTip 逐字重複 tldrBullets：${c.noteId} -> "${String(c.trapExample.memoryTip).slice(0, 50)}"`);
+        }
         (c.trapExample.correctSteps || []).forEach((st, i) => {
           checkText(`${c.noteId}.trap.step[${i}]`, st);
           checkBalancedPairs(`${c.noteId}.trap.step[${i}]`, st);

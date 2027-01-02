@@ -198,6 +198,44 @@ for (const generatorId of generatorIds) {
   });
 }
 
+// Verify same-round deduplication via resolveStageQuestionsAsync across all generators
+const { resolveStageQuestionsAsync } = await import(
+  '../src/utils/generators/registry.ts'
+);
+const normalizePKey = (s) =>
+  String(s ?? '')
+    .replace(/\s+/g, '')
+    .replace(/[，。！？、；：「」『』（）()]+/g, '')
+    .trim();
+
+for (const generatorId of generatorIds) {
+  const round = await resolveStageQuestionsAsync(
+    {
+      id: `dedup-check-${generatorId}`,
+      subjectId: 'math',
+      title: generatorId,
+      description: '',
+      difficulty: 'medium',
+      monsterId: 'slime',
+      monsterName: '怪獸',
+      monsterHp: 100,
+      isDynamicMath: true,
+      generatorId,
+      questions: [],
+    },
+    6,
+  );
+  const seen = new Set();
+  for (const q of round) {
+    const k = normalizePKey(q.prompt);
+    if (seen.has(k)) {
+      errors.push(`同回出現重複題幹（${generatorId}）：${q.prompt}`);
+    } else {
+      seen.add(k);
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error(`動態出題器抽測失敗（共 ${errors.length} 項，涵蓋 ${generatorIds.length} 個出題器）：`);
   for (const error of errors.slice(0, 40)) {
@@ -207,5 +245,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `動態出題器抽測通過：${generatorIds.length} 個出題器 × ${SAMPLE_SIZE} 題（0 錯誤，無撞車選項與重複 ID）`,
+  `動態出題器抽測通過：${generatorIds.length} 個出題器 × ${SAMPLE_SIZE} 題 + 同回 6 題去重（0 錯誤，無撞車選項與重複 ID）`,
 );

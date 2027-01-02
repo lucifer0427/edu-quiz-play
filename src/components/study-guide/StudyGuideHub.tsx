@@ -498,7 +498,20 @@ export function StudyGuideHub({
               const isChecked = selectedForPrint.has(unit.unitId);
               const lesson = lessonPack?.lessons.find((l) => l.stageId === unit.unitId);
               const mastery = computeUnitMastery(unit.unitId, lesson?.lessonId, progress);
-              const previewText = unit.tldrBullets[0]?.map((s) => s.text).join('') ?? '';
+              const rawPreview = unit.tldrBullets[0]?.map((s) => s.text).join('').trim() ?? '';
+              const previewText = (() => {
+                if (rawPreview.length <= 72) return rawPreview;
+                const slice = rawPreview.slice(0, 72);
+                const boundary = Math.max(
+                  slice.lastIndexOf('。'),
+                  slice.lastIndexOf('！'),
+                  slice.lastIndexOf('？'),
+                  slice.lastIndexOf('；'),
+                  slice.lastIndexOf('，'),
+                );
+                const cut = boundary >= 24 ? slice.slice(0, boundary) : slice;
+                return `${cut.replace(/[，、；：──\s]+$/, '')}⋯`;
+              })();
 
               return (
                 <article
